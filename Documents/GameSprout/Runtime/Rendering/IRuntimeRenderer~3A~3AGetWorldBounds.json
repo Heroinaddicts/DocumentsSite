@@ -1,0 +1,74 @@
+{
+  "id": "runtime-2616726585f0fd09bc56",
+  "name": "IRuntimeRenderer::GetWorldBounds",
+  "description": "计算对象保守世界轴对齐包围盒，可用于聚焦不可见或非活动对象。",
+  "order": 55,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRuntimeRenderer::GetWorldBounds",
+      "header": "RuntimeRenderApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeRenderApi.h",
+      "signatures": [
+        {
+          "line": 228,
+          "condition": "",
+          "declaration": "virtual bool GetWorldBounds(IScene* scene, std::uint64_t objectID, WorldBounds& bounds) = 0;",
+          "parameters": [
+            {
+              "name": "scene",
+              "type": "IScene *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "输入本 Runtime 中仍有效的场景根指针，不可为空。",
+              "constraints": []
+            },
+            {
+              "name": "objectID",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入同场景对象实例 ID，可查询普通网格、当前蒙皮姿态或已加载的植被组。",
+              "constraints": []
+            },
+            {
+              "name": "bounds",
+              "type": "WorldBounds &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "m",
+              "description": "输出双精度世界中心与半尺寸，单位米，进入查询时清零。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true。网格先求被引用顶点的局部包围盒再做世界变换，植被组汇总各实例部件范围。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "个体无效、网格不可用、植被未载入、变换不可逆或结果非有限等",
+          "effect": "返回 false，不应使用本次输出。"
+        }
+      ],
+      "threading": "宿主线程调用，禁止在 Runtime 或 provider 回调、构造期、Render 或其他渲染查询内重入。",
+      "lifetime": "场景仅在查询期间借用，结果是独立值，后续变换或姿态变化需重新查询。",
+      "usage": "成功返回 true。网格先求被引用顶点的局部包围盒再做世界变换，植被组汇总各实例部件范围。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeRenderApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool ReadWorldBounds(\n        IRuntimeRenderer& renderer,\n        IScene* scene,\n        std::uint64_t objectID,\n        WorldBounds& bounds) {\n    return renderer.GetWorldBounds(scene, objectID, bounds);\n}"
+    }
+  }
+}

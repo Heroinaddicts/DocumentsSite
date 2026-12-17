@@ -1,0 +1,35 @@
+{
+  "id": "fw-6ec2be3ec1d9a9cf",
+  "name": "PlayerHandle::operator bool",
+  "description": "检查玩家句柄的编号和代次是否有效。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::PlayerHandle::operator bool",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 24,
+          "condition": "",
+          "declaration": "explicit operator bool() const noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "席位在有效范围且代次非零时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在当前脚本获派的 Runtime 回调内调用。",
+      "lifetime": "每次进入回调重新取 Players()。只跨帧保存值，并在换世界或重连时重新核对身份。",
+      "usage": "只检查字段范围，不能证明该玩家仍在线。",
+      "example": "if (auto player = Players().Find(1)) { /* 有效席位 */ }"
+    }
+  }
+}

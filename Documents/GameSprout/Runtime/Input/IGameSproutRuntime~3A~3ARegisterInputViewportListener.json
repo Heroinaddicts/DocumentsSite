@@ -1,0 +1,52 @@
+{
+  "id": "runtime-e2cace7f002bb0351cbf",
+  "name": "IGameSproutRuntime::RegisterInputViewportListener",
+  "description": "订阅游戏输入视口的场景切换或几何、密度、方向变化。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::RegisterInputViewportListener",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 834,
+          "condition": "",
+          "declaration": "virtual bool RegisterInputViewportListener(IRuntimeInputViewportListener*);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "IRuntimeInputViewportListener *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "输入非空且未登记的视口监听者。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，后续变化时同步通知。初始值需另用 GetInputViewportMetrics 获取。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "监听者为空、已登记、关闭中或登记序号耗尽",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "宿主主线程登记，通知回调中不得重入设置视口。",
+      "lifetime": "仅借用监听者，销毁前必须注销。回调中的指标引用若需留存应复制。",
+      "usage": "成功返回 true，后续变化时同步通知。初始值需另用 GetInputViewportMetrics 获取。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseRegisterInputViewportListener(\n        IGameSproutRuntime& runtime,\n        IRuntimeInputViewportListener* runtimeInputViewportListener) {\n    return runtime.RegisterInputViewportListener(runtimeInputViewportListener);\n}"
+    }
+  }
+}

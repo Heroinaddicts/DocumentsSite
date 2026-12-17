@@ -1,0 +1,52 @@
+{
+  "id": "runtime-47cf74612131b168d27e",
+  "name": "GS_ERROR",
+  "description": "带源文件位置输出错误日志，调用方仍需自行处理失败。",
+  "order": 86,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "GS_ERROR",
+      "header": "RuntimeScriptModule.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptModule.h",
+      "signatures": [
+        {
+          "line": 63,
+          "condition": "",
+          "declaration": "#define GS_ERROR(runtime, ...)",
+          "parameters": [
+            {
+              "name": "runtime",
+              "type": "IGameSproutRuntime*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": true,
+              "unit": "",
+              "description": "当前运行时指针。",
+              "constraints": []
+            },
+            {
+              "name": "...",
+              "type": "const char*, ...",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "printf 格式串及与格式要求匹配的变参。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由写日志的调用线程展开，在 Runtime 有效期内使用。",
+      "lifetime": "格式串和变参须在这次调用期间有效。",
+      "usage": "首参数传当前 Runtime 指针。格式说明符的类型须与后续实参匹配，外部文本通过 %s 参数传入。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptModule.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid Report(IGameSproutRuntime& runtime, unsigned count) {\n    GS_ERROR(&runtime, \"objects=%u\", count);\n}"
+    }
+  }
+}

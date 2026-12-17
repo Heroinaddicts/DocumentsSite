@@ -1,0 +1,63 @@
+{
+  "id": "fw-d6218ad5ec614269",
+  "name": "ReplicationSession::BuildInputFrame",
+  "description": "客户端生成一份输入帧。",
+  "order": 23,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::BuildInputFrame",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 66,
+          "condition": "",
+          "declaration": "bool BuildInputFrame(std::vector<std::uint8_t>& bytes, std::string& error);",
+          "parameters": [
+            {
+              "name": "bytes",
+              "type": "std::vector<std::uint8_t>&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收帧字节，调用时先清空。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败时接收具体原因。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，输出为空时无需发送。失败返回 false 并填写 error。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "客户端不可用、派发中或编码失败",
+          "effect": "返回 false，不发送输出。"
+        }
+      ],
+      "threading": "仅宿主在 Runtime 所属线程的模拟外安全点调用，依次处理完整帧。",
+      "lifetime": "每个世界持有一个会话，释放场景和游戏模块前 Reset。传输缓冲由宿主持有，返回后不保留输入跨度。",
+      "usage": "每次最多取出一笔输入变化。尚未收到首份玩家帧、没有控制权或没有输入变化时返回空帧。失焦时先调用 CancelInput。构建后按顺序可靠发送，无法入发送队列时结束连接，避免跳过帧。",
+      "example": "std::vector<std::uint8_t> bytes;\nif (!session.BuildInputFrame(bytes, error)) return;\nif (!bytes.empty()) sendFrame(bytes);"
+    }
+  }
+}

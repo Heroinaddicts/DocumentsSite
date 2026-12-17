@@ -1,0 +1,42 @@
+{
+  "id": "runtime-da56762adc21940a4bd0",
+  "name": "EnvironmentEventDescriptor",
+  "description": "定义可发送的环境事件类型和允许的字段。",
+  "order": 26,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::EnvironmentEventDescriptor",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 120,
+          "condition": "",
+          "declaration": "struct EnvironmentEventDescriptor {\n    std::string Type;\n    std::vector<EnvironmentParameterDefinition> Parameters;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Type",
+          "type": "std::string",
+          "value": "",
+          "description": "派发与订阅使用的事件类型名。"
+        },
+        {
+          "name": "Parameters",
+          "type": "std::vector<EnvironmentParameterDefinition>",
+          "value": "",
+          "description": "可省略的事件字段定义，默认值同时指定数据类型。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IEnvironmentRuntime::RegisterEnvironmentEvent 使用。注册普通环境事件的可选载荷字段，供发出事件时按类型校验。\nRuntime 复制并保存描述，直至注销或 Runtime 销毁。资源字段只复制身份。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseRegisterEnvironmentEvent(\n        IEnvironmentRuntime& environment,\n        const EnvironmentEventDescriptor& environmentEventDescriptor) {\n    return environment.RegisterEnvironmentEvent(environmentEventDescriptor);\n}"
+    }
+  }
+}

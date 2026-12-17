@@ -1,0 +1,63 @@
+{
+  "id": "runtime-a0c62c708318be39c138",
+  "name": "IRuntimeServiceRegistry::RegisterRuntimeService",
+  "description": "在当前 Runtime 中按唯一名称登记一个由外部管理的服务。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRuntimeServiceRegistry::RegisterRuntimeService",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 564,
+          "condition": "",
+          "declaration": "virtual bool RegisterRuntimeService(std::string_view name, IRuntimeService* service) = 0;",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "std::string_view",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入非空名称，按完整字符串区分大小写。登记成功后 Runtime 保留名称副本。",
+              "constraints": []
+            },
+            {
+              "name": "service",
+              "type": "IRuntimeService *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "输入非空的 IRuntimeService 借用指针，提供者负责维持实例及其实现代码有效。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，同一 Runtime 随后可按该名称查找。其他 Runtime 的同名服务互不影响。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "名称为空、指针为空、名称已占用、非所属线程或 Runtime 关闭中",
+          "effect": "返回 false。即使指针相同也拒绝重复名称，原登记不变。"
+        }
+      ],
+      "threading": "限 Runtime 所属线程调用，脚本回调也遵守此规则。",
+      "lifetime": "EndExecution 不清除登记。提供者重置、销毁服务或卸载实现代码前须注销所有关联名称，Runtime 清空注册表时不销毁服务。",
+      "usage": "注册成功后按同一名称和同一指针注销。注册表不接管实例或实现代码的寿命。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nstruct Counter : IRuntimeService { unsigned visits = 0; };\nbool CheckLookup(IGameSproutRuntime& runtime) {\n    auto* registry = dynamic_cast<IRuntimeServiceRegistry*>(&runtime);\n    Counter counter;\n    if (!registry || !registry->RegisterRuntimeService(\"Counter\", &counter)) return false;\n    auto* found = dynamic_cast<Counter*>(registry->FindRuntimeService(\"Counter\"));\n    if (found) ++found->visits;\n    registry->UnregisterRuntimeService(\"Counter\", &counter);\n    return counter.visits == 1;\n}"
+    }
+  }
+}

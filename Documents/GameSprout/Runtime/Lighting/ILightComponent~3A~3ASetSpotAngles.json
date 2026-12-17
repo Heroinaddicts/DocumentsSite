@@ -1,0 +1,70 @@
+{
+  "id": "runtime-988aef9500dec866f7ca",
+  "name": "ILightComponent::SetSpotAngles",
+  "description": "同一次校验并替换聚光灯的两个完整锥角。",
+  "order": 50,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ILightComponent::SetSpotAngles",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 293,
+          "condition": "",
+          "declaration": "bool SetSpotAngles(float innerDegrees,float outerDegrees);",
+          "parameters": [
+            {
+              "name": "innerDegrees",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "°",
+              "description": "输入内角，有限度数，范围为 0 到外角。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入内角，有限度数，范围为 0 到外角。"
+                }
+              ]
+            },
+            {
+              "name": "outerDegrees",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "°",
+              "description": "输入外角，有限度数，范围为 1 至 179 度。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入外角，有限度数，范围为 1 至 179 度。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "整组设置通过校验返回 true，仅在实际变化时通知组件变更。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由宿主线程修改活动期内的组件，不与渲染或场景销毁并发。",
+      "lifetime": "输入在调用时复制，结果随组件保存至下次修改或组件销毁。",
+      "usage": "整组设置通过校验返回 true，仅在实际变化时通知组件变更。\n角度越界或内角大于外角均拒绝，两个角不会部分生效。失败返回 false，保留此前整份灯光设置。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetSpotAngles(ILightComponent& light, float innerDegrees, float outerDegrees) {\n    return light.SetSpotAngles(innerDegrees, outerDegrees);\n}"
+    }
+  }
+}

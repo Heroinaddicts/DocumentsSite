@@ -1,0 +1,47 @@
+{
+  "id": "player-dd8dbb81aa34dcc5b9cd",
+  "name": "ServerHostContextEntry",
+  "description": "一个经过模板许可的业务键值对，字符串视图仅在 Start 回调中有效。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutHost::ServerHostContextEntry",
+      "header": "GameSproutHost/ServerHostApi.h",
+      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ServerHostApi.h",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "struct ServerHostContextEntry {\n    std::string_view Key;\n    std::string_view Value;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Key",
+          "type": "std::string_view",
+          "value": "",
+          "description": "模板许可的业务键，当前宿主接受 1 至 96 个 ASCII 字母、数字、下划线、点或连字符。按完整键名匹配。"
+        },
+        {
+          "name": "Value",
+          "type": "std::string_view",
+          "value": "",
+          "description": "对应的业务字符串，v1 要求 1 至 256 个 UTF-8 字节，跨回调使用前先复制。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "超过 16 项、键名无效、值为空或长于 256 个 UTF-8 字节",
+          "effect": "宿主拒绝启动数据，不调用 Start。"
+        }
+      ],
+      "threading": "宿主在 Runtime 所属线程串行调用，避开 Runtime 内部回调。项目应及时返回，不能让异常越过动态库边界。",
+      "lifetime": "启动数据由宿主持有，只在 Start 调用期间有效。需要跨帧使用时复制字符串内容，单独复制视图不会延长有效期。",
+      "usage": "在 Start 内按完整键名查找项目约定的值。Context 可为空，v1 最多 16 项。保存时复制 Key 和 Value 的字节。不要把任一视图当成以空字符结尾的字符串。",
+      "example": "#include <GameSproutHost/ServerHostApi.h>\n#include <string>\n\n// 项目按约定的键名读取，可用空串表示该键未提供。\nstd::string CopySetting(const GameSproutHost::ServerHostLaunch& launch,\n                        std::string_view key) {\n    for (const GameSproutHost::ServerHostContextEntry& entry : launch.Context)\n        if (entry.Key == key) return std::string(entry.Value);\n    return {};\n}"
+    }
+  }
+}

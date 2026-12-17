@@ -1,0 +1,54 @@
+{
+  "id": "runtime-1393ed0d3657a13da7e5",
+  "name": "CoordinateSystem",
+  "description": "描述源数据的坐标方向和线性单位，用于坐标换基。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::CoordinateSystem",
+      "header": "Math/CoordinateSystem.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/CoordinateSystem.h",
+      "signatures": [
+        {
+          "line": 14,
+          "condition": "",
+          "declaration": "struct CoordinateSystem {\n    Handedness Hand = Handedness::LeftHanded;\n    Axis Up = Axis::PositiveY;\n    Axis Forward = Axis::PositiveZ;\n    float MetersPerUnit = 1.0f;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Hand",
+          "type": "Handedness",
+          "value": "Handedness::LeftHanded",
+          "description": "方向基的左手或右手约定。"
+        },
+        {
+          "name": "Up",
+          "type": "Axis",
+          "value": "Axis::PositiveY",
+          "description": "竖直方向对应的有符号轴。"
+        },
+        {
+          "name": "Forward",
+          "type": "Axis",
+          "value": "Axis::PositiveZ",
+          "description": "与上轴正交的前向轴。"
+        },
+        {
+          "name": "MetersPerUnit",
+          "type": "float",
+          "value": "1.0f",
+          "description": "一个坐标单位代表的米数，必须为正。"
+        }
+      ],
+      "errors": [],
+      "threading": "独立数学值可在任意线程使用，不并发改写同一值。",
+      "lifetime": "由调用方按值保存，计算不依赖运行世界存活。",
+      "usage": "明确输入空间与目标空间，再生成换算。使用输出之前检查布尔结果。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/CoordinateSystem.h\"\n\nusing namespace GameSproutRuntime;\n\nbool ToRuntime(const CoordinateSystem& source, CoordinateConversion& change) {\n    return CoordinateConversion::TryCreate(source, RuntimeCoordinates, change);\n}"
+    }
+  }
+}

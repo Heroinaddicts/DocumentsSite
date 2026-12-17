@@ -1,0 +1,80 @@
+{
+  "id": "runtime-df9f084a3d30b13c4195",
+  "name": "IGameSproutRuntime::BindSceneObjectIdentities",
+  "description": "批量增补场景对象的稳定文件身份，保留未列出的已有绑定。",
+  "order": 99,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::BindSceneObjectIdentities",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 664,
+          "condition": "",
+          "declaration": "virtual bool BindSceneObjectIdentities(IScene*, const std::vector<SceneObjectIdentity>&, std::string& error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "IScene *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "输入本 Runtime 中仍存活的目标场景。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const std::vector<SceneObjectIdentity> &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入对象实例 ID 与 FileID 的配对列表，根使用 0，其余节点使用唯一非零值。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入对象实例 ID 与 FileID 的配对列表，根使用 0，其余节点使用唯一非零值。"
+                }
+              ]
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出错误说明，失败时读取。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true 并一次性合并映射，新增绑定后尝试修复运行脚本中的缺失引用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "无效场景、跨场景节点、根编号错误、与对象或组件冲突、重分配身份",
+          "effect": "返回 false，校验失败不部分发布。"
+        }
+      ],
+      "threading": "宿主线程在更新、遍历及回调之外调用，允许在装配期间建立映射。",
+      "lifetime": "Runtime 保存身份映射，输入数组可在返回后释放。存活对象不能改绑其他文件编号。",
+      "usage": "成功返回 true 并一次性合并映射，新增绑定后尝试修复运行脚本中的缺失引用。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n#include <vector>\n\nusing namespace GameSproutRuntime;\n\nbool UseBindSceneObjectIdentities(\n        IGameSproutRuntime& runtime,\n        IScene* scene,\n        const std::vector<SceneObjectIdentity>& values,\n        std::string& error) {\n    return runtime.BindSceneObjectIdentities(scene, values, error);\n}"
+    }
+  }
+}

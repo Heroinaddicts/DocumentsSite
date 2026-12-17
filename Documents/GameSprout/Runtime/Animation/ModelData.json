@@ -1,0 +1,54 @@
+{
+  "id": "runtime-06eeda727d3ef7ca3f3f",
+  "name": "ModelData",
+  "description": "模型实例化所需的节点树、骨架和关联动画资源。",
+  "order": 64,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::ModelData",
+      "header": "RuntimeAnimationData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationData.h",
+      "signatures": [
+        {
+          "line": 26,
+          "condition": "",
+          "declaration": "struct ModelData {\n    ResourceReference Avatar;\n    std::vector<ModelNode> Nodes;\n    ResourceReference Skeleton;\n    std::vector<ResourceReference> Animations;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Avatar",
+          "type": "ResourceReference",
+          "value": "",
+          "description": "用于人形动作重定向的配置资源。"
+        },
+        {
+          "name": "Nodes",
+          "type": "std::vector<ModelNode>",
+          "value": "",
+          "description": "实例化时重建的节点拓扑。"
+        },
+        {
+          "name": "Skeleton",
+          "type": "ResourceReference",
+          "value": "",
+          "description": "可供动画器驱动的骨架引用。"
+        },
+        {
+          "name": "Animations",
+          "type": "std::vector<ResourceReference>",
+          "value": "",
+          "description": "模型关联的动画片段引用集合。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IRuntimeResourceProvider::LoadModel 使用。读取模型层次，供实例化时组织节点和网格。\n资源引用仅在调用期间借用，输出数据由调用方持有。关联资源仍以身份引用，需要时另行加载。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationData.h\"\n#include \"RuntimeResourceApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseLoadModel(\n        IRuntimeResourceProvider& provider,\n        const ResourceReference& resource,\n        ModelData& data,\n        std::string& error) {\n    return provider.LoadModel(resource, data, error);\n}"
+    }
+  }
+}

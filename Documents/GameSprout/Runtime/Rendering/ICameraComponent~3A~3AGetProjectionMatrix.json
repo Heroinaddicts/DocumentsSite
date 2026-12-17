@@ -1,0 +1,69 @@
+{
+  "id": "runtime-9d8cd91bf9a9e4782d08",
+  "name": "ICameraComponent::GetProjectionMatrix",
+  "description": "按相机当前透视或正交设置计算右手系 Reverse-Z 投影。",
+  "order": 24,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ICameraComponent::GetProjectionMatrix",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 458,
+          "condition": "",
+          "declaration": "virtual bool GetProjectionMatrix(float aspect, Mat4& output) const = 0;",
+          "parameters": [
+            {
+              "name": "aspect",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入实际渲染目标的像素宽除以高，必须为有限正数。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入实际渲染目标的像素宽除以高，必须为有限正数。"
+                }
+              ]
+            },
+            {
+              "name": "output",
+              "type": "Mat4 &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出单精度投影矩阵，NDC 深度近面为 1，远面为 0。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功写入矩阵返回 true，不调整相机或视口。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "宽高比非法、裁剪面或镜头设置无效、计算结果非有限或退化",
+          "effect": "返回 false，输出不变。"
+        }
+      ],
+      "threading": "在所属 Runtime 的宿主线程访问组件，与场景更新串行。",
+      "lifetime": "矩阵由调用方保存，目标宽高比或镜头变化后重新计算。",
+      "usage": "成功写入矩阵返回 true，不调整相机或视口。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool ReadProjectionMatrix(const ICameraComponent& camera, float aspect, Mat4& output) {\n    return camera.GetProjectionMatrix(aspect, output);\n}"
+    }
+  }
+}

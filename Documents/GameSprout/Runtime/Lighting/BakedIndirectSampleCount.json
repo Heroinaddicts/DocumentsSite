@@ -1,0 +1,52 @@
+{
+  "id": "runtime-738d451606fdcc9f1f4f",
+  "name": "BakedIndirectSampleCount",
+  "description": "计算烘焙间接光网格要存储的采样点总数。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::BakedIndirectSampleCount",
+      "header": "RuntimeIndirectLightingData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeIndirectLightingData.h",
+      "signatures": [
+        {
+          "line": 52,
+          "condition": "",
+          "declaration": "inline std::uint32_t BakedIndirectSampleCount(const std::array<std::uint32_t,3>& dimensions);",
+          "parameters": [
+            {
+              "name": "dimensions",
+              "type": "const std::array<std::uint32_t, 3> &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 X、Y、Z 三轴各自的采样点数，每轴 1 至 32，单点轴在中心取样。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint32_t",
+              "description": "返回三轴乘积，最多 32768 个样本，不分配系数数组。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "任一轴为 0 或大于 32 ",
+          "effect": "返回 0，不能据此判断系数内容。"
+        }
+      ],
+      "threading": "纯值运算，输入在读取期间无并发写入即可跨线程使用。",
+      "lifetime": "仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "usage": "返回三轴乘积，最多 32768 个样本，不分配系数数组。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeIndirectLightingData.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nauto UseBakedIndirectSampleCount(const std::array<std::uint32_t, 3>& dimensions) {\n    return GameSproutRuntime::BakedIndirectSampleCount(dimensions);\n}"
+    }
+  }
+}

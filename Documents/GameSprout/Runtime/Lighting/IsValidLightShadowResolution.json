@@ -1,0 +1,47 @@
+{
+  "id": "runtime-f41e4a90bf5397187a0f",
+  "name": "IsValidLightShadowResolution",
+  "description": "检查平行光图集或聚光灯单块的像素边长。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::IsValidLightShadowResolution",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 64,
+          "condition": "",
+          "declaration": "inline bool IsValidLightShadowResolution(std::uint32_t edge);",
+          "parameters": [
+            {
+              "name": "edge",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "px",
+              "description": "输入无符号像素数，取 256、512、1024、2048 或 4096。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "满足全部限制返回 true，否则返回 false。只检查传入值，不修改数据。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值运算，输入在读取期间无并发写入即可跨线程使用。",
+      "lifetime": "仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "usage": "满足全部限制返回 true，否则返回 false。只检查传入值，不修改数据。\n范围外或非二次幂的值被拒绝，不会自动就近取整。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool UseIsValidLightShadowResolution(std::uint32_t edge) {\n    return GameSproutRuntime::IsValidLightShadowResolution(edge);\n}"
+    }
+  }
+}

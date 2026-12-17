@@ -1,0 +1,35 @@
+{
+  "id": "fw-7a96066aabbf5611",
+  "name": "IReplicationSource::ReplicationSchema",
+  "description": "查询数据源的属性模式指纹。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::IReplicationSource::ReplicationSchema",
+      "header": "GameSproutFramework/ReplicationApi.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/ReplicationApi.h",
+      "signatures": [
+        {
+          "line": 30,
+          "condition": "",
+          "declaration": "virtual std::uint64_t ReplicationSchema() const noexcept = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "description": "带状态源返回 SchemaFingerprint<T>()，无状态源返回 0。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由复制会话在 Runtime 所属线程同步调用。接口函数不得抛出异常。",
+      "lifetime": "字段缓冲由调用方提供。脚本接口、跨度及底层数据仅在本次调用期间借用。",
+      "usage": "复制会话按模式匹配同一对象上的规则和表现脚本。字段类型、可见范围或声明变化时需保持两端一致。",
+      "example": "if (source.ReplicationSchema() != target.ReplicationSchema()) return;"
+    }
+  }
+}

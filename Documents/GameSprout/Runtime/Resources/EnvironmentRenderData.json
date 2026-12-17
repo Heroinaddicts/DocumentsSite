@@ -1,0 +1,48 @@
+{
+  "id": "runtime-3b9cd54d22915a6e9366",
+  "name": "EnvironmentRenderData",
+  "description": "同一环境的天空背景、镜面反射预过滤贴图及漫反射球谐系数，加载后可分别用于显示和照明。",
+  "order": 24,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::EnvironmentRenderData",
+      "header": "RuntimeResourceApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeResourceApi.h",
+      "signatures": [
+        {
+          "line": 115,
+          "condition": "",
+          "declaration": "struct EnvironmentRenderData {\n    TextureRenderData Sky;\n    TextureRenderData Specular;\n    std::array<Vector3,9> DiffuseSH{};\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Sky",
+          "type": "TextureRenderData",
+          "value": "",
+          "description": "显示天空背景的立方体纹理，按观察方向采样，保留独立的像素与各面布局。"
+        },
+        {
+          "name": "Specular",
+          "type": "TextureRenderData",
+          "value": "",
+          "description": "镜面环境光使用的预过滤立方体纹理，材质粗糙度决定采样的 mip 级别。"
+        },
+        {
+          "name": "DiffuseSH",
+          "type": "std::array<Vector3, 9>",
+          "value": "{}",
+          "description": "九个 RGB 系数，默认全零。辐亮度已经余弦卷积并除以 π，立方体方向的基函数依次为 1、y、z、x、xy、yz、3z²−1、xz、x²−y²。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IRuntimeResourceProvider::LoadEnvironment 使用。读取同一环境下的背景、镜面反射和漫反射数据。\n资源引用仅在调用期间借用，输出数据由调用方持有。关联资源仍以身份引用，需要时另行加载。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeResourceApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseLoadEnvironment(\n        IRuntimeResourceProvider& provider,\n        const ResourceReference& resource,\n        EnvironmentRenderData& data,\n        std::string& error) {\n    return provider.LoadEnvironment(resource, data, error);\n}"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "runtime-621084178274e74c855b",
+  "name": "TextureDimension",
+  "description": "定义每个 mip 级的图像层数与形状，决定子资源数组的排列方式。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::TextureDimension",
+      "header": "RuntimeResourceApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeResourceApi.h",
+      "signatures": [
+        {
+          "line": 79,
+          "condition": "",
+          "declaration": "enum class TextureDimension : std::uint8_t {\n    Texture2D,\n    Cube\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Texture2D",
+          "type": "",
+          "value": "0",
+          "description": "普通二维纹理，每个 mip 仅有第 0 层，宽和高可以不同，是默认维度。"
+        },
+        {
+          "name": "Cube",
+          "type": "",
+          "value": "1",
+          "description": "立方体纹理，每级要求六张等大的正方形面，顺序为 +X、−X、+Y、−Y、+Z、−Z。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Cube 枚举值的精确相等。立方体纹理，每级要求六张等大的正方形面，顺序为 +X、−X、+Y、−Y、+Z、−Z。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeResourceApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsCube(TextureDimension value) {\n    return value == TextureDimension::Cube;\n}"
+    }
+  }
+}

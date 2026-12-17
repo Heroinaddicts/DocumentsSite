@@ -1,0 +1,58 @@
+{
+  "id": "runtime-0d31036806ba8847b54f",
+  "name": "IRigidbodyComponent::SetLinearDamping",
+  "description": "改变运动中的线速度衰减，保留角阻尼和质量设置。",
+  "order": 26,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRigidbodyComponent::SetLinearDamping",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 46,
+          "condition": "",
+          "declaration": "bool SetLinearDamping(float damping);",
+          "parameters": [
+            {
+              "name": "damping",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "1/s",
+              "description": "输入 damping，为有限非负的线性阻尼系数，单位为每秒。零关闭这项衰减，数值按模拟时间步使用。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入 damping，为有限非负的线性阻尼系数，单位为每秒。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "完整设置通过校验返回 true。仅在系数改变时保存并通知，同步后用于线速度阻尼。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "负数、NaN 或无穷值",
+          "effect": "返回 false，不改旧系数。该调用不会立即把速度改为某个指定值。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程修改组件。变更通知由 Runtime 调度，不在回调中递归推进物理。",
+      "lifetime": "组件保存配置值，不保留实参地址。组件由 Runtime 持有，移除后须重新查找。",
+      "usage": "完整设置通过校验返回 true。仅在系数改变时保存并通知，同步后用于线速度阻尼。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetLinearDamping(IRigidbodyComponent& body, float damping) {\n    return body.SetLinearDamping(damping);\n}"
+    }
+  }
+}

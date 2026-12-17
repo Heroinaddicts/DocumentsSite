@@ -1,0 +1,40 @@
+{
+  "id": "runtime-1b10509243d31f41f167",
+  "name": "IGameSproutRuntime::GetResourceProvider",
+  "description": "取得 Runtime 当前用于模型、预制体和动画等加载的资源服务。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::GetResourceProvider",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 717,
+          "condition": "",
+          "declaration": "virtual IRuntimeResourceProvider* GetResourceProvider() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "IRuntimeResourceProvider*",
+              "description": "返回已绑定的服务指针，查询本身不装载任何资源。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未通过 SetResourceProvider 绑定服务",
+          "effect": "返回 nullptr。"
+        }
+      ],
+      "threading": "在 Runtime 所属宿主线程调用。",
+      "lifetime": "由宿主持有，替换、解绑或销毁服务后不得继续使用旧指针。",
+      "usage": "返回已绑定的服务指针，查询本身不装载任何资源。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadResourceProvider(const IGameSproutRuntime& runtime) {\n    return runtime.GetResourceProvider();\n}"
+    }
+  }
+}

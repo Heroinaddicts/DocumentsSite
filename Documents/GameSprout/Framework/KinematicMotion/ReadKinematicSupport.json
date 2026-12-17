@@ -1,0 +1,63 @@
+{
+  "id": "fw-f5c71978700ee27e",
+  "name": "ReadKinematicSupport",
+  "description": "由射线命中解析运动学刚体，并计算命中点速度。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutFramework::ReadKinematicSupport",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 174,
+          "condition": "",
+          "declaration": "inline KinematicSupport ReadKinematicSupport(GameSproutRuntime::IGameSproutRuntime& runtime, const GameSproutRuntime::PhysicsRaycastHit& hit);",
+          "parameters": [
+            {
+              "name": "runtime",
+              "type": "GameSproutRuntime::IGameSproutRuntime&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "发起物理查询的 Runtime。",
+              "constraints": []
+            },
+            {
+              "name": "hit",
+              "type": "const GameSproutRuntime::PhysicsRaycastHit&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次射线命中，法线 Y 分量须为正。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "KinematicSupport",
+              "description": "有效时返回刚体根对象 ID 和速度，失败返回空支撑。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "对象或场景失效、未模拟、触发器、非运动学刚体或速度非有限",
+          "effect": "返回 Object 为 0 的空值。"
+        }
+      ],
+      "threading": "由 Runtime 在所属线程执行，运动学刚体在 FixedUpdate 中推进。",
+      "lifetime": "独立的值副本，不持有刚体或脚本。",
+      "usage": "每次按场景、对象和碰撞体 ID 重新解析，支持复合平台子碰撞体。速度取刚体线速度加角速度与力臂的叉积。调用者仍需检查坡度与着地距离。",
+      "example": "const auto support = ReadKinematicSupport(*runtime, hit);\nif (support) { auto platformVelocity = support.Velocity; }"
+    }
+  }
+}

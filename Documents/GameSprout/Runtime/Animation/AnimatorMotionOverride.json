@@ -1,0 +1,54 @@
+{
+  "id": "runtime-26f3eb8c960a145df096",
+  "name": "AnimatorMotionOverride",
+  "description": "同步图层替换指定状态的动作来源。",
+  "order": 84,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::AnimatorMotionOverride",
+      "header": "RuntimeAnimationData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationData.h",
+      "signatures": [
+        {
+          "line": 101,
+          "condition": "",
+          "declaration": "struct AnimatorMotionOverride {\n    std::string State;\n    ResourceReference Clip;\n    std::string BlendParameter;\n    std::vector<BlendMotion> Motions;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "State",
+          "type": "std::string",
+          "value": "",
+          "description": "要替换动作的状态名称。"
+        },
+        {
+          "name": "Clip",
+          "type": "ResourceReference",
+          "value": "",
+          "description": "替换成普通片段时使用的资源。"
+        },
+        {
+          "name": "BlendParameter",
+          "type": "std::string",
+          "value": "",
+          "description": "驱动替代混合树的参数名。"
+        },
+        {
+          "name": "Motions",
+          "type": "std::vector<BlendMotion>",
+          "value": "",
+          "description": "用于替换的一维混合采样点。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 State。要替换动作的状态名称。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationData.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadState(const AnimatorMotionOverride& data) {\n    return data.State;\n}"
+    }
+  }
+}

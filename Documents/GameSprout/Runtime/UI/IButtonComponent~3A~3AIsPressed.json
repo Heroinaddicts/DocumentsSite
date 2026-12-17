@@ -1,0 +1,35 @@
+{
+  "id": "runtime-01ce3f8c08ffcdceabb7",
+  "name": "IButtonComponent::IsPressed",
+  "description": "读取按钮经指针事件分发后记录的按压状态，适合绘制按住反馈。",
+  "order": 64,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IButtonComponent::IsPressed",
+      "header": "RuntimeUIApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeUIApi.h",
+      "signatures": [
+        {
+          "line": 83,
+          "condition": "",
+          "declaration": "virtual bool IsPressed() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "有效按下后返回 true，松开时会先清零再派发点击，取消或禁用交互也会清零。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程调用，与组件变更、布局和销毁串行执行。",
+      "lifetime": "组件由 Runtime 持有，返回独立值。后续修改不会同步到此前取出的副本。",
+      "usage": "有效按下后返回 true，松开时会先清零再派发点击，取消或禁用交互也会清零。\n无错误码。仅移动到按钮外不会立即解除按压，同一帧按下并松开可能始终只读到 false。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeUIApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsPressed(const IButtonComponent& button) {\n    return button.IsPressed();\n}"
+    }
+  }
+}

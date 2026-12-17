@@ -1,0 +1,58 @@
+{
+  "id": "runtime-1d30e16e8206164a062c",
+  "name": "swap",
+  "description": "为通用代码提供可通过参数相关查找发现的非成员交换入口，转发到 ByteBuffer::swap。",
+  "order": 24,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::swap",
+      "header": "Memory/ByteBuffer.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Memory/ByteBuffer.h",
+      "signatures": [
+        {
+          "line": 155,
+          "condition": "",
+          "declaration": "inline void swap(ByteBuffer& left, ByteBuffer& right) noexcept;",
+          "parameters": [
+            {
+              "name": "left",
+              "type": "ByteBuffer &",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "left 输入输出，交换后接管 right 原有的字节存储、大小和容量。",
+              "constraints": []
+            },
+            {
+              "name": "right",
+              "type": "ByteBuffer &",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "right 输入输出，交换后接管 left 原有存储，允许与 left 为同一对象。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。以常数时间交换两个完整状态，不申请新数组或复制字节。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "任意线程可操作，调用期间须独占两个缓冲区，并同步对借出指针的访问。",
+      "lifetime": "已有数据指针仍指向原数组，数组改由另一对象持有。后续访问和释放以交换后的属主为准。",
+      "usage": "无返回值。以常数时间交换两个完整状态，不申请新数组或复制字节。\nnoexcept。两个参数指向同一对象时内容保持不变。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Memory/ByteBuffer.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseSwap(ByteBuffer& left, ByteBuffer& right) {\n    GameSproutRuntime::swap(left, right);\n}"
+    }
+  }
+}

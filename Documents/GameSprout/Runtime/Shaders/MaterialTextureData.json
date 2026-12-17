@@ -1,0 +1,42 @@
+{
+  "id": "runtime-ba97b987913dbc1a975b",
+  "name": "MaterialTextureData",
+  "description": "材质中的具名纹理引用。自定义程序按名字匹配片元纹理绑定，内置 Lit 也用它表示 ORM 等表面贴图。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::MaterialTextureData",
+      "header": "RuntimeShaderData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeShaderData.h",
+      "signatures": [
+        {
+          "line": 81,
+          "condition": "",
+          "declaration": "struct MaterialTextureData {\n    std::string Name;\n    ResourceReference Texture;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Name",
+          "type": "std::string",
+          "value": "",
+          "description": "材质纹理属性的名称。自定义绑定要求名称非空、在纹理列表内唯一并与片元声明精确匹配。"
+        },
+        {
+          "name": "Texture",
+          "type": "ResourceReference",
+          "value": "",
+          "description": "贴图的 Guid 和 LocalID。自定义材质中显式空引用使用白色与默认采样器，半空身份或非空资源加载失败会拒绝该绑定。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Name。材质纹理属性的名称。自定义绑定要求名称非空、在纹理列表内唯一并与片元声明精确匹配。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeShaderData.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadName(const MaterialTextureData& data) {\n    return data.Name;\n}"
+    }
+  }
+}

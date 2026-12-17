@@ -1,0 +1,52 @@
+{
+  "id": "runtime-1acdac3e7e13a7376110",
+  "name": "IGameSproutRuntime::IsInvokingScript",
+  "description": "核对当前线程最内层的脚本回调是否正在由此 Runtime 为指定实例分发。",
+  "order": 29,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::IsInvokingScript",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 688,
+          "condition": "",
+          "declaration": "virtual bool IsInvokingScript(const IScript*) const;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const IScript *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "输入当前脚本实例的借用指针，通常传 this。不要传递从早先回调缓存的地址。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "Runtime 与实例同时匹配时返回 true，覆盖分发钩子、External 和 OnRelease。进入嵌套分发后只匹配内层，正常或异常退出后恢复外层身份。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "传入 nullptr、分发之外或身份不匹配",
+          "effect": "返回 false。构造、析构和字段桥接不会沿用外层脚本的分发身份。"
+        }
+      ],
+      "threading": "在所属线程的同步回调内查询，不能用来判断其他线程是否正在执行脚本。",
+      "lifetime": "不保存指针，结果仅对应本次查询时的调用栈。",
+      "usage": "Runtime 与实例同时匹配时返回 true，覆盖分发钩子、External 和 OnRelease。进入嵌套分发后只匹配内层，正常或异常退出后恢复外层身份。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsInvokingScript(const IGameSproutRuntime& runtime, const IScript* script) {\n    return runtime.IsInvokingScript(script);\n}"
+    }
+  }
+}

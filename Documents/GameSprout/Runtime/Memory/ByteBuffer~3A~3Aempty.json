@@ -1,0 +1,35 @@
+{
+  "id": "runtime-6752a067592382c48da3",
+  "name": "ByteBuffer::empty",
+  "description": "判断当前是否没有有效字节，即使数组已分配仍可为空。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ByteBuffer::empty",
+      "header": "Memory/ByteBuffer.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Memory/ByteBuffer.h",
+      "signatures": [
+        {
+          "line": 63,
+          "condition": "",
+          "declaration": "bool empty() const noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "当且仅当 size() 为零时返回 true，不会释放存储或重置容量。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可在任意线程并发只读访问，查询期间不得并发改变同一缓冲区的状态或销毁它。",
+      "lifetime": "返回的是调用时的数值快照，不持有缓冲区，也不延长其生命周期。",
+      "usage": "复制连续字节序列，非空时覆写副本首字节。扩容、交换或释放后重新获取迭代器与地址。\nnoexcept。空缓冲区的 data() 可能非空，判断可否读首字节应以 empty() 为准。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Memory/ByteBuffer.h\"\n#include <vector>\n#include <cstddef>\n\nusing namespace GameSproutRuntime;\n\nByteBuffer CopyBytes(const std::vector<ByteBuffer::value_type>& input) {\n    ByteBuffer copy;\n    copy.assign(input.begin(), input.end());\n    ByteBuffer::size_type size = copy.size();\n    if (size && !copy.empty()) {\n        ByteBuffer::iterator first = copy.begin();\n        ByteBuffer::const_iterator limit = copy.end();\n        if (first != limit && copy.data() == first) copy[0] = 0;\n    }\n    return copy;\n}"
+    }
+  }
+}

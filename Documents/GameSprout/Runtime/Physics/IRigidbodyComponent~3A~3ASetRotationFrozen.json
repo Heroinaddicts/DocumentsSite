@@ -1,0 +1,63 @@
+{
+  "id": "runtime-c3368ab2e1e3727d0c17",
+  "name": "IRigidbodyComponent::SetRotationFrozen",
+  "description": "切换绕指定世界轴的旋转冻结位，保留其余旋转位和全部平移位。",
+  "order": 38,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRigidbodyComponent::SetRotationFrozen",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 83,
+          "condition": "",
+          "declaration": "bool SetRotationFrozen(PhysicsAxis axis,bool frozen);",
+          "parameters": [
+            {
+              "name": "axis",
+              "type": "PhysicsAxis",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入世界轴 axis，限定 PhysicsAxis::X、Y 或 Z。",
+              "constraints": []
+            },
+            {
+              "name": "frozen",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 frozen。true 锁定绕该轴的旋转，false 释放该旋转自由度。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "按轴修改旋转位并重新提交完整掩码，成功返回 true。实际变更会通知组件。进入 FreezeAll 会清速度、力、冲量与待执行的运动学目标，保留显式传送和形状参与。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "轴超出 X、Y、Z ",
+          "effect": "返回 false，原设置保持不变。解除冻结不会补回锁定前的角速度。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程修改组件。变更通知由 Runtime 调度，不在回调中递归推进物理。",
+      "lifetime": "组件保存配置值，不保留实参地址。组件由 Runtime 持有，移除后须重新查找。",
+      "usage": "按轴修改旋转位并重新提交完整掩码，成功返回 true。实际变更会通知组件。进入 FreezeAll 会清速度、力、冲量与待执行的运动学目标，保留显式传送和形状参与。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetRotationFrozen(IRigidbodyComponent& body, PhysicsAxis axis, bool frozen) {\n    return body.SetRotationFrozen(axis, frozen);\n}"
+    }
+  }
+}

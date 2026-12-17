@@ -1,0 +1,40 @@
+{
+  "id": "runtime-a4928d21c23f4b3812dd",
+  "name": "IGameSproutRuntime::StopTextInput",
+  "description": "请求窗口结束文本输入会话并丢弃未完成的组合文本。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::StopTextInput",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 866,
+          "condition": "",
+          "declaration": "bool StopTextInput();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，清除 TextInputActive、组合文本及其范围，已提交文本仍按输入帧清理。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未启用输入、失焦、窗口处理器未绑定或宿主拒绝",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程同步调用窗口处理器，输入须启用且游戏获得焦点。",
+      "lifetime": "结束后新的文本事件不再被接收，需要时重新调用 StartTextInput。",
+      "usage": "成功返回 true，清除 TextInputActive、组合文本及其范围，已提交文本仍按输入帧清理。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseStopTextInput(IGameSproutRuntime& runtime) {\n    return runtime.StopTextInput();\n}"
+    }
+  }
+}

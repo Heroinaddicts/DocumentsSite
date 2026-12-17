@@ -1,0 +1,48 @@
+{
+  "id": "runtime-c56c3417fb27a8b41cc4",
+  "name": "EnvironmentInterpolation",
+  "description": "环境曲线在相邻关键帧间的取值策略。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::EnvironmentInterpolation",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "enum class EnvironmentInterpolation : std::uint8_t {\n    Linear,\n    Angle,\n    Step\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Linear",
+          "type": "",
+          "value": "0",
+          "description": "按时间比例在两个可混合值之间插值。"
+        },
+        {
+          "name": "Angle",
+          "type": "",
+          "value": "1",
+          "description": "在角度周期内处理跨界旋转。"
+        },
+        {
+          "name": "Step",
+          "type": "",
+          "value": "2",
+          "description": "保持上一关键值，抵达下一帧时切换。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Angle 枚举值的精确相等。在角度周期内处理跨界旋转。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsAngle(EnvironmentInterpolation value) {\n    return value == EnvironmentInterpolation::Angle;\n}"
+    }
+  }
+}

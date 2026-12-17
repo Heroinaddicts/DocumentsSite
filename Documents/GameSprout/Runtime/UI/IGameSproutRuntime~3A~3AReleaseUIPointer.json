@@ -1,0 +1,69 @@
+{
+  "id": "runtime-f275f997f5968aea86da",
+  "name": "IGameSproutRuntime::ReleaseUIPointer",
+  "description": "由捕获所有者撤销指定指针的独占归属。",
+  "order": 42,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::ReleaseUIPointer",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 845,
+          "condition": "",
+          "declaration": "virtual bool ReleaseUIPointer(RuntimePointerId,std::uint64_t);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "RuntimePointerId",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入指针事件中的完整标识，须保持指针种类、设备和接触身份一致。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入指针事件中的完整标识，须保持指针种类、设备和接触身份一致。"
+                }
+              ]
+            },
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入建立捕获时的所有者对象实例 ID。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "仅当指针和所有者都匹配且记录被删除时返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "所有者不匹配、捕获不存在或已自动取消",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "在宿主线程处理 Up、Cancel 或主动结束拖动时调用。",
+      "lifetime": "删除捕获记录，不销毁指针事件或 UI 对象。",
+      "usage": "仅当指针和所有者都匹配且记录被删除时返回 true。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool UseReleaseUIPointer(\n        IGameSproutRuntime& runtime,\n        RuntimePointerId runtimePointerId,\n        std::uint64_t id) {\n    return runtime.ReleaseUIPointer(runtimePointerId, id);\n}"
+    }
+  }
+}

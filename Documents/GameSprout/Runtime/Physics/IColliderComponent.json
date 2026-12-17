@@ -1,0 +1,29 @@
+{
+  "id": "runtime-67119dab1d54b4e9b909",
+  "name": "IColliderComponent",
+  "description": "物理形状的共享组件接口，负责触发器、材质与碰撞事件登记。",
+  "order": 49,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::IColliderComponent",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 101,
+          "condition": "",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE IColliderComponent : public IComponent {\npublic:\n    using fCollisionCallback=std::function<void(const CollisionEvent&)>;\n    using fTriggerCallback=std::function<void(const TriggerEvent&)>;\n    virtual const ColliderSettings& GetColliderSettings() const = 0;\n    virtual bool SetColliderSettings(const ColliderSettings&) = 0;\n    virtual bool CalculateFit(ColliderFitResult&, std::string& error) const = 0;\n    virtual IRigidbodyComponent* GetAttachedRigidbody() const = 0;\n    virtual std::uint64_t RegisterCollisionEnter(const fCollisionCallback&) = 0;\n    virtual std::uint64_t RegisterCollisionStay(const fCollisionCallback&) = 0;\n    virtual std::uint64_t RegisterCollisionExit(const fCollisionCallback&) = 0;\n    virtual bool UnregisterCollisionEnter(std::uint64_t) = 0;\n    virtual bool UnregisterCollisionStay(std::uint64_t) = 0;\n    virtual bool UnregisterCollisionExit(std::uint64_t) = 0;\n    virtual std::uint64_t RegisterTriggerEnter(const fTriggerCallback&) = 0;\n    virtual std::uint64_t RegisterTriggerStay(const fTriggerCallback&) = 0;\n    virtual std::uint64_t RegisterTriggerExit(const fTriggerCallback&) = 0;\n    virtual bool UnregisterTriggerEnter(std::uint64_t) = 0;\n    virtual bool UnregisterTriggerStay(std::uint64_t) = 0;\n    virtual bool UnregisterTriggerExit(std::uint64_t) = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "对象和组件由 Runtime 管理。移除、停用或销毁后重新查找，不跨生命周期持有指针。",
+      "usage": "读取所有碰撞器共用的启用、触发、局部中心与旋转、物理材质设置。\n引用指向组件内部配置，写入设置会改变所见内容，组件释放后失效。编辑时先按值复制，再调用 SetColliderSettings。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\ndecltype(auto) ReadColliderSettings(const IColliderComponent& shape) {\n    return shape.GetColliderSettings();\n}"
+    }
+  }
+}

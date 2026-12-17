@@ -1,0 +1,35 @@
+{
+  "id": "runtime-3e4f16c0611b24414ac4",
+  "name": "IRuntimeRenderer::GetStatistics",
+  "description": "查看最近一次渲染的目标尺寸、绘制、实例上传、阴影更新与后续帧请求等统计。",
+  "order": 52,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRuntimeRenderer::GetStatistics",
+      "header": "RuntimeRenderApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeRenderApi.h",
+      "signatures": [
+        {
+          "line": 216,
+          "condition": "",
+          "declaration": "virtual const RenderStatistics& GetStatistics() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const RenderStatistics&",
+              "description": "返回内部 RenderStatistics 常量引用。宽高为像素，上传量为字节，实例数按段统计，可见植被按植株去重。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "宿主线程在渲染返回后读取，不与帧提交或尺寸调整并发。",
+      "lifetime": "引用由渲染器持有，每帧和成功调整尺寸时可重置，跨帧比较请按值复制。",
+      "usage": "返回内部 RenderStatistics 常量引用。宽高为像素，上传量为字节，实例数按段统计，可见植被按植株去重。\n成功跳帧时宽高为零，失败帧统计可能不完整，不能只凭计数判断提交成功。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeRenderApi.h\"\n\nusing namespace GameSproutRuntime;\n\ndecltype(auto) ReadStatistics(const IRuntimeRenderer& renderer) {\n    return renderer.GetStatistics();\n}"
+    }
+  }
+}

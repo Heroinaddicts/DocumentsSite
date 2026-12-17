@@ -1,0 +1,52 @@
+{
+  "id": "runtime-2bf0c938831af6793b09",
+  "name": "IRuntimeRenderer::GetRenderedCamera",
+  "description": "取得最近一次有效 3D 提交使用的相机、投影与实际目标尺寸。",
+  "order": 53,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRuntimeRenderer::GetRenderedCamera",
+      "header": "RuntimeRenderApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeRenderApi.h",
+      "signatures": [
+        {
+          "line": 218,
+          "condition": "",
+          "declaration": "virtual bool GetRenderedCamera(RenderedCamera& camera) const = 0;",
+          "parameters": [
+            {
+              "name": "camera",
+              "type": "RenderedCamera &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出 RenderedCamera，含场景 ID、像素宽高、绝对世界与相机相对两种裁剪矩阵。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "有可用相机时复制结果并返回 true，近面 NDC 深度为 1，远面为 0。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "尚未提交、上一帧失败或跳过、仅绘制 UI ",
+          "effect": "返回 false，输出重置为默认值。"
+        }
+      ],
+      "threading": "宿主线程在 Render 结束后读取，不与提交或尺寸调整并发。",
+      "lifetime": "调用方持有快照副本，视口缓存会在下次 Render 开始或成功 Resize 后失效。",
+      "usage": "有可用相机时复制结果并返回 true，近面 NDC 深度为 1，远面为 0。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeRenderApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool ReadRenderedCamera(const IRuntimeRenderer& renderer, RenderedCamera& camera) {\n    return renderer.GetRenderedCamera(camera);\n}"
+    }
+  }
+}

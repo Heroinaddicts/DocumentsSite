@@ -1,0 +1,60 @@
+{
+  "id": "runtime-324b389f8a54d1f84759",
+  "name": "RuntimeProjectSettings",
+  "description": "编辑器和独立宿主共用的图层、标签、碰撞和采样设置。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::RuntimeProjectSettings",
+      "header": "RuntimeProjectSettings.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeProjectSettings.h",
+      "signatures": [
+        {
+          "line": 21,
+          "condition": "",
+          "declaration": "struct RuntimeProjectSettings {\n    std::array<std::string,32> LayerNames;\n    std::vector<TagDefinition> Tags{{0,\"Untagged\"}};\n    std::uint64_t NextTagID = 1;\n    std::array<std::uint32_t,32> CollisionMatrix;\n    AntiAliasingMode AntiAliasing = AntiAliasingMode::Off;\n    RuntimeProjectSettings();\n    bool operator==(const RuntimeProjectSettings&) const = default;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "LayerNames",
+          "type": "std::array<std::string, 32>",
+          "value": "",
+          "description": "32 个层槽的名称，前三个为保留层。"
+        },
+        {
+          "name": "Tags",
+          "type": "std::vector<TagDefinition>",
+          "value": "{{0,\"Untagged\"}}",
+          "description": "按稳定 ID 识别的项目标签集合。"
+        },
+        {
+          "name": "NextTagID",
+          "type": "std::uint64_t",
+          "value": "1",
+          "description": "已分配标签编号的高水位，删除后不复用旧 ID。"
+        },
+        {
+          "name": "CollisionMatrix",
+          "type": "std::array<std::uint32_t, 32>",
+          "value": "",
+          "description": "按对象层控制实体碰撞配对的对称位矩阵。"
+        },
+        {
+          "name": "AntiAliasing",
+          "type": "AntiAliasingMode",
+          "value": "AntiAliasingMode::Off",
+          "description": "项目选择的主场景超采样档位，初始关闭。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "在允许修改设置的安全点复制当前快照，仅修改目标项。先验证数据，再由当前世界检查是否可以应用。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeProjectSettings.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool SetQuality(IGameSproutRuntime& runtime, std::string& error) {\n    RuntimeProjectSettings settings = runtime.GetProjectSettings();\n    settings.AntiAliasing = AntiAliasingMode::SSAA2x;\n    if (!ValidateProjectSettings(settings, error)) return false;\n    return runtime.SetProjectSettings(settings, error);\n}"
+    }
+  }
+}

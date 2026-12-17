@@ -1,0 +1,63 @@
+{
+  "id": "runtime-290afdc7ea999ba4c1da",
+  "name": "AllowsScriptTarget",
+  "description": "判断给定执行域是否允许构造指定目标的原生脚本或游戏模块。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::AllowsScriptTarget",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 113,
+          "condition": "",
+          "declaration": "constexpr bool AllowsScriptTarget(ScriptExecutionDomain domain, ScriptTarget target) noexcept;",
+          "parameters": [
+            {
+              "name": "domain",
+              "type": "ScriptExecutionDomain",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "按值输入宿主选择的 ScriptExecutionDomain，可用 GetScriptExecutionDomain 读取。",
+              "constraints": []
+            },
+            {
+              "name": "target",
+              "type": "ScriptTarget",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "按值输入 ScriptTypeInfo 或 GameModuleRegistration 登记的 ScriptTarget。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "合法枚举中，单机域允许所有目标，其他域仅允许 Any 或与自身相同的目标。匹配返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "任一枚举值越界或目标不匹配都",
+          "effect": "返回 false。返回 true 不保证类型已注册、实例已启用或初始化已完成。"
+        }
+      ],
+      "threading": "纯值判断，可在任意线程或常量表达式中使用。",
+      "lifetime": "不保存参数，也不读取或改变任何 Runtime 实例。",
+      "usage": "合法枚举中，单机域允许所有目标，其他域仅允许 Any 或与自身相同的目标。匹配返回 true。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseAllowsScriptTarget(ScriptExecutionDomain domain, ScriptTarget target) {\n    return GameSproutRuntime::AllowsScriptTarget(domain, target);\n}"
+    }
+  }
+}

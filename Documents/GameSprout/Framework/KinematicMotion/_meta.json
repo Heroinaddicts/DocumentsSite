@@ -1,0 +1,6 @@
+{
+  "id": "fw-18663c2cc3b52b10",
+  "name": "KinematicMotion",
+  "description": "按固定步数平移的运动学刚体、复制段与平台支撑。",
+  "order": 6
+}

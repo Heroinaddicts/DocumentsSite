@@ -1,0 +1,63 @@
+{
+  "id": "fw-c628b4bab011dec1",
+  "name": "IReplicationSource::ReadProjection",
+  "description": "把已提交的可见属性写入指定缓冲区。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::IReplicationSource::ReadProjection",
+      "header": "GameSproutFramework/ReplicationApi.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/ReplicationApi.h",
+      "signatures": [
+        {
+          "line": 32,
+          "condition": "",
+          "declaration": "virtual bool ReadProjection(bool owner, std::span<ReplicationField> output) const noexcept = 0;",
+          "parameters": [
+            {
+              "name": "owner",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前接收方是否有权访问 Owner 字段，由权威归属决定。",
+              "constraints": []
+            },
+            {
+              "name": "output",
+              "type": "std::span<ReplicationField>",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "调用方分配的完整字段数组。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功写入按 ID 排序且标量有效的投影时返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "无状态源、长度错误或字段编码无效",
+          "effect": "返回 false，丢弃输出。"
+        }
+      ],
+      "threading": "由复制会话在 Runtime 所属线程同步调用。接口函数不得抛出异常。",
+      "lifetime": "字段缓冲由调用方提供。脚本接口、跨度及底层数据仅在本次调用期间借用。",
+      "usage": "先用相同 owner 值查询字段数，传入长度完全相等的跨度。只在成功时消费输出。",
+      "example": "if (source.ReplicationSchema() == 0) return;\nstd::vector<ReplicationField> fields(source.ReplicationFieldCount(owner));\nif (!source.ReadProjection(owner, fields)) return;"
+    }
+  }
+}

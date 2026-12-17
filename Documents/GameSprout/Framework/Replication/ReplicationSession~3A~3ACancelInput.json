@@ -1,0 +1,35 @@
+{
+  "id": "fw-81b10f97e5c23e26",
+  "name": "ReplicationSession::CancelInput",
+  "description": "客户端失焦时清除持有方向与跳跃。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::CancelInput",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 65,
+          "condition": "",
+          "declaration": "void CancelInput();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。无控制、未入席、服务端、派发中或空会话不执行输入操作。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "仅宿主在 Runtime 所属线程的模拟外安全点调用，依次处理完整帧。",
+      "lifetime": "每个世界持有一个会话，释放场景和游戏模块前 Reset。传输缓冲由宿主持有，返回后不保留输入跨度。",
+      "usage": "宿主收到失焦事件即调用，即使应用暂停不执行脚本也应调用。下一次 BuildInputFrame 优先发送中性输入，再处理同一轮恢复焦点的输入。反复取消不会反复发送同一中性状态。",
+      "example": "if (!focused) session.CancelInput();"
+    }
+  }
+}

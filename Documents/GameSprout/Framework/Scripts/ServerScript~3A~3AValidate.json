@@ -1,0 +1,81 @@
+{
+  "id": "fw-ddcf6b439c529f4c",
+  "name": "ServerScript::Validate",
+  "description": "为规则状态注册字段或整体校验器。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ServerScript::Validate",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 571,
+          "condition": "按字段注册。",
+          "declaration": "template<auto Member, class F> [[nodiscard]] AttributeSubscription Validate(F check);",
+          "parameters": [
+            {
+              "name": "check",
+              "type": "F",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "回调 bool(V before, V next)，Member 为如 &Vitals::Health 的成员指针，V 匹配字段类型。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "AttributeSubscription",
+              "description": "保留此句柄以继续校验。"
+            }
+          ]
+        },
+        {
+          "line": 575,
+          "condition": "按完整状态注册。",
+          "declaration": "template<class F> [[nodiscard]] AttributeSubscription Validate(F check);",
+          "parameters": [
+            {
+              "name": "check",
+              "type": "F",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "对完整状态执行 bool(const T& before, const T& next)。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "AttributeSubscription",
+              "description": "保留此句柄以继续校验。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "在编辑、校验或通知期间注册",
+          "effect": "抛出 std::logic_error。请在空闲期注册。"
+        },
+        {
+          "when": "回调的返回值或参数类型不匹配",
+          "effect": "约束检查不通过，不能用隐式数值转换替代字段的确切类型。"
+        }
+      ],
+      "threading": "由 Runtime 在所属线程同步派发。不要从工作线程或另一个脚本的回调访问当前草稿。",
+      "lifetime": "订阅句柄归调用方，移动可转交注销权。句柄不延长属性存储的生命周期。",
+      "usage": "通常在派生构造函数中注册，句柄保存为成员。字段有变化时才运行对应校验，任一校验返回 false 就回滚整个事务。不得在校验中修改 State。",
+      "example": "// 以下两个订阅句柄均作为规则脚本成员保存。\nguard = Validate<&Vitals::Health>([](float, float next) { return next >= 0; });\nall = Validate([](const Vitals&, const Vitals& next) { return next.Gold >= 0; });"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "runtime-2f4da512cdc85dcb2c0d",
+  "name": "StateSync::PoseBuffer::LatestTick",
+  "description": "查询最近一次接收的有效步号。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::StateSync::PoseBuffer::LatestTick",
+      "header": "RuntimeStateSync.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeStateSync.h",
+      "signatures": [
+        {
+          "line": 44,
+          "condition": "",
+          "declaration": "std::uint64_t LatestTick() const noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "description": "有样本时返回最新步号，否则为 0。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由持有该值的线程调用，不并发修改同一实例。",
+      "lifetime": "姿态按值存入缓冲区，输出为独立副本。切换对象代次或世界时清空历史。",
+      "usage": "示例在第 10 步和第 11 步中点得到 X = 100000.5 米。超出浮点数能精确表示的整数范围时用 SampleAt。\n首个有效步号也可为 0，判空使用 Size。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeStateSync.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Midpoint(StateSync::Pose& middle) {\n    StateSync::PoseBuffer<8> history;\n    if (!history.Push(10, {100000.0, 0, 0}, Quaternion{}) ||\n        !history.Push(11, {100001.0, 0, 0}, Quaternion{})) return false;\n    if (history.Size() != 2 || history.LatestTick() != 11) return false;\n    StateSync::Pose check;\n    if (!history.Sample(10.5, check) || !history.SampleAt(10, 0.5, middle)) return false;\n    history.Clear();\n    return middle.Position == check.Position;\n}"
+    }
+  }
+}

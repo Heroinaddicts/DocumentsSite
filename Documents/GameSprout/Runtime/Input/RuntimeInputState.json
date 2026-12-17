@@ -1,0 +1,162 @@
+{
+  "id": "runtime-f405336b8b3e513b39e5",
+  "name": "RuntimeInputState",
+  "description": "游戏当前帧输入快照，持续状态与本帧边沿分开。",
+  "order": 91,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::RuntimeInputState",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 164,
+          "condition": "",
+          "declaration": "struct RuntimeInputState {\n    bool Focused=false;\n    bool HasMousePosition=false;\n    Vector2 MousePosition;\n    Vector2 MouseDelta;\n    Vector2 WheelDelta;\n    std::array<InputButtonState,static_cast<std::size_t>(InputKey::Count)> Keys{};\n    std::array<InputButtonState,static_cast<std::size_t>(InputMouseButton::Count)> MouseButtons{};\n    std::vector<InputGamepadState> Gamepads;\n    std::vector<InputJoystickState> Joysticks;\n    std::vector<InputTouchState> Touches;\n    std::vector<InputTouchState> TouchChanges;\n    std::vector<InputPenState> Pens;\n    std::vector<InputSensorState> Sensors;\n    std::vector<InputDeviceChange> DeviceChanges;\n    std::vector<RuntimePointerEvent> PointerChanges;\n    std::string TextInput;\n    std::string TextComposition;\n    std::int32_t TextCompositionStart=0;\n    std::int32_t TextCompositionLength=0;\n    InputCursorMode CursorMode=InputCursorMode::Normal;\n    bool TextInputActive=false;\n    bool FocusLostThisFrame=false;\n    InputButtonState GetKey(InputKey key) const;\n    InputButtonState GetMouseButton(InputMouseButton button) const;\n    const InputGamepadState* GetGamepad(InputDeviceId id) const;\n    const InputJoystickState* GetJoystick(InputDeviceId id) const;\n    const InputPenState* GetPen(InputDeviceId id) const;\n    const InputSensorState* GetSensor(InputDeviceId id) const;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Focused",
+          "type": "bool",
+          "value": "false",
+          "description": "游戏窗口是否接收输入焦点。"
+        },
+        {
+          "name": "HasMousePosition",
+          "type": "bool",
+          "value": "false",
+          "description": "鼠标位置当前是否可用。"
+        },
+        {
+          "name": "MousePosition",
+          "type": "Vector2",
+          "value": "",
+          "description": "鼠标最近的宿主逻辑坐标。"
+        },
+        {
+          "name": "MouseDelta",
+          "type": "Vector2",
+          "value": "",
+          "description": "本帧鼠标位移。"
+        },
+        {
+          "name": "WheelDelta",
+          "type": "Vector2",
+          "value": "",
+          "description": "本帧横纵滚轮增量。"
+        },
+        {
+          "name": "Keys",
+          "type": "std::array<InputButtonState, static_cast<std::size_t>(InputKey::Count)>",
+          "value": "{}",
+          "description": "按键位索引的键盘快照。"
+        },
+        {
+          "name": "MouseButtons",
+          "type": "std::array<InputButtonState, static_cast<std::size_t>(InputMouseButton::Count)>",
+          "value": "{}",
+          "description": "按按钮枚举索引的鼠标状态。"
+        },
+        {
+          "name": "Gamepads",
+          "type": "std::vector<InputGamepadState>",
+          "value": "",
+          "description": "当前连接的标准手柄。"
+        },
+        {
+          "name": "Joysticks",
+          "type": "std::vector<InputJoystickState>",
+          "value": "",
+          "description": "当前连接的原始摇杆。"
+        },
+        {
+          "name": "Touches",
+          "type": "std::vector<InputTouchState>",
+          "value": "",
+          "description": "仍在接触的屏幕触点。"
+        },
+        {
+          "name": "TouchChanges",
+          "type": "std::vector<InputTouchState>",
+          "value": "",
+          "description": "本帧屏幕触点状态变化。"
+        },
+        {
+          "name": "Pens",
+          "type": "std::vector<InputPenState>",
+          "value": "",
+          "description": "当前可见的笔设备快照。"
+        },
+        {
+          "name": "Sensors",
+          "type": "std::vector<InputSensorState>",
+          "value": "",
+          "description": "运动传感器列表及样本。"
+        },
+        {
+          "name": "DeviceChanges",
+          "type": "std::vector<InputDeviceChange>",
+          "value": "",
+          "description": "本帧设备热插拔记录。"
+        },
+        {
+          "name": "PointerChanges",
+          "type": "std::vector<RuntimePointerEvent>",
+          "value": "",
+          "description": "逐条有序的主鼠标、屏幕触点与笔尖事件，供 UI 捕获。"
+        },
+        {
+          "name": "TextInput",
+          "type": "std::string",
+          "value": "",
+          "description": "本帧已提交的 UTF-8 文本，下一帧清空。"
+        },
+        {
+          "name": "TextComposition",
+          "type": "std::string",
+          "value": "",
+          "description": "输入法组合串，保留到被替换。"
+        },
+        {
+          "name": "TextCompositionStart",
+          "type": "std::int32_t",
+          "value": "0",
+          "description": "预输入选区起始码点。"
+        },
+        {
+          "name": "TextCompositionLength",
+          "type": "std::int32_t",
+          "value": "0",
+          "description": "预输入选区码点数。"
+        },
+        {
+          "name": "CursorMode",
+          "type": "InputCursorMode",
+          "value": "InputCursorMode::Normal",
+          "description": "当前窗口光标策略。"
+        },
+        {
+          "name": "TextInputActive",
+          "type": "bool",
+          "value": "false",
+          "description": "平台是否处于文本输入状态。"
+        },
+        {
+          "name": "FocusLostThisFrame",
+          "type": "bool",
+          "value": "false",
+          "description": "本输入帧内至少有一次从有焦点变为无焦点。若同帧恢复，Focused 和此字段都为 true，应先清除失焦前缓存的操作。初始无焦点或重复失焦不会产生新边沿，CompleteInputFrame 或完整输入重置后清除。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Focused。游戏窗口是否接收输入焦点。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadFocused(const RuntimeInputState& data) {\n    return data.Focused;\n}"
+    }
+  }
+}

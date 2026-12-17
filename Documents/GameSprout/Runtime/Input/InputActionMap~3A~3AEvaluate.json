@@ -1,0 +1,47 @@
+{
+  "id": "runtime-5c1c4f74e59ebff90cf3",
+  "name": "InputActionMap::Evaluate",
+  "description": "以一份游戏帧输入计算所有动作的持续值及边沿，按照前次的焦点和按住状态判定变化。",
+  "order": 54,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::InputActionMap::Evaluate",
+      "header": "RuntimeInputActions.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputActions.h",
+      "signatures": [
+        {
+          "line": 138,
+          "condition": "",
+          "declaration": "void Evaluate(const RuntimeInputState& input);",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "const RuntimeInputState &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入当前 RuntimeInputState 只读快照，需要包含真实焦点、各设备状态和本帧累计的输入变化。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。更新各动作状态，死区在缩放前生效，取缩放后幅度最大的来源，同幅度优先较早的绑定。失焦时归零并为此前按住的动作产生一次释放。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在拥有者线程每游戏帧求值一次，先于本帧动作读取。不要在每个物理子步重复求值，或与绑定修改并发。",
+      "lifetime": "输入只在本次求值期间借用，动作表保存计算结果和焦点历史，不持有设备或快照引用。",
+      "usage": "初始化时建立一次映射。在宿主提交本帧输入后求值一次，复用结果直到下一帧，避免多次消费同一个按下边沿。\n禁用时直接返回。无匹配输入时值为零。重复求值会改变边沿判断，初次聚焦时单有同步的 Held 不会生成新按下。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputActions.h\"\n\nusing namespace GameSproutRuntime;\n\nbool BindJump(InputActionMap& actions) {\n    return actions.AddAction(\"Jump\", InputActionType::Button) &&\n           actions.Bind(\"Jump\", InputActionControl::Key(InputKey::Space));\n}\nbool EvaluateJump(InputActionMap& actions, IGameSproutRuntime& runtime) {\n    actions.Evaluate(runtime.GetInputState());\n    const InputActionState* jump = actions.GetAction(\"Jump\");\n    return jump && jump->Button.Pressed;\n}"
+    }
+  }
+}

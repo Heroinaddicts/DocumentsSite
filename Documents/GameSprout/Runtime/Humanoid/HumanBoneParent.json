@@ -1,0 +1,47 @@
+{
+  "id": "runtime-09716dc9199690759d77",
+  "name": "HumanBoneParent",
+  "description": "沿标准人体拓扑回溯上级角色，辅助检查 Avatar 的祖先关系。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::HumanBoneParent",
+      "header": "HumanoidValidation.h",
+      "source": "GameSprout/GameSproutRuntime/Api/HumanoidValidation.h",
+      "signatures": [
+        {
+          "line": 19,
+          "condition": "",
+          "declaration": "inline int HumanBoneParent(HumanBone bone);",
+          "parameters": [
+            {
+              "name": "bone",
+              "type": "HumanBone",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入人体骨骼角色，不是骨架节点序号。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "int",
+              "description": "返回父角色枚举的整数值。实际骨架允许其间有额外节点。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值计算，可并行调用，不依赖场景或 Runtime。",
+      "lifetime": "参数按值传入，结果按值返回，无共享存储。",
+      "usage": "返回父角色枚举的整数值。实际骨架允许其间有额外节点。\nHips 或无效输入均返回 -1。检查哨兵后再转枚举或索引，缺失可选角色时可继续上溯。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"HumanoidValidation.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseHumanBoneParent(HumanBone bone) {\n    return GameSproutRuntime::HumanBoneParent(bone);\n}"
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "id": "runtime-b5732981d7342fd700d1",
+  "name": "IRigidbodySweep::Sweep",
+  "description": "从最近同步的物理位姿沿给定位移平移当前朝向的刚体实体形状，求可安全通过的比例。包括挂接的子碰撞体，忽略自身、触发器和碰撞矩阵排除的组合。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRigidbodySweep::Sweep",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 17,
+          "condition": "",
+          "declaration": "virtual bool Sweep(Vector3d displacement, double& safeFraction, std::string& error) const = 0;",
+          "parameters": [
+            {
+              "name": "displacement",
+              "type": "Vector3d",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "m",
+              "description": "世界空间位移向量，单位米，各分量必须有限。传入本次希望移动的完整位移，无需归一化。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "世界空间位移向量，单位米，各分量必须有限。"
+                }
+              ]
+            },
+            {
+              "name": "safeFraction",
+              "type": "double &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出可通过的位移比例。成功时在 0 到 1 之间，1 表示全程畅通，可将 displacement 乘以该比例计算允许的位移。",
+              "constraints": [
+                {
+                  "operator": "gte",
+                  "value": "0",
+                  "description": "失败时置零。"
+                },
+                {
+                  "operator": "lte",
+                  "value": "1",
+                  "description": "全程畅通时为 1。"
+                }
+              ]
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "调用方持有的可写错误字符串。入口清空，失败时给出组件、物理世界或形状查询未就绪等原因。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功完成扫掠返回 true，遇到阻挡也属于成功。查询不移动刚体、不推进模拟、不消耗待执行命令。FixedUpdate 里同一步的 MoveKinematic 目标尚未生效。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "位移非法、场景未模拟、组件失活或正在移除、刚体未同步或后端无法扫掠",
+          "effect": "返回 false 并将比例置零。新建刚体或修改形状后先等待物理同步，必要时在回调和构建范围外调用 SynchronizePhysics。"
+        }
+      ],
+      "threading": "仅在 Runtime 所属线程使用，避开构建和关闭过程。可在 FixedUpdate 中先查询，再安排下一次运动。",
+      "lifetime": "扩展随刚体组件失效。输出引用只借用到调用结束，比例针对本次已同步的物理状态，不能用显示插值位姿替代。",
+      "usage": "先从已挂接的刚体获取可选接口。按安全比例计算允许位移，移动命令另行提交。新建或更换形状后需先完成物理同步。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool AllowedMove(IRigidbodyComponent& body, Vector3d displacement,\n                 Vector3d& allowed, std::string& error) {\n    auto* query = dynamic_cast<const IRigidbodySweep*>(&body);\n    if (!query) { error = \"Sweep unavailable\"; return false; }\n    double limit = 0.0;\n    if (!query->Sweep(displacement, limit, error)) return false;\n    allowed = displacement * limit;\n    return true;\n}"
+    }
+  }
+}

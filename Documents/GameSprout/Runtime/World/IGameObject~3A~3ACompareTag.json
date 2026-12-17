@@ -1,0 +1,47 @@
+{
+  "id": "runtime-a77e721552d9912f7dba",
+  "name": "IGameObject::CompareTag",
+  "description": "按语义名称判断对象标签，适合识别玩家等类别。",
+  "order": 26,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameObject::CompareTag",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 170,
+          "condition": "",
+          "declaration": "virtual bool CompareTag(const std::string& name) const = 0;",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "const std::string &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "项目中定义的标签名。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "返回当前标签与名称是否匹配，不修改设置。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "限当前对象存活期间调用，返回的值可复制保存。",
+      "usage": "返回当前标签与名称是否匹配，不修改设置。\n单个对象只绑定一个标签，不能据父节点的标签判断子节点。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseCompareTag(const IGameObject& node, const std::string& name) {\n    return node.CompareTag(name);\n}"
+    }
+  }
+}

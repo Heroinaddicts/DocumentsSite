@@ -1,0 +1,74 @@
+{
+  "id": "runtime-1aa05b5a1590df453fd3",
+  "name": "IGameSproutRuntime::RemoveScriptComponent",
+  "description": "按对象内的脚本实例身份移除一个作者组件及其原生实例。",
+  "order": 24,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::RemoveScriptComponent",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 677,
+          "condition": "",
+          "declaration": "virtual bool RemoveScriptComponent(IGameObject*, std::uint64_t instanceID, std::string& error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "IGameObject *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "输入拥有该脚本的可用对象。",
+              "constraints": []
+            },
+            {
+              "name": "instanceID",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 GetScriptInstanceID 返回的编号，区别于组件通用实例编号和场景 FileID。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出错误说明，失败时读取。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "请求成功或已排队移除时返回 true，释放时停止原生脚本。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "所属对象不可用、编号没有匹配脚本或请求失败",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "限宿主线程，遍历或回调内的结构变更延迟到安全边界提交。",
+      "lifetime": "请求成功后不再使用作者组件和原生实例的指针，当前回调可安全退出。",
+      "usage": "请求成功或已排队移除时返回 true，释放时停止原生脚本。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool UseRemoveScriptComponent(\n        IGameSproutRuntime& runtime,\n        IGameObject* node,\n        std::uint64_t instanceID,\n        std::string& error) {\n    return runtime.RemoveScriptComponent(node, instanceID, error);\n}"
+    }
+  }
+}

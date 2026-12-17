@@ -1,0 +1,35 @@
+{
+  "id": "runtime-25ca834f8ce847ecb934",
+  "name": "IComponent::GetComponentInstanceID",
+  "description": "识别同一对象上的某个具体组件，包括同型碰撞体。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IComponent::GetComponentInstanceID",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 78,
+          "condition": "",
+          "declaration": "virtual std::uint64_t GetComponentInstanceID() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "description": "返回所属对象内单调分配的实例号。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由 Runtime 在宿主线程调度，禁止自行递归驱动帧。",
+      "lifetime": "与对象实例号一起使用。对象重建后重新定位。",
+      "usage": "返回所属对象内单调分配的实例号。\n不能用此值代替序列化的组件 FileID。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadComponentInstanceID(const IComponent& component) {\n    return component.GetComponentInstanceID();\n}"
+    }
+  }
+}

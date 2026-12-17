@@ -1,0 +1,84 @@
+{
+  "id": "runtime-242fb246925fd3015e05",
+  "name": "HumanBodyPart",
+  "description": "动画遮罩可单独控制的人体区域。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::HumanBodyPart",
+      "header": "RuntimeHumanData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeHumanData.h",
+      "signatures": [
+        {
+          "line": 35,
+          "condition": "",
+          "declaration": "enum class HumanBodyPart : std::uint8_t {\n    Body,\n    Head,\n    LeftArm,\n    RightArm,\n    LeftLeg,\n    RightLeg,\n    LeftFingers,\n    RightFingers,\n    Count\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Body",
+          "type": "",
+          "value": "0",
+          "description": "躯干骨骼区域。"
+        },
+        {
+          "name": "Head",
+          "type": "",
+          "value": "1",
+          "description": "头颈相关骨骼区域。"
+        },
+        {
+          "name": "LeftArm",
+          "type": "",
+          "value": "2",
+          "description": "左上肢区域。"
+        },
+        {
+          "name": "RightArm",
+          "type": "",
+          "value": "3",
+          "description": "右上肢区域。"
+        },
+        {
+          "name": "LeftLeg",
+          "type": "",
+          "value": "4",
+          "description": "左下肢区域。"
+        },
+        {
+          "name": "RightLeg",
+          "type": "",
+          "value": "5",
+          "description": "右下肢区域。"
+        },
+        {
+          "name": "LeftFingers",
+          "type": "",
+          "value": "6",
+          "description": "左手各指骨。"
+        },
+        {
+          "name": "RightFingers",
+          "type": "",
+          "value": "7",
+          "description": "右手各指骨。"
+        },
+        {
+          "name": "Count",
+          "type": "",
+          "value": "8",
+          "description": "可遮罩的人体区域数量上界。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Head 枚举值的精确相等。头颈相关骨骼区域。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeHumanData.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsHead(HumanBodyPart value) {\n    return value == HumanBodyPart::Head;\n}"
+    }
+  }
+}

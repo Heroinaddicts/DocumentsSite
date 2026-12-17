@@ -1,0 +1,60 @@
+{
+  "id": "runtime-2efa9beccabb6d470d83",
+  "name": "InputJoystickState",
+  "description": "未统一映射的原始摇杆设备快照。",
+  "order": 86,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::InputJoystickState",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 135,
+          "condition": "",
+          "declaration": "struct InputJoystickState {\n    InputDeviceId Id=0;\n    std::string Name;\n    std::vector<float> Axes;\n    std::vector<InputButtonState> Buttons;\n    std::vector<std::uint8_t> Hats;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Id",
+          "type": "InputDeviceId",
+          "value": "0",
+          "description": "摇杆设备族内的标识。"
+        },
+        {
+          "name": "Name",
+          "type": "std::string",
+          "value": "",
+          "description": "原始控制器名称。"
+        },
+        {
+          "name": "Axes",
+          "type": "std::vector<float>",
+          "value": "",
+          "description": "保留硬件顺序和方向，每轴归一化到 [-1,1]。"
+        },
+        {
+          "name": "Buttons",
+          "type": "std::vector<InputButtonState>",
+          "value": "",
+          "description": "按设备原始序号存放按钮状态。"
+        },
+        {
+          "name": "Hats",
+          "type": "std::vector<std::uint8_t>",
+          "value": "",
+          "description": "每个方向帽的方向位掩码，斜向可占两位。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Name。原始控制器名称。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadName(const InputJoystickState& data) {\n    return data.Name;\n}"
+    }
+  }
+}

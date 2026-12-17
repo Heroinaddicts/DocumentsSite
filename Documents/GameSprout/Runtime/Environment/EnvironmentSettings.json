@@ -1,0 +1,48 @@
+{
+  "id": "runtime-37da74543d8e5dae00f3",
+  "name": "EnvironmentSettings",
+  "description": "场景保存的环境图层、时间曲线与效果实例配置。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::EnvironmentSettings",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 77,
+          "condition": "",
+          "declaration": "struct EnvironmentSettings {\n    std::vector<EnvironmentLayer> Layers;\n    std::vector<EnvironmentCurve> Curves;\n    std::vector<EnvironmentEffectInstance> Effects;\n    bool operator==(const EnvironmentSettings&) const = default;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Layers",
+          "type": "std::vector<EnvironmentLayer>",
+          "value": "",
+          "description": "叠加到环境参数的静态或局部覆盖组。"
+        },
+        {
+          "name": "Curves",
+          "type": "std::vector<EnvironmentCurve>",
+          "value": "",
+          "description": "随环境时钟求值的参数曲线。"
+        },
+        {
+          "name": "Effects",
+          "type": "std::vector<EnvironmentEffectInstance>",
+          "value": "",
+          "description": "场景启用的效果实例声明。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IEnvironmentScene::GetAuthoredEnvironmentSettings 使用。在只有场景扩展接口时读取环境的创作配置，供序列化使用。\n输出由调用方持有，内容为调用时的独立副本，不随场景继续变化。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadAuthoredEnvironmentSettings(const IEnvironmentScene& environmentScene) {\n    return environmentScene.GetAuthoredEnvironmentSettings();\n}"
+    }
+  }
+}

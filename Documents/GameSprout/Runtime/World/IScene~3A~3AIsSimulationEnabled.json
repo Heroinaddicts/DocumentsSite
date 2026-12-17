@@ -1,0 +1,35 @@
+{
+  "id": "runtime-c668daf3de4ea6718f50",
+  "name": "IScene::IsSimulationEnabled",
+  "description": "检查宿主是否允许场景推进模拟。",
+  "order": 62,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IScene::IsSimulationEnabled",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 288,
+          "condition": "",
+          "declaration": "virtual bool IsSimulationEnabled() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "返回运行中的模拟开关，默认 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "只在对应场景存活时使用。稳定 FileID 以所属场景文档为作用域。",
+      "usage": "返回运行中的模拟开关，默认 true。\nfalse 不等于节点禁用，暂停的场景仍可显示。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsSimulationEnabled(const IScene& scene) {\n    return scene.IsSimulationEnabled();\n}"
+    }
+  }
+}

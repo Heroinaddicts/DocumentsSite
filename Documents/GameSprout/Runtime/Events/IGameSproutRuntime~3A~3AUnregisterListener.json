@@ -1,0 +1,52 @@
+{
+  "id": "runtime-3e1410de3d0723dc8fc0",
+  "name": "IGameSproutRuntime::UnregisterListener",
+  "description": "按指针取消 Runtime 节点、动画及视觉通知。",
+  "order": 27,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::UnregisterListener",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 711,
+          "condition": "",
+          "declaration": "virtual void UnregisterListener(IRuntimeListener* listener) = 0;",
+          "parameters": [
+            {
+              "name": "listener",
+              "type": "IRuntimeListener *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "输入注册时的同一监听者指针。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值，移除登记，尚未送达该监听者的后续通知将跳过。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "指针未注册",
+          "effect": "不改变其他订阅。"
+        }
+      ],
+      "threading": "宿主线程调用，可在通知回调内注销。",
+      "lifetime": "Runtime 不销毁监听者，注销后须等当前调用退出再释放其使用的状态。",
+      "usage": "在 BeginExecution 前注册。准备通知中仅读取初始装配结果，OnCreate 尚未开始。启动成功与失败都注销借用的监听者。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nstruct Startup : IRuntimeListener, IScriptPreparationListener {\n    bool prepared = false;\n    bool OnScriptsPrepared(std::string&) override { prepared = true; return true; }\n    void OnSceneNodeEvent(const SceneNodeEvent&) override {}\n};\nbool Start(IGameSproutRuntime& runtime, std::string& error) {\n    Startup events;\n    if (!runtime.RegisterListener(&events)) return false;\n    bool started = runtime.BeginExecution(error);\n    runtime.UnregisterListener(&events);\n    return started;\n}"
+    }
+  }
+}

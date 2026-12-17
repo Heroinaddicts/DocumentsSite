@@ -1,0 +1,42 @@
+{
+  "id": "runtime-33ecce2301e2d65f673f",
+  "name": "SpotShadowBudgetSettings",
+  "description": "每个场景和视口独立的聚光灯阴影预算。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::SpotShadowBudgetSettings",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 36,
+          "condition": "",
+          "declaration": "struct SpotShadowBudgetSettings {\n    std::uint32_t MaxLights = 2;\n    std::uint32_t MaxResolution = 1024;\n    bool operator==(const SpotShadowBudgetSettings&) const = default;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "MaxLights",
+          "type": "std::uint32_t",
+          "value": "2",
+          "description": "同时分配阴影的聚光灯数量上限，零时灯光仍可照明。"
+        },
+        {
+          "name": "MaxResolution",
+          "type": "std::uint32_t",
+          "value": "1024",
+          "description": "单个聚光灯阴影图块的最大边长，单位像素。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 SpotShadowBudgetSettings::operator== 使用。判断两份聚光阴影预算的灯数上限与单块分辨率上限是否一致。\n仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(\n        const SpotShadowBudgetSettings& spotShadowBudgetSettings,\n        const SpotShadowBudgetSettings& spotShadowBudgetSettings1) {\n    return spotShadowBudgetSettings == spotShadowBudgetSettings1;\n}"
+    }
+  }
+}

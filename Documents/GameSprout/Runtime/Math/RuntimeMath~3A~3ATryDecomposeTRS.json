@@ -1,0 +1,167 @@
+{
+  "id": "runtime-1594e288acf68bb7810b",
+  "name": "RuntimeMath::TryDecomposeTRS",
+  "description": "将单精度仿射变换分解为可重新组合的 T * R * S。零缩放轴按现有轴确定性补全。\n将双精度仿射变换分解为可重新组合的 T * R * S。零缩放轴按现有轴确定性补全。",
+  "order": 49,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::RuntimeMath::TryDecomposeTRS",
+      "header": "Math/TransformMath.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/TransformMath.h",
+      "signatures": [
+        {
+          "line": 226,
+          "condition": "",
+          "declaration": "inline bool TryDecomposeTRS(const Mat4& value, Vector3& position, Quaternion& rotation, Vector3& scale);",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const Mat4 &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "value 输入有限且最后一行为 (0,0,0,1) 的 Mat4，线性部分应能由旋转和各轴缩放表示。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "value 输入有限且最后一行为 (0,0,0,1) 的 Mat4，线性部分应能由旋转和各轴缩放表示。"
+                }
+              ]
+            },
+            {
+              "name": "position",
+              "type": "Vector3 &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "position 输出单精度平移，单位与矩阵一致，场景中为米。",
+              "constraints": []
+            },
+            {
+              "name": "rotation",
+              "type": "Quaternion &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "rotation 输出归一化的单精度 XYZW 四元数，符号可能与原始旋转不同。",
+              "constraints": []
+            },
+            {
+              "name": "scale",
+              "type": "Vector3 &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "scale 输出单精度三轴倍率。三个轴均非零且有反射时，将负号归到最长轴。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "三个轴均非零且有反射时，将负号归到最长轴。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，在重组校验通过后同时写入三个输出。应比较重组矩阵，原始各轴符号和零缩放轴的朝向不一定能恢复。"
+            }
+          ]
+        },
+        {
+          "line": 229,
+          "condition": "",
+          "declaration": "inline bool TryDecomposeTRS(const Mat4d& value, Vector3d& position, Quaternion& rotation, Vector3& scale);",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const Mat4d &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "value 输入有限且最后一行为 (0,0,0,1) 的 Mat4d，线性部分应能由旋转和各轴缩放表示。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "value 输入有限且最后一行为 (0,0,0,1) 的 Mat4d，线性部分应能由旋转和各轴缩放表示。"
+                }
+              ]
+            },
+            {
+              "name": "position",
+              "type": "Vector3d &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "position 输出双精度平移，单位与矩阵一致，场景中为米。",
+              "constraints": []
+            },
+            {
+              "name": "rotation",
+              "type": "Quaternion &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "rotation 输出归一化的单精度 XYZW 四元数，符号可能与原始旋转不同。",
+              "constraints": []
+            },
+            {
+              "name": "scale",
+              "type": "Vector3 &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "scale 输出单精度三轴倍率。三个轴均非零且有反射时，将负号归到最长轴。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "三个轴均非零且有反射时，将负号归到最长轴。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，在重组校验通过后同时写入三个输出。应比较重组矩阵，原始各轴符号和零缩放轴的朝向不一定能恢复。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "非仿射、非有限、列长度超出 float 范围、非零单位列两两点积绝对值超过 1e-5、行列式或重组检验失败",
+          "effect": "返回 false，所有输出不变。检查是否含剪切。"
+        }
+      ],
+      "threading": "可在任意线程对稳定输入重入调用。写入同一输出对象时需要外部同步。",
+      "lifetime": "输出由调用方提供并持有，调用结束后不保留输入或输出的引用。",
+      "usage": "成功返回 true，在重组校验通过后同时写入三个输出。应比较重组矩阵，原始各轴符号和零缩放轴的朝向不一定能恢复。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/TransformMath.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseTryDecomposeTRS(const Mat4& value, Vector3& position, Quaternion& rotation, Vector3& scale) {\n    return RuntimeMath::TryDecomposeTRS(value, position, rotation, scale);\n}"
+    }
+  }
+}

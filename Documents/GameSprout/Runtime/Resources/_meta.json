@@ -1,0 +1,6 @@
+{
+  "id": "runtime-7285ce3e2d708aeaf2f5",
+  "name": "Resources",
+  "description": "资源引用、内置网格、数据提供方和网格纹理载荷。",
+  "order": 15
+}

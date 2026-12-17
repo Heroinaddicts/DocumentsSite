@@ -1,0 +1,69 @@
+{
+  "id": "runtime-f4c1b45425438019e8a5",
+  "name": "RuntimePhysicsMath::TryGetColliderFrame",
+  "description": "把含碰撞器中心和局部旋转的完整仿射变换拆为形状位姿和独立缩放，供基本形状同步与线框使用。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::RuntimePhysicsMath::TryGetColliderFrame",
+      "header": "RuntimeColliderMath.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeColliderMath.h",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "inline bool TryGetColliderFrame(const Mat4& matrix,ColliderFrame& output);",
+          "parameters": [
+            {
+              "name": "matrix",
+              "type": "const Mat4 &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "只读输入单精度 Mat4。应已组合碰撞器局部偏移与旋转，要求各分量有限、底行为 (0,0,0,1)、三轴正交且非零。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "应已组合碰撞器局部偏移与旋转，要求各分量有限、底行为 (0,0,0,1)、三轴正交且非零。"
+                }
+              ]
+            },
+            {
+              "name": "output",
+              "type": "ColliderFrame &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出 ColliderFrame，成功写入局部位置、单位四元数和带符号缩放，失败保留原值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "可在分解容差内重建原变换且各轴缩放均非零时返回 true。镜像由带符号缩放表示。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "非仿射、非有限、剪切超差、零缩放、分解或重组精度不足",
+          "effect": "返回 false。修正变换后再尝试，失败时不要把旧输出当作新结果。"
+        }
+      ],
+      "threading": "可在任意线程执行。输入在调用期保持只读，输出由调用者独占。",
+      "lifetime": "仅读取调用者的矩阵，在成功时写入结果副本。函数不保留两个引用。",
+      "usage": "可在分解容差内重建原变换且各轴缩放均非零时返回 true。镜像由带符号缩放表示。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeColliderMath.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseTryGetColliderFrame(const Mat4& matrix, RuntimePhysicsMath::ColliderFrame& output) {\n    return RuntimePhysicsMath::TryGetColliderFrame(matrix, output);\n}"
+    }
+  }
+}

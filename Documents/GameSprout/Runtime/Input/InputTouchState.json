@@ -1,0 +1,78 @@
+{
+  "id": "runtime-b5dc7138ba6ae1236869",
+  "name": "InputTouchState",
+  "description": "一个屏幕或手柄触控面的接触点快照。",
+  "order": 79,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::InputTouchState",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 104,
+          "condition": "",
+          "declaration": "struct InputTouchState {\n    InputDeviceId DeviceId=0;\n    InputContactId ContactId=0;\n    std::uint16_t Surface=0;\n    std::uint64_t Timestamp=0;\n    InputTouchPhase Phase=InputTouchPhase::Stationary;\n    Vector2 Position;\n    Vector2 Delta;\n    float Pressure=0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "DeviceId",
+          "type": "InputDeviceId",
+          "value": "0",
+          "description": "承载此触点的设备。"
+        },
+        {
+          "name": "ContactId",
+          "type": "InputContactId",
+          "value": "0",
+          "description": "同一设备及触摸面内区分手指。"
+        },
+        {
+          "name": "Surface",
+          "type": "std::uint16_t",
+          "value": "0",
+          "description": "手柄触控面序号，屏幕触摸为 0。"
+        },
+        {
+          "name": "Timestamp",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "最近一次触点事件的时间戳。"
+        },
+        {
+          "name": "Phase",
+          "type": "InputTouchPhase",
+          "value": "InputTouchPhase::Stationary",
+          "description": "本次接触所处阶段。"
+        },
+        {
+          "name": "Position",
+          "type": "Vector2",
+          "value": "",
+          "description": "左上角为原点，屏幕用逻辑像素，手柄用归一化坐标。"
+        },
+        {
+          "name": "Delta",
+          "type": "Vector2",
+          "value": "",
+          "description": "与 Position 使用相同坐标单位的位移。"
+        },
+        {
+          "name": "Pressure",
+          "type": "float",
+          "value": "0",
+          "description": "该触点的压力读数。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Timestamp。最近一次触点事件的时间戳。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadTimestamp(const InputTouchState& data) {\n    return data.Timestamp;\n}"
+    }
+  }
+}

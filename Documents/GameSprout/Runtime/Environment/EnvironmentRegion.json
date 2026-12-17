@@ -1,0 +1,48 @@
+{
+  "id": "runtime-0a8430274060909ba29c",
+  "name": "EnvironmentRegion",
+  "description": "按世界空间轴对齐盒限制环境图层作用范围。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::EnvironmentRegion",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 40,
+          "condition": "",
+          "declaration": "struct EnvironmentRegion {\n    WorldPoint Center;\n    Vector3 HalfSize;\n    float BlendDistance=0;\n    bool operator==(const EnvironmentRegion& other) const;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Center",
+          "type": "WorldPoint",
+          "value": "",
+          "description": "局部环境区域的双精度世界中心。"
+        },
+        {
+          "name": "HalfSize",
+          "type": "Vector3",
+          "value": "",
+          "description": "沿世界各轴的半尺寸，单位米。"
+        },
+        {
+          "name": "BlendDistance",
+          "type": "float",
+          "value": "0",
+          "description": "区域盒外的渐变距离，单位米且非负。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 EnvironmentRegion::operator== 使用。判断两份环境区域的世界中心、三轴半尺寸和盒外混合距离是否一致。\n仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(const EnvironmentRegion& environmentRegion, const EnvironmentRegion& other) {\n    return environmentRegion == other;\n}"
+    }
+  }
+}

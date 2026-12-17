@@ -1,0 +1,69 @@
+{
+  "id": "runtime-e88c50912853ebe0c5df",
+  "name": "IMeshRendererComponent::SetMaterial",
+  "description": "替换单个材质绑定或在当前表尾追加一个槽，保持槽号连续。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IMeshRendererComponent::SetMaterial",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 429,
+          "condition": "",
+          "declaration": "virtual bool SetMaterial(std::size_t slot, const ResourceReference& material) = 0;",
+          "parameters": [
+            {
+              "name": "slot",
+              "type": "std::size_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入零基槽号，须不大于当前长度且小于 1024。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入零基槽号，须不大于当前长度且小于 1024。"
+                }
+              ]
+            },
+            {
+              "name": "material",
+              "type": "const ResourceReference &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入材质资源身份，空引用表示保留槽位但清空绑定。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，仅实际改变时发送带材质变化标记的组件通知。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "跳号、槽号越界或分配失败",
+          "effect": "返回 false 并保留原表。此处不检查材质能否加载。"
+        }
+      ],
+      "threading": "由宿主线程修改活动期内的组件，不与渲染或场景销毁并发。",
+      "lifetime": "输入在调用时复制，结果随组件保存至下次修改或组件销毁。",
+      "usage": "成功返回 true，仅实际改变时发送带材质变化标记的组件通知。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetMaterial(IMeshRendererComponent& meshRenderer, const ResourceReference& material) {\n    return meshRenderer.SetMaterial(0, material);\n}"
+    }
+  }
+}

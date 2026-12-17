@@ -1,0 +1,42 @@
+{
+  "id": "runtime-45e24a98427c4cc39bfb",
+  "name": "ShaderTextureBinding",
+  "description": "片元程序中一对 Texture2D 和采样器的绑定说明，负责把材质纹理属性名映射到实际槽号。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::ShaderTextureBinding",
+      "header": "RuntimeShaderData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeShaderData.h",
+      "signatures": [
+        {
+          "line": 44,
+          "condition": "",
+          "declaration": "struct ShaderTextureBinding {\n    std::string Name;\n    std::uint32_t Slot=0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Name",
+          "type": "std::string",
+          "value": "",
+          "description": "与材质纹理属性匹配的非空名称，同一程序内不能重复。材质必须提供同名条目，显式空引用可使用白色。"
+        },
+        {
+          "name": "Slot",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "片元纹理与采样器共用的零基槽，默认 0。须等于在绑定数组中的下标，不能留空洞。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Name。与材质纹理属性匹配的非空名称，同一程序内不能重复。材质必须提供同名条目，显式空引用可使用白色。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeShaderData.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadName(const ShaderTextureBinding& data) {\n    return data.Name;\n}"
+    }
+  }
+}

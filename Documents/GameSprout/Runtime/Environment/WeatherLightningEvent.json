@@ -1,0 +1,42 @@
+{
+  "id": "runtime-9c2afd35074474a5a20a",
+  "name": "WeatherLightningEvent",
+  "description": "运行时通知订阅者一次落雷的参数与身份。",
+  "order": 61,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::WeatherLightningEvent",
+      "header": "RuntimeWeatherApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeWeatherApi.h",
+      "signatures": [
+        {
+          "line": 74,
+          "condition": "",
+          "declaration": "struct WeatherLightningEvent {\n    std::uint64_t Sequence = 0;\n    WeatherLightning Lightning;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Sequence",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "在所属 Runtime 中唯一的落雷序号。"
+        },
+        {
+          "name": "Lightning",
+          "type": "WeatherLightning",
+          "value": "",
+          "description": "该次触发的落点、持续时间和照明参数。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Sequence。在所属 Runtime 中唯一的落雷序号。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeWeatherApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadSequence(const WeatherLightningEvent& data) {\n    return data.Sequence;\n}"
+    }
+  }
+}

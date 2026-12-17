@@ -1,0 +1,42 @@
+{
+  "id": "runtime-bcdc52d83466bbd99404",
+  "name": "PrefabObjectMapping",
+  "description": "预制体实例化后用于从源节点找到实际对象的映射。",
+  "order": 112,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::PrefabObjectMapping",
+      "header": "RuntimePrefabApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePrefabApi.h",
+      "signatures": [
+        {
+          "line": 9,
+          "condition": "",
+          "declaration": "struct PrefabObjectMapping {\n    std::uint64_t SourceID = 0;\n    std::uint64_t ObjectID = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "SourceID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "预制体文档中的源对象编号。"
+        },
+        {
+          "name": "ObjectID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "目标 Runtime 内新建对象的 InstanceID。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "预先设置能解析该引用的资源提供方。展开成功后可用 mappings 对应来源节点与本次实例。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePrefabApi.h\"\n#include <string>\n#include <vector>\n\nusing namespace GameSproutRuntime;\n\nIGameObject* Spawn(IGameSproutRuntime& runtime, IScene& scene,\n                   const ResourceReference& prefab, std::string& error) {\n    std::vector<PrefabObjectMapping> mappings;\n    return runtime.InstantiatePrefab(&scene, prefab, nullptr, mappings, error);\n}"
+    }
+  }
+}

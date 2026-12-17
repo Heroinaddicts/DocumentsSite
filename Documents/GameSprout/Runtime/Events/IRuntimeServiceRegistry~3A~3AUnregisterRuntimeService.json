@@ -1,0 +1,58 @@
+{
+  "id": "runtime-69fa8178056130bb02a3",
+  "name": "IRuntimeServiceRegistry::UnregisterRuntimeService",
+  "description": "按名称和实例指针共同核对并注销服务，避免旧提供者移除同名的新服务。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRuntimeServiceRegistry::UnregisterRuntimeService",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 565,
+          "condition": "",
+          "declaration": "virtual void UnregisterRuntimeService(std::string_view name, IRuntimeService* service) = 0;",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "std::string_view",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入注册时的完整名称，字符串仅在本次调用中使用。",
+              "constraints": []
+            },
+            {
+              "name": "service",
+              "type": "IRuntimeService *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "输入注册时使用的同一非空服务指针。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。匹配时移除该名称，随后按此名称查询返回 nullptr，直至再次注册。其他名称不受影响。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "仅在 Runtime 所属线程调用。",
+      "lifetime": "注销不释放服务。提供者应等所有借用者结束调用后再销毁实例或卸载代码。",
+      "usage": "注册成功后按同一名称和同一指针注销。注册表不接管实例或实现代码的寿命。\n非所属线程、空指针、名称不存在或指针不匹配时无操作，已有登记保持不变。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nstruct Counter : IRuntimeService { unsigned visits = 0; };\nbool CheckLookup(IGameSproutRuntime& runtime) {\n    auto* registry = dynamic_cast<IRuntimeServiceRegistry*>(&runtime);\n    Counter counter;\n    if (!registry || !registry->RegisterRuntimeService(\"Counter\", &counter)) return false;\n    auto* found = dynamic_cast<Counter*>(registry->FindRuntimeService(\"Counter\"));\n    if (found) ++found->visits;\n    registry->UnregisterRuntimeService(\"Counter\", &counter);\n    return counter.visits == 1;\n}"
+    }
+  }
+}

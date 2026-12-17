@@ -1,0 +1,35 @@
+{
+  "id": "runtime-0302ccd843d83467ec92",
+  "name": "IEnvironmentRuntime::GetEnvironmentEffects",
+  "description": "列出此 Runtime 已注册的环境效果类型，供宿主选择或校对设置。",
+  "order": 39,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IEnvironmentRuntime::GetEnvironmentEffects",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 154,
+          "condition": "",
+          "declaration": "virtual std::vector<EnvironmentEffectDescriptor> GetEnvironmentEffects() const=0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::vector<EnvironmentEffectDescriptor>",
+              "description": "返回内置和自定义效果的类型、阶段、材质、字段及反射开关组成的独立列表，不更改注册状态。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由 Runtime 所属宿主线程调用，和场景时钟、注册表及事件派发串行。",
+      "lifetime": "按值返回容器与描述副本，注册表后续变化不会更新这份结果。",
+      "usage": "返回内置和自定义效果的类型、阶段、材质、字段及反射开关组成的独立列表，不更改注册状态。\n列出可用类型，不代表某个场景已创建实例，也不验证材质能否加载。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadEnvironmentEffects(const IEnvironmentRuntime& environment) {\n    return environment.GetEnvironmentEffects();\n}"
+    }
+  }
+}

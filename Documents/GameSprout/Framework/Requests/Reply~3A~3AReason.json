@@ -1,0 +1,35 @@
+{
+  "id": "fw-d66dbe88725f678a",
+  "name": "Reply::Reason",
+  "description": "取得拒绝原因。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::Reply::Reason",
+      "header": "GameSproutFramework/Requests.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Requests.h",
+      "signatures": [
+        {
+          "line": 226,
+          "condition": "",
+          "declaration": "[[nodiscard]] const std::string& Reason() const noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const std::string&",
+              "description": "返回 Reply 内部字符串的只读引用，接受时为空。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程处理。规则与回执由 Runtime 分别派发。",
+      "lifetime": "引用至多与对应 Reply 对象同寿命。",
+      "usage": "需要在回调结束后显示时复制字符串。",
+      "example": "std::string message = reply.Reason();"
+    }
+  }
+}

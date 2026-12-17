@@ -1,0 +1,75 @@
+{
+  "id": "runtime-d94d58789598437a550d",
+  "name": "StateSync::FixedStepClock::Accumulate",
+  "description": "把本帧时间和上次余量折算为可推进的整步数。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::StateSync::FixedStepClock::Accumulate",
+      "header": "RuntimeStateSync.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeStateSync.h",
+      "signatures": [
+        {
+          "line": 137,
+          "condition": "",
+          "declaration": "std::uint32_t Accumulate(double seconds, std::uint32_t maxSteps) noexcept;",
+          "parameters": [
+            {
+              "name": "seconds",
+              "type": "double",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "s",
+              "description": "输入非负有限帧时长，单位秒。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入非负有限帧时长，单位秒。"
+                }
+              ]
+            },
+            {
+              "name": "maxSteps",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入本帧允许推进的最多整步数，须大于 0。",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "零上限不更新余量。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint32_t",
+              "description": "返回实际应执行的步数。超过上限的整步丢弃，仅保留小数余量。每实际完成一步再调用 Step。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "步数上限为零、时长为负或累计值非有限",
+          "effect": "返回 0，余量和步号不变。"
+        }
+      ],
+      "threading": "由持有该值的线程调用，不并发修改同一实例。",
+      "lifetime": "时钟由调用方持有，在同一模拟时间线上复用。重开世界时清零。",
+      "usage": "示例以每秒 3 米模拟，最多处理 4 步，并计算剩余时间对应的采样时刻。连续推进时让时钟与模拟对象一起存活，仅在重置时清空。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeStateSync.h\"\n\nusing namespace GameSproutRuntime;\n\ndouble Simulate(double seconds, double& position) {\n    StateSync::FixedStepClock<60> clock;\n    const auto count = clock.Accumulate(seconds, 4);\n    for (unsigned i = 0; i < count; ++i) {\n        position += 3.0 * clock.StepSeconds;\n        clock.Step();\n    }\n    const double sample = (clock.Tick() + clock.Fraction()) * clock.StepSeconds;\n    clock.Clear();\n    return sample;\n}"
+    }
+  }
+}

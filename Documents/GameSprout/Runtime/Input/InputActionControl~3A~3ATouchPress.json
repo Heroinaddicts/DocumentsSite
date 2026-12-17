@@ -1,0 +1,53 @@
+{
+  "id": "runtime-ccbe91b3a315a27bed0a",
+  "name": "InputActionControl::TouchPress",
+  "description": "用屏幕触点的按下状态驱动数字动作，不包含手柄触摸板。",
+  "order": 35,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::InputActionControl::TouchPress",
+      "header": "RuntimeInputActions.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputActions.h",
+      "signatures": [
+        {
+          "line": 43,
+          "condition": "",
+          "declaration": "static constexpr InputActionControl TouchPress(InputDeviceId id = 0);",
+          "parameters": [
+            {
+              "name": "id",
+              "type": "InputDeviceId",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "",
+              "description": "输入触摸设备会话 ID，0 或省略表示匹配所有屏幕触摸设备。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "0",
+                  "description": "输入触摸设备会话 ID，0 或省略表示匹配所有屏幕触摸设备。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "InputActionControl",
+              "description": "返回 TouchPress 描述。任一匹配触点仍活动即为按住，同帧同一触点的开始和正常结束可以识别为短按。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值构造，可在任意线程或常量求值中调用，无需连接设备。",
+      "lifetime": "返回的控件描述按值保存索引和设备条件，不占用设备。指定的设备 ID 只适用于当前输入会话。",
+      "usage": "返回 TouchPress 描述。任一匹配触点仍活动即为按住，同帧同一触点的开始和正常结束可以识别为短按。\n无对应触点时无持续值。已取消的触点不算按住，取消事件不能代替正常结束来形成短按。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputActions.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseTouchPress() {\n    return InputActionControl::TouchPress();\n}"
+    }
+  }
+}

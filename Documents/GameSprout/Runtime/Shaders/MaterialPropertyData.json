@@ -1,0 +1,60 @@
+{
+  "id": "runtime-e51226f871a86cc67844",
+  "name": "MaterialPropertyData",
+  "description": "预处理材质中的一个具名数值属性。自定义着色器按成员名和类型将值写入对应的常量块。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::MaterialPropertyData",
+      "header": "RuntimeShaderData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeShaderData.h",
+      "signatures": [
+        {
+          "line": 73,
+          "condition": "",
+          "declaration": "struct MaterialPropertyData {\n    std::string Name;\n    ShaderValueType Type=ShaderValueType::Float;\n    float Numbers[4]{};\n    std::int32_t Integer=0;\n    std::uint32_t Unsigned=0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Name",
+          "type": "std::string",
+          "value": "",
+          "description": "匹配着色器反射成员的属性名，区分大小写。自定义材质的数值属性名不能为空或重复。"
+        },
+        {
+          "name": "Type",
+          "type": "ShaderValueType",
+          "value": "ShaderValueType::Float",
+          "description": "属性的数据类型，默认 Float。与反射成员类型不一致时材质打包失败，不做隐式转换。"
+        },
+        {
+          "name": "Numbers",
+          "type": "float[4]",
+          "value": "{}",
+          "description": "四个默认值为 0 的 float 槽。按浮点类型读取前 1 至 4 个分量，使用的分量必须有限。"
+        },
+        {
+          "name": "Integer",
+          "type": "std::int32_t",
+          "value": "0",
+          "description": "有符号 32 位整数，默认 0，仅在属性类型为 Int 时原样写入四字节。"
+        },
+        {
+          "name": "Unsigned",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "无符号 32 位整数，默认 0，仅在属性类型为 UInt 时保留原始四字节。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Name。匹配着色器反射成员的属性名，区分大小写。自定义材质的数值属性名不能为空或重复。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeShaderData.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadName(const MaterialPropertyData& data) {\n    return data.Name;\n}"
+    }
+  }
+}

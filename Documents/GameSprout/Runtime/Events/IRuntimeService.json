@@ -1,0 +1,29 @@
+{
+  "id": "runtime-facaede52899512ca222",
+  "name": "IRuntimeService",
+  "description": "宿主向单个 Runtime 提供服务时实现的多态基类。服务归提供者所有，销毁实例或卸载实现代码前须从注册表逐名注销。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::IRuntimeService",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 557,
+          "condition": "",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE IRuntimeService {\npublic:\n    virtual ~IRuntimeService() = default;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "实现由调用方持有。先注销或解绑，在最后一次使用结束之后再释放实现对象和所属代码。",
+      "usage": "注册成功后按同一名称和同一指针注销。注册表不接管实例或实现代码的寿命。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nstruct Counter : IRuntimeService { unsigned visits = 0; };\nbool CheckLookup(IGameSproutRuntime& runtime) {\n    auto* registry = dynamic_cast<IRuntimeServiceRegistry*>(&runtime);\n    Counter counter;\n    if (!registry || !registry->RegisterRuntimeService(\"Counter\", &counter)) return false;\n    auto* found = dynamic_cast<Counter*>(registry->FindRuntimeService(\"Counter\"));\n    if (found) ++found->visits;\n    registry->UnregisterRuntimeService(\"Counter\", &counter);\n    return counter.visits == 1;\n}"
+    }
+  }
+}

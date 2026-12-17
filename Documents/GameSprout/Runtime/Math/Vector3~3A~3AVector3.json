@@ -1,0 +1,70 @@
+{
+  "id": "runtime-91f20138acf4bcb44a4b",
+  "name": "Vector3::Vector3",
+  "description": "建立三维零向量，可表示无位移。\n按 XYZ 顺序构造单精度三维数据，适合局部几何、方向或缩放。",
+  "order": 56,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::Vector3::Vector3",
+      "header": "Math/Vector3.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/Vector3.h",
+      "signatures": [
+        {
+          "line": 9,
+          "condition": "",
+          "declaration": "constexpr Vector3() = default;",
+          "parameters": [],
+          "returns": []
+        },
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "constexpr Vector3(float x, float y, float z);",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "x 输入 X 轴分量，局部几何以模型单位计，缩放为倍率。",
+              "constraints": []
+            },
+            {
+              "name": "y",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "y 输入同一空间的 Y 轴分量，单位与 X 一致。",
+              "constraints": []
+            },
+            {
+              "name": "z",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "z 输入同一空间的 Z 轴分量，单位与 X 一致。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可在任意线程构造独立对象，构造完成后再向其他线程发布。",
+      "lifetime": "分量存储在新对象内，构造完成后无需保留输入。",
+      "usage": "重载 1　新 Vector3 的 X、Y、Z 均为 0.0f。\n重载 2　三个 float 原样存入新 Vector3，不归一化方向。\n重载 1　初始化本身不会失败。零向量不能归一化，单位缩放需显式传入 (1,1,1)。\n重载 2　按输入原值保存，不检查非有限分量，不执行单位换算。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/Vector3.h\"\n\nusing namespace GameSproutRuntime;\n\nconstexpr Vector3 sample{0, 1, 0};"
+    }
+  }
+}

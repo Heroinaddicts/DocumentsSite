@@ -1,0 +1,58 @@
+{
+  "id": "runtime-706d144b1d52cedc0a11",
+  "name": "ISkinnedMeshRendererComponent::SetSkinPose",
+  "description": "临时用自定义动画求解器提供的矩阵替代 Animator 蒙皮。",
+  "order": 55,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ISkinnedMeshRendererComponent::SetSkinPose",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 84,
+          "condition": "",
+          "declaration": "virtual bool SetSkinPose(std::span<const Mat4>);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "std::span<const Mat4>",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入有限 Mat4 序列，按网格骨骼顺序排列，已转网格局部空间并包含逆绑定。空序列清除覆盖。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入有限 Mat4 序列，按网格骨骼顺序排列，已转网格局部空间并包含逆绑定。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "内置实现接受后返回 true，内容变化时复制矩阵并使姿势包围盒缓存失效。数量与网格的匹配在取用时检查。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "组件不可用、序列过大或非有限矩阵",
+          "effect": "返回 false 并保留旧覆盖。数量不符会令后续取用失败，应重新设置或传空序列。接口默认实现返回 false。"
+        }
+      ],
+      "threading": "宿主线程修改配置，避开求值及通知派发，以免使当前动画批次失效。",
+      "lifetime": "只在调用期间借用 span，内置实现持有独立副本，运行时覆盖不写入场景。",
+      "usage": "内置实现接受后返回 true，内容变化时复制矩阵并使姿势包围盒缓存失效。数量与网格的匹配在取用时检查。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetSkinPose(\n        ISkinnedMeshRendererComponent& skinnedMeshRenderer,\n        std::span<const Mat4> values) {\n    return skinnedMeshRenderer.SetSkinPose(values);\n}"
+    }
+  }
+}

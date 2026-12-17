@@ -1,0 +1,35 @@
+{
+  "id": "runtime-0b553aefd3fbb36610f1",
+  "name": "IScriptComponent::GetScriptError",
+  "description": "查询该脚本挂载最近保留的运行错误，帮助判断为何未继续执行。",
+  "order": 71,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IScriptComponent::GetScriptError",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 201,
+          "condition": "",
+          "declaration": "virtual const std::string& GetScriptError() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const std::string&",
+              "description": "返回组件内的错误字符串，不会消费或清除记录。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程调用，避免与场景销毁或脚本热重载并发。",
+      "lifetime": "字符串借自组件。再次失败、切换启用状态或成功修改字段可改变内容，持久显示应复制。",
+      "usage": "返回组件内的错误字符串，不会消费或清除记录。\n空字符串表示当前没有保留错误，不能据此判断类型已注册或脚本已初始化。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n\nusing namespace GameSproutRuntime;\n\ndecltype(auto) ReadScriptError(const IScriptComponent& binding) {\n    return binding.GetScriptError();\n}"
+    }
+  }
+}

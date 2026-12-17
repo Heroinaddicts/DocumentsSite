@@ -1,0 +1,52 @@
+{
+  "id": "runtime-4da94955a8ce290ccce6",
+  "name": "IEnvironmentRuntime::RegisterEnvironmentEvent",
+  "description": "注册普通环境事件的可选载荷字段，供发出事件时按类型校验。",
+  "order": 40,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IEnvironmentRuntime::RegisterEnvironmentEvent",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 155,
+          "condition": "",
+          "declaration": "virtual bool RegisterEnvironmentEvent(const EnvironmentEventDescriptor&)=0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const EnvironmentEventDescriptor &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入非空且不含 NUL 的唯一事件类型和互不重名的有效参数定义，默认值决定各字段类型。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功加入类型表返回 true，不派发事件，也不自动建立订阅。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "关闭中、类型无效或已存在、字段重复或定义非法",
+          "effect": "返回 false，已注册项不变。"
+        }
+      ],
+      "threading": "由 Runtime 所属宿主线程调用，和场景时钟、注册表及事件派发串行。",
+      "lifetime": "Runtime 复制并保存描述，直至注销或 Runtime 销毁。资源字段只复制身份。",
+      "usage": "成功加入类型表返回 true，不派发事件，也不自动建立订阅。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseRegisterEnvironmentEvent(\n        IEnvironmentRuntime& environment,\n        const EnvironmentEventDescriptor& environmentEventDescriptor) {\n    return environment.RegisterEnvironmentEvent(environmentEventDescriptor);\n}"
+    }
+  }
+}

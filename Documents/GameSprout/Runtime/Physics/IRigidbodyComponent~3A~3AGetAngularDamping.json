@@ -1,0 +1,35 @@
+{
+  "id": "runtime-c7ea3327e724c8738714",
+  "name": "IRigidbodyComponent::GetAngularDamping",
+  "description": "读取抑制刚体自转的角阻尼系数，供调整旋转衰减。",
+  "order": 27,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRigidbodyComponent::GetAngularDamping",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 49,
+          "condition": "",
+          "declaration": "float GetAngularDamping() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "float",
+              "description": "返回非负 AngularDamping 配置值，单位为每秒，默认 0.05，独立于线性阻尼和旋转冻结位。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程读取存活组件，不与场景修改或释放并发。",
+      "lifetime": "按值返回，副本独立于组件。需要最新状态时重新读取。",
+      "usage": "返回非负 AngularDamping 配置值，单位为每秒，默认 0.05，独立于线性阻尼和旋转冻结位。\n没有失败返回。该系数不表示角速度或是否允许绕某轴旋转，后者需查询冻结位。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadAngularDamping(const IRigidbodyComponent& body) {\n    return body.GetAngularDamping();\n}"
+    }
+  }
+}

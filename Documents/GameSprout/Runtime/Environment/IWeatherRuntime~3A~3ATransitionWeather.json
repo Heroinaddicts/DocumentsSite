@@ -1,0 +1,86 @@
+{
+  "id": "runtime-3f83cfd17b7813ad67e8",
+  "name": "IWeatherRuntime::TransitionWeather",
+  "description": "从当前混合值重新开始天气过渡，不改写场景保存的初始预设。",
+  "order": 74,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IWeatherRuntime::TransitionWeather",
+      "header": "RuntimeWeatherApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeWeatherApi.h",
+      "signatures": [
+        {
+          "line": 131,
+          "condition": "",
+          "declaration": "virtual bool TransitionWeather(IScene&,const WeatherPreset&,float durationSeconds) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "IScene &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入本 Runtime 中仍挂接的场景根，调用期间须有效。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入本 Runtime 中仍挂接的场景根，调用期间须有效。"
+                }
+              ]
+            },
+            {
+              "name": "",
+              "type": "const WeatherPreset &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入合法目标 WeatherPreset，风向和星空旋转会回绕至 [0,360) 度。",
+              "constraints": []
+            },
+            {
+              "name": "durationSeconds",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "s",
+              "description": "输入有限非负持续秒数，零立即切换。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入有限非负持续秒数，零立即切换。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true。目标与当前不同且时长为正时保存起点和目标，随时钟推进混合，否则结束过渡。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "场景无效、天气关闭、预设非法或时长非法",
+          "effect": "返回 false，现有过渡不受影响。"
+        }
+      ],
+      "threading": "由 Runtime 所属宿主线程调用，和场景时钟、注册表及事件派发串行。",
+      "lifetime": "Runtime 复制预设并将过渡保存在场景，下一次过渡可以取代它。",
+      "usage": "成功返回 true。目标与当前不同且时长为正时保存起点和目标，随时钟推进混合，否则结束过渡。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeWeatherApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseTransitionWeather(\n        IWeatherRuntime& weather,\n        IScene& scene,\n        const WeatherPreset& weatherPreset,\n        float durationSeconds) {\n    return weather.TransitionWeather(scene, weatherPreset, durationSeconds);\n}"
+    }
+  }
+}

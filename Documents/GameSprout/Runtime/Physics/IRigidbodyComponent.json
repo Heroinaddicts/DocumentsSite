@@ -1,0 +1,29 @@
+{
+  "id": "runtime-158101abc72823ceec97",
+  "name": "IRigidbodyComponent",
+  "description": "控制动力学或运动学刚体，负责质量、约束、速度与目标位姿等设置。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::IRigidbodyComponent",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE IRigidbodyComponent : public IComponent {\npublic:\n    virtual const RigidbodySettings& GetSettings() const = 0;\n    virtual bool SetSettings(const RigidbodySettings&) = 0;\n    bool IsEnabled() const;\n    bool SetEnabled(bool enabled);\n    PhysicsMotionType GetMotionType() const;\n    bool SetMotionType(PhysicsMotionType motionType);\n    float GetMass() const;\n    bool SetMass(float mass);\n    float GetGravityFactor() const;\n    bool SetGravityFactor(float factor);\n    float GetLinearDamping() const;\n    bool SetLinearDamping(float damping);\n    float GetAngularDamping() const;\n    bool SetAngularDamping(float damping);\n    bool IsContinuous() const;\n    bool SetContinuous(bool continuous);\n    bool GetInterpolate() const;\n    bool SetInterpolate(bool enabled);\n    std::uint32_t GetConstraints() const;\n    bool SetConstraints(std::uint32_t constraints);\n    bool SetConstraints(PhysicsConstraint constraints);\n    bool IsPositionFrozen(PhysicsAxis axis) const;\n    bool SetPositionFrozen(PhysicsAxis axis,bool frozen);\n    bool IsRotationFrozen(PhysicsAxis axis) const;\n    bool SetRotationFrozen(PhysicsAxis axis,bool frozen);\n    virtual Vector3 GetLinearVelocity() const = 0;\n    virtual bool SetLinearVelocity(Vector3) = 0;\n    virtual Vector3 GetAngularVelocity() const = 0;\n    virtual bool SetAngularVelocity(Vector3) = 0;\n    virtual bool AddForce(Vector3) = 0;\n    virtual bool AddImpulse(Vector3) = 0;\n    virtual bool MoveKinematic(WorldPoint position,Quaternion rotation) = 0;\n    virtual bool Teleport(WorldPoint position,Quaternion rotation,bool clearVelocity=true) = 0;\n    virtual void WakeUp() = 0;\n    virtual bool IsSleeping() const = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "对象和组件由 Runtime 管理。移除、停用或销毁后重新查找，不跨生命周期持有指针。",
+      "usage": "取得刚体完整配置，适合先复制、同时调整多个字段，再由 SetSettings 一次校验。\n引用借自当前刚体，写配置会改变引用所见内容，移除组件后失效。需要稳定快照时请按值复制。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\ndecltype(auto) ReadSettings(const IRigidbodyComponent& body) {\n    return body.GetSettings();\n}"
+    }
+  }
+}

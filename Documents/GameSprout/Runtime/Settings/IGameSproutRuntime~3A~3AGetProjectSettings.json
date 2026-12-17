@@ -1,0 +1,35 @@
+{
+  "id": "runtime-1e40862c7164b90f910f",
+  "name": "IGameSproutRuntime::GetProjectSettings",
+  "description": "读取当前生效的层名称、标签与下一个 ID、碰撞矩阵和全屏抗锯齿模式。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::GetProjectSettings",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 638,
+          "condition": "",
+          "declaration": "virtual const RuntimeProjectSettings& GetProjectSettings() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const RuntimeProjectSettings&",
+              "description": "返回设置的只读引用，不复制或刷新配置。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属宿主线程调用。",
+      "lifetime": "Runtime 持有引用目标，若需跨配置替换保留旧值，请先复制。",
+      "usage": "在允许修改设置的安全点复制当前快照，仅修改目标项。先验证数据，再由当前世界检查是否可以应用。\n无失败返回。查询碰撞检测规则时注意射线使用独立的层掩码。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool SetQuality(IGameSproutRuntime& runtime, std::string& error) {\n    RuntimeProjectSettings settings = runtime.GetProjectSettings();\n    settings.AntiAliasing = AntiAliasingMode::SSAA2x;\n    if (!ValidateProjectSettings(settings, error)) return false;\n    return runtime.SetProjectSettings(settings, error);\n}"
+    }
+  }
+}

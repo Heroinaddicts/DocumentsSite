@@ -1,0 +1,42 @@
+{
+  "id": "runtime-ade9958266e9af493b8d",
+  "name": "CookedMeshCollisionData",
+  "description": "网格碰撞烘焙输出，分别持有物理后端的三角网格和凸形状字节。两种形状独立尝试生成，成功返回后仍须检查所需段是否为空。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::CookedMeshCollisionData",
+      "header": "RuntimeResourceApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeResourceApi.h",
+      "signatures": [
+        {
+          "line": 66,
+          "condition": "",
+          "declaration": "struct CookedMeshCollisionData {\n    std::vector<std::uint8_t> Triangle;\n    std::vector<std::uint8_t> Convex;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Triangle",
+          "type": "std::vector<std::uint8_t>",
+          "value": "",
+          "description": "三角网格碰撞的原生数据，供 convex 为 false 时读取。空段表示没有可用产物，运行时仍可从网格几何构建。"
+        },
+        {
+          "name": "Convex",
+          "type": "std::vector<std::uint8_t>",
+          "value": "",
+          "description": "凸形碰撞的原生数据，供 convex 为 true 时读取。烘焙不支持该形状时可为空，不能拿三角网格段代替。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Triangle。三角网格碰撞的原生数据，供 convex 为 false 时读取。空段表示没有可用产物，运行时仍可从网格几何构建。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeResourceApi.h\"\n#include <cstddef>\n\nusing namespace GameSproutRuntime;\n\nstd::size_t CountTriangle(const CookedMeshCollisionData& data) {\n    return data.Triangle.size();\n}"
+    }
+  }
+}

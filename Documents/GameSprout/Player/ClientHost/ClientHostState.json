@@ -1,0 +1,57 @@
+{
+  "id": "player-52713563edbd4178cd49",
+  "name": "ClientHostState",
+  "description": "项目报告的入场状态。连接建立后仍需持续通过 Tick 报告有效状态。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutHost::ClientHostState",
+      "header": "GameSproutHost/ClientHostApi.h",
+      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ClientHostApi.h",
+      "signatures": [
+        {
+          "line": 58,
+          "condition": "",
+          "declaration": "enum class ClientHostState : std::uint8_t { Connecting, Connected, Failed };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Connecting",
+          "type": "GameSproutHost::ClientHostState",
+          "value": "0",
+          "description": "项目仍在等待入场确认。此时 Player 已运行，编辑器尚不能将它计为已连接。"
+        },
+        {
+          "name": "Connected",
+          "type": "GameSproutHost::ClientHostState",
+          "value": "1",
+          "description": "目标游戏实例已接纳该玩家。须在项目协议完成确认后报告，单纯打开套接字不足以确认入场。"
+        },
+        {
+          "name": "Failed",
+          "type": "GameSproutHost::ClientHostState",
+          "value": "2",
+          "description": "终止性失败。项目提供可展示的错误码和消息，Player 结束会话并配对调用 Stop。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "已连接后退回 Connecting 或返回未知状态",
+          "effect": "Player 以 INVALID_CLIENT_STATUS 结束本次连接。"
+        },
+        {
+          "when": "报告 Failed",
+          "effect": "有效 Code 成为失败标识，格式无效时用 INVALID_CLIENT_STATUS。后续只做清理。"
+        }
+      ],
+      "threading": "宿主在 Runtime 所属线程串行调用，避开 Runtime 内部回调。项目应及时返回，不能让异常越过动态库边界。",
+      "lifetime": "枚举按值传递。Failed 为终态，宿主不再调用 Tick。",
+      "usage": "每次 Start、Tick 显式填写 State。目标实例接纳前报告 Connecting，接纳后保持 Connected。失联时报告 Failed，不能退回 Connecting。首次 Connected 时 Player 通知启动器。建立套接字或完成传输层握手后仍需等待游戏协议确认。",
+      "example": "#include <GameSproutHost/ClientHostApi.h>\n// 仅在尚未完成入场的阶段使用。\nvoid ReportHandshake(GameSproutHost::ClientHostStatus& out, bool accepted,\n                     std::string_view expected, std::string_view actual) noexcept {\n    using State = GameSproutHost::ClientHostState;\n    if (!accepted) {\n        out.State = State::Connecting;\n    } else if (actual == expected) {\n        out.State = State::Connected;\n    } else {\n        out.State = State::Failed;\n        out.Code = \"WRONG_INSTANCE\";\n        out.Message = \"Unexpected game instance\";\n    }\n}"
+    }
+  }
+}

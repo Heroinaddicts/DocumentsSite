@@ -1,0 +1,52 @@
+{
+  "id": "runtime-e65ce2c8c55bb989d228",
+  "name": "ISkinnedMeshRendererComponent::SetShadowCastingMode",
+  "description": "控制蒙皮网格是否投影以及是否仅参与阴影绘制。",
+  "order": 57,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ISkinnedMeshRendererComponent::SetShadowCastingMode",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 91,
+          "condition": "",
+          "declaration": "bool SetShadowCastingMode(ShadowCastingMode mode);",
+          "parameters": [
+            {
+              "name": "mode",
+              "type": "ShadowCastingMode",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入合法 ShadowCastingMode，作用到同一对象的 MeshRenderer。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "返回底层渲染器接受设置的结果，接收阴影开关独立。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "缺少渲染器或枚举无效",
+          "effect": "返回 false，不覆盖已有值。"
+        }
+      ],
+      "threading": "宿主线程修改配置，避开求值及通知派发，以免使当前动画批次失效。",
+      "lifetime": "组件由 Runtime 持有。对象移除、组件销毁或世界切换后须重新查询。",
+      "usage": "返回底层渲染器接受设置的结果，接收阴影开关独立。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetShadowCastingMode(\n        ISkinnedMeshRendererComponent& skinnedMeshRenderer,\n        ShadowCastingMode mode) {\n    return skinnedMeshRenderer.SetShadowCastingMode(mode);\n}"
+    }
+  }
+}

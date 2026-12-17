@@ -1,0 +1,52 @@
+{
+  "id": "runtime-674216df69369c9f3c03",
+  "name": "ILightComponent::SetLightType",
+  "description": "切换发光几何，保留现有射程、锥角及阴影配置。",
+  "order": 39,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ILightComponent::SetLightType",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 282,
+          "condition": "",
+          "declaration": "bool SetLightType(LightType type);",
+          "parameters": [
+            {
+              "name": "type",
+              "type": "LightType",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 Directional、Point 或 Spot，前者与聚光沿局部 +Z，点光源全向发射。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "整组设置通过校验返回 true，仅在实际变化时通知组件变更。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未知灯型或切至已开阴影且近平面不小于射程的聚光灯",
+          "effect": "拒绝。失败返回 false，保留此前整份灯光设置。"
+        }
+      ],
+      "threading": "由宿主线程修改活动期内的组件，不与渲染或场景销毁并发。",
+      "lifetime": "输入在调用时复制，结果随组件保存至下次修改或组件销毁。",
+      "usage": "整组设置通过校验返回 true，仅在实际变化时通知组件变更。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetLightType(ILightComponent& light, LightType type) {\n    return light.SetLightType(type);\n}"
+    }
+  }
+}

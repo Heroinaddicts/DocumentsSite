@@ -1,0 +1,60 @@
+{
+  "id": "runtime-10bf0a531df95be35fc8",
+  "name": "CoordinateConversion",
+  "description": "在共享原点的正交坐标约定间换基，使用 TryCreate 建立一致的转换参数。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::CoordinateConversion",
+      "header": "Math/CoordinateSystem.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/CoordinateSystem.h",
+      "signatures": [
+        {
+          "line": 55,
+          "condition": "",
+          "declaration": "struct CoordinateConversion {\n    Mat4 Matrix;\n    Mat4 InverseMatrix;\n    Mat3 Axes;\n    float UnitScale = 1.0f;\n    bool ReversesWinding = false;\n    static bool TryCreate(const CoordinateSystem& source, const CoordinateSystem& target, CoordinateConversion& output);\n    Vector3 ConvertPosition(Vector3 value) const;\n    Vector3 ConvertDirection(Vector3 value) const;\n    Vector3 ConvertNormal(Vector3 value) const;\n    float ConvertDistance(float value) const;\n    Ray ConvertRay(const Ray& value) const;\n    Plane ConvertPlane(const Plane& value) const;\n    Bounds ConvertBounds(const Bounds& value) const;\n    Mat4 ConvertTransform(const Mat4& value) const;\n    bool TryConvertRotation(const Quaternion& value, Quaternion& output) const;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Matrix",
+          "type": "Mat4",
+          "value": "",
+          "description": "从源约定到目标约定的坐标换基与尺度变换。"
+        },
+        {
+          "name": "InverseMatrix",
+          "type": "Mat4",
+          "value": "",
+          "description": "将目标坐标还原到源约定的逆变换。"
+        },
+        {
+          "name": "Axes",
+          "type": "Mat3",
+          "value": "",
+          "description": "不包含单位缩放的方向基，可转换正交基下的法线。"
+        },
+        {
+          "name": "UnitScale",
+          "type": "float",
+          "value": "1.0f",
+          "description": "把源长度换算到目标单位的正比例。"
+        },
+        {
+          "name": "ReversesWinding",
+          "type": "bool",
+          "value": "false",
+          "description": "换基是否反转三角形绕序，导入时据此处理面朝向。"
+        }
+      ],
+      "errors": [],
+      "threading": "独立数学值可在任意线程使用，不并发改写同一值。",
+      "lifetime": "由调用方按值保存，计算不依赖运行世界存活。",
+      "usage": "明确输入空间与目标空间，再生成换算。使用输出之前检查布尔结果。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/CoordinateSystem.h\"\n\nusing namespace GameSproutRuntime;\n\nbool ToRuntime(const CoordinateSystem& source, CoordinateConversion& change) {\n    return CoordinateConversion::TryCreate(source, RuntimeCoordinates, change);\n}"
+    }
+  }
+}

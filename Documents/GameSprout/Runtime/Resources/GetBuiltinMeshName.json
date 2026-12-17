@@ -1,0 +1,52 @@
+{
+  "id": "runtime-a15461e2a317b614afb2",
+  "name": "GetBuiltinMeshName",
+  "description": "把有效的内置网格引用还原为可显示的英文几何体名。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::GetBuiltinMeshName",
+      "header": "RuntimeBuiltinResources.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeBuiltinResources.h",
+      "signatures": [
+        {
+          "line": 25,
+          "condition": "",
+          "declaration": "inline const char* GetBuiltinMeshName(const ResourceReference& reference);",
+          "parameters": [
+            {
+              "name": "reference",
+              "type": "const ResourceReference &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，保留网格 GUID 和 1 至 6 的 LocalID。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "const char*",
+              "description": "返回 Cube、Sphere、Capsule、Cylinder、Plane 或 Quad 对应的字符串指针。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "GUID 不符、LocalID 为零或大于 6 ",
+          "effect": "返回 nullptr。"
+        }
+      ],
+      "threading": "纯查表，可在任意线程调用。",
+      "lifetime": "名称是静态字符串字面量，不能修改或释放，跨模块卸载保存时应复制。",
+      "usage": "返回 Cube、Sphere、Capsule、Cylinder、Plane 或 Quad 对应的字符串指针。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeBuiltinResources.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadBuiltinMeshName(const ResourceReference& reference) {\n    return GameSproutRuntime::GetBuiltinMeshName(reference);\n}"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "runtime-4c139b5bf33e5a7e831d",
+  "name": "ICanvasComponent::SetPixelsPerUnit",
+  "description": "为世界空间画布设定布局单位到米的比例，保留其余缩放参数。",
+  "order": 31,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ICanvasComponent::SetPixelsPerUnit",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 395,
+          "condition": "",
+          "declaration": "virtual bool SetPixelsPerUnit(float value) = 0;",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "布局单位/m",
+              "description": "输入每一米对应的布局单位数，必须是正的有限浮点数。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入每一米对应的布局单位数，必须是正的有限浮点数。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "有效值返回 true，发生变化时保存并通知组件变更。相同有效值也返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "零、负数、NaN 或无穷大",
+          "effect": "返回 false，旧值不变。屏幕空间不会用它换算像素。"
+        }
+      ],
+      "threading": "在所属 Runtime 的宿主线程调用，与组件变更、布局和销毁串行执行。",
+      "lifetime": "仅在组件有效时调用。组件保存参数值，不保留调用者的存储。",
+      "usage": "有效值返回 true，发生变化时保存并通知组件变更。相同有效值也返回 true。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetPixelsPerUnit(ICanvasComponent& canvas, float value) {\n    return canvas.SetPixelsPerUnit(value);\n}"
+    }
+  }
+}

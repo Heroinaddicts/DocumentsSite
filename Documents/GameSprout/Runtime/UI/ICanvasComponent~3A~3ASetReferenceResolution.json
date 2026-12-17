@@ -1,0 +1,58 @@
+{
+  "id": "runtime-1dbc5f1180482f8da078",
+  "name": "ICanvasComponent::SetReferenceResolution",
+  "description": "改变按屏幕尺寸缩放时的设计基准，不调整宿主视口分辨率。",
+  "order": 29,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ICanvasComponent::SetReferenceResolution",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 393,
+          "condition": "",
+          "declaration": "virtual bool SetReferenceResolution(Vector2 resolution) = 0;",
+          "parameters": [
+            {
+              "name": "resolution",
+              "type": "Vector2",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入参考分辨率，X 为设计宽度，Y 为设计高度，两者须有限且严格大于零。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入参考分辨率，X 为设计宽度，Y 为设计高度，两者须有限且严格大于零。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "有效返回 true，仅在分辨率实际变化时保存并通知组件变更。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "任一分量无效",
+          "effect": "返回 false，两轴均保留原值。"
+        }
+      ],
+      "threading": "在所属 Runtime 的宿主线程调用，与组件变更、布局和销毁串行执行。",
+      "lifetime": "仅在组件有效时调用。组件保存参数值，不保留调用者的存储。",
+      "usage": "有效返回 true，仅在分辨率实际变化时保存并通知组件变更。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetReferenceResolution(ICanvasComponent& canvas, Vector2 resolution) {\n    return canvas.SetReferenceResolution(resolution);\n}"
+    }
+  }
+}

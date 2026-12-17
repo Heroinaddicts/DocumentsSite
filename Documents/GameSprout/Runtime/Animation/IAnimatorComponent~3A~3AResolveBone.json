@@ -1,0 +1,63 @@
+{
+  "id": "runtime-eafa3096d8333296296c",
+  "name": "IAnimatorComponent::ResolveBone",
+  "description": "用骨架完整路径定位当前场景中的骨骼对象。",
+  "order": 45,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::ResolveBone",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 61,
+          "condition": "",
+          "declaration": "virtual bool ResolveBone(const std::string& path, std::uint64_t& objectID) const = 0;",
+          "parameters": [
+            {
+              "name": "path",
+              "type": "const std::string &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入区分大小写的完整绑定路径，不接受显示名替代。",
+              "constraints": []
+            },
+            {
+              "name": "objectID",
+              "type": "std::uint64_t &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出同场景的运行对象 ID，失败时清零。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "仅 Animator 和绑定对象都仍在同一活动场景时返回 true 并写入 ID。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "路径未绑定、节点已删或对象不在场景",
+          "effect": "返回 false。重新核对路径和绑定表。"
+        }
+      ],
+      "threading": "仅在所属 Runtime 宿主线程使用。禁止递归推进 Update 或从资源提供者回调重入。",
+      "lifetime": "仅由 Runtime 提供实例标识，不可跨世界复用。借用的组件须在删除前停止访问。",
+      "usage": "仅 Animator 和绑定对象都仍在同一活动场景时返回 true 并写入 ID。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n#include <string>\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool UseResolveBone(\n        const IAnimatorComponent& animator,\n        const std::string& path,\n        std::uint64_t& objectID) {\n    return animator.ResolveBone(path, objectID);\n}"
+    }
+  }
+}

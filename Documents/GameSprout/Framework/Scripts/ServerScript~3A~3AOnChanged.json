@@ -1,0 +1,60 @@
+{
+  "id": "fw-dfc982fae8d519d1",
+  "name": "ServerScript::OnChanged",
+  "description": "订阅已提交字段的旧值和新值。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ServerScript::OnChanged",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 583,
+          "condition": "",
+          "declaration": "template<auto Member, class F> [[nodiscard]] AttributeSubscription OnChanged(F callback);",
+          "parameters": [
+            {
+              "name": "callback",
+              "type": "F",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "对字段 Member 调用 void(V before, V after)。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "AttributeSubscription",
+              "description": "句柄析构或 Reset 时取消后续通知。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "在编辑、校验或通知期间注册",
+          "effect": "抛出 std::logic_error。请在空闲期注册。"
+        },
+        {
+          "when": "回调的返回值或参数类型不匹配",
+          "effect": "约束检查不通过，不能用隐式数值转换替代字段的确切类型。"
+        },
+        {
+          "when": "提交后的通知抛出异常",
+          "effect": "已提交的属性不会回滚。"
+        }
+      ],
+      "threading": "由 Runtime 在所属线程同步派发。不要从工作线程或另一个脚本的回调访问当前草稿。",
+      "lifetime": "订阅句柄归调用方，移动可转交注销权。句柄不延长属性存储的生命周期。",
+      "usage": "在派生构造函数中注册，将 watch 作为 AttributeSubscription 成员保存。注册时不触发，仅在对应字段变化后触发。通知阶段不能写入 State。",
+      "example": "watch = OnChanged<&Vitals::Health>([](float before, float after) {\n    if (before > 0 && after <= 0) { /* 通知角色倒地 */ }\n});"
+    }
+  }
+}

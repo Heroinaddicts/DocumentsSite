@@ -1,0 +1,29 @@
+{
+  "id": "runtime-787347ce0a4bb8f2353c",
+  "name": "IMeshRendererComponent",
+  "description": "配置网格材质槽、显示和投影行为，整表替换失败保留旧值。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::IMeshRendererComponent",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 425,
+          "condition": "",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE IMeshRendererComponent : public IComponent {\npublic:\n    virtual std::size_t GetMaterialCount() const = 0;\n    virtual ResourceReference GetMaterial(std::size_t slot) const = 0;\n    virtual bool SetMaterial(std::size_t slot, const ResourceReference& material) = 0;\n    virtual bool SetMaterials(const std::vector<ResourceReference>& materials) = 0;\n    virtual void SetVisible(bool visible) = 0;\n    virtual bool IsVisible() const = 0;\n    virtual ShadowCastingMode GetShadowCastingMode() const = 0;\n    virtual bool SetShadowCastingMode(ShadowCastingMode mode) = 0;\n    virtual bool GetReceiveShadows() const = 0;\n    virtual void SetReceiveShadows(bool enabled) = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "对象和组件由 Runtime 管理。移除、停用或销毁后重新查找，不跨生命周期持有指针。",
+      "usage": "确定当前材质引用表的长度及下一可追加槽号。\n组件由节点拥有，返回值为独立副本，组件移除后不可继续调用。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadMaterialCount(const IMeshRendererComponent& meshRenderer) {\n    return meshRenderer.GetMaterialCount();\n}"
+    }
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "id": "runtime-d7d5dbf456b1cb0cd66b",
+  "name": "ScriptValue",
+  "description": "脚本反射值载体，按 Kind 比较和访问有效成员。",
+  "order": 40,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::ScriptValue",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 37,
+          "condition": "",
+          "declaration": "struct ScriptValue {\n    ScriptValueKind Kind = ScriptValueKind::Number;\n    bool Boolean = false;\n    std::int64_t Integer = 0;\n    std::uint64_t Unsigned = 0;\n    double Number = 0;\n    std::string String;\n    GameSproutRuntime::Vector3 Vector;\n    GameSproutRuntime::WorldPoint Point;\n    GameSproutRuntime::Vector3d VectorD;\n    ResourceReference Resource;\n    ScriptObjectReference SceneObject;\n    ScriptComponentReference Component;\n    GameSproutRuntime::Vector2 Vector2;\n    GameSproutRuntime::Vector4 Vector4;\n    GameSproutRuntime::Quaternion Rotation;\n    GameSproutRuntime::Color Tint;\n    std::map<std::string, ScriptValue> Fields;\n    std::vector<ScriptValue> Elements;\n    std::vector<std::pair<ScriptValue, ScriptValue>> Entries;\n    bool operator==(const ScriptValue& value) const;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Kind",
+          "type": "ScriptValueKind",
+          "value": "ScriptValueKind::Number",
+          "description": "该值当前采用的标记类型。"
+        },
+        {
+          "name": "Boolean",
+          "type": "bool",
+          "value": "false",
+          "description": "真假状态的实际值。"
+        },
+        {
+          "name": "Integer",
+          "type": "std::int64_t",
+          "value": "0",
+          "description": "有符号整数载荷，保留 64 位精度。"
+        },
+        {
+          "name": "Unsigned",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "无符号整数载荷，适用于大整数或枚举。"
+        },
+        {
+          "name": "Number",
+          "type": "double",
+          "value": "0",
+          "description": "浮点数值的双精度存储。"
+        },
+        {
+          "name": "String",
+          "type": "std::string",
+          "value": "",
+          "description": "脚本字符串内容的独立副本。"
+        },
+        {
+          "name": "Vector",
+          "type": "GameSproutRuntime::Vector3",
+          "value": "",
+          "description": "普通单精度三维向量载荷。"
+        },
+        {
+          "name": "Point",
+          "type": "GameSproutRuntime::WorldPoint",
+          "value": "",
+          "description": "世界坐标的双精度点载荷，单位米。"
+        },
+        {
+          "name": "VectorD",
+          "type": "GameSproutRuntime::Vector3d",
+          "value": "",
+          "description": "双精度位移或方向载荷。"
+        },
+        {
+          "name": "Resource",
+          "type": "ResourceReference",
+          "value": "",
+          "description": "源资产与子产物组成的引用身份。"
+        },
+        {
+          "name": "SceneObject",
+          "type": "ScriptObjectReference",
+          "value": "",
+          "description": "需凭脚本所属场景解析的对象引用。"
+        },
+        {
+          "name": "Component",
+          "type": "ScriptComponentReference",
+          "value": "",
+          "description": "定位具体组件实例的引用描述。"
+        },
+        {
+          "name": "Vector2",
+          "type": "GameSproutRuntime::Vector2",
+          "value": "",
+          "description": "保存两个单精度分量的字段值。"
+        },
+        {
+          "name": "Vector4",
+          "type": "GameSproutRuntime::Vector4",
+          "value": "",
+          "description": "保存四个单精度分量的字段值。"
+        },
+        {
+          "name": "Rotation",
+          "type": "GameSproutRuntime::Quaternion",
+          "value": "",
+          "description": "四元数姿态字段。"
+        },
+        {
+          "name": "Tint",
+          "type": "GameSproutRuntime::Color",
+          "value": "",
+          "description": "脚本传入的 RGBA 颜色值。"
+        },
+        {
+          "name": "Fields",
+          "type": "std::map<std::string, ScriptValue>",
+          "value": "",
+          "description": "结构字段标识到嵌套值的映射。"
+        },
+        {
+          "name": "Elements",
+          "type": "std::vector<ScriptValue>",
+          "value": "",
+          "description": "数组或动态序列中的有序子值。"
+        },
+        {
+          "name": "Entries",
+          "type": "std::vector<std::pair<ScriptValue, ScriptValue>>",
+          "value": "",
+          "description": "字典逐项保存的键值对，键和值均带独立类型标签。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IScriptComponent::SetField 使用。编辑一个脚本字段。已有原生实例且类型已登记时同步写入实例，并保留对应作者值。\n组件保存值副本。运行期临时引用不可直接持久化，指向的对象不会因此延长寿命。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool TrySetField(\n        IScriptComponent& binding,\n        const std::string& name,\n        const ScriptValue& scriptValue,\n        std::string& error) {\n    return binding.SetField(name, scriptValue, error);\n}"
+    }
+  }
+}

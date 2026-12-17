@@ -1,0 +1,35 @@
+{
+  "id": "fw-e7f292804460c723",
+  "name": "ValidSchema",
+  "description": "编译期检查名称、类型、成员和字段 ID。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutFramework::ValidSchema",
+      "header": "GameSproutFramework/Schema.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Schema.h",
+      "signatures": [
+        {
+          "line": 106,
+          "condition": "",
+          "declaration": "template<class T> consteval bool ValidSchema();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "符合结构检查时为 true，否则为 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期计算与声明扫描不依赖运行世界。",
+      "lifetime": "把状态声明放在独立的 .state.h 中。在规则与表现脚本中包含生成的 GameLogic.attributes.h。",
+      "usage": "检查非空名称、非空字段表、成员指针所属类型、标量类型、可见性、字段 ID 一致性及唯一性。通过后还须提供使用方需要的读写视图。",
+      "example": "static_assert(ValidSchema<Vitals>());"
+    }
+  }
+}

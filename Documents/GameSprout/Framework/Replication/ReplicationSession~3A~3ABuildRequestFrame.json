@@ -1,0 +1,63 @@
+{
+  "id": "fw-c03277b5e38f609a",
+  "name": "ReplicationSession::BuildRequestFrame",
+  "description": "客户端生成一份业务请求帧。",
+  "order": 26,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::BuildRequestFrame",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 74,
+          "condition": "",
+          "declaration": "bool BuildRequestFrame(std::vector<std::uint8_t>& bytes, std::string& error);",
+          "parameters": [
+            {
+              "name": "bytes",
+              "type": "std::vector<std::uint8_t>&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收帧字节，调用时先清空。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败时接收具体原因。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，输出为空时无需发送。失败返回 false 并填写 error。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未启动客户端、会话终止或正在派发",
+          "effect": "返回 false，不发送输出。"
+        }
+      ],
+      "threading": "仅宿主在 Runtime 所属线程的模拟外安全点调用，依次处理完整帧。",
+      "lifetime": "每个世界持有一个会话，释放场景和游戏模块前 Reset。传输缓冲由宿主持有，返回后不保留输入跨度。",
+      "usage": "每次最多取出一笔已排队的请求或同票重试。宿主透传原始字节，不把帧内声明当作身份凭据。构建后按顺序可靠发送，无法入发送队列时结束连接，避免跳过帧。",
+      "example": "std::vector<std::uint8_t> bytes;\nif (!session.BuildRequestFrame(bytes, error)) return;\nif (!bytes.empty()) sendFrame(bytes);"
+    }
+  }
+}

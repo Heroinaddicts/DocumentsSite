@@ -1,0 +1,53 @@
+{
+  "id": "runtime-3d0ce73cefdfc34c2542",
+  "name": "InputActionControl::PenTip",
+  "description": "用笔尖接触作为数字动作的来源，区分落笔与悬停。",
+  "order": 36,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::InputActionControl::PenTip",
+      "header": "RuntimeInputActions.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputActions.h",
+      "signatures": [
+        {
+          "line": 44,
+          "condition": "",
+          "declaration": "static constexpr InputActionControl PenTip(InputDeviceId id = 0);",
+          "parameters": [
+            {
+              "name": "id",
+              "type": "InputDeviceId",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "",
+              "description": "输入笔设备会话 ID，0 或省略表示匹配任一笔。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "0",
+                  "description": "输入笔设备会话 ID，0 或省略表示匹配任一笔。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "InputActionControl",
+              "description": "返回 PenTip 控件描述。求值时读取笔尖按钮状态，不读取压力大小或侧键。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值构造，可在任意线程或常量求值中调用，无需连接设备。",
+      "lifetime": "返回的控件描述按值保存索引和设备条件，不占用设备。指定的设备 ID 只适用于当前输入会话。",
+      "usage": "返回 PenTip 控件描述。求值时读取笔尖按钮状态，不读取压力大小或侧键。\n不检查设备存在性。没有笔或仅有悬停且无笔尖按压事件时，动作不会因位置变化触发。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputActions.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UsePenTip() {\n    return InputActionControl::PenTip();\n}"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "runtime-f9bf5310c848ba6c59b0",
+  "name": "IAnimatorComponent::GetAvatar",
+  "description": "取得目标人形配置的资源标识，用于核对重定向和 IK 前提。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::GetAvatar",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "virtual ResourceReference GetAvatar() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "ResourceReference",
+              "description": "返回当前 Avatar 的 Guid 与 LocalID 副本。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "仅在所属 Runtime 宿主线程使用。禁止递归推进 Update 或从资源提供者回调重入。",
+      "lifetime": "返回值是独立副本，不随组件之后的修改而更新。",
+      "usage": "返回当前 Avatar 的 Guid 与 LocalID 副本。\n空引用表示未设目标人形。非空不证明已加载或匹配当前骨架。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadAvatar(const IAnimatorComponent& animator) {\n    return animator.GetAvatar();\n}"
+    }
+  }
+}

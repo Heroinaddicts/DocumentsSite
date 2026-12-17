@@ -1,0 +1,52 @@
+{
+  "id": "runtime-a9571d4b2f610066d5ad",
+  "name": "IGameObject::SetTag",
+  "description": "按名称查项目标签表并绑定到对象。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameObject::SetTag",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 169,
+          "condition": "",
+          "declaration": "virtual bool SetTag(const std::string& name) = 0;",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "const std::string &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "和项目中定义的标签名精确匹配的名称。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "返回是否成功绑定，不向项目添加标签。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未定义名称",
+          "effect": "返回 false 且不改变当前标签。"
+        }
+      ],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "限当前对象存活期间调用，返回的值可复制保存。",
+      "usage": "返回是否成功绑定，不向项目添加标签。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool TrySetTag(IGameObject& node, const std::string& name) {\n    return node.SetTag(name);\n}"
+    }
+  }
+}

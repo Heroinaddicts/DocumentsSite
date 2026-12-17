@@ -1,0 +1,47 @@
+{
+  "id": "runtime-d1745ee9ef881882ef34",
+  "name": "WeatherCloudLayer::operator==",
+  "description": "判断两份云层配置的覆盖率、密度、纹理频率、风向与风速是否一致。",
+  "order": 53,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::WeatherCloudLayer::operator==",
+      "header": "RuntimeWeatherApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeWeatherApi.h",
+      "signatures": [
+        {
+          "line": 16,
+          "condition": "",
+          "declaration": "bool operator==(const WeatherCloudLayer&) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const WeatherCloudLayer &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入另一份云层配置，与当前值逐项比较。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "所有比较项相同返回 true，任一不同返回 false，不改动云层配置。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值运算，输入在读取期间无并发写入即可跨线程使用。",
+      "lifetime": "仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "usage": "所有比较项相同返回 true，任一不同返回 false，不改动云层配置。\n按存入的角度比较，方向相差整圈也可能不相等。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeWeatherApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(const WeatherCloudLayer& weatherCloudLayer, const WeatherCloudLayer& weatherCloudLayer1) {\n    return weatherCloudLayer == weatherCloudLayer1;\n}"
+    }
+  }
+}

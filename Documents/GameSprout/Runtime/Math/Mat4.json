@@ -1,0 +1,36 @@
+{
+  "id": "runtime-94779578735ad39f60fc",
+  "name": "Mat4",
+  "description": "单精度四阶矩阵，列向量按模型、视图、投影顺序变换。",
+  "order": 27,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::Mat4",
+      "header": "Math/Mat4.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/Mat4.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "struct Mat4 {\n    float Data[16] = {1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1};\n    constexpr float& operator()(std::size_t row, std::size_t column);\n    constexpr float operator()(std::size_t row, std::size_t column) const;\n    constexpr Mat4 operator*(const Mat4& value) const;\n    constexpr Vector4 operator*(Vector4 value) const;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Data",
+          "type": "float[16]",
+          "value": "{1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1}",
+          "description": "按列连续的 16 个浮点数，先列后行计算存储偏移。"
+        }
+      ],
+      "errors": [],
+      "threading": "独立数学值可在任意线程使用，不并发改写同一值。",
+      "lifetime": "由调用方按值保存，计算不依赖运行世界存活。",
+      "usage": "下标按行、列传入，从 0 开始。写入重载只对非常量矩阵可用。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/Mat4.h\"\n\nusing namespace GameSproutRuntime;\n\ndouble FirstEntry(const Mat3& basis, Mat4& transform) {\n    transform(0, 0) = basis(0, 0);\n    Mat4d wide(transform);\n    return wide(0, 0);\n}"
+    }
+  }
+}

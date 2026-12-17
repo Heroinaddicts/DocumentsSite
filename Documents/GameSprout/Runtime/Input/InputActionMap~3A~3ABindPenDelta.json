@@ -1,0 +1,86 @@
+{
+  "id": "runtime-83060cb1576873b97773",
+  "name": "InputActionMap::BindPenDelta",
+  "description": "使用笔设备累计位移驱动二维动作，允许在笔尖未按下时跟踪悬停。",
+  "order": 48,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::InputActionMap::BindPenDelta",
+      "header": "RuntimeInputActions.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputActions.h",
+      "signatures": [
+        {
+          "line": 109,
+          "condition": "",
+          "declaration": "bool BindPenDelta(std::string_view name, InputDeviceId id = 0, InputActionBindingSettings settings = {});",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "std::string_view",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入已添加的 Vector2 动作名称，按完整字符串匹配。",
+              "constraints": []
+            },
+            {
+              "name": "id",
+              "type": "InputDeviceId",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "",
+              "description": "输入笔设备 ID，0 或省略时选取任一笔中累计位移幅度最大的来源。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "0",
+                  "description": "输入笔设备 ID，0 或省略时选取任一笔中累计位移幅度最大的来源。"
+                }
+              ]
+            },
+            {
+              "name": "settings",
+              "type": "InputActionBindingSettings",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "{}",
+              "nullable": null,
+              "unit": "",
+              "description": "输入绑定设置。DeadZone 为缩放前的有限非负幅度阈值，Scale 为有限倍数，负值反向，零跳过该绑定。默认阈值 0、倍数 1。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "DeadZone 为缩放前的有限非负幅度阈值，Scale 为有限倍数，负值反向，零跳过该绑定。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true。每帧从匹配笔的 Delta 读取逻辑像素位移，右下为正。需要落笔才响应时另判 Tip.Held。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "名称不存在、动作类型不匹配或绑定设置非法",
+          "effect": "返回 false，已有绑定保留。没有匹配设备时读到零向量。"
+        }
+      ],
+      "threading": "由动作表拥有者串行调用。脚本通常在宿主线程配置和求值，表内没有并发写入保护。",
+      "lifetime": "名称只在本次查找时借用，绑定信息由动作表按值保存，直到清除该动作的绑定或销毁动作表。",
+      "usage": "成功返回 true。每帧从匹配笔的 Delta 读取逻辑像素位移，右下为正。需要落笔才响应时另判 Tip.Held。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputActions.h\"\n#include <string>\n#include <string_view>\n\nusing namespace GameSproutRuntime;\n\nbool UseBindPenDelta(InputActionMap& actions, std::string_view name) {\n    return actions.BindPenDelta(name);\n}"
+    }
+  }
+}

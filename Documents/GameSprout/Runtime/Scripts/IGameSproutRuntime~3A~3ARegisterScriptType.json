@@ -1,0 +1,63 @@
+{
+  "id": "runtime-d9aee7df1a2b7f889c8d",
+  "name": "IGameSproutRuntime::RegisterScriptType",
+  "description": "向现有脚本目录原子增加一种脚本，不移除其他类型。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::RegisterScriptType",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 650,
+          "condition": "",
+          "declaration": "virtual bool RegisterScriptType(const ScriptTypeRegistration&, std::string& error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const ScriptTypeRegistration &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入带稳定类型 ID、名称、原生类型、工厂、销毁函数和字段桥接的登记信息。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出错误说明，失败时读取。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true 并将对应作者组件的字段与当前声明对齐。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "运行中、描述缺项、类型或字段重复、字段默认值非法",
+          "effect": "返回 false，旧目录保持不变。"
+        }
+      ],
+      "threading": "由宿主线程在游戏执行和模块停止、退出 Runtime 回调后发布。",
+      "lifetime": "Runtime 复制登记信息，工厂、字段回调及 C++ 类型信息所属的代码库在移除登记和释放实例前必须保持加载。",
+      "usage": "成功返回 true 并将对应作者组件的字段与当前声明对齐。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseRegisterScriptType(\n        IGameSproutRuntime& runtime,\n        const ScriptTypeRegistration& scriptTypeRegistration,\n        std::string& error) {\n    return runtime.RegisterScriptType(scriptTypeRegistration, error);\n}"
+    }
+  }
+}

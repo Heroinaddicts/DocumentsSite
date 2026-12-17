@@ -1,0 +1,69 @@
+{
+  "id": "runtime-19208a3d32c544080204",
+  "name": "IGameSproutRuntime::CaptureUIPointer",
+  "description": "在 Down 事件时为活动 UI 对象认领该指针，供后续拖动使用。",
+  "order": 41,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::CaptureUIPointer",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 844,
+          "condition": "",
+          "declaration": "virtual bool CaptureUIPointer(RuntimePointerId,std::uint64_t);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "RuntimePointerId",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入指针事件中的完整标识，须保持指针种类、设备和接触身份一致。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入指针事件中的完整标识，须保持指针种类、设备和接触身份一致。"
+                }
+              ]
+            },
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入绑定游戏视口中、属于屏幕 Canvas 的层级激活对象实例 ID。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功或同一有效所有者再次认领时返回 true。不会夺取其他有效对象的捕获。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未启用输入、失焦、对象不属于当前游戏 UI、被其他对象占用或首次认领缺少 Down ",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "宿主线程在本输入帧的 Down 记录清除前调用。",
+      "lifetime": "捕获只保存身份。Up 或 Cancel 时应主动释放，帧尾清理已结束和失效捕获，失焦也会取消。",
+      "usage": "成功或同一有效所有者再次认领时返回 true。不会夺取其他有效对象的捕获。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool UseCaptureUIPointer(\n        IGameSproutRuntime& runtime,\n        RuntimePointerId runtimePointerId,\n        std::uint64_t id) {\n    return runtime.CaptureUIPointer(runtimePointerId, id);\n}"
+    }
+  }
+}

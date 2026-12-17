@@ -1,0 +1,35 @@
+{
+  "id": "runtime-82e34acfbc4861c55ec4",
+  "name": "StateSync::Sequence32::Clear",
+  "description": "清除当前输入流的序号记录，供新会话或重新编号的输入流使用。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::StateSync::Sequence32::Clear",
+      "header": "RuntimeStateSync.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeStateSync.h",
+      "signatures": [
+        {
+          "line": 26,
+          "condition": "",
+          "declaration": "void Clear() noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。下一次 Accept 接受任意起始序号，包括 0。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在输入流所属线程调用，与同一实例的 Accept 串行执行。",
+      "lifetime": "实例可立即复用，其他输入流的记录不受影响。",
+      "usage": "为每条独立的序号流保存一个比较器。示例验证 32 位自然回绕以及拒绝重复号。\n可重复调用，无失败分支。调用方须排除旧会话的迟到消息，避免它们被当作新流的首条消息。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeStateSync.h\"\n\nusing namespace GameSproutRuntime;\n\nbool CheckWrap() {\n    StateSync::Sequence32 order;\n    if (!order.Accept(0xffffffffu) || !order.Accept(0u)) return false;\n    bool duplicate = !order.Accept(0u);\n    order.Clear();\n    return duplicate;\n}"
+    }
+  }
+}

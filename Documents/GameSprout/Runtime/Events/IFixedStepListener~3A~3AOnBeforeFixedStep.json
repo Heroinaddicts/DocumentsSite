@@ -1,0 +1,47 @@
+{
+  "id": "runtime-aec44e57761d32c738d9",
+  "name": "IFixedStepListener::OnBeforeFixedStep",
+  "description": "在每个固定步的游戏模块和组件 FixedUpdate 之前接收通知，适合按步提交输入。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IFixedStepListener::OnBeforeFixedStep",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 586,
+          "condition": "",
+          "declaration": "virtual void OnBeforeFixedStep(const FixedStepEvent& event) = 0;",
+          "parameters": [
+            {
+              "name": "event",
+              "type": "const FixedStepEvent &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入本步的只读通知。Step 和 DeltaSeconds 已确定，Success 此时固定为 false。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。AdvanceFrame 在 EarlyUpdate 后逐步通知，显式 FixedUpdate 也通知。Update 或零步帧不触发此回调。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "Runtime 所属线程同步回调。IsExecuting() 为真，不能重入推进。",
+      "lifetime": "事件引用仅本次调用有效。此时注销自己会跳过本步的 OnAfterFixedStep。",
+      "usage": "在已启动会话的宿主安全点订阅。示例显式推进一个固定步，只记录 Success 为真的完成事件，退出作用域前解除订阅。\n监听者抛出异常或未配平构建范围时，Runtime 将本步标为失败，仍会继续通知其他监听者并执行后续模拟。可通过场景事件 OperationFailed 查看 GameSproutRuntime.FixedStep 诊断。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nstruct Steps : IFixedStepListener {\n    std::uint64_t started = 0, completed = 0;\n    void OnBeforeFixedStep(const FixedStepEvent& e) override { started = e.Step; }\n    void OnAfterFixedStep(const FixedStepEvent& e) override {\n        if (e.Success) completed = e.Step;\n    }\n};\nvoid InspectOneStep(IGameSproutRuntime& runtime) {\n    auto* events = dynamic_cast<IFixedStepRuntime*>(&runtime);\n    Steps steps;\n    if (!events || !events->RegisterFixedStepListener(&steps)) return;\n    runtime.FixedUpdate(1.0f / 60.0f);\n    events->UnregisterFixedStepListener(&steps);\n}"
+    }
+  }
+}

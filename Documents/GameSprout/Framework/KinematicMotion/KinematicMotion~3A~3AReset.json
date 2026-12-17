@@ -1,0 +1,35 @@
+{
+  "id": "fw-db94f85ea3077e14",
+  "name": "KinematicMotion::Reset",
+  "description": "清空待处理命令、刚体绑定和流标记。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::KinematicMotion::Reset",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 109,
+          "condition": "",
+          "declaration": "void Reset();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "不返回结果。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由 Runtime 在所属线程执行，运动学刚体在 FixedUpdate 中推进。",
+      "lifetime": "每个物体、每个世界各持有一份运动器。解绑或回收时重置，不持有跨回调的刚体指针。",
+      "usage": "更换角色或回收运动器时调用。已写入的属性和刚体位置不会随之改变。",
+      "example": "motion.Reset();"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "runtime-056a4472e47cdfcee055",
+  "name": "IWeatherRuntime::SubscribeLightning",
+  "description": "订阅后续实际启动的闪电通知，包括通过环境事件发起的闪电。",
+  "order": 76,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IWeatherRuntime::SubscribeLightning",
+      "header": "RuntimeWeatherApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeWeatherApi.h",
+      "signatures": [
+        {
+          "line": 135,
+          "condition": "",
+          "declaration": "virtual std::uint64_t SubscribeLightning(LightningCallback) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "LightningCallback",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入可调用对象，接收场景、Runtime 内唯一序号和闪电参数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "description": "返回非零订阅令牌，通知在后续事件边界派发，不重放注册前的闪电。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "空回调、Runtime 正在关闭或令牌耗尽",
+          "effect": "返回 0。注销后不再接收后续派发。"
+        }
+      ],
+      "threading": "宿主线程注册，Runtime 在事件边界回调，可在回调中注销自身，不能重入渲染。",
+      "lifetime": "Runtime 保存回调至注销或销毁。场景和事件只在回调期间借用，卸载回调代码前先注销。",
+      "usage": "保留订阅号，在监听对象释放前调用 UnsubscribeLightning。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeWeatherApi.h\"\n#include <utility>\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nstd::uint64_t Observe(IWeatherRuntime& weather, IWeatherRuntime::LightningCallback fn) {\n    return weather.SubscribeLightning(std::move(fn));\n}"
+    }
+  }
+}

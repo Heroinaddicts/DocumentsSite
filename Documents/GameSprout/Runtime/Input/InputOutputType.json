@@ -1,0 +1,90 @@
+{
+  "id": "runtime-e028fc585f8aee907536",
+  "name": "InputOutputType",
+  "description": "Runtime 请求宿主执行的反馈操作。",
+  "order": 99,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::InputOutputType",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 203,
+          "condition": "",
+          "declaration": "enum class InputOutputType : std::uint8_t {\n    SetCursorMode,\n    WarpCursor,\n    StartTextInput,\n    StopTextInput,\n    SetTextInputArea,\n    Rumble,\n    RumbleTriggers,\n    SetLed,\n    EnableSensor,\n    Reset\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "SetCursorMode",
+          "type": "",
+          "value": "0",
+          "description": "更改光标显示或锁定策略。"
+        },
+        {
+          "name": "WarpCursor",
+          "type": "",
+          "value": "1",
+          "description": "移动鼠标光标到目标坐标。"
+        },
+        {
+          "name": "StartTextInput",
+          "type": "",
+          "value": "2",
+          "description": "启动平台文本输入。"
+        },
+        {
+          "name": "StopTextInput",
+          "type": "",
+          "value": "3",
+          "description": "结束平台文本输入。"
+        },
+        {
+          "name": "SetTextInputArea",
+          "type": "",
+          "value": "4",
+          "description": "通知输入法候选区域与插入点。"
+        },
+        {
+          "name": "Rumble",
+          "type": "",
+          "value": "5",
+          "description": "请求普通机身震动。"
+        },
+        {
+          "name": "RumbleTriggers",
+          "type": "",
+          "value": "6",
+          "description": "请求左右扳机震动。"
+        },
+        {
+          "name": "SetLed",
+          "type": "",
+          "value": "7",
+          "description": "调整手柄彩色指示灯。"
+        },
+        {
+          "name": "EnableSensor",
+          "type": "",
+          "value": "8",
+          "description": "启用或停用传感器采样。"
+        },
+        {
+          "name": "Reset",
+          "type": "",
+          "value": "9",
+          "description": "请求宿主复位输入输出状态。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 WarpCursor 枚举值的精确相等。移动鼠标光标到目标坐标。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsWarpCursor(InputOutputType value) {\n    return value == InputOutputType::WarpCursor;\n}"
+    }
+  }
+}

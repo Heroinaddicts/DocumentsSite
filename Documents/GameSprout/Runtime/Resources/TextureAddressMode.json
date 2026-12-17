@@ -1,0 +1,48 @@
+{
+  "id": "runtime-e384fa69562a4deb9b1c",
+  "name": "TextureAddressMode",
+  "description": "规定纹理坐标超出单位区间时映射到哪一处纹素，U 和 V 可分别配置。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::TextureAddressMode",
+      "header": "RuntimeResourceApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeResourceApi.h",
+      "signatures": [
+        {
+          "line": 71,
+          "condition": "",
+          "declaration": "enum class TextureAddressMode : std::uint8_t {\n    Repeat,\n    ClampToEdge,\n    MirroredRepeat\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Repeat",
+          "type": "",
+          "value": "0",
+          "description": "按单位区间周期重复纹理，适用于平铺地面等超出原始 UV 范围的表面。"
+        },
+        {
+          "name": "ClampToEdge",
+          "type": "",
+          "value": "1",
+          "description": "将越界坐标限制到最近边缘，向外延续边缘纹素，适用于不希望重复的图像。"
+        },
+        {
+          "name": "MirroredRepeat",
+          "type": "",
+          "value": "2",
+          "description": "相邻平铺区间交替翻转方向，使重复图像在边界处呈镜像连接。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 ClampToEdge 枚举值的精确相等。将越界坐标限制到最近边缘，向外延续边缘纹素，适用于不希望重复的图像。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeResourceApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsClampToEdge(TextureAddressMode value) {\n    return value == TextureAddressMode::ClampToEdge;\n}"
+    }
+  }
+}

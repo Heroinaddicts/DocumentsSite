@@ -1,0 +1,35 @@
+{
+  "id": "runtime-6f4565c89ee0cf5c3374",
+  "name": "IScriptComponent::GetScriptSource",
+  "description": "读取脚本挂载保存的来源身份，供定位登记脚本的项目资源。",
+  "order": 61,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IScriptComponent::GetScriptSource",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 174,
+          "condition": "",
+          "declaration": "virtual ResourceReference GetScriptSource() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "ResourceReference",
+              "description": "返回 ResourceReference 值，包含来源 Guid 和 LocalID，不加载库文件。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程调用，避免与场景销毁或脚本热重载并发。",
+      "lifetime": "由 Runtime 持有脚本组件。销毁节点或移除组件后不得继续使用组件指针，返回值可复制保存。",
+      "usage": "返回 ResourceReference 值，包含来源 Guid 和 LocalID，不加载库文件。\n来源可能为空或尚未解析。需另查类型是否可用，不以引用代替注册信息。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadScriptSource(const IScriptComponent& binding) {\n    return binding.GetScriptSource();\n}"
+    }
+  }
+}

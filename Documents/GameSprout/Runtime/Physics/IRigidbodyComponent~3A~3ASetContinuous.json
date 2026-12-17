@@ -1,0 +1,52 @@
+{
+  "id": "runtime-059db69041c5300da6aa",
+  "name": "IRigidbodyComponent::SetContinuous",
+  "description": "为快速平移的刚体选择连续碰撞检测，减少一步跨过薄障碍的风险。",
+  "order": 30,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRigidbodyComponent::SetContinuous",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 54,
+          "condition": "",
+          "declaration": "bool SetContinuous(bool continuous);",
+          "parameters": [
+            {
+              "name": "continuous",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 continuous。true 选择 LinearCast，false 选择离散检测 Discrete。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "整组配置合法返回 true，实际切换时通知组件变更，同步后采用指定运动质量。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "开关没有非法布尔值，整组校验被拒",
+          "effect": "返回 false 且不改变原值。开关不会绕过碰撞层过滤，也不保证任意速度和形状都产生接触。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程修改组件。变更通知由 Runtime 调度，不在回调中递归推进物理。",
+      "lifetime": "组件保存配置值，不保留实参地址。组件由 Runtime 持有，移除后须重新查找。",
+      "usage": "整组配置合法返回 true，实际切换时通知组件变更，同步后采用指定运动质量。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetContinuous(IRigidbodyComponent& body, bool continuous) {\n    return body.SetContinuous(continuous);\n}"
+    }
+  }
+}

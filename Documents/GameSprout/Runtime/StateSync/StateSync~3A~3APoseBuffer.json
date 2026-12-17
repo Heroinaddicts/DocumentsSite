@@ -1,0 +1,29 @@
+{
+  "id": "runtime-ad815c2e4a7071e4d31e",
+  "name": "StateSync::PoseBuffer",
+  "description": "保存同一对象同一代次的有序姿态。Capacity 默认为 32，至少 2。使用定长环形存储，采样超界时钳制到最近的端点。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::StateSync::PoseBuffer",
+      "header": "RuntimeStateSync.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeStateSync.h",
+      "signatures": [
+        {
+          "line": 40,
+          "condition": "",
+          "declaration": "template<std::size_t Capacity = 32>\nclass PoseBuffer {\npublic:\n    std::size_t Size() const noexcept;\n    std::uint64_t LatestTick() const noexcept;\n    void Clear() noexcept;\n    bool Push(std::uint64_t tick, WorldPoint position, Quaternion rotation) noexcept;\n    bool Sample(double targetTick, Pose& result) const noexcept;\n    bool SampleAt(std::uint64_t tick, double fraction, Pose& result) const noexcept;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由持有实例的线程使用，不能同时读写同一实例。",
+      "lifetime": "状态由持有者管理，跨帧保留同一实例以复用数据，释放时不再使用内部借用地址。",
+      "usage": "示例在第 10 步和第 11 步中点得到 X = 100000.5 米。超出浮点数能精确表示的整数范围时用 SampleAt。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeStateSync.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Midpoint(StateSync::Pose& middle) {\n    StateSync::PoseBuffer<8> history;\n    if (!history.Push(10, {100000.0, 0, 0}, Quaternion{}) ||\n        !history.Push(11, {100001.0, 0, 0}, Quaternion{})) return false;\n    if (history.Size() != 2 || history.LatestTick() != 11) return false;\n    StateSync::Pose check;\n    if (!history.Sample(10.5, check) || !history.SampleAt(10, 0.5, middle)) return false;\n    history.Clear();\n    return middle.Position == check.Position;\n}"
+    }
+  }
+}

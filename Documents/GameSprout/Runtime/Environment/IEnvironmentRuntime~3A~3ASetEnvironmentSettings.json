@@ -1,0 +1,75 @@
+{
+  "id": "runtime-ea22c3c24019834b2c36",
+  "name": "IEnvironmentRuntime::SetEnvironmentSettings",
+  "description": "整组替换环境编排并重建层与曲线的混合顺序。",
+  "order": 44,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IEnvironmentRuntime::SetEnvironmentSettings",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 159,
+          "condition": "",
+          "declaration": "virtual bool SetEnvironmentSettings(IScene&,const EnvironmentSettings&)=0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "IScene &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入本 Runtime 中仍挂接的场景根，调用期间须有效。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入本 Runtime 中仍挂接的场景根，调用期间须有效。"
+                }
+              ]
+            },
+            {
+              "name": "",
+              "type": "const EnvironmentSettings &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入配置。层和曲线共用唯一标识，权重在 [0,1]。区域半尺寸、混合距离为非负米数。曲线至少一个同类型关键帧，秒数有限、非负且严格递增。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "区域半尺寸、混合距离为非负米数。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，实际变化时保存配置、刷新画面并记录 EnvironmentSettingsChanged。相同配置不重复通知，不重置环境时钟。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "无效场景、重复标识或层内重复覆盖、目标实例不存在、已知字段类型不匹配或参数非法",
+          "effect": "返回 false，保留旧值。可先存入尚未注册的类型或字段。"
+        }
+      ],
+      "threading": "由 Runtime 所属宿主线程调用，和场景时钟、注册表及事件派发串行。",
+      "lifetime": "配置复制到场景，传入对象可在调用后释放。运行状态随场景销毁。",
+      "usage": "成功返回 true，实际变化时保存配置、刷新画面并记录 EnvironmentSettingsChanged。相同配置不重复通知，不重置环境时钟。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetEnvironmentSettings(\n        IEnvironmentRuntime& environment,\n        IScene& scene,\n        const EnvironmentSettings& environmentSettings) {\n    return environment.SetEnvironmentSettings(scene, environmentSettings);\n}"
+    }
+  }
+}

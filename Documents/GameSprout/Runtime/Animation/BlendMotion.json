@@ -1,0 +1,48 @@
+{
+  "id": "runtime-d259d1688270adfd3ea1",
+  "name": "BlendMotion",
+  "description": "一维动作混合中的一个采样点。",
+  "order": 77,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::BlendMotion",
+      "header": "RuntimeAnimationData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationData.h",
+      "signatures": [
+        {
+          "line": 69,
+          "condition": "",
+          "declaration": "struct BlendMotion {\n    ResourceReference Clip;\n    float Threshold = 0;\n    float Speed = 1;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Clip",
+          "type": "ResourceReference",
+          "value": "",
+          "description": "此采样点对应的片段。"
+        },
+        {
+          "name": "Threshold",
+          "type": "float",
+          "value": "0",
+          "description": "混合轴上的参数位置，应按递增顺序排列。"
+        },
+        {
+          "name": "Speed",
+          "type": "float",
+          "value": "1",
+          "description": "单个动作的播放倍率。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Clip。此采样点对应的片段。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationData.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadClip(const BlendMotion& data) {\n    return data.Clip;\n}"
+    }
+  }
+}

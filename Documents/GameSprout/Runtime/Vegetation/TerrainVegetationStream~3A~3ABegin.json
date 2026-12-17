@@ -1,0 +1,35 @@
+{
+  "id": "runtime-fee50c2866a22c7dbf7f",
+  "name": "TerrainVegetationStream::Begin",
+  "description": "开始一次视口植被提取，将上轮所有缓存条目标记为尚未访问。",
+  "order": 23,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::TerrainVegetationStream::Begin",
+      "header": "RuntimeVegetationStream.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeVegetationStream.h",
+      "signatures": [
+        {
+          "line": 55,
+          "condition": "",
+          "declaration": "void Begin();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值，保留已加载数据。随后为本轮宿主调用 Resolve，最后调用 End。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由当前视口在主线程串行使用，不能与同一缓存的提取或清理并发。",
+      "lifetime": "缓存属于该视口的 TerrainVegetationStream，清理和下一轮提取可能使旧数据指针失效。",
+      "usage": "无返回值，保留已加载数据。随后为本轮宿主调用 Resolve，最后调用 End。\n不会自动清空或补访问标记。中途再次 Begin 会使此前处理过的条目也被视为未访问。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeVegetationStream.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseBegin(TerrainVegetationStream& stream) {\n    stream.Begin();\n}"
+    }
+  }
+}

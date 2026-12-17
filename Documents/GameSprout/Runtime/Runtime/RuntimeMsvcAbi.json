@@ -1,0 +1,29 @@
+{
+  "id": "runtime-9c5d1db2f99fbe9ac6c3",
+  "name": "RuntimeMsvcAbi",
+  "description": "MSVC 动态链接配置的 ABI 标记。高位记录 Runtime 版本，低位编码迭代器调试级别、动态 CRT 与调试选项。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "GameSproutRuntime::RuntimeMsvcAbi",
+      "header": "GameSproutRuntimeExport.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeExport.h",
+      "signatures": [
+        {
+          "line": 61,
+          "condition": "defined(_WIN32) && defined(_MSC_VER) && !defined(GAMESPROUT_RUNTIME_STATIC_LINK)",
+          "declaration": "constexpr unsigned RuntimeMsvcAbi = (RuntimeABIVersion << 16) | _ITERATOR_DEBUG_LEVEL\n#if defined(_DLL)\n| 0x100u\n#endif\n#if defined(_DEBUG)\n| 0x200u\n#endif\n;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期常量，读取不需要 Runtime 会话。",
+      "lifetime": "常量随相应定义所在程序或库生效。",
+      "usage": "MSVC 动态链接配置的 ABI 标记。高位记录 Runtime 版本，低位编码迭代器调试级别、动态 CRT 与调试选项。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"GameSproutRuntimeExport.h\"\n\nusing namespace GameSproutRuntime;\n\n#if defined(_WIN32) && defined(_MSC_VER) && !defined(GAMESPROUT_RUNTIME_STATIC_LINK)\nbool SameBuild() {\n    return RuntimeMsvcAbi == GetGameSproutRuntimeMsvcAbi();\n}\n#endif"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": "runtime-87bd3fe58a690f11c913",
+  "name": "IGameSproutRuntime::ReplaceScriptTypes",
+  "description": "批量替换指定脚本登记和作者字段定义，游戏模块目录不变。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::ReplaceScriptTypes",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 653,
+          "condition": "",
+          "declaration": "virtual bool ReplaceScriptTypes(const std::vector<std::string>& removeTypes, const std::vector<ScriptTypeRegistration>& addTypes, std::string& error);",
+          "parameters": [
+            {
+              "name": "removeTypes",
+              "type": "const std::vector<std::string> &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入本次移除的已注册脚本类型 ID，不可重复。",
+              "constraints": []
+            },
+            {
+              "name": "addTypes",
+              "type": "const std::vector<ScriptTypeRegistration> &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入待注册的完整脚本描述列表，类型 ID 与原生类型须唯一，字段须有有效默认值及读写、校验回调。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入待注册的完整脚本描述列表，类型 ID 与原生类型须唯一，字段须有有效默认值及读写、校验回调。"
+                }
+              ]
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出错误说明，失败时读取。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true。先移除再添加，同一 ID 可在本次替换。保留匹配字段值，缺失类型保留作者数据。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未停止执行、移除未知项、原生类型重复、字段或描述无效",
+          "effect": "返回 false，校验失败不发布。"
+        }
+      ],
+      "threading": "由宿主线程在游戏执行和模块停止、退出 Runtime 回调后发布。",
+      "lifetime": "Runtime 复制登记信息，工厂、字段回调及 C++ 类型信息所属的代码库在移除登记和释放实例前必须保持加载。",
+      "usage": "成功返回 true。先移除再添加，同一 ID 可在本次替换。保留匹配字段值，缺失类型保留作者数据。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n#include <vector>\n\nusing namespace GameSproutRuntime;\n\nbool UseReplaceScriptTypes(\n        IGameSproutRuntime& runtime,\n        const std::vector<std::string>& removeTypes,\n        const std::vector<ScriptTypeRegistration>& addTypes,\n        std::string& error) {\n    return runtime.ReplaceScriptTypes(removeTypes, addTypes, error);\n}"
+    }
+  }
+}

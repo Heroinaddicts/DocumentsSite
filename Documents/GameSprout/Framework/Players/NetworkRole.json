@@ -1,0 +1,66 @@
+{
+  "id": "fw-872cdbbeea490cac",
+  "name": "NetworkRole",
+  "description": "区分目标在当前运行世界中的身份。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutFramework::NetworkRole",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 28,
+          "condition": "",
+          "declaration": "enum class NetworkRole { Invalid, Pending, Local, Authority, AutonomousProxy, SimulatedProxy };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Invalid",
+          "type": "NetworkRole",
+          "value": "",
+          "description": "目标不存在、不是普通场景节点或视图已失效。"
+        },
+        {
+          "name": "Pending",
+          "type": "NetworkRole",
+          "value": "",
+          "description": "尚未绑定、尚未挂接或正在切换结构。"
+        },
+        {
+          "name": "Local",
+          "type": "NetworkRole",
+          "value": "",
+          "description": "单机对象或联机世界显式声明的本地对象。"
+        },
+        {
+          "name": "Authority",
+          "type": "NetworkRole",
+          "value": "",
+          "description": "服务器上的复制对象或已授控的模拟体。"
+        },
+        {
+          "name": "AutonomousProxy",
+          "type": "NetworkRole",
+          "value": "",
+          "description": "当前连接控制的角色副本或表现根。"
+        },
+        {
+          "name": "SimulatedProxy",
+          "type": "NetworkRole",
+          "value": "",
+          "description": "其他玩家的表现，或未确认本机控制的副本。"
+        }
+      ],
+      "errors": [],
+      "threading": "可对本地值进行比较。",
+      "lifetime": "枚举按值传递，不持有任何对象。",
+      "usage": "脚本执行域决定哪段代码能运行。每次操作仍按具体对象的角色路由，不能通过修改快照获得权限。",
+      "example": "const auto id = Players().Identity(Self());\nif (id.Role == NetworkRole::Pending) return;"
+    }
+  }
+}

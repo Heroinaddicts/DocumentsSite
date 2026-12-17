@@ -1,0 +1,40 @@
+{
+  "id": "runtime-5dd471cf9076e38915dd",
+  "name": "ITransformComponent::GetLocalPosition",
+  "description": "读取相对于直接父级的局部位移。",
+  "order": 74,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ITransformComponent::GetLocalPosition",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 323,
+          "condition": "",
+          "declaration": "virtual Vector3d GetLocalPosition() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector3d",
+              "description": "返回双精度 Vector3d，三个分量的单位均为米。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "父级存在旋转或缩放",
+          "effect": "不能直接相加求世界位置，应取世界矩阵。"
+        }
+      ],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "Transform 归对象所有，读出的变换是当次快照，后续求值不会更新副本。",
+      "usage": "返回双精度 Vector3d，三个分量的单位均为米。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadLocalPosition(const ITransformComponent& transform) {\n    return transform.GetLocalPosition();\n}"
+    }
+  }
+}

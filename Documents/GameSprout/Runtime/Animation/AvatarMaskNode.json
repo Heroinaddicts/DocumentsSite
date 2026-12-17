@@ -1,0 +1,42 @@
+{
+  "id": "runtime-d59ab0d0e5d9ad45b3f4",
+  "name": "AvatarMaskNode",
+  "description": "为指定骨架路径设置局部遮罩覆盖。",
+  "order": 81,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::AvatarMaskNode",
+      "header": "RuntimeAnimationData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationData.h",
+      "signatures": [
+        {
+          "line": 90,
+          "condition": "",
+          "declaration": "struct AvatarMaskNode {\n    std::string Path;\n    float Weight = 1;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Path",
+          "type": "std::string",
+          "value": "",
+          "description": "需要修改权重的完整节点路径。"
+        },
+        {
+          "name": "Weight",
+          "type": "float",
+          "value": "1",
+          "description": "该节点使用的作用强度。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Path。需要修改权重的完整节点路径。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationData.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadPath(const AvatarMaskNode& data) {\n    return data.Path;\n}"
+    }
+  }
+}

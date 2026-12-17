@@ -1,0 +1,29 @@
+{
+  "id": "runtime-ae649bc28b6100e41416",
+  "name": "SceneDocumentVersion",
+  "description": "运行时接受的场景与预制体节点文档版本，用于识别坐标约定。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "GameSproutRuntime::SceneDocumentVersion",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 33,
+          "condition": "",
+          "declaration": "inline constexpr std::uint32_t SceneDocumentVersion = 2;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期常量，读取不需要 Runtime 会话。",
+      "lifetime": "常量随相应定义所在程序或库生效。",
+      "usage": "运行时接受的场景与预制体节点文档版本，用于识别坐标约定。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool CurrentSceneVersion(unsigned version) { return version == SceneDocumentVersion; }"
+    }
+  }
+}

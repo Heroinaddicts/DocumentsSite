@@ -1,0 +1,66 @@
+{
+  "id": "runtime-50e04af70e9d1aa68556",
+  "name": "InputMouseButton",
+  "description": "鼠标离散按钮索引。",
+  "order": 56,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::InputMouseButton",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 26,
+          "condition": "",
+          "declaration": "enum class InputMouseButton : std::uint8_t {\n    Left,\n    Right,\n    Middle,\n    X1,\n    X2,\n    Count\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Left",
+          "type": "",
+          "value": "0",
+          "description": "鼠标左键，也是 UI 主鼠标指针来源。"
+        },
+        {
+          "name": "Right",
+          "type": "",
+          "value": "1",
+          "description": "鼠标右键。"
+        },
+        {
+          "name": "Middle",
+          "type": "",
+          "value": "2",
+          "description": "鼠标中键，通常是滚轮按下。"
+        },
+        {
+          "name": "X1",
+          "type": "",
+          "value": "3",
+          "description": "第一扩展侧键。"
+        },
+        {
+          "name": "X2",
+          "type": "",
+          "value": "4",
+          "description": "第二扩展侧键。"
+        },
+        {
+          "name": "Count",
+          "type": "",
+          "value": "5",
+          "description": "鼠标按键数组大小，不能作为按键输入。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Right 枚举值的精确相等。鼠标右键。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsRight(InputMouseButton value) {\n    return value == InputMouseButton::Right;\n}"
+    }
+  }
+}

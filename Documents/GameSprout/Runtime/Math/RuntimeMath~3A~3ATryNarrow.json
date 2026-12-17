@@ -1,0 +1,143 @@
+{
+  "id": "runtime-99fb26967637c31bab72",
+  "name": "RuntimeMath::TryNarrow",
+  "description": "在缩小精度前检查双精度标量的有限性与 float 范围。\n把双精度三维位移整体转成单精度，适合已经减去相机或其他局部原点的数据。\n检查并缩窄双精度四阶矩阵，保留列主序，适用于已处理大平移的 GPU 变换。",
+  "order": 101,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::RuntimeMath::TryNarrow",
+      "header": "Math/WorldMath.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/WorldMath.h",
+      "signatures": [
+        {
+          "line": 111,
+          "condition": "",
+          "declaration": "inline bool TryNarrow(double value, float& output);",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "double",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "value 输入已选定合适单位和原点的 double 标量。",
+              "constraints": []
+            },
+            {
+              "name": "output",
+              "type": "float &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "output 输出同单位的单精度标量。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "值有限且绝对值不超过 float 最大值时，写入 static_cast<float> 的结果并返回 true。"
+            }
+          ]
+        },
+        {
+          "line": 116,
+          "condition": "",
+          "declaration": "inline bool TryNarrow(Vector3d value, Vector3& output);",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "Vector3d",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "value 输入已局部化的 Vector3d，缩窄过程不会自动平移原点或换算单位。",
+              "constraints": []
+            },
+            {
+              "name": "output",
+              "type": "Vector3 &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "output 输出对应 XYZ 的 Vector3。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "三个分量都通过标量 TryNarrow 后才写入整个结果并返回 true。"
+            }
+          ]
+        },
+        {
+          "line": 122,
+          "condition": "",
+          "declaration": "inline bool TryNarrow(const Mat4d& value, Mat4& output);",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const Mat4d &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "value 输入待转换的 Mat4d，必要时先在双精度下减去渲染原点。",
+              "constraints": []
+            },
+            {
+              "name": "output",
+              "type": "Mat4 &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "output 输出 16 个元素按原次序转换的 Mat4。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "所有元素都能转为有限 float 才整体写入并返回 true，不做转置或重新正交化。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "重载 1　NaN、无穷或超出范围",
+          "effect": "返回 false，保留输出。精度损失与极小值下溢不作为失败。"
+        },
+        {
+          "when": "重载 2　任意分量非有限或绝对值超出 float 范围",
+          "effect": "返回 false，输出不变。成功也可能损失小尺度差值。"
+        },
+        {
+          "when": "重载 3　有 NaN、无穷或绝对值超过 float 最大值的元素",
+          "effect": "返回 false，输出不变。不保证缩窄后仍可逆或保留微小平移。"
+        }
+      ],
+      "threading": "可在任意线程对稳定输入重入调用。写入同一输出对象时需要外部同步。",
+      "lifetime": "输出由调用方提供并持有，调用结束后不保留输入或输出的引用。",
+      "usage": "重载 1　值有限且绝对值不超过 float 最大值时，写入 static_cast<float> 的结果并返回 true。\n重载 2　三个分量都通过标量 TryNarrow 后才写入整个结果并返回 true。\n重载 3　所有元素都能转为有限 float 才整体写入并返回 true，不做转置或重新正交化。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/WorldMath.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseTryNarrow(double value, float& output) {\n    return RuntimeMath::TryNarrow(value, output);\n}"
+    }
+  }
+}

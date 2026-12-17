@@ -1,0 +1,78 @@
+{
+  "id": "runtime-7cf0ad10068e133ff327",
+  "name": "ShaderDepthCompare",
+  "description": "按创作时的远近关系描述深度测试。主相机采用反向深度，Runtime 创建管线时统一转换比较方向。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::ShaderDepthCompare",
+      "header": "RuntimeShaderData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeShaderData.h",
+      "signatures": [
+        {
+          "line": 24,
+          "condition": "",
+          "declaration": "enum class ShaderDepthCompare : std::uint8_t {\n    Never,\n    Less,\n    Equal,\n    LessEqual,\n    Greater,\n    NotEqual,\n    GreaterEqual,\n    Always\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Never",
+          "type": "",
+          "value": "0",
+          "description": "启用深度测试时所有片元都无法通过比较，不产生通过该测试的颜色或深度更新。"
+        },
+        {
+          "name": "Less",
+          "type": "",
+          "value": "1",
+          "description": "只允许比已存表面更近的片元通过，主相机管线使用数值大于比较。"
+        },
+        {
+          "name": "Equal",
+          "type": "",
+          "value": "2",
+          "description": "只允许与已存深度相等的片元通过，适合同一几何再次绘制，反向深度下保持 Equal。"
+        },
+        {
+          "name": "LessEqual",
+          "type": "",
+          "value": "3",
+          "description": "允许更近或等距的片元通过，是默认距离比较，主相机管线使用数值大于等于比较。"
+        },
+        {
+          "name": "Greater",
+          "type": "",
+          "value": "4",
+          "description": "只允许比已存表面更远的片元通过，主相机管线使用数值小于比较。"
+        },
+        {
+          "name": "NotEqual",
+          "type": "",
+          "value": "5",
+          "description": "仅当片元与目标中已存深度不同时通过，反向深度下保持 NotEqual。"
+        },
+        {
+          "name": "GreaterEqual",
+          "type": "",
+          "value": "6",
+          "description": "允许比已存表面更远或等距的片元通过，主相机管线使用数值小于等于比较。"
+        },
+        {
+          "name": "Always",
+          "type": "",
+          "value": "7",
+          "description": "开启深度测试时，无论已存深度为何都通过比较，能否写入深度仍由 DepthWrite 决定。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Less 枚举值的精确相等。只允许比已存表面更近的片元通过，主相机管线使用数值大于比较。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeShaderData.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsLess(ShaderDepthCompare value) {\n    return value == ShaderDepthCompare::Less;\n}"
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "id": "runtime-50af02e1a6f2fa57e641",
+  "name": "IGameSproutRuntime::InstantiatePrefab",
+  "description": "通过 Runtime 的资源服务加载预制体并展开到目标场景。",
+  "order": 106,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::InstantiatePrefab",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 728,
+          "condition": "",
+          "declaration": "virtual IGameObject* InstantiatePrefab(IScene*, const ResourceReference&, IGameObject*, std::vector<PrefabObjectMapping>&, std::string& error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "IScene *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "输入本 Runtime 中仍存活的目标场景。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const ResourceReference &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入交给 LoadPrefab 解析的预制体资源引用。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "IGameObject *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": true,
+              "unit": "",
+              "description": "输入该场景的父对象，传 nullptr 挂到场景根。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "std::vector<PrefabObjectMapping> &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出模板对象到新场景实例的映射，仅成功时替换。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出错误说明，失败时读取。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IGameObject*",
+              "description": "成功返回实例根，初始化前分配新场景身份并重映射内部引用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "无资源服务、加载或解码失败、场景或父节点不合法、装配失败",
+          "effect": "返回 nullptr，原映射保持不变。"
+        }
+      ],
+      "threading": "由宿主线程在 Runtime 的更新、遍历和回调之外调用。",
+      "lifetime": "借用资源服务，实例归场景管理，输出映射由调用方保存，不能延长对象寿命。",
+      "usage": "预先设置能解析该引用的资源提供方。展开成功后可用 mappings 对应来源节点与本次实例。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n#include <vector>\n\nusing namespace GameSproutRuntime;\n\nIGameObject* Spawn(IGameSproutRuntime& runtime, IScene& scene,\n                   const ResourceReference& prefab, std::string& error) {\n    std::vector<PrefabObjectMapping> mappings;\n    return runtime.InstantiatePrefab(&scene, prefab, nullptr, mappings, error);\n}"
+    }
+  }
+}

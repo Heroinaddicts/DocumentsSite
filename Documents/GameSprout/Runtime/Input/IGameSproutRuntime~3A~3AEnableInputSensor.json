@@ -1,0 +1,63 @@
+{
+  "id": "runtime-2b51138c31debcd36caa",
+  "name": "IGameSproutRuntime::EnableInputSensor",
+  "description": "请求启用或关闭已登记的输入传感器。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::EnableInputSensor",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 887,
+          "condition": "",
+          "declaration": "bool EnableInputSensor(InputDeviceId id, bool enabled=true);",
+          "parameters": [
+            {
+              "name": "id",
+              "type": "InputDeviceId",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入当前传感器的设备 ID。",
+              "constraints": []
+            },
+            {
+              "name": "enabled",
+              "type": "bool",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "true",
+              "nullable": null,
+              "unit": "",
+              "description": "输入 true 启用采样，默认启用，false 关闭并清除已有样本。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "处理器接受时更新 Enabled 并返回 true，关闭时同时清除采样值和时间戳。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "失焦、传感器未登记、设备处理器缺失或拒绝",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程同步请求设备处理，输入须启用且游戏获得焦点。",
+      "lifetime": "设置针对当前登记的传感器，设备移除、重置或替换输出服务后需重新确认。",
+      "usage": "处理器接受时更新 Enabled 并返回 true，关闭时同时清除采样值和时间戳。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseEnableInputSensor(IGameSproutRuntime& runtime, InputDeviceId id) {\n    return runtime.EnableInputSensor(id);\n}"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "runtime-04c46095c77b1fef2be4",
+  "name": "AnimationNodeBinding",
+  "description": "将动画轨道路径绑定到运行场景中的对象。",
+  "order": 87,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::AnimationNodeBinding",
+      "header": "RuntimeAnimationData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationData.h",
+      "signatures": [
+        {
+          "line": 127,
+          "condition": "",
+          "declaration": "struct AnimationNodeBinding {\n    std::string Path;\n    std::uint64_t ObjectID = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Path",
+          "type": "std::string",
+          "value": "",
+          "description": "片段轨道或骨架节点路径。"
+        },
+        {
+          "name": "ObjectID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "接收姿态的对象运行时 ID。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Path。片段轨道或骨架节点路径。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationData.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadPath(const AnimationNodeBinding& data) {\n    return data.Path;\n}"
+    }
+  }
+}

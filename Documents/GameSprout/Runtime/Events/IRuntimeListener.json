@@ -1,0 +1,29 @@
+{
+  "id": "runtime-f7aab0607af8864667ea",
+  "name": "IRuntimeListener",
+  "description": "宿主线程接收运行时事件的监听者，先订阅再读取快照，销毁前必须注销。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::IRuntimeListener",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 511,
+          "condition": "",
+          "declaration": "class IRuntimeListener {\npublic:\n    virtual ~IRuntimeListener() = default;\n    virtual void OnAnimatorIK(const AnimatorIKNotification&);\n    virtual void OnSceneNodeEvent(const SceneNodeEvent& event) = 0;\n    virtual void OnSceneVisualChanged(std::uint64_t);\n    virtual void OnAnimationEvent(const AnimationNotification&);\n    virtual bool OnRootMotion(const RootMotionNotification&);\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "实现由调用方持有。先注销或解绑，在最后一次使用结束之后再释放实现对象和所属代码。",
+      "usage": "在 BeginExecution 前注册。准备通知中仅读取初始装配结果，OnCreate 尚未开始。启动成功与失败都注销借用的监听者。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nstruct Startup : IRuntimeListener, IScriptPreparationListener {\n    bool prepared = false;\n    bool OnScriptsPrepared(std::string&) override { prepared = true; return true; }\n    void OnSceneNodeEvent(const SceneNodeEvent&) override {}\n};\nbool Start(IGameSproutRuntime& runtime, std::string& error) {\n    Startup events;\n    if (!runtime.RegisterListener(&events)) return false;\n    bool started = runtime.BeginExecution(error);\n    runtime.UnregisterListener(&events);\n    return started;\n}"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "runtime-ccc1f28bc7866b91fa7f",
+  "name": "ColliderFitResult",
+  "description": "依据所属对象未蒙皮的局部网格估算碰撞形状，只返回建议值。",
+  "order": 92,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::ColliderFitResult",
+      "header": "RuntimePhysicsData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
+      "signatures": [
+        {
+          "line": 61,
+          "condition": "",
+          "declaration": "struct ColliderFitResult {\n    bool HasBounds=false;\n    Vector3 Center;\n    BoxColliderShape Box;\n    SphereColliderShape Sphere;\n    CapsuleColliderShape Capsule;\n    MeshColliderShape Mesh;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "HasBounds",
+          "type": "bool",
+          "value": "false",
+          "description": "是否找到可用于拟合的边界，否时可保留原有配置。"
+        },
+        {
+          "name": "Center",
+          "type": "Vector3",
+          "value": "",
+          "description": "局部网格边界中心。"
+        },
+        {
+          "name": "Box",
+          "type": "BoxColliderShape",
+          "value": "",
+          "description": "建议的盒体完整边长。"
+        },
+        {
+          "name": "Sphere",
+          "type": "SphereColliderShape",
+          "value": "",
+          "description": "建议的包围球半径。"
+        },
+        {
+          "name": "Capsule",
+          "type": "CapsuleColliderShape",
+          "value": "",
+          "description": "建议的胶囊尺寸与方向。"
+        },
+        {
+          "name": "Mesh",
+          "type": "MeshColliderShape",
+          "value": "",
+          "description": "建议用于构建网格碰撞的资源。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IColliderComponent::CalculateFit 使用。用当前对象已准备的 Mesh 局部包围盒估算基本形状和中心，适合显式拟合前预览。忽略子对象和动画蒙皮形变。\n调用者持有两个输出。只在查询期间读取所属对象和准备资源，结果为数值和资源引用副本。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsData.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseCalculateFit(\n        const IColliderComponent& shape,\n        ColliderFitResult& output,\n        std::string& error) {\n    return shape.CalculateFit(output, error);\n}"
+    }
+  }
+}

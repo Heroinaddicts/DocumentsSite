@@ -1,0 +1,35 @@
+{
+  "id": "runtime-d52057b799845e29706b",
+  "name": "IRuntimeResourceProvider::GetRevision",
+  "description": "快速判断资源提供器是否发生过变化，用于决定是否进一步检查各缓存项。",
+  "order": 30,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRuntimeResourceProvider::GetRevision",
+      "header": "RuntimeResourceApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeResourceApi.h",
+      "signatures": [
+        {
+          "line": 179,
+          "condition": "",
+          "declaration": "virtual std::uint64_t GetRevision() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "description": "返回提供器级修订号。固定 Player 包返回 1，编辑器可随资源变化更新。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在资源提供器所属线程同步调用。编辑器实现使用主线程，不能将服务指针交给工作线程查询。",
+      "lifetime": "返回整数值，只能与同一提供器生命周期中的先前快照比较。",
+      "usage": "返回提供器级修订号。固定 Player 包返回 1，编辑器可随资源变化更新。\n不报告单项加载错误，序号变化也不表示全部资源都需失效。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeResourceApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadRevision(const IRuntimeResourceProvider& provider) {\n    return provider.GetRevision();\n}"
+    }
+  }
+}

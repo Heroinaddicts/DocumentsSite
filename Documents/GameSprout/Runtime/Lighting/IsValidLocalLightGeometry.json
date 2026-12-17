@@ -1,0 +1,53 @@
+{
+  "id": "runtime-4e5a47d3cf4d4a0a57ed",
+  "name": "IsValidLocalLightGeometry",
+  "description": "校验灯光类型、局部照射几何与聚光阴影近平面的关系。",
+  "order": 32,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::IsValidLocalLightGeometry",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 262,
+          "condition": "",
+          "declaration": "inline bool IsValidLocalLightGeometry(const LightSettings& settings);",
+          "parameters": [
+            {
+              "name": "settings",
+              "type": "const LightSettings &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入平行、点或聚光设置。射程为正米数，完整外锥角在 [1,179] 度，内角在 0 到外角之间，角度和射程均须有限。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "射程为正米数，完整外锥角在 [1,179] 度，内角在 0 到外角之间，角度和射程均须有限。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "满足全部限制返回 true，否则返回 false。只检查传入值，不修改数据。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值运算，输入在读取期间无并发写入即可跨线程使用。",
+      "lifetime": "仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "usage": "满足全部限制返回 true，否则返回 false。只检查传入值，不修改数据。\n即使是平行光也检查保留的射程与角度。开启聚光阴影时近平面须小于射程，颜色、强度和完整阴影限制另行检查。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsValidLocalLightGeometry(const LightSettings& settings) {\n    return GameSproutRuntime::IsValidLocalLightGeometry(settings);\n}"
+    }
+  }
+}

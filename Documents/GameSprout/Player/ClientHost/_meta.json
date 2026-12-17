@@ -1,0 +1,6 @@
+{
+  "id": "player-clienthost",
+  "name": "ClientHost",
+  "description": "项目自定义的本机多人客户端。连接指定实例、报告入场和往返时间、退出并释放连接。",
+  "order": 2
+}

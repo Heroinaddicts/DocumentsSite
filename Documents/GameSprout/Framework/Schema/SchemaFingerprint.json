@@ -1,0 +1,40 @@
+{
+  "id": "fw-d241c4edc16ccfcf",
+  "name": "SchemaFingerprint",
+  "description": "计算与声明顺序无关的状态布局指纹。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutFramework::SchemaFingerprint",
+      "header": "GameSproutFramework/Schema.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Schema.h",
+      "signatures": [
+        {
+          "line": 116,
+          "condition": "",
+          "declaration": "template<class T> consteval std::uint64_t SchemaFingerprint();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "description": "64 位模式指纹，供同一类型的复制双方核对。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "ValidSchema<T>() 为 false",
+          "effect": "触发静态断言，不能生成指纹。"
+        }
+      ],
+      "threading": "编译期计算与声明扫描不依赖运行世界。",
+      "lifetime": "把状态声明放在独立的 .state.h 中。在规则与表现脚本中包含生成的 GameLogic.attributes.h。",
+      "usage": "先写类型名和零字节，再按字段 ID 升序写入小端 ID、类型标签和可见性。改变初值不改变指纹。",
+      "example": "constexpr auto schema = SchemaFingerprint<Vitals>();"
+    }
+  }
+}

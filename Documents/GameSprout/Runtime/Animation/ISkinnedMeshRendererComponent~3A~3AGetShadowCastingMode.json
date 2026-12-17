@@ -1,0 +1,35 @@
+{
+  "id": "runtime-6daca86f4d69bbe7b4bd",
+  "name": "ISkinnedMeshRendererComponent::GetShadowCastingMode",
+  "description": "读取蒙皮对象与普通网格渲染器共享的投影策略。",
+  "order": 56,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ISkinnedMeshRendererComponent::GetShadowCastingMode",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 87,
+          "condition": "",
+          "declaration": "ShadowCastingMode GetShadowCastingMode() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "ShadowCastingMode",
+              "description": "返回同对象 MeshRenderer 的投影枚举，缺少该组件时返回 On。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "仅在所属 Runtime 宿主线程使用。禁止递归推进 Update 或从资源提供者回调重入。",
+      "lifetime": "返回值是独立副本，不随组件之后的修改而更新。",
+      "usage": "返回同对象 MeshRenderer 的投影枚举，缺少该组件时返回 On。\n没有独立的蒙皮投影设置。默认 On 不能证明渲染组件已存在。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadShadowCastingMode(const ISkinnedMeshRendererComponent& skinnedMeshRenderer) {\n    return skinnedMeshRenderer.GetShadowCastingMode();\n}"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "runtime-026557dd04164575bcc6",
+  "name": "IRigidbodyComponent::SetSettings",
+  "description": "把完整刚体配置作为一次修改校验并提交，适合同时改运动类型、质量和约束等关联字段。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRigidbodyComponent::SetSettings",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 25,
+          "condition": "",
+          "declaration": "virtual bool SetSettings(const RigidbodySettings&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const RigidbodySettings &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入完整设置。MotionType 仅 Dynamic 或 Kinematic，Mass 为有限正数 kg，GravityFactor 是有限的无量纲倍率，两个阻尼均有限且非负，单位为每秒，Constraints 只能使用低六位。Enabled、Continuous 与 Interpolate 分别控制参与模拟、连续检测与显示插值。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "MotionType 仅 Dynamic 或 Kinematic，Mass 为有限正数 kg，GravityFactor 是有限的无量纲倍率，两个阻尼均有限且非负，单位为每秒，Constraints 只能使用低六位。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "合法即返回 true，相同值不重复通知。实际改变会递增修订并通知，切换启用、类型或插值时清掉显示位姿覆盖。变更后若为 FreezeAll，还会清速度、累计力、冲量与运动学目标。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "任一字段非法",
+          "effect": "返回 false，所有原设置保持不变。成功仅确认组件接受配置，动态刚体使用非凸网格等组合仍可能在后续物理同步失败。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程修改组件。变更通知由 Runtime 调度，不在回调中递归推进物理。",
+      "lifetime": "组件保存配置值，不保留实参地址。组件由 Runtime 持有，移除后须重新查找。",
+      "usage": "合法即返回 true，相同值不重复通知。实际改变会递增修订并通知，切换启用、类型或插值时清掉显示位姿覆盖。变更后若为 FreezeAll，还会清速度、累计力、冲量与运动学目标。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetSettings(IRigidbodyComponent& body, const RigidbodySettings& rigidbodySettings) {\n    return body.SetSettings(rigidbodySettings);\n}"
+    }
+  }
+}

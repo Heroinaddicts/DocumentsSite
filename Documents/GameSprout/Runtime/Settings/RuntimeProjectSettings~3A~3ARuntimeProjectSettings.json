@@ -1,0 +1,29 @@
+{
+  "id": "runtime-ea7c064f8149c4f40304",
+  "name": "RuntimeProjectSettings::RuntimeProjectSettings",
+  "description": "生成新项目可使用的层、标签、物理碰撞和抗锯齿默认设置。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::RuntimeProjectSettings::RuntimeProjectSettings",
+      "header": "RuntimeProjectSettings.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeProjectSettings.h",
+      "signatures": [
+        {
+          "line": 27,
+          "condition": "",
+          "declaration": "RuntimeProjectSettings();",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "仅初始化本地对象，可在任意线程构造独立值。",
+      "lifetime": "数组、字符串和标签列表由新对象持有。",
+      "usage": "在允许修改设置的安全点复制当前快照，仅修改目标项。先验证数据，再由当前世界检查是否可以应用。\n构造项目设置值。0、1、2 层为 Default、Ignore Raycast、UI，其余层名为空。保留 Untagged 标签 0，NextTagID 为 1，32 行碰撞掩码全开，抗锯齿为 Off。\n构造不读取项目文件、不验证外部文档，也不会将结果发布到 Runtime。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeProjectSettings.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool SetQuality(IGameSproutRuntime& runtime, std::string& error) {\n    RuntimeProjectSettings settings = runtime.GetProjectSettings();\n    settings.AntiAliasing = AntiAliasingMode::SSAA2x;\n    if (!ValidateProjectSettings(settings, error)) return false;\n    return runtime.SetProjectSettings(settings, error);\n}"
+    }
+  }
+}

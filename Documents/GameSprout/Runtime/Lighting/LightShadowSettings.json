@@ -1,0 +1,120 @@
+{
+  "id": "runtime-3d9bfc9a4602bc6260ee",
+  "name": "LightShadowSettings",
+  "description": "定义单灯的阴影范围、缓存、过滤和投影偏移。",
+  "order": 27,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::LightShadowSettings",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 177,
+          "condition": "",
+          "declaration": "struct LightShadowSettings {\n    bool Enabled = false;\n    float Strength = 1;\n    float Distance = 50;\n    std::uint32_t Resolution = 2048;\n    std::uint32_t CascadeCount = 4;\n    float DepthBias = .5f;\n    float NormalBias = 1;\n    bool Soft = true;\n    bool CacheStaticCasters = false;\n    StaticShadowUpdateMode StaticUpdateMode = StaticShadowUpdateMode::AutomaticIncremental;\n    std::array<float,3> CascadeSplits{};\n    float FadeStart = .9f;\n    ShadowFilterQuality FilterQuality = ShadowFilterQuality::Medium;\n    float NearPlane = .1f;\n    std::uint32_t Priority = 0;\n    bool operator==(const LightShadowSettings&) const = default;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Enabled",
+          "type": "bool",
+          "value": "false",
+          "description": "是否请求该光源投射阴影。"
+        },
+        {
+          "name": "Strength",
+          "type": "float",
+          "value": "1",
+          "description": "阴影遮蔽对光照的影响强度。"
+        },
+        {
+          "name": "Distance",
+          "type": "float",
+          "value": "50",
+          "description": "从视图相机计算的最大阴影距离，单位米。"
+        },
+        {
+          "name": "Resolution",
+          "type": "std::uint32_t",
+          "value": "2048",
+          "description": "方向光图集或聚光灯单个图块的像素边长。"
+        },
+        {
+          "name": "CascadeCount",
+          "type": "std::uint32_t",
+          "value": "4",
+          "description": "方向光视锥使用的分级数量。"
+        },
+        {
+          "name": "DepthBias",
+          "type": "float",
+          "value": ".5f",
+          "description": "按阴影纹素计的深度偏移，各级联换算为各自尺度。"
+        },
+        {
+          "name": "NormalBias",
+          "type": "float",
+          "value": "1",
+          "description": "沿法向的偏移量，按阴影纹素而非世界米数计。"
+        },
+        {
+          "name": "Soft",
+          "type": "bool",
+          "value": "true",
+          "description": "是否使用软阴影过滤核。"
+        },
+        {
+          "name": "CacheStaticCasters",
+          "type": "bool",
+          "value": "false",
+          "description": "单独缓存标记 ShadowCasterStatic 的刚性网格，蒙皮网格仍动态更新。"
+        },
+        {
+          "name": "StaticUpdateMode",
+          "type": "StaticShadowUpdateMode",
+          "value": "StaticShadowUpdateMode::AutomaticIncremental",
+          "description": "缓存失效时选择局部增量或完整级联重绘。"
+        },
+        {
+          "name": "CascadeSplits",
+          "type": "std::array<float, 3>",
+          "value": "{}",
+          "description": "全零自动分割，否则提供级联数减一组递增距离比例，未使用项为零。"
+        },
+        {
+          "name": "FadeStart",
+          "type": "float",
+          "value": ".9f",
+          "description": "按有效阴影距离比例开始衰减，1 禁用范围内淡出，0 从起点渐变。"
+        },
+        {
+          "name": "FilterQuality",
+          "type": "ShadowFilterQuality",
+          "value": "ShadowFilterQuality::Medium",
+          "description": "开启 Soft 后采用的阴影过滤等级。"
+        },
+        {
+          "name": "NearPlane",
+          "type": "float",
+          "value": ".1f",
+          "description": "聚光灯阴影投影的近裁剪面距离，单位米。"
+        },
+        {
+          "name": "Priority",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "争用聚光灯阴影预算时优先分配给较高值。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 ILightComponent::SetShadows 使用。整体应用此灯的投影、偏移、阴影预算和缓存参数。\n输入在调用时复制，结果随组件保存至下次修改或组件销毁。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetShadows(ILightComponent& light, const LightShadowSettings& shadows) {\n    return light.SetShadows(shadows);\n}"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "runtime-02c99ec8e1c88c4f70a6",
+  "name": "Bounds::Max",
+  "description": "求单精度轴对齐包围盒沿各轴的上界。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::Bounds::Max",
+      "header": "Math/Bounds.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/Bounds.h",
+      "signatures": [
+        {
+          "line": 9,
+          "condition": "",
+          "declaration": "constexpr Vector3 Max() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector3",
+              "description": "返回 Center + Extents 的 Vector3 最大角点，单位与 Center 一致。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可在任意线程并发只读调用，计算期间须避免并发改写参与运算的对象。",
+      "lifetime": "结果按值返回，可独立于参与计算的对象使用。",
+      "usage": "返回 Center + Extents 的 Vector3 最大角点，单位与 Center 一致。\nExtents 按非负半尺寸解释。不会将完整尺寸除以二，也不会检查非有限或溢出。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/Bounds.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseMax(const Bounds& bounds) {\n    return bounds.Max();\n}"
+    }
+  }
+}

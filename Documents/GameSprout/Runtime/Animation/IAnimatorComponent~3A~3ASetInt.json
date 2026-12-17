@@ -1,0 +1,63 @@
+{
+  "id": "runtime-3e7465ec9fbc26a4c08c",
+  "name": "IAnimatorComponent::SetInt",
+  "description": "为整型比较条件写入动作编号等离散参数。",
+  "order": 28,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::SetInt",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 43,
+          "condition": "",
+          "declaration": "virtual bool SetInt(const std::string&, std::int32_t) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const std::string &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入声明为 Int 的精确参数名。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "std::int32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入有符号 32 位整数，取值含义由状态机约定。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，参数保留数值供后续条件比较，未直接启动过渡。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "控制器无法准备、名称不存在或类型不匹配",
+          "effect": "返回 false。先校验声明，不依赖错误文本判断类型。"
+        }
+      ],
+      "threading": "宿主线程调用。可能惰性加载骨架和控制器，资源回调中不可重入。",
+      "lifetime": "按精确参数名和声明类型查找，值只在当前控制器实例有效。重新初始化后按默认值重建。",
+      "usage": "成功返回 true，参数保留数值供后续条件比较，未直接启动过渡。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool TrySetInt(IAnimatorComponent& animator, const std::string& name, std::int32_t value) {\n    return animator.SetInt(name, value);\n}"
+    }
+  }
+}

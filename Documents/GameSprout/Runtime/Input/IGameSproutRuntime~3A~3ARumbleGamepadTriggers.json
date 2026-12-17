@@ -1,0 +1,97 @@
+{
+  "id": "runtime-a7a267b6eebfe01d9bae",
+  "name": "IGameSproutRuntime::RumbleGamepadTriggers",
+  "description": "向支持扳机振动的手柄分别设置左右扳机反馈。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::RumbleGamepadTriggers",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 877,
+          "condition": "",
+          "declaration": "bool RumbleGamepadTriggers(InputDeviceId id, float left, float right, std::uint32_t durationMs);",
+          "parameters": [
+            {
+              "name": "id",
+              "type": "InputDeviceId",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入当前已登记的手柄设备 ID。",
+              "constraints": []
+            },
+            {
+              "name": "left",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入左扳机振动强度，有限值限制到 [0,1]。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入左扳机振动强度，有限值限制到 [0,1]。"
+                }
+              ]
+            },
+            {
+              "name": "right",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入右扳机振动强度，有限值限制到 [0,1]。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入右扳机振动强度，有限值限制到 [0,1]。"
+                }
+              ]
+            },
+            {
+              "name": "durationMs",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "ms",
+              "description": "输入振动时长，单位毫秒。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "通过 TriggerRumble 能力检查并由设备处理器接受后返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "失焦、设备不存在、不支持对应振动、强度非有限、处理器未绑定或拒绝",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程同步请求设备处理，输入须启用且游戏获得焦点。",
+      "lifetime": "命令按值发送，不保留设备指针，设备移除后需重新取得有效 ID。",
+      "usage": "通过 TriggerRumble 能力检查并由设备处理器接受后返回 true。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool UseRumbleGamepadTriggers(\n        IGameSproutRuntime& runtime,\n        InputDeviceId id,\n        float left,\n        float right,\n        std::uint32_t durationMs) {\n    return runtime.RumbleGamepadTriggers(id, left, right, durationMs);\n}"
+    }
+  }
+}

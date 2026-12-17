@@ -1,0 +1,66 @@
+{
+  "id": "runtime-a753973903c9067002d5",
+  "name": "MeshCollisionBakeInput",
+  "description": "烘焙原生碰撞数据所借用的预处理网格布局。只读取顶点位置与三角形索引，调用方须让缓冲区存活到烘焙结束。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::MeshCollisionBakeInput",
+      "header": "RuntimeResourceApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeResourceApi.h",
+      "signatures": [
+        {
+          "line": 58,
+          "condition": "",
+          "declaration": "struct MeshCollisionBakeInput {\n    std::span<const std::uint8_t> Bytes;\n    std::uint32_t VertexCount = 0;\n    std::uint32_t VertexStride = 0;\n    std::uint32_t IndexCount = 0;\n    std::uint32_t PositionOffset = 0;\n    std::uint64_t IndexOffset = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Bytes",
+          "type": "std::span<const std::uint8_t>",
+          "value": "",
+          "description": "只读字节视图，不接管底层内存。必须覆盖完整顶点区和 UInt32 索引区，空几何无法烘焙。"
+        },
+        {
+          "name": "VertexCount",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "碰撞几何的顶点个数，烘焙时必须为正，乘以 VertexStride 得到顶点区字节数。"
+        },
+        {
+          "name": "VertexStride",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "相邻顶点的字节间隔，至少 12 字节，必须能从 PositionOffset 开始读完三维位置。"
+        },
+        {
+          "name": "IndexCount",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "组成三角形的 UInt32 索引总数，烘焙时必须为正且是 3 的倍数，每个索引须小于 VertexCount。"
+        },
+        {
+          "name": "PositionOffset",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "单个顶点内位置的字节偏移，默认 0。三个 Float32 分量必须有限且 12 字节均在步长内。"
+        },
+        {
+          "name": "IndexOffset",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "从 Bytes 首字节到索引区的字节偏移，不能小于顶点区长度，后续须容纳 IndexCount × 4 字节。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 VertexCount。碰撞几何的顶点个数，烘焙时必须为正，乘以 VertexStride 得到顶点区字节数。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeResourceApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadVertexCount(const MeshCollisionBakeInput& data) {\n    return data.VertexCount;\n}"
+    }
+  }
+}

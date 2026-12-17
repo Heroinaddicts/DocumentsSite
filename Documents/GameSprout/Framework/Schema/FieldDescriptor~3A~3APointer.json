@@ -1,0 +1,29 @@
+{
+  "id": "fw-abaf3bc2eb9b3754",
+  "name": "FieldDescriptor::Pointer",
+  "description": "保留模板参数指定的状态成员指针。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "GameSproutFramework::FieldDescriptor::Pointer",
+      "header": "GameSproutFramework/Schema.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Schema.h",
+      "signatures": [
+        {
+          "line": 49,
+          "condition": "",
+          "declaration": "static constexpr auto Pointer = Member;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期常量。",
+      "lifetime": "静态成员指针，不持有状态对象。",
+      "usage": "在编译期遍历 Schema<T>::Fields 或操作字段描述符时，用 .* 在同类型实例上取值。成员指针不在网络上传输。",
+      "example": "constexpr auto hp = Describe<&Vitals::Health>(\"Vitals\", \"Health\", Visibility::Relevant);\nVitals v{};\nfloat current = v.*hp.Pointer;"
+    }
+  }
+}

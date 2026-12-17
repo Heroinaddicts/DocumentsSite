@@ -1,0 +1,42 @@
+{
+  "id": "runtime-684898e8c382e9fe6325",
+  "name": "MeshCollisionCooker",
+  "description": "将碰撞烹制函数与生成数据的格式标识一并交给宿主。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::MeshCollisionCooker",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 43,
+          "condition": "",
+          "declaration": "struct MeshCollisionCooker {\n    fCookMeshCollision Cook = nullptr;\n    std::uint64_t Format = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Cook",
+          "type": "fCookMeshCollision",
+          "value": "nullptr",
+          "description": "按输入顶点与索引生成可用碰撞数据的函数入口。"
+        },
+        {
+          "name": "Format",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "烹制结果的格式标识，供生产端和加载端核对。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "在宿主安全点调用 GetMeshCollisionCooker 取得入口，确认实现可用且库保持加载后再处理输入。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeResourceApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool Cook(const IGameSproutRuntime& runtime, const MeshCollisionBakeInput& input,\n          CookedMeshCollisionData& output, std::string& error) {\n    MeshCollisionCooker cooker = runtime.GetMeshCollisionCooker();\n    fCookMeshCollision bake = cooker.Cook;\n    return bake && bake(input, output, error);\n}"
+    }
+  }
+}

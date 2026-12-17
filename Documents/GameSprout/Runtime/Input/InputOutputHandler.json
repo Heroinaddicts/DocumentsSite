@@ -1,0 +1,29 @@
+{
+  "id": "runtime-81e183cfa85bdca91be2",
+  "name": "InputOutputHandler",
+  "description": "宿主输出回调，接收上下文和借用命令，布尔值反馈受理结果。",
+  "order": 101,
+  "api": {
+    "C++": {
+      "kind": "alias",
+      "symbol": "GameSproutRuntime::InputOutputHandler",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 218,
+          "condition": "",
+          "declaration": "using InputOutputHandler = bool (*)(void*,const InputOutputCommand&);",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "调用线程由使用此类型的入口决定，按相应回调契约执行。",
+      "lifetime": "不得让函数指针、闭包或其引用的上下文在实现代码卸载后仍可被调用。",
+      "usage": "宿主撤销输出回调后再释放回调使用的上下文。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid DetachOutput(IGameSproutRuntime& runtime) {\n    InputOutputHandler handler = nullptr;\n    runtime.SetInputOutputHandler(InputOutputTarget::Window, handler, nullptr);\n}"
+    }
+  }
+}

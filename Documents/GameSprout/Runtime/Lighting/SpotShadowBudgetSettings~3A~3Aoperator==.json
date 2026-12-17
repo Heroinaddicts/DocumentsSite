@@ -1,0 +1,47 @@
+{
+  "id": "runtime-186791a5ff20c3bb3c4e",
+  "name": "SpotShadowBudgetSettings::operator==",
+  "description": "判断两份聚光阴影预算的灯数上限与单块分辨率上限是否一致。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::SpotShadowBudgetSettings::operator==",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 41,
+          "condition": "",
+          "declaration": "bool operator==(const SpotShadowBudgetSettings&) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const SpotShadowBudgetSettings &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入另一份聚光阴影预算，与当前值逐项比较。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "所有比较项相同返回 true，任一不同返回 false，不改动聚光阴影预算。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值运算，输入在读取期间无并发写入即可跨线程使用。",
+      "lifetime": "仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "usage": "所有比较项相同返回 true，任一不同返回 false，不改动聚光阴影预算。\n零灯数时仍比较分辨率，不叠加视口限制或校验可用预算。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(\n        const SpotShadowBudgetSettings& spotShadowBudgetSettings,\n        const SpotShadowBudgetSettings& spotShadowBudgetSettings1) {\n    return spotShadowBudgetSettings == spotShadowBudgetSettings1;\n}"
+    }
+  }
+}

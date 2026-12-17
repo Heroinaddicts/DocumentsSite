@@ -1,0 +1,47 @@
+{
+  "id": "runtime-e6cb9de7be438f1faf30",
+  "name": "IGameSproutRuntime::SetInputEnabled",
+  "description": "切换宿主输入接收状态，防止按键和指针跨暂停或会话残留。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::SetInputEnabled",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 707,
+          "condition": "",
+          "declaration": "virtual void SetInputEnabled(bool);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 true 请求接收游戏输入，false 停止接收。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值，每次调用都会重置输入状态，包括重复设置同一值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "宿主线程在会话启动、暂停和恢复等边界调用。",
+      "lifetime": "旧输入快照、设备条目和捕获被清除，恢复时需重新提交焦点与设备状态。",
+      "usage": "无返回值，每次调用都会重置输入状态，包括重复设置同一值。\n脚本未启用或 Runtime 正在关闭时请求 true 也不会打开输入。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseSetInputEnabled(IGameSproutRuntime& runtime, bool enabled) {\n    runtime.SetInputEnabled(enabled);\n}"
+    }
+  }
+}

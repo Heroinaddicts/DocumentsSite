@@ -1,0 +1,29 @@
+{
+  "id": "runtime-3367df0c99c63544cc29",
+  "name": "CreateGameSproutRuntimeFunctionName",
+  "description": "查找 Runtime 工厂导出符号时使用的窄字符串字面量。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "CreateGameSproutRuntimeFunctionName",
+      "header": "GameSproutRuntimeExport.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeExport.h",
+      "signatures": [
+        {
+          "line": 37,
+          "condition": "",
+          "declaration": "#define CreateGameSproutRuntimeFunctionName \"CreateGameSproutRuntime\"",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期字符串，无运行线程要求。",
+      "lifetime": "字符串字面量具有静态存储期。",
+      "usage": "工厂符号和脚本登记入口属于不同的动态库，分别使用对应的模块句柄查询。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"GameSproutRuntimeExport.h\"\n#include \"RuntimeScriptModule.h\"\n#include <string>\n#include <string_view>\n\nusing namespace GameSproutRuntime;\n\nconstexpr std::string_view factorySymbol = CreateGameSproutRuntimeFunctionName;\nconstexpr std::string_view moduleSymbol = ScriptModuleEntryName;"
+    }
+  }
+}

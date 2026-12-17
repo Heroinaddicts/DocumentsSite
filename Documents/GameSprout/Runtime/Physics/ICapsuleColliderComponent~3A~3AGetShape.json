@@ -1,0 +1,35 @@
+{
+  "id": "runtime-85b9a1ed6e969c396f7d",
+  "name": "ICapsuleColliderComponent::GetShape",
+  "description": "读取胶囊沿哪个局部轴延伸及其未缩放的半径和总高。",
+  "order": 75,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ICapsuleColliderComponent::GetShape",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 147,
+          "condition": "",
+          "declaration": "virtual CapsuleColliderShape GetShape() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "CapsuleColliderShape",
+              "description": "返回 CapsuleColliderShape 副本。Radius 和 Height 均以米计，总高含上下半球，Axis 是局部纵轴。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程读取存活组件，不与场景修改或释放并发。",
+      "lifetime": "按值返回，副本独立于组件。需要最新状态时重新读取。",
+      "usage": "返回 CapsuleColliderShape 副本。Radius 和 Height 均以米计，总高含上下半球，Axis 是局部纵轴。\n读取无失败分支。非均匀缩放会改变实际总高与半径的比例，返回值不包含同步时的直径下限修正。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadShape(const ICapsuleColliderComponent& capsuleCollider) {\n    return capsuleCollider.GetShape();\n}"
+    }
+  }
+}

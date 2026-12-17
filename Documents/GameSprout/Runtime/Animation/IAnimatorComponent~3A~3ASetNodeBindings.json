@@ -1,0 +1,53 @@
+{
+  "id": "runtime-5800f8ceb4d542ab3195",
+  "name": "IAnimatorComponent::SetNodeBindings",
+  "description": "一次替换完整骨架路径与场景对象的绑定表。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::SetNodeBindings",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 28,
+          "condition": "",
+          "declaration": "virtual bool SetNodeBindings(const std::vector<AnimationNodeBinding>&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const std::vector<AnimationNodeBinding> &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入最多 100000 条非空唯一路径。非零对象 ID 须唯一、同场景且非场景根，0 表示暂时缺失。启用根运动时不能绑定 Animator 自身。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "非零对象 ID 须唯一、同场景且非场景根，0 表示暂时缺失。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "验证成功返回 true。相同表不重置，变更则更新反向引用、清除求值与 IK 并重建配置。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "宿主线程修改配置，避开求值及通知派发，以免使当前动画批次失效。",
+      "lifetime": "复制整张表。ID 仅对当前 Runtime 有效，节点删除会清零对应项。",
+      "usage": "验证成功返回 true。相同表不重置，变更则更新反向引用、清除求值与 IK 并重建配置。\n重复路径或对象、跨场景、非法根绑定等被拒绝并保留原表。通过校验仍须在播放前补齐所有骨架节点。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n#include <vector>\n\nusing namespace GameSproutRuntime;\n\nbool TrySetNodeBindings(\n        IAnimatorComponent& animator,\n        const std::vector<AnimationNodeBinding>& values) {\n    return animator.SetNodeBindings(values);\n}"
+    }
+  }
+}

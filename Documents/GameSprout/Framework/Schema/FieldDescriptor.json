@@ -1,0 +1,54 @@
+{
+  "id": "fw-a2368c5b6c9c0ea7",
+  "name": "FieldDescriptor",
+  "description": "把编译期数据成员指针和可见性元数据放在一起。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutFramework::FieldDescriptor",
+      "header": "GameSproutFramework/Schema.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Schema.h",
+      "signatures": [
+        {
+          "line": 47,
+          "condition": "",
+          "declaration": "template<auto Member>\nstruct FieldDescriptor {\n    static constexpr auto Pointer = Member;\n    std::string_view Name;\n    Visibility Scope;\n    std::uint64_t Id;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Pointer",
+          "type": "static constexpr auto",
+          "value": "Member",
+          "description": "作为模板实参的成员指针。"
+        },
+        {
+          "name": "Name",
+          "type": "std::string_view",
+          "value": "",
+          "description": "字段名，借用原字符串。"
+        },
+        {
+          "name": "Scope",
+          "type": "Visibility",
+          "value": "",
+          "description": "可见范围。"
+        },
+        {
+          "name": "Id",
+          "type": "std::uint64_t",
+          "value": "",
+          "description": "FieldId 对类型名与字段名的散列。"
+        }
+      ],
+      "errors": [],
+      "threading": "编译期计算与声明扫描不依赖运行世界。",
+      "lifetime": "Name 不复制字符，元数据应引用常量字符串。",
+      "usage": "Member 应指向状态类型的非静态数据成员。用 Describe 生成条目，可由 Pointer 访问对应字段。",
+      "example": "constexpr auto hp = Describe<&Vitals::Health>(\"Vitals\", \"Health\", Visibility::Relevant);\nVitals value{};\nauto health = value.*hp.Pointer;"
+    }
+  }
+}

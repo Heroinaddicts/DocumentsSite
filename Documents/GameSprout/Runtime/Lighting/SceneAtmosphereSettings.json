@@ -1,0 +1,78 @@
+{
+  "id": "runtime-a470a3baa6076a12cf82",
+  "name": "SceneAtmosphereSettings",
+  "description": "场景天空渐变和距离雾设置，颜色用线性 RGB，距离从视图相机计。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::SceneAtmosphereSettings",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 17,
+          "condition": "",
+          "declaration": "struct SceneAtmosphereSettings {\n    bool Enabled = false;\n    bool DrawSky = true;\n    Color ZenithColor{.07f,.28f,.6f,1};\n    Color HorizonColor{.48f,.72f,.85f,1};\n    Color FogColor{.48f,.68f,.8f,1};\n    float FogStart = 150;\n    float FogEnd = 1000;\n    float FogMaxOpacity = .65f;\n    bool operator==(const SceneAtmosphereSettings& other) const;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Enabled",
+          "type": "bool",
+          "value": "false",
+          "description": "是否应用场景大气设置。"
+        },
+        {
+          "name": "DrawSky",
+          "type": "bool",
+          "value": "true",
+          "description": "是否绘制大气天空背景。"
+        },
+        {
+          "name": "ZenithColor",
+          "type": "Color",
+          "value": "{.07f,.28f,.6f,1}",
+          "description": "头顶方向的线性天空色。"
+        },
+        {
+          "name": "HorizonColor",
+          "type": "Color",
+          "value": "{.48f,.72f,.85f,1}",
+          "description": "地平线附近的线性天空色。"
+        },
+        {
+          "name": "FogColor",
+          "type": "Color",
+          "value": "{.48f,.68f,.8f,1}",
+          "description": "与远处场景混合的雾颜色。"
+        },
+        {
+          "name": "FogStart",
+          "type": "float",
+          "value": "150",
+          "description": "开始出现雾的相机距离，单位米。"
+        },
+        {
+          "name": "FogEnd",
+          "type": "float",
+          "value": "1000",
+          "description": "雾达到设定上限的相机距离，单位米。"
+        },
+        {
+          "name": "FogMaxOpacity",
+          "type": "float",
+          "value": ".65f",
+          "description": "远距离雾混合的不透明度上限。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 SceneAtmosphereSettings::operator== 使用。判断两份场景大气设置的总开关、天空开关、天顶色、地平线色、雾色全部通道、雾起止距离和最大不透明度是否一致。\n仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(\n        const SceneAtmosphereSettings& sceneAtmosphereSettings,\n        const SceneAtmosphereSettings& other) {\n    return sceneAtmosphereSettings == other;\n}"
+    }
+  }
+}

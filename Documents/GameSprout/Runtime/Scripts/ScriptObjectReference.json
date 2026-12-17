@@ -1,0 +1,54 @@
+{
+  "id": "runtime-95d7d35d20159736a361",
+  "name": "ScriptObjectReference",
+  "description": "场景文档身份与会话临时身份二选一，不能将运行时编号写入存档。",
+  "order": 35,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::ScriptObjectReference",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "struct ScriptObjectReference {\n    bool Assigned = false;\n    std::uint64_t ObjectFileID = 0;\n    std::uint64_t RuntimeSceneID = 0;\n    std::uint64_t RuntimeObjectID = 0;\n    bool operator==(const ScriptObjectReference&) const = default;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Assigned",
+          "type": "bool",
+          "value": "false",
+          "description": "区分未赋值和指向场景根的有效引用。"
+        },
+        {
+          "name": "ObjectFileID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "当前场景的文档对象编号，已赋值且无临时身份时 0 指向场景根。"
+        },
+        {
+          "name": "RuntimeSceneID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "仅会话引用使用的非零场景号，同时要求 ObjectFileID 为 0。"
+        },
+        {
+          "name": "RuntimeObjectID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "配合 RuntimeSceneID 解析无文档身份的游戏对象，禁止持久化。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 ScriptObjectReference::operator== 使用。比较脚本的场景对象引用，保留未赋值与指向场景根之间的区别。\n仅读取传入值，不保存引用，结果由调用方持有。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(\n        const ScriptObjectReference& scriptObjectReference,\n        const ScriptObjectReference& scriptObjectReference1) {\n    return scriptObjectReference == scriptObjectReference1;\n}"
+    }
+  }
+}

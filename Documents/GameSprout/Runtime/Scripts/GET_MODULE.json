@@ -1,0 +1,63 @@
+{
+  "id": "runtime-5adf7d00fab4606c1004",
+  "name": "GET_MODULE",
+  "description": "将游戏模块类型名转换成查找键，赋给对应接口的借用指针。",
+  "order": 32,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "GET_MODULE",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 896,
+          "condition": "",
+          "declaration": "#define GET_MODULE(runtime, value, Name)",
+          "parameters": [
+            {
+              "name": "runtime",
+              "type": "IGameSproutRuntime*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "当前运行时指针。",
+              "constraints": []
+            },
+            {
+              "name": "value",
+              "type": "I##Name*",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收模块查询结果的可赋值指针。",
+              "constraints": []
+            },
+            {
+              "name": "Name",
+              "type": "标识符",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "模块名称标识符，不加引号。接口名称由 I 与 Name 拼接。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程查询当前游戏会话。",
+      "lifetime": "模块指针由当前会话借出，会话结束后失效。",
+      "usage": "示例要求游戏会话已注册名为 Audio、实现 IAudio 的模块。查询只借用现有实例。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nstruct IAudio : IModule { virtual void Mute() = 0; };\nbool Silence(IGameSproutRuntime& runtime) {\n    IAudio* audio = nullptr;\n    GET_MODULE((&runtime), audio, Audio);\n    // 同一查询也可写成 runtime.FindModule<IAudio>(\"Audio\")。\n    if (!audio) return false;\n    audio->Mute();\n    return true;\n}"
+    }
+  }
+}

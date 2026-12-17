@@ -1,0 +1,29 @@
+{
+  "id": "runtime-d4d7beb6737293fbfe6d",
+  "name": "IScene",
+  "description": "不可再挂接至其他父节点的特殊场景根，拥有对象树、主相机绑定及场景设置。",
+  "order": 58,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::IScene",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 276,
+          "condition": "",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE IScene : public IGameObject {\npublic:\n    virtual ~IScene();\n    virtual IGameObject* CreateGameObject(const std::string& name, IGameObject* parent = nullptr) = 0;\n    virtual bool DestroyGameObject(IGameObject* gameObject) = 0;\n    virtual void SetSimulationEnabled(bool enabled);\n    virtual bool IsSimulationEnabled() const;\n    virtual bool SetMainCamera(ICameraComponent* camera) = 0;\n    virtual ICameraComponent* GetMainCamera() const = 0;\n    virtual bool BindObjectIdentity(IGameObject*, std::uint64_t, std::string& error);\n    virtual bool SetComponentIdentities(const std::vector<SceneComponentIdentity>&, std::string& error);\n    virtual bool BindObjectIdentities(const std::vector<SceneObjectIdentity>&, std::string& error);\n    virtual const EnvironmentLightingSettings& GetEnvironmentLighting() const = 0;\n    virtual bool SetEnvironmentLighting(const EnvironmentLightingSettings&) = 0;\n    virtual std::uint64_t GetAuthoringRevision() const;\n    virtual bool GetAuthoringChanges(std::uint64_t,std::vector<SceneAuthoringChange>& changes) const;\n    virtual bool BindAuthoringIdentities(const std::vector<SceneObjectIdentity>&, const std::vector<SceneComponentBinding>&,std::string& error);\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "对象和组件由 Runtime 管理。移除、停用或销毁后重新查找，不跨生命周期持有指针。",
+      "usage": "保存场景的借用指针到当前操作结束。释放场景使用同一 Runtime 的 DestroyScene。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nIScene* OpenPreview(IGameSproutRuntime& runtime) {\n    return runtime.CreateScene(\"Preview\");\n}"
+    }
+  }
+}

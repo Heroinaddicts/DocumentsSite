@@ -1,0 +1,69 @@
+{
+  "id": "runtime-a3a13860498cb967270a",
+  "name": "ScriptDictionaryKeyToken",
+  "description": "为脚本字典生成可精确去重的带类型键，避免无符号大整数转换为浮点后损失精度。",
+  "order": 76,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::ScriptDictionaryKeyToken",
+      "header": "RuntimeScriptFieldValues.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptFieldValues.h",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "inline bool ScriptDictionaryKeyToken(const ScriptValue& value,std::string& token);",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const ScriptValue &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，布尔值、有符号或无符号整数、字符串或有限双精度数。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入，布尔值、有符号或无符号整数、字符串或有限双精度数。"
+                }
+              ]
+            },
+            {
+              "name": "token",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出，带类型前缀的键字符串。字符串键编码长度，数字键使用规范化后的位表示。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "生成成功返回 true。正零与负零归为同一浮点键，整数和浮点数仍按类型区分。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "非有限数或其他种类",
+          "effect": "返回 false，失败时不要沿用旧 token。"
+        }
+      ],
+      "threading": "纯值计算，无宿主线程要求。共享输入在计算期间须保持不变。",
+      "lifetime": "输入只读，生成的 token 存在调用方的字符串中。",
+      "usage": "生成成功返回 true。正零与负零归为同一浮点键，整数和浮点数仍按类型区分。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptFieldValues.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseScriptDictionaryKeyToken(const ScriptValue& value, std::string& token) {\n    return GameSproutRuntime::ScriptDictionaryKeyToken(value, token);\n}"
+    }
+  }
+}

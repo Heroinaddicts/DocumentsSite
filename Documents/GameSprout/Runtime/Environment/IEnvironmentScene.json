@@ -1,0 +1,29 @@
+{
+  "id": "runtime-7c091b29f438d84ed409",
+  "name": "IEnvironmentScene",
+  "description": "从场景查询或设置已创作环境图层、曲线和效果的可选接口。",
+  "order": 30,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::IEnvironmentScene",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 137,
+          "condition": "",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE IEnvironmentScene {\npublic:\n    virtual ~IEnvironmentScene()=default;\n    virtual EnvironmentSettings GetAuthoredEnvironmentSettings() const=0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "从所属 Runtime 取得并借用。世界销毁后不可再使用。",
+      "usage": "在只有场景扩展接口时读取环境的创作配置，供序列化使用。\n输出由调用方持有，内容为调用时的独立副本，不随场景继续变化。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadAuthoredEnvironmentSettings(const IEnvironmentScene& environmentScene) {\n    return environmentScene.GetAuthoredEnvironmentSettings();\n}"
+    }
+  }
+}

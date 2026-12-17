@@ -1,0 +1,58 @@
+{
+  "id": "runtime-b65cd9af6484c1331a72",
+  "name": "IGameSproutRuntime::WarpCursor",
+  "description": "请求将窗口光标移动到指定游戏输入位置。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::WarpCursor",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 860,
+          "condition": "",
+          "declaration": "bool WarpCursor(Vector2 position);",
+          "parameters": [
+            {
+              "name": "position",
+              "type": "Vector2",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "px",
+              "description": "输入宿主局部逻辑像素坐标，X 和 Y 必须有限。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入宿主局部逻辑像素坐标，X 和 Y 必须有限。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "窗口处理器接受时返回 true，并将鼠标位置及其有效标记更新为目标值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "Locked 模式、非有限坐标、失焦、缺少窗口处理器或平台拒绝",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程同步调用窗口处理器，输入须启用且游戏获得焦点。",
+      "lifetime": "位置按值记录，后续鼠标事件或输入重置会改变该状态。",
+      "usage": "窗口处理器接受时返回 true，并将鼠标位置及其有效标记更新为目标值。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseWarpCursor(IGameSproutRuntime& runtime, Vector2 position) {\n    return runtime.WarpCursor(position);\n}"
+    }
+  }
+}

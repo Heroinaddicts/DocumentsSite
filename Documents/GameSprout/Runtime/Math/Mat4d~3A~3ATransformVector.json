@@ -1,0 +1,47 @@
+{
+  "id": "runtime-7c85de3b43a9e13052f1",
+  "name": "Mat4d::TransformVector",
+  "description": "只用双精度矩阵左上三阶线性部分映射位移，等同于仿射输入 W 为 0。",
+  "order": 99,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::Mat4d::TransformVector",
+      "header": "Math/WorldMath.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/WorldMath.h",
+      "signatures": [
+        {
+          "line": 91,
+          "condition": "",
+          "declaration": "constexpr Vector3d TransformVector(Vector3d v) const;",
+          "parameters": [
+            {
+              "name": "v",
+              "type": "Vector3d",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "v 输入源空间位移或方向，使用该矩阵约定的长度单位。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector3d",
+              "description": "返回受旋转、缩放或剪切影响的 Vector3d，忽略平移列和底行。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可在任意线程并发只读调用，计算期间须避免并发改写参与运算的对象。",
+      "lifetime": "结果按值返回，可独立于参与计算的对象使用。",
+      "usage": "返回受旋转、缩放或剪切影响的 Vector3d，忽略平移列和底行。\n不做归一化或逆转置。非均匀缩放下的表面法线应另用线性部分的逆转置。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/WorldMath.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseTransformVector(const Mat4d& mat4d, Vector3d v) {\n    return mat4d.TransformVector(v);\n}"
+    }
+  }
+}

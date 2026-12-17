@@ -1,0 +1,29 @@
+{
+  "id": "fw-03d28c3ce172bf68",
+  "name": "IReplicationSource::~IReplicationSource",
+  "description": "为复制源提供虚析构。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::IReplicationSource::~IReplicationSource",
+      "header": "GameSproutFramework/ReplicationApi.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/ReplicationApi.h",
+      "signatures": [
+        {
+          "line": 25,
+          "condition": "",
+          "declaration": "virtual ~IReplicationSource() = default;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由复制会话在 Runtime 所属线程同步调用。接口函数不得抛出异常。",
+      "lifetime": "字段缓冲由调用方提供。脚本接口、跨度及底层数据仅在本次调用期间借用。",
+      "usage": "实现的生命周期由脚本实例或其创建者管理。宿主只借用接口，切勿对 Runtime 的脚本接口执行 delete。",
+      "example": "static_assert(std::has_virtual_destructor_v<IReplicationSource>);"
+    }
+  }
+}

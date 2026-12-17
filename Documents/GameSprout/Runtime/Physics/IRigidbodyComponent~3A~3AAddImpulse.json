@@ -1,0 +1,58 @@
+{
+  "id": "runtime-36e9ee9eb087558372dd",
+  "name": "IRigidbodyComponent::AddImpulse",
+  "description": "给动态刚体累加一次世界冲量，适合跳跃等瞬时动量变化。",
+  "order": 44,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRigidbodyComponent::AddImpulse",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 93,
+          "condition": "",
+          "declaration": "virtual bool AddImpulse(Vector3) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "Vector3",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "kg·m/s",
+              "description": "输入冲量向量，单位 kg·m/s，各分量及与已有冲量相加的结果必须有限。相同冲量下速度增量与质量有关。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入冲量向量，单位 kg·m/s，各分量及与已有冲量相加的结果必须有限。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "已启用的动态刚体接受时返回 true，合并同一步的冲量。全冻结时合法请求返回 true 但不累计，读取速度需等状态发布。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "禁用、运动学类型、输入非有限或累计溢出",
+          "effect": "返回 false，已排队冲量保持不变。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程提交，可在脚本固定更新中调用。由后续物理同步处理。",
+      "lifetime": "按值存储。下次正时间物理同步把冲量提交给后端并清空，射线查询不消费。进入全冻结或重置会话时丢弃待执行值。",
+      "usage": "已启用的动态刚体接受时返回 true，合并同一步的冲量。全冻结时合法请求返回 true 但不累计，读取速度需等状态发布。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseAddImpulse(IRigidbodyComponent& body, Vector3 direction) {\n    return body.AddImpulse(direction);\n}"
+    }
+  }
+}

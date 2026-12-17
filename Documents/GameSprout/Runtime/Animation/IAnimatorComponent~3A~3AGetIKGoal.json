@@ -1,0 +1,47 @@
+{
+  "id": "runtime-6f26d0ee864a6374a0a0",
+  "name": "IAnimatorComponent::GetIKGoal",
+  "description": "读取某只手或脚当前设置的目标和弯曲提示，适合只修改一项权重。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::GetIKGoal",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 17,
+          "condition": "",
+          "declaration": "virtual AnimatorIKGoal GetIKGoal(AvatarIKGoal) const = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "AvatarIKGoal",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 LeftFoot、RightFoot、LeftHand 或 RightHand。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "AnimatorIKGoal",
+              "description": "返回 Animator 局部空间的目标值和三种权重，不代表求解后的实际肢端位置。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "仅在所属 Runtime 宿主线程使用。禁止递归推进 Update 或从资源提供者回调重入。",
+      "lifetime": "返回值是独立副本，不随组件之后的修改而更新。",
+      "usage": "返回 Animator 局部空间的目标值和三种权重，不代表求解后的实际肢端位置。\n非法枚举返回默认目标，位置与旋转权重为零。需自行验证枚举。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadIKGoal(const IAnimatorComponent& animator, AvatarIKGoal avatarIKGoal) {\n    return animator.GetIKGoal(avatarIKGoal);\n}"
+    }
+  }
+}

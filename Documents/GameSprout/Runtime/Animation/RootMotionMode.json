@@ -1,0 +1,48 @@
+{
+  "id": "runtime-0abce4be1ac5d82819ad",
+  "name": "RootMotionMode",
+  "description": "决定根运动是否被提取以及谁来驱动角色。",
+  "order": 67,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::RootMotionMode",
+      "header": "RuntimeAnimationData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationData.h",
+      "signatures": [
+        {
+          "line": 35,
+          "condition": "",
+          "declaration": "enum class RootMotionMode : std::uint8_t {\n    Disabled,\n    ExtractOnly,\n    ApplyToObject\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Disabled",
+          "type": "",
+          "value": "0",
+          "description": "不使用根运动。"
+        },
+        {
+          "name": "ExtractOnly",
+          "type": "",
+          "value": "1",
+          "description": "仅提取位移和旋转，由游戏决定怎样应用。"
+        },
+        {
+          "name": "ApplyToObject",
+          "type": "",
+          "value": "2",
+          "description": "将提取的根运动应用到对象变换。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 ExtractOnly 枚举值的精确相等。仅提取位移和旋转，由游戏决定怎样应用。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationData.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsExtractOnly(RootMotionMode value) {\n    return value == RootMotionMode::ExtractOnly;\n}"
+    }
+  }
+}

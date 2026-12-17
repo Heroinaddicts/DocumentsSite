@@ -1,0 +1,54 @@
+{
+  "id": "runtime-f18bdbf560b58b687095",
+  "name": "RuntimeLogRecord",
+  "description": "运行时投递给监听者的日志快照，若要长期保留应复制。",
+  "order": 36,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::RuntimeLogRecord",
+      "header": "RuntimeLogApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLogApi.h",
+      "signatures": [
+        {
+          "line": 38,
+          "condition": "",
+          "declaration": "struct RuntimeLogRecord {\n    RuntimeLogLevel Level;\n    std::string Message;\n    std::string File;\n    std::uint_least32_t Line;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Level",
+          "type": "RuntimeLogLevel",
+          "value": "",
+          "description": "决定过滤与展示方式的日志级别。"
+        },
+        {
+          "name": "Message",
+          "type": "std::string",
+          "value": "",
+          "description": "运行时输出的诊断正文。"
+        },
+        {
+          "name": "File",
+          "type": "std::string",
+          "value": "",
+          "description": "产生日志的源文件名。"
+        },
+        {
+          "name": "Line",
+          "type": "std::uint_least32_t",
+          "value": "",
+          "description": "产生日志的源代码行号。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "将监听者交给 RegisterLogListener，释放前先注销。回调内只保存需要的值，不再次写日志。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLogApi.h\"\n\nusing namespace GameSproutRuntime;\n\nstruct ErrorCount : IRuntimeLogListener {\n    unsigned errors = 0;\n    void OnRuntimeLog(const RuntimeLogRecord& record) override {\n        if (record.Level == RuntimeLogLevel::Error) ++errors;\n    }\n};"
+    }
+  }
+}

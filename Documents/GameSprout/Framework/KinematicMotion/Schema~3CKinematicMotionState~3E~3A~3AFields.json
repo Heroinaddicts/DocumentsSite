@@ -1,0 +1,29 @@
+{
+  "id": "fw-581343dcc0631452",
+  "name": "Schema<KinematicMotionState>::Fields",
+  "description": "运动段的 11 个公开字段描述符。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "GameSproutFramework::Schema<KinematicMotionState>::Fields",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 40,
+          "condition": "",
+          "declaration": "    static constexpr auto Fields = std::tuple{\n        Describe<&T::Generation>(Name, \"Generation\", Visibility::Relevant),\n        Describe<&T::FromX>(Name, \"FromX\", Visibility::Relevant),\n        Describe<&T::FromY>(Name, \"FromY\", Visibility::Relevant),\n        Describe<&T::FromZ>(Name, \"FromZ\", Visibility::Relevant),\n        Describe<&T::ToX>(Name, \"ToX\", Visibility::Relevant),\n        Describe<&T::ToY>(Name, \"ToY\", Visibility::Relevant),\n        Describe<&T::ToZ>(Name, \"ToZ\", Visibility::Relevant),\n        Describe<&T::Steps>(Name, \"Steps\", Visibility::Relevant),\n        Describe<&T::Elapsed>(Name, \"Elapsed\", Visibility::Relevant),\n        Describe<&T::DrivesObject>(Name, \"DrivesObject\", Visibility::Relevant),\n        Describe<&T::Stream>(Name, \"Stream\", Visibility::Relevant)\n    };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期确定。",
+      "lifetime": "类型和静态元数据不持有运行时对象。",
+      "usage": "以成员指针声明代次、起终点、步数、进度、驱动标志和流标记。发送时仍按字段 ID 排序。",
+      "example": "constexpr auto count = std::tuple_size_v<decltype(Schema<KinematicMotionState>::Fields)>;\nstatic_assert(count == 11);"
+    }
+  }
+}

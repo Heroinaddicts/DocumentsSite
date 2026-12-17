@@ -1,0 +1,69 @@
+{
+  "id": "runtime-53d63ad38cf58cfe2b3b",
+  "name": "IWeatherRuntime::TriggerLightning",
+  "description": "在已启用天气的场景立即启动一次可与其他闪电叠加的闪击。",
+  "order": 75,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IWeatherRuntime::TriggerLightning",
+      "header": "RuntimeWeatherApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeWeatherApi.h",
+      "signatures": [
+        {
+          "line": 134,
+          "condition": "",
+          "declaration": "virtual bool TriggerLightning(IScene&,const WeatherLightning&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "IScene &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入本 Runtime 中仍挂接的场景根，调用期间须有效。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入本 Runtime 中仍挂接的场景根，调用期间须有效。"
+                }
+              ]
+            },
+            {
+              "name": "",
+              "type": "const WeatherLightning &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入落点、高度与照明半径以米计、持续时间以秒计的合法闪电参数，种子控制形状。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，闪光比例从 1 开始、更新序号并使画面失效，闪电和环境监听者在事件边界获通知。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "场景无效、天气关闭、参数越界、Runtime 关闭中或事件序号耗尽",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "由 Runtime 所属宿主线程调用，和场景时钟、注册表及事件派发串行。",
+      "lifetime": "场景复制闪击数据并随时间衰减，事件排队时保存值副本。",
+      "usage": "成功返回 true，闪光比例从 1 开始、更新序号并使画面失效，闪电和环境监听者在事件边界获通知。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeWeatherApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseTriggerLightning(\n        IWeatherRuntime& weather,\n        IScene& scene,\n        const WeatherLightning& weatherLightning) {\n    return weather.TriggerLightning(scene, weatherLightning);\n}"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "runtime-ee12f1d75e63f9223094",
+  "name": "InputContactId",
+  "description": "设备和触控面范围内非零的触点标识。",
+  "order": 58,
+  "api": {
+    "C++": {
+      "kind": "alias",
+      "symbol": "GameSproutRuntime::InputContactId",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 28,
+          "condition": "",
+          "declaration": "using InputContactId = std::uint64_t;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "区分来自不同设备的触点时同时保存设备标识和触点标识。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nstruct ContactKey {\n    InputDeviceId device{};\n    InputContactId contact{};\n    bool operator==(const ContactKey&) const = default;\n};"
+    }
+  }
+}

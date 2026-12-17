@@ -1,0 +1,42 @@
+{
+  "id": "runtime-cc5a834a16ed227c1f65",
+  "name": "MaterialShadingModel",
+  "description": "在没有自定义着色器引用时区分内置材质的预览与受光路径。",
+  "order": 27,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::MaterialShadingModel",
+      "header": "RuntimeResourceApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeResourceApi.h",
+      "signatures": [
+        {
+          "line": 134,
+          "condition": "",
+          "declaration": "enum class MaterialShadingModel : std::uint8_t {\n    Preview,\n    Lit\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Preview",
+          "type": "",
+          "value": "0",
+          "description": "默认的内置预览材质模型，用基础颜色与贴图呈现表面，适用于快速检查资源外观。"
+        },
+        {
+          "name": "Lit",
+          "type": "",
+          "value": "1",
+          "description": "内置受光材质模型，使用金属度、粗糙度、法线和环境反射等表面参数，颜色按线性空间处理。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Lit 枚举值的精确相等。内置受光材质模型，使用金属度、粗糙度、法线和环境反射等表面参数，颜色按线性空间处理。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeResourceApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsLit(MaterialShadingModel value) {\n    return value == MaterialShadingModel::Lit;\n}"
+    }
+  }
+}

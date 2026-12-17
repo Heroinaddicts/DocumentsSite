@@ -1,0 +1,40 @@
+{
+  "id": "runtime-14f4bffa3db477052d48",
+  "name": "IScene::GetMainCamera",
+  "description": "查询本场景默认游戏相机。",
+  "order": 64,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IScene::GetMainCamera",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 291,
+          "condition": "",
+          "declaration": "virtual ICameraComponent* GetMainCamera() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "ICameraComponent*",
+              "description": "返回绑定的 Camera 组件，编辑器观察相机另行管理。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未设置或已清除",
+          "effect": "返回 nullptr。"
+        }
+      ],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "相机属于原节点，删除节点、移除组件或卸载场景后重新查询。",
+      "usage": "返回绑定的 Camera 组件，编辑器观察相机另行管理。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadMainCamera(const IScene& scene) {\n    return scene.GetMainCamera();\n}"
+    }
+  }
+}

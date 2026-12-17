@@ -1,0 +1,42 @@
+{
+  "id": "runtime-3f1de467dbb7a6267ec0",
+  "name": "DebugDrawList",
+  "description": "本次渲染借用的世界空间调试几何集合，线段和三角形合计最多 1,048,576 个顶点。",
+  "order": 40,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::DebugDrawList",
+      "header": "RuntimeRenderApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeRenderApi.h",
+      "signatures": [
+        {
+          "line": 54,
+          "condition": "",
+          "declaration": "struct DebugDrawList {\n    std::vector<DebugLine> Lines;\n    std::vector<DebugTriangle> Triangles;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Lines",
+          "type": "std::vector<DebugLine>",
+          "value": "",
+          "description": "要绘制的世界线段数组，默认空。每条消耗两个顶点，可由碰撞器或选中轮廓查询追加。"
+        },
+        {
+          "name": "Triangles",
+          "type": "std::vector<DebugTriangle>",
+          "value": "",
+          "description": "要填充的世界三角形数组，默认空。每个消耗三个顶点，与线段共享容量上限。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IRuntimeRenderer::AppendColliderWireframes 使用。按当前碰撞形状与变换追加调试线框，网格碰撞器用绑定几何或烹制后的凸包，无需启动物理世界。\n场景和列表仅借用到调用结束。新线段以世界坐标值存入调用方列表，后续变换不会自动更新。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeRenderApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseAppendColliderWireframes(\n        IRuntimeRenderer& renderer,\n        IScene* scene,\n        const ColliderDebugOptions& options,\n        DebugDrawList& draw) {\n    return renderer.AppendColliderWireframes(scene, options, draw);\n}"
+    }
+  }
+}

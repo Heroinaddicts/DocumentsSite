@@ -1,0 +1,35 @@
+{
+  "id": "fw-c11a848623ebba3e",
+  "name": "Caller::Standalone",
+  "description": "判断请求是否通过单机派发。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::Caller::Standalone",
+      "header": "GameSproutFramework/Requests.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Requests.h",
+      "signatures": [
+        {
+          "line": 210,
+          "condition": "",
+          "declaration": "[[nodiscard]] bool Standalone() const noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "单机为 true，联机为 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程处理。规则与回执由 Runtime 分别派发。",
+      "lifetime": "限当前世界和原请求实例。回调传入的引用不可保留，跨帧仅保存值或票据。",
+      "usage": "单机同样异步回执，仍须执行参数和规则校验。",
+      "example": "const bool local = caller.Standalone();"
+    }
+  }
+}

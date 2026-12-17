@@ -1,0 +1,58 @@
+{
+  "id": "fw-751b8211f3afc50f",
+  "name": "FieldId",
+  "description": "按类型名和字段名计算 64 位字段标识。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutFramework::FieldId",
+      "header": "GameSproutFramework/Schema.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Schema.h",
+      "signatures": [
+        {
+          "line": 39,
+          "condition": "",
+          "declaration": "constexpr std::uint64_t FieldId(std::string_view type, std::string_view field) noexcept;",
+          "parameters": [
+            {
+              "name": "type",
+              "type": "std::string_view",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "状态类型的完整 UTF-8 名称，必须与 Schema<T>::Name 一致。",
+              "constraints": []
+            },
+            {
+              "name": "field",
+              "type": "std::string_view",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "成员标识符的 UTF-8 字节，不含类型前缀。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "description": "确定的字段 ID。函数本身不检测重名或碰撞。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期计算与声明扫描不依赖运行世界。",
+      "lifetime": "只在求值期间读取字符串。",
+      "usage": "按 UTF-8 字节依次散列类型名、点号和字段名，使用 FNV-1a。改名会影响标识，改变可见性则影响模式指纹。",
+      "example": "constexpr auto hp = FieldId(\"Vitals\", \"Health\");"
+    }
+  }
+}

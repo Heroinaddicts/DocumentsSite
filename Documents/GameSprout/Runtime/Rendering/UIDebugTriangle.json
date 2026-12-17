@@ -1,0 +1,54 @@
+{
+  "id": "runtime-f0eb60c2c17abc047471",
+  "name": "UIDebugTriangle",
+  "description": "以渲染目标像素指定的屏幕调试三角形，在画布之后绘制，不需要世界相机。",
+  "order": 41,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::UIDebugTriangle",
+      "header": "RuntimeRenderApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeRenderApi.h",
+      "signatures": [
+        {
+          "line": 59,
+          "condition": "",
+          "declaration": "struct UIDebugTriangle {\n    Vector2 A;\n    Vector2 B;\n    Vector2 C;\n    Color Tint;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "A",
+          "type": "Vector2",
+          "value": "",
+          "description": "屏幕三角形第一个顶点，坐标原点为渲染目标左上角，单位像素。"
+        },
+        {
+          "name": "B",
+          "type": "Vector2",
+          "value": "",
+          "description": "屏幕三角形第二个顶点，X 向右、Y 向下，使用目标像素坐标。"
+        },
+        {
+          "name": "C",
+          "type": "Vector2",
+          "value": "",
+          "description": "屏幕三角形第三个顶点，单位为目标像素，转换到裁剪空间后坐标须有限。"
+        },
+        {
+          "name": "Tint",
+          "type": "Color",
+          "value": "",
+          "description": "叠加三角形三个顶点共用的线性 RGBA 颜色，默认白色，非有限分量会使绘制失败。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 A。屏幕三角形第一个顶点，坐标原点为渲染目标左上角，单位像素。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeRenderApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadA(const UIDebugTriangle& data) {\n    return data.A;\n}"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "runtime-36a76260f6d36f913f8d",
+  "name": "ICanvasComponent",
+  "description": "为 UI 子树提供布局空间、缩放参数和呈现模式，布局坐标向右向上为正。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::ICanvasComponent",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 388,
+          "condition": "",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE ICanvasComponent : public IComponent {\npublic:\n    virtual CanvasRenderMode GetRenderMode() const = 0;\n    virtual void SetRenderMode(CanvasRenderMode mode) = 0;\n    virtual Vector2 GetReferenceResolution() const = 0;\n    virtual bool SetReferenceResolution(Vector2 resolution) = 0;\n    virtual float GetPixelsPerUnit() const = 0;\n    virtual bool SetPixelsPerUnit(float value) = 0;\n    virtual CanvasScaleSettings GetScaleSettings() const;\n    virtual bool SetScaleSettings(const CanvasScaleSettings&);\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "对象和组件由 Runtime 管理。移除、停用或销毁后重新查找，不跨生命周期持有指针。",
+      "usage": "区分画布的屏幕空间与世界空间设置，供层级查找和布局分流。\n组件由 Runtime 持有，返回独立值。后续修改不会同步到此前取出的副本。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadRenderMode(const ICanvasComponent& canvas) {\n    return canvas.GetRenderMode();\n}"
+    }
+  }
+}

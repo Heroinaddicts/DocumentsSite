@@ -1,0 +1,52 @@
+{
+  "id": "runtime-c7eb67a063aa9d29b83d",
+  "name": "IGameObject::SetName",
+  "description": "修改显示名称并在名称改变时发出 Rename 通知。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameObject::SetName",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 162,
+          "condition": "",
+          "declaration": "virtual void SetName(const std::string& name) = 0;",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "const std::string &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "新名称，接口本身不生成唯一后缀。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值，保留对象实例号。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "同名或对象不可用",
+          "effect": "忽略。需要作者撤销历史时经正式编辑事务改名。"
+        }
+      ],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "限当前对象存活期间调用，返回的值可复制保存。",
+      "usage": "无返回值，保留对象实例号。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nvoid UseSetName(IGameObject& node, const std::string& name) {\n    node.SetName(name);\n}"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "player-8325eb6cd6b1348b544c",
+  "name": "ClientHostABIVersion",
+  "description": "多人客户端函数表版本，当前为 2。Player 在调用任何回调前检查该值，独立于服务器和脚本 ABI。使用自定义客户端入口时，需用同一版 SDK 重建 GameLogic 和 Player。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "GameSproutHost::ClientHostABIVersion",
+      "header": "GameSproutHost/ClientHostApi.h",
+      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ClientHostApi.h",
+      "signatures": [
+        {
+          "line": 45,
+          "condition": "",
+          "declaration": "inline constexpr std::uint32_t ClientHostABIVersion = 2;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "表中 Version 与 ClientHostABIVersion 不相等",
+          "effect": "Player 拒绝启动自定义多人客户端。"
+        }
+      ],
+      "threading": "可在编译期读取。宿主在所属线程加载 GameLogic 后同步查询，在进入 Start 前完成校验。",
+      "lifetime": "编译期常量，随当前 SDK 头文件定义。",
+      "usage": "版本号独立于脚本模块和另一端的宿主 ABI。读取其他表成员前先核对 Version。GameLogic 与宿主使用一致的 C++20 SDK、架构和运行库。",
+      "example": "#include <GameSproutHost/ClientHostApi.h>\n\nstatic_assert(GameSproutHost::ClientHostABIVersion == 2);\nstatic_assert(GameSproutHost::ClientHostAPI{}.Version == GameSproutHost::ClientHostABIVersion);"
+    }
+  }
+}

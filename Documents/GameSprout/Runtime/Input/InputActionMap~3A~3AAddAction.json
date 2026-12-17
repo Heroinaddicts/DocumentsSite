@@ -1,0 +1,63 @@
+{
+  "id": "runtime-b141be5b3904406195e8",
+  "name": "InputActionMap::AddAction",
+  "description": "在动作表中声明一个具名动作，建立相应类型的初始零状态。",
+  "order": 40,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::InputActionMap::AddAction",
+      "header": "RuntimeInputActions.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputActions.h",
+      "signatures": [
+        {
+          "line": 62,
+          "condition": "",
+          "declaration": "bool AddAction(std::string name, InputActionType type);",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "std::string",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入非空且在本表中唯一的名称，按字符串精确区分。",
+              "constraints": []
+            },
+            {
+              "name": "type",
+              "type": "InputActionType",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 Button、Axis 或 Vector2，决定后续允许的绑定方式和结果字段。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "首次插入返回 true。新动作没有绑定，需添加输入来源并求值才会产生非零状态。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "空名称、重复名称或非法类型",
+          "effect": "返回 false，不覆盖已有动作的类型、绑定或状态。"
+        }
+      ],
+      "threading": "由动作表拥有者串行调用。脚本通常在宿主线程配置和求值，表内没有并发写入保护。",
+      "lifetime": "名称以值传入并保存在表内。动作记录随动作表存在，清除绑定不删除名称。",
+      "usage": "初始化时建立一次映射。在宿主提交本帧输入后求值一次，复用结果直到下一帧，避免多次消费同一个按下边沿。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputActions.h\"\n\nusing namespace GameSproutRuntime;\n\nbool BindJump(InputActionMap& actions) {\n    return actions.AddAction(\"Jump\", InputActionType::Button) &&\n           actions.Bind(\"Jump\", InputActionControl::Key(InputKey::Space));\n}\nbool EvaluateJump(InputActionMap& actions, IGameSproutRuntime& runtime) {\n    actions.Evaluate(runtime.GetInputState());\n    const InputActionState* jump = actions.GetAction(\"Jump\");\n    return jump && jump->Button.Pressed;\n}"
+    }
+  }
+}

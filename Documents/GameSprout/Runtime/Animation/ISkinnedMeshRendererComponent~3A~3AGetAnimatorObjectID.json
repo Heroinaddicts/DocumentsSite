@@ -1,0 +1,35 @@
+{
+  "id": "runtime-3c797fa158b1cffeec5e",
+  "name": "ISkinnedMeshRendererComponent::GetAnimatorObjectID",
+  "description": "查询提供当前蒙皮骨骼的 Animator 所在对象标识。",
+  "order": 52,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ISkinnedMeshRendererComponent::GetAnimatorObjectID",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 77,
+          "condition": "",
+          "declaration": "virtual std::uint64_t GetAnimatorObjectID() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "description": "返回运行对象 ID。不会检查自定义矩阵覆盖是否生效。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "仅在所属 Runtime 宿主线程使用。禁止递归推进 Update 或从资源提供者回调重入。",
+      "lifetime": "仅由 Runtime 提供实例标识，不可跨世界复用。借用的组件须在删除前停止访问。",
+      "usage": "返回运行对象 ID。不会检查自定义矩阵覆盖是否生效。\n0 表示未绑定或引用已清除。使用前重新解析同场景对象和组件。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadAnimatorObjectID(const ISkinnedMeshRendererComponent& skinnedMeshRenderer) {\n    return skinnedMeshRenderer.GetAnimatorObjectID();\n}"
+    }
+  }
+}

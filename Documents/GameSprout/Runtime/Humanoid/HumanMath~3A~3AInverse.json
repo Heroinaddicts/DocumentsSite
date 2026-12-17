@@ -1,0 +1,53 @@
+{
+  "id": "runtime-eea67188842b145f91e2",
+  "name": "HumanMath::Inverse",
+  "description": "求旋转的逆，用于把模型空间方向转回父节点局部空间。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::HumanMath::Inverse",
+      "header": "HumanoidValidation.h",
+      "source": "GameSprout/GameSproutRuntime/Api/HumanoidValidation.h",
+      "signatures": [
+        {
+          "line": 27,
+          "condition": "",
+          "declaration": "inline Quaternion Inverse(Quaternion q);",
+          "parameters": [
+            {
+              "name": "q",
+              "type": "Quaternion",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入有限、非零的 XYZW 四元数，先尝试归一化。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入有限、非零的 XYZW 四元数，先尝试归一化。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Quaternion",
+              "description": "返回归一化旋转的共轭，向量部分取反。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值计算，可并行调用，不依赖场景或 Runtime。",
+      "lifetime": "参数按值传入，结果按值返回，无共享存储。",
+      "usage": "返回归一化旋转的共轭，向量部分取反。\n没有失败标志。零值和非有限值会使归一化失败，调用前须保证旋转有效。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"HumanoidValidation.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseInverse(Quaternion q) {\n    return HumanMath::Inverse(q);\n}"
+    }
+  }
+}

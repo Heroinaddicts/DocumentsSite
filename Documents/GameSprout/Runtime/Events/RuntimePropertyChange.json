@@ -1,0 +1,54 @@
+{
+  "id": "runtime-b0dbb32f3428c6720b48",
+  "name": "RuntimePropertyChange",
+  "description": "细分对象属性变化原因，便于观察者按需刷新。",
+  "order": 39,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::RuntimePropertyChange",
+      "header": "RuntimePropertyObserver.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePropertyObserver.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "enum class RuntimePropertyChange : std::uint8_t {\n    None = 0,\n    Authored = 1,\n    TransformPose = 2,\n    ScriptFields = 4\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "None",
+          "type": "",
+          "value": "0",
+          "description": "未标记属性变化。"
+        },
+        {
+          "name": "Authored",
+          "type": "",
+          "value": "1",
+          "description": "作者属性发生修改，同时触发场景节点事件。"
+        },
+        {
+          "name": "TransformPose",
+          "type": "",
+          "value": "2",
+          "description": "变换姿态更新，可能来自模拟或动画。"
+        },
+        {
+          "name": "ScriptFields",
+          "type": "",
+          "value": "4",
+          "description": "用户脚本字段值发生变化。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "实现观察者的通知函数，保存值或对象标识，稍后按需重查。使用 RegisterObjectPropertyObserver 注册，在销毁前注销。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePropertyObserver.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nstruct Watch : IRuntimePropertyObserver {\n    std::uint64_t dirty = 0;\n    void OnRuntimeObjectPropertiesChanged(std::uint64_t, std::uint64_t id) override {\n        dirty = id;\n    }\n};\nstruct Detail : IRuntimeDetailedPropertyObserver {\n    std::uint64_t dirty = 0;\n    RuntimePropertyChange last{};\n    void OnRuntimeObjectPropertiesChanged(std::uint64_t scene, std::uint64_t id,\n                                          RuntimePropertyChange change) override {\n        last = change;\n        dirty = id;\n    }\n};"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "id": "fw-39ef92e0a0699e0e",
+  "name": "ServerScript",
+  "description": "在 Server 和 Standalone 执行规则，按状态类型自动管理属性事务。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutFramework::ServerScript",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "template<class T = void> class ServerScript;",
+          "parameters": [],
+          "returns": []
+        },
+        {
+          "line": 243,
+          "condition": "无状态特化，可直接派生 ServerScript<>。",
+          "declaration": "template<> class ServerScript<void> : public Detail::PlayerBehaviour<ServerPlayers>, public IReplicationSource, public Detail::IRequestHandlerV2 {\npublic:\n    static constexpr auto GameSproutScriptTarget = GameSproutRuntime::ScriptTarget::Server;\n};",
+          "parameters": [],
+          "returns": []
+        },
+        {
+          "line": 535,
+          "condition": "有状态版本，公开面仅列出状态字段，方法见各条目。",
+          "declaration": "template<class T> class ServerScript : public ServerScript<> {\nprotected:\n    typename Schema<T>::Writer& State = _Rules.State;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "State",
+          "type": "typename Schema<T>::Writer&",
+          "value": "",
+          "description": "仅有状态版本提供。受保护的字段代理，写入只在本次规则事务内有效。"
+        },
+        {
+          "name": "GameSproutScriptTarget",
+          "type": "static constexpr auto",
+          "value": "GameSproutRuntime::ScriptTarget::Server",
+          "description": "供脚本注册系统筛选执行域。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "显式拒绝、校验未通过、数值无效或异常",
+          "effect": "本次草稿不提交，SetOwner 的请求也不生效。"
+        },
+        {
+          "when": "同一个规则重入",
+          "effect": "忙碌时抛出 std::logic_error。"
+        }
+      ],
+      "threading": "由 Runtime 在所属线程同步派发。不要从工作线程或另一个脚本的回调访问当前草稿。",
+      "lifetime": "由 Runtime 创建并释放脚本实例。视图和 Runtime 指针只在当前回调内借用。",
+      "usage": "使用 ServerScript<> 编写无状态规则。ServerScript<T> 要求 T 有 Schema 特化，自动声明复制根，每次派发独立提交或回滚 State 草稿。通过 Players() 取得 ServerPlayers。普通回调抛错会回滚并交由 Runtime 处理，属性事务不撤销已发生的外部操作。 生命周期委托由基类完成，业务类只需覆盖 OnCreate、FixedUpdate 等回调。",
+      "example": "struct Damage final : ServerScript<Vitals> {\n    void OnInitialized(GameSproutRuntime::IGameSproutRuntime*) override {\n        if (State.Invincible.Get()) return;\n        State.Health -= 10.f;\n        if (State.Health.Get() < 0) Reject();\n    }\n};"
+    }
+  }
+}

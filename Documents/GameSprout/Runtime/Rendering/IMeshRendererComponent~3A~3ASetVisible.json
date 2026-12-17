@@ -1,0 +1,47 @@
+{
+  "id": "runtime-f20dc8dd889e912d5df7",
+  "name": "IMeshRendererComponent::SetVisible",
+  "description": "设置网格渲染的可见开关而保留对象及其材质绑定。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IMeshRendererComponent::SetVisible",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 432,
+          "condition": "",
+          "declaration": "virtual void SetVisible(bool visible) = 0;",
+          "parameters": [
+            {
+              "name": "visible",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 true 允许显示，false 隐藏该网格。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。改变时通知组件更新，重复设置不发通知。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由宿主线程修改活动期内的组件，不与渲染或场景销毁并发。",
+      "lifetime": "输入在调用时复制，结果随组件保存至下次修改或组件销毁。",
+      "usage": "无返回值。改变时通知组件更新，重复设置不发通知。\n开启仅允许网格参与后续筛选，不绕过非活动层级、剔除或 ShadowsOnly 限制。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseSetVisible(IMeshRendererComponent& meshRenderer, bool visible) {\n    meshRenderer.SetVisible(visible);\n}"
+    }
+  }
+}

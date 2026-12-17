@@ -1,0 +1,60 @@
+{
+  "id": "runtime-c88ebecd82bfaa1099bc",
+  "name": "FontRenderData",
+  "description": "预处理字体的字形表、基线度量和图集身份，由 LoadFont 返回，像素通过图集引用单独读取。",
+  "order": 26,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::FontRenderData",
+      "header": "RuntimeResourceApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeResourceApi.h",
+      "signatures": [
+        {
+          "line": 128,
+          "condition": "",
+          "declaration": "struct FontRenderData {\n    ResourceReference Atlas;\n    float PixelSize = 0;\n    float Ascent = 0;\n    float Descent = 0;\n    std::vector<FontGlyph> Glyphs;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Atlas",
+          "type": "ResourceReference",
+          "value": "",
+          "description": "字形图集的纹理资源引用，必须有有效的 Guid 与 LocalID，可交给 LoadTexture 读取像素。"
+        },
+        {
+          "name": "PixelSize",
+          "type": "float",
+          "value": "0",
+          "description": "烘焙字形所用的字号，单位为像素。初值 0 不能作为有效字号，解码要求有限且大于 0。"
+        },
+        {
+          "name": "Ascent",
+          "type": "float",
+          "value": "0",
+          "description": "字体基线以上的上升距离，单位为烘焙时的像素，默认 0，解码要求有限数值。"
+        },
+        {
+          "name": "Descent",
+          "type": "float",
+          "value": "0",
+          "description": "字体基线以下的下降距离，单位为烘焙时的像素，默认 0，解码要求有限数值。"
+        },
+        {
+          "name": "Glyphs",
+          "type": "std::vector<FontGlyph>",
+          "value": "",
+          "description": "按码点提供的字形及其图集位置和步进。当前字体产物要求至少 1 条且不超过 4096 条。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IRuntimeResourceProvider::LoadFont 使用。为文本排版装入字形度量及图集身份。\n资源引用仅在调用期间借用，输出数据由调用方持有。关联资源仍以身份引用，需要时另行加载。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeResourceApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseLoadFont(\n        IRuntimeResourceProvider& provider,\n        const ResourceReference& resource,\n        FontRenderData& data,\n        std::string& error) {\n    return provider.LoadFont(resource, data, error);\n}"
+    }
+  }
+}

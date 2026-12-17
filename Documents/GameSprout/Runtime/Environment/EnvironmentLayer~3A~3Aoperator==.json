@@ -1,0 +1,47 @@
+{
+  "id": "runtime-7c810c70fa7189dd4fc1",
+  "name": "EnvironmentLayer::operator==",
+  "description": "判断两份环境层的标识、覆盖项顺序、优先级、权重及可选区域是否一致。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::EnvironmentLayer::operator==",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 56,
+          "condition": "",
+          "declaration": "bool operator==(const EnvironmentLayer&) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const EnvironmentLayer &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入另一份环境层，与当前值逐项比较。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "所有比较项相同返回 true，任一不同返回 false，不改动环境层。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值运算，输入在读取期间无并发写入即可跨线程使用。",
+      "lifetime": "仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "usage": "所有比较项相同返回 true，任一不同返回 false，不改动环境层。\n缺少区域与显式设置区域不同，覆盖列表不按参数名重新排序。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(const EnvironmentLayer& environmentLayer, const EnvironmentLayer& environmentLayer1) {\n    return environmentLayer == environmentLayer1;\n}"
+    }
+  }
+}

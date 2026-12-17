@@ -1,0 +1,52 @@
+{
+  "id": "runtime-c0037a2acc675f3fabae",
+  "name": "IColliderComponent::RegisterTriggerEnter",
+  "description": "当至少一侧为触发器的形状对开始重叠，或原实体接触切换成触发重叠时接收通知。",
+  "order": 62,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IColliderComponent::RegisterTriggerEnter",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 122,
+          "condition": "",
+          "declaration": "virtual std::uint64_t RegisterTriggerEnter(const fTriggerCallback&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const fTriggerCallback &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入非空回调。回调执行期间借用 TriggerEvent。Self、Other 标识两个具体形状，仅报告重叠，不提供接触点或阻挡响应。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "description": "成功返回本碰撞器内不复用的非零令牌，供 UnregisterTriggerEnter 使用。不会立即调用监听器。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "空回调或令牌空间耗尽",
+          "effect": "返回 0。已存在的重叠不会补发进入。静态对静态不产生该通知，可用运动学或动态对象穿过静态触发区。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程注册。各场景物理步完成后在该线程派发，派发中新增的回调不加入当前这次通知。",
+      "lifetime": "碰撞器保存回调副本，注销或碰撞器释放时解除，脚本调用中注册的监听还随所属脚本释放。事件引用仅本次回调内有效，延后使用需复制数据。",
+      "usage": "保存该回调的登记结果。用同一碰撞体的 UnregisterTriggerEnter 注销后再销毁捕获的对象。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nstd::uint64_t Watch(IColliderComponent& shape, const IColliderComponent::fTriggerCallback& enter) {\n    return shape.RegisterTriggerEnter(enter);\n}"
+    }
+  }
+}

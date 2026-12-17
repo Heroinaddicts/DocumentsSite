@@ -1,0 +1,58 @@
+{
+  "id": "runtime-a0a8328e6e861823461b",
+  "name": "IAnimatorComponent::ApplyRootMotionDelta",
+  "description": "在根运动通知中提交已经按碰撞结果修正的本帧局部运动。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::ApplyRootMotionDelta",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 39,
+          "condition": "",
+          "declaration": "virtual bool ApplyRootMotionDelta(const RootMotionDelta&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const RootMotionDelta &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入角色局部增量，Translation 为有限米数，Rotation 为可归一化四元数。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入角色局部增量，Translation 为有限米数，Rotation 为可归一化四元数。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示占用本轮唯一提交名额并抑制默认增量。监听者全部返回且版本仍有效后才合成到求值姿态。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "通知外、重复提交、播放已停、版本改变或值非法",
+          "effect": "返回 false。提交后若改变播放状态也可能作废，勿再次手动叠加。"
+        }
+      ],
+      "threading": "只在宿主线程该对象 OnRootMotion 回调期间调用，不得递归推进帧。",
+      "lifetime": "平移与归一化旋转复制到本轮派发的暂存值，回调参数不可保存。",
+      "usage": "true 表示占用本轮唯一提交名额并抑制默认增量。监听者全部返回且版本仍有效后才合成到求值姿态。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseApplyRootMotionDelta(IAnimatorComponent& animator, const RootMotionDelta& rootMotionDelta) {\n    return animator.ApplyRootMotionDelta(rootMotionDelta);\n}"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "runtime-7d376b10956896fbe0f5",
+  "name": "IGameSproutRuntime::FindGameObjectWithTag",
+  "description": "按标签寻找已挂接、层级激活且实例 ID 最小的普通对象。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::FindGameObjectWithTag",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 645,
+          "condition": "",
+          "declaration": "virtual IGameObject* FindGameObjectWithTag(const std::string&,const IScene* scene=nullptr) const = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const std::string &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入项目中已定义的完整标签名称。",
+              "constraints": []
+            },
+            {
+              "name": "scene",
+              "type": "const IScene *",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "nullptr",
+              "nullable": true,
+              "unit": "",
+              "description": "输入可选场景以限定范围，nullptr 搜索本 Runtime 所有可见场景。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入可选场景以限定范围，nullptr 搜索本 Runtime 所有可见场景。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IGameObject*",
+              "description": "返回一个匹配对象，场景根不参与匹配。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "标签未定义、场景无效或没有匹配对象",
+          "effect": "返回 nullptr。"
+        }
+      ],
+      "threading": "在 Runtime 所属宿主线程调用。",
+      "lifetime": "指针由 Runtime 持有，对象销毁后失效，暂存场景期间不可访问。",
+      "usage": "返回一个匹配对象，场景根不参与匹配。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nauto UseFindGameObjectWithTag(const IGameSproutRuntime& runtime, const std::string& name) {\n    return runtime.FindGameObjectWithTag(name);\n}"
+    }
+  }
+}

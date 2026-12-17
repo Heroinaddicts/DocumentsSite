@@ -1,0 +1,29 @@
+{
+  "id": "fw-87d17d28900cbf34",
+  "name": "Schema<KinematicMotionState>::Reader",
+  "description": "公开投影直接使用运动段值类型。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "alias",
+      "symbol": "GameSproutFramework::Schema<KinematicMotionState>::Reader",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 53,
+          "condition": "",
+          "declaration": "using Reader = T;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期确定。",
+      "lifetime": "类型和静态元数据不持有运行时对象。",
+      "usage": "本模式的字段都是 Relevant，ClientScript 的 State 仍以常量引用暴露。",
+      "example": "static_assert(std::is_same_v<Schema<KinematicMotionState>::Reader, KinematicMotionState>);"
+    }
+  }
+}

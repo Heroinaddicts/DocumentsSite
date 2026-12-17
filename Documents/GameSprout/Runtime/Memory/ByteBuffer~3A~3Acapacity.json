@@ -1,0 +1,35 @@
+{
+  "id": "runtime-2da47dc513576159cf27",
+  "name": "ByteBuffer::capacity",
+  "description": "查询无需重新分配即可容纳的字节总数，包含当前有效前缀。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ByteBuffer::capacity",
+      "header": "Memory/ByteBuffer.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Memory/ByteBuffer.h",
+      "signatures": [
+        {
+          "line": 62,
+          "condition": "",
+          "declaration": "size_type capacity() const noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "size_type",
+              "description": "返回 _Capacity，单位为字节。可继续追加的容量为 capacity() 减去 size()。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可在任意线程并发只读访问，查询期间不得并发改变同一缓冲区的状态或销毁它。",
+      "lifetime": "返回的是调用时的数值快照，不持有缓冲区，也不延长其生命周期。",
+      "usage": "先预留足够容量，再设置有效长度。写入前检查下标处于有效前缀内。\nnoexcept。预留但尚未计入 size() 的区域可能未初始化，不能按有效字节读取。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Memory/ByteBuffer.h\"\n\nusing namespace GameSproutRuntime;\n\nByteBuffer Message() {\n    ByteBuffer data;\n    if (data.capacity() < 16) data.reserve(16);\n    data.resize(4);\n    for (auto& b : data) b = 0;\n    data[0] = 1;\n    data.push_back(0xff);\n    return data;\n}"
+    }
+  }
+}

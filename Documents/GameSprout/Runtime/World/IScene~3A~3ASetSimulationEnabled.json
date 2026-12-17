@@ -1,0 +1,47 @@
+{
+  "id": "runtime-e26af1e7691795078004",
+  "name": "IScene::SetSimulationEnabled",
+  "description": "控制场景是否推进游戏更新和固定步模拟。",
+  "order": 61,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IScene::SetSimulationEnabled",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 287,
+          "condition": "",
+          "declaration": "virtual void SetSimulationEnabled(bool enabled);",
+          "parameters": [
+            {
+              "name": "enabled",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "true 允许推进，false 暂停该场景的更新。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值，不重写节点激活、可见性或可渲染状态。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "仅本次宿主会话有效，不写入作者文档。",
+      "usage": "无返回值，不重写节点激活、可见性或可渲染状态。\n接口默认实现为空操作，使用 IsSimulationEnabled 确认宿主效果。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseSetSimulationEnabled(IScene& scene, bool enabled) {\n    scene.SetSimulationEnabled(enabled);\n}"
+    }
+  }
+}

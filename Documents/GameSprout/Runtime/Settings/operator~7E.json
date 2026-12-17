@@ -1,0 +1,47 @@
+{
+  "id": "runtime-beb107963bd11a26f3f0",
+  "name": "operator~",
+  "description": "计算当前 SDK 定义范围内未选中的静态声明，用于按位排除。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::operator~",
+      "header": "RuntimeStaticFlags.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeStaticFlags.h",
+      "signatures": [
+        {
+          "line": 29,
+          "condition": "",
+          "declaration": "constexpr StaticFlags operator~(StaticFlags value) noexcept;",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "StaticFlags",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，需要取反的 StaticFlags 掩码。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "StaticFlags",
+              "description": "按位取反后与 Everything 相交，结果只含低 8 位。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期或运行期的纯位运算，无宿主线程要求。",
+      "lifetime": "仅读取传入值，不保存引用，结果由调用方持有。",
+      "usage": "按位取反后与 Everything 相交，结果只含低 8 位。\n输入中的未知高位不会出现在结果里。该操作不能用作输入合法性判断。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeStaticFlags.h\"\n\nusing namespace GameSproutRuntime;\n\nauto Apply(StaticFlags value) {\n    return ~value;\n}"
+    }
+  }
+}

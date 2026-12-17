@@ -1,0 +1,72 @@
+{
+  "id": "fw-c08d35c3d3970ba4",
+  "name": "EditStatus",
+  "description": "区分一次属性编辑的七种结果。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutFramework::EditStatus",
+      "header": "GameSproutFramework/Attributes.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Attributes.h",
+      "signatures": [
+        {
+          "line": 22,
+          "condition": "",
+          "declaration": "enum class EditStatus { Committed, Unchanged, Rejected, InvalidValue, Busy, Exception, Closed };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Committed",
+          "type": "EditStatus",
+          "value": "",
+          "description": "已提交一项或多项变化。"
+        },
+        {
+          "name": "Unchanged",
+          "type": "EditStatus",
+          "value": "",
+          "description": "最终候选值与编辑前一致，跳过校验与通知。"
+        },
+        {
+          "name": "Rejected",
+          "type": "EditStatus",
+          "value": "",
+          "description": "写入回调返回 false、规则显式拒绝或校验失败。"
+        },
+        {
+          "name": "InvalidValue",
+          "type": "EditStatus",
+          "value": "",
+          "description": "字段写入非有限数、越界或算术溢出，整笔编辑失效。"
+        },
+        {
+          "name": "Busy",
+          "type": "EditStatus",
+          "value": "",
+          "description": "同一存储正在编辑、校验或通知，重入失败。"
+        },
+        {
+          "name": "Exception",
+          "type": "EditStatus",
+          "value": "",
+          "description": "显式 Edit 捕获业务写入或校验异常。"
+        },
+        {
+          "name": "Closed",
+          "type": "EditStatus",
+          "value": "",
+          "description": "在提交前存储的拥有者已经析构。"
+        }
+      ],
+      "errors": [],
+      "threading": "可对本地值进行比较。",
+      "lifetime": "枚举按值传递，不持有任何对象。",
+      "usage": "只有 Committed 与 Unchanged 属于成功。通知异常另看 ObserverFailed。",
+      "example": "EditResult result = store.Edit([](auto& w) { w.Health = 80.f; });\nif (result.Status == EditStatus::Committed) { auto ids = store.TakeChanges(); }"
+    }
+  }
+}

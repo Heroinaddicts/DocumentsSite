@@ -1,0 +1,35 @@
+{
+  "id": "runtime-313b2211632b032a4e7c",
+  "name": "StateSync::FixedStepClock::Fraction",
+  "description": "读取上次累计剩余的步内比例，供显示插值使用。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::StateSync::FixedStepClock::Fraction",
+      "header": "RuntimeStateSync.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeStateSync.h",
+      "signatures": [
+        {
+          "line": 149,
+          "condition": "",
+          "declaration": "double Fraction() const noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "double",
+              "description": "返回 [0,1) 的比例，乘以 StepSeconds 得到剩余秒数。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由持有该值的线程调用，不并发修改同一实例。",
+      "lifetime": "时钟由调用方持有，在同一模拟时间线上复用。重开世界时清零。",
+      "usage": "示例以每秒 3 米模拟，最多处理 4 步，并计算剩余时间对应的采样时刻。连续推进时让时钟与模拟对象一起存活，仅在重置时清空。\n尚未累计或刚清空时为 0。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeStateSync.h\"\n\nusing namespace GameSproutRuntime;\n\ndouble Simulate(double seconds, double& position) {\n    StateSync::FixedStepClock<60> clock;\n    const auto count = clock.Accumulate(seconds, 4);\n    for (unsigned i = 0; i < count; ++i) {\n        position += 3.0 * clock.StepSeconds;\n        clock.Step();\n    }\n    const double sample = (clock.Tick() + clock.Fraction()) * clock.StepSeconds;\n    clock.Clear();\n    return sample;\n}"
+    }
+  }
+}

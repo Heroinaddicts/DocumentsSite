@@ -1,0 +1,29 @@
+{
+  "id": "runtime-cc5717b27dc2456abc0d",
+  "name": "IRuntimeInputViewportListener",
+  "description": "接收游戏输入视口指标变化，宿主持有监听者并负责解绑。",
+  "order": 66,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::IRuntimeInputViewportListener",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 54,
+          "condition": "",
+          "declaration": "class IRuntimeInputViewportListener {\npublic:\n    virtual ~IRuntimeInputViewportListener() = default;\n    virtual void OnInputViewportChanged(const RuntimeInputViewportMetrics&) = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "实现由调用方持有。先注销或解绑，在最后一次使用结束之后再释放实现对象和所属代码。",
+      "usage": "通过 RegisterInputViewportListener 注册，回调内复制最新指标，监听者销毁前解除登记。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nstruct SizeWatcher : IRuntimeInputViewportListener {\n    RuntimeInputViewportMetrics latest{};\n    void OnInputViewportChanged(const RuntimeInputViewportMetrics& metrics) override {\n        latest = metrics;\n    }\n};"
+    }
+  }
+}

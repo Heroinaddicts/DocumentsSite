@@ -1,0 +1,103 @@
+{
+  "id": "fw-56ef4fedc4ab681c",
+  "name": "KinematicMotion::FixedUpdate",
+  "description": "权威方推进运动段，或在远端按步长播放接收的段。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::KinematicMotion::FixedUpdate",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 112,
+          "condition": "规则脚本或单机权威方。",
+          "declaration": "bool FixedUpdate(Body& body, Schema<State>::Writer& writer);",
+          "parameters": [
+            {
+              "name": "body",
+              "type": "Body&",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本世界启用的运动学刚体，世界矩阵应能分解出位置、旋转和缩放。",
+              "constraints": []
+            },
+            {
+              "name": "writer",
+              "type": "Schema<State>::Writer&",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "ServerScript<KinematicMotionState> 的 State 引用。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示推进成功或无需移动。属性能否提交还取决于脚本事务。"
+            }
+          ]
+        },
+        {
+          "line": 142,
+          "condition": "联机表现脚本，先确认 HasReplica()。",
+          "declaration": "bool FixedUpdate(Body& body, const State& received);",
+          "parameters": [
+            {
+              "name": "body",
+              "type": "Body&",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本世界启用的运动学刚体，世界矩阵应能分解出位置、旋转和缩放。",
+              "constraints": []
+            },
+            {
+              "name": "received",
+              "type": "const State&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "客户端已有副本的只读 State。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "播放成功或已达目标时返回 true，段无效、刚体不适用或操作失败时返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "刚体未启用、类型错误、变换不可分解或底层移动失败",
+          "effect": "返回 false，本次不写入权威段。"
+        },
+        {
+          "when": "新段代次溢出，或远端收到未初始化、进度越界、步长无效的段",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "由 Runtime 在所属线程执行，运动学刚体在 FixedUpdate 中推进。",
+      "lifetime": "每个物体、每个世界各持有一份运动器。解绑或回收时重置，不持有跨回调的刚体指针。",
+      "usage": "每个固定步调用一次。首次绑定远端刚体、换流或零步时吸附至采样位置。此后从本地可达位置按段长除以步数向终点推进，重复快照不会重启。单机只调用权威重载。",
+      "example": "// ServerScript<KinematicMotionState> 的 FixedUpdate 中，motion 为成员。\nif (!motion.FixedUpdate(*body, State)) return;\n\n// ClientScript<KinematicMotionState> 的 FixedUpdate 中。\nif (HasReplica() && !motion.FixedUpdate(*body, State)) return;"
+    }
+  }
+}

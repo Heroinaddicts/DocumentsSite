@@ -1,0 +1,52 @@
+{
+  "id": "runtime-7bc15c6623f6cc59b6fe",
+  "name": "IGameObject::FindChild",
+  "description": "按名称查直接子节点，不递归进入后代。",
+  "order": 35,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameObject::FindChild",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 186,
+          "condition": "",
+          "declaration": "virtual IGameObject * FindChild(const std::string & name) const = 0;",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "const std::string &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要匹配的节点名。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IGameObject *",
+              "description": "返回层级顺序中首个同名孩子。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未找到匹配的子节点",
+          "effect": "返回 nullptr，重名时请改用对象身份。"
+        }
+      ],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "Runtime 保有对象，返回的指针不延长寿命。结构变更后按身份重新查询。",
+      "usage": "返回层级顺序中首个同名孩子。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nauto UseFindChild(const IGameObject& node, const std::string& name) {\n    return node.FindChild(name);\n}"
+    }
+  }
+}

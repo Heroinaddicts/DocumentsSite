@@ -1,0 +1,40 @@
+{
+  "id": "runtime-98fb5f62022749f63641",
+  "name": "IPresentationControl::GetPresentationMode",
+  "description": "读取窗口交换链已确认的呈现模式，便于在请求切换后验证当前窗口实际采用的策略。",
+  "order": 35,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IPresentationControl::GetPresentationMode",
+      "header": "RuntimeRenderApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeRenderApi.h",
+      "signatures": [
+        {
+          "line": 30,
+          "condition": "",
+          "declaration": "virtual PresentationMode GetPresentationMode() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "PresentationMode",
+              "description": "返回 VSync、Mailbox、Immediate 之一，无法确认时返回 Unavailable。结果不反映实际帧率，也不说明取帧时是否等待。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "离屏、表面已失效、视口忙碌或后端未提供呈现控制",
+          "effect": "可能返回 Unavailable。可在下一帧间重新查询，必要时重建视口。"
+        }
+      ],
+      "threading": "在窗口线程的帧间调用，避开 Render 和 Runtime 回调。",
+      "lifetime": "返回枚举值副本，视口或表面重建、模式切换后须重查。不可跨视口复用控制指针。",
+      "usage": "返回 VSync、Mailbox、Immediate 之一，无法确认时返回 Unavailable。结果不反映实际帧率，也不说明取帧时是否等待。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeRenderApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadPresentationMode(const IPresentationControl& presentationControl) {\n    return presentationControl.GetPresentationMode();\n}"
+    }
+  }
+}

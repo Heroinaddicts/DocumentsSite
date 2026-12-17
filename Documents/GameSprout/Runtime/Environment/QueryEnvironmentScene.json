@@ -1,0 +1,52 @@
+{
+  "id": "runtime-0691518ef1d8d1c3bbdc",
+  "name": "QueryEnvironmentScene",
+  "description": "从场景本身取得只读环境配置入口，便于没有 Runtime 句柄时序列化。",
+  "order": 51,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::QueryEnvironmentScene",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 173,
+          "condition": "",
+          "declaration": "inline const IEnvironmentScene* QueryEnvironmentScene(const IScene& scene);",
+          "parameters": [
+            {
+              "name": "scene",
+              "type": "const IScene &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入存活的只读场景引用，需由实现 IEnvironmentScene 的具体对象提供。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "const IEnvironmentScene*",
+              "description": "动态转换成功返回只读 IEnvironmentScene 指针，不分配新服务。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "具体场景未实现 IEnvironmentScene ",
+          "effect": "返回 nullptr，解引用前先检查。"
+        }
+      ],
+      "threading": "由 Runtime 所属宿主线程调用，和场景时钟、注册表及事件派发串行。",
+      "lifetime": "指针借自传入的场景，不得单独释放或在其销毁后使用。",
+      "usage": "动态转换成功返回只读 IEnvironmentScene 指针，不分配新服务。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseQueryEnvironmentScene(const IScene& scene) {\n    return GameSproutRuntime::QueryEnvironmentScene(scene);\n}"
+    }
+  }
+}

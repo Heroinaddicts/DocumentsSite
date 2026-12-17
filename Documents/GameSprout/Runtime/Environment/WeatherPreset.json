@@ -1,0 +1,78 @@
+{
+  "id": "runtime-88545299c43a6a121f48",
+  "name": "WeatherPreset",
+  "description": "可参与运行时混合的天空、星光及天气强度配置。",
+  "order": 54,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::WeatherPreset",
+      "header": "RuntimeWeatherApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeWeatherApi.h",
+      "signatures": [
+        {
+          "line": 19,
+          "condition": "",
+          "declaration": "struct WeatherPreset {\n    std::array<WeatherCloudLayer,2> Clouds{{{}, {.12f,.35f,5,70,.01f}}};\n    float StarIntensity = 1;\n    float StarDensity = .3f;\n    float StarRotationDegrees = 0;\n    Color CloudColor{1,1,1,1};\n    float FogStrength = 1;\n    float DaylightMultiplier = 1;\n    float AmbientMultiplier = 1;\n    bool operator==(const WeatherPreset& other) const;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Clouds",
+          "type": "std::array<WeatherCloudLayer, 2>",
+          "value": "{{{}, {.12f,.35f,5,70,.01f}}}",
+          "description": "两层各自带风向与纹理尺度的云参数。"
+        },
+        {
+          "name": "StarIntensity",
+          "type": "float",
+          "value": "1",
+          "description": "星光亮度倍率。"
+        },
+        {
+          "name": "StarDensity",
+          "type": "float",
+          "value": ".3f",
+          "description": "星点分布密度。"
+        },
+        {
+          "name": "StarRotationDegrees",
+          "type": "float",
+          "value": "0",
+          "description": "星空图案的旋转角，单位度。"
+        },
+        {
+          "name": "CloudColor",
+          "type": "Color",
+          "value": "{1,1,1,1}",
+          "description": "按线性 RGB 指定云层颜色。"
+        },
+        {
+          "name": "FogStrength",
+          "type": "float",
+          "value": "1",
+          "description": "天气对雾效果的强度调整。"
+        },
+        {
+          "name": "DaylightMultiplier",
+          "type": "float",
+          "value": "1",
+          "description": "日光亮度乘数。"
+        },
+        {
+          "name": "AmbientMultiplier",
+          "type": "float",
+          "value": "1",
+          "description": "天气对环境光亮度的乘数。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IsValidWeatherPreset 使用。在切换或写入天气前检查两层云、星空及光雾倍率。\n仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeWeatherApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsValidWeatherPreset(const WeatherPreset& value) {\n    return GameSproutRuntime::IsValidWeatherPreset(value);\n}"
+    }
+  }
+}

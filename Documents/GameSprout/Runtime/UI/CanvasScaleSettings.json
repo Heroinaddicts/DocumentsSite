@@ -1,0 +1,72 @@
+{
+  "id": "runtime-d92949ffa21778d3b385",
+  "name": "CanvasScaleSettings",
+  "description": "控制画布从布局单位到屏幕像素的比例与安全区策略。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::CanvasScaleSettings",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 372,
+          "condition": "",
+          "declaration": "struct CanvasScaleSettings {\n    CanvasScaleMode Mode=CanvasScaleMode::ScaleWithScreenSize;\n    CanvasScreenMatchMode MatchMode=CanvasScreenMatchMode::Expand;\n    float ScaleFactor=1.0f;\n    float WidthHeightMatch=0.5f;\n    float FallbackDpi=96.0f;\n    CanvasPhysicalUnit PhysicalUnit=CanvasPhysicalUnit::Points;\n    bool UseSafeArea=false;\n    bool operator==(const CanvasScaleSettings&) const = default;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Mode",
+          "type": "CanvasScaleMode",
+          "value": "CanvasScaleMode::ScaleWithScreenSize",
+          "description": "选择固定像素、屏幕匹配或物理尺寸。"
+        },
+        {
+          "name": "MatchMode",
+          "type": "CanvasScreenMatchMode",
+          "value": "CanvasScreenMatchMode::Expand",
+          "description": "采用参考分辨率时的宽高匹配方式。"
+        },
+        {
+          "name": "ScaleFactor",
+          "type": "float",
+          "value": "1.0f",
+          "description": "固定像素布局的比例，必须为有限正数。"
+        },
+        {
+          "name": "WidthHeightMatch",
+          "type": "float",
+          "value": "0.5f",
+          "description": "宽高匹配权重，0 偏向宽度，1 偏向高度。"
+        },
+        {
+          "name": "FallbackDpi",
+          "type": "float",
+          "value": "96.0f",
+          "description": "未知设备 DPI 时使用的正数替代值，初值 96。"
+        },
+        {
+          "name": "PhysicalUnit",
+          "type": "CanvasPhysicalUnit",
+          "value": "CanvasPhysicalUnit::Points",
+          "description": "物理尺寸模式采用的长度单位。"
+        },
+        {
+          "name": "UseSafeArea",
+          "type": "bool",
+          "value": "false",
+          "description": "是否优先使用平台报告的屏幕安全区域。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IsValidCanvasScaleSettings 使用。在应用 UI 缩放策略前检查枚举、缩放因子、宽高权重和后备 DPI。\n不保存参数，不访问场景或组件。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsValidCanvasScaleSettings(const CanvasScaleSettings& value) {\n    return GameSproutRuntime::IsValidCanvasScaleSettings(value);\n}"
+    }
+  }
+}

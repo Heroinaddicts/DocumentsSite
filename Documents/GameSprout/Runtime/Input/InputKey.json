@@ -1,0 +1,768 @@
+{
+  "id": "runtime-e3fa5322697164df3e9e",
+  "name": "InputKey",
+  "description": "跨宿主统一的游戏键位标识，布局和输入法生成的文本另读 TextInput。",
+  "order": 55,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::InputKey",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 14,
+          "condition": "",
+          "declaration": "enum class InputKey : std::uint16_t {\n    N,\n    None,\n    A,\n    B,\n    C,\n    D,\n    E,\n    F,\n    G,\n    H,\n    I,\n    J,\n    K,\n    L,\n    M,\n    O,\n    P,\n    Q,\n    R,\n    S,\n    T,\n    U,\n    V,\n    W,\n    X,\n    Y,\n    Z,\n    Digit0,\n    Digit1,\n    Digit2,\n    Digit3,\n    Digit4,\n    Digit5,\n    Digit6,\n    Digit7,\n    Digit8,\n    Digit9,\n    Escape,\n    Enter,\n    Space,\n    Tab,\n    Backspace,\n    Delete,\n    Insert,\n    Home,\n    End,\n    PageUp,\n    PageDown,\n    Left,\n    Right,\n    Up,\n    Down,\n    Shift,\n    Control,\n    Alt,\n    Super,\n    CapsLock,\n    F1,\n    F2,\n    F3,\n    F4,\n    F5,\n    F6,\n    F7,\n    F8,\n    F9,\n    F10,\n    F11,\n    F12,\n    F13,\n    F14,\n    F15,\n    F16,\n    F17,\n    F18,\n    F19,\n    F20,\n    F21,\n    F22,\n    F23,\n    F24,\n    Minus,\n    Equal,\n    LeftBracket,\n    RightBracket,\n    Backslash,\n    Semicolon,\n    Apostrophe,\n    Grave,\n    Comma,\n    Period,\n    Slash,\n    PrintScreen,\n    ScrollLock,\n    Pause,\n    NumLock,\n    Menu,\n    Keypad0,\n    Keypad1,\n    Keypad2,\n    Keypad3,\n    Keypad4,\n    Keypad5,\n    Keypad6,\n    Keypad7,\n    Keypad8,\n    Keypad9,\n    KeypadDecimal,\n    KeypadDivide,\n    KeypadMultiply,\n    KeypadSubtract,\n    KeypadAdd,\n    KeypadEnter,\n    KeypadEqual,\n    LeftShift,\n    RightShift,\n    LeftControl,\n    RightControl,\n    LeftAlt,\n    RightAlt,\n    LeftSuper,\n    RightSuper,\n    Count\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "N",
+          "type": "",
+          "value": "14",
+          "description": "字母 N 的游戏键位，与输入法提交的字符分开。"
+        },
+        {
+          "name": "None",
+          "type": "",
+          "value": "0",
+          "description": "未指定游戏键。"
+        },
+        {
+          "name": "A",
+          "type": "",
+          "value": "1",
+          "description": "字母 A 的游戏键位，与输入法提交的字符分开。"
+        },
+        {
+          "name": "B",
+          "type": "",
+          "value": "2",
+          "description": "字母 B 的游戏键位，与输入法提交的字符分开。"
+        },
+        {
+          "name": "C",
+          "type": "",
+          "value": "3",
+          "description": "字母 C 的游戏键位，与输入法提交的字符分开。"
+        },
+        {
+          "name": "D",
+          "type": "",
+          "value": "4",
+          "description": "字母 D 的游戏键位，与输入法提交的字符分开。"
+        },
+        {
+          "name": "E",
+          "type": "",
+          "value": "5",
+          "description": "字母 E 的游戏键位，与输入法提交的字符分开。"
+        },
+        {
+          "name": "F",
+          "type": "",
+          "value": "6",
+          "description": "字母 F 的游戏键位，与输入法提交的字符分开。"
+        },
+        {
+          "name": "G",
+          "type": "",
+          "value": "7",
+          "description": "字母 G 的游戏键位，与输入法提交的字符分开。"
+        },
+        {
+          "name": "H",
+          "type": "",
+          "value": "8",
+          "description": "字母 H 的游戏键位，与输入法提交的字符分开。"
+        },
+        {
+          "name": "I",
+          "type": "",
+          "value": "9",
+          "description": "字母 I 的游戏键位，与输入法提交的字符分开。"
+        },
+        {
+          "name": "J",
+          "type": "",
+          "value": "10",
+          "description": "字母 J 的游戏键位，与输入法提交的字符分开。"
+        },
+        {
+          "name": "K",
+          "type": "",
+          "value": "11",
+          "description": "字母 K 的游戏键位，与输入法提交的字符分开。"
+        },
+        {
+          "name": "L",
+          "type": "",
+          "value": "12",
+          "description": "字母 L 的游戏键位，与输入法提交的字符分开。"
+        },
+        {
+          "name": "M",
+          "type": "",
+          "value": "13",
+          "description": "字母 M 的游戏键位，与输入法提交的字符分开。"
+        },
+        {
+          "name": "O",
+          "type": "",
+          "value": "15",
+          "description": "字母 O 的游戏键位，与输入法提交的字符分开。"
+        },
+        {
+          "name": "P",
+          "type": "",
+          "value": "16",
+          "description": "字母 P 的游戏键位，与输入法提交的字符分开。"
+        },
+        {
+          "name": "Q",
+          "type": "",
+          "value": "17",
+          "description": "字母 Q 的游戏键位，与输入法提交的字符分开。"
+        },
+        {
+          "name": "R",
+          "type": "",
+          "value": "18",
+          "description": "字母 R 的游戏键位，与输入法提交的字符分开。"
+        },
+        {
+          "name": "S",
+          "type": "",
+          "value": "19",
+          "description": "字母 S 的游戏键位，与输入法提交的字符分开。"
+        },
+        {
+          "name": "T",
+          "type": "",
+          "value": "20",
+          "description": "字母 T 的游戏键位，与输入法提交的字符分开。"
+        },
+        {
+          "name": "U",
+          "type": "",
+          "value": "21",
+          "description": "字母 U 的游戏键位，与输入法提交的字符分开。"
+        },
+        {
+          "name": "V",
+          "type": "",
+          "value": "22",
+          "description": "字母 V 的游戏键位，与输入法提交的字符分开。"
+        },
+        {
+          "name": "W",
+          "type": "",
+          "value": "23",
+          "description": "字母 W 的游戏键位，与输入法提交的字符分开。"
+        },
+        {
+          "name": "X",
+          "type": "",
+          "value": "24",
+          "description": "字母 X 的游戏键位，与输入法提交的字符分开。"
+        },
+        {
+          "name": "Y",
+          "type": "",
+          "value": "25",
+          "description": "字母 Y 的游戏键位，与输入法提交的字符分开。"
+        },
+        {
+          "name": "Z",
+          "type": "",
+          "value": "26",
+          "description": "字母 Z 的游戏键位，与输入法提交的字符分开。"
+        },
+        {
+          "name": "Digit0",
+          "type": "",
+          "value": "27",
+          "description": "主键区数字 0 键，与小键盘独立。"
+        },
+        {
+          "name": "Digit1",
+          "type": "",
+          "value": "28",
+          "description": "主键区数字 1 键，与小键盘独立。"
+        },
+        {
+          "name": "Digit2",
+          "type": "",
+          "value": "29",
+          "description": "主键区数字 2 键，与小键盘独立。"
+        },
+        {
+          "name": "Digit3",
+          "type": "",
+          "value": "30",
+          "description": "主键区数字 3 键，与小键盘独立。"
+        },
+        {
+          "name": "Digit4",
+          "type": "",
+          "value": "31",
+          "description": "主键区数字 4 键，与小键盘独立。"
+        },
+        {
+          "name": "Digit5",
+          "type": "",
+          "value": "32",
+          "description": "主键区数字 5 键，与小键盘独立。"
+        },
+        {
+          "name": "Digit6",
+          "type": "",
+          "value": "33",
+          "description": "主键区数字 6 键，与小键盘独立。"
+        },
+        {
+          "name": "Digit7",
+          "type": "",
+          "value": "34",
+          "description": "主键区数字 7 键，与小键盘独立。"
+        },
+        {
+          "name": "Digit8",
+          "type": "",
+          "value": "35",
+          "description": "主键区数字 8 键，与小键盘独立。"
+        },
+        {
+          "name": "Digit9",
+          "type": "",
+          "value": "36",
+          "description": "主键区数字 9 键，与小键盘独立。"
+        },
+        {
+          "name": "Escape",
+          "type": "",
+          "value": "37",
+          "description": "退出键。"
+        },
+        {
+          "name": "Enter",
+          "type": "",
+          "value": "38",
+          "description": "主键区回车。"
+        },
+        {
+          "name": "Space",
+          "type": "",
+          "value": "39",
+          "description": "空格键。"
+        },
+        {
+          "name": "Tab",
+          "type": "",
+          "value": "40",
+          "description": "制表键。"
+        },
+        {
+          "name": "Backspace",
+          "type": "",
+          "value": "41",
+          "description": "退格键。"
+        },
+        {
+          "name": "Delete",
+          "type": "",
+          "value": "42",
+          "description": "向前删除键。"
+        },
+        {
+          "name": "Insert",
+          "type": "",
+          "value": "43",
+          "description": "插入键。"
+        },
+        {
+          "name": "Home",
+          "type": "",
+          "value": "44",
+          "description": "行首键。"
+        },
+        {
+          "name": "End",
+          "type": "",
+          "value": "45",
+          "description": "行尾键。"
+        },
+        {
+          "name": "PageUp",
+          "type": "",
+          "value": "46",
+          "description": "向上翻页键。"
+        },
+        {
+          "name": "PageDown",
+          "type": "",
+          "value": "47",
+          "description": "向下翻页键。"
+        },
+        {
+          "name": "Left",
+          "type": "",
+          "value": "48",
+          "description": "向左方向键。"
+        },
+        {
+          "name": "Right",
+          "type": "",
+          "value": "49",
+          "description": "向右方向键。"
+        },
+        {
+          "name": "Up",
+          "type": "",
+          "value": "50",
+          "description": "向上方向键。"
+        },
+        {
+          "name": "Down",
+          "type": "",
+          "value": "51",
+          "description": "向下方向键。"
+        },
+        {
+          "name": "Shift",
+          "type": "",
+          "value": "52",
+          "description": "合并左右 Shift 的修饰键标识。"
+        },
+        {
+          "name": "Control",
+          "type": "",
+          "value": "53",
+          "description": "合并左右 Ctrl 的修饰键标识。"
+        },
+        {
+          "name": "Alt",
+          "type": "",
+          "value": "54",
+          "description": "合并左右 Alt 的修饰键标识。"
+        },
+        {
+          "name": "Super",
+          "type": "",
+          "value": "55",
+          "description": "合并左右系统修饰键。"
+        },
+        {
+          "name": "CapsLock",
+          "type": "",
+          "value": "56",
+          "description": "大小写锁定键的输入标识。"
+        },
+        {
+          "name": "F1",
+          "type": "",
+          "value": "57",
+          "description": "功能键 F1 的游戏绑定位置。"
+        },
+        {
+          "name": "F2",
+          "type": "",
+          "value": "58",
+          "description": "功能键 F2 的游戏绑定位置。"
+        },
+        {
+          "name": "F3",
+          "type": "",
+          "value": "59",
+          "description": "功能键 F3 的游戏绑定位置。"
+        },
+        {
+          "name": "F4",
+          "type": "",
+          "value": "60",
+          "description": "功能键 F4 的游戏绑定位置。"
+        },
+        {
+          "name": "F5",
+          "type": "",
+          "value": "61",
+          "description": "功能键 F5 的游戏绑定位置。"
+        },
+        {
+          "name": "F6",
+          "type": "",
+          "value": "62",
+          "description": "功能键 F6 的游戏绑定位置。"
+        },
+        {
+          "name": "F7",
+          "type": "",
+          "value": "63",
+          "description": "功能键 F7 的游戏绑定位置。"
+        },
+        {
+          "name": "F8",
+          "type": "",
+          "value": "64",
+          "description": "功能键 F8 的游戏绑定位置。"
+        },
+        {
+          "name": "F9",
+          "type": "",
+          "value": "65",
+          "description": "功能键 F9 的游戏绑定位置。"
+        },
+        {
+          "name": "F10",
+          "type": "",
+          "value": "66",
+          "description": "功能键 F10 的游戏绑定位置。"
+        },
+        {
+          "name": "F11",
+          "type": "",
+          "value": "67",
+          "description": "功能键 F11 的游戏绑定位置。"
+        },
+        {
+          "name": "F12",
+          "type": "",
+          "value": "68",
+          "description": "功能键 F12 的游戏绑定位置。"
+        },
+        {
+          "name": "F13",
+          "type": "",
+          "value": "69",
+          "description": "功能键 F13 的游戏绑定位置。"
+        },
+        {
+          "name": "F14",
+          "type": "",
+          "value": "70",
+          "description": "功能键 F14 的游戏绑定位置。"
+        },
+        {
+          "name": "F15",
+          "type": "",
+          "value": "71",
+          "description": "功能键 F15 的游戏绑定位置。"
+        },
+        {
+          "name": "F16",
+          "type": "",
+          "value": "72",
+          "description": "功能键 F16 的游戏绑定位置。"
+        },
+        {
+          "name": "F17",
+          "type": "",
+          "value": "73",
+          "description": "功能键 F17 的游戏绑定位置。"
+        },
+        {
+          "name": "F18",
+          "type": "",
+          "value": "74",
+          "description": "功能键 F18 的游戏绑定位置。"
+        },
+        {
+          "name": "F19",
+          "type": "",
+          "value": "75",
+          "description": "功能键 F19 的游戏绑定位置。"
+        },
+        {
+          "name": "F20",
+          "type": "",
+          "value": "76",
+          "description": "功能键 F20 的游戏绑定位置。"
+        },
+        {
+          "name": "F21",
+          "type": "",
+          "value": "77",
+          "description": "功能键 F21 的游戏绑定位置。"
+        },
+        {
+          "name": "F22",
+          "type": "",
+          "value": "78",
+          "description": "功能键 F22 的游戏绑定位置。"
+        },
+        {
+          "name": "F23",
+          "type": "",
+          "value": "79",
+          "description": "功能键 F23 的游戏绑定位置。"
+        },
+        {
+          "name": "F24",
+          "type": "",
+          "value": "80",
+          "description": "功能键 F24 的游戏绑定位置。"
+        },
+        {
+          "name": "Minus",
+          "type": "",
+          "value": "81",
+          "description": "主键区减号键。"
+        },
+        {
+          "name": "Equal",
+          "type": "",
+          "value": "82",
+          "description": "主键区等号键。"
+        },
+        {
+          "name": "LeftBracket",
+          "type": "",
+          "value": "83",
+          "description": "左方括号键。"
+        },
+        {
+          "name": "RightBracket",
+          "type": "",
+          "value": "84",
+          "description": "右方括号键。"
+        },
+        {
+          "name": "Backslash",
+          "type": "",
+          "value": "85",
+          "description": "反斜杠键。"
+        },
+        {
+          "name": "Semicolon",
+          "type": "",
+          "value": "86",
+          "description": "分号键。"
+        },
+        {
+          "name": "Apostrophe",
+          "type": "",
+          "value": "87",
+          "description": "单引号键。"
+        },
+        {
+          "name": "Grave",
+          "type": "",
+          "value": "88",
+          "description": "反引号键。"
+        },
+        {
+          "name": "Comma",
+          "type": "",
+          "value": "89",
+          "description": "逗号键。"
+        },
+        {
+          "name": "Period",
+          "type": "",
+          "value": "90",
+          "description": "句号键。"
+        },
+        {
+          "name": "Slash",
+          "type": "",
+          "value": "91",
+          "description": "正斜杠键。"
+        },
+        {
+          "name": "PrintScreen",
+          "type": "",
+          "value": "92",
+          "description": "屏幕打印键。"
+        },
+        {
+          "name": "ScrollLock",
+          "type": "",
+          "value": "93",
+          "description": "滚动锁定键。"
+        },
+        {
+          "name": "Pause",
+          "type": "",
+          "value": "94",
+          "description": "暂停键。"
+        },
+        {
+          "name": "NumLock",
+          "type": "",
+          "value": "95",
+          "description": "数字锁定键。"
+        },
+        {
+          "name": "Menu",
+          "type": "",
+          "value": "96",
+          "description": "上下文菜单键。"
+        },
+        {
+          "name": "Keypad0",
+          "type": "",
+          "value": "97",
+          "description": "独立数字小键盘的 0 键。"
+        },
+        {
+          "name": "Keypad1",
+          "type": "",
+          "value": "98",
+          "description": "独立数字小键盘的 1 键。"
+        },
+        {
+          "name": "Keypad2",
+          "type": "",
+          "value": "99",
+          "description": "独立数字小键盘的 2 键。"
+        },
+        {
+          "name": "Keypad3",
+          "type": "",
+          "value": "100",
+          "description": "独立数字小键盘的 3 键。"
+        },
+        {
+          "name": "Keypad4",
+          "type": "",
+          "value": "101",
+          "description": "独立数字小键盘的 4 键。"
+        },
+        {
+          "name": "Keypad5",
+          "type": "",
+          "value": "102",
+          "description": "独立数字小键盘的 5 键。"
+        },
+        {
+          "name": "Keypad6",
+          "type": "",
+          "value": "103",
+          "description": "独立数字小键盘的 6 键。"
+        },
+        {
+          "name": "Keypad7",
+          "type": "",
+          "value": "104",
+          "description": "独立数字小键盘的 7 键。"
+        },
+        {
+          "name": "Keypad8",
+          "type": "",
+          "value": "105",
+          "description": "独立数字小键盘的 8 键。"
+        },
+        {
+          "name": "Keypad9",
+          "type": "",
+          "value": "106",
+          "description": "独立数字小键盘的 9 键。"
+        },
+        {
+          "name": "KeypadDecimal",
+          "type": "",
+          "value": "107",
+          "description": "小键盘小数点。"
+        },
+        {
+          "name": "KeypadDivide",
+          "type": "",
+          "value": "108",
+          "description": "小键盘除号。"
+        },
+        {
+          "name": "KeypadMultiply",
+          "type": "",
+          "value": "109",
+          "description": "小键盘乘号。"
+        },
+        {
+          "name": "KeypadSubtract",
+          "type": "",
+          "value": "110",
+          "description": "小键盘减号。"
+        },
+        {
+          "name": "KeypadAdd",
+          "type": "",
+          "value": "111",
+          "description": "小键盘加号。"
+        },
+        {
+          "name": "KeypadEnter",
+          "type": "",
+          "value": "112",
+          "description": "小键盘回车。"
+        },
+        {
+          "name": "KeypadEqual",
+          "type": "",
+          "value": "113",
+          "description": "小键盘等号。"
+        },
+        {
+          "name": "LeftShift",
+          "type": "",
+          "value": "114",
+          "description": "左侧 Shift。"
+        },
+        {
+          "name": "RightShift",
+          "type": "",
+          "value": "115",
+          "description": "右侧 Shift。"
+        },
+        {
+          "name": "LeftControl",
+          "type": "",
+          "value": "116",
+          "description": "左侧 Ctrl。"
+        },
+        {
+          "name": "RightControl",
+          "type": "",
+          "value": "117",
+          "description": "右侧 Ctrl。"
+        },
+        {
+          "name": "LeftAlt",
+          "type": "",
+          "value": "118",
+          "description": "左侧 Alt。"
+        },
+        {
+          "name": "RightAlt",
+          "type": "",
+          "value": "119",
+          "description": "右侧 Alt。"
+        },
+        {
+          "name": "LeftSuper",
+          "type": "",
+          "value": "120",
+          "description": "左侧系统修饰键。"
+        },
+        {
+          "name": "RightSuper",
+          "type": "",
+          "value": "121",
+          "description": "右侧系统修饰键。"
+        },
+        {
+          "name": "Count",
+          "type": "",
+          "value": "122",
+          "description": "键盘状态数组的容量边界，不能作为可按键。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "初始化时建立一次映射。在宿主提交本帧输入后求值一次，复用结果直到下一帧，避免多次消费同一个按下边沿。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n#include \"RuntimeInputActions.h\"\n\nusing namespace GameSproutRuntime;\n\nbool BindJump(InputActionMap& actions) {\n    return actions.AddAction(\"Jump\", InputActionType::Button) &&\n           actions.Bind(\"Jump\", InputActionControl::Key(InputKey::Space));\n}\nbool EvaluateJump(InputActionMap& actions, IGameSproutRuntime& runtime) {\n    actions.Evaluate(runtime.GetInputState());\n    const InputActionState* jump = actions.GetAction(\"Jump\");\n    return jump && jump->Button.Pressed;\n}"
+    }
+  }
+}

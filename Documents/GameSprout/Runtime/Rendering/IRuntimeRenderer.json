@@ -1,0 +1,29 @@
+{
+  "id": "runtime-16c361c2f0b57754d521",
+  "name": "IRuntimeRenderer",
+  "description": "宿主线程上的显式视图绘制与网格查询接口，支持获取提交相机、世界包围盒和调试几何。禁止在 Runtime、资源服务回调或渲染期间重入。",
+  "order": 49,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::IRuntimeRenderer",
+      "header": "RuntimeRenderApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeRenderApi.h",
+      "signatures": [
+        {
+          "line": 209,
+          "condition": "",
+          "declaration": "class IRuntimeRenderer {\npublic:\n    virtual ~IRuntimeRenderer() = default;\n    virtual bool Render(const RenderView& view) = 0;\n    virtual const std::string& GetLastError() const = 0;\n    virtual const RenderStatistics& GetStatistics() const = 0;\n    virtual bool GetRenderedCamera(RenderedCamera& camera) const = 0;\n    virtual bool Raycast(IScene* scene, const WorldRay& worldRay, SceneRaycastHit& hit, std::uint32_t cullingMask = ~0u) = 0;\n    virtual bool GetWorldBounds(IScene* scene, std::uint64_t objectID, WorldBounds& bounds) = 0;\n    virtual bool AppendSelectionOutline(IScene* scene, std::uint64_t objectID, DebugDrawList& draw, const Color& tint = Color{1.0f, 0.65f, 0.05f, 1.0f}, bool depthTest = false) = 0;\n    virtual bool AppendColliderWireframes(IScene* scene, const ColliderDebugOptions& options, DebugDrawList& draw) = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "视口由创建者释放，必须先于 Runtime 和资源服务销毁。从视口取得的扩展接口不可单独释放。",
+      "usage": "调用方提供场景和相机均已配置的 RenderView。普通读回得到紧密排列的 RGBA8，连续捕获可复用视口，结束后先销毁视口。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeRenderApi.h\"\n#include \"RuntimeResourceApi.h\"\n#include <memory>\n#include <string>\n#include <vector>\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool Capture(IGameSproutRuntime& runtime, IRuntimeResourceProvider& provider,\n             const RenderView& view, std::vector<std::uint8_t>& rgba,\n             std::string& error) {\n    std::unique_ptr<IRuntimeViewport> target(\n        runtime.CreateOffscreenRenderer(640, 360, &provider, error));\n    if (!target) return false;\n    IRuntimeRenderer& renderer = *target;\n    if (!renderer.Render(view)) { error = renderer.GetLastError(); return false; }\n    return target->ReadPixels(rgba, error);\n}"
+    }
+  }
+}

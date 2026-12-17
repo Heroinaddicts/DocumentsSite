@@ -1,0 +1,40 @@
+{
+  "id": "player-5ce7cdbb6c112e81eee0",
+  "name": "Application::GetSettings",
+  "description": "读取本窗口当前请求的帧率、后台运行和垂直同步配置，便于在调整前记录原值。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutHost::Application::GetSettings",
+      "header": "GameSproutHost/ClientHostApi.h",
+      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ClientHostApi.h",
+      "signatures": [
+        {
+          "line": 38,
+          "condition": "",
+          "declaration": "virtual FrameSettings GetSettings() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "FrameSettings",
+              "description": "按值返回 FrameSettings。它反映已接受的设置，实际呈现频率需要按显示帧统计，不能由此读出。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "宿主没有窗口服务",
+          "effect": "Find 返回 nullptr，不能调用此方法。"
+        }
+      ],
+      "threading": "在当前 Runtime 所属线程的脚本回调内调用。",
+      "lifetime": "快照可独立保存。修改副本不影响宿主，之后的设置变化也不会写回旧快照。",
+      "usage": "先通过 Find 取得非空服务，读取已接受的请求。要判断实际帧率，应统计非空画面的提交时间。",
+      "example": "#include <GameSproutHost/ClientHostApi.h>\nbool RunsInBackground(GameSproutRuntime::IGameSproutRuntime* runtime) {\n    auto* app = GameSproutHost::Application::Find(runtime);\n    if (!app) return false;\n    const auto settings = app->GetSettings();\n    return settings.RunInBackground;\n}"
+    }
+  }
+}

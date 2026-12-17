@@ -1,0 +1,35 @@
+{
+  "id": "runtime-9c9ea1efa3e902a3913a",
+  "name": "ILightComponent::GetColor",
+  "description": "取得光源直接照明使用的线性颜色。",
+  "order": 40,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ILightComponent::GetColor",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 283,
+          "condition": "",
+          "declaration": "GameSproutRuntime::Color GetColor() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "GameSproutRuntime::Color",
+              "description": "返回含 alpha 的 Color 副本，不乘光强。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程访问组件，与场景更新串行。",
+      "lifetime": "组件由节点拥有，返回值为独立副本，组件移除后不可继续调用。",
+      "usage": "返回含 alpha 的 Color 副本，不乘光强。\nRGB 允许超过 1，alpha 存储但不参与照明，不进行 sRGB 转换。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadColor(const ILightComponent& light) {\n    return light.GetColor();\n}"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "fw-36ea93c075e4670d",
+  "name": "Schema<KinematicMotionState>::T",
+  "description": "命名该特化的状态类型。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "alias",
+      "symbol": "GameSproutFramework::Schema<KinematicMotionState>::T",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 38,
+          "condition": "",
+          "declaration": "using T = KinematicMotionState;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期确定。",
+      "lifetime": "类型和静态元数据不持有运行时对象。",
+      "usage": "在通用属性工具中引用内建运动段。",
+      "example": "static_assert(std::is_same_v<Schema<KinematicMotionState>::T, KinematicMotionState>);"
+    }
+  }
+}

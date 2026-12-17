@@ -1,0 +1,69 @@
+{
+  "id": "runtime-63e3155e32d9519bd397",
+  "name": "IGameSproutRuntime::GetSceneComponentFileID",
+  "description": "反查组件的文件编号，原生脚本实例与其作者组件共享同一绑定。",
+  "order": 102,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::GetSceneComponentFileID",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 673,
+          "condition": "",
+          "declaration": "virtual bool GetSceneComponentFileID(const IComponent*, std::uint64_t&) const;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const IComponent *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "输入组件或当前原生脚本实例的借用指针。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "std::uint64_t &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出非零组件 FileID，仅在查到有效绑定时写入。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输出非零组件 FileID，仅在查到有效绑定时写入。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "匹配所属场景和当前组件实例后返回 true，不会创建绑定。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "无绑定、实例已失效、对象无有效场景归属或场景暂存",
+          "effect": "返回 false，输出不变。"
+        }
+      ],
+      "threading": "在 Runtime 所属宿主线程调用。",
+      "lifetime": "文件编号按值取得，仅在对应场景文档内有效，组件重建后应按新实例复查。",
+      "usage": "匹配所属场景和当前组件实例后返回 true，不会创建绑定。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool ReadSceneComponentFileID(\n        const IGameSproutRuntime& runtime,\n        const IComponent* component,\n        std::uint64_t& id) {\n    return runtime.GetSceneComponentFileID(component, id);\n}"
+    }
+  }
+}

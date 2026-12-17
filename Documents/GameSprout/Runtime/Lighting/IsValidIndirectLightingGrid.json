@@ -1,0 +1,47 @@
+{
+  "id": "runtime-0716c4426da30579d745",
+  "name": "IsValidIndirectLightingGrid",
+  "description": "验证间接光网格样本数与可打包到半精度图集的漫反射系数。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::IsValidIndirectLightingGrid",
+      "header": "RuntimeIndirectLightingData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeIndirectLightingData.h",
+      "signatures": [
+        {
+          "line": 61,
+          "condition": "",
+          "declaration": "inline bool IsValidIndirectLightingGrid(const IndirectLightingRenderData& data);",
+          "parameters": [
+            {
+              "name": "data",
+              "type": "const IndirectLightingRenderData &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入三轴各 1 至 32 个点的网格，按 X 最快排列，每个样本含九个世界空间 RGB 系数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "满足全部限制返回 true，否则返回 false。只检查传入值，不修改数据。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值运算，输入在读取期间无并发写入即可跨线程使用。",
+      "lifetime": "仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "usage": "满足全部限制返回 true，否则返回 false。只检查传入值，不修改数据。\n三轴乘积必须与系数数组长度相等。任一分量非有限或绝对值大于 65504 都返回 false，允许负系数。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeIndirectLightingData.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsValidIndirectLightingGrid(const IndirectLightingRenderData& data) {\n    return GameSproutRuntime::IsValidIndirectLightingGrid(data);\n}"
+    }
+  }
+}

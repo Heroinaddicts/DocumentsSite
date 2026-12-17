@@ -1,0 +1,36 @@
+{
+  "id": "runtime-6b2d74b5d44d0031bb50",
+  "name": "SkeletonData",
+  "description": "经过预处理的 CPU 骨架数据，按索引描述拓扑。",
+  "order": 61,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::SkeletonData",
+      "header": "RuntimeAnimationData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationData.h",
+      "signatures": [
+        {
+          "line": 19,
+          "condition": "",
+          "declaration": "struct SkeletonData {\n    std::vector<SkeletonNode> Nodes;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Nodes",
+          "type": "std::vector<SkeletonNode>",
+          "value": "",
+          "description": "父索引和参考姿态共同使用的有序节点数组。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 ValidateHumanAvatar 使用。在采样前检查人形配置、骨架路径、人体祖先链和参考姿态能否配合使用。\n输入仅在调用期间借用。并行读取须保持输入不变，输出缓冲须独占。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationData.h\"\n#include \"HumanoidValidation.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseValidateHumanAvatar(\n        const SkeletonData& skeleton,\n        const HumanoidAvatarData& avatar,\n        std::string& error) {\n    return GameSproutRuntime::ValidateHumanAvatar(skeleton, avatar, error);\n}"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "runtime-a923f5bd734831894b2e",
+  "name": "IComponent::GetGameObject",
+  "description": "从组件取回宿主节点，便于查同级组件。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IComponent::GetGameObject",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 79,
+          "condition": "",
+          "declaration": "IGameObject* GetGameObject() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "IGameObject*",
+              "description": "返回构造时绑定的 IGameObject 指针。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由 Runtime 在宿主线程调度，禁止自行递归驱动帧。",
+      "lifetime": "借用指针随所属节点销毁失效。",
+      "usage": "返回构造时绑定的 IGameObject 指针。\n不能通过此接口把组件搬到另一个对象。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadGameObject(const IComponent& component) {\n    return component.GetGameObject();\n}"
+    }
+  }
+}

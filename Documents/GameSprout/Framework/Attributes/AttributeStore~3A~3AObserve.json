@@ -1,0 +1,60 @@
+{
+  "id": "fw-01d760ec716999f5",
+  "name": "AttributeStore::Observe",
+  "description": "注册观察者并同步送达一次当前值。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::AttributeStore::Observe",
+      "header": "GameSproutFramework/Attributes.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Attributes.h",
+      "signatures": [
+        {
+          "line": 349,
+          "condition": "",
+          "declaration": "template<auto Member, class F> requires Detail::ExactCallback<F, void, Value<Member>> [[nodiscard]] AttributeSubscription Observe(F callback);",
+          "parameters": [
+            {
+              "name": "callback",
+              "type": "F",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "void(V value)，参数按字段类型传值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "AttributeSubscription",
+              "description": "返回独占的 AttributeSubscription。丢弃返回值会立即注销。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "在编辑、校验或通知期间注册",
+          "effect": "抛出 std::logic_error。请在空闲期注册。"
+        },
+        {
+          "when": "回调的返回值或参数类型不匹配",
+          "effect": "约束检查不通过，不能用隐式数值转换替代字段的确切类型。"
+        },
+        {
+          "when": "首次调用抛异常",
+          "effect": "异常传回注册者，登记解除。后续通知异常记录在 ObserverFailed。"
+        }
+      ],
+      "threading": "编辑、注册、通知、注销和析构都在同一世界的所属线程串行完成。",
+      "lifetime": "订阅句柄归调用方，移动可转交注销权。句柄不延长属性存储的生命周期。",
+      "usage": "之后只在对应字段提交变化后执行。初始调用可能早于返回句柄赋值，构造期间应先初始化回调所需的成员。",
+      "example": "auto watch = store.Observe<&Vitals::Health>([](float hp) {\n    // 用 hp 更新本地显示值。\n});"
+    }
+  }
+}

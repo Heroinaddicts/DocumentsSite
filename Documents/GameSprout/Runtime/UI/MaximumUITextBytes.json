@@ -1,0 +1,29 @@
+{
+  "id": "runtime-719dac773b985720a44e",
+  "name": "MaximumUITextBytes",
+  "description": "单个 UI 文本允许的最大 UTF-8 字节数，和字符数不同。",
+  "order": 44,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "GameSproutRuntime::MaximumUITextBytes",
+      "header": "RuntimeUIApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeUIApi.h",
+      "signatures": [
+        {
+          "line": 8,
+          "condition": "",
+          "declaration": "inline constexpr std::size_t MaximumUITextBytes = 65536;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期常量，读取不需要 Runtime 会话。",
+      "lifetime": "常量随相应定义所在程序或库生效。",
+      "usage": "先按 UTF-8 字节数检查文本长度，再校验编码和字号。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeUIApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool CheckLabel(const std::string& name, float size = DefaultUIFontSize) {\n    return name.size() <= MaximumUITextBytes && size <= MaximumUIFontSize &&\n           IsValidUIText(name) && IsValidUIFontSize(size);\n}"
+    }
+  }
+}

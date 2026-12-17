@@ -1,0 +1,42 @@
+{
+  "id": "runtime-5702aeb00cd338a2ec5f",
+  "name": "PhysicsMotionType",
+  "description": "指定刚体位姿由谁推进。",
+  "order": 82,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::PhysicsMotionType",
+      "header": "RuntimePhysicsData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
+      "signatures": [
+        {
+          "line": 18,
+          "condition": "",
+          "declaration": "enum class PhysicsMotionType : std::uint8_t {\n    Dynamic,\n    Kinematic\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Dynamic",
+          "type": "",
+          "value": "0",
+          "description": "受力、重力和接触求解驱动。"
+        },
+        {
+          "name": "Kinematic",
+          "type": "",
+          "value": "1",
+          "description": "由代码提供运动目标的运动学模式。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Kinematic 枚举值的精确相等。由代码提供运动目标的运动学模式。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsData.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsKinematic(PhysicsMotionType value) {\n    return value == PhysicsMotionType::Kinematic;\n}"
+    }
+  }
+}

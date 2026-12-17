@@ -1,0 +1,58 @@
+{
+  "id": "runtime-a651ed6c835e3cc3164d",
+  "name": "IScene::GetAuthoringChanges",
+  "description": "从有界变更日志获取指定修订号之后的作者变化。",
+  "order": 71,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IScene::GetAuthoringChanges",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 312,
+          "condition": "",
+          "declaration": "virtual bool GetAuthoringChanges(std::uint64_t,std::vector<SceneAuthoringChange>& changes) const;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "上一次已经纳入快照的场景修订号。",
+              "constraints": []
+            },
+            {
+              "name": "changes",
+              "type": "std::vector<SceneAuthoringChange> &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出变更列表，可能含已删除对象的身份，不是存活指针。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 时可用输出增量推进本读者的快照，其他读者的游标不受影响。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "只在对应场景存活时使用。稳定 FileID 以所属场景文档为作用域。",
+      "usage": "true 时可用输出增量推进本读者的快照，其他读者的游标不受影响。\nfalse 表示缺少完整覆盖或接口不可用，应重取全量快照及其修订号。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <vector>\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool ReadAuthoringChanges(\n        const IScene& scene,\n        std::uint64_t id,\n        std::vector<SceneAuthoringChange>& changes) {\n    return scene.GetAuthoringChanges(id, changes);\n}"
+    }
+  }
+}

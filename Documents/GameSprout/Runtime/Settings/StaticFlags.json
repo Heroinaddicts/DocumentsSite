@@ -1,0 +1,90 @@
+{
+  "id": "runtime-4f8edb9b103914feffec",
+  "name": "StaticFlags",
+  "description": "按预计算用途声明对象静态性，单独设置不会冻结变换、脚本或物理。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::StaticFlags",
+      "header": "RuntimeStaticFlags.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeStaticFlags.h",
+      "signatures": [
+        {
+          "line": 7,
+          "condition": "",
+          "declaration": "enum class StaticFlags : std::uint32_t {\n    None = 0,\n    ContributeGI = 1u << 0,\n    OccluderStatic = 1u << 1,\n    BatchingStatic = 1u << 2,\n    NavigationStatic = 1u << 3,\n    OccludeeStatic = 1u << 4,\n    OffMeshLinkGeneration = 1u << 5,\n    ReflectionProbeStatic = 1u << 6,\n    ShadowCasterStatic = 1u << 7,\n    Everything = (1u << 8) - 1u\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "None",
+          "type": "",
+          "value": "0",
+          "description": "未声明任何静态用途。"
+        },
+        {
+          "name": "ContributeGI",
+          "type": "",
+          "value": "1u << 0",
+          "description": "声明参与全局照明预计算。"
+        },
+        {
+          "name": "OccluderStatic",
+          "type": "",
+          "value": "1u << 1",
+          "description": "声明可作为静态遮挡者。"
+        },
+        {
+          "name": "BatchingStatic",
+          "type": "",
+          "value": "1u << 2",
+          "description": "声明适合静态批次合并。"
+        },
+        {
+          "name": "NavigationStatic",
+          "type": "",
+          "value": "1u << 3",
+          "description": "声明可参与导航数据生成。"
+        },
+        {
+          "name": "OccludeeStatic",
+          "type": "",
+          "value": "1u << 4",
+          "description": "声明可作为静态被遮挡对象。"
+        },
+        {
+          "name": "OffMeshLinkGeneration",
+          "type": "",
+          "value": "1u << 5",
+          "description": "声明可参与导航网格外连接生成。"
+        },
+        {
+          "name": "ReflectionProbeStatic",
+          "type": "",
+          "value": "1u << 6",
+          "description": "声明用于反射探针静态捕获。"
+        },
+        {
+          "name": "ShadowCasterStatic",
+          "type": "",
+          "value": "1u << 7",
+          "description": "声明为静态阴影投射者。"
+        },
+        {
+          "name": "Everything",
+          "type": "",
+          "value": "(1u << 8) - 1u",
+          "description": "合并当前定义的八个静态用途位。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 ContributeGI 枚举值的精确相等。声明参与全局照明预计算。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeStaticFlags.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsContributeGI(StaticFlags value) {\n    return value == StaticFlags::ContributeGI;\n}"
+    }
+  }
+}

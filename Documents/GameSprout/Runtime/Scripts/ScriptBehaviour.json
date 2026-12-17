@@ -1,0 +1,29 @@
+{
+  "id": "runtime-50addceb0d636f2f77a6",
+  "name": "ScriptBehaviour",
+  "description": "项目原生组件脚本的基类，实例构造、对象归属和回调顺序由 Runtime 管理。",
+  "order": 81,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::ScriptBehaviour",
+      "header": "RuntimeScriptModule.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptModule.h",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "class ScriptBehaviour : public IScript {\npublic:\n    const std::type_info& GetComponentType() const override;\n    const char* GetTypeName() const override;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "对象和组件由 Runtime 管理。移除、停用或销毁后重新查找，不跨生命周期持有指针。",
+      "usage": "将类型声明和标记交给 GameLogic 构建工具。由 Runtime 构造脚本并派发生命周期。按固定步推进计时，变量帧可能没有固定步。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptModule.h\"\n#include \"RuntimeLogApi.h\"\n\nusing namespace GameSproutRuntime;\n\nclass Elapsed : public ScriptBehaviour {\n    GAMESPROUT_SERIALIZE_FIELD float rate = 1.0f;\n    float elapsed = 0.0f, displayed = 0.0f;\n    bool ready = false;\n    bool reached = false;\n    void OnCreate(IGameSproutRuntime*) override { elapsed = 0.0f; }\n    void OnInitialized(IGameSproutRuntime*) override { ready = true; }\n    void EarlyUpdate(IGameSproutRuntime*, float) override { displayed = elapsed; }\n    void FixedUpdate(IGameSproutRuntime*, float dt) override { elapsed += dt * rate; }\n    void Update(IGameSproutRuntime*, float) override {\n        reached = ready && displayed < 1.0f && elapsed >= 1.0f;\n    }\n    void LateUpdate(IGameSproutRuntime* runtime, float) override {\n        if (reached) runtime->Log(RuntimeLogLevel::Debug, \"elapsed one second\");\n    }\n    void OnRelease(IGameSproutRuntime*) override { ready = false; }\n};\nGAMESPROUT_SCRIPT(Elapsed)"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "runtime-75fac587267d886500a2",
+  "name": "IRuntimeResourceProvider::GetResourceRevision",
+  "description": "判断单个资源或其加载依赖是否变化，供细粒度缓存决定是否重读。",
+  "order": 31,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRuntimeResourceProvider::GetResourceRevision",
+      "header": "RuntimeResourceApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeResourceApi.h",
+      "signatures": [
+        {
+          "line": 182,
+          "condition": "",
+          "declaration": "virtual std::uint64_t GetResourceRevision(const ResourceReference&) const;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const ResourceReference &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，待跟踪的规范 GUID 和具体 LocalID，资源暂时缺失时也保留原键。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "description": "返回该身份的修订序号。默认沿用 GetRevision，精确实现可以区分内容变化、删除及恢复。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在资源提供器所属线程同步调用。编辑器实现使用主线程，不能将服务指针交给工作线程查询。",
+      "lifetime": "仅借用输入，返回整数快照，比较时应保持同一提供器和资源键。",
+      "usage": "返回该身份的修订序号。默认沿用 GetRevision，精确实现可以区分内容变化、删除及恢复。\n修订号不能证明文件可读。编辑器未取得跟踪状态时可返回 0，加载错误仍以对应 Load 接口为准。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeResourceApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadResourceRevision(\n        const IRuntimeResourceProvider& provider,\n        const ResourceReference& resource) {\n    return provider.GetResourceRevision(resource);\n}"
+    }
+  }
+}

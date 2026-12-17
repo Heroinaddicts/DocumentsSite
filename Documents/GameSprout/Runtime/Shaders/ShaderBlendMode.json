@@ -1,0 +1,48 @@
+{
+  "id": "runtime-0aff55b30223b037d471",
+  "name": "ShaderBlendMode",
+  "description": "指定通过深度测试的片元颜色如何与目标已有颜色合成，材质绘制顺序还会受透明类别影响。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::ShaderBlendMode",
+      "header": "RuntimeShaderData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeShaderData.h",
+      "signatures": [
+        {
+          "line": 21,
+          "condition": "",
+          "declaration": "enum class ShaderBlendMode : std::uint8_t {\n    Opaque,\n    Alpha,\n    PremultipliedAlpha\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Opaque",
+          "type": "",
+          "value": "0",
+          "description": "不启用颜色混合，片元输出覆盖目标，是新建 Forward 通道的默认模式。"
+        },
+        {
+          "name": "Alpha",
+          "type": "",
+          "value": "1",
+          "description": "非预乘 alpha 混合。源 RGB 乘源 alpha，目标 RGB 乘一减源 alpha，适用于未预乘颜色。"
+        },
+        {
+          "name": "PremultipliedAlpha",
+          "type": "",
+          "value": "2",
+          "description": "预乘 alpha 混合。着色器应已将源 RGB 乘过 alpha，混合时源系数为一，目标系数为一减源 alpha。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Alpha 枚举值的精确相等。非预乘 alpha 混合。源 RGB 乘源 alpha，目标 RGB 乘一减源 alpha，适用于未预乘颜色。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeShaderData.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsAlpha(ShaderBlendMode value) {\n    return value == ShaderBlendMode::Alpha;\n}"
+    }
+  }
+}

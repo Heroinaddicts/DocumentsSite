@@ -1,0 +1,85 @@
+{
+  "id": "fw-4ac7ece9fd6c2cd6",
+  "name": "ReplicationSession::ApplyRequestFrame",
+  "description": "服务端接收并处理业务请求帧。",
+  "order": 27,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::ApplyRequestFrame",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 75,
+          "condition": "",
+          "declaration": "bool ApplyRequestFrame(std::uint64_t peer, std::span<const std::uint8_t> bytes, std::string& error);",
+          "parameters": [
+            {
+              "name": "peer",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "从 1 开始的席位编号。",
+              "constraints": [
+                {
+                  "operator": "gte",
+                  "value": "1",
+                  "description": "0 表示无席位。"
+                },
+                {
+                  "operator": "lte",
+                  "value": "MaxPlayers",
+                  "description": "当前上限为 32。"
+                }
+              ]
+            },
+            {
+              "name": "bytes",
+              "type": "std::span<const std::uint8_t>",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "从有序传输链路取出的整帧字节，不附带传输层长度字段。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败时接收具体原因。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "协议处理成功或允许忽略时返回 true。失败返回 false 并填写 error。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未入席、连接不符、消息损坏、序号冲突、过期、缺口或回复队列已满",
+          "effect": "返回 false，宿主按可靠连接错误处理。"
+        }
+      ],
+      "threading": "仅宿主在 Runtime 所属线程的模拟外安全点调用，依次处理完整帧。",
+      "lifetime": "每个世界持有一个会话，释放场景和游戏模块前 Reset。传输缓冲由宿主持有，返回后不保留输入跨度。",
+      "usage": "核对世界、连接、入席状态及已发布的目标副本，再通过 Runtime 同步派发到当前规则。业务拒绝也会生成答复。重放窗口可缓存 32 笔，同号同内容不重复执行业务。",
+      "example": "if (ReplicationSession::IsRequestFrame(bytes)) {\n    if (!session.ApplyRequestFrame(peer, bytes, error)) return;\n}"
+    }
+  }
+}

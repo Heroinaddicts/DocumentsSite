@@ -1,0 +1,29 @@
+{
+  "id": "runtime-b0d673cb9e0d54c5d36e",
+  "name": "IEnvironmentRuntime",
+  "description": "宿主线程上注册环境定义并推进场景时钟的扩展，渲染求值不推进时钟或派发事件。",
+  "order": 32,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::IEnvironmentRuntime",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 145,
+          "condition": "",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE IEnvironmentRuntime {\npublic:\n    virtual ~IEnvironmentRuntime()=default;\n    using EnvironmentEventCallback=std::function<void(IScene&,const EnvironmentEvent&)>;\n    virtual bool RegisterEnvironmentParameter(const EnvironmentParameterDefinition&)=0;\n    virtual bool RegisterEnvironmentEffect(const EnvironmentEffectDescriptor&)=0;\n    virtual bool UnregisterEnvironmentParameter(const std::string&)=0;\n    virtual bool UnregisterEnvironmentEffect(const std::string&)=0;\n    virtual std::vector<EnvironmentParameterDefinition> GetEnvironmentParameters() const=0;\n    virtual std::vector<EnvironmentEffectDescriptor> GetEnvironmentEffects() const=0;\n    virtual bool RegisterEnvironmentEvent(const EnvironmentEventDescriptor&)=0;\n    virtual bool UnregisterEnvironmentEvent(const std::string&)=0;\n    virtual std::vector<EnvironmentEventDescriptor> GetEnvironmentEvents() const=0;\n    virtual bool GetEnvironmentSettings(const IScene&,EnvironmentSettings&) const=0;\n    virtual bool SetEnvironmentSettings(IScene&,const EnvironmentSettings&)=0;\n    virtual bool ResolveEnvironment(const IScene&,WorldPoint sample,EnvironmentSnapshot&) const=0;\n    virtual bool EmitEnvironmentEvent(IScene&,const EnvironmentEvent&)=0;\n    virtual std::uint64_t SubscribeEnvironmentEvents(EnvironmentEventCallback)=0;\n    virtual void UnsubscribeEnvironmentEvents(std::uint64_t)=0;\n    virtual bool AdvanceEnvironmentPreview(IScene&,float deltaSeconds)=0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "从所属 Runtime 取得并借用。世界销毁后不可再使用。",
+      "usage": "列出此 Runtime 已注册的环境全局参数，供宿主选择或校对设置。\n按值返回容器与描述副本，注册表后续变化不会更新这份结果。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadEnvironmentParameters(const IEnvironmentRuntime& environment) {\n    return environment.GetEnvironmentParameters();\n}"
+    }
+  }
+}

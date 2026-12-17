@@ -1,0 +1,53 @@
+{
+  "id": "runtime-94295590953eac46990c",
+  "name": "IAnimatorComponent::SetSkeleton",
+  "description": "替换解析骨骼层级与参考姿态所用的目标 Skeleton。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::SetSkeleton",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 22,
+          "condition": "",
+          "declaration": "virtual void SetSkeleton(const ResourceReference&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const ResourceReference &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入目标骨架的 Guid 和 LocalID。绑定表路径、Avatar 与片段须相容。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "绑定表路径、Avatar 与片段须相容。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。变更时清除当前播放、求值姿势与 IK，令层和资源缓存失效，并通知组件变更。相同引用不重置。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "宿主线程修改配置，避开求值及通知派发，以免使当前动画批次失效。",
+      "lifetime": "复制资源标识，不接管资源或调用者对象。重新加载时由资源提供者解析。",
+      "usage": "无返回值。变更时清除当前播放、求值姿势与 IK，令层和资源缓存失效，并通知组件变更。相同引用不重置。\n不会自动调整旧绑定。资源缺失或节点不全在准备和采样阶段失败，重设绑定与匹配的 Avatar 后再播放。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseSetSkeleton(IAnimatorComponent& animator, const ResourceReference& resource) {\n    animator.SetSkeleton(resource);\n}"
+    }
+  }
+}

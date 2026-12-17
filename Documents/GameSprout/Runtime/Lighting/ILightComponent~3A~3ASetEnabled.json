@@ -1,0 +1,47 @@
+{
+  "id": "runtime-f1a4aea69853165ac3b7",
+  "name": "ILightComponent::SetEnabled",
+  "description": "启停该光源的照明贡献，保留强度、灯型和阴影参数。",
+  "order": 37,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ILightComponent::SetEnabled",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 280,
+          "condition": "",
+          "declaration": "bool SetEnabled(bool enabled);",
+          "parameters": [
+            {
+              "name": "enabled",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 true 启用，false 停用，不改变所属节点活动状态。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "整组设置通过校验返回 true，仅在实际变化时通知组件变更。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由宿主线程修改活动期内的组件，不与渲染或场景销毁并发。",
+      "lifetime": "输入在调用时复制，结果随组件保存至下次修改或组件销毁。",
+      "usage": "整组设置通过校验返回 true，仅在实际变化时通知组件变更。\n开关无额外限制，仍经整组灯光校验。失败返回 false，保留此前整份灯光设置。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetEnabled(ILightComponent& light, bool enabled) {\n    return light.SetEnabled(enabled);\n}"
+    }
+  }
+}

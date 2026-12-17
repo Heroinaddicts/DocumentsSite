@@ -1,0 +1,138 @@
+{
+  "id": "runtime-740ff26e1969d9bc13b1",
+  "name": "ScriptValueKind",
+  "description": "脚本字段的类型标签，决定应从 ScriptValue 读取哪个成员。",
+  "order": 33,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::ScriptValueKind",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 8,
+          "condition": "",
+          "declaration": "enum class ScriptValueKind : std::uint8_t {\n    Boolean,\n    Integer,\n    Number,\n    String,\n    Vector3,\n    Resource,\n    SceneObject,\n    Unsigned,\n    Component,\n    Structure,\n    Sequence,\n    Dictionary,\n    Vector2,\n    Vector4,\n    Quaternion,\n    Color,\n    WorldPoint,\n    Vector3d\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Boolean",
+          "type": "",
+          "value": "0",
+          "description": "开关字段，读取 Boolean。"
+        },
+        {
+          "name": "Integer",
+          "type": "",
+          "value": "1",
+          "description": "有符号 64 位整数槽，可承载有符号枚举。"
+        },
+        {
+          "name": "Number",
+          "type": "",
+          "value": "2",
+          "description": "双精度数值槽，用于浮点字段。"
+        },
+        {
+          "name": "String",
+          "type": "",
+          "value": "3",
+          "description": "UTF-8 字符串字段。"
+        },
+        {
+          "name": "Vector3",
+          "type": "",
+          "value": "4",
+          "description": "单精度三维量，读取 Vector。"
+        },
+        {
+          "name": "Resource",
+          "type": "",
+          "value": "5",
+          "description": "项目资源引用，读取 GUID 与 LocalID。"
+        },
+        {
+          "name": "SceneObject",
+          "type": "",
+          "value": "6",
+          "description": "场景对象引用，需在所属场景解析。"
+        },
+        {
+          "name": "Unsigned",
+          "type": "",
+          "value": "7",
+          "description": "无符号 64 位整数，避免大编号经过浮点数。"
+        },
+        {
+          "name": "Component",
+          "type": "",
+          "value": "8",
+          "description": "具体组件引用，可区分同类型的多个实例。"
+        },
+        {
+          "name": "Structure",
+          "type": "",
+          "value": "9",
+          "description": "以字段身份嵌套保存子值。"
+        },
+        {
+          "name": "Sequence",
+          "type": "",
+          "value": "10",
+          "description": "按顺序存储元素，固定长度见字段描述。"
+        },
+        {
+          "name": "Dictionary",
+          "type": "",
+          "value": "11",
+          "description": "由键值对序列表示的字典。"
+        },
+        {
+          "name": "Vector2",
+          "type": "",
+          "value": "12",
+          "description": "二维浮点字段。"
+        },
+        {
+          "name": "Vector4",
+          "type": "",
+          "value": "13",
+          "description": "四个浮点分量的字段。"
+        },
+        {
+          "name": "Quaternion",
+          "type": "",
+          "value": "14",
+          "description": "四元数旋转，读取 Rotation。"
+        },
+        {
+          "name": "Color",
+          "type": "",
+          "value": "15",
+          "description": "颜色字段，读取 Tint。"
+        },
+        {
+          "name": "WorldPoint",
+          "type": "",
+          "value": "16",
+          "description": "绝对世界点，读取双精度 Point。"
+        },
+        {
+          "name": "Vector3d",
+          "type": "",
+          "value": "17",
+          "description": "世界位移等双精度向量，读取 VectorD。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Integer 枚举值的精确相等。有符号 64 位整数槽，可承载有符号枚举。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsInteger(ScriptValueKind value) {\n    return value == ScriptValueKind::Integer;\n}"
+    }
+  }
+}

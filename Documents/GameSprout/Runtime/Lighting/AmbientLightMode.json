@@ -1,0 +1,60 @@
+{
+  "id": "runtime-42ff574e7726c7c61ebb",
+  "name": "AmbientLightMode",
+  "description": "环境漫反射的求值来源。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::AmbientLightMode",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "enum class AmbientLightMode : std::uint8_t {\n    None,\n    Color,\n    Gradient,\n    SphericalHarmonics,\n    SkyEnvironment\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "None",
+          "type": "",
+          "value": "0",
+          "description": "不增加环境漫反射光照。"
+        },
+        {
+          "name": "Color",
+          "type": "",
+          "value": "1",
+          "description": "所有朝向使用同一环境色。"
+        },
+        {
+          "name": "Gradient",
+          "type": "",
+          "value": "2",
+          "description": "按朝向在天空、水平面与地面颜色间渐变。"
+        },
+        {
+          "name": "SphericalHarmonics",
+          "type": "",
+          "value": "3",
+          "description": "使用九个漫反射球谐多项式系数。"
+        },
+        {
+          "name": "SkyEnvironment",
+          "type": "",
+          "value": "4",
+          "description": "从预处理的天空环境资源获取漫反射辐照度。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Color 枚举值的精确相等。所有朝向使用同一环境色。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsColor(AmbientLightMode value) {\n    return value == AmbientLightMode::Color;\n}"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "runtime-08bff37f6b9509aca758",
+  "name": "AvatarMaskData",
+  "description": "限制图层影响到哪些骨骼和根运动。",
+  "order": 83,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::AvatarMaskData",
+      "header": "RuntimeAnimationData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationData.h",
+      "signatures": [
+        {
+          "line": 92,
+          "condition": "",
+          "declaration": "struct AvatarMaskData {\n    AvatarMaskMode Mode = AvatarMaskMode::Transform;\n    std::vector<HumanBodyPartWeight> HumanParts;\n    ResourceReference Skeleton;\n    float DefaultWeight = 0;\n    float RootMotionWeight = 0;\n    std::vector<AvatarMaskNode> Nodes;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Mode",
+          "type": "AvatarMaskMode",
+          "value": "AvatarMaskMode::Transform",
+          "description": "选择路径遮罩或人形部位遮罩。"
+        },
+        {
+          "name": "HumanParts",
+          "type": "std::vector<HumanBodyPartWeight>",
+          "value": "",
+          "description": "按人体部位指定的覆盖权重。"
+        },
+        {
+          "name": "Skeleton",
+          "type": "ResourceReference",
+          "value": "",
+          "description": "路径遮罩所绑定的骨架资源。"
+        },
+        {
+          "name": "DefaultWeight",
+          "type": "float",
+          "value": "0",
+          "description": "没有显式覆盖时的基础权重。"
+        },
+        {
+          "name": "RootMotionWeight",
+          "type": "float",
+          "value": "0",
+          "description": "当前层对角色根运动的贡献比例。"
+        },
+        {
+          "name": "Nodes",
+          "type": "std::vector<AvatarMaskNode>",
+          "value": "",
+          "description": "稀疏节点覆盖，沿 Parent 链继承且不按显示名匹配。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IRuntimeResourceProvider::LoadAvatarMask 使用。为分层动画读取骨骼或人体遮罩。\n资源引用仅在调用期间借用，输出数据由调用方持有。关联资源仍以身份引用，需要时另行加载。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationData.h\"\n#include \"RuntimeResourceApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseLoadAvatarMask(\n        IRuntimeResourceProvider& provider,\n        const ResourceReference& resource,\n        AvatarMaskData& data,\n        std::string& error) {\n    return provider.LoadAvatarMask(resource, data, error);\n}"
+    }
+  }
+}

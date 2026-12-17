@@ -1,0 +1,35 @@
+{
+  "id": "fw-2ffb562e7ce783d8",
+  "name": "Detail::PlayerBehaviour::Phase",
+  "description": "获取当前脚本的生命周期阶段。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::Detail::PlayerBehaviour::Phase",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 209,
+          "condition": "",
+          "declaration": "[[nodiscard]] auto Phase() const noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "auto",
+              "description": "返回 GameSproutRuntime::ScriptLifecyclePhase。默认阶段为 OnRelease，不能单凭此值断言回调有效。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由 Runtime 在所属线程同步派发。不要从工作线程或另一个脚本的回调访问当前草稿。",
+      "lifetime": "由 Runtime 创建并释放脚本实例。视图和 Runtime 指针只在当前回调内借用。",
+      "usage": "供两种脚本在共用辅助方法中区分初始化、固定步、外部请求或释放。嵌套回调退出后恢复上一阶段。",
+      "example": "if (Phase() != GameSproutRuntime::ScriptLifecyclePhase::FixedUpdate) return;"
+    }
+  }
+}

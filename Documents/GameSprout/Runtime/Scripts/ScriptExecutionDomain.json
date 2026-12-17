@@ -1,0 +1,48 @@
+{
+  "id": "runtime-f6cbc74cc6e2ce804621",
+  "name": "ScriptExecutionDomain",
+  "description": "宿主为每个 Runtime 单独选择的脚本执行域。启动游戏前与脚本及游戏模块的 ScriptTarget 配对，决定是否调用工厂。窗口模式和执行域独立。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::ScriptExecutionDomain",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 108,
+          "condition": "",
+          "declaration": "enum class ScriptExecutionDomain : std::uint8_t {\n    Standalone,\n    Server,\n    Client\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Standalone",
+          "type": "",
+          "value": "0",
+          "description": "默认单机域，允许 Any、Server 和 Client 三种目标在同一世界中运行。"
+        },
+        {
+          "name": "Server",
+          "type": "",
+          "value": "1",
+          "description": "服务端域，运行 Any 和 Server 目标，跳过仅面向客户端的脚本和模块。"
+        },
+        {
+          "name": "Client",
+          "type": "",
+          "value": "2",
+          "description": "客户端域，运行 Any 和 Client 目标，跳过仅面向服务端的脚本和模块。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "脚本或模块尚未启动时设置。若已有执行会话，先结束会话，再选择执行域。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool Configure(IGameSproutRuntime& runtime, std::string& error) {\n    return runtime.SetScriptExecutionDomain(ScriptExecutionDomain::Standalone, error);\n}"
+    }
+  }
+}

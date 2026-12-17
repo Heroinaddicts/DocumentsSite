@@ -1,0 +1,72 @@
+{
+  "id": "runtime-3c8ce7f74c5e82480d37",
+  "name": "InputGamepadState",
+  "description": "标准化手柄输入及其可用反馈能力。",
+  "order": 80,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::InputGamepadState",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 114,
+          "condition": "",
+          "declaration": "struct InputGamepadState {\n    InputDeviceId Id=0;\n    std::string Name;\n    std::uint32_t Capabilities=0;\n    std::array<InputButtonState,static_cast<std::size_t>(InputGamepadButton::Count)> Buttons{};\n    std::array<float,static_cast<std::size_t>(InputGamepadAxis::Count)> Axes{};\n    std::vector<InputTouchState> Touches;\n    std::vector<InputTouchState> TouchChanges;\n    bool Supports(InputDeviceCapability capability) const;\n    InputButtonState GetButton(InputGamepadButton button) const;\n    float GetAxis(InputGamepadAxis axis) const;\n    Vector2 LeftStick() const;\n    Vector2 RightStick() const;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Id",
+          "type": "InputDeviceId",
+          "value": "0",
+          "description": "会话内的手柄标识。"
+        },
+        {
+          "name": "Name",
+          "type": "std::string",
+          "value": "",
+          "description": "设备发现时报告的名称。"
+        },
+        {
+          "name": "Capabilities",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "测试震动或灯光可用性的能力位。"
+        },
+        {
+          "name": "Buttons",
+          "type": "std::array<InputButtonState, static_cast<std::size_t>(InputGamepadButton::Count)>",
+          "value": "{}",
+          "description": "按标准手柄按钮枚举索引的状态。"
+        },
+        {
+          "name": "Axes",
+          "type": "std::array<float, static_cast<std::size_t>(InputGamepadAxis::Count)>",
+          "value": "{}",
+          "description": "标准化摇杆与扳机读数。"
+        },
+        {
+          "name": "Touches",
+          "type": "std::vector<InputTouchState>",
+          "value": "",
+          "description": "当前活跃的手柄触控点。"
+        },
+        {
+          "name": "TouchChanges",
+          "type": "std::vector<InputTouchState>",
+          "value": "",
+          "description": "手柄触控板在本帧的触点变化。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Name。设备发现时报告的名称。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadName(const InputGamepadState& data) {\n    return data.Name;\n}"
+    }
+  }
+}

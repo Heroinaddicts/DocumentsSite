@@ -1,0 +1,72 @@
+{
+  "id": "runtime-daed798ad5d957880ce6",
+  "name": "PlanarReflectionSettings",
+  "description": "供选择参与的 Lit 材质共用的世界水平镜面。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::PlanarReflectionSettings",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 45,
+          "condition": "",
+          "declaration": "struct PlanarReflectionSettings {\n    bool Enabled = false;\n    double Height = 0;\n    float ResolutionScale = .5f;\n    std::uint32_t MaxResolution = 1024;\n    float Strength = 1;\n    float MaxDistance = 100;\n    std::uint32_t LayerMask = ~std::uint32_t{0};\n    bool operator==(const PlanarReflectionSettings&) const = default;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Enabled",
+          "type": "bool",
+          "value": "false",
+          "description": "是否请求平面反射捕获。"
+        },
+        {
+          "name": "Height",
+          "type": "double",
+          "value": "0",
+          "description": "世界 Y 轴上的镜面高度，单位米。"
+        },
+        {
+          "name": "ResolutionScale",
+          "type": "float",
+          "value": ".5f",
+          "description": "相对视口尺寸的反射目标分辨率倍率。"
+        },
+        {
+          "name": "MaxResolution",
+          "type": "std::uint32_t",
+          "value": "1024",
+          "description": "反射渲染目标允许的最大像素边长。"
+        },
+        {
+          "name": "Strength",
+          "type": "float",
+          "value": "1",
+          "description": "在平面反射和常规环境镜面项之间混合。"
+        },
+        {
+          "name": "MaxDistance",
+          "type": "float",
+          "value": "100",
+          "description": "反射接收及捕获距离上限，单位米。"
+        },
+        {
+          "name": "LayerMask",
+          "type": "std::uint32_t",
+          "value": "~std::uint32_t{0}",
+          "description": "进入镜面捕获的对象图层掩码。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IsValidPlanarReflection 使用。检查水平平面反射的捕获尺度和接收范围。\n仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsValidPlanarReflection(const PlanarReflectionSettings& settings) {\n    return GameSproutRuntime::IsValidPlanarReflection(settings);\n}"
+    }
+  }
+}

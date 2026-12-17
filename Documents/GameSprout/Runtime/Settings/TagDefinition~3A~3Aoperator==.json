@@ -1,0 +1,47 @@
+{
+  "id": "runtime-ba94d123de6712716d41",
+  "name": "TagDefinition::operator==",
+  "description": "比较项目标签定义，区分同一 ID 改名和同名但不同身份的标签。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::TagDefinition::operator==",
+      "header": "RuntimeProjectSettings.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeProjectSettings.h",
+      "signatures": [
+        {
+          "line": 17,
+          "condition": "",
+          "declaration": "bool operator==(const TagDefinition&) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const TagDefinition &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，待对照的 TagDefinition。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "稳定 ID 与名称字符串完全相同时返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值计算，无宿主线程要求。共享输入在计算期间须保持不变。",
+      "lifetime": "仅读取传入值，不保存引用，结果由调用方持有。",
+      "usage": "稳定 ID 与名称字符串完全相同时返回 true。\n不按名称单独匹配，不检查唯一性或 Untagged 保留规则。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeProjectSettings.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(const TagDefinition& tagDefinition, const TagDefinition& tagDefinition1) {\n    return tagDefinition == tagDefinition1;\n}"
+    }
+  }
+}

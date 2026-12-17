@@ -1,0 +1,35 @@
+{
+  "id": "runtime-73343326d3dca827d0f3",
+  "name": "IGameSproutRuntime::IsScriptExecutionEnabled",
+  "description": "检查 Runtime 级的原生脚本执行开关。",
+  "order": 26,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::IsScriptExecutionEnabled",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 679,
+          "condition": "",
+          "declaration": "virtual bool IsScriptExecutionEnabled() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "返回当前开关值，不会创建实例或初始化组件。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属宿主线程调用。",
+      "lifetime": "只反映本次查询，停止或重新启动会话会改变该值。",
+      "usage": "返回当前开关值，不会创建实例或初始化组件。\ntrue 不保证某个脚本已初始化，还需检查执行域、组件启用状态、对象激活、等待激活状态和初始化错误。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsScriptExecutionEnabled(const IGameSproutRuntime& runtime) {\n    return runtime.IsScriptExecutionEnabled();\n}"
+    }
+  }
+}

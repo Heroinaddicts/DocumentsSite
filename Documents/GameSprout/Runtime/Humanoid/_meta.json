@@ -1,0 +1,6 @@
+{
+  "id": "runtime-814b54c6123d14674fb0",
+  "name": "Humanoid",
+  "description": "人形骨骼映射、姿态坐标与校验函数。",
+  "order": 10
+}

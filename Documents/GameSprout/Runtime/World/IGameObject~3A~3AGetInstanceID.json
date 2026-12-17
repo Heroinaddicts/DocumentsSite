@@ -1,0 +1,35 @@
+{
+  "id": "runtime-42cfb2cdc26e35f66116",
+  "name": "IGameObject::GetInstanceID",
+  "description": "读取当前 Runtime 内唯一的对象实例号。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameObject::GetInstanceID",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 160,
+          "condition": "",
+          "declaration": "virtual std::uint64_t GetInstanceID() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "description": "返回不复用的运行时标识，可用于本会话查询。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "数值可缓存，销毁后再查询可能已不存在。",
+      "usage": "返回不复用的运行时标识，可用于本会话查询。\n不等同于文件内 FileID，也不能作为资源 GUID。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadInstanceID(const IGameObject& node) {\n    return node.GetInstanceID();\n}"
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "id": "fw-e3e93118f6802a95",
+  "name": "PlayerMotion",
+  "description": "保存最近一次权威运动样本。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutFramework::PlayerMotion",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 64,
+          "condition": "",
+          "declaration": "struct PlayerMotion {\n    GameSproutRuntime::WorldPoint Position{};\n    float YawDegrees = 0;\n    GameSproutRuntime::Vector3 Velocity{};\n    std::uint32_t Action = 0;\n    std::uint64_t Step = 0;\n    std::uint64_t ProcessedInput = 0;\n    MovementStatus MoveResult = MovementStatus::Idle;\n    PlayerInput Intent{};\n    float Speed = 0;\n    float StepSeconds = 1.f / 60;\n    float ActionSeconds = 0;\n    MotionUpdate Update = MotionUpdate::None;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Position",
+          "type": "GameSproutRuntime::WorldPoint",
+          "value": "{}",
+          "description": "权威世界位置，双精度米。"
+        },
+        {
+          "name": "YawDegrees",
+          "type": "float",
+          "value": "0",
+          "description": "水平朝向，单位度。"
+        },
+        {
+          "name": "Velocity",
+          "type": "GameSproutRuntime::Vector3",
+          "value": "{}",
+          "description": "世界线速度，米每秒。"
+        },
+        {
+          "name": "Action",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "项目定义的动作号。"
+        },
+        {
+          "name": "Step",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "采样时的服务器固定步号。"
+        },
+        {
+          "name": "ProcessedInput",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "本接收者已被确认的最后一笔输入变化序号，其他玩家不携带其确认。"
+        },
+        {
+          "name": "MoveResult",
+          "type": "MovementStatus",
+          "value": "MovementStatus::Idle",
+          "description": "权威角色当前的目标移动状态。"
+        },
+        {
+          "name": "Intent",
+          "type": "PlayerInput",
+          "value": "{}",
+          "description": "持续方向或目标，跳跃只表示一次性变化。"
+        },
+        {
+          "name": "Speed",
+          "type": "float",
+          "value": "0",
+          "description": "权威使用的水平速度参数，米每秒。"
+        },
+        {
+          "name": "StepSeconds",
+          "type": "float",
+          "value": "1.f / 60",
+          "description": "发布方固定步长，秒。"
+        },
+        {
+          "name": "ActionSeconds",
+          "type": "float",
+          "value": "0",
+          "description": "当前动作已持续的时间，秒。"
+        },
+        {
+          "name": "Update",
+          "type": "MotionUpdate",
+          "value": "MotionUpdate::None",
+          "description": "这次状态发布的原因。"
+        }
+      ],
+      "errors": [],
+      "threading": "在当前脚本获派的 Runtime 回调内调用。",
+      "lifetime": "按值保存，不持有 Runtime 对象。换世界、离席或换控后重新查询。",
+      "usage": "通过 Latest 或 Sample 获取已发布的状态。样本间的连续位置读取角色变换，客户端在固定步使用 CharacterMovement 消费权威更新。",
+      "example": "auto players = Players();\nconst auto me = players.Local();\nPlayerMotion pose{};\nif (me && players.Latest(me, pose)) { const auto step = pose.Step; }"
+    }
+  }
+}

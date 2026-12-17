@@ -1,0 +1,54 @@
+{
+  "id": "runtime-2c82ab3a2ebc505bfdcb",
+  "name": "AnimatorParameterType",
+  "description": "控制器变量的求值方式。",
+  "order": 73,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::AnimatorParameterType",
+      "header": "RuntimeAnimationData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationData.h",
+      "signatures": [
+        {
+          "line": 65,
+          "condition": "",
+          "declaration": "enum class AnimatorParameterType : std::uint8_t {\n    Float,\n    Int,\n    Bool,\n    Trigger\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Float",
+          "type": "",
+          "value": "0",
+          "description": "连续浮点量，可驱动一维混合。"
+        },
+        {
+          "name": "Int",
+          "type": "",
+          "value": "1",
+          "description": "整数条件值。"
+        },
+        {
+          "name": "Bool",
+          "type": "",
+          "value": "2",
+          "description": "可持续保持的真假状态。"
+        },
+        {
+          "name": "Trigger",
+          "type": "",
+          "value": "3",
+          "description": "用于请求状态切换的触发信号。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Int 枚举值的精确相等。整数条件值。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationData.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsInt(AnimatorParameterType value) {\n    return value == AnimatorParameterType::Int;\n}"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "runtime-cea900415a06b1fc16a8",
+  "name": "IGameSproutRuntime::DestroyScene",
+  "description": "请求销毁整个场景及其层级，普通节点应交给所属场景的 DestroyGameObject。",
+  "order": 89,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::DestroyScene",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 629,
+          "condition": "",
+          "declaration": "virtual bool DestroyScene(IScene* scene) = 0;",
+          "parameters": [
+            {
+              "name": "scene",
+              "type": "IScene *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "输入本 Runtime 中仍存活的目标场景。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "请求入队或已标记待销毁返回 true。安全边界执行销毁和组件释放。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "空指针、外部场景、暂存场景、正在销毁或 Runtime 关闭",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "限宿主线程，遍历或回调内的结构变更延迟到安全边界提交。",
+      "lifetime": "请求成功后停止使用场景和全部子对象的借用指针。",
+      "usage": "请求入队或已标记待销毁返回 true。安全边界执行销毁和组件释放。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseDestroyScene(IGameSproutRuntime& runtime, IScene* scene) {\n    return runtime.DestroyScene(scene);\n}"
+    }
+  }
+}

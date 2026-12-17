@@ -1,0 +1,53 @@
+{
+  "id": "runtime-36ba090b681e901c9476",
+  "name": "IsValidBakedIndirectVolume",
+  "description": "检查烘焙体积能否形成有限、非退化的世界包围盒和可用混合参数。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::IsValidBakedIndirectVolume",
+      "header": "RuntimeIndirectLightingData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeIndirectLightingData.h",
+      "signatures": [
+        {
+          "line": 32,
+          "condition": "",
+          "declaration": "inline bool IsValidBakedIndirectVolume(const BakedIndirectVolume& volume);",
+          "parameters": [
+            {
+              "name": "volume",
+              "type": "const BakedIndirectVolume &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入资源标识成对设置或同时为空的体积，中心、尺寸和混合距离用米，强度 0 至 16，优先级不超过 255。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入资源标识成对设置或同时为空的体积，中心、尺寸和混合距离用米，强度 0 至 16，优先级不超过 255。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "满足全部限制返回 true，否则返回 false。只检查传入值，不修改数据。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值运算，输入在读取期间无并发写入即可跨线程使用。",
+      "lifetime": "仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "usage": "满足全部限制返回 true，否则返回 false。只检查传入值，不修改数据。\n各轴最小值须小于最大值，尺寸倒数须有限。混合距离须非负且为正时倒数有限。零强度合法且停用贡献，不验证资源存在。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeIndirectLightingData.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsValidBakedIndirectVolume(const BakedIndirectVolume& volume) {\n    return GameSproutRuntime::IsValidBakedIndirectVolume(volume);\n}"
+    }
+  }
+}

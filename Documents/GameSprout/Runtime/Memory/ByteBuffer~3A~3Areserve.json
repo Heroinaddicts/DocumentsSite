@@ -1,0 +1,47 @@
+{
+  "id": "runtime-365e42ccd4e8041f25b3",
+  "name": "ByteBuffer::reserve",
+  "description": "为批量写入预留连续空间，保留有效内容且不扩大有效长度。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ByteBuffer::reserve",
+      "header": "Memory/ByteBuffer.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Memory/ByteBuffer.h",
+      "signatures": [
+        {
+          "line": 81,
+          "condition": "",
+          "declaration": "void reserve(size_type count);",
+          "parameters": [
+            {
+              "name": "count",
+              "type": "size_type",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "count 输入期望的总容量，单位为字节，最大为 max_size()，不表示新增量。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。请求不超过现有容量时直接返回，否则复制当前有效前缀并将容量设为 count。新增空间未初始化。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "无内置锁。可在任意线程独占修改，需同步其他对同一缓冲区及借出存储的访问。",
+      "lifetime": "成功扩容会释放旧数组，所有旧指针、引用和迭代器失效。未扩容时地址保持不变。",
+      "usage": "先预留足够容量，再设置有效长度。写入前检查下标处于有效前缀内。\n超过 max_size() 抛 std::length_error，数组分配失败会传播 std::bad_alloc。两种失败都保留原缓冲区。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Memory/ByteBuffer.h\"\n\nusing namespace GameSproutRuntime;\n\nByteBuffer Message() {\n    ByteBuffer data;\n    if (data.capacity() < 16) data.reserve(16);\n    data.resize(4);\n    for (auto& b : data) b = 0;\n    data[0] = 1;\n    data.push_back(0xff);\n    return data;\n}"
+    }
+  }
+}

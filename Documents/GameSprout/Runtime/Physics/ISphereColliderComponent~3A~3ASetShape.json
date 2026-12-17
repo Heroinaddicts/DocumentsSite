@@ -1,0 +1,58 @@
+{
+  "id": "runtime-80cec3bec79aa1ec733d",
+  "name": "ISphereColliderComponent::SetShape",
+  "description": "修改球半径，世界中的球保持圆形，不随非均匀缩放变成椭球。",
+  "order": 73,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ISphereColliderComponent::SetShape",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 141,
+          "condition": "",
+          "declaration": "virtual bool SetShape(const SphereColliderShape&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const SphereColliderShape &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "只读输入 SphereColliderShape。Radius 为有限且大于零的局部半径，单位米。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "Radius 为有限且大于零的局部半径，单位米。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "合法返回 true。半径变化会保存并通知组件变更，同步时乘最大轴绝对缩放。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "零、负数、NaN 或无穷半径",
+          "effect": "返回 false，原半径不变。变换能否用于物理几何仍需同步验证。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程修改组件。变更通知由 Runtime 调度，不在回调中递归推进物理。",
+      "lifetime": "组件保存配置值，不保留实参地址。组件由 Runtime 持有，移除后须重新查找。",
+      "usage": "合法返回 true。半径变化会保存并通知组件变更，同步时乘最大轴绝对缩放。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetShape(\n        ISphereColliderComponent& sphereCollider,\n        const SphereColliderShape& sphereColliderShape) {\n    return sphereCollider.SetShape(sphereColliderShape);\n}"
+    }
+  }
+}

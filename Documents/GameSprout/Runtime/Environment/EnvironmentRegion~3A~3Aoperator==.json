@@ -1,0 +1,47 @@
+{
+  "id": "runtime-296fd16d16950c7ad8b5",
+  "name": "EnvironmentRegion::operator==",
+  "description": "判断两份环境区域的世界中心、三轴半尺寸和盒外混合距离是否一致。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::EnvironmentRegion::operator==",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 44,
+          "condition": "",
+          "declaration": "bool operator==(const EnvironmentRegion& other) const;",
+          "parameters": [
+            {
+              "name": "other",
+              "type": "const EnvironmentRegion &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入另一份环境区域，与当前值逐项比较。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "所有比较项相同返回 true，任一不同返回 false，不改动环境区域。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值运算，输入在读取期间无并发写入即可跨线程使用。",
+      "lifetime": "仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "usage": "所有比较项相同返回 true，任一不同返回 false，不改动环境区域。\n浮点按分量精确比较，不做容差判断或合法性检查。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(const EnvironmentRegion& environmentRegion, const EnvironmentRegion& other) {\n    return environmentRegion == other;\n}"
+    }
+  }
+}

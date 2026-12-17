@@ -1,0 +1,47 @@
+{
+  "id": "runtime-1bc0fc33c165d1bfc537",
+  "name": "TerrainVegetationStream::HostsChanged",
+  "description": "在宿主变换日志变化后，只检查受加载距离限制的宿主是否移动或消失。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::TerrainVegetationStream::HostsChanged",
+      "header": "RuntimeVegetationStream.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeVegetationStream.h",
+      "signatures": [
+        {
+          "line": 42,
+          "condition": "",
+          "declaration": "template<class Lookup> bool HostsChanged(Lookup&& lookup) const;",
+          "parameters": [
+            {
+              "name": "lookup",
+              "type": "Lookup &&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，临时回调 lookup(id, current)，按宿主 ID 写出当前 Mat4d 世界矩阵，查不到时返回 false。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "发现查询失败或 16 个矩阵元素有任何差异即为 true，休眠块也会检查，距离为 0 的常驻块跳过。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由当前视口在主线程串行使用，不能与同一缓存的提取或清理并发。",
+      "lifetime": "同步使用回调，不保存回调或它借用的场景对象。",
+      "usage": "传入查询函数，在同一场景内按实例标识查找当前宿主的表现矩阵。找不到宿主时回调返回 false。\n查不到宿主按需要刷新处理。回调异常不会在这里转换成布尔值。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeVegetationStream.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool Moved(const TerrainVegetationStream& stream, IGameSproutRuntime& runtime,\n           const IScene& scene) {\n    return stream.HostsChanged([&](std::uint64_t id, Mat4d& result) {\n        auto* node = runtime.QueryGameObject(id);\n        if (!node || node->GetScene() != &scene) return false;\n        result = node->GetTransform()->GetPresentationWorldMatrix();\n        return true;\n    });\n}"
+    }
+  }
+}

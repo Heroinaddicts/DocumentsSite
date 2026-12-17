@@ -1,0 +1,35 @@
+{
+  "id": "runtime-9c8af972eb48ab278715",
+  "name": "IRigidbodyComponent::IsEnabled",
+  "description": "判断该刚体配置是否允许它作为独立的模拟主体参与物理同步。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRigidbodyComponent::IsEnabled",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 29,
+          "condition": "",
+          "declaration": "bool IsEnabled() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "返回 Enabled 标志，默认 true。禁用刚体会让仍启用的附属碰撞器按静态几何处理。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程读取存活组件，不与场景修改或释放并发。",
+      "lifetime": "按值返回，副本独立于组件。需要最新状态时重新读取。",
+      "usage": "返回 Enabled 标志，默认 true。禁用刚体会让仍启用的附属碰撞器按静态几何处理。\n只反映刚体自身开关，不包含对象层级活动状态、场景模拟开关或后端同步结果。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsEnabled(const IRigidbodyComponent& body) {\n    return body.IsEnabled();\n}"
+    }
+  }
+}

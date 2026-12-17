@@ -1,0 +1,48 @@
+{
+  "id": "runtime-032b1ef14c14f0155f51",
+  "name": "PhysicsContact",
+  "description": "同一对碰撞体上的一个接触样本。",
+  "order": 95,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::PhysicsContact",
+      "header": "RuntimePhysicsData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
+      "signatures": [
+        {
+          "line": 73,
+          "condition": "",
+          "declaration": "struct PhysicsContact {\n    WorldPoint Position;\n    Vector3 Normal;\n    float Separation=0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Position",
+          "type": "WorldPoint",
+          "value": "",
+          "description": "双精度世界空间接触点。"
+        },
+        {
+          "name": "Normal",
+          "type": "Vector3",
+          "value": "",
+          "description": "世界空间中从 Other 指向 Self 的方向。"
+        },
+        {
+          "name": "Separation",
+          "type": "float",
+          "value": "0",
+          "description": "沿接触法线的分离距离，单位米。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Position。双精度世界空间接触点。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsData.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadPosition(const PhysicsContact& data) {\n    return data.Position;\n}"
+    }
+  }
+}

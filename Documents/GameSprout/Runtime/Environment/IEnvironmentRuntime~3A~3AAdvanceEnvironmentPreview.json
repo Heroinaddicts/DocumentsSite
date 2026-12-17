@@ -1,0 +1,75 @@
+{
+  "id": "runtime-08607f002609cdb92ea8",
+  "name": "IEnvironmentRuntime::AdvanceEnvironmentPreview",
+  "description": "在编辑预览中单独推进环境曲线和效果时间，不触发游戏模拟。",
+  "order": 49,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IEnvironmentRuntime::AdvanceEnvironmentPreview",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 164,
+          "condition": "",
+          "declaration": "virtual bool AdvanceEnvironmentPreview(IScene&,float deltaSeconds)=0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "IScene &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入本 Runtime 中仍挂接的场景根，调用期间须有效。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入本 Runtime 中仍挂接的场景根，调用期间须有效。"
+                }
+              ]
+            },
+            {
+              "name": "deltaSeconds",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "s",
+              "description": "输入有限非负的增量秒数，零为合法空操作。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入有限非负的增量秒数，零为合法空操作。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true。正增量在存在曲线或效果时推进环境时钟并使画面失效。天气关闭时也推进活动闪电。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "场景不属于当前 Runtime、处于执行或构造期、脚本执行已启用或时间非法",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "仅宿主线程在脚本执行关闭且 Runtime 空闲时调用，不在构造或回调里推进。",
+      "lifetime": "场景归 Runtime 管理，接口仅在本次调用中借用场景引用。",
+      "usage": "成功返回 true。正增量在存在曲线或效果时推进环境时钟并使画面失效。天气关闭时也推进活动闪电。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseAdvanceEnvironmentPreview(\n        IEnvironmentRuntime& environment,\n        IScene& scene,\n        float deltaSeconds) {\n    return environment.AdvanceEnvironmentPreview(scene, deltaSeconds);\n}"
+    }
+  }
+}

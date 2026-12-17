@@ -1,0 +1,69 @@
+{
+  "id": "runtime-7a1af18ded4d3b54a252",
+  "name": "IGameSproutRuntime::Log",
+  "description": "将带有源码位置的 UTF-8 日志同步分发给已注册的日志监听者。",
+  "order": 30,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::Log",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 814,
+          "condition": "",
+          "declaration": "void Log(RuntimeLogLevel level, std::string_view message, RuntimeSourceLocation location = RuntimeSourceLocation::current()) noexcept;",
+          "parameters": [
+            {
+              "name": "level",
+              "type": "RuntimeLogLevel",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入记录级别。",
+              "constraints": []
+            },
+            {
+              "name": "message",
+              "type": "std::string_view",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 UTF-8 消息视图，按给定字节长度复制。",
+              "constraints": []
+            },
+            {
+              "name": "location",
+              "type": "RuntimeSourceLocation",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "RuntimeSourceLocation::current()",
+              "nullable": null,
+              "unit": "",
+              "description": "输入源码文件和行号，默认取调用点的位置。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值，按登记顺序通知本轮开始时已有且尚未注销的监听者。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "仅 Runtime 创建线程可分发，日志回调中的递归日志被忽略。",
+      "lifetime": "消息视图仅借用到调用返回，监听者如需保留记录应复制。",
+      "usage": "在包装函数的默认实参处获取位置，这样日志记录调用处。支持标准库 source_location 时直接使用其别名。\n错误线程、关闭中、无监听者时静默跳过，不向调用方传播监听者异常。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLogApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid Trace(IGameSproutRuntime& runtime,\n           RuntimeSourceLocation origin = RuntimeSourceLocation::current()) {\n    if (origin.file_name() && origin.line())\n        runtime.Log(RuntimeLogLevel::Trace, \"sample\", origin);\n}"
+    }
+  }
+}

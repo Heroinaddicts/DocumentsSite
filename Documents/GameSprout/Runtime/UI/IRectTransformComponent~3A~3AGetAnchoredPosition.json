@@ -1,0 +1,35 @@
+{
+  "id": "runtime-9c3321290156f54e8172",
+  "name": "IRectTransformComponent::GetAnchoredPosition",
+  "description": "获取枢轴相对锚点参考位置的偏移，供布局编辑或计算相对位移。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRectTransformComponent::GetAnchoredPosition",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 348,
+          "condition": "",
+          "declaration": "virtual Vector2 GetAnchoredPosition() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector2",
+              "description": "返回画布布局单位的二维向量，X 向右、Y 向上，默认 (0,0)。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程调用，与组件变更、布局和销毁串行执行。",
+      "lifetime": "组件由 Runtime 持有，返回独立值。后续修改不会同步到此前取出的副本。",
+      "usage": "返回画布布局单位的二维向量，X 向右、Y 向上，默认 (0,0)。\n无错误码。此值未换算成屏幕像素，也未叠加父级变换。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadAnchoredPosition(const IRectTransformComponent& rectTransform) {\n    return rectTransform.GetAnchoredPosition();\n}"
+    }
+  }
+}

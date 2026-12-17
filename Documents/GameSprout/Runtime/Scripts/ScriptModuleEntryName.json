@@ -1,0 +1,29 @@
+{
+  "id": "runtime-ba4dbb488b31ea6c6b97",
+  "name": "ScriptModuleEntryName",
+  "description": "宿主在游戏逻辑动态库中查找注册表入口的导出名。",
+  "order": 73,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "GameSproutRuntime::ScriptModuleEntryName",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 224,
+          "condition": "",
+          "declaration": "inline constexpr const char* ScriptModuleEntryName = \"GetGameSproutGameLogic\";",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期常量，读取不需要 Runtime 会话。",
+      "lifetime": "常量随相应定义所在程序或库生效。",
+      "usage": "工厂符号和脚本登记入口属于不同的动态库，分别使用对应的模块句柄查询。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n#include \"RuntimeScriptModule.h\"\n#include \"GameSproutRuntimeExport.h\"\n#include <string>\n#include <string_view>\n\nusing namespace GameSproutRuntime;\n\nconstexpr std::string_view factorySymbol = CreateGameSproutRuntimeFunctionName;\nconstexpr std::string_view moduleSymbol = ScriptModuleEntryName;"
+    }
+  }
+}

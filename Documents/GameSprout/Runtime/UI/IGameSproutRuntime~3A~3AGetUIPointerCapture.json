@@ -1,0 +1,58 @@
+{
+  "id": "runtime-2430abe5a1362665bfaa",
+  "name": "IGameSproutRuntime::GetUIPointerCapture",
+  "description": "查询一个指针当前仍有效的 UI 捕获所有者。",
+  "order": 43,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::GetUIPointerCapture",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 846,
+          "condition": "",
+          "declaration": "virtual std::uint64_t GetUIPointerCapture(RuntimePointerId) const;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "RuntimePointerId",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入指针事件中的完整标识，须保持指针种类、设备和接触身份一致。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入指针事件中的完整标识，须保持指针种类、设备和接触身份一致。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "description": "返回对应游戏 UI 对象的 Runtime 实例 ID，不新建捕获。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有捕获或原所有者已不满足当前 UI 条件",
+          "effect": "返回 0。"
+        }
+      ],
+      "threading": "在 Runtime 所属宿主线程调用。",
+      "lifetime": "返回身份不持有对象，失焦、释放或对象失活后需重新查询。",
+      "usage": "返回对应游戏 UI 对象的 Runtime 实例 ID，不新建捕获。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadUIPointerCapture(const IGameSproutRuntime& runtime, RuntimePointerId runtimePointerId) {\n    return runtime.GetUIPointerCapture(runtimePointerId);\n}"
+    }
+  }
+}

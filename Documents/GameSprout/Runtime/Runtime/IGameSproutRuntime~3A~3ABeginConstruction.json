@@ -1,0 +1,52 @@
+{
+  "id": "runtime-5345f61bfec70c5ebd98",
+  "name": "IGameSproutRuntime::BeginConstruction",
+  "description": "打开可嵌套的对象装配范围，允许跨多次调用配置组件和层级。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::BeginConstruction",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 760,
+          "condition": "",
+          "declaration": "virtual bool BeginConstruction(std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出错误说明，失败时读取。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true 并增加嵌套深度，暂缓初始化、模拟、渲染和帧尾回收。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "Runtime 正在关闭或深度达到上限",
+          "effect": "返回 false，不能再为失败的调用关闭范围。"
+        }
+      ],
+      "threading": "限宿主线程，回调中也可打开，必须配对关闭。",
+      "lifetime": "每次成功都要调用一次 EndConstruction，范围本身不提供事务回滚。",
+      "usage": "成功返回 true 并增加嵌套深度，暂缓初始化、模拟、渲染和帧尾回收。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseBeginConstruction(IGameSproutRuntime& runtime, std::string& error) {\n    return runtime.BeginConstruction(error);\n}"
+    }
+  }
+}

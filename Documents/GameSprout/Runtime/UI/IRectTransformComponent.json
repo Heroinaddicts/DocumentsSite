@@ -1,0 +1,29 @@
+{
+  "id": "runtime-5a24b1ca577fdb366635",
+  "name": "IRectTransformComponent",
+  "description": "UI 布局按锚点、轴心和尺寸计算矩形，并驱动对象变换。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::IRectTransformComponent",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 341,
+          "condition": "",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE IRectTransformComponent : public IComponent {\npublic:\n    virtual Vector2 GetAnchorMin() const = 0;\n    virtual Vector2 GetAnchorMax() const = 0;\n    virtual void SetAnchors(Vector2 minimum, Vector2 maximum) = 0;\n    virtual Vector2 GetPivot() const = 0;\n    virtual void SetPivot(Vector2 pivot) = 0;\n    virtual Vector2 GetAnchoredPosition() const = 0;\n    virtual void SetAnchoredPosition(Vector2 position) = 0;\n    virtual Vector2 GetSizeDelta() const = 0;\n    virtual void SetSizeDelta(Vector2 size) = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "对象和组件由 Runtime 管理。移除、停用或销毁后重新查找，不跨生命周期持有指针。",
+      "usage": "读取子矩形相对父矩形的左下锚点，用于确定可拉伸区域的下界。\n组件由 Runtime 持有，返回独立值。后续修改不会同步到此前取出的副本。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadAnchorMin(const IRectTransformComponent& rectTransform) {\n    return rectTransform.GetAnchorMin();\n}"
+    }
+  }
+}

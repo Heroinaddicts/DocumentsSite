@@ -1,0 +1,84 @@
+{
+  "id": "runtime-4c39459be79da6d9ce3f",
+  "name": "LightSettings",
+  "description": "描述光源类型、能量、对象层与阴影规则。",
+  "order": 31,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::LightSettings",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 243,
+          "condition": "",
+          "declaration": "struct LightSettings {\n    LightType Type = LightType::Directional;\n    bool Enabled = true;\n    GameSproutRuntime::Color Color{1,1,1,1};\n    float Intensity = 1.0f;\n    std::uint32_t CullingMask = 0xffffffffu;\n    LightShadowSettings Shadows;\n    float Range = 10;\n    float InnerSpotAngleDegrees = 30;\n    float OuterSpotAngleDegrees = 45;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Type",
+          "type": "LightType",
+          "value": "LightType::Directional",
+          "description": "选择方向光、点光或聚光。"
+        },
+        {
+          "name": "Enabled",
+          "type": "bool",
+          "value": "true",
+          "description": "该光源是否参与当前场景照明。"
+        },
+        {
+          "name": "Color",
+          "type": "GameSproutRuntime::Color",
+          "value": "{1,1,1,1}",
+          "description": "线性 RGB 发光颜色，允许 HDR，忽略 Alpha。"
+        },
+        {
+          "name": "Intensity",
+          "type": "float",
+          "value": "1.0f",
+          "description": "相对强度，Lambert 的 π 系数已计入约定，不使用 SI 辐射强度单位。"
+        },
+        {
+          "name": "CullingMask",
+          "type": "std::uint32_t",
+          "value": "0xffffffffu",
+          "description": "筛选受光对象的图层，独立于相机可见层。"
+        },
+        {
+          "name": "Shadows",
+          "type": "LightShadowSettings",
+          "value": "",
+          "description": "本光源的阴影请求和质量设置。"
+        },
+        {
+          "name": "Range",
+          "type": "float",
+          "value": "10",
+          "description": "点光和聚光衰减至零的世界距离，单位米，不受对象缩放影响。"
+        },
+        {
+          "name": "InnerSpotAngleDegrees",
+          "type": "float",
+          "value": "30",
+          "description": "聚光灯内锥的完整顶角，单位度。"
+        },
+        {
+          "name": "OuterSpotAngleDegrees",
+          "type": "float",
+          "value": "45",
+          "description": "聚光灯外锥的完整顶角，单位度。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 ILightComponent::SetSettings 使用。一次提交光源类型、开关、颜色、强度、受光层、几何及阴影，避免分步切换产生非法中间值。\n输入在调用时复制，结果随组件保存至下次修改或组件销毁。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetSettings(ILightComponent& light, const LightSettings& settings) {\n    return light.SetSettings(settings);\n}"
+    }
+  }
+}

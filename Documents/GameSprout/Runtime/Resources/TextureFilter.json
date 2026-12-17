@@ -1,0 +1,42 @@
+{
+  "id": "runtime-1640419ade90fe7744a0",
+  "name": "TextureFilter",
+  "description": "指定纹素或 mip 级的采样与插值方式，作用范围由采样器中使用该枚举的字段决定。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::TextureFilter",
+      "header": "RuntimeResourceApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeResourceApi.h",
+      "signatures": [
+        {
+          "line": 70,
+          "condition": "",
+          "declaration": "enum class TextureFilter : std::uint8_t {\n    Nearest,\n    Linear\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Nearest",
+          "type": "",
+          "value": "0",
+          "description": "选择最近的纹素或 mip 级，保留离散采样结果，不混合相邻值。"
+        },
+        {
+          "name": "Linear",
+          "type": "",
+          "value": "1",
+          "description": "级内对相邻纹素线性插值，用于 MipFilter 时则在相邻 mip 级间插值。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Linear 枚举值的精确相等。级内对相邻纹素线性插值，用于 MipFilter 时则在相邻 mip 级间插值。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeResourceApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsLinear(TextureFilter value) {\n    return value == TextureFilter::Linear;\n}"
+    }
+  }
+}

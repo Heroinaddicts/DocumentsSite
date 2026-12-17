@@ -1,0 +1,54 @@
+{
+  "id": "runtime-cc82e800104e20027e51",
+  "name": "ShaderProgramData",
+  "description": "一个着色阶段的全部平台代码和反射信息，包含常量块以及该阶段允许使用的纹理绑定。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::ShaderProgramData",
+      "header": "RuntimeShaderData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeShaderData.h",
+      "signatures": [
+        {
+          "line": 54,
+          "condition": "",
+          "declaration": "struct ShaderProgramData {\n    ShaderProgramStage Stage=ShaderProgramStage::Vertex;\n    std::vector<ShaderProgramCode> Codes;\n    std::vector<ShaderUniformBlock> Uniforms;\n    std::vector<ShaderTextureBinding> Textures;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Stage",
+          "type": "ShaderProgramStage",
+          "value": "ShaderProgramStage::Vertex",
+          "description": "程序所属阶段，独立构造时默认 Vertex。须与通道中的顶点或片元位置一致，放错阶段会被拒绝。"
+        },
+        {
+          "name": "Codes",
+          "type": "std::vector<ShaderProgramCode>",
+          "value": "",
+          "description": "同一阶段的 1 至 8 份代码变体。不能重复格式与平台组合，缺少设备可用的代码会使程序无法创建。"
+        },
+        {
+          "name": "Uniforms",
+          "type": "std::vector<ShaderUniformBlock>",
+          "value": "",
+          "description": "按阶段单独排列的常量块，最多 4 个，从槽 0 开始连续编号，每块长度及成员布局均要通过校验。"
+        },
+        {
+          "name": "Textures",
+          "type": "std::vector<ShaderTextureBinding>",
+          "value": "",
+          "description": "片元阶段可用的纹理与采样器绑定，最多 16 对，按槽号从 0 连续排列。顶点阶段必须为空。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Stage。程序所属阶段，独立构造时默认 Vertex。须与通道中的顶点或片元位置一致，放错阶段会被拒绝。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeShaderData.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadStage(const ShaderProgramData& data) {\n    return data.Stage;\n}"
+    }
+  }
+}

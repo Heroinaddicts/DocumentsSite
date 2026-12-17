@@ -1,0 +1,58 @@
+{
+  "id": "runtime-233f05d12a3dafddcd58",
+  "name": "operator^",
+  "description": "找出两份静态声明的不同位或按掩码翻转。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::operator^",
+      "header": "RuntimeStaticFlags.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeStaticFlags.h",
+      "signatures": [
+        {
+          "line": 25,
+          "condition": "",
+          "declaration": "constexpr StaticFlags operator^(StaticFlags a,StaticFlags b) noexcept;",
+          "parameters": [
+            {
+              "name": "a",
+              "type": "StaticFlags",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，第一份 StaticFlags 位集。",
+              "constraints": []
+            },
+            {
+              "name": "b",
+              "type": "StaticFlags",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，需要比较或翻转的位。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "StaticFlags",
+              "description": "按值返回两个掩码的按位异或，原操作数保持不变。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期或运行期的纯位运算，无宿主线程要求。",
+      "lifetime": "仅读取传入值，不保存引用，结果由调用方持有。",
+      "usage": "按值返回两个掩码的按位异或，原操作数保持不变。\n不检查未定义位也不触发预计算。外部输入可另用 IsValidStaticFlags 校验。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeStaticFlags.h\"\n\nusing namespace GameSproutRuntime;\n\nauto Apply(StaticFlags a, StaticFlags b) {\n    return a ^ b;\n}"
+    }
+  }
+}

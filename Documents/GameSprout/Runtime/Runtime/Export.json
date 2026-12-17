@@ -1,0 +1,77 @@
+{
+  "id": "runtime-3664895579f0a7e68c4a",
+  "name": "Export",
+  "description": "从指定目录加载当前平台的 Runtime 动态库，验证工厂和 ABI 后创建独立世界。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "Export",
+      "header": "GameSproutRuntimeExport.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeExport.h",
+      "signatures": [
+        {
+          "line": 85,
+          "condition": "!defined(GAMESPROUT_RUNTIME_STATIC_LINK)",
+          "declaration": "inline GameSproutRuntime::IGameSproutRuntime* Export(const std::string& dlPath, GameSproutRuntime::RuntimeLoadError* error = nullptr) noexcept;",
+          "parameters": [
+            {
+              "name": "dlPath",
+              "type": "const std::string &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入包含 Runtime 动态库的 UTF-8 目录，可为相对路径，不能包含内嵌零字节。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入包含 Runtime 动态库的 UTF-8 目录，可为相对路径，不能包含内嵌零字节。"
+                }
+              ]
+            },
+            {
+              "name": "error",
+              "type": "GameSproutRuntime::RuntimeLoadError *",
+              "direction": "out",
+              "required": false,
+              "defaultValue": "nullptr",
+              "nullable": true,
+              "unit": "",
+              "description": "可选输出，允许 nullptr。传入地址时记录加载状态。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "GameSproutRuntime::IGameSproutRuntime*",
+              "description": "成功返回新建的 Runtime 并写入 Loaded，失败返回 nullptr 并释放本次库引用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "目录无效、动态库无法装载、工厂缺失或创建失败",
+          "effect": "返回 nullptr，状态为 Unavailable。"
+        },
+        {
+          "when": "Runtime ABI 检查失败",
+          "effect": "返回 nullptr，状态为 IncompatibleRuntimeAbi。"
+        },
+        {
+          "when": "MSVC 动态链接配置检查失败",
+          "effect": "返回 nullptr，状态为 IncompatibleMsvcAbi。"
+        }
+      ],
+      "threading": "由负责驱动和销毁世界的宿主线程调用。",
+      "lifetime": "成功后库保持加载到进程退出。停止使用该 Runtime 的对象、场景和视口后由调用方 delete 实例。",
+      "usage": "动态装载传入库所在目录。返回空指针时读取状态，核对目录、架构和编译配置后重试。\n空路径、加载失败或工厂失败时为 Unavailable。接口版本或 MSVC 运行库配置不符时分别报告 IncompatibleRuntimeAbi 或 IncompatibleMsvcAbi。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"GameSproutRuntimeExport.h\"\n#include <memory>\n#include <string>\n\nusing namespace GameSproutRuntime;\n\n#if !defined(GAMESPROUT_RUNTIME_STATIC_LINK)\nstd::unique_ptr<IGameSproutRuntime> OpenWorld(\n        const std::string& directory, RuntimeLoadError& status) {\n    return std::unique_ptr<IGameSproutRuntime>(Export(directory, &status));\n}\n#endif"
+    }
+  }
+}

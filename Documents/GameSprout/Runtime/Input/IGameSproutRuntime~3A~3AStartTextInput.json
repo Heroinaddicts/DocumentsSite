@@ -1,0 +1,40 @@
+{
+  "id": "runtime-7f69a6229b1bdaec0915",
+  "name": "IGameSproutRuntime::StartTextInput",
+  "description": "请求窗口开始接收文本提交与输入法组合事件。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::StartTextInput",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 865,
+          "condition": "",
+          "declaration": "bool StartTextInput();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "宿主接受时返回 true，并将 TextInputActive 置为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未启用输入、失焦、窗口处理器未绑定或宿主拒绝",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程同步调用窗口处理器，输入须启用且游戏获得焦点。",
+      "lifetime": "保持至停止输入、失焦、重置或更换窗口服务。",
+      "usage": "宿主接受时返回 true，并将 TextInputActive 置为 true。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseStartTextInput(IGameSproutRuntime& runtime) {\n    return runtime.StartTextInput();\n}"
+    }
+  }
+}

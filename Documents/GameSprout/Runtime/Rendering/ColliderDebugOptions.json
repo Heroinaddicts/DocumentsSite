@@ -1,0 +1,54 @@
+{
+  "id": "runtime-a8dfcfbd96330583a109",
+  "name": "ColliderDebugOptions",
+  "description": "控制碰撞形状线框的查询范围和遮挡方式，查询使用当前变换与资源，无需启动物理模拟。",
+  "order": 43,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::ColliderDebugOptions",
+      "header": "RuntimeRenderApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeRenderApi.h",
+      "signatures": [
+        {
+          "line": 68,
+          "condition": "",
+          "declaration": "struct ColliderDebugOptions {\n    std::uint64_t SelectedObjectID = 0;\n    bool DrawAll = false;\n    bool IncludeChildren = true;\n    bool DepthTest = false;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "SelectedObjectID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "选中节点的 Runtime 实例 ID，默认 0 表示无选择。非零 ID 必须属于查询场景，选中范围内禁用或非激活形状以灰色显示。"
+        },
+        {
+          "name": "DrawAll",
+          "type": "bool",
+          "value": "false",
+          "description": "默认关闭，仅绘制选中范围，无选择时不追加。开启后还遍历全场景中已激活且启用的碰撞器。"
+        },
+        {
+          "name": "IncludeChildren",
+          "type": "bool",
+          "value": "true",
+          "description": "默认开启，将所选对象的后代纳入选中范围。关闭时仅高亮所选对象，DrawAll 仍可遍历场景。"
+        },
+        {
+          "name": "DepthTest",
+          "type": "bool",
+          "value": "false",
+          "description": "新增碰撞器线框的深度测试开关，默认关闭以便观察被模型遮挡的形状。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IRuntimeRenderer::AppendColliderWireframes 使用。按当前碰撞形状与变换追加调试线框，网格碰撞器用绑定几何或烹制后的凸包，无需启动物理世界。\n场景和列表仅借用到调用结束。新线段以世界坐标值存入调用方列表，后续变换不会自动更新。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeRenderApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseAppendColliderWireframes(\n        IRuntimeRenderer& renderer,\n        IScene* scene,\n        const ColliderDebugOptions& options,\n        DebugDrawList& draw) {\n    return renderer.AppendColliderWireframes(scene, options, draw);\n}"
+    }
+  }
+}

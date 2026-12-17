@@ -1,0 +1,52 @@
+{
+  "id": "runtime-f71c6f90f3bc785b9f4f",
+  "name": "IRigidbodyComponent::IsPositionFrozen",
+  "description": "判断沿某一世界轴的平移自由度是否被冻结，独立于同轴旋转锁定。",
+  "order": 35,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRigidbodyComponent::IsPositionFrozen",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 72,
+          "condition": "",
+          "declaration": "bool IsPositionFrozen(PhysicsAxis axis) const;",
+          "parameters": [
+            {
+              "name": "axis",
+              "type": "PhysicsAxis",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入世界轴 axis，限定 PhysicsAxis::X、Y 或 Z。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "对应的低三位之一置位时返回 true，未锁定返回 false。不会检查实时线速度。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "非法轴",
+          "effect": "返回 false。调用方若需区分非法输入与允许平移，先校验枚举。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程读取存活组件，不与场景修改或释放并发。",
+      "lifetime": "按值返回，副本独立于组件。需要最新状态时重新读取。",
+      "usage": "对应的低三位之一置位时返回 true，未锁定返回 false。不会检查实时线速度。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsPositionFrozen(const IRigidbodyComponent& body, PhysicsAxis axis) {\n    return body.IsPositionFrozen(axis);\n}"
+    }
+  }
+}

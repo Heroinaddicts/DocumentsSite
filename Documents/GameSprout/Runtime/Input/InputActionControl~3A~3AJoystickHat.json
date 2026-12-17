@@ -1,0 +1,75 @@
+{
+  "id": "runtime-2f946fbf1b1fe936285a",
+  "name": "InputActionControl::JoystickHat",
+  "description": "构造原始摇杆方向帽条件，既可匹配居中状态，也可要求一个或多个方向位同时成立。",
+  "order": 34,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::InputActionControl::JoystickHat",
+      "header": "RuntimeInputActions.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputActions.h",
+      "signatures": [
+        {
+          "line": 40,
+          "condition": "",
+          "declaration": "static constexpr InputActionControl JoystickHat(std::uint16_t index, InputJoystickHat direction, InputDeviceId id = 0);",
+          "parameters": [
+            {
+              "name": "index",
+              "type": "std::uint16_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入从零开始的方向帽索引。",
+              "constraints": []
+            },
+            {
+              "name": "direction",
+              "type": "InputJoystickHat",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入方向位掩码，低四位为上、右、下、左，Centered 为零并且只匹配居中。",
+              "constraints": []
+            },
+            {
+              "name": "id",
+              "type": "InputDeviceId",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "",
+              "description": "输入原始摇杆的会话 ID，0 或省略表示匹配任一原始摇杆。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "0",
+                  "description": "输入原始摇杆的会话 ID，0 或省略表示匹配任一原始摇杆。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "InputActionControl",
+              "description": "返回 JoystickHat 描述。非零掩码要求所有指定位都存在，例如右上状态也满足单独的向上条件。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值构造，可在任意线程或常量求值中调用，无需连接设备。",
+      "lifetime": "返回的控件描述按值保存索引和设备条件，不占用设备。指定的设备 ID 只适用于当前输入会话。",
+      "usage": "返回 JoystickHat 描述。非零掩码要求所有指定位都存在，例如右上状态也满足单独的向上条件。\n掩码数值超过 15 在绑定时被拒绝。设备或方向帽不存在时不命中，即使要求居中也不命中。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputActions.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseJoystickHat(InputJoystickHat direction) {\n    return InputActionControl::JoystickHat(0, direction);\n}"
+    }
+  }
+}

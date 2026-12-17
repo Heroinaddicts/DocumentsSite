@@ -1,0 +1,84 @@
+{
+  "id": "runtime-6deca110ad191746c283",
+  "name": "UIScreenPreviewGeometry",
+  "description": "预览控件布局及旋转后的拾取几何，目标像素坐标以左上为原点。",
+  "order": 47,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::UIScreenPreviewGeometry",
+      "header": "RuntimeUIApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeUIApi.h",
+      "signatures": [
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "struct UIScreenPreviewGeometry {\n    Rect CanvasBounds;\n    std::array<Vector2, 4> Corners{};\n    Vector2 Pivot;\n    Vector2 ParentRight;\n    Vector2 ParentUp;\n    Vector2 Right;\n    Vector2 Up;\n    Vector2 Size;\n    bool IsCanvasRoot = false;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "CanvasBounds",
+          "type": "Rect",
+          "value": "",
+          "description": "预览画布在渲染目标上的矩形。"
+        },
+        {
+          "name": "Corners",
+          "type": "std::array<Vector2, 4>",
+          "value": "{}",
+          "description": "布局左上、右上、右下、左下四角，旋转或镜像后仍保留原顺序。"
+        },
+        {
+          "name": "Pivot",
+          "type": "Vector2",
+          "value": "",
+          "description": "控件轴心在目标像素中的位置。"
+        },
+        {
+          "name": "ParentRight",
+          "type": "Vector2",
+          "value": "",
+          "description": "沿父空间向右一个布局单位对应的像素位移。"
+        },
+        {
+          "name": "ParentUp",
+          "type": "Vector2",
+          "value": "",
+          "description": "沿父空间向上一个布局单位对应的像素位移。"
+        },
+        {
+          "name": "Right",
+          "type": "Vector2",
+          "value": "",
+          "description": "沿当前控件本地向右一个布局单位对应的像素位移。"
+        },
+        {
+          "name": "Up",
+          "type": "Vector2",
+          "value": "",
+          "description": "沿当前控件本地向上一个布局单位对应的像素位移。"
+        },
+        {
+          "name": "Size",
+          "type": "Vector2",
+          "value": "",
+          "description": "变换前的宽高，按布局单位计。"
+        },
+        {
+          "name": "IsCanvasRoot",
+          "type": "bool",
+          "value": "false",
+          "description": "该对象是否为当前屏幕画布根。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IGameSproutRuntime::GetUIScreenPreviewGeometry 使用。计算选中 UI 对象在屏幕 Canvas 预览中的几何信息，供宿主绘制操纵柄。\n输出为本次布局的值，视口或 UI 布局变化后重新计算。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeUIApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool ReadUIScreenPreviewGeometry(\n        const IGameSproutRuntime& runtime,\n        IScene* scene,\n        std::uint64_t id,\n        Vector2 point,\n        UIScreenPreviewGeometry& output) {\n    return runtime.GetUIScreenPreviewGeometry(scene, id, point, output);\n}"
+    }
+  }
+}

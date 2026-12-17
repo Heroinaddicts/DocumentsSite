@@ -1,0 +1,47 @@
+{
+  "id": "runtime-1b6749a1dec7c52cfbf9",
+  "name": "ICanvasComponent::SetRenderMode",
+  "description": "切换画布所属的渲染空间，也会改变子控件查找屏幕画布的边界。",
+  "order": 27,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ICanvasComponent::SetRenderMode",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 391,
+          "condition": "",
+          "declaration": "virtual void SetRenderMode(CanvasRenderMode mode) = 0;",
+          "parameters": [
+            {
+              "name": "mode",
+              "type": "CanvasRenderMode",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 CanvasRenderMode::ScreenSpace 或 CanvasRenderMode::WorldSpace。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。合法且不同的模式会写入并通知组件变更。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程调用，与组件变更、布局和销毁串行执行。",
+      "lifetime": "仅在组件有效时调用。组件保存参数值，不保留调用者的存储。",
+      "usage": "无返回值。合法且不同的模式会写入并通知组件变更。\n非法枚举和重复值被忽略。切为 WorldSpace 后该画布不会由屏幕 UI 路径绘制或拾取。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseSetRenderMode(ICanvasComponent& canvas, CanvasRenderMode mode) {\n    canvas.SetRenderMode(mode);\n}"
+    }
+  }
+}

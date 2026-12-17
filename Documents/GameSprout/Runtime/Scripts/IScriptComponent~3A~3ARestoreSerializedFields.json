@@ -1,0 +1,64 @@
+{
+  "id": "runtime-8f74bbad84d65062729a",
+  "name": "IScriptComponent::RestoreSerializedFields",
+  "description": "把序列化字段按当前注册声明恢复，供加载场景、Prefab 和处理脚本声明变化时使用。",
+  "order": 70,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IScriptComponent::RestoreSerializedFields",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 198,
+          "condition": "",
+          "declaration": "virtual bool RestoreSerializedFields(const std::map<std::string, ScriptValue>& values, std::string& error);",
+          "parameters": [
+            {
+              "name": "values",
+              "type": "const std::map<std::string, ScriptValue> &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，原始字段表，最多 4096 项。每个 ID 非空、最多 1024 字节且不含 NUL，所有值均须可持久化。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "每个 ID 非空、最多 1024 字节且不含 NUL，所有值均须可持久化。"
+                }
+              ]
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出，失败原因。成功时清空。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true。已注册类型按 ID 和种类保留、补默认值并忽略已删除项，未知类型保留整份字段，再按完整替换语义发布。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "仅在 Runtime 所属线程的回调之外、原生实例创建及调用之前恢复。",
+      "lifetime": "输入仅在调用中读取，组件持有恢复后的字段副本。",
+      "usage": "成功返回 true。已注册类型按 ID 和种类保留、补默认值并忽略已删除项，未知类型保留整份字段，再按完整替换语义发布。\n即使已经移除的旧字段也必须先通过值校验。处于执行期、字段非法或最终替换失败均返回 false。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n#include <string>\n#include <map>\n\nusing namespace GameSproutRuntime;\n\nbool UseRestoreSerializedFields(\n        IScriptComponent& binding,\n        const std::map<std::string, ScriptValue>& values,\n        std::string& error) {\n    return binding.RestoreSerializedFields(values, error);\n}"
+    }
+  }
+}

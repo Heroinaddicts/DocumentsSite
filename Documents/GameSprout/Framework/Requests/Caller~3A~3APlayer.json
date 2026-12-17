@@ -1,0 +1,35 @@
+{
+  "id": "fw-44dda17e04f64908",
+  "name": "Caller::Player",
+  "description": "读取发起调用的入席句柄。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::Caller::Player",
+      "header": "GameSproutFramework/Requests.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Requests.h",
+      "signatures": [
+        {
+          "line": 209,
+          "condition": "",
+          "declaration": "[[nodiscard]] PlayerHandle Player() const noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "PlayerHandle",
+              "description": "发起方的 PlayerHandle 副本。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程处理。规则与回执由 Runtime 分别派发。",
+      "lifetime": "限当前世界和原请求实例。回调传入的引用不可保留，跨帧仅保存值或票据。",
+      "usage": "业务操作按席位与代次一起判定。不要只缓存席位号。",
+      "example": "const PlayerHandle who = caller.Player();"
+    }
+  }
+}

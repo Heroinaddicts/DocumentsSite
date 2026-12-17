@@ -1,0 +1,54 @@
+{
+  "id": "runtime-13406ebec46251284ca4",
+  "name": "InputActionState",
+  "description": "按动作名称求值得到的当前输入。",
+  "order": 38,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::InputActionState",
+      "header": "RuntimeInputActions.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputActions.h",
+      "signatures": [
+        {
+          "line": 52,
+          "condition": "",
+          "declaration": "struct InputActionState {\n    InputActionType Type = InputActionType::Button;\n    InputButtonState Button{};\n    float Value = 0.0f;\n    Vector2 Vector{};\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Type",
+          "type": "InputActionType",
+          "value": "InputActionType::Button",
+          "description": "指明结果使用开关、标量或二维值。"
+        },
+        {
+          "name": "Button",
+          "type": "InputButtonState",
+          "value": "{}",
+          "description": "开关动作的边沿与保持状态。"
+        },
+        {
+          "name": "Value",
+          "type": "float",
+          "value": "0.0f",
+          "description": "一维动作当前数值。"
+        },
+        {
+          "name": "Vector",
+          "type": "Vector2",
+          "value": "{}",
+          "description": "二维动作的两个分量。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "初始化时建立一次映射。在宿主提交本帧输入后求值一次，复用结果直到下一帧，避免多次消费同一个按下边沿。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputActions.h\"\n\nusing namespace GameSproutRuntime;\n\nbool BindJump(InputActionMap& actions) {\n    return actions.AddAction(\"Jump\", InputActionType::Button) &&\n           actions.Bind(\"Jump\", InputActionControl::Key(InputKey::Space));\n}\nbool EvaluateJump(InputActionMap& actions, IGameSproutRuntime& runtime) {\n    actions.Evaluate(runtime.GetInputState());\n    const InputActionState* jump = actions.GetAction(\"Jump\");\n    return jump && jump->Button.Pressed;\n}"
+    }
+  }
+}

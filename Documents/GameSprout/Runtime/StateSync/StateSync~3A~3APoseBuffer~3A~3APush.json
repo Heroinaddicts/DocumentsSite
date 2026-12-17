@@ -1,0 +1,86 @@
+{
+  "id": "runtime-2a10a724c9587bdeb4a9",
+  "name": "StateSync::PoseBuffer::Push",
+  "description": "验证样本并将归一化后的姿态写入历史。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::StateSync::PoseBuffer::Push",
+      "header": "RuntimeStateSync.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeStateSync.h",
+      "signatures": [
+        {
+          "line": 48,
+          "condition": "",
+          "declaration": "bool Push(std::uint64_t tick, WorldPoint position, Quaternion rotation) noexcept;",
+          "parameters": [
+            {
+              "name": "tick",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "tick",
+              "description": "目标时间线上的整数步号，历史非空时须严格大于最近步号。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "目标时间线上的整数步号，历史非空时须严格大于最近步号。"
+                }
+              ]
+            },
+            {
+              "name": "position",
+              "type": "WorldPoint",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "m",
+              "description": "输入有限的双精度世界位置，单位米。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入有限的双精度世界位置，单位米。"
+                }
+              ]
+            },
+            {
+              "name": "rotation",
+              "type": "Quaternion",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入可归一化的世界空间四元数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true。缓冲已满时覆盖最早样本。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "旧步号、重复步号、非法位置或不可归一化的旋转",
+          "effect": "返回 false 并保持全部历史。"
+        }
+      ],
+      "threading": "由持有该值的线程调用，不并发修改同一实例。",
+      "lifetime": "姿态按值存入缓冲区，输出为独立副本。切换对象代次或世界时清空历史。",
+      "usage": "示例在第 10 步和第 11 步中点得到 X = 100000.5 米。超出浮点数能精确表示的整数范围时用 SampleAt。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeStateSync.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Midpoint(StateSync::Pose& middle) {\n    StateSync::PoseBuffer<8> history;\n    if (!history.Push(10, {100000.0, 0, 0}, Quaternion{}) ||\n        !history.Push(11, {100001.0, 0, 0}, Quaternion{})) return false;\n    if (history.Size() != 2 || history.LatestTick() != 11) return false;\n    StateSync::Pose check;\n    if (!history.Sample(10.5, check) || !history.SampleAt(10, 0.5, middle)) return false;\n    history.Clear();\n    return middle.Position == check.Position;\n}"
+    }
+  }
+}

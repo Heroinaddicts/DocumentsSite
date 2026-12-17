@@ -1,0 +1,78 @@
+{
+  "id": "runtime-58e2b535c309f4f0fda9",
+  "name": "AnimatorTransition",
+  "description": "状态之间的有条件切换及交叉淡化设置。",
+  "order": 79,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::AnimatorTransition",
+      "header": "RuntimeAnimationData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationData.h",
+      "signatures": [
+        {
+          "line": 79,
+          "condition": "",
+          "declaration": "struct AnimatorTransition {\n    std::int32_t From = -1;\n    std::uint32_t To = 0;\n    std::vector<AnimatorCondition> Conditions;\n    bool HasExitTime = false;\n    float ExitTime = 1;\n    float Duration = 0.15f;\n    float TargetOffset = 0;\n    bool CanTransitionToSelf = false;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "From",
+          "type": "std::int32_t",
+          "value": "-1",
+          "description": "源状态下标，−1 表示任意状态。"
+        },
+        {
+          "name": "To",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "目标状态在当前层的下标。"
+        },
+        {
+          "name": "Conditions",
+          "type": "std::vector<AnimatorCondition>",
+          "value": "",
+          "description": "切换前需要满足的参数条件。"
+        },
+        {
+          "name": "HasExitTime",
+          "type": "bool",
+          "value": "false",
+          "description": "是否还要求跨过退出时间。"
+        },
+        {
+          "name": "ExitTime",
+          "type": "float",
+          "value": "1",
+          "description": "触发过渡的源动作归一化相位。"
+        },
+        {
+          "name": "Duration",
+          "type": "float",
+          "value": "0.15f",
+          "description": "交叉淡化持续秒数，初值 0.15。"
+        },
+        {
+          "name": "TargetOffset",
+          "type": "float",
+          "value": "0",
+          "description": "目标动作起播的归一化时间。"
+        },
+        {
+          "name": "CanTransitionToSelf",
+          "type": "bool",
+          "value": "false",
+          "description": "允许重新进入当前状态的开关。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 To。目标状态在当前层的下标。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationData.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadTo(const AnimatorTransition& data) {\n    return data.To;\n}"
+    }
+  }
+}

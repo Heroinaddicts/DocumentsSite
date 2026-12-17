@@ -1,0 +1,63 @@
+{
+  "id": "runtime-8660bcea96ac8f43b802",
+  "name": "IGameSproutRuntime::UnregisterScriptType",
+  "description": "移除一种脚本的注册并停止现有实例，保留场景中的作者组件和字段。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::UnregisterScriptType",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 655,
+          "condition": "",
+          "declaration": "virtual bool UnregisterScriptType(const std::string& typeID, std::string& error);",
+          "parameters": [
+            {
+              "name": "typeID",
+              "type": "const std::string &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入已注册的稳定脚本类型 ID。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出错误说明，失败时读取。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，通知相关组件变更并释放目录内该类型的回调。为避免卸载后执行或析构旧代码，同时清空本 Runtime 的 PostScript 队列，包括目标为其他类型的回调。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "类型未注册、正在执行 Runtime 操作或关闭",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "由宿主线程在 Runtime 的更新、遍历和回调之外调用。",
+      "lifetime": "该类型的原生实例随注销失效，卸载代码库前还须清除同库的其他活动实例和登记。",
+      "usage": "成功返回 true，通知相关组件变更并释放目录内该类型的回调。为避免卸载后执行或析构旧代码，同时清空本 Runtime 的 PostScript 队列，包括目标为其他类型的回调。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseUnregisterScriptType(\n        IGameSproutRuntime& runtime,\n        const std::string& typeID,\n        std::string& error) {\n    return runtime.UnregisterScriptType(typeID, error);\n}"
+    }
+  }
+}

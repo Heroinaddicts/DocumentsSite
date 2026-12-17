@@ -1,0 +1,29 @@
+{
+  "id": "runtime-277501398a8b404fd484",
+  "name": "MaximumTerrainVegetationMaterials",
+  "description": "单个植被部件的材质槽引用数量上限。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "GameSproutRuntime::MaximumTerrainVegetationMaterials",
+      "header": "RuntimeTerrainVegetationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeTerrainVegetationApi.h",
+      "signatures": [
+        {
+          "line": 8,
+          "condition": "",
+          "declaration": "inline constexpr std::size_t MaximumTerrainVegetationMaterials = 1024;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期常量，读取不需要 Runtime 会话。",
+      "lifetime": "常量随相应定义所在程序或库生效。",
+      "usage": "这里只做容量预检。真正提交前还应使用 ValidateTerrainVegetationData 校验来源、范围和变换。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeTerrainVegetationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool WithinBudget(const TerrainVegetationData& batch) {\n    if (batch.Instances.size() > MaximumTerrainVegetationInstances ||\n        batch.Parts.size() > MaximumTerrainVegetationParts) return false;\n    for (const auto& part : batch.Parts)\n        if (part.Materials.size() > MaximumTerrainVegetationMaterials) return false;\n    return true;\n}"
+    }
+  }
+}

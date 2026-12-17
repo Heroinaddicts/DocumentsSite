@@ -1,0 +1,35 @@
+{
+  "id": "runtime-926feacd049fae7c0c26",
+  "name": "InputActionMap::Reset",
+  "description": "清除动作边沿、持续值和曾经取得焦点的记录，适合切换玩家控制上下文。",
+  "order": 53,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::InputActionMap::Reset",
+      "header": "RuntimeInputActions.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputActions.h",
+      "signatures": [
+        {
+          "line": 133,
+          "condition": "",
+          "declaration": "void Reset();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。所有状态按原类型归零，不产生释放事件，保留名称、绑定和当前启用标志。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由动作表拥有者串行调用。脚本通常在宿主线程配置和求值，表内没有并发写入保护。",
+      "lifetime": "动作与配置归动作表所有，状态由后续求值或重置更新。",
+      "usage": "无返回值。所有状态按原类型归零，不产生释放事件，保留名称、绑定和当前启用标志。\n无失败分支。重置后首次求值按重新获取焦点处理，已按住但没有新按下事件的键不会补发按下。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputActions.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseReset(InputActionMap& actions) {\n    actions.Reset();\n}"
+    }
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "id": "runtime-ae927bbb5e4b07d9a32e",
+  "name": "EnvironmentLightingSettings",
+  "description": "场景拥有的环境照明、曝光、阴影和反射配置。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::EnvironmentLightingSettings",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 106,
+          "condition": "",
+          "declaration": "struct EnvironmentLightingSettings {\n    AmbientLightMode Mode = AmbientLightMode::None;\n    Color AmbientColor{.2f,.2f,.2f,1};\n    Color SkyColor{.2f,.2f,.2f,1};\n    Color EquatorColor{.1f,.1f,.1f,1};\n    Color GroundColor{.05f,.05f,.05f,1};\n    float Intensity = 1;\n    std::array<Vector3,9> SHCoefficients{};\n    SceneAtmosphereSettings Atmosphere;\n    ResourceReference SkyEnvironment;\n    float SkyRotationDegrees = 0;\n    float SkyIntensity = 1;\n    float ReflectionIntensity = 1;\n    bool HDREnabled = false;\n    float ExposureEV = 0;\n    ToneMapping Tonemap = ToneMapping::None;\n    SpotShadowBudgetSettings SpotShadows;\n    PlanarReflectionSettings PlanarReflection;\n    std::vector<ReflectionProbeSettings> ReflectionProbes;\n    std::vector<BakedIndirectVolume> IndirectLightVolumes;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Mode",
+          "type": "AmbientLightMode",
+          "value": "AmbientLightMode::None",
+          "description": "选择环境漫反射的计算来源。"
+        },
+        {
+          "name": "AmbientColor",
+          "type": "Color",
+          "value": "{.2f,.2f,.2f,1}",
+          "description": "纯色环境光模式的线性 RGB，照明忽略 Alpha。"
+        },
+        {
+          "name": "SkyColor",
+          "type": "Color",
+          "value": "{.2f,.2f,.2f,1}",
+          "description": "渐变模式向上法线接收的环境光。"
+        },
+        {
+          "name": "EquatorColor",
+          "type": "Color",
+          "value": "{.1f,.1f,.1f,1}",
+          "description": "渐变模式水平朝向接收的环境光。"
+        },
+        {
+          "name": "GroundColor",
+          "type": "Color",
+          "value": "{.05f,.05f,.05f,1}",
+          "description": "渐变模式朝下法线接收的环境光。"
+        },
+        {
+          "name": "Intensity",
+          "type": "float",
+          "value": "1",
+          "description": "漫反射环境光的强度倍率。"
+        },
+        {
+          "name": "SHCoefficients",
+          "type": "std::array<Vector3, 9>",
+          "value": "{}",
+          "description": "九个世界空间 E/π 多项式 RGB 系数，可为负值，使用时无需再做归一化。"
+        },
+        {
+          "name": "Atmosphere",
+          "type": "SceneAtmosphereSettings",
+          "value": "",
+          "description": "场景天空背景与距离雾参数。"
+        },
+        {
+          "name": "SkyEnvironment",
+          "type": "ResourceReference",
+          "value": "",
+          "description": "提供天空立方体、漫反射辐照度和预过滤反射的可选资源。"
+        },
+        {
+          "name": "SkyRotationDegrees",
+          "type": "float",
+          "value": "0",
+          "description": "绕世界正 Y 轴旋转天空的角度，单位度。"
+        },
+        {
+          "name": "SkyIntensity",
+          "type": "float",
+          "value": "1",
+          "description": "仅调整天空背景亮度，与漫反射强度独立。"
+        },
+        {
+          "name": "ReflectionIntensity",
+          "type": "float",
+          "value": "1",
+          "description": "环境镜面反射的强度倍率。"
+        },
+        {
+          "name": "HDREnabled",
+          "type": "bool",
+          "value": "false",
+          "description": "先绘制到线性 FP16 场景色，再解析到视口。"
+        },
+        {
+          "name": "ExposureEV",
+          "type": "float",
+          "value": "0",
+          "description": "固定曝光档数，范围 −16 到 16，增加一档使线性辐亮度加倍。"
+        },
+        {
+          "name": "Tonemap",
+          "type": "ToneMapping",
+          "value": "ToneMapping::None",
+          "description": "场景输出采用的色调映射曲线。"
+        },
+        {
+          "name": "SpotShadows",
+          "type": "SpotShadowBudgetSettings",
+          "value": "",
+          "description": "限制每个视口可分配的聚光灯阴影数量和分辨率。"
+        },
+        {
+          "name": "PlanarReflection",
+          "type": "PlanarReflectionSettings",
+          "value": "",
+          "description": "场景内共享的水平面反射设置。"
+        },
+        {
+          "name": "ReflectionProbes",
+          "type": "std::vector<ReflectionProbeSettings>",
+          "value": "",
+          "description": "局部反射立方体与影响盒配置列表。"
+        },
+        {
+          "name": "IndirectLightVolumes",
+          "type": "std::vector<BakedIndirectVolume>",
+          "value": "",
+          "description": "已烘焙的空间间接光体积列表。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IsValidEnvironmentLighting 使用。在替换场景环境光之前校验整组漫反射、天空、大气、HDR、阴影预算和反射设置。\n仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsValidEnvironmentLighting(const EnvironmentLightingSettings& settings) {\n    return GameSproutRuntime::IsValidEnvironmentLighting(settings);\n}"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "id": "fw-1f34f8ab06186bd2",
+  "name": "ReplicationSession::ApplyPlayerFrame",
+  "description": "客户端接收并处理玩家帧。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::ApplyPlayerFrame",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 62,
+          "condition": "",
+          "declaration": "bool ApplyPlayerFrame(std::span<const std::uint8_t> bytes, std::string& error);",
+          "parameters": [
+            {
+              "name": "bytes",
+              "type": "std::span<const std::uint8_t>",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "从有序传输链路取出的整帧字节，不附带传输层长度字段。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败时接收具体原因。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "协议处理成功或允许忽略时返回 true。失败返回 false 并填写 error。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "缺少对象基线、代次不匹配、序号缺口、控制冲突或无效姿态",
+          "effect": "返回 false，宿主按可靠连接错误处理。"
+        }
+      ],
+      "threading": "仅宿主在 Runtime 所属线程的模拟外安全点调用，依次处理完整帧。",
+      "lifetime": "每个世界持有一个会话，释放场景和游戏模块前 Reset。传输缓冲由宿主持有，返回后不保留输入跨度。",
+      "usage": "已有对象基线后按世界、席位、连接和连续序号校验名册。重复序号被忽略，撤权或换代后清除过期控制状态。",
+      "example": "if (ReplicationSession::IsPlayerFrame(bytes)) {\n    if (!session.ApplyPlayerFrame(bytes, error)) return;\n}"
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "runtime-396750285d3361265c55",
+  "name": "ICameraComponent::LookAt",
+  "description": "保持相机位置不动，通过父空间换算使局部 +Z 朝向指定世界点。",
+  "order": 26,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ICameraComponent::LookAt",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 462,
+          "condition": "",
+          "declaration": "bool LookAt(WorldPoint worldTarget, Vector3 worldUp = {0.0f, 1.0f, 0.0f});",
+          "parameters": [
+            {
+              "name": "worldTarget",
+              "type": "WorldPoint",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "m",
+              "description": "输入双精度世界目标点，单位米，须与当前眼点不同。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入双精度世界目标点，单位米，须与当前眼点不同。"
+                }
+              ]
+            },
+            {
+              "name": "worldUp",
+              "type": "Vector3",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "{0.0f, 1.0f, 0.0f}",
+              "nullable": null,
+              "unit": "",
+              "description": "输入世界上向量，默认 +Y，须可归一化且不与目标方向平行。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入世界上向量，默认 +Y，须可归一化且不与目标方向平行。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功设置局部旋转返回 true，不移动镜头或调整投影参数。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "动画驱动、没有变换、方向退化、姿态转换或旋转设置失败",
+          "effect": "返回 false，朝向不变。"
+        }
+      ],
+      "threading": "由宿主线程修改活动期内的组件，不与渲染或场景销毁并发。",
+      "lifetime": "按值使用目标和上向量，只写入当前旋转，不持续跟踪目标。",
+      "usage": "以相机以外的世界点为目标，避开与上方向共线的视线。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Aim(ICameraComponent& camera, WorldPoint target) {\n    return camera.LookAt(target, {0, 1, 0});\n}"
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "id": "runtime-6288e0c5ec5497abb998",
+  "name": "operator|",
+  "description": "合并世界轴平移和旋转冻结标志，便于一次提交多轴约束。\n将作者属性、变换姿态或脚本字段等多种变化类别合并为一次通知的掩码。\n合并多个预计算系统的静态声明。",
+  "order": 85,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::operator|",
+      "header": "RuntimePhysicsData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
+      "signatures": [
+        {
+          "line": 26,
+          "condition": "RuntimePhysicsData.h",
+          "declaration": "constexpr PhysicsConstraint operator|(PhysicsConstraint left,PhysicsConstraint right);",
+          "parameters": [
+            {
+              "name": "left",
+              "type": "PhysicsConstraint",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入左侧已有的 PhysicsConstraint 位组合，None 表示没有冻结轴。",
+              "constraints": []
+            },
+            {
+              "name": "right",
+              "type": "PhysicsConstraint",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入要并入的冻结位，可指定单轴或 FreezePosition、FreezeRotation 等组合。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "PhysicsConstraint",
+              "description": "返回两个底层无符号掩码按位或得到的 PhysicsConstraint，可在常量表达式中使用。不会修改刚体。"
+            }
+          ]
+        },
+        {
+          "line": 13,
+          "condition": "RuntimePropertyObserver.h",
+          "declaration": "inline constexpr RuntimePropertyChange operator|(RuntimePropertyChange left, RuntimePropertyChange right);",
+          "parameters": [
+            {
+              "name": "left",
+              "type": "RuntimePropertyChange",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，已有的 RuntimePropertyChange 变化集。",
+              "constraints": []
+            },
+            {
+              "name": "right",
+              "type": "RuntimePropertyChange",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，需要一并记录的变化位。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "RuntimePropertyChange",
+              "description": "返回底层 8 位按位或结果，两个输入不变。"
+            }
+          ]
+        },
+        {
+          "line": 19,
+          "condition": "RuntimeStaticFlags.h",
+          "declaration": "constexpr StaticFlags operator|(StaticFlags a,StaticFlags b) noexcept;",
+          "parameters": [
+            {
+              "name": "a",
+              "type": "StaticFlags",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，第一份 StaticFlags 位集。",
+              "constraints": []
+            },
+            {
+              "name": "b",
+              "type": "StaticFlags",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，要加入的静态标志。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "StaticFlags",
+              "description": "按值返回两个掩码的按位并集，原操作数保持不变。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "重载 1　纯值计算，可在任意线程使用，不访问 Runtime 或物理世界。\n重载 2　编译期或运行期的纯位运算，无宿主线程要求。\n重载 3　编译期或运行期的纯位运算，无宿主线程要求。",
+      "lifetime": "重载 1　输入和结果均按值传递，不持有外部资源。\n重载 2　仅读取传入值，不保存引用，结果由调用方持有。\n重载 3　仅读取传入值，不保存引用，结果由调用方持有。",
+      "usage": "各签名上标注的是声明所在头文件。GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h、GameSprout/GameSproutRuntime/Api/RuntimePropertyObserver.h、GameSprout/GameSproutRuntime/Api/RuntimeStaticFlags.h。\n重载 1　运算保留所有位且不报错。含低六位之外的值会被刚体 SetConstraints 拒绝。\n重载 2　不派发通知，不过滤未知位。None 与其他位合并时不改变其值。\n重载 3　不检查未定义位也不触发预计算。外部输入可另用 IsValidStaticFlags 校验。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsData.h\"\n#include \"RuntimePropertyObserver.h\"\n#include \"RuntimeStaticFlags.h\"\n\nusing namespace GameSproutRuntime;\n\nauto Apply(PhysicsConstraint left, PhysicsConstraint right) {\n    return left | right;\n}"
+    }
+  }
+}

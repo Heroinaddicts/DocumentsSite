@@ -1,0 +1,29 @@
+{
+  "id": "runtime-b6f84cecc4ae4968edf8",
+  "name": "IgnoreRaycastLayer",
+  "description": "默认物理射线掩码排除的层编号，显式掩码仍可选中。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "GameSproutRuntime::IgnoreRaycastLayer",
+      "header": "RuntimeProjectSettings.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeProjectSettings.h",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "inline constexpr std::uint8_t IgnoreRaycastLayer = 1;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期常量，读取不需要 Runtime 会话。",
+      "lifetime": "常量随相应定义所在程序或库生效。",
+      "usage": "层编号用于移位，多个层的掩码按位合并。掩码与单个层编号不可互换。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeProjectSettings.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nconstexpr std::uint32_t visible = AllLayers & ~(1u << UILayer);\nconstexpr std::uint32_t defaultObject = 1u << DefaultLayer;\nconstexpr std::uint32_t noRay = 1u << IgnoreRaycastLayer;"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "runtime-e56dd801421f3362543d",
+  "name": "DebugTriangle",
+  "description": "临时世界空间填充三角形，三个顶点共享颜色与深度测试设置，不产生场景组件。",
+  "order": 39,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::DebugTriangle",
+      "header": "RuntimeRenderApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeRenderApi.h",
+      "signatures": [
+        {
+          "line": 49,
+          "condition": "",
+          "declaration": "struct DebugTriangle {\n    WorldPoint A;\n    WorldPoint B;\n    WorldPoint C;\n    Color Tint;\n    bool DepthTest = false;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "A",
+          "type": "WorldPoint",
+          "value": "",
+          "description": "三角形第一个顶点的绝对世界位置，单位米，坐标须有限。"
+        },
+        {
+          "name": "B",
+          "type": "WorldPoint",
+          "value": "",
+          "description": "三角形第二个顶点的绝对世界位置，单位米，与 A 构成第一条边。"
+        },
+        {
+          "name": "C",
+          "type": "WorldPoint",
+          "value": "",
+          "description": "三角形第三个顶点的绝对世界位置，单位米，三个顶点中任何非有限坐标都会使校验失败。"
+        },
+        {
+          "name": "Tint",
+          "type": "Color",
+          "value": "",
+          "description": "整个填充面的线性颜色，默认白色。RGB 须有限且非负，Alpha 范围为 0 到 1。"
+        },
+        {
+          "name": "DepthTest",
+          "type": "bool",
+          "value": "false",
+          "description": "是否按场景深度遮挡填充面，默认关闭。开启深度测试的批次先于始终可见的批次绘制。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 A。三角形第一个顶点的绝对世界位置，单位米，坐标须有限。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeRenderApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadA(const DebugTriangle& data) {\n    return data.A;\n}"
+    }
+  }
+}

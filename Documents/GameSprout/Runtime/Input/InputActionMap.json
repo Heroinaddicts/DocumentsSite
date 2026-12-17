@@ -1,0 +1,29 @@
+{
+  "id": "runtime-be244a0ea5c4618d3fdf",
+  "name": "InputActionMap",
+  "description": "用游戏代码把设备控件组合成具名动作，按当前 RuntimeInputState 求值。",
+  "order": 39,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::InputActionMap",
+      "header": "RuntimeInputActions.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputActions.h",
+      "signatures": [
+        {
+          "line": 60,
+          "condition": "",
+          "declaration": "class InputActionMap final {\npublic:\n    bool AddAction(std::string name, InputActionType type);\n    bool Bind(std::string_view name, InputActionControl control, InputActionBindingSettings settings = {});\n    bool BindAxisComposite(std::string_view name, InputActionControl negative, InputActionControl positive, InputActionBindingSettings settings = {});\n    bool BindVector2Composite(std::string_view name, InputActionControl left, InputActionControl right, InputActionControl down, InputActionControl up, InputActionBindingSettings settings = {});\n    bool BindGamepadStick(std::string_view name, InputActionStick stick, InputDeviceId id = 0, InputActionBindingSettings settings = {});\n    bool BindJoystickAxes(std::string_view name, std::uint16_t x, std::uint16_t y, InputDeviceId id = 0, InputActionBindingSettings settings = {});\n    bool BindMouseDelta(std::string_view name, InputActionBindingSettings settings = {});\n    bool BindTouchDelta(std::string_view name, InputDeviceId id = 0, InputActionBindingSettings settings = {});\n    bool BindPenDelta(std::string_view name, InputDeviceId id = 0, InputActionBindingSettings settings = {});\n    bool ClearBindings(std::string_view name);\n    const InputActionState* GetAction(std::string_view name) const;\n    bool IsEnabled() const;\n    void SetEnabled(bool enabled);\n    void Reset();\n    void Evaluate(const RuntimeInputState& input);\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由持有实例的线程使用，不能同时读写同一实例。",
+      "lifetime": "状态由持有者管理，跨帧保留同一实例以复用数据，释放时不再使用内部借用地址。",
+      "usage": "初始化时建立一次映射。在宿主提交本帧输入后求值一次，复用结果直到下一帧，避免多次消费同一个按下边沿。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputActions.h\"\n\nusing namespace GameSproutRuntime;\n\nbool BindJump(InputActionMap& actions) {\n    return actions.AddAction(\"Jump\", InputActionType::Button) &&\n           actions.Bind(\"Jump\", InputActionControl::Key(InputKey::Space));\n}\nbool EvaluateJump(InputActionMap& actions, IGameSproutRuntime& runtime) {\n    actions.Evaluate(runtime.GetInputState());\n    const InputActionState* jump = actions.GetAction(\"Jump\");\n    return jump && jump->Button.Pressed;\n}"
+    }
+  }
+}

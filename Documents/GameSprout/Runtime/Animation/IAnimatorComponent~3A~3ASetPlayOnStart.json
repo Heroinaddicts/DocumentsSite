@@ -1,0 +1,52 @@
+{
+  "id": "runtime-b598e8ed91c4ee925526",
+  "name": "IAnimatorComponent::SetPlayOnStart",
+  "description": "控制下一次初始化控制器时是否自动启播。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::SetPlayOnStart",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 32,
+          "condition": "",
+          "declaration": "virtual void SetPlayOnStart(bool) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 true 请求自动播放，false 留待手动 Play。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。变更保存为组件配置并发出变更通知，不直接启动或暂停当前播放。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "已有停止标志",
+          "effect": "不能依赖该值强制恢复，应显式调用 Play 或 Resume。"
+        }
+      ],
+      "threading": "宿主线程修改配置，避开求值及通知派发，以免使当前动画批次失效。",
+      "lifetime": "组件由 Runtime 持有。对象移除、组件销毁或世界切换后须重新查询。",
+      "usage": "无返回值。变更保存为组件配置并发出变更通知，不直接启动或暂停当前播放。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseSetPlayOnStart(IAnimatorComponent& animator, bool enabled) {\n    animator.SetPlayOnStart(enabled);\n}"
+    }
+  }
+}

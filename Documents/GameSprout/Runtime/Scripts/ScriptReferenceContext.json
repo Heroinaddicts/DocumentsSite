@@ -1,0 +1,54 @@
+{
+  "id": "runtime-afde0e500bef11331107",
+  "name": "ScriptReferenceContext",
+  "description": "供原生字段桥接使用的本地转换回调，跨模块传递值身份。",
+  "order": 39,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::ScriptReferenceContext",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 31,
+          "condition": "",
+          "declaration": "struct ScriptReferenceContext {\n    std::function<bool(const IGameObject*, ScriptObjectReference&, std::string&)> EncodeObject;\n    std::function<bool(const ScriptObjectReference&, IGameObject*&, std::string&)> DecodeObject;\n    std::function<bool(const IComponent*, ScriptComponentReference&, std::string&)> EncodeComponent;\n    std::function<bool(const ScriptComponentReference&, bool, IComponent*&, std::string&)> DecodeComponent;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "EncodeObject",
+          "type": "std::function<bool (const IGameObject *, ScriptObjectReference &, std::string &)>",
+          "value": "",
+          "description": "将借用的游戏对象转换为可传递的引用描述。"
+        },
+        {
+          "name": "DecodeObject",
+          "type": "std::function<bool (const ScriptObjectReference &, IGameObject *&, std::string &)>",
+          "value": "",
+          "description": "按场景身份解析引用并返回借用的对象指针。"
+        },
+        {
+          "name": "EncodeComponent",
+          "type": "std::function<bool (const IComponent *, ScriptComponentReference &, std::string &)>",
+          "value": "",
+          "description": "提取具体组件实例的文档或会话身份。"
+        },
+        {
+          "name": "DecodeComponent",
+          "type": "std::function<bool (const ScriptComponentReference &, bool, IComponent *&, std::string &)>",
+          "value": "",
+          "description": "根据组件身份和解析选项查找当前存活组件。"
+        }
+      ],
+      "errors": [],
+      "threading": "在提供或消费此数据的接口允许的线程使用。",
+      "lifetime": "复制结构不会延长其中指针、视图或回调所引用对象的寿命。",
+      "usage": "示例读取 EncodeObject。将借用的游戏对象转换为可传递的引用描述。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool HasEncodeObject(const ScriptReferenceContext& data) {\n    return static_cast<bool>(data.EncodeObject);\n}"
+    }
+  }
+}

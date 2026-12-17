@@ -1,0 +1,53 @@
+{
+  "id": "runtime-8af84e3db76aa6727f58",
+  "name": "ILightComponent::SetRange",
+  "description": "设置点光源与聚光灯的世界衰减终点。",
+  "order": 47,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ILightComponent::SetRange",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 290,
+          "condition": "",
+          "declaration": "bool SetRange(float metres);",
+          "parameters": [
+            {
+              "name": "metres",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "m",
+              "description": "输入以米为单位的有限正射程，不受节点缩放影响。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入以米为单位的有限正射程，不受节点缩放影响。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "整组设置通过校验返回 true，仅在实际变化时通知组件变更。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由宿主线程修改活动期内的组件，不与渲染或场景销毁并发。",
+      "lifetime": "输入在调用时复制，结果随组件保存至下次修改或组件销毁。",
+      "usage": "整组设置通过校验返回 true，仅在实际变化时通知组件变更。\n即使是平行光也须为正值，聚光投影开启时还须大于阴影近平面。失败返回 false，保留此前整份灯光设置。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetRange(ILightComponent& light, float metres) {\n    return light.SetRange(metres);\n}"
+    }
+  }
+}

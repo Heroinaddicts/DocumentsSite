@@ -1,0 +1,74 @@
+{
+  "id": "runtime-8949c8acec18a7e32f29",
+  "name": "IGameSproutRuntime::RemoveBuiltinComponent",
+  "description": "按类型请求移除首个匹配的内置组件。",
+  "order": 95,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::RemoveBuiltinComponent",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 649,
+          "condition": "",
+          "declaration": "virtual bool RemoveBuiltinComponent(IGameObject*, const std::string&, std::string& error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "IGameObject *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "输入拥有目标组件的可用对象。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const std::string &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入内置类型 ID。若需精确删除某个同类碰撞器，改用对象的 RemoveComponentInstance。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出错误说明，失败时读取。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "已接受请求或该匹配项已待移除则返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "目标不可用、类型未知、尝试移除固有 Transform、组件缺失或请求被拒",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "限宿主线程，遍历或回调内的结构变更延迟到安全边界提交。",
+      "lifetime": "请求成功后停止使用待移除组件指针，其他同类型实例仍归原对象管理。",
+      "usage": "已接受请求或该匹配项已待移除则返回 true。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseRemoveBuiltinComponent(\n        IGameSproutRuntime& runtime,\n        IGameObject* node,\n        const std::string& name,\n        std::string& error) {\n    return runtime.RemoveBuiltinComponent(node, name, error);\n}"
+    }
+  }
+}

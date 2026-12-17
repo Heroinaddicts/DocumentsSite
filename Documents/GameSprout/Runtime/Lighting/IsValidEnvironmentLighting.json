@@ -1,0 +1,53 @@
+{
+  "id": "runtime-bc668d3a71fbb3c5e45e",
+  "name": "IsValidEnvironmentLighting",
+  "description": "在替换场景环境光之前校验整组漫反射、天空、大气、HDR、阴影预算和反射设置。",
+  "order": 23,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::IsValidEnvironmentLighting",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 134,
+          "condition": "",
+          "declaration": "inline bool IsValidEnvironmentLighting(const EnvironmentLightingSettings& settings);",
+          "parameters": [
+            {
+              "name": "settings",
+              "type": "const EnvironmentLightingSettings &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入完整场景光照配置。线性 RGB 非负、alpha 在 [0,1]，曝光在 [−16,16] 档，雾起点非负且终点更远，最大不透明度在 [0,1]。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "线性 RGB 非负、alpha 在 [0,1]，曝光在 [−16,16] 档，雾起点非负且终点更远，最大不透明度在 [0,1]。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "满足全部限制返回 true，否则返回 false。只检查传入值，不修改数据。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值运算，输入在读取期间无并发写入即可跨线程使用。",
+      "lifetime": "仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "usage": "满足全部限制返回 true，否则返回 false。只检查传入值，不修改数据。\n无效模式、非有限参数、负强度、天空引用缺项、非法探针或平面反射、聚光预算超过 4 盏或分辨率非法、间接光体积超过 8 个或校验失败均被拒绝。球谐允许负值，校验不加载资源。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsValidEnvironmentLighting(const EnvironmentLightingSettings& settings) {\n    return GameSproutRuntime::IsValidEnvironmentLighting(settings);\n}"
+    }
+  }
+}

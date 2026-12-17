@@ -1,0 +1,47 @@
+{
+  "id": "runtime-f468c30d0bb1045e956b",
+  "name": "IGameSproutRuntime::EndConstruction",
+  "description": "关闭一层装配范围，最外层在安全边界提交结构并初始化待处理组件。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::EndConstruction",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 763,
+          "condition": "",
+          "declaration": "virtual bool EndConstruction(std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出错误说明，失败时读取。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功或已安排延后处理返回 true。初始化失败时返回 false，已关闭的层不会恢复。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由打开范围的宿主线程调用，回调中关闭会等外层操作结束后再初始化。",
+      "lifetime": "需回滚的半成品应在关闭前销毁。初始化回调可能删除对象，之后按实例 ID 重查。",
+      "usage": "成功或已安排延后处理返回 true。初始化失败时返回 false，已关闭的层不会恢复。\n未打开范围或提交时初始化出错会报告失败。保留首个错误，避免重复关闭。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseEndConstruction(IGameSproutRuntime& runtime, std::string& error) {\n    return runtime.EndConstruction(error);\n}"
+    }
+  }
+}

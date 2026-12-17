@@ -1,0 +1,40 @@
+{
+  "id": "runtime-8475e93ecfd815fc1a84",
+  "name": "IAnimatorComponent::Resume",
+  "description": "恢复保留的控制器状态和时钟，若正在直接播放先结束该片段。",
+  "order": 40,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::Resume",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 56,
+          "condition": "",
+          "declaration": "virtual void Resume() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。控制器准备成功后允许在下一帧继续推进。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "控制器无法准备",
+          "effect": "不能恢复，直接片段已被停止。检查 GetLastError 并修复配置再 Play。"
+        }
+      ],
+      "threading": "宿主线程调用。可能惰性加载骨架和控制器，资源回调中不可重入。",
+      "lifetime": "组件由 Runtime 持有。对象移除、组件销毁或世界切换后须重新查询。",
+      "usage": "无返回值。控制器准备成功后允许在下一帧继续推进。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseResume(IAnimatorComponent& animator) {\n    animator.Resume();\n}"
+    }
+  }
+}

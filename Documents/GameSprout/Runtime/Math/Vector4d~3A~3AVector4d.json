@@ -1,0 +1,100 @@
+{
+  "id": "runtime-e493db99761309dce9f7",
+  "name": "Vector4d::Vector4d",
+  "description": "创建全零双精度四维向量，适合作为累加起点。\n为双精度矩阵运算显式构造四维列向量。\n将含 W 的单精度四维向量逐分量提升为双精度。",
+  "order": 93,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::Vector4d::Vector4d",
+      "header": "Math/WorldMath.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/WorldMath.h",
+      "signatures": [
+        {
+          "line": 60,
+          "condition": "",
+          "declaration": "constexpr Vector4d() = default;",
+          "parameters": [],
+          "returns": []
+        },
+        {
+          "line": 61,
+          "condition": "",
+          "declaration": "constexpr Vector4d(double x,double y,double z,double w);",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "double",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "m",
+              "description": "x 输入双精度 X，表示世界点时单位为米。",
+              "constraints": []
+            },
+            {
+              "name": "y",
+              "type": "double",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "y 输入同一空间的双精度 Y，与 X 使用相同单位。",
+              "constraints": []
+            },
+            {
+              "name": "z",
+              "type": "double",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "z 输入同一空间的双精度 Z，与 X 使用相同单位。",
+              "constraints": []
+            },
+            {
+              "name": "w",
+              "type": "double",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "w 输入齐次分量，变换世界位置时取 1，变换方向时取 0。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        },
+        {
+          "line": 62,
+          "condition": "",
+          "declaration": "constexpr Vector4d(Vector4 v);",
+          "parameters": [
+            {
+              "name": "v",
+              "type": "Vector4",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "v 输入 Vector4，四个值采用原坐标空间和单位。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可在任意线程构造独立对象，构造完成后再向其他线程发布。",
+      "lifetime": "分量存储在新对象内，构造完成后无需保留输入。",
+      "usage": "重载 1　X、Y、Z、W 初始值均为双精度 0。\n重载 2　保留四个 double 分量，供 Mat4d 乘法直接使用。\n重载 3　返回构造好的 Vector4d，保留原 W，不改变齐次坐标含义。\n重载 1　固定初始化不会失败。零 W 不适合透视除法，表示位置时应显式设 W 为 1。\n重载 2　不自动做齐次除法，不检查 W 或其他分量是否有限。\n重载 3　不会校验输入或恢复单精度阶段已丢失的精度。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/WorldMath.h\"\n\nusing namespace GameSproutRuntime;\n\nconstexpr Vector4d sample{100000.25, 0, 0, 1};"
+    }
+  }
+}

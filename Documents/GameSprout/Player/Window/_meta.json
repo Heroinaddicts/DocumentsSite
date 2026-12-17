@@ -1,0 +1,6 @@
+{
+  "id": "player-window",
+  "name": "Window",
+  "description": "在脚本回调内查询当前窗口，按需调整呈现节奏和失焦行为。单机和联机共用。",
+  "order": 1
+}

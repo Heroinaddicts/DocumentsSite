@@ -1,0 +1,42 @@
+{
+  "id": "runtime-83c72a097be5a2579d0c",
+  "name": "IndirectLightingRenderData",
+  "description": "渲染器读取的预处理体积漫反射数据，可打包进半精度纹理图集。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::IndirectLightingRenderData",
+      "header": "RuntimeIndirectLightingData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeIndirectLightingData.h",
+      "signatures": [
+        {
+          "line": 45,
+          "condition": "",
+          "declaration": "struct IndirectLightingRenderData {\n    std::array<std::uint32_t,3> Dimensions{};\n    std::vector<std::array<Vector3,9>> Coefficients;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Dimensions",
+          "type": "std::array<std::uint32_t, 3>",
+          "value": "{}",
+          "description": "沿 X、Y、Z 三轴的采样点数量。"
+        },
+        {
+          "name": "Coefficients",
+          "type": "std::vector<std::array<Vector3, 9>>",
+          "value": "",
+          "description": "按 X 最快、再 Y 和 Z 存储的世界空间漫反射系数，已做卷积和归一化。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IsValidIndirectLightingGrid 使用。验证间接光网格样本数与可打包到半精度图集的漫反射系数。\n仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeIndirectLightingData.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsValidIndirectLightingGrid(const IndirectLightingRenderData& data) {\n    return GameSproutRuntime::IsValidIndirectLightingGrid(data);\n}"
+    }
+  }
+}

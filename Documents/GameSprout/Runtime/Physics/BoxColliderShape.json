@@ -1,0 +1,36 @@
+{
+  "id": "runtime-8500c75508d92ce6ce1d",
+  "name": "BoxColliderShape",
+  "description": "盒碰撞体的局部几何。",
+  "order": 88,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::BoxColliderShape",
+      "header": "RuntimePhysicsData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
+      "signatures": [
+        {
+          "line": 47,
+          "condition": "",
+          "declaration": "struct BoxColliderShape {\n    Vector3 Size{1,1,1};\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Size",
+          "type": "Vector3",
+          "value": "{1,1,1}",
+          "description": "沿三轴的完整边长，单位米，区别于半长 Extents。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IBoxColliderComponent::SetShape 使用。替换盒碰撞器的三条完整边长，保持中心、方向和触发设置不变。\n组件保存配置值，不保留实参地址。组件由 Runtime 持有，移除后须重新查找。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsData.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetShape(IBoxColliderComponent& boxCollider, const BoxColliderShape& boxColliderShape) {\n    return boxCollider.SetShape(boxColliderShape);\n}"
+    }
+  }
+}

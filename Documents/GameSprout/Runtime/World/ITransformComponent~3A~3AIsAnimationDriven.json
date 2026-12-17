@@ -1,0 +1,35 @@
+{
+  "id": "runtime-f8f5a474f176388885b5",
+  "name": "ITransformComponent::IsAnimationDriven",
+  "description": "检查该变换是否受到动画求值驱动。",
+  "order": 80,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ITransformComponent::IsAnimationDriven",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 330,
+          "condition": "",
+          "declaration": "virtual bool IsAnimationDriven() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "驱动时为 true；未提供动画驱动状态的实现默认 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "Transform 归对象所有，读出的变换是当次快照，后续求值不会更新副本。",
+      "usage": "驱动时为 true。未提供动画驱动状态的实现默认 false。\n不能据此判断某一 Clip 是否仍播放，需查 Animator 播放状态。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsAnimationDriven(const ITransformComponent& transform) {\n    return transform.IsAnimationDriven();\n}"
+    }
+  }
+}

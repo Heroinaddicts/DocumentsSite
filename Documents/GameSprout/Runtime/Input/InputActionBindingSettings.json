@@ -1,0 +1,42 @@
+{
+  "id": "runtime-6dbd9d822a8f0312ae46",
+  "name": "InputActionBindingSettings",
+  "description": "每条动作绑定的数值预处理。",
+  "order": 37,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::InputActionBindingSettings",
+      "header": "RuntimeInputActions.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputActions.h",
+      "signatures": [
+        {
+          "line": 47,
+          "condition": "",
+          "declaration": "struct InputActionBindingSettings {\n    float DeadZone = 0.0f;\n    float Scale = 1.0f;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "DeadZone",
+          "type": "float",
+          "value": "0.0f",
+          "description": "缩放前幅值不超过该门限时作零处理。"
+        },
+        {
+          "name": "Scale",
+          "type": "float",
+          "value": "1.0f",
+          "description": "死区判断后乘到输入上的比例，负值可反向。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 DeadZone。缩放前幅值不超过该门限时作零处理。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputActions.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadDeadZone(const InputActionBindingSettings& data) {\n    return data.DeadZone;\n}"
+    }
+  }
+}

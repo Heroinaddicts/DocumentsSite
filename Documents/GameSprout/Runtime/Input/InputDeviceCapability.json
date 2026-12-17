@@ -1,0 +1,48 @@
+{
+  "id": "runtime-6afa3bda4225f191f4c9",
+  "name": "InputDeviceCapability",
+  "description": "设备输出能力位掩码，可同时具备多种反馈。",
+  "order": 70,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::InputDeviceCapability",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 65,
+          "condition": "",
+          "declaration": "enum class InputDeviceCapability : std::uint32_t {\n    Rumble=1,\n    TriggerRumble=2,\n    Led=4\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Rumble",
+          "type": "",
+          "value": "1",
+          "description": "支持普通机身震动。"
+        },
+        {
+          "name": "TriggerRumble",
+          "type": "",
+          "value": "2",
+          "description": "支持扳机震动。"
+        },
+        {
+          "name": "Led",
+          "type": "",
+          "value": "4",
+          "description": "支持设置指示灯颜色。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 TriggerRumble 枚举值的精确相等。支持扳机震动。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsTriggerRumble(InputDeviceCapability value) {\n    return value == InputDeviceCapability::TriggerRumble;\n}"
+    }
+  }
+}

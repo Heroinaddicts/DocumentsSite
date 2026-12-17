@@ -1,0 +1,58 @@
+{
+  "id": "runtime-c8a2e462c1a157ddee93",
+  "name": "ILightComponent::SetColor",
+  "description": "只替换发光颜色并保留光强与其他字段。",
+  "order": 41,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ILightComponent::SetColor",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 284,
+          "condition": "",
+          "declaration": "bool SetColor(GameSproutRuntime::Color color);",
+          "parameters": [
+            {
+              "name": "color",
+              "type": "GameSproutRuntime::Color",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入线性颜色，RGB 各分量有限且非负，可为 HDR，alpha 有限且在 [0,1]。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入线性颜色，RGB 各分量有限且非负，可为 HDR，alpha 有限且在 [0,1]。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "整组设置通过校验返回 true，仅在实际变化时通知组件变更。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "颜色越界或整组设置无效",
+          "effect": "拒绝。失败返回 false，保留此前整份灯光设置。"
+        }
+      ],
+      "threading": "由宿主线程修改活动期内的组件，不与渲染或场景销毁并发。",
+      "lifetime": "输入在调用时复制，结果随组件保存至下次修改或组件销毁。",
+      "usage": "整组设置通过校验返回 true，仅在实际变化时通知组件变更。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetColor(ILightComponent& light, GameSproutRuntime::Color color) {\n    return light.SetColor(color);\n}"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "fw-50ec112ec9eb74da",
+  "name": "IReplicationSource::IsReplicationRoot",
+  "description": "判断脚本是否将当前对象声明为复制根。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::IReplicationSource::IsReplicationRoot",
+      "header": "GameSproutFramework/ReplicationApi.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/ReplicationApi.h",
+      "signatures": [
+        {
+          "line": 26,
+          "condition": "",
+          "declaration": "virtual bool IsReplicationRoot() const noexcept = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "返回脚本自身的声明。false 时仍可能被祖先或宿主显式根覆盖。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由复制会话在 Runtime 所属线程同步调用。接口函数不得抛出异常。",
+      "lifetime": "字段缓冲由调用方提供。脚本接口、跨度及底层数据仅在本次调用期间借用。",
+      "usage": "有状态脚本始终声明根，无状态脚本在构造时通过 ReplicateSubtree() 选择加入。",
+      "example": "const bool declared = source.IsReplicationRoot();"
+    }
+  }
+}

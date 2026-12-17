@@ -1,0 +1,66 @@
+{
+  "id": "runtime-6f98c032032aa475ee6b",
+  "name": "RenderedCamera",
+  "description": "最近成功提交的三维帧的相机与目标尺寸快照。未提交、目标不可用、纯 UI 帧或渲染失败时 GetRenderedCamera 返回 false 并清空输出。",
+  "order": 47,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::RenderedCamera",
+      "header": "RuntimeRenderApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeRenderApi.h",
+      "signatures": [
+        {
+          "line": 148,
+          "condition": "",
+          "declaration": "struct RenderedCamera {\n    RenderCamera Camera;\n    Mat4d ViewProjection;\n    std::uint32_t Width = 0;\n    std::uint32_t Height = 0;\n    std::uint64_t SceneID = 0;\n    Mat4 RelativeViewProjection;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Camera",
+          "type": "RenderCamera",
+          "value": "",
+          "description": "提交帧所用的绝对世界相机值副本，包含当时的观察矩阵、投影设置与世界位置。"
+        },
+        {
+          "name": "ViewProjection",
+          "type": "Mat4d",
+          "value": "",
+          "description": "双精度绝对世界到规范裁剪空间的矩阵，透视除法后的反向深度近面为 1，远面为 0。"
+        },
+        {
+          "name": "Width",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "成功提交帧的实际目标宽度，单位像素，区别于宿主逻辑宽度。无相机快照时为 0。"
+        },
+        {
+          "name": "Height",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "成功提交帧的实际目标高度，单位像素，不含内部超采样倍数。无相机快照时为 0。"
+        },
+        {
+          "name": "SceneID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "本次三维画面对应的场景根实例 ID，默认 0，可用于确认拾取相机与目标场景一致。"
+        },
+        {
+          "name": "RelativeViewProjection",
+          "type": "Mat4",
+          "value": "",
+          "description": "单精度相机相对坐标到裁剪空间的矩阵，输入点应先用双精度减去 Camera.Position，避免大坐标精度损失。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IRuntimeRenderer::GetRenderedCamera 使用。取得最近一次有效 3D 提交使用的相机、投影与实际目标尺寸。\n调用方持有快照副本，视口缓存会在下次 Render 开始或成功 Resize 后失效。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeRenderApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool ReadRenderedCamera(const IRuntimeRenderer& renderer, RenderedCamera& camera) {\n    return renderer.GetRenderedCamera(camera);\n}"
+    }
+  }
+}

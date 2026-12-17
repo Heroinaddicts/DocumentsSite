@@ -1,0 +1,52 @@
+{
+  "id": "runtime-751fd5091a2c47d6cd5b",
+  "name": "IMeshRendererComponent::SetMaterials",
+  "description": "一次替换所有网格材质槽，适合在换网格时清除多余绑定。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IMeshRendererComponent::SetMaterials",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 431,
+          "condition": "",
+          "declaration": "virtual bool SetMaterials(const std::vector<ResourceReference>& materials) = 0;",
+          "parameters": [
+            {
+              "name": "materials",
+              "type": "const std::vector<ResourceReference> &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入按零基槽号排列的资源引用列表，最多 1024 项，空列表清除所有槽。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "复制新表并交换成功返回 true，相同表也返回 true 且不通知，变化时通知材质绑定更新。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "超限或复制分配失败",
+          "effect": "返回 false，旧表保持完整，资源内容稍后加载。"
+        }
+      ],
+      "threading": "由宿主线程修改活动期内的组件，不与渲染或场景销毁并发。",
+      "lifetime": "组件持有独立引用表，不保存输入容器或 GPU 对象。",
+      "usage": "复制新表并交换成功返回 true，相同表也返回 true 且不通知，变化时通知材质绑定更新。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <vector>\n\nusing namespace GameSproutRuntime;\n\nbool TrySetMaterials(\n        IMeshRendererComponent& meshRenderer,\n        const std::vector<ResourceReference>& materials) {\n    return meshRenderer.SetMaterials(materials);\n}"
+    }
+  }
+}

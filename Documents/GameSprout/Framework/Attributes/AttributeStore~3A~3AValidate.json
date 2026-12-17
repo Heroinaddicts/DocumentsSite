@@ -1,0 +1,81 @@
+{
+  "id": "fw-186c026312f8189d",
+  "name": "AttributeStore::Validate",
+  "description": "在提交前校验变动字段或整份状态。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::AttributeStore::Validate",
+      "header": "GameSproutFramework/Attributes.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Attributes.h",
+      "signatures": [
+        {
+          "line": 338,
+          "condition": "",
+          "declaration": "template<auto Member, class F> requires Detail::ExactCallback<F, bool, Value<Member>, Value<Member>> [[nodiscard]] AttributeSubscription Validate(F check);",
+          "parameters": [
+            {
+              "name": "check",
+              "type": "F",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "bool(V oldValue, V newValue)，V 与成员的标量类型严格相同。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "AttributeSubscription",
+              "description": "返回独占的 AttributeSubscription。丢弃返回值会立即注销。"
+            }
+          ]
+        },
+        {
+          "line": 345,
+          "condition": "",
+          "declaration": "template<class F> requires Detail::ExactCallback<F, bool, const T&, const T&> [[nodiscard]] AttributeSubscription Validate(F check);",
+          "parameters": [
+            {
+              "name": "check",
+              "type": "F",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "bool(const T& before, const T& candidate)，两份只读值仅在调用期间有效。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "AttributeSubscription",
+              "description": "返回独占的 AttributeSubscription。丢弃返回值会立即注销。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "在编辑、校验或通知期间注册",
+          "effect": "抛出 std::logic_error。请在空闲期注册。"
+        },
+        {
+          "when": "回调的返回值或参数类型不匹配",
+          "effect": "约束检查不通过，不能用隐式数值转换替代字段的确切类型。"
+        }
+      ],
+      "threading": "编辑、注册、通知、注销和析构都在同一世界的所属线程串行完成。",
+      "lifetime": "订阅句柄归调用方，移动可转交注销权。句柄不延长属性存储的生命周期。",
+      "usage": "按登记顺序执行。字段校验只在该字段变化时调用，整体验证在任一字段变化时调用。首个 false 即拒绝全部修改，校验期间不得改草稿。",
+      "example": "auto guard = store.Validate<&Vitals::Health>([](float, float next) { return next >= 0; });\nauto all = store.Validate([](const Vitals&, const Vitals& next) { return next.Gold >= 0; });"
+    }
+  }
+}

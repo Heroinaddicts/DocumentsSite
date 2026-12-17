@@ -1,0 +1,58 @@
+{
+  "id": "runtime-e033f8ff58663b4d53c6",
+  "name": "IGameObject::SetParent",
+  "description": "改变父节点或解除挂接，可选择是否保留世界姿态。",
+  "order": 32,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameObject::SetParent",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 181,
+          "condition": "",
+          "declaration": "virtual bool SetParent(IGameObject* parent, bool keepWorldTransform = true) = 0;",
+          "parameters": [
+            {
+              "name": "parent",
+              "type": "IGameObject *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": true,
+              "unit": "",
+              "description": "同一 Runtime 的合法父级，nullptr 解除挂接。",
+              "constraints": []
+            },
+            {
+              "name": "keepWorldTransform",
+              "type": "bool",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "true",
+              "nullable": null,
+              "unit": "",
+              "description": "默认 true，重算局部 TRS；false 随新父变换移动。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 代表接受请求，回调内实际父关系可能稍后才变。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属宿主线程，遍历或回调中的结构变更可延迟提交。",
+      "lifetime": "要跨帧使用脱离对象，应在帧尾前重新挂入场景或通过 IDetachedObjectRetention 保留其根。挂接到任何父节点都会解除该根的显式保留。",
+      "usage": "保留世界变换时先检查返回值。若父变换无法求逆，不能假定改挂已成功。\n场景根、循环或跨场景父级会失败。保世界变换还要求局部 TRS 可表达。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Reparent(IGameObject& child, IGameObject& parent) {\n    return child.SetParent(&parent, true);\n}"
+    }
+  }
+}

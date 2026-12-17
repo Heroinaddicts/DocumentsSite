@@ -1,0 +1,35 @@
+{
+  "id": "runtime-d73b6b23da037a2bad36",
+  "name": "IRigidbodyComponent::GetConstraints",
+  "description": "一次查看刚体沿世界三轴平移和绕世界三轴旋转的冻结组合。",
+  "order": 33,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRigidbodyComponent::GetConstraints",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 61,
+          "condition": "",
+          "declaration": "std::uint32_t GetConstraints() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint32_t",
+              "description": "返回无符号掩码。位 0 至 2 分别冻结 X、Y、Z 平移，位 3 至 5 分别冻结 X、Y、Z 旋转。0 为全开，63 为全冻结。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程读取存活组件，不与场景修改或释放并发。",
+      "lifetime": "按值返回，副本独立于组件。需要最新状态时重新读取。",
+      "usage": "返回无符号掩码。位 0 至 2 分别冻结 X、Y、Z 平移，位 3 至 5 分别冻结 X、Y、Z 旋转。0 为全开，63 为全冻结。\n无失败分支。置位表示被冻结，不能当作后端的可用自由度掩码。全冻结刚体仍可参与碰撞和查询。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadConstraints(const IRigidbodyComponent& body) {\n    return body.GetConstraints();\n}"
+    }
+  }
+}

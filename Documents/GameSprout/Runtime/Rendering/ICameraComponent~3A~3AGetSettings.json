@@ -1,0 +1,35 @@
+{
+  "id": "runtime-a4eed41f26c37d7836db",
+  "name": "ICameraComponent::GetSettings",
+  "description": "读取镜头投影类型、垂直视场、正交高度、近远裁剪面与可见层掩码。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ICameraComponent::GetSettings",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 454,
+          "condition": "",
+          "declaration": "virtual const CameraSettings& GetSettings() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const CameraSettings&",
+              "description": "返回当前 CameraSettings 的常量引用，不含世界位置或姿态。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程访问组件，与场景更新串行。",
+      "lifetime": "只读引用借自组件，后续设置会改变所见内容，移除前需要快照请按值复制。",
+      "usage": "先复制当前相机设置，保持投影模式及剔除掩码，只调整近远平面。\n没有失败返回，视场单位为弧度，正交高度和裁剪距离单位为米。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool ChangeRange(ICameraComponent& camera) {\n    CameraSettings settings = camera.GetSettings();\n    settings.NearPlane = 0.1f;\n    settings.FarPlane = 1000.0f;\n    return camera.SetSettings(settings);\n}"
+    }
+  }
+}

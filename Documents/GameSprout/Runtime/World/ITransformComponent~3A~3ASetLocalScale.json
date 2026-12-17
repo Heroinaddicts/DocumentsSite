@@ -1,0 +1,53 @@
+{
+  "id": "runtime-a5bcc04d9df2ccd85253",
+  "name": "ITransformComponent::SetLocalScale",
+  "description": "设置本节点相对父级的缩放。",
+  "order": 79,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ITransformComponent::SetLocalScale",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 329,
+          "condition": "",
+          "declaration": "virtual void SetLocalScale(Vector3 scale) = 0;",
+          "parameters": [
+            {
+              "name": "scale",
+              "type": "Vector3",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "三个独立的有限缩放倍率，1 表示保持该轴尺寸。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "三个独立的有限缩放倍率，1 表示保持该轴尺寸。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值，接受新值时更新局部矩阵依赖。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "Transform 归对象所有，读出的变换是当次快照，后续求值不会更新副本。",
+      "usage": "无返回值，接受新值时更新局部矩阵依赖。\n场景根或非有限值不生效。零倍率虽可写入但可能导致后续保世界换父失败。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseSetLocalScale(ITransformComponent& transform, Vector3 scale) {\n    transform.SetLocalScale(scale);\n}"
+    }
+  }
+}

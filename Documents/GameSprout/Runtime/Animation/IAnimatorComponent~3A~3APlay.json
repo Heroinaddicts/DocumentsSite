@@ -1,0 +1,80 @@
+{
+  "id": "runtime-85340fa24b16d77c30c6",
+  "name": "IAnimatorComponent::Play",
+  "description": "立即从指定状态的归一化位置播放，解除原过渡并同步随动层。",
+  "order": 37,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::Play",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 53,
+          "condition": "",
+          "declaration": "virtual bool Play(const std::string& state = \"\", float normalizedTime = 0, std::uint32_t layer = 0) = 0;",
+          "parameters": [
+            {
+              "name": "state",
+              "type": "const std::string &",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "\"\"",
+              "nullable": null,
+              "unit": "",
+              "description": "输入源层中的状态名，空串使用其默认状态。",
+              "constraints": []
+            },
+            {
+              "name": "normalizedTime",
+              "type": "float",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "",
+              "description": "输入非负有限的目标状态归一化起点，0 为开头，1 为一段时长。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入非负有限的目标状态归一化起点，0 为开头，1 为一段时长。"
+                }
+              ]
+            },
+            {
+              "name": "layer",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "",
+              "description": "输入零基层号，默认 0。同步层转到其源层，影响整组。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "返回 true 时新状态已开始，姿势已计算。再次用相同参数调用会重新起播。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "非法时间、层、未知状态或求值失败",
+          "effect": "返回 false。查状态前会先结束直接片段，应用失败可能停止并清除姿势。"
+        }
+      ],
+      "threading": "宿主线程调用。可能惰性加载骨架和控制器，资源回调中不可重入。",
+      "lifetime": "组件由 Runtime 持有。对象移除、组件销毁或世界切换后须重新查询。",
+      "usage": "示例要求控制器含 Speed 浮点参数、基础层含 Run 状态。任一步失败可读取 GetLastError。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool StartRun(IAnimatorComponent& animator) {\n    if (!animator.SetFloat(\"Speed\", 2.0f)) return false;\n    return animator.Play(\"Run\", 0.0f, 0);\n}"
+    }
+  }
+}

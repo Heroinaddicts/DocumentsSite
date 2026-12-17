@@ -1,0 +1,29 @@
+{
+  "id": "runtime-1ebfb4cdbd346e8e2ce4",
+  "name": "IDetachedObjectRetention",
+  "description": "宿主可用 dynamic_cast 从 IGameSproutRuntime 查询的可选接口。显式保留无父级的脱离根可让整棵子树跨过帧尾，场景 FileID 仍被占用，脚本暂停更新。重新挂接或解除保留后恢复通常的回收规则。",
+  "order": 84,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::IDetachedObjectRetention",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 606,
+          "condition": "",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE IDetachedObjectRetention {\npublic:\n    virtual ~IDetachedObjectRetention() = default;\n    virtual bool HoldDetachedObject(IGameObject* object, bool hold, std::string& error) = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "从所属 Runtime 取得并借用。世界销毁后不可再使用。",
+      "usage": "保留脱离场景的无父级根节点及其子树，或恢复默认的帧尾回收。适用于跨帧暂存尚未挂接的对象。\n对象仍由 Runtime 持有。挂入场景或临时父节点会自动解除保留，销毁 Runtime 也会释放对象。跨帧保存实例 ID，使用前重新查询。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseHoldDetachedObject(\n        IDetachedObjectRetention& detachedObjectRetention,\n        IGameObject* object,\n        bool hold,\n        std::string& error) {\n    return detachedObjectRetention.HoldDetachedObject(object, hold, error);\n}"
+    }
+  }
+}

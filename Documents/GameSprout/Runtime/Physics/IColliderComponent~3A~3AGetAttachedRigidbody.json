@@ -1,0 +1,35 @@
+{
+  "id": "runtime-1e217afb1d00a72a9ad4",
+  "name": "IColliderComponent::GetAttachedRigidbody",
+  "description": "识别碰撞器所在复合刚体。从自己开始向父级查找，最近的刚体构成归属边界。",
+  "order": 55,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IColliderComponent::GetAttachedRigidbody",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 111,
+          "condition": "",
+          "declaration": "virtual IRigidbodyComponent* GetAttachedRigidbody() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "IRigidbodyComponent*",
+              "description": "最近刚体启用时返回该接口，找不到或最近刚体已禁用时返回 nullptr，启用的形状按静态几何处理。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程读取存活组件，不与场景修改或释放并发。",
+      "lifetime": "返回 Runtime 持有的借用指针，不可释放。重新挂接、组件开关、移除或跨回调后应重新查询。",
+      "usage": "最近刚体启用时返回该接口，找不到或最近刚体已禁用时返回 nullptr，启用的形状按静态几何处理。\n遇到禁用刚体也停止搜索，不会跳过它附着到更上层。空指针是有效的静态归属结果，不能据此推断形状是否启用。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadAttachedRigidbody(const IColliderComponent& shape) {\n    return shape.GetAttachedRigidbody();\n}"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "fw-80365d6d8bea319d",
+  "name": "PlayerInput",
+  "description": "描述持续方向、可选目的地、跳跃按下沿和焦点。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutFramework::PlayerInput",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 56,
+          "condition": "",
+          "declaration": "struct PlayerInput {\n    GameSproutRuntime::Vector3 Wish{};\n    bool JumpPressed = false;\n    bool Focused = true;\n    std::optional<GameSproutRuntime::WorldPoint> MoveTarget{};\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Wish",
+          "type": "GameSproutRuntime::Vector3",
+          "value": "{}",
+          "description": "有限世界方向，长度不超过 1。零向量且无目标表示停止。"
+        },
+        {
+          "name": "JumpPressed",
+          "type": "bool",
+          "value": "false",
+          "description": "仅按下沿为真，持续按住时不要重复提交。"
+        },
+        {
+          "name": "Focused",
+          "type": "bool",
+          "value": "true",
+          "description": "失焦时清方向、目标和未消费跳跃。"
+        },
+        {
+          "name": "MoveTarget",
+          "type": "std::optional<GameSproutRuntime::WorldPoint>",
+          "value": "{}",
+          "description": "双精度世界目标，单位米。传目标时 Wish 必须为零。"
+        }
+      ],
+      "errors": [],
+      "threading": "在当前脚本获派的 Runtime 回调内调用。",
+      "lifetime": "按值保存，不持有 Runtime 对象。换世界、离席或换控后重新查询。",
+      "usage": "按键方向用世界坐标。方向与目的地互斥，跳跃可与其中任一项同发。失焦提交 Focused=false，框架按中性值处理。",
+      "example": "PlayerInput forward{{0, 0, 1}, false, true};\nPlayerInput click{{}, false, true, GameSproutRuntime::WorldPoint{8, 0, 2}};\nPlayerInput blurred{{}, false, false};"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "runtime-77f7cf60b0ad35ebe203",
+  "name": "ScriptModuleAPI",
+  "description": "原生游戏库返回的版本化注册表，借用数据和函数只在库加载期间有效。",
+  "order": 74,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::ScriptModuleAPI",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 225,
+          "condition": "",
+          "declaration": "struct ScriptModuleAPI {\n    std::uint32_t Version = ScriptModuleABIVersion;\n    const ScriptTypeRegistration* Types = nullptr;\n    std::size_t Count = 0;\n    const char* BuildID = nullptr;\n    const GameModuleRegistration* Modules = nullptr;\n    std::size_t ModuleCount = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Version",
+          "type": "std::uint32_t",
+          "value": "ScriptModuleABIVersion",
+          "description": "加载端用于匹配 ScriptModuleABIVersion 的版本号。"
+        },
+        {
+          "name": "Types",
+          "type": "const ScriptTypeRegistration *",
+          "value": "nullptr",
+          "description": "脚本类型注册数组首地址，受动态库生命周期约束。"
+        },
+        {
+          "name": "Count",
+          "type": "std::size_t",
+          "value": "0",
+          "description": "Types 中可读取的脚本类型数量。"
+        },
+        {
+          "name": "BuildID",
+          "type": "const char *",
+          "value": "nullptr",
+          "description": "标识这份原生库构建的字符串。"
+        },
+        {
+          "name": "Modules",
+          "type": "const GameModuleRegistration *",
+          "value": "nullptr",
+          "description": "游戏模块注册数组首地址，调用前需检查计数。"
+        },
+        {
+          "name": "ModuleCount",
+          "type": "std::size_t",
+          "value": "0",
+          "description": "Modules 中的有效注册项数量。"
+        }
+      ],
+      "errors": [],
+      "threading": "在相应调用或登记阶段读取，避免并发改动。",
+      "lifetime": "保持来源字符串和登记信息所依赖的代码、数据有效，复制指针不会延长其指向内容的寿命。",
+      "usage": "通过模块入口获得只读登记表，匹配版本后再检查登记数量和类型。模块卸载前释放所有引用模块代码或数据的对象。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n#include \"RuntimeScriptModule.h\"\n\nusing namespace GameSproutRuntime;\n\nconst ScriptModuleAPI* CheckModule(fGetScriptModule entry) {\n    const auto* table = entry ? entry() : nullptr;\n    return table && table->Version == ScriptModuleABIVersion ? table : nullptr;\n}"
+    }
+  }
+}

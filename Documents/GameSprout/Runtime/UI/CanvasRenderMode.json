@@ -1,0 +1,42 @@
+{
+  "id": "runtime-c88afbe8b661054dbdeb",
+  "name": "CanvasRenderMode",
+  "description": "决定画布在窗口中布局还是跟随世界变换。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::CanvasRenderMode",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 368,
+          "condition": "",
+          "declaration": "enum class CanvasRenderMode {\n    ScreenSpace,\n    WorldSpace\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "ScreenSpace",
+          "type": "",
+          "value": "0",
+          "description": "由视口提供输出像素矩形的屏幕画布。"
+        },
+        {
+          "name": "WorldSpace",
+          "type": "",
+          "value": "1",
+          "description": "使用对象 Transform 放置在三维场景中的画布。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 WorldSpace 枚举值的精确相等。使用对象 Transform 放置在三维场景中的画布。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsWorldSpace(CanvasRenderMode value) {\n    return value == CanvasRenderMode::WorldSpace;\n}"
+    }
+  }
+}

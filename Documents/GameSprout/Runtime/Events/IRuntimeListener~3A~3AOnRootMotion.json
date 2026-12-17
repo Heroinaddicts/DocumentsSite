@@ -1,0 +1,52 @@
+{
+  "id": "runtime-69b9a9372109c2d51ef2",
+  "name": "IRuntimeListener::OnRootMotion",
+  "description": "决定是否由游戏逻辑接管根运动位移。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRuntimeListener::OnRootMotion",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 522,
+          "condition": "",
+          "declaration": "virtual bool OnRootMotion(const RootMotionNotification&);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const RootMotionNotification &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次评估的根运动增量及来源通知。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "返回 true 时内置 ApplyToObject 不再重复应用；false 留给内置路径。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未处理却",
+          "effect": "返回 true 会丢失默认位移。自行应用后不要再让默认路径重复施加。"
+        }
+      ],
+      "threading": "Runtime 宿主线程回调，编辑应避开执行中的重入。",
+      "lifetime": "回调参数仅本次可用。复制所需值，释放监听者前先注销。",
+      "usage": "由宿主登记监听者，回调内只消费当前事件。销毁监听者前注销。示例返回 false，仍由默认逻辑处理根运动。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nstruct EventCount : IRuntimeListener {\n    unsigned count = 0;\n    void OnSceneNodeEvent(const SceneNodeEvent&) override {}\n    bool OnRootMotion(const RootMotionNotification&) override { ++count; return false; }\n};"
+    }
+  }
+}

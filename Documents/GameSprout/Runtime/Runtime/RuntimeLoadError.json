@@ -1,0 +1,54 @@
+{
+  "id": "runtime-670d9ed19f3f45d7afcd",
+  "name": "RuntimeLoadError",
+  "description": "动态加载运行库时区分可用性与二进制契约问题。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::RuntimeLoadError",
+      "header": "GameSproutRuntimeExport.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeExport.h",
+      "signatures": [
+        {
+          "line": 82,
+          "condition": "!defined(GAMESPROUT_RUNTIME_STATIC_LINK)",
+          "declaration": "enum class RuntimeLoadError {\n    Loaded,\n    Unavailable,\n    IncompatibleMsvcAbi,\n    IncompatibleRuntimeAbi\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Loaded",
+          "type": "",
+          "value": "0",
+          "description": "已加载运行库并通过契约检查。"
+        },
+        {
+          "name": "Unavailable",
+          "type": "",
+          "value": "1",
+          "description": "未找到可用库或加载入口。"
+        },
+        {
+          "name": "IncompatibleMsvcAbi",
+          "type": "",
+          "value": "2",
+          "description": "MSVC 运行库或标准库二进制设置不匹配。"
+        },
+        {
+          "name": "IncompatibleRuntimeAbi",
+          "type": "",
+          "value": "3",
+          "description": "引擎公共运行时 ABI 版本不匹配。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "动态装载传入库所在目录。返回空指针时读取状态，核对目录、架构和编译配置后重试。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"GameSproutRuntimeExport.h\"\n#include <memory>\n#include <string>\n\nusing namespace GameSproutRuntime;\n\n#if !defined(GAMESPROUT_RUNTIME_STATIC_LINK)\nstd::unique_ptr<IGameSproutRuntime> OpenWorld(\n        const std::string& directory, RuntimeLoadError& status) {\n    return std::unique_ptr<IGameSproutRuntime>(Export(directory, &status));\n}\n#endif"
+    }
+  }
+}

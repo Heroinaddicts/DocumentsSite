@@ -1,0 +1,54 @@
+{
+  "id": "runtime-1b3b9be3d7d35a28c557",
+  "name": "PhysicsMaterialCombine",
+  "description": "求两种接触材质的有效摩擦或恢复系数。",
+  "order": 80,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::PhysicsMaterialCombine",
+      "header": "RuntimePhysicsData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
+      "signatures": [
+        {
+          "line": 11,
+          "condition": "",
+          "declaration": "enum class PhysicsMaterialCombine : std::uint8_t {\n    Average,\n    Minimum,\n    Multiply,\n    Maximum\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Average",
+          "type": "",
+          "value": "0",
+          "description": "取两个接触系数的算术平均。"
+        },
+        {
+          "name": "Minimum",
+          "type": "",
+          "value": "1",
+          "description": "使用两个系数中较小的一个。"
+        },
+        {
+          "name": "Multiply",
+          "type": "",
+          "value": "2",
+          "description": "将两个接触系数相乘。"
+        },
+        {
+          "name": "Maximum",
+          "type": "",
+          "value": "3",
+          "description": "使用两个系数中较大的一个。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Minimum 枚举值的精确相等。使用两个系数中较小的一个。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsData.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsMinimum(PhysicsMaterialCombine value) {\n    return value == PhysicsMaterialCombine::Minimum;\n}"
+    }
+  }
+}

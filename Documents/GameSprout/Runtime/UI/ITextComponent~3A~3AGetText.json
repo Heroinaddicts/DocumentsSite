@@ -1,0 +1,35 @@
+{
+  "id": "runtime-25800d7f69c0d380cd92",
+  "name": "ITextComponent::GetText",
+  "description": "读取当前文本控件保存的 UTF-8 内容，供检查或增量更新。",
+  "order": 52,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ITextComponent::GetText",
+      "header": "RuntimeUIApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeUIApi.h",
+      "signatures": [
+        {
+          "line": 64,
+          "condition": "",
+          "declaration": "virtual const std::string& GetText() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const std::string&",
+              "description": "返回内部字符串的只读引用，允许为空，不进行编码转换。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程调用，与组件变更、布局和销毁串行执行。",
+      "lifetime": "字符串属于组件，修改文字会改变其内容并可能使字符指针失效。需要在组件释放后使用时先复制。",
+      "usage": "返回内部字符串的只读引用，允许为空，不进行编码转换。\n读取没有失败标志。空串表示没有要显示的文本。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeUIApi.h\"\n\nusing namespace GameSproutRuntime;\n\ndecltype(auto) ReadText(const ITextComponent& text) {\n    return text.GetText();\n}"
+    }
+  }
+}

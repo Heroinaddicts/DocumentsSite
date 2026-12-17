@@ -1,0 +1,47 @@
+{
+  "id": "runtime-c19d3c30d8d1f85ba5cc",
+  "name": "SceneAtmosphereSettings::operator==",
+  "description": "判断两份场景大气设置的总开关、天空开关、天顶色、地平线色、雾色全部通道、雾起止距离和最大不透明度是否一致。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::SceneAtmosphereSettings::operator==",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 27,
+          "condition": "",
+          "declaration": "bool operator==(const SceneAtmosphereSettings& other) const;",
+          "parameters": [
+            {
+              "name": "other",
+              "type": "const SceneAtmosphereSettings &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入另一份场景大气设置，与当前值逐项比较。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "所有比较项相同返回 true，任一不同返回 false，不改动场景大气设置。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值运算，输入在读取期间无并发写入即可跨线程使用。",
+      "lifetime": "仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "usage": "所有比较项相同返回 true，任一不同返回 false，不改动场景大气设置。\n浮点按分量精确比较，不做容差判断或合法性检查。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(\n        const SceneAtmosphereSettings& sceneAtmosphereSettings,\n        const SceneAtmosphereSettings& other) {\n    return sceneAtmosphereSettings == other;\n}"
+    }
+  }
+}

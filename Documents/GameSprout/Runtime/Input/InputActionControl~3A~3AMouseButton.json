@@ -1,0 +1,47 @@
+{
+  "id": "runtime-f3dda16413e7e2f4746c",
+  "name": "InputActionControl::MouseButton",
+  "description": "把宿主归一后的鼠标按键指定为数字输入，不依赖 UI 是否命中。",
+  "order": 28,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::InputActionControl::MouseButton",
+      "header": "RuntimeInputActions.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputActions.h",
+      "signatures": [
+        {
+          "line": 26,
+          "condition": "",
+          "declaration": "static constexpr InputActionControl MouseButton(InputMouseButton button);",
+          "parameters": [
+            {
+              "name": "button",
+              "type": "InputMouseButton",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 Left、Right、Middle、X1 或 X2 按钮标识。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "InputActionControl",
+              "description": "返回 MouseButton 描述，供动作表读取原始鼠标按压状态和边沿。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值构造，可在任意线程或常量求值中调用，无需连接设备。",
+      "lifetime": "返回独立的控件描述，可复制给动作表，不保存输入快照或宿主指针。",
+      "usage": "返回 MouseButton 描述，供动作表读取原始鼠标按压状态和边沿。\nCount 和非法按钮编号在绑定时被拒绝。按钮绑定不会自动排除已点到界面的输入。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputActions.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseMouseButton(InputMouseButton button) {\n    return InputActionControl::MouseButton(button);\n}"
+    }
+  }
+}

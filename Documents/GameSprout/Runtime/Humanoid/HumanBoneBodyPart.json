@@ -1,0 +1,52 @@
+{
+  "id": "runtime-b0c67cb78cacc1f034e5",
+  "name": "HumanBoneBodyPart",
+  "description": "把细分骨骼归到遮罩使用的八个身体部位之一。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::HumanBoneBodyPart",
+      "header": "RuntimeHumanData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeHumanData.h",
+      "signatures": [
+        {
+          "line": 38,
+          "condition": "",
+          "declaration": "inline HumanBodyPart HumanBoneBodyPart(HumanBone bone);",
+          "parameters": [
+            {
+              "name": "bone",
+              "type": "HumanBone",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入人体骨骼角色，不是骨架节点序号。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "HumanBodyPart",
+              "description": "返回对应部位。手和肩归手臂，手指单列，脚趾归腿，眼睛和下颌归头。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未显式匹配",
+          "effect": "返回 Body，包括无效枚举。需要严格检查时先排除 Count 及更大值。"
+        }
+      ],
+      "threading": "纯值计算，可并行调用，不依赖场景或 Runtime。",
+      "lifetime": "参数按值传入，结果按值返回，无共享存储。",
+      "usage": "返回对应部位。手和肩归手臂，手指单列，脚趾归腿，眼睛和下颌归头。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeHumanData.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseHumanBoneBodyPart(HumanBone bone) {\n    return GameSproutRuntime::HumanBoneBodyPart(bone);\n}"
+    }
+  }
+}

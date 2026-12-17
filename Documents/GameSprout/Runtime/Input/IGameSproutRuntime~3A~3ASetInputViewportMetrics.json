@@ -1,0 +1,58 @@
+{
+  "id": "runtime-9919cedd1037d707886b",
+  "name": "IGameSproutRuntime::SetInputViewportMetrics",
+  "description": "发布实际呈现的游戏图像区域，用于输入坐标转换和 UI 布局。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::SetInputViewportMetrics",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 831,
+          "condition": "",
+          "declaration": "virtual void SetInputViewportMetrics(IScene*,const RuntimeInputViewportMetrics&);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "IScene *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": true,
+              "unit": "",
+              "description": "输入绑定的游戏场景，传 nullptr 解除视口绑定。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const RuntimeInputViewportMetrics &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入逻辑像素内容区、安全区、物理渲染尺寸、像素比、显示 DPI 和方向。修订号由 Runtime 生成。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。裁切安全区，渲染尺寸无效时回退到内容尺寸。有效变化会增加修订号并通知监听者，场景切换会取消指针。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "宿主线程调用，视口通知期间不接受重入。",
+      "lifetime": "Runtime 保存指标副本和场景身份，调用方无需保留输入结构。",
+      "usage": "无返回值。裁切安全区，渲染尺寸无效时回退到内容尺寸。有效变化会增加修订号并通知监听者，场景切换会取消指针。\n无效场景或内容区会解除绑定。关闭中、通知重入或规范化结果未变时跳过。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseSetInputViewportMetrics(\n        IGameSproutRuntime& runtime,\n        IScene* scene,\n        const RuntimeInputViewportMetrics& runtimeInputViewportMetrics) {\n    runtime.SetInputViewportMetrics(scene, runtimeInputViewportMetrics);\n}"
+    }
+  }
+}

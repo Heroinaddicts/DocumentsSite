@@ -1,0 +1,35 @@
+{
+  "id": "runtime-4a04049f79881198f729",
+  "name": "ScriptBehaviour::GetTypeName",
+  "description": "给所有 ScriptBehaviour 派生实例提供统一的 Runtime 组件类别名。",
+  "order": 83,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ScriptBehaviour::GetTypeName",
+      "header": "RuntimeScriptModule.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptModule.h",
+      "signatures": [
+        {
+          "line": 16,
+          "condition": "",
+          "declaration": "const char* GetTypeName() const override;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const char*",
+              "description": "返回固定字符串 GameSproutRuntime.NativeBehaviour。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程调用，避免与场景销毁或脚本热重载并发。",
+      "lifetime": "返回静态只读字符串，无需释放，跨游戏库卸载时应复制。",
+      "usage": "返回固定字符串 GameSproutRuntime.NativeBehaviour。\n不区分具体游戏脚本类。区分注册类型时使用脚本挂载的 GetScriptTypeID。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptModule.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadTypeName(const ScriptBehaviour& script) {\n    return script.GetTypeName();\n}"
+    }
+  }
+}

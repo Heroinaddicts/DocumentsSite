@@ -1,0 +1,90 @@
+{
+  "id": "runtime-d4b0518ac8138e1ef9e9",
+  "name": "InputActionControl::Kind",
+  "description": "动作源分类，决定 Index 的含义。",
+  "order": 26,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::InputActionControl::Kind",
+      "header": "RuntimeInputActions.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputActions.h",
+      "signatures": [
+        {
+          "line": 17,
+          "condition": "",
+          "declaration": "enum class Kind : std::uint8_t {\n    Key,\n    MouseButton,\n    MouseAxis,\n    GamepadButton,\n    GamepadAxis,\n    JoystickButton,\n    JoystickAxis,\n    JoystickHat,\n    TouchPress,\n    PenTip\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Key",
+          "type": "",
+          "value": "0",
+          "description": "键盘物理游戏键。"
+        },
+        {
+          "name": "MouseButton",
+          "type": "",
+          "value": "1",
+          "description": "鼠标的离散按钮。"
+        },
+        {
+          "name": "MouseAxis",
+          "type": "",
+          "value": "2",
+          "description": "鼠标移动或滚轮分量。"
+        },
+        {
+          "name": "GamepadButton",
+          "type": "",
+          "value": "3",
+          "description": "标准手柄按钮。"
+        },
+        {
+          "name": "GamepadAxis",
+          "type": "",
+          "value": "4",
+          "description": "标准摇杆或扳机轴。"
+        },
+        {
+          "name": "JoystickButton",
+          "type": "",
+          "value": "5",
+          "description": "原始设备按钮编号。"
+        },
+        {
+          "name": "JoystickAxis",
+          "type": "",
+          "value": "6",
+          "description": "原始设备模拟轴。"
+        },
+        {
+          "name": "JoystickHat",
+          "type": "",
+          "value": "7",
+          "description": "原始摇杆方向帽。"
+        },
+        {
+          "name": "TouchPress",
+          "type": "",
+          "value": "8",
+          "description": "屏幕接触按下。"
+        },
+        {
+          "name": "PenTip",
+          "type": "",
+          "value": "9",
+          "description": "手写笔尖接触。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 MouseButton 枚举值的精确相等。鼠标的离散按钮。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputActions.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsMouseButton(InputActionControl::Kind value) {\n    return value == InputActionControl::Kind::MouseButton;\n}"
+    }
+  }
+}

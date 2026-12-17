@@ -1,0 +1,58 @@
+{
+  "id": "runtime-2fee752b11efb909e96d",
+  "name": "IColliderComponent::UnregisterTriggerExit",
+  "description": "取消本形状结束触发重叠的监听，不会替调用者移除游戏侧区域成员记录。",
+  "order": 67,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IColliderComponent::UnregisterTriggerExit",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 127,
+          "condition": "",
+          "declaration": "virtual bool UnregisterTriggerExit(std::uint64_t) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入同一碰撞器 RegisterTriggerExit 返回的非零令牌。令牌为本地编号，不能跨碰撞器使用。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入同一碰撞器 RegisterTriggerExit 返回的非零令牌。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功移除指定阶段的回调及其归属记录时返回 true，阻止尚未开始的投递。不会改变当前形状对的接触状态。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "零、未知、已撤销或不属于本表的令牌",
+          "effect": "返回 false。其他碰撞器可能使用相同数字，必须同时核对碰撞器身份和 TriggerExit 阶段。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程调用，允许在回调内注销自己或其他订阅。当前已经开始的调用会继续执行。",
+      "lifetime": "撤销后该订阅失效，表中保存的回调副本被释放。执行中的副本存活至当前调用结束，捕获的借用对象需保持有效至该时刻。",
+      "usage": "成功移除指定阶段的回调及其归属记录时返回 true，阻止尚未开始的投递。不会改变当前形状对的接触状态。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool UseUnregisterTriggerExit(IColliderComponent& shape, std::uint64_t id) {\n    return shape.UnregisterTriggerExit(id);\n}"
+    }
+  }
+}

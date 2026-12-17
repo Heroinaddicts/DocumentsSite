@@ -1,0 +1,29 @@
+{
+  "id": "runtime-703a4925e2c0c1c55397",
+  "name": "IFixedStepListener",
+  "description": "在 Runtime 所属线程同步接收固定步前后通知。回调期间 IsExecuting() 为真，事件引用仅本次调用有效，跨回调使用须复制值。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::IFixedStepListener",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 583,
+          "condition": "",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE IFixedStepListener {\npublic:\n    virtual ~IFixedStepListener() = default;\n    virtual void OnBeforeFixedStep(const FixedStepEvent& event) = 0;\n    virtual void OnAfterFixedStep(const FixedStepEvent& event) = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "实现由调用方持有。先注销或解绑，在最后一次使用结束之后再释放实现对象和所属代码。",
+      "usage": "在已启动会话的宿主安全点订阅。示例显式推进一个固定步，只记录 Success 为真的完成事件，退出作用域前解除订阅。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nstruct Steps : IFixedStepListener {\n    std::uint64_t started = 0, completed = 0;\n    void OnBeforeFixedStep(const FixedStepEvent& e) override { started = e.Step; }\n    void OnAfterFixedStep(const FixedStepEvent& e) override {\n        if (e.Success) completed = e.Step;\n    }\n};\nvoid InspectOneStep(IGameSproutRuntime& runtime) {\n    auto* events = dynamic_cast<IFixedStepRuntime*>(&runtime);\n    Steps steps;\n    if (!events || !events->RegisterFixedStepListener(&steps)) return;\n    runtime.FixedUpdate(1.0f / 60.0f);\n    events->UnregisterFixedStepListener(&steps);\n}"
+    }
+  }
+}

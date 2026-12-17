@@ -1,0 +1,86 @@
+{
+  "id": "runtime-4b1a890e16b97646c989",
+  "name": "IEnvironmentRuntime::ResolveEnvironment",
+  "description": "在一个世界位置按优先级和标识顺序混合区域覆盖及当前时刻的曲线。",
+  "order": 45,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IEnvironmentRuntime::ResolveEnvironment",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 160,
+          "condition": "",
+          "declaration": "virtual bool ResolveEnvironment(const IScene&,WorldPoint sample,EnvironmentSnapshot&) const=0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const IScene &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入本 Runtime 中仍挂接的场景根，调用期间须有效。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入本 Runtime 中仍挂接的场景根，调用期间须有效。"
+                }
+              ]
+            },
+            {
+              "name": "sample",
+              "type": "WorldPoint",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "m",
+              "description": "输入有限的双精度世界采样点，单位米。区域权重在盒外按混合距离衰减。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入有限的双精度世界采样点，单位米。"
+                }
+              ]
+            },
+            {
+              "name": "",
+              "type": "EnvironmentSnapshot &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出快照，包含解析值、已注册的效果实例、活动闪电和环境时间秒数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功替换快照并返回 true。层和曲线按优先级升序、同级按标识排序。只读取时钟，不派发事件。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "场景无效或采样点非有限",
+          "effect": "返回 false，输出不变。未知类型、未定义字段或重新注册后类型不符的覆盖在解析时跳过。"
+        }
+      ],
+      "threading": "由 Runtime 所属宿主线程调用，和场景时钟、注册表及事件派发串行。",
+      "lifetime": "输出由调用方持有，内容为调用时的独立副本，不随场景继续变化。",
+      "usage": "成功替换快照并返回 true。层和曲线按优先级升序、同级按标识排序。只读取时钟，不派发事件。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseResolveEnvironment(\n        const IEnvironmentRuntime& environment,\n        const IScene& scene,\n        WorldPoint sample,\n        EnvironmentSnapshot& output) {\n    return environment.ResolveEnvironment(scene, sample, output);\n}"
+    }
+  }
+}

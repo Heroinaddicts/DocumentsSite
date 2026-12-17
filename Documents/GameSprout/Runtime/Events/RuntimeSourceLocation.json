@@ -1,0 +1,36 @@
+{
+  "id": "runtime-8196c67acc4c105ee4d9",
+  "name": "RuntimeSourceLocation",
+  "description": "记录日志发起位置的文件和行号信息。",
+  "order": 31,
+  "api": {
+    "C++": {
+      "kind": "alias",
+      "symbol": "GameSproutRuntime::RuntimeSourceLocation",
+      "header": "RuntimeLogApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLogApi.h",
+      "signatures": [
+        {
+          "line": 11,
+          "condition": "defined(__cpp_lib_source_location)",
+          "declaration": "using RuntimeSourceLocation = std::source_location;",
+          "parameters": [],
+          "returns": []
+        },
+        {
+          "line": 13,
+          "condition": "!defined(__cpp_lib_source_location)",
+          "declaration": "struct RuntimeSourceLocation {\n    static constexpr RuntimeSourceLocation current(const char* file = __builtin_FILE(), std::uint_least32_t line = __builtin_LINE()) noexcept;\n    constexpr const char* file_name() const noexcept;\n    constexpr std::uint_least32_t line() const noexcept;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在相应调用或登记阶段读取，避免并发改动。",
+      "lifetime": "保持来源字符串和登记信息所依赖的代码、数据有效，复制指针不会延长其指向内容的寿命。",
+      "usage": "在包装函数的默认实参处获取位置，这样日志记录调用处。支持标准库 source_location 时直接使用其别名。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLogApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid Trace(IGameSproutRuntime& runtime,\n           RuntimeSourceLocation origin = RuntimeSourceLocation::current()) {\n    if (origin.file_name() && origin.line())\n        runtime.Log(RuntimeLogLevel::Trace, \"sample\", origin);\n}"
+    }
+  }
+}

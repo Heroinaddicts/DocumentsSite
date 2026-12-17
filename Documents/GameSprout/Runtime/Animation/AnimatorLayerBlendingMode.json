@@ -1,0 +1,42 @@
+{
+  "id": "runtime-ec96a7edef52e7276384",
+  "name": "AnimatorLayerBlendingMode",
+  "description": "当前动画层相对已有姿态的组合规则。",
+  "order": 80,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::AnimatorLayerBlendingMode",
+      "header": "RuntimeAnimationData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationData.h",
+      "signatures": [
+        {
+          "line": 89,
+          "condition": "",
+          "declaration": "enum class AnimatorLayerBlendingMode : std::uint8_t {\n    Override,\n    Additive\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Override",
+          "type": "",
+          "value": "0",
+          "description": "按权重覆盖已求得的姿态。"
+        },
+        {
+          "name": "Additive",
+          "type": "",
+          "value": "1",
+          "description": "叠加相对参考姿态的差值。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Additive 枚举值的精确相等。叠加相对参考姿态的差值。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationData.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsAdditive(AnimatorLayerBlendingMode value) {\n    return value == AnimatorLayerBlendingMode::Additive;\n}"
+    }
+  }
+}

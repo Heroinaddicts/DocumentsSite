@@ -1,0 +1,29 @@
+{
+  "id": "runtime-b22d19a233f09c5f62d6",
+  "name": "BuiltinMeshGuid",
+  "description": "为内置网格保留的资源命名空间，配合稳定 LocalID 识别不同几何体。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "GameSproutRuntime::BuiltinMeshGuid",
+      "header": "RuntimeBuiltinResources.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeBuiltinResources.h",
+      "signatures": [
+        {
+          "line": 9,
+          "condition": "",
+          "declaration": "inline constexpr const char* BuiltinMeshGuid = \"00000000000000000000000000000001\";",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期常量，读取不需要 Runtime 会话。",
+      "lifetime": "常量随相应定义所在程序或库生效。",
+      "usage": "此例仅核对来源。还须检查 LocalID 才能判断是否对应有效的内置网格。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeBuiltinResources.h\"\n\nusing namespace GameSproutRuntime;\n\nbool HasBuiltinGuid(const ResourceReference& reference) {\n    return reference.Guid == BuiltinMeshGuid;\n}"
+    }
+  }
+}

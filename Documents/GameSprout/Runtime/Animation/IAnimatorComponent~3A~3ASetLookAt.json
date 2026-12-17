@@ -1,0 +1,53 @@
+{
+  "id": "runtime-064616000243d22dfd75",
+  "name": "IAnimatorComponent::SetLookAt",
+  "description": "为人形注视求解设置目标及脊柱、头和眼睛的参与程度。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::SetLookAt",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 18,
+          "condition": "",
+          "declaration": "virtual bool SetLookAt(const AnimatorLookAt&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const AnimatorLookAt &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入模型局部目标（米）和有限的 0 到 1 各权重。ClampWeight 为 1 时限制到零转角。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入模型局部目标（米）和有限的 0 到 1 各权重。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "设置被接收且必要的重算成功时返回 true。开启 IKPass 的层先处理注视再处理肢端，未映射的眼部会跳过。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "宿主线程，允许在该 Animator 的 OnAnimatorIK 内设置。回调外可能同步重算姿势，勿嵌套求值。",
+      "lifetime": "设置按值保存在当前实例，Stop、替换配置或清除目标后失效，不写入作者场景。",
+      "usage": "设置被接收且必要的重算成功时返回 true。开启 IKPass 的层先处理注视再处理肢端，未映射的眼部会跳过。\n坐标或权重无效、正总权重缺少有效 Avatar 会失败。重算失败后可能保留新配置，必要时恢复原值。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetLookAt(IAnimatorComponent& animator, const AnimatorLookAt& animatorLookAt) {\n    return animator.SetLookAt(animatorLookAt);\n}"
+    }
+  }
+}

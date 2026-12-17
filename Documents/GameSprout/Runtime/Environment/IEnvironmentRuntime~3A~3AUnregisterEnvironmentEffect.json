@@ -1,0 +1,58 @@
+{
+  "id": "runtime-aed282640cf70a67a72a",
+  "name": "IEnvironmentRuntime::UnregisterEnvironmentEffect",
+  "description": "从当前 Runtime 注销自定义天空叠加类型。",
+  "order": 37,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IEnvironmentRuntime::UnregisterEnvironmentEffect",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 152,
+          "condition": "",
+          "declaration": "virtual bool UnregisterEnvironmentEffect(const std::string&)=0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const std::string &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入注册时的效果类型字符串，不能传场景实例 ID。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入注册时的效果类型字符串，不能传场景实例 ID。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "删除成功返回 true 并使场景画面失效。保留创作配置，解析暂时跳过未注册类型。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "找不到类型或其阶段为 Builtin ",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "由 Runtime 所属宿主线程调用，和场景时钟、注册表及事件派发串行。",
+      "lifetime": "仅在查找时借用标识，删除注册项不改动调用方已取出的副本。",
+      "usage": "删除成功返回 true 并使场景画面失效。保留创作配置，解析暂时跳过未注册类型。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseUnregisterEnvironmentEffect(IEnvironmentRuntime& environment, const std::string& name) {\n    return environment.UnregisterEnvironmentEffect(name);\n}"
+    }
+  }
+}

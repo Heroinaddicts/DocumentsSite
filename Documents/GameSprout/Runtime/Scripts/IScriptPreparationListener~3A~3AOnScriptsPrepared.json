@@ -1,0 +1,47 @@
+{
+  "id": "runtime-aa12f725ffb6baa17240",
+  "name": "IScriptPreparationListener::OnScriptsPrepared",
+  "description": "在 BeginExecution 已装配首批脚本、恢复作者字段和引用后，首个脚本 OnCreate 之前，通知监听器读取启动时的对象身份。",
+  "order": 52,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IScriptPreparationListener::OnScriptsPrepared",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 145,
+          "condition": "",
+          "declaration": "virtual bool OnScriptsPrepared(std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出本次拒绝启动的原因。Runtime 为每个监听器提供独立的空字符串，返回 false 时应填入诊断信息。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "返回 true 允许继续通知和启动。每次启动进入此阶段只通知一次，即使没有待初始化组件也会通知。普通帧、后续装配和重新启用组件不会触发此通知。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程同步调用，此时 IsExecuting 为 true。只读检查世界，允许注销监听器，派发期间新注册的监听器从下次启动起参与。",
+      "lifetime": "监听器由注册方持有，在启动前通过 RegisterListener 登记，销毁前注销。仅复制所需身份值，不保留借用的对象、组件或错误输出引用。",
+      "usage": "在 BeginExecution 前注册。准备通知中仅读取初始装配结果，OnCreate 尚未开始。启动成功与失败都注销借用的监听者。\n返回 false、抛出异常或遗留未关闭的构建范围会中止分发并触发启动失败清理。拒绝时没有提供原因则使用默认错误。排除问题后重新启动并重新读取身份。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nstruct Startup : IRuntimeListener, IScriptPreparationListener {\n    bool prepared = false;\n    bool OnScriptsPrepared(std::string&) override { prepared = true; return true; }\n    void OnSceneNodeEvent(const SceneNodeEvent&) override {}\n};\nbool Start(IGameSproutRuntime& runtime, std::string& error) {\n    Startup events;\n    if (!runtime.RegisterListener(&events)) return false;\n    bool started = runtime.BeginExecution(error);\n    runtime.UnregisterListener(&events);\n    return started;\n}"
+    }
+  }
+}

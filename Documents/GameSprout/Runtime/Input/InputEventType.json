@@ -1,0 +1,252 @@
+{
+  "id": "runtime-65bdef704b300ae72085",
+  "name": "InputEventType",
+  "description": "宿主输入事件分类，决定哪些载荷有效。",
+  "order": 76,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::InputEventType",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 73,
+          "condition": "",
+          "declaration": "enum class InputEventType : std::uint8_t {\n    FocusGained,\n    FocusLost,\n    KeyDown,\n    KeyUp,\n    MouseMove,\n    MouseButtonDown,\n    MouseButtonUp,\n    MouseWheel,\n    MouseRelativeMove,\n    TouchBegan,\n    TouchMoved,\n    TouchEnded,\n    TouchCanceled,\n    PenProximityIn,\n    PenProximityOut,\n    PenMove,\n    PenDown,\n    PenUp,\n    TextInput,\n    TextComposition,\n    GamepadAdded,\n    GamepadRemoved,\n    GamepadAxis,\n    GamepadButtonDown,\n    GamepadButtonUp,\n    GamepadTouchBegan,\n    GamepadTouchMoved,\n    GamepadTouchEnded,\n    JoystickAdded,\n    JoystickRemoved,\n    JoystickAxis,\n    JoystickButtonDown,\n    JoystickButtonUp,\n    JoystickHat,\n    SensorAdded,\n    SensorRemoved,\n    SensorUpdate\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "FocusGained",
+          "type": "",
+          "value": "0",
+          "description": "窗口重新获得输入焦点。"
+        },
+        {
+          "name": "FocusLost",
+          "type": "",
+          "value": "1",
+          "description": "失去焦点，应中止持续交互。"
+        },
+        {
+          "name": "KeyDown",
+          "type": "",
+          "value": "2",
+          "description": "键盘按下。"
+        },
+        {
+          "name": "KeyUp",
+          "type": "",
+          "value": "3",
+          "description": "键盘松开。"
+        },
+        {
+          "name": "MouseMove",
+          "type": "",
+          "value": "4",
+          "description": "鼠标绝对位置变化。"
+        },
+        {
+          "name": "MouseButtonDown",
+          "type": "",
+          "value": "5",
+          "description": "鼠标按钮按下。"
+        },
+        {
+          "name": "MouseButtonUp",
+          "type": "",
+          "value": "6",
+          "description": "鼠标按钮释放。"
+        },
+        {
+          "name": "MouseWheel",
+          "type": "",
+          "value": "7",
+          "description": "收到滚轮步进。"
+        },
+        {
+          "name": "MouseRelativeMove",
+          "type": "",
+          "value": "8",
+          "description": "收到相对鼠标位移。"
+        },
+        {
+          "name": "TouchBegan",
+          "type": "",
+          "value": "9",
+          "description": "屏幕新触点。"
+        },
+        {
+          "name": "TouchMoved",
+          "type": "",
+          "value": "10",
+          "description": "屏幕触点位置改变。"
+        },
+        {
+          "name": "TouchEnded",
+          "type": "",
+          "value": "11",
+          "description": "屏幕触点释放。"
+        },
+        {
+          "name": "TouchCanceled",
+          "type": "",
+          "value": "12",
+          "description": "屏幕触点被取消。"
+        },
+        {
+          "name": "PenProximityIn",
+          "type": "",
+          "value": "13",
+          "description": "笔进入感应范围。"
+        },
+        {
+          "name": "PenProximityOut",
+          "type": "",
+          "value": "14",
+          "description": "笔离开感应范围。"
+        },
+        {
+          "name": "PenMove",
+          "type": "",
+          "value": "15",
+          "description": "笔坐标或姿态变化。"
+        },
+        {
+          "name": "PenDown",
+          "type": "",
+          "value": "16",
+          "description": "笔尖落下。"
+        },
+        {
+          "name": "PenUp",
+          "type": "",
+          "value": "17",
+          "description": "笔尖抬起。"
+        },
+        {
+          "name": "TextInput",
+          "type": "",
+          "value": "18",
+          "description": "输入法已提交 UTF-8 文本。"
+        },
+        {
+          "name": "TextComposition",
+          "type": "",
+          "value": "19",
+          "description": "输入法正在编辑的预输入串改变。"
+        },
+        {
+          "name": "GamepadAdded",
+          "type": "",
+          "value": "20",
+          "description": "标准手柄接入。"
+        },
+        {
+          "name": "GamepadRemoved",
+          "type": "",
+          "value": "21",
+          "description": "标准手柄断开。"
+        },
+        {
+          "name": "GamepadAxis",
+          "type": "",
+          "value": "22",
+          "description": "标准手柄模拟轴变化。"
+        },
+        {
+          "name": "GamepadButtonDown",
+          "type": "",
+          "value": "23",
+          "description": "标准手柄按钮按下。"
+        },
+        {
+          "name": "GamepadButtonUp",
+          "type": "",
+          "value": "24",
+          "description": "标准手柄按钮松开。"
+        },
+        {
+          "name": "GamepadTouchBegan",
+          "type": "",
+          "value": "25",
+          "description": "手柄触摸板新接触。"
+        },
+        {
+          "name": "GamepadTouchMoved",
+          "type": "",
+          "value": "26",
+          "description": "手柄触摸板触点移动。"
+        },
+        {
+          "name": "GamepadTouchEnded",
+          "type": "",
+          "value": "27",
+          "description": "手柄触摸板释放。"
+        },
+        {
+          "name": "JoystickAdded",
+          "type": "",
+          "value": "28",
+          "description": "原始摇杆设备接入。"
+        },
+        {
+          "name": "JoystickRemoved",
+          "type": "",
+          "value": "29",
+          "description": "原始摇杆设备断开。"
+        },
+        {
+          "name": "JoystickAxis",
+          "type": "",
+          "value": "30",
+          "description": "原始摇杆的模拟轴变化。"
+        },
+        {
+          "name": "JoystickButtonDown",
+          "type": "",
+          "value": "31",
+          "description": "原始摇杆按钮按下。"
+        },
+        {
+          "name": "JoystickButtonUp",
+          "type": "",
+          "value": "32",
+          "description": "原始摇杆按钮释放。"
+        },
+        {
+          "name": "JoystickHat",
+          "type": "",
+          "value": "33",
+          "description": "摇杆方向帽掩码变化。"
+        },
+        {
+          "name": "SensorAdded",
+          "type": "",
+          "value": "34",
+          "description": "发现可用传感器。"
+        },
+        {
+          "name": "SensorRemoved",
+          "type": "",
+          "value": "35",
+          "description": "传感器离线。"
+        },
+        {
+          "name": "SensorUpdate",
+          "type": "",
+          "value": "36",
+          "description": "收到新的三轴采样。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 FocusLost 枚举值的精确相等。失去焦点，应中止持续交互。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsFocusLost(InputEventType value) {\n    return value == InputEventType::FocusLost;\n}"
+    }
+  }
+}

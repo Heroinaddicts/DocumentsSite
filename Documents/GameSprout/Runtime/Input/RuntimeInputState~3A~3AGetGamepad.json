@@ -1,0 +1,58 @@
+{
+  "id": "runtime-4961d9719c6d91c8849b",
+  "name": "RuntimeInputState::GetGamepad",
+  "description": "在当前快照的标准手柄列表按会话身份精确查找，供读取轴、按钮和触摸板。",
+  "order": 94,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::RuntimeInputState::GetGamepad",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 191,
+          "condition": "",
+          "declaration": "const InputGamepadState* GetGamepad(InputDeviceId id) const;",
+          "parameters": [
+            {
+              "name": "id",
+              "type": "InputDeviceId",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入已连接标准手柄的非零会话 ID。0 不作通配，原始摇杆 ID 属于独立设备族。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "0",
+                  "description": "输入已连接标准手柄的非零会话 ID。0 不作通配，原始摇杆 ID 属于独立设备族。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "const InputGamepadState*",
+              "description": "找到时返回对应 InputGamepadState 的只读指针，不检测新设备或触发采样。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未找到或已断开",
+          "effect": "返回 nullptr。失焦时仍可能找到设备，不能以存在性判断游戏焦点。"
+        }
+      ],
+      "threading": "借用 Runtime 输入时在宿主线程读取。对自行复制的快照可做只读查询，不得与同一份数据的修改并发。",
+      "lifetime": "返回指针指向快照中的设备数组元素，调用者不能释放。输入事件、设备增删或下一次宿主帧操作后应凭 ID 重新查询。",
+      "usage": "找到时返回对应 InputGamepadState 的只读指针，不检测新设备或触发采样。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadGamepad(const RuntimeInputState& runtimeInputState, InputDeviceId id) {\n    return runtimeInputState.GetGamepad(id);\n}"
+    }
+  }
+}

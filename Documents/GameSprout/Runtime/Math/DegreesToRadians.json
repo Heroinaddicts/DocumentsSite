@@ -1,0 +1,47 @@
+{
+  "id": "runtime-fc4ac5b436ad228410e5",
+  "name": "DegreesToRadians",
+  "description": "将以度表达的角度换成投影等数学函数使用的弧度。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::DegreesToRadians",
+      "header": "Math/CoordinateSystem.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/CoordinateSystem.h",
+      "signatures": [
+        {
+          "line": 25,
+          "condition": "",
+          "declaration": "constexpr float DegreesToRadians(float value);",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "value 输入角度，单位为度，允许负角和多圈角。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "float",
+              "description": "返回 value 乘以单精度 Pi/180 的弧度数。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "无共享状态，可在任意线程对稳定输入重入调用。",
+      "lifetime": "结果按值返回，可独立于参与计算的对象使用。",
+      "usage": "角度与弧度换算只改变单位。相机垂直视场使用弧度，聚光灯角度参数使用度。\n不折回到一圈内，不检查非有限值。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/CoordinateSystem.h\"\n\nusing namespace GameSproutRuntime;\n\nconstexpr float quarterTurn = Pi * 0.5f;\nconstexpr float degrees = RadiansToDegrees(quarterTurn);\nconstexpr float radians = DegreesToRadians(90.0f);"
+    }
+  }
+}

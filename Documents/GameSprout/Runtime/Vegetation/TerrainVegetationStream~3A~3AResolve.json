@@ -1,0 +1,113 @@
+{
+  "id": "runtime-f6b9a72595c0fcfd8b10",
+  "name": "TerrainVegetationStream::Resolve",
+  "description": "按视口和宿主同步解析植被。根据相机到世界包围盒的距离、块身份和修订变化复用或重载外置数据。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::TerrainVegetationStream::Resolve",
+      "header": "RuntimeVegetationStream.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeVegetationStream.h",
+      "signatures": [
+        {
+          "line": 71,
+          "condition": "",
+          "declaration": "const TerrainVegetationData* Resolve(std::uint64_t id,const TerrainVegetationData& binding, const Mat4d& world,WorldPoint eye,IRuntimeResourceProvider& resources,std::string& error);",
+          "parameters": [
+            {
+              "name": "id",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，宿主运行时唯一 ID，作为本视口的缓存键。",
+              "constraints": []
+            },
+            {
+              "name": "binding",
+              "type": "const TerrainVegetationData &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，宿主当前组件绑定，包含外部 Cell 引用或内生组数据。",
+              "constraints": []
+            },
+            {
+              "name": "world",
+              "type": "const Mat4d &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，宿主双精度世界变换，负责把局部包围盒变换到世界空间。",
+              "constraints": []
+            },
+            {
+              "name": "eye",
+              "type": "WorldPoint",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "m",
+              "description": "输入，相机世界位置，单位米。距离恰好等于加载半径仍在范围内，半径 0 表示常驻。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "距离恰好等于加载半径仍在范围内，半径 0 表示常驻。"
+                }
+              ]
+            },
+            {
+              "name": "resources",
+              "type": "IRuntimeResourceProvider &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，当前提供器，借用以查询修订并装入块和原型。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出，开始时清空。返回空指针时以是否有错误文字区分读失败与超距。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "const TerrainVegetationData*",
+              "description": "返回可读组指针。内生组直接借用，外置组登记已访问并合入宿主边界与加载距离，超距时释放展开数据。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "超距",
+          "effect": "返回 nullptr 且 error 为空。读失败返回 nullptr 和诊断，保留失败记录等待修订变化或重新进入范围。提供器抛出的异常向调用方传播。"
+        }
+      ],
+      "threading": "由当前视口在主线程串行使用，不能与同一缓存的提取或清理并发。",
+      "lifetime": "内生组借用组件数据，组件变化后失效。外置组借用视口缓存，只保证到下一次提取前有效。",
+      "usage": "返回可读组指针。内生组直接借用，外置组登记已访问并合入宿主边界与加载距离，超距时释放展开数据。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeVegetationStream.h\"\n#include \"RuntimeResourceApi.h\"\n#include <string>\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nauto UseResolve(\n        TerrainVegetationStream& stream,\n        std::uint64_t id,\n        const TerrainVegetationData& binding,\n        const Mat4d& world,\n        WorldPoint eye,\n        IRuntimeResourceProvider& resources,\n        std::string& error) {\n    return stream.Resolve(id, binding, world, eye, resources, error);\n}"
+    }
+  }
+}

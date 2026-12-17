@@ -1,0 +1,58 @@
+{
+  "id": "runtime-9465177109c82606d3a2",
+  "name": "ICanvasComponent::SetScaleSettings",
+  "description": "整体更新画布适配规则，包括缩放模式、匹配策略、物理单位及安全区。",
+  "order": 33,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ICanvasComponent::SetScaleSettings",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 399,
+          "condition": "",
+          "declaration": "virtual bool SetScaleSettings(const CanvasScaleSettings&);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const CanvasScaleSettings &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入完整配置。三个枚举必须有效，ScaleFactor 和 FallbackDpi 为有限正数，WidthHeightMatch 为 0 到 1 的有限值，未启用的字段也会校验。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "三个枚举必须有效，ScaleFactor 和 FallbackDpi 为有限正数，WidthHeightMatch 为 0 到 1 的有限值，未启用的字段也会校验。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "内置画布接受合法配置返回 true，只有内容变化才保存并通知。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "任一字段无效",
+          "effect": "返回 false，整份旧设置保留。未覆盖该可选方法的实现也会返回 false。"
+        }
+      ],
+      "threading": "在所属 Runtime 的宿主线程调用，与组件变更、布局和销毁串行执行。",
+      "lifetime": "仅在组件有效时调用。组件保存参数值，不保留调用者的存储。",
+      "usage": "内置画布接受合法配置返回 true，只有内容变化才保存并通知。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetScaleSettings(ICanvasComponent& canvas, const CanvasScaleSettings& canvasScaleSettings) {\n    return canvas.SetScaleSettings(canvasScaleSettings);\n}"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "runtime-efef5996b0587d23bbe4",
+  "name": "IScriptComponent::GetScriptInstanceID",
+  "description": "区分同一对象上多次挂载的脚本，即便两个挂载属于同一种类型。",
+  "order": 59,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IScriptComponent::GetScriptInstanceID",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 172,
+          "condition": "",
+          "declaration": "virtual std::uint64_t GetScriptInstanceID() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "description": "返回该挂载的 64 位脚本实例标识，用于在所属节点内定位脚本。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程调用，避免与场景销毁或脚本热重载并发。",
+      "lifetime": "由 Runtime 持有脚本组件。销毁节点或移除组件后不得继续使用组件指针，返回值可复制保存。",
+      "usage": "返回该挂载的 64 位脚本实例标识，用于在所属节点内定位脚本。\n该值不能替代组件文档 FileID、全局对象 ID 或脚本类型标识。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadScriptInstanceID(const IScriptComponent& binding) {\n    return binding.GetScriptInstanceID();\n}"
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "id": "runtime-74330741f1b686a08a27",
+  "name": "TexturePrefetchSource",
+  "description": "不可变纹理产物的预取描述。提供器在所属线程解析路径和布局，运行时可在工作线程读文件。无法提供描述时保留 LoadTexture 路径。",
+  "order": 23,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::TexturePrefetchSource",
+      "header": "RuntimeResourceApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeResourceApi.h",
+      "signatures": [
+        {
+          "line": 103,
+          "condition": "",
+          "declaration": "struct TexturePrefetchSource {\n    std::string ArtifactPath;\n    std::uint64_t ArtifactSize = 0;\n    std::uint32_t Width = 0;\n    std::uint32_t Height = 0;\n    bool SRGB = true;\n    SamplerSettings Sampler;\n    TexturePixelFormat Format = TexturePixelFormat::RGBA8;\n    TextureDimension Dimension = TextureDimension::Texture2D;\n    std::uint32_t MipLevels = 1;\n    std::vector<TextureSubresource> Subresources;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "ArtifactPath",
+          "type": "std::string",
+          "value": "",
+          "description": "可由后台任务直接读取的预处理文件绝对路径，使用 UTF-8，读取期间文件内容应保持不变。"
+        },
+        {
+          "name": "ArtifactSize",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "产物文件总字节数，默认 0，供预取时核对文件长度和子资源范围，包含所有级别和面。"
+        },
+        {
+          "name": "Width",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "预取文件第 0 级的像素宽度，初值 0，实际必须为正，供推导各级宽度和最小行跨度。"
+        },
+        {
+          "name": "Height",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "预取文件第 0 级的像素高度，初值 0，实际必须为正，立方体必须等于宽度。"
+        },
+        {
+          "name": "SRGB",
+          "type": "bool",
+          "value": "true",
+          "description": "文件中颜色通道是否按 sRGB 解释，默认开启。半精度浮点或线性数据应关闭。"
+        },
+        {
+          "name": "Sampler",
+          "type": "SamplerSettings",
+          "value": "",
+          "description": "随预取描述传递的采样状态，使后台读取完成后仍按原有过滤、寻址和各向异性设置使用纹理。"
+        },
+        {
+          "name": "Format",
+          "type": "TexturePixelFormat",
+          "value": "TexturePixelFormat::RGBA8",
+          "description": "文件内像素编码，默认 RGBA8，用于核对行跨度，RGBA16Float 需要每像素 8 字节。"
+        },
+        {
+          "name": "Dimension",
+          "type": "TextureDimension",
+          "value": "TextureDimension::Texture2D",
+          "description": "预取纹理的维度，默认 Texture2D，Cube 要求每级有六个正方形面的记录。"
+        },
+        {
+          "name": "MipLevels",
+          "type": "std::uint32_t",
+          "value": "1",
+          "description": "文件中包含的 mip 级数，默认 1，不能超过最大边长逐级减半至 1 所需的总级数。"
+        },
+        {
+          "name": "Subresources",
+          "type": "std::vector<TextureSubresource>",
+          "value": "",
+          "description": "文件内各级各面的字节布局，先按 mip 再按层排列，每段必须位于 ArtifactSize 范围内且互不重叠。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IRuntimeResourceProvider::ResolveTexturePrefetch 使用。为后台预取解析纹理文件和不可变布局，避免工作线程回调资源服务。\n输出为调用者拥有的值，提供器须保证预取期间文件可读且内容与描述一致。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeResourceApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseResolveTexturePrefetch(\n        IRuntimeResourceProvider& provider,\n        const ResourceReference& resource,\n        TexturePrefetchSource& source) {\n    return provider.ResolveTexturePrefetch(resource, source);\n}"
+    }
+  }
+}

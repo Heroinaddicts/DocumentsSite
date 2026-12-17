@@ -1,0 +1,54 @@
+{
+  "id": "runtime-9b2f3232781f75b997e1",
+  "name": "ScriptFieldRegistration",
+  "description": "把单个脚本字段的描述与原生访问函数关联。",
+  "order": 45,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::ScriptFieldRegistration",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 103,
+          "condition": "",
+          "declaration": "struct ScriptFieldRegistration {\n    ScriptFieldInfo Info;\n    std::function<bool(IScript&, const ScriptValue&, const ScriptReferenceContext&, std::string&)> Write;\n    std::function<bool(const IScript&, ScriptValue&, const ScriptReferenceContext&, std::string&)> Read;\n    std::function<bool(const ScriptValue&, const ScriptReferenceContext&, std::string&)> Validate;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Info",
+          "type": "ScriptFieldInfo",
+          "value": "",
+          "description": "该访问器对应字段的形状及约束。"
+        },
+        {
+          "name": "Write",
+          "type": "std::function<bool (IScript &, const ScriptValue &, const ScriptReferenceContext &, std::string &)>",
+          "value": "",
+          "description": "把脚本值写入目标原生实例，可用引用上下文解析身份。"
+        },
+        {
+          "name": "Read",
+          "type": "std::function<bool (const IScript &, ScriptValue &, const ScriptReferenceContext &, std::string &)>",
+          "value": "",
+          "description": "从存活的原生实例读取值快照。"
+        },
+        {
+          "name": "Validate",
+          "type": "std::function<bool (const ScriptValue &, const ScriptReferenceContext &, std::string &)>",
+          "value": "",
+          "description": "在赋值前检查值及其引用是否满足字段约束。"
+        }
+      ],
+      "errors": [],
+      "threading": "在提供或消费此数据的接口允许的线程使用。",
+      "lifetime": "复制结构不会延长其中指针、视图或回调所引用对象的寿命。",
+      "usage": "示例读取 Info。该访问器对应字段的形状及约束。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadInfo(const ScriptFieldRegistration& data) {\n    return data.Info;\n}"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "runtime-06609f4793129b74d284",
+  "name": "IAnimatorComponent::GetPlayOnStart",
+  "description": "检查控制器实例在初始化时是否尝试自动播放。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::GetPlayOnStart",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 31,
+          "condition": "",
+          "declaration": "virtual bool GetPlayOnStart() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "返回配置开关。当前是否正在播放还要看控制器或直接片段的运行态。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "仅在所属 Runtime 宿主线程使用。禁止递归推进 Update 或从资源提供者回调重入。",
+      "lifetime": "返回值是独立副本，不随组件之后的修改而更新。",
+      "usage": "返回配置开关。当前是否正在播放还要看控制器或直接片段的运行态。\n无失败返回，明确暂停或停止时开关为 true 仍可能没有播放。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool ReadPlayOnStart(const IAnimatorComponent& animator) {\n    return animator.GetPlayOnStart();\n}"
+    }
+  }
+}

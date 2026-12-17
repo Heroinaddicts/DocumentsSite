@@ -1,0 +1,81 @@
+{
+  "id": "runtime-bff9bf24a35d1c9403ab",
+  "name": "Quaternion::Quaternion",
+  "description": "创建表示无旋转的单位四元数，可直接作为 TRS 的初始朝向。\n按 XYZW 顺序保存四元数的向量部和实部。",
+  "order": 39,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::Quaternion::Quaternion",
+      "header": "Math/Quaternion.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/Quaternion.h",
+      "signatures": [
+        {
+          "line": 11,
+          "condition": "",
+          "declaration": "constexpr Quaternion() = default;",
+          "parameters": [],
+          "returns": []
+        },
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "constexpr Quaternion(float x, float y, float z, float w);",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "x 输入向量部 X，无量纲单精度值。",
+              "constraints": []
+            },
+            {
+              "name": "y",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "y 输入向量部 Y，与 X 使用相同标度。",
+              "constraints": []
+            },
+            {
+              "name": "z",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "z 输入向量部 Z，与 X、Y 使用相同标度。",
+              "constraints": []
+            },
+            {
+              "name": "w",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "w 输入实部 W，作为旋转使用时四个分量应共同构成单位四元数。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可在任意线程构造独立对象，构造完成后再向其他线程发布。",
+      "lifetime": "分量存储在新对象内，构造完成后无需保留输入。",
+      "usage": "重载 1　构造后 XYZ 为 0，W 为 1，不改变输入向量的朝向。\n重载 2　四个分量按输入原值初始化，构造时不做归一化。\n重载 1　固定常量初始化，无输入检查或失败分支。\n重载 2　允许零四元数和非有限值进入对象。需要有效旋转时先检查 TryNormalize 的结果。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/Quaternion.h\"\n\nusing namespace GameSproutRuntime;\n\nconstexpr Quaternion sample{0, 0, 0, 1};"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "runtime-33c3689c79c699999c80",
+  "name": "Vector3d",
+  "description": "双精度位移或方向，两个世界点相减得到位移。",
+  "order": 71,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::Vector3d",
+      "header": "Math/WorldMath.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/WorldMath.h",
+      "signatures": [
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "struct Vector3d {\n    double X = 0;\n    double Y = 0;\n    double Z = 0;\n    constexpr Vector3d() = default;\n    constexpr Vector3d(double x, double y, double z);\n    constexpr Vector3d(Vector3 value);\n    constexpr bool operator==(const Vector3d&) const = default;\n    constexpr Vector3d operator+(Vector3d v) const;\n    constexpr Vector3d operator-(Vector3d v) const;\n    constexpr Vector3d operator-() const;\n    constexpr Vector3d operator*(double s) const;\n    constexpr Vector3d operator/(double s) const;\n    constexpr double Dot(Vector3d v) const;\n    constexpr Vector3d Cross(Vector3d v) const;\n    double Length() const;\n    bool TryNormalize(Vector3d& output) const;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "X",
+          "type": "double",
+          "value": "0",
+          "description": "双精度 X 轴分量。"
+        },
+        {
+          "name": "Y",
+          "type": "double",
+          "value": "0",
+          "description": "双精度 Y 轴分量。"
+        },
+        {
+          "name": "Z",
+          "type": "double",
+          "value": "0",
+          "description": "双精度 Z 轴分量。"
+        }
+      ],
+      "errors": [],
+      "threading": "独立数学值可在任意线程使用，不并发改写同一值。",
+      "lifetime": "由调用方按值保存，计算不依赖运行世界存活。",
+      "usage": "以双精度世界点做差得到位移。远离世界原点时，先减去相机位置再转换到浮点渲染空间。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/WorldMath.h\"\n\nusing namespace GameSproutRuntime;\n\nVector3d CameraOffset(WorldPoint point) {\n    const WorldPoint eye{100000.0, 1.7, 0.0};\n    return point - eye;\n}"
+    }
+  }
+}

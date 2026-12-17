@@ -1,0 +1,29 @@
+{
+  "id": "runtime-62cc2d21843efe67a344",
+  "name": "IWeatherRuntime",
+  "description": "访问逐场景天气状态、混合和雷电事件的可选运行时服务。",
+  "order": 68,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::IWeatherRuntime",
+      "header": "RuntimeWeatherApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeWeatherApi.h",
+      "signatures": [
+        {
+          "line": 123,
+          "condition": "",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE IWeatherRuntime {\npublic:\n    virtual ~IWeatherRuntime() = default;\n    using LightningCallback=std::function<void(IScene&,const WeatherLightningEvent&)>;\n    virtual bool GetWeatherSettings(const IScene&,WeatherSettings&) const = 0;\n    virtual bool SetWeatherSettings(IScene&,const WeatherSettings&) = 0;\n    virtual bool GetWeatherState(const IScene&,WeatherState&) const = 0;\n    virtual bool SetTimeOfDay(IScene&,float hours) = 0;\n    virtual bool TransitionWeather(IScene&,const WeatherPreset&,float durationSeconds) = 0;\n    virtual bool TriggerLightning(IScene&,const WeatherLightning&) = 0;\n    virtual std::uint64_t SubscribeLightning(LightningCallback) = 0;\n    virtual void UnsubscribeLightning(std::uint64_t) = 0;\n    virtual bool AdvanceWeatherPreview(IScene&,float deltaSeconds) = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "从所属 Runtime 取得并借用。世界销毁后不可再使用。",
+      "usage": "读取场景保存的天气配置，用于编辑初始状态。\n输出由调用方持有，内容为调用时的独立副本，不随场景继续变化。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeWeatherApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool ReadWeatherSettings(\n        const IWeatherRuntime& weather,\n        const IScene& scene,\n        WeatherSettings& output) {\n    return weather.GetWeatherSettings(scene, output);\n}"
+    }
+  }
+}

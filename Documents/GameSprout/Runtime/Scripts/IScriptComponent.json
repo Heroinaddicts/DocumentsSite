@@ -1,0 +1,29 @@
+{
+  "id": "runtime-0eb59396f7bdfd255f02",
+  "name": "IScriptComponent",
+  "description": "管理对象上的原生脚本绑定、字段与运行错误，读取运行值快照不覆盖作者序列化基线。",
+  "order": 58,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::IScriptComponent",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 169,
+          "condition": "",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE IScriptComponent : public IComponent {\npublic:\n    virtual std::uint64_t GetScriptInstanceID() const = 0;\n    virtual const std::string& GetScriptTypeID() const = 0;\n    virtual ResourceReference GetScriptSource() const = 0;\n    virtual bool IsScriptTypeAvailable() const = 0;\n    virtual bool IsEnabled() const = 0;\n    virtual void SetEnabled(bool) = 0;\n    virtual const IScript* GetLiveScript() const;\n    virtual const std::map<std::string, ScriptValue>& GetFields() const = 0;\n    virtual bool ReadFields(std::map<std::string,ScriptValue>& snapshot,std::string& error) const;\n    virtual bool SetField(const std::string&, const ScriptValue&, std::string& error) = 0;\n    virtual bool ReplaceFields(const std::map<std::string, ScriptValue>&, std::string& error);\n    virtual bool RestoreSerializedFields(const std::map<std::string, ScriptValue>& values, std::string& error);\n    virtual const std::string& GetScriptError() const = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "对象和组件由 Runtime 管理。移除、停用或销毁后重新查找，不跨生命周期持有指针。",
+      "usage": "以同一世界中刚取得的脚本指针为目标。回调可能停用对象，调用后不要沿用借用指针。入队成功仅表示已接收，目标先停止则丢弃回调。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool Notify(IGameSproutRuntime& runtime, IScriptComponent& binding, std::string& error) {\n    auto* dispatcher = dynamic_cast<IScriptDispatcher*>(&runtime);\n    const IScript* live = binding.GetLiveScript();\n    if (!dispatcher || !live) { error = \"Script unavailable\"; return false; }\n    return dispatcher->PostScript(live, [](IScript& script) {\n        if (auto* node = script.GetGameObject()) node->SetActive(false);\n    }, error);\n}"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "runtime-ab74159edabd1e7b09a6",
+  "name": "IEnvironmentScene::GetAuthoredEnvironmentSettings",
+  "description": "在只有场景扩展接口时读取环境的创作配置，供序列化使用。",
+  "order": 31,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IEnvironmentScene::GetAuthoredEnvironmentSettings",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 140,
+          "condition": "",
+          "declaration": "virtual EnvironmentSettings GetAuthoredEnvironmentSettings() const=0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "EnvironmentSettings",
+              "description": "按值返回层、曲线和效果实例，不推进模拟或修改场景。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由 Runtime 所属宿主线程调用，和场景时钟、注册表及事件派发串行。",
+      "lifetime": "输出由调用方持有，内容为调用时的独立副本，不随场景继续变化。",
+      "usage": "按值返回层、曲线和效果实例，不推进模拟或修改场景。\n需先取得有效 IEnvironmentScene，结果不含当前求值、时钟或闪电状态。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadAuthoredEnvironmentSettings(const IEnvironmentScene& environmentScene) {\n    return environmentScene.GetAuthoredEnvironmentSettings();\n}"
+    }
+  }
+}

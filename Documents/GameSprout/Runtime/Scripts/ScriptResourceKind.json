@@ -1,0 +1,84 @@
+{
+  "id": "runtime-658cf37e39acaed18e29",
+  "name": "ScriptResourceKind",
+  "description": "脚本资源引用允许绑定的产物类别。",
+  "order": 34,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::ScriptResourceKind",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 9,
+          "condition": "",
+          "declaration": "enum class ScriptResourceKind : std::uint8_t {\n    Any,\n    Texture,\n    Mesh,\n    Material,\n    AnimationClip,\n    AnimatorController,\n    Skeleton,\n    Avatar,\n    Audio\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Any",
+          "type": "",
+          "value": "0",
+          "description": "不限定具体资源类别。"
+        },
+        {
+          "name": "Texture",
+          "type": "",
+          "value": "1",
+          "description": "可供采样的纹理资源。"
+        },
+        {
+          "name": "Mesh",
+          "type": "",
+          "value": "2",
+          "description": "几何网格子资源。"
+        },
+        {
+          "name": "Material",
+          "type": "",
+          "value": "3",
+          "description": "定义表面表现的材质。"
+        },
+        {
+          "name": "AnimationClip",
+          "type": "",
+          "value": "4",
+          "description": "可播放的单个动作片段。"
+        },
+        {
+          "name": "AnimatorController",
+          "type": "",
+          "value": "5",
+          "description": "组织图层和状态切换的动画控制器。"
+        },
+        {
+          "name": "Skeleton",
+          "type": "",
+          "value": "6",
+          "description": "骨架层级及参考变换资源。"
+        },
+        {
+          "name": "Avatar",
+          "type": "",
+          "value": "7",
+          "description": "人形骨位映射资源。"
+        },
+        {
+          "name": "Audio",
+          "type": "",
+          "value": "8",
+          "description": "音频类别的资源引用，类别本身不保证宿主播放支持。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Texture 枚举值的精确相等。可供采样的纹理资源。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsTexture(ScriptResourceKind value) {\n    return value == ScriptResourceKind::Texture;\n}"
+    }
+  }
+}

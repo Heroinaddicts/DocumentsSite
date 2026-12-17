@@ -1,0 +1,136 @@
+{
+  "id": "runtime-586b99a3385c00433570",
+  "name": "ByteBuffer::assign",
+  "description": "用连续字节指针的半开区间替换内容，支持从本缓冲区有效前缀中选取子区间。\n从元素类型为 uint8_t 的连续迭代器区间批量复制字节，直接取首地址。\n从字节初始化列表重新填充整个有效前缀，优先复用已分配空间。",
+  "order": 23,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ByteBuffer::assign",
+      "header": "Memory/ByteBuffer.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Memory/ByteBuffer.h",
+      "signatures": [
+        {
+          "line": 106,
+          "condition": "",
+          "declaration": "void assign(const value_type* first, const value_type* last);",
+          "parameters": [
+            {
+              "name": "first",
+              "type": "const value_type *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": true,
+              "unit": "",
+              "description": "first 输入首字节指针，非空区间须指向可读数组。与 last 同为 nullptr 可表示空区间。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "first 输入首字节指针，非空区间须指向可读数组。"
+                }
+              ]
+            },
+            {
+              "name": "last",
+              "type": "const value_type *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": true,
+              "unit": "",
+              "description": "last 输入同一数组内不早于 first 的尾后地址，区间长度以字节计。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。相等端点执行 clear()，否则复制 [first,last)。容量足够时用 memmove 支持重叠，容量不足时先复制再释放旧数组。"
+            }
+          ]
+        },
+        {
+          "line": 114,
+          "condition": "",
+          "declaration": "template<std::contiguous_iterator Iterator> requires std::same_as<std::remove_cv_t<std::iter_value_t<Iterator>>, value_type> void assign(Iterator first, Iterator last);",
+          "parameters": [
+            {
+              "name": "first",
+              "type": "Iterator",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "first 输入首个连续迭代器，元素去除 cv 限定后须为 value_type，非空时须可读。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "first 输入首个连续迭代器，元素去除 cv 限定后须为 value_type，非空时须可读。"
+                }
+              ]
+            },
+            {
+              "name": "last",
+              "type": "Iterator",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "last 输入同类型、同一序列的尾后迭代器，可与 first 相等，有效距离按字节计。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。空区间清空大小并保留容量，非空区间复制 last - first 个字节，支持原有效区间的重叠子范围。"
+            }
+          ]
+        },
+        {
+          "line": 120,
+          "condition": "",
+          "declaration": "void assign(std::initializer_list<value_type> values);",
+          "parameters": [
+            {
+              "name": "values",
+              "type": "std::initializer_list<value_type>",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "values 输入按顺序排列的 uint8_t 字节列表，每项为 0 到 255，允许空列表。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。大小变为列表长度，容量不足时按列表长度换新数组，空列表调用 clear()。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "重载 2　迭代器不满足连续性或值类型约束",
+          "effect": "无法匹配该重载。负距离或非空区间首地址为空时抛 std::invalid_argument。须保证迭代器可相减。长度超过 max_size() 抛 std::length_error，扩容分配失败抛 std::bad_alloc，失败时旧内容不变。"
+        }
+      ],
+      "threading": "重载 1　任意线程可用。调用期间独占目标并保证源区间稳定，允许同一线程传入目标自身的有效子区间。\n重载 2　任意线程可用。须独占目标，源迭代器在取地址与复制期间须有效，无并发改写源区间。\n重载 3　无内置锁。可在任意线程独占修改，需同步其他对同一缓冲区及借出存储的访问。",
+      "lifetime": "只在调用期间读取来源，目标独占副本。重新分配会使旧指针失效，原地覆盖后仅新长度内的内容有效。",
+      "usage": "复制连续字节序列，非空时覆写副本首字节。扩容、交换或释放后重新获取迭代器与地址。\n重载 1　非空区间含空指针或尾指针在前时抛 std::invalid_argument。无法检查任意指针是否同属一个数组，调用方必须保证区间合法。长度超过 max_size() 抛 std::length_error，扩容分配失败抛 std::bad_alloc，失败时旧内容不变。\n重载 3　长度超过 max_size() 抛 std::length_error，扩容分配失败抛 std::bad_alloc，失败时旧内容不变。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Memory/ByteBuffer.h\"\n#include <vector>\n#include <cstddef>\n\nusing namespace GameSproutRuntime;\n\nByteBuffer CopyBytes(const std::vector<ByteBuffer::value_type>& input) {\n    ByteBuffer copy;\n    copy.assign(input.begin(), input.end());\n    ByteBuffer::size_type size = copy.size();\n    if (size && !copy.empty()) {\n        ByteBuffer::iterator first = copy.begin();\n        ByteBuffer::const_iterator limit = copy.end();\n        if (first != limit && copy.data() == first) copy[0] = 0;\n    }\n    return copy;\n}"
+    }
+  }
+}

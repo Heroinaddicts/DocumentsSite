@@ -1,0 +1,64 @@
+{
+  "id": "runtime-90dcfb4d3a20af70682c",
+  "name": "InputActionControl::JoystickButton",
+  "description": "按原始摇杆上按钮的物理序号构造数字控件，适用于无标准手柄映射的设备。",
+  "order": 32,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::InputActionControl::JoystickButton",
+      "header": "RuntimeInputActions.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputActions.h",
+      "signatures": [
+        {
+          "line": 34,
+          "condition": "",
+          "declaration": "static constexpr InputActionControl JoystickButton(std::uint16_t index, InputDeviceId id = 0);",
+          "parameters": [
+            {
+              "name": "index",
+              "type": "std::uint16_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入从零开始的 16 位按钮索引，以该设备的按钮列表为准。",
+              "constraints": []
+            },
+            {
+              "name": "id",
+              "type": "InputDeviceId",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "",
+              "description": "输入原始摇杆的会话 ID，0 或省略表示匹配任一原始摇杆。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "0",
+                  "description": "输入原始摇杆的会话 ID，0 或省略表示匹配任一原始摇杆。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "InputActionControl",
+              "description": "返回 JoystickButton 描述。求值时读取对应按钮的持续状态和按压边沿。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值构造，可在任意线程或常量求值中调用，无需连接设备。",
+      "lifetime": "返回的控件描述按值保存索引和设备条件，不占用设备。指定的设备 ID 只适用于当前输入会话。",
+      "usage": "返回 JoystickButton 描述。求值时读取对应按钮的持续状态和按压边沿。\n绑定不检查实际按钮数。无对应设备或按钮索引越界时该来源保持未按下。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputActions.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseJoystickButton() {\n    return InputActionControl::JoystickButton(0);\n}"
+    }
+  }
+}

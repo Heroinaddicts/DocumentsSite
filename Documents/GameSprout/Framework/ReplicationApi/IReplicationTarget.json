@@ -1,0 +1,29 @@
+{
+  "id": "fw-fb2c1c337de66d54",
+  "name": "IReplicationTarget",
+  "description": "表现脚本接收、校验及清除完整投影的接口。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutFramework::IReplicationTarget",
+      "header": "GameSproutFramework/ReplicationApi.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/ReplicationApi.h",
+      "signatures": [
+        {
+          "line": 35,
+          "condition": "",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE IReplicationTarget {\npublic:\n    virtual ~IReplicationTarget() = default;\n    virtual bool AcceptsProjection(bool owner, std::span<const ReplicationField> fields) const noexcept = 0;\n    virtual void PublishProjection(bool owner, std::span<const ReplicationField> fields) const noexcept = 0;\n    virtual void ClearProjection() const noexcept = 0;\n    virtual std::uint64_t ReplicationSchema() const noexcept = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由复制会话在 Runtime 所属线程同步调用。接口函数不得抛出异常。",
+      "lifetime": "字段缓冲由调用方提供。脚本接口、跨度及底层数据仅在本次调用期间借用。",
+      "usage": "由 ClientScript<T> 实现。复制会话先校验整个批次，再逐项发布，最后恢复等待首份副本的脚本。业务脚本通过 State 与 OwnerState() 读取结果。",
+      "example": "// 单一目标示例。存在多个目标时要先全部通过检查。\nif (!target.AcceptsProjection(owner, fields)) return;\ntarget.PublishProjection(owner, fields);"
+    }
+  }
+}

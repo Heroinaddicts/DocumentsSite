@@ -1,0 +1,48 @@
+{
+  "id": "runtime-5bd01061cd75ab696d36",
+  "name": "CanvasScaleMode",
+  "description": "选择画布布局单位换算到目标像素的策略。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::CanvasScaleMode",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 369,
+          "condition": "",
+          "declaration": "enum class CanvasScaleMode {\n    ConstantPixelSize,\n    ScaleWithScreenSize,\n    ConstantPhysicalSize\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "ConstantPixelSize",
+          "type": "",
+          "value": "0",
+          "description": "按固定像素比例布局。"
+        },
+        {
+          "name": "ScaleWithScreenSize",
+          "type": "",
+          "value": "1",
+          "description": "相对参考分辨率缩放布局。"
+        },
+        {
+          "name": "ConstantPhysicalSize",
+          "type": "",
+          "value": "2",
+          "description": "根据屏幕 DPI 维持物理尺寸。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 ScaleWithScreenSize 枚举值的精确相等。相对参考分辨率缩放布局。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsScaleWithScreenSize(CanvasScaleMode value) {\n    return value == CanvasScaleMode::ScaleWithScreenSize;\n}"
+    }
+  }
+}

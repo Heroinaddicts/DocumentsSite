@@ -1,0 +1,52 @@
+{
+  "id": "runtime-4fe6df29bc004a8cee30",
+  "name": "IGameObject::SetStaticFlags",
+  "description": "设置本节点的静态用途集合供作者工具使用。",
+  "order": 28,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameObject::SetStaticFlags",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 174,
+          "condition": "",
+          "declaration": "virtual bool SetStaticFlags(StaticFlags flags) = 0;",
+          "parameters": [
+            {
+              "name": "flags",
+              "type": "StaticFlags",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "仅组合 StaticFlags 已定义的用途位。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 代表标志被接受，None 清空全部标志。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未知位或无效节点",
+          "effect": "返回 false，原值保留。"
+        }
+      ],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "限当前对象存活期间调用，返回的值可复制保存。",
+      "usage": "true 代表标志被接受，None 清空全部标志。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetStaticFlags(IGameObject& node, StaticFlags flags) {\n    return node.SetStaticFlags(flags);\n}"
+    }
+  }
+}

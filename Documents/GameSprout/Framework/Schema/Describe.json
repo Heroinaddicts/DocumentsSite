@@ -1,0 +1,69 @@
+{
+  "id": "fw-3a2755806e5c610f",
+  "name": "Describe",
+  "description": "为 Schema 的 Fields 元组构造一个成员描述。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutFramework::Describe",
+      "header": "GameSproutFramework/Schema.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Schema.h",
+      "signatures": [
+        {
+          "line": 55,
+          "condition": "",
+          "declaration": "template<auto Member> constexpr auto Describe(std::string_view type, std::string_view name, Visibility scope) noexcept;",
+          "parameters": [
+            {
+              "name": "type",
+              "type": "std::string_view",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "状态类型的完整 UTF-8 名称，必须与 Schema<T>::Name 一致。",
+              "constraints": []
+            },
+            {
+              "name": "name",
+              "type": "std::string_view",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "成员标识符的 UTF-8 字节，不含类型前缀。",
+              "constraints": []
+            },
+            {
+              "name": "scope",
+              "type": "Visibility",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "该字段的复制可见范围。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "auto",
+              "description": "FieldDescriptor<Member>，Id 由 FieldId 计算。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期计算与声明扫描不依赖运行世界。",
+      "lifetime": "返回值中的 Name 借用 name，建议传入字符串字面量。",
+      "usage": "模板参数 Member 使用 &T::字段。类型与字段名必须对应真实声明，算法不能反推出 C++ 成员名称。",
+      "example": "constexpr auto hp = Describe<&Vitals::Health>(\"Vitals\", \"Health\", Visibility::Relevant);"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "fw-f74b311c03cd36f4",
+  "name": "NetworkIdentity::IsLocallyControlled",
+  "description": "判断输入能否按本地对象或本人受控代理路由。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::NetworkIdentity::IsLocallyControlled",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 46,
+          "condition": "",
+          "declaration": "bool IsLocallyControlled() const noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "Local 和 AutonomousProxy 为 true。仍须通过实际分发时的活动检查。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在当前脚本获派的 Runtime 回调内调用。",
+      "lifetime": "每次进入回调重新取 Players()。只跨帧保存值，并在换世界或重连时重新核对身份。",
+      "usage": "只读取快照中的 Role。若要执行操作请在当前回调中调用 DispatchInput。",
+      "example": "const auto id = Players().Identity(Self());\nconst bool match = id.IsLocallyControlled();"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "runtime-18cbabf32bc781e19fa6",
+  "name": "IGameSproutRuntime::IsExecuting",
+  "description": "判断当前是否位于不允许重入的 Runtime 操作中。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::IsExecuting",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 713,
+          "condition": "",
+          "declaration": "virtual bool IsExecuting() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "遍历或操作嵌套、更新、命令提交、组件初始化或帧尾清理时返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属宿主线程调用。",
+      "lifetime": "结果只描述查询瞬间，不提供跨线程同步。",
+      "usage": "宿主在开始执行后按帧驱动。一次 AdvanceFrame 可以执行零到多个固定步。视口提交完成后调用 EndFrame，停止会话用 EndExecution。\n返回 false 也可能处于构建范围或已启动游戏，需另查目标操作的前置条件。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\n// 宿主已装载场景。示例只驱动一帧，失败时也尝试结束会话。\nbool RunFrame(IGameSproutRuntime& runtime, std::string& error) {\n    if (runtime.IsExecuting() || !runtime.BeginExecution(error)) return false;\n    constexpr float dt = 1.0f / 60.0f;\n    runtime.AdvanceFrame(dt, 1, dt, 1.0f);\n    std::string stopError;\n    bool frameOK = runtime.EndFrame(error);\n    bool stopOK = runtime.EndExecution(stopError);\n    if (!stopOK) error += stopError;\n    return frameOK && stopOK;\n}"
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": "runtime-84b6d74eca46636e7856",
+  "name": "RuntimeMath::ComposeTRS",
+  "description": "从单精度平移、旋转、缩放生成列向量约定下的仿射变换。",
+  "order": 45,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::RuntimeMath::ComposeTRS",
+      "header": "Math/TransformMath.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/TransformMath.h",
+      "signatures": [
+        {
+          "line": 52,
+          "condition": "",
+          "declaration": "inline Mat4 ComposeTRS(Vector3 position, Quaternion rotation, Vector3 scale);",
+          "parameters": [
+            {
+              "name": "position",
+              "type": "Vector3",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "m",
+              "description": "position 输入目标空间的有限单精度平移，场景中单位为米。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "position 输入目标空间的有限单精度平移，场景中单位为米。"
+                }
+              ]
+            },
+            {
+              "name": "rotation",
+              "type": "Quaternion",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "rotation 输入 XYZW 旋转四元数，要求有限且非零，组合前会归一化。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "rotation 输入 XYZW 旋转四元数，要求有限且非零，组合前会归一化。"
+                }
+              ]
+            },
+            {
+              "name": "scale",
+              "type": "Vector3",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "scale 输入各局部轴的单精度缩放倍率，须有限，可为负或零。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "scale 输入各局部轴的单精度缩放倍率，须有限，可为负或零。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Mat4",
+              "description": "返回 Mat4，按 T * R * S 组合，对点依次应用缩放、旋转、平移。旋转系数以 double 计算后写入 float。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "位置或缩放含非有限分量、四元数无法归一化或生成的矩阵非有限",
+          "effect": "抛出 std::invalid_argument。零缩放可组合但会使矩阵不可逆。"
+        }
+      ],
+      "threading": "无共享状态，可在任意线程对稳定输入重入调用。",
+      "lifetime": "结果按值返回，可独立于参与计算的对象使用。",
+      "usage": "返回 Mat4，按 T * R * S 组合，对点依次应用缩放、旋转、平移。旋转系数以 double 计算后写入 float。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/TransformMath.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseComposeTRS(Vector3 position, Quaternion rotation, Vector3 scale) {\n    return RuntimeMath::ComposeTRS(position, rotation, scale);\n}"
+    }
+  }
+}

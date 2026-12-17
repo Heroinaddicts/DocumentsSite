@@ -1,0 +1,35 @@
+{
+  "id": "runtime-3fe6771fa3bc75aff0a5",
+  "name": "ITextComponent::GetFont",
+  "description": "获取文本控件指定的字体资源身份，区分显式引用与内置字体。",
+  "order": 54,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ITextComponent::GetFont",
+      "header": "RuntimeUIApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeUIApi.h",
+      "signatures": [
+        {
+          "line": 67,
+          "condition": "",
+          "declaration": "virtual const ResourceReference& GetFont() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const ResourceReference&",
+              "description": "返回字体 ResourceReference 的只读引用。空引用表示请求内置字体。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程调用，与组件变更、布局和销毁串行执行。",
+      "lifetime": "引用指向组件成员。修改字体后内容会改变，组件移除后引用失效，需要跨帧保存时复制身份值。",
+      "usage": "返回字体 ResourceReference 的只读引用。空引用表示请求内置字体。\n没有加载错误码。非空引用也可能在绘制时因字体或图集不可用而回退。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeUIApi.h\"\n\nusing namespace GameSproutRuntime;\n\ndecltype(auto) ReadFont(const ITextComponent& text) {\n    return text.GetFont();\n}"
+    }
+  }
+}

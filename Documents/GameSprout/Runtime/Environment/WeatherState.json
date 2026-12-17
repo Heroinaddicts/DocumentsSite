@@ -1,0 +1,78 @@
+{
+  "id": "runtime-2dc1621113d97eb272b4",
+  "name": "WeatherState",
+  "description": "运行中当前时刻的天气快照，包含已混合参数与动态偏移。",
+  "order": 60,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::WeatherState",
+      "header": "RuntimeWeatherApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeWeatherApi.h",
+      "signatures": [
+        {
+          "line": 63,
+          "condition": "",
+          "declaration": "struct WeatherState {\n    bool Enabled = false;\n    float TimeOfDayHours = 12;\n    float Daylight = 1;\n    WeatherPreset Preset;\n    std::array<Vector2,2> CloudOffsets{};\n    float LightningFlash = 0;\n    WeatherLightning Lightning;\n    std::uint64_t LightningSequence = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Enabled",
+          "type": "bool",
+          "value": "false",
+          "description": "当前天气模拟开关状态。"
+        },
+        {
+          "name": "TimeOfDayHours",
+          "type": "float",
+          "value": "12",
+          "description": "当前模拟时刻的小时读数。"
+        },
+        {
+          "name": "Daylight",
+          "type": "float",
+          "value": "1",
+          "description": "平滑后的日光可见度，范围 0 到 1。"
+        },
+        {
+          "name": "Preset",
+          "type": "WeatherPreset",
+          "value": "",
+          "description": "当前帧混合后的有效天气参数。"
+        },
+        {
+          "name": "CloudOffsets",
+          "type": "std::array<Vector2, 2>",
+          "value": "{}",
+          "description": "两层云在 XZ 对应纹理坐标上的偏移。"
+        },
+        {
+          "name": "LightningFlash",
+          "type": "float",
+          "value": "0",
+          "description": "当前闪光相对峰值的比例，范围 0 到 1。"
+        },
+        {
+          "name": "Lightning",
+          "type": "WeatherLightning",
+          "value": "",
+          "description": "当前天气状态记录的雷电参数。"
+        },
+        {
+          "name": "LightningSequence",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "用于识别本次雷电的递增事件序号。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IWeatherRuntime::GetWeatherState 使用。采样当前模拟的天气状态，用于对照渲染中的时间与闪光。\n输出由调用方持有，内容为调用时的独立副本，不随场景继续变化。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeWeatherApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool ReadWeatherState(const IWeatherRuntime& weather, const IScene& scene, WeatherState& output) {\n    return weather.GetWeatherState(scene, output);\n}"
+    }
+  }
+}

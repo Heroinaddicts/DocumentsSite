@@ -1,0 +1,69 @@
+{
+  "id": "runtime-82ebce74438f1169d208",
+  "name": "IGameSproutRuntime::CanApplyProjectSettings",
+  "description": "预检整套项目定义和当前存活对象的标签引用，供宿主在发布前检查。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::CanApplyProjectSettings",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 641,
+          "condition": "",
+          "declaration": "virtual bool CanApplyProjectSettings(const RuntimeProjectSettings&,std::string& error) const = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const RuntimeProjectSettings &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入完整项目设置，保留内置层和 Untagged，碰撞矩阵必须对称，抗锯齿限 Off、SSAA2x、SSAA4x。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入完整项目设置，保留内置层和 Untagged，碰撞矩阵必须对称，抗锯齿限 Off、SSAA2x、SSAA4x。"
+                }
+              ]
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出错误说明，失败时读取。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "通过返回 true，不替换现有设置也不发送标签通知。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "忙碌、关闭、设置非法、NextTagID 回退、复用删除的 ID 或删除仍被引用的标签",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "宿主线程在构建和 Runtime 操作之外调用。",
+      "lifetime": "仅在调用期间读取输入，通过结果针对当时的对象集，提交时会复查。",
+      "usage": "通过返回 true，不替换现有设置也不发送标签通知。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseCanApplyProjectSettings(\n        const IGameSproutRuntime& runtime,\n        const RuntimeProjectSettings& runtimeProjectSettings,\n        std::string& error) {\n    return runtime.CanApplyProjectSettings(runtimeProjectSettings, error);\n}"
+    }
+  }
+}

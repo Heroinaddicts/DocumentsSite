@@ -1,0 +1,48 @@
+{
+  "id": "runtime-0eabae096b6ed6c7aeb1",
+  "name": "RenderMeshPreview",
+  "description": "为当前视口临时替换静态网格几何，仍使用节点的变换、可见性与材质绑定，不改写场景资源。",
+  "order": 44,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::RenderMeshPreview",
+      "header": "RuntimeRenderApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeRenderApi.h",
+      "signatures": [
+        {
+          "line": 78,
+          "condition": "",
+          "declaration": "struct RenderMeshPreview {\n    std::uint64_t ObjectID = 0;\n    std::uint64_t Revision = 0;\n    std::shared_ptr<const MeshRenderData> Mesh;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "ObjectID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "目标网格对象的运行期实例 ID，默认 0。查不到对应绘制对象或对象使用蒙皮时会跳过该项。"
+        },
+        {
+          "name": "Revision",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "宿主提供的几何修订号，默认 0，修订号或网格指针改变时重建该对象的预览缓存。"
+        },
+        {
+          "name": "Mesh",
+          "type": "std::shared_ptr<const MeshRenderData>",
+          "value": "",
+          "description": "共享只读的网格数据，空指针或含骨骼时跳过。渲染器可持有该引用以复用预览几何。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 ObjectID。目标网格对象的运行期实例 ID，默认 0。查不到对应绘制对象或对象使用蒙皮时会跳过该项。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeRenderApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadObjectID(const RenderMeshPreview& data) {\n    return data.ObjectID;\n}"
+    }
+  }
+}

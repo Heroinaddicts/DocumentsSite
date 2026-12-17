@@ -1,0 +1,56 @@
+{
+  "id": "fw-8d7c5734962d9fcd",
+  "name": "WriteField::operator-=",
+  "description": "扣减草稿中的字段值。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::WriteField::operator-=",
+      "header": "GameSproutFramework/Attributes.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Attributes.h",
+      "signatures": [
+        {
+          "line": 237,
+          "condition": "",
+          "declaration": "template<class U> requires (Accepts<U> && !std::same_as<V, bool>) void operator-=(const U& input);",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "const U&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "匹配字段类型的数值或兼容的字段代理。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。事务结束后检查 EditResult。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "不在当前规则写回调或有效 Edit 内",
+          "effect": "抛出 std::logic_error。"
+        },
+        {
+          "when": "数值越界、浮点非有限或运算溢出",
+          "effect": "候选值无效，本笔属性修改不提交。"
+        }
+      ],
+      "threading": "编辑、注册、通知、注销和析构都在同一世界的所属线程串行完成。",
+      "lifetime": "编辑器和字段代理只供当前事务使用。跨回调保留值副本或订阅句柄。",
+      "usage": "先转换为字段类型再扣减。不支持 bool，负数转无符号类型会使草稿无效。最终值回到原值时不会发出变更通知。",
+      "example": "State.Health -= 10;"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "runtime-82dd28cae85167fe034e",
+  "name": "IGameObject::ForeachComponent",
+  "description": "按组件快照逐个调用访问函数。",
+  "order": 52,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameObject::ForeachComponent",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 237,
+          "condition": "",
+          "declaration": "virtual void ForeachComponent(const fForeachComponentCallback& callback) const = 0;",
+          "parameters": [
+            {
+              "name": "callback",
+              "type": "const fForeachComponentCallback &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "同步接收 IComponent 指针的访问函数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值，结构修改可延迟到遍历结束。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "指针归 Runtime，遍历后应重新确认目标。",
+      "usage": "遍历过程中复制类型名，不保留组件裸指针。\n空回调或对象正在销毁时直接返回。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n#include <vector>\n\nusing namespace GameSproutRuntime;\n\nstd::vector<std::string> ComponentTypes(IGameObject& node) {\n    std::vector<std::string> names;\n    IGameObject::fForeachComponentCallback visit = [&](IComponent* part) {\n        if (part) names.emplace_back(part->GetTypeName());\n    };\n    node.ForeachComponent(visit);\n    return names;\n}"
+    }
+  }
+}

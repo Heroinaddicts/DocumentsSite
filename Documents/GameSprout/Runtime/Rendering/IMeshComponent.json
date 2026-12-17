@@ -1,0 +1,29 @@
+{
+  "id": "runtime-14e329ec37d52716a4f3",
+  "name": "IMeshComponent",
+  "description": "通过资源身份指定对象使用的几何网格，材质槽由渲染组件管理。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::IMeshComponent",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 404,
+          "condition": "",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE IMeshComponent : public IComponent {\npublic:\n    virtual ResourceReference GetMesh() const = 0;\n    virtual void SetMesh(const ResourceReference& mesh) = 0;\n    virtual Bounds GetLocalBounds() const = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "对象和组件由 Runtime 管理。移除、停用或销毁后重新查找，不跨生命周期持有指针。",
+      "usage": "读取组件绑定的网格资源身份。\n组件由节点拥有，返回值为独立副本，组件移除后不可继续调用。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadMesh(const IMeshComponent& mesh) {\n    return mesh.GetMesh();\n}"
+    }
+  }
+}

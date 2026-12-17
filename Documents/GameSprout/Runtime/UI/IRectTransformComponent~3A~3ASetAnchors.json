@@ -1,0 +1,70 @@
+{
+  "id": "runtime-45ae2f4deff5e3a1ddd6",
+  "name": "IRectTransformComponent::SetAnchors",
+  "description": "同时设置控件相对父矩形的最小和最大锚点。两点重合表示固定锚点，分离表示按轴拉伸。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRectTransformComponent::SetAnchors",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 345,
+          "condition": "",
+          "declaration": "virtual void SetAnchors(Vector2 minimum, Vector2 maximum) = 0;",
+          "parameters": [
+            {
+              "name": "minimum",
+              "type": "Vector2",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入左下界，X、Y 均为 0 到 1 的有限父矩形比例。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入左下界，X、Y 均为 0 到 1 的有限父矩形比例。"
+                }
+              ]
+            },
+            {
+              "name": "maximum",
+              "type": "Vector2",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入右上界，两轴均为 0 到 1 的有限比例，分别不得小于 minimum 对应分量。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入右上界，两轴均为 0 到 1 的有限比例，分别不得小于 minimum 对应分量。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。两端一起校验、一起写入，发生变化才通知。保留原有锚定位置和尺寸增量。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程调用，与组件变更、布局和销毁串行执行。",
+      "lifetime": "仅在组件有效时调用。组件保存参数值，不保留调用者的存储。",
+      "usage": "无返回值。两端一起校验、一起写入，发生变化才通知。保留原有锚定位置和尺寸增量。\n任一坐标越界、非有限或最小值超过最大值，两个锚点都保持原状。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseSetAnchors(IRectTransformComponent& rectTransform, Vector2 minimum, Vector2 maximum) {\n    rectTransform.SetAnchors(minimum, maximum);\n}"
+    }
+  }
+}

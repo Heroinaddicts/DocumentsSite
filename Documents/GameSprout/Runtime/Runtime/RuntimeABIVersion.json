@@ -1,0 +1,29 @@
+{
+  "id": "runtime-f7afd2de13a846d646e2",
+  "name": "RuntimeABIVersion",
+  "description": "公共 C++ 布局和调用契约版本，应与实际加载的动态库导出值匹配。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "GameSproutRuntime::RuntimeABIVersion",
+      "header": "GameSproutRuntimeExport.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeExport.h",
+      "signatures": [
+        {
+          "line": 49,
+          "condition": "",
+          "declaration": "inline constexpr unsigned RuntimeABIVersion = 7;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期常量，读取不需要 Runtime 会话。",
+      "lifetime": "常量随相应定义所在程序或库生效。",
+      "usage": "公共 C++ 布局和调用契约版本，应与实际加载的动态库导出值匹配。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"GameSproutRuntimeExport.h\"\n\nusing namespace GameSproutRuntime;\n\n#if !defined(GAMESPROUT_RUNTIME_STATIC_LINK)\nbool SameApi() {\n    return RuntimeABIVersion == GetGameSproutRuntimeAbiVersion();\n}\n#endif"
+    }
+  }
+}

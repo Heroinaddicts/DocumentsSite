@@ -1,0 +1,52 @@
+{
+  "id": "fw-e7e507b69bd75310",
+  "name": "ReplicationSession::RefreshServer",
+  "description": "在安全点更新服务端同步对象身份和控制绑定。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::RefreshServer",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 41,
+          "condition": "",
+          "declaration": "bool RefreshServer(std::string& error);",
+          "parameters": [
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败时接收具体原因。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "刷新成功返回 true。失败返回 false 并填写 error。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未运行服务端脚本或捕获对象树失败",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "仅宿主在 Runtime 所属线程的模拟外安全点调用，依次处理完整帧。",
+      "lifetime": "每个世界持有一个会话，释放场景和游戏模块前 Reset。传输缓冲由宿主持有，返回后不保留输入跨度。",
+      "usage": "脚本启动后以及每次 EndFrame 后执行，尚无连接时也执行。记录场景作者节点的删除，确保迟加入者的初始基线正确。内部按变化标记决定是否重新发现对象。",
+      "example": "if (!session.RefreshServer(error)) return;"
+    }
+  }
+}

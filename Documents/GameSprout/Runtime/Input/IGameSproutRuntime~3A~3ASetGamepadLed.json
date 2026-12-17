@@ -1,0 +1,103 @@
+{
+  "id": "runtime-9a7324567fac820b0590",
+  "name": "IGameSproutRuntime::SetGamepadLed",
+  "description": "向支持 Led 能力的手柄发送 RGB 指示灯颜色。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::SetGamepadLed",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 882,
+          "condition": "",
+          "declaration": "bool SetGamepadLed(InputDeviceId id, std::uint8_t red, std::uint8_t green, std::uint8_t blue);",
+          "parameters": [
+            {
+              "name": "id",
+              "type": "InputDeviceId",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入当前已登记的手柄设备 ID。",
+              "constraints": []
+            },
+            {
+              "name": "red",
+              "type": "std::uint8_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入红色通道整数，范围 0 至 255。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入红色通道整数，范围 0 至 255。"
+                }
+              ]
+            },
+            {
+              "name": "green",
+              "type": "std::uint8_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入绿色通道整数，范围 0 至 255。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入绿色通道整数，范围 0 至 255。"
+                }
+              ]
+            },
+            {
+              "name": "blue",
+              "type": "std::uint8_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入蓝色通道整数，范围 0 至 255。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入蓝色通道整数，范围 0 至 255。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "手柄支持该能力且设备处理器接受时返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "失焦、手柄未登记、不支持 Led 或设备处理器缺失、拒绝",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程同步请求设备处理，输入须启用且游戏获得焦点。",
+      "lifetime": "颜色值随本次命令传递，Runtime 不保存灯色快照。",
+      "usage": "手柄支持该能力且设备处理器接受时返回 true。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool TrySetGamepadLed(\n        IGameSproutRuntime& runtime,\n        InputDeviceId id,\n        std::uint8_t red,\n        std::uint8_t green,\n        std::uint8_t blue) {\n    return runtime.SetGamepadLed(id, red, green, blue);\n}"
+    }
+  }
+}

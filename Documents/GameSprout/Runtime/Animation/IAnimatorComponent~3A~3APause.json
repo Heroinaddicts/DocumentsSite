@@ -1,0 +1,35 @@
+{
+  "id": "runtime-a4ea4a3c8040153340ab",
+  "name": "IAnimatorComponent::Pause",
+  "description": "冻结控制器及当前直接片段，保留已求值姿势和时间。",
+  "order": 39,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::Pause",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 55,
+          "condition": "",
+          "declaration": "virtual void Pause() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。清除当帧根增量，取消旧版本待派发信号，直接片段保持 Active。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "仅在所属 Runtime 宿主线程使用。禁止递归推进 Update 或从资源提供者回调重入。",
+      "lifetime": "组件由 Runtime 持有。对象移除、组件销毁或世界切换后须重新查询。",
+      "usage": "无返回值。清除当帧根增量，取消旧版本待派发信号，直接片段保持 Active。\n要继续直接片段用 SetClipPlaybackPlaying(true)。Resume 会结束直接片段并切回控制器。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UsePause(IAnimatorComponent& animator) {\n    animator.Pause();\n}"
+    }
+  }
+}

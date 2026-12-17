@@ -1,0 +1,35 @@
+{
+  "id": "runtime-6434e08281fcd7efc434",
+  "name": "IScene::GetAuthoringRevision",
+  "description": "取得场景作者数据的当前修订号，为增量查询建立游标。",
+  "order": 70,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IScene::GetAuthoringRevision",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 309,
+          "condition": "",
+          "declaration": "virtual std::uint64_t GetAuthoringRevision() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "description": "返回本场景上的修订值，接口未实现时默认零。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "只在对应场景存活时使用。稳定 FileID 以所属场景文档为作用域。",
+      "usage": "返回本场景上的修订值，接口未实现时默认零。\n物理显示姿态、动画求值和瞬时模拟开关不会推进此号，不能用它检测每帧画面变化。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadAuthoringRevision(const IScene& scene) {\n    return scene.GetAuthoringRevision();\n}"
+    }
+  }
+}

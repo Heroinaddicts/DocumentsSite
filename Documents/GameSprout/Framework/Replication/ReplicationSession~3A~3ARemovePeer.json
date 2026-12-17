@@ -1,0 +1,58 @@
+{
+  "id": "fw-cbfa0fb34f7a8334",
+  "name": "ReplicationSession::RemovePeer",
+  "description": "服务端移除连接并立即终止其玩家身份。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::RemovePeer",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 36,
+          "condition": "",
+          "declaration": "void RemovePeer(std::uint64_t peer);",
+          "parameters": [
+            {
+              "name": "peer",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "从 1 开始的席位编号。",
+              "constraints": [
+                {
+                  "operator": "gte",
+                  "value": "1",
+                  "description": "0 表示无席位。"
+                },
+                {
+                  "operator": "lte",
+                  "value": "MaxPlayers",
+                  "description": "当前上限为 32。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。会话尚未启动、客户端或不存在的席位直接忽略。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "仅宿主在 Runtime 所属线程的模拟外安全点调用，依次处理完整帧。",
+      "lifetime": "每个世界持有一个会话，释放场景和游戏模块前 Reset。传输缓冲由宿主持有，返回后不保留输入跨度。",
+      "usage": "断线时调用，移除待确认帧、答复队列、控制和私有授权。派发内移除后旧回复不会交给同席新连接。",
+      "example": "session.RemovePeer(peer);"
+    }
+  }
+}

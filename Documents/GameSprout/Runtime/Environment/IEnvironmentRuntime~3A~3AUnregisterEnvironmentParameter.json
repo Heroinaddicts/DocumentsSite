@@ -1,0 +1,58 @@
+{
+  "id": "runtime-a525cac23a21028552c5",
+  "name": "IEnvironmentRuntime::UnregisterEnvironmentParameter",
+  "description": "从当前 Runtime 注销扩展全局参数。",
+  "order": 36,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IEnvironmentRuntime::UnregisterEnvironmentParameter",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 151,
+          "condition": "",
+          "declaration": "virtual bool UnregisterEnvironmentParameter(const std::string&)=0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const std::string &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入全局参数标识，不能用效果实例的局部字段代替。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入全局参数标识，不能用效果实例的局部字段代替。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "移除成功返回 true 并使场景画面失效，仍保留场景中相应的覆盖数据。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "内置全局参数受保护，删除它或未知标识",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "由 Runtime 所属宿主线程调用，和场景时钟、注册表及事件派发串行。",
+      "lifetime": "仅在查找时借用标识，删除注册项不改动调用方已取出的副本。",
+      "usage": "移除成功返回 true 并使场景画面失效，仍保留场景中相应的覆盖数据。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseUnregisterEnvironmentParameter(IEnvironmentRuntime& environment, const std::string& name) {\n    return environment.UnregisterEnvironmentParameter(name);\n}"
+    }
+  }
+}

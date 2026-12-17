@@ -1,0 +1,47 @@
+{
+  "id": "runtime-b338b1eb0f9bf2bc684f",
+  "name": "ScriptComponentReference::operator==",
+  "description": "按持久或会话身份逐字段比较脚本组件引用。",
+  "order": 38,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ScriptComponentReference::operator==",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 28,
+          "condition": "",
+          "declaration": "bool operator==(const ScriptComponentReference&) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const ScriptComponentReference &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，另一份 ScriptComponentReference，包括是否赋值、组件文件 ID 和临时运行 ID。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "Assigned、ComponentFileID、RuntimeSceneID、RuntimeObjectID、RuntimeComponentID 均相同才返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值计算，无宿主线程要求。共享输入在计算期间须保持不变。",
+      "lifetime": "仅读取传入值，不保存引用，结果由调用方持有。",
+      "usage": "Assigned、ComponentFileID、RuntimeSceneID、RuntimeObjectID、RuntimeComponentID 均相同才返回 true。\n不会解析组件，不同形式的身份即便指向同一组件也可能不相等。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(\n        const ScriptComponentReference& scriptComponentReference,\n        const ScriptComponentReference& scriptComponentReference1) {\n    return scriptComponentReference == scriptComponentReference1;\n}"
+    }
+  }
+}

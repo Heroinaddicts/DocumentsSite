@@ -1,0 +1,69 @@
+{
+  "id": "runtime-22500152052185240b6e",
+  "name": "IRigidbodyComponent::SetPositionFrozen",
+  "description": "切换沿指定世界轴的平移冻结位，保留其余两个平移位和所有旋转位。",
+  "order": 36,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRigidbodyComponent::SetPositionFrozen",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 75,
+          "condition": "",
+          "declaration": "bool SetPositionFrozen(PhysicsAxis axis,bool frozen);",
+          "parameters": [
+            {
+              "name": "axis",
+              "type": "PhysicsAxis",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入世界轴 axis，限定 PhysicsAxis::X、Y 或 Z。",
+              "constraints": []
+            },
+            {
+              "name": "frozen",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 frozen。true 禁止沿该轴平移，false 清除该轴平移约束。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "true 禁止沿该轴平移，false 清除该轴平移约束。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "读出现有掩码，只改对应低位后提交，成功返回 true。实际变更会通知组件。进入 FreezeAll 会清速度、力、冲量与待执行的运动学目标，保留显式传送和形状参与。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "非法轴",
+          "effect": "返回 false 且不改原设置。若解除后要继续运动，应重新施加所需的速度或力。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程修改组件。变更通知由 Runtime 调度，不在回调中递归推进物理。",
+      "lifetime": "组件保存配置值，不保留实参地址。组件由 Runtime 持有，移除后须重新查找。",
+      "usage": "读出现有掩码，只改对应低位后提交，成功返回 true。实际变更会通知组件。进入 FreezeAll 会清速度、力、冲量与待执行的运动学目标，保留显式传送和形状参与。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetPositionFrozen(IRigidbodyComponent& body, PhysicsAxis axis, bool frozen) {\n    return body.SetPositionFrozen(axis, frozen);\n}"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "runtime-91cc7d63edb1ccf360aa",
+  "name": "InputActionControl::JoystickAxis",
+  "description": "描述未经标准手柄布局重排的原始摇杆单轴。",
+  "order": 33,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::InputActionControl::JoystickAxis",
+      "header": "RuntimeInputActions.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputActions.h",
+      "signatures": [
+        {
+          "line": 37,
+          "condition": "",
+          "declaration": "static constexpr InputActionControl JoystickAxis(std::uint16_t index, InputDeviceId id = 0);",
+          "parameters": [
+            {
+              "name": "index",
+              "type": "std::uint16_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入设备报告的从零开始的 16 位轴索引，方向按设备原始约定。",
+              "constraints": []
+            },
+            {
+              "name": "id",
+              "type": "InputDeviceId",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "",
+              "description": "输入原始摇杆的会话 ID，0 或省略表示匹配任一原始摇杆。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "0",
+                  "description": "输入原始摇杆的会话 ID，0 或省略表示匹配任一原始摇杆。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "InputActionControl",
+              "description": "返回 JoystickAxis 控件描述。求值时读取 −1 到 1 的归一化轴值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值构造，可在任意线程或常量求值中调用，无需连接设备。",
+      "lifetime": "返回的控件描述按值保存索引和设备条件，不占用设备。指定的设备 ID 只适用于当前输入会话。",
+      "usage": "返回 JoystickAxis 控件描述。求值时读取 −1 到 1 的归一化轴值。\n不要求创建或绑定时已经插入设备。设备缺失或轴索引超出实际轴数时该来源贡献零。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputActions.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseJoystickAxis() {\n    return InputActionControl::JoystickAxis(0);\n}"
+    }
+  }
+}

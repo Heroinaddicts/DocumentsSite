@@ -1,0 +1,85 @@
+{
+  "id": "runtime-715aac4b5d749cbf972a",
+  "name": "IRuntimeResourceProvider::LoadMeshCollision",
+  "description": "读取网格产物中针对某种碰撞形状预烘焙的原生数据，允许无烘焙数据时改走网格构建。",
+  "order": 45,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRuntimeResourceProvider::LoadMeshCollision",
+      "header": "RuntimeResourceApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeResourceApi.h",
+      "signatures": [
+        {
+          "line": 208,
+          "condition": "",
+          "declaration": "virtual bool LoadMeshCollision(const ResourceReference&, bool convex, std::vector<std::uint8_t>& bytes, std::string& error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const ResourceReference &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，Mesh 产物引用，与渲染网格使用同一资源键。",
+              "constraints": []
+            },
+            {
+              "name": "convex",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，true 选择凸包，false 选择三角网格。",
+              "constraints": []
+            },
+            {
+              "name": "bytes",
+              "type": "std::vector<std::uint8_t> &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出，所选形状的原生字节，成功时也可能为空。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出，失败时描述网格布局或文件读取错误。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 且有数据可直接使用，true 且为空表示没有对应烘焙段，可退回 LoadMesh。默认实现清空字节与错误后返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "网格无法读取、碰撞范围无效或字节不完整",
+          "effect": "返回 false，不要将读取失败当作空烘焙段。"
+        }
+      ],
+      "threading": "在资源提供器所属线程同步调用。编辑器实现使用主线程，不能将服务指针交给工作线程查询。",
+      "lifetime": "字节向量归调用者所有，接口不创建或借出物理形状。",
+      "usage": "true 且有数据可直接使用，true 且为空表示没有对应烘焙段，可退回 LoadMesh。默认实现清空字节与错误后返回 true。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeResourceApi.h\"\n#include <string>\n#include <vector>\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool UseLoadMeshCollision(\n        IRuntimeResourceProvider& provider,\n        const ResourceReference& resource,\n        bool convex,\n        std::vector<std::uint8_t>& bytes,\n        std::string& error) {\n    return provider.LoadMeshCollision(resource, convex, bytes, error);\n}"
+    }
+  }
+}

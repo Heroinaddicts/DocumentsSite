@@ -1,0 +1,52 @@
+{
+  "id": "runtime-a55ca14a510f2bb7cc45",
+  "name": "IGameSproutRuntime::SetCursorMode",
+  "description": "切换游戏窗口的正常、隐藏、锁定或限制范围的光标模式。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::SetCursorMode",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 855,
+          "condition": "",
+          "declaration": "bool SetCursorMode(InputCursorMode mode);",
+          "parameters": [
+            {
+              "name": "mode",
+              "type": "InputCursorMode",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 Normal、Hidden、Locked 或 Confined。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "窗口接受后返回 true，清除旧鼠标位置有效标记和位移，进入 Locked 时取消鼠标指针交互。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "模式越界、失焦、没有窗口处理器或平台拒绝",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程同步调用窗口处理器，输入须启用且游戏获得焦点。",
+      "lifetime": "状态保存在当前输入上下文，失焦、重置或更换窗口处理器会恢复 Normal。",
+      "usage": "窗口接受后返回 true，清除旧鼠标位置有效标记和位移，进入 Locked 时取消鼠标指针交互。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetCursorMode(IGameSproutRuntime& runtime, InputCursorMode mode) {\n    return runtime.SetCursorMode(mode);\n}"
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "id": "runtime-21554d5c3fc726151987",
+  "name": "IGameSproutRuntime::AddScriptComponent",
+  "description": "为对象挂载脚本的作者组件并排队初始化，允许保留暂未注册的脚本身份。",
+  "order": 23,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::AddScriptComponent",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 675,
+          "condition": "",
+          "declaration": "virtual IScriptComponent* AddScriptComponent(IGameObject*, const std::string& typeID, const ResourceReference& source, std::uint64_t instanceID, std::string& error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "IGameObject *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "输入本 Runtime 的可用普通对象，不能传场景根。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入本 Runtime 的可用普通对象，不能传场景根。"
+                }
+              ]
+            },
+            {
+              "name": "typeID",
+              "type": "const std::string &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入非空稳定脚本类型 ID，同一对象上该类型最多一份。",
+              "constraints": []
+            },
+            {
+              "name": "source",
+              "type": "const ResourceReference &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入脚本源资源引用，Guid 必须非空，脚本头资源通常使用 LocalID 1。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入脚本源资源引用，Guid 必须非空，脚本头资源通常使用 LocalID 1。"
+                }
+              ]
+            },
+            {
+              "name": "instanceID",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入对象内唯一的脚本实例 ID，传 0 由 Runtime 分配。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出错误说明，失败时读取。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IScriptComponent*",
+              "description": "成功返回 IScriptComponent 并通知组件新增，当前未必已有可执行的原生实例。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "目标或身份无效、类型或脚本实例 ID 重复、编号耗尽或登记失败",
+          "effect": "返回 nullptr。"
+        }
+      ],
+      "threading": "在 Runtime 所属宿主线程调用。",
+      "lifetime": "作者组件随对象或移除操作释放。原生脚本实例的寿命还受启用状态和会话控制。",
+      "usage": "成功返回 IScriptComponent 并通知组件新增，当前未必已有可执行的原生实例。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nauto UseAddScriptComponent(\n        IGameSproutRuntime& runtime,\n        IGameObject* node,\n        const std::string& typeID,\n        const ResourceReference& source,\n        std::uint64_t instanceID,\n        std::string& error) {\n    return runtime.AddScriptComponent(node, typeID, source, instanceID, error);\n}"
+    }
+  }
+}

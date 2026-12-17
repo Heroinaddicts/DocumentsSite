@@ -1,0 +1,84 @@
+{
+  "id": "runtime-b4f4e24d2005c01c3604",
+  "name": "RigidbodySettings",
+  "description": "刚体在物理步进和显示插值中的配置。",
+  "order": 86,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::RigidbodySettings",
+      "header": "RuntimePhysicsData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
+      "signatures": [
+        {
+          "line": 29,
+          "condition": "",
+          "declaration": "struct RigidbodySettings {\n    bool Enabled = true;\n    PhysicsMotionType MotionType = PhysicsMotionType::Dynamic;\n    float Mass = 1.0f;\n    float GravityFactor = 1.0f;\n    float LinearDamping = 0.05f;\n    float AngularDamping = 0.05f;\n    std::uint32_t Constraints = 0;\n    bool Continuous = false;\n    bool Interpolate = false;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Enabled",
+          "type": "bool",
+          "value": "true",
+          "description": "是否启用刚体运动，停用后关联的有效碰撞体可作为静态几何。"
+        },
+        {
+          "name": "MotionType",
+          "type": "PhysicsMotionType",
+          "value": "PhysicsMotionType::Dynamic",
+          "description": "选择动力学或运动学驱动。"
+        },
+        {
+          "name": "Mass",
+          "type": "float",
+          "value": "1.0f",
+          "description": "正数质量，单位千克。"
+        },
+        {
+          "name": "GravityFactor",
+          "type": "float",
+          "value": "1.0f",
+          "description": "施加到该刚体的重力倍率。"
+        },
+        {
+          "name": "LinearDamping",
+          "type": "float",
+          "value": "0.05f",
+          "description": "衰减线速度的阻尼系数。"
+        },
+        {
+          "name": "AngularDamping",
+          "type": "float",
+          "value": "0.05f",
+          "description": "衰减旋转速度的阻尼系数。"
+        },
+        {
+          "name": "Constraints",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "按世界轴组合的 PhysicsConstraint 掩码。"
+        },
+        {
+          "name": "Continuous",
+          "type": "bool",
+          "value": "false",
+          "description": "启用连续碰撞检测以降低高速穿透风险。"
+        },
+        {
+          "name": "Interpolate",
+          "type": "bool",
+          "value": "false",
+          "description": "仅对固定步之间的显示位姿插值，不改变模拟状态。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IRigidbodyComponent::SetSettings 使用。把完整刚体配置作为一次修改校验并提交，适合同时改运动类型、质量和约束等关联字段。\n组件保存配置值，不保留实参地址。组件由 Runtime 持有，移除后须重新查找。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsData.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetSettings(IRigidbodyComponent& body, const RigidbodySettings& rigidbodySettings) {\n    return body.SetSettings(rigidbodySettings);\n}"
+    }
+  }
+}

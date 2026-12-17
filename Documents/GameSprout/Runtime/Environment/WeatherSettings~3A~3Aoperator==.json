@@ -1,0 +1,47 @@
+{
+  "id": "runtime-6a7da61e3c67fa5ada5d",
+  "name": "WeatherSettings::operator==",
+  "description": "判断两份天气设置的开关、初始小时、昼夜时长、预设及默认闪电是否一致。",
+  "order": 59,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::WeatherSettings::operator==",
+      "header": "RuntimeWeatherApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeWeatherApi.h",
+      "signatures": [
+        {
+          "line": 60,
+          "condition": "",
+          "declaration": "bool operator==(const WeatherSettings&) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const WeatherSettings &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入另一份天气设置，与当前值逐项比较。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "所有比较项相同返回 true，任一不同返回 false，不改动天气设置。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值运算，输入在读取期间无并发写入即可跨线程使用。",
+      "lifetime": "仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "usage": "所有比较项相同返回 true，任一不同返回 false，不改动天气设置。\n按原值比较，不回绕小时，也不包含当前云偏移或过渡进度。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeWeatherApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(const WeatherSettings& weatherSettings, const WeatherSettings& weatherSettings1) {\n    return weatherSettings == weatherSettings1;\n}"
+    }
+  }
+}

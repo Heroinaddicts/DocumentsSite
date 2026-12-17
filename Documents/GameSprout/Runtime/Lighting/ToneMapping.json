@@ -1,0 +1,54 @@
+{
+  "id": "runtime-e68c64a6870a704b8066",
+  "name": "ToneMapping",
+  "description": "将场景线性亮度映射到显示范围所用的曲线。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::ToneMapping",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "enum class ToneMapping : std::uint8_t {\n    None,\n    Neutral,\n    ACES,\n    Hable\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "None",
+          "type": "",
+          "value": "0",
+          "description": "不应用额外色调映射曲线。"
+        },
+        {
+          "name": "Neutral",
+          "type": "",
+          "value": "1",
+          "description": "采用中性色调映射。"
+        },
+        {
+          "name": "ACES",
+          "type": "",
+          "value": "2",
+          "description": "使用 ACES 风格的高光压缩曲线。"
+        },
+        {
+          "name": "Hable",
+          "type": "",
+          "value": "3",
+          "description": "使用 Hable 电影色调曲线。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Neutral 枚举值的精确相等。采用中性色调映射。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsNeutral(ToneMapping value) {\n    return value == ToneMapping::Neutral;\n}"
+    }
+  }
+}

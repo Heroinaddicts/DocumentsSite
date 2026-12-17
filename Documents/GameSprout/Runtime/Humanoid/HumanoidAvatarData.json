@@ -1,0 +1,54 @@
+{
+  "id": "runtime-d704dba9e2ffb4ce9ed7",
+  "name": "HumanoidAvatarData",
+  "description": "重定向使用的骨架、标准骨位及参考姿态。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::HumanoidAvatarData",
+      "header": "RuntimeHumanData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeHumanData.h",
+      "signatures": [
+        {
+          "line": 29,
+          "condition": "",
+          "declaration": "struct HumanoidAvatarData {\n    ResourceReference Skeleton;\n    std::vector<HumanBoneMapping> Bones;\n    std::vector<TransformPose> ReferencePose;\n    float HumanScale = 1;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Skeleton",
+          "type": "ResourceReference",
+          "value": "",
+          "description": "映射所依赖的骨架资源。"
+        },
+        {
+          "name": "Bones",
+          "type": "std::vector<HumanBoneMapping>",
+          "value": "",
+          "description": "解剖骨位与节点路径、参考轴的对应关系。"
+        },
+        {
+          "name": "ReferencePose",
+          "type": "std::vector<TransformPose>",
+          "value": "",
+          "description": "按完整骨架顺序存储的节点局部 TRS。"
+        },
+        {
+          "name": "HumanScale",
+          "type": "float",
+          "value": "1",
+          "description": "参考姿态髋至头加最长髋至脚距离，单位米。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 ValidateHumanAvatar 使用。在采样前检查人形配置、骨架路径、人体祖先链和参考姿态能否配合使用。\n输入仅在调用期间借用。并行读取须保持输入不变，输出缓冲须独占。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeHumanData.h\"\n#include \"HumanoidValidation.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseValidateHumanAvatar(\n        const SkeletonData& skeleton,\n        const HumanoidAvatarData& avatar,\n        std::string& error) {\n    return GameSproutRuntime::ValidateHumanAvatar(skeleton, avatar, error);\n}"
+    }
+  }
+}

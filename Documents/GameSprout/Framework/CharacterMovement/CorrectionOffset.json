@@ -1,0 +1,29 @@
+{
+  "id": "fw-480321f31aeadd45",
+  "name": "CorrectionOffset",
+  "description": "为模型和相机平滑实际校正产生的水平位移。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutFramework::CorrectionOffset",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 110,
+          "condition": "",
+          "declaration": "class CorrectionOffset {\n    using Delta = GameSproutRuntime::Vector3d;\npublic:\n    void Reset() noexcept;\n    void Record(GameSproutRuntime::WorldPoint before, const MovementStep& step, float seconds = .15f, double maxDistance = 1.) noexcept;\n    [[nodiscard]] Delta Advance(const GameSproutRuntime::IRigidbodyComponent& body, float dt) noexcept;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程处理输入和固定步。",
+      "lifetime": "每个角色分别保存移动器和表现偏移。解绑或换控时清除历史，不保存玩家视图。",
+      "usage": "在固定步记录物理校正，在每个显示帧推进一次。只叠加到表现位置，绝不能把偏移再写回模拟根。",
+      "example": "// 固定步，movement 和 offset 为角色成员。\nconst auto before = GetGameObject()->GetTransform()->GetWorldMatrix().Translation();\nconst auto step = movement.Drive(Players(), Self(), dt);\noffset.Record(before, step);\n// 每帧仅推进一次，body 为动态刚体引用。\nconst auto shift = offset.Advance(body, deltaSeconds);\nconst auto shown = body.GetGameObject()->GetTransform()->GetWorldMatrix().Translation() + shift;"
+    }
+  }
+}

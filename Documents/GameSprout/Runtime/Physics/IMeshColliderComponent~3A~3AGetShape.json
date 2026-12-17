@@ -1,0 +1,35 @@
+{
+  "id": "runtime-6f5531ee33815f472a3c",
+  "name": "IMeshColliderComponent::GetShape",
+  "description": "读取网格碰撞器使用的 Mesh 子资源标识，判断当前选择凸包还是三角面。",
+  "order": 78,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IMeshColliderComponent::GetShape",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 154,
+          "condition": "",
+          "declaration": "virtual MeshColliderShape GetShape() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "MeshColliderShape",
+              "description": "返回含 Mesh 引用与 Convex 标志的 MeshColliderShape 副本。不会加载网格、生成凸包或读取渲染实例。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程读取存活组件，不与场景修改或释放并发。",
+      "lifetime": "返回值持有资源标识的副本，不持有网格顶点、渲染器或后端形状。",
+      "usage": "返回含 Mesh 引用与 Convex 标志的 MeshColliderShape 副本。不会加载网格、生成凸包或读取渲染实例。\n空 Mesh 是允许的无几何配置。读取成功不证明资源可用，也不验证该运动类型是否允许三角面。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadShape(const IMeshColliderComponent& meshCollider) {\n    return meshCollider.GetShape();\n}"
+    }
+  }
+}

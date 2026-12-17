@@ -1,0 +1,35 @@
+{
+  "id": "fw-8d8cee34963b6095",
+  "name": "WriteField::operator V",
+  "description": "在需要标量的表达式中读取字段。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::WriteField::operator V",
+      "header": "GameSproutFramework/Attributes.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Attributes.h",
+      "signatures": [
+        {
+          "line": 227,
+          "condition": "",
+          "declaration": "operator V() const noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "V",
+              "description": "字段当前可读的标量副本。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑、注册、通知、注销和析构都在同一世界的所属线程串行完成。",
+      "lifetime": "编辑器和字段代理只供当前事务使用。跨回调保留值副本或订阅句柄。",
+      "usage": "等同 Get()。用显式字段类型接收，auto 直接复制代理会触及已删除的复制构造。",
+      "example": "const float hp = State.Health;"
+    }
+  }
+}

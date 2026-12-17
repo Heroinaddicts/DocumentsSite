@@ -1,0 +1,35 @@
+{
+  "id": "runtime-6a723906a2921b36d8eb",
+  "name": "IButtonComponent::GetInteractable",
+  "description": "检查按钮设置是否允许用户触发点击，区分交互开关和瞬时按压状态。",
+  "order": 62,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IButtonComponent::GetInteractable",
+      "header": "RuntimeUIApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeUIApi.h",
+      "signatures": [
+        {
+          "line": 81,
+          "condition": "",
+          "declaration": "virtual bool GetInteractable() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "返回允许交互标志，内置按钮默认 true。读取不改变按压状态。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程调用，与组件变更、布局和销毁串行执行。",
+      "lifetime": "组件由 Runtime 持有，返回独立值。后续修改不会同步到此前取出的副本。",
+      "usage": "返回允许交互标志，内置按钮默认 true。读取不改变按压状态。\n没有失败返回。true 仍需要活动层级、有效输入焦点和命中区域才能触发点击。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeUIApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool ReadInteractable(const IButtonComponent& button) {\n    return button.GetInteractable();\n}"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "fw-8cf6abc5a8b33974",
+  "name": "Schema<KinematicMotionState>::Writer::Read",
+  "description": "读出权威脚本的当前运动段。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::Schema<KinematicMotionState>::Writer::Read",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 69,
+          "condition": "",
+          "declaration": "[[nodiscard]] T Read() const noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "T",
+              "description": "有活动草稿时返回草稿，其他时候返回最近提交值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由 Runtime 在所属线程执行，运动学刚体在 FixedUpdate 中推进。",
+      "lifetime": "独立的值副本，不持有刚体或脚本。",
+      "usage": "在脚本回调中检查刚写入的草稿。该接口按值返回，修改副本不会改变权威段。",
+      "example": "const auto target = State.Read().Target();"
+    }
+  }
+}

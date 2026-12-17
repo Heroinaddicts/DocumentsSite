@@ -1,0 +1,48 @@
+{
+  "id": "runtime-d234d1f89ac62ddc53c4",
+  "name": "AntiAliasingMode",
+  "description": "屏幕叠加绘制前主场景的采样网格。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::AntiAliasingMode",
+      "header": "RuntimeProjectSettings.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeProjectSettings.h",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "enum class AntiAliasingMode : std::uint8_t {\n    Off,\n    SSAA2x,\n    SSAA4x\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Off",
+          "type": "",
+          "value": "0",
+          "description": "按原生网格绘制，不额外超采样。"
+        },
+        {
+          "name": "SSAA2x",
+          "type": "",
+          "value": "1",
+          "description": "每像素按 2×1 网格超采样。"
+        },
+        {
+          "name": "SSAA4x",
+          "type": "",
+          "value": "2",
+          "description": "每像素按 2×2 网格超采样。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "在允许修改设置的安全点复制当前快照，仅修改目标项。先验证数据，再由当前世界检查是否可以应用。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeProjectSettings.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool SetQuality(IGameSproutRuntime& runtime, std::string& error) {\n    RuntimeProjectSettings settings = runtime.GetProjectSettings();\n    settings.AntiAliasing = AntiAliasingMode::SSAA2x;\n    if (!ValidateProjectSettings(settings, error)) return false;\n    return runtime.SetProjectSettings(settings, error);\n}"
+    }
+  }
+}

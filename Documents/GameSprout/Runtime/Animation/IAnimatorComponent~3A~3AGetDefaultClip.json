@@ -1,0 +1,35 @@
+{
+  "id": "runtime-6de18fd5e308ab2d1e5f",
+  "name": "IAnimatorComponent::GetDefaultClip",
+  "description": "检查未配置控制器时供默认状态播放的资源。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::GetDefaultClip",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 25,
+          "condition": "",
+          "declaration": "virtual ResourceReference GetDefaultClip() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "ResourceReference",
+              "description": "返回默认片段的资源标识，与当前直接播放的片段无关。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "仅在所属 Runtime 宿主线程使用。禁止递归推进 Update 或从资源提供者回调重入。",
+      "lifetime": "返回值是独立副本，不随组件之后的修改而更新。",
+      "usage": "返回默认片段的资源标识，与当前直接播放的片段无关。\n空引用且控制器为空时常规播放无法初始化，可先配置任意一种资源。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadDefaultClip(const IAnimatorComponent& animator) {\n    return animator.GetDefaultClip();\n}"
+    }
+  }
+}

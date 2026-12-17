@@ -1,0 +1,78 @@
+{
+  "id": "player-31b836b2ed5ee3560dac",
+  "name": "ClientHostAPI::Tick",
+  "description": "连接中及已连接期间每个宿主帧调用一次。推进非阻塞网络收发、心跳和超时判定，填写新的状态对象。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "GameSproutHost::ClientHostAPI::Tick",
+      "header": "GameSproutHost/ClientHostApi.h",
+      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ClientHostApi.h",
+      "signatures": [
+        {
+          "line": 83,
+          "condition": "",
+          "declaration": "void (*Tick)(GameSproutRuntime::IGameSproutRuntime*, void* state, ClientHostStatus&) noexcept = nullptr;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "GameSproutRuntime::IGameSproutRuntime*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "本次调用借用的 Runtime。仅可在所属线程访问，返回后不能保存该地址。",
+              "constraints": []
+            },
+            {
+              "name": "state",
+              "type": "void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": true,
+              "unit": "",
+              "description": "Start 写入的项目状态。本次只借用，由 Stop 最终释放。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "ClientHostStatus&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "宿主传入全新的状态对象，默认 Failed。填写本次入场状态，有新应答时可提供往返毫秒值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无直接返回值。状态引用携带本轮结果，宿主据此判断是否继续。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "已连接后退回 Connecting 或返回未知状态",
+          "effect": "Player 以 INVALID_CLIENT_STATUS 结束本次连接。"
+        },
+        {
+          "when": "报告 Failed",
+          "effect": "有效 Code 成为失败标识，格式无效时用 INVALID_CLIENT_STATUS。后续只做清理。"
+        }
+      ],
+      "threading": "宿主在 Runtime 所属线程串行调用，避开 Runtime 内部回调。项目应及时返回，不能让异常越过动态库边界。",
+      "lifetime": "state 由项目持有至 Stop。宿主为每次调用提供新的输出对象。失败文本由项目持有，必须有效到下一次回调开始前。宿主需在下一次回调（包括 Stop）前复制所需文本。",
+      "usage": "每个宿主帧在 Runtime 工作外推进协议收发。即使暂停常规游戏更新，也应及时处理连接。每次 Start、Tick 显式填写 State。目标实例接纳前报告 Connecting，接纳后保持 Connected。失联时报告 Failed，不能退回 Connecting。",
+      "example": "#include <GameSproutHost/ClientHostApi.h>\n\nusing namespace GameSproutHost;\n// 宿主片段，仅在会话仍可推进时调用。调用方立即检查返回的状态。\nClientHostStatus Advance(const ClientHostAPI& table,\n                       GameSproutRuntime::IGameSproutRuntime& runtime,\n                       void* project) {\n    ClientHostStatus status{};\n    table.Tick(&runtime, project, status);\n    return status;\n}"
+    }
+  }
+}

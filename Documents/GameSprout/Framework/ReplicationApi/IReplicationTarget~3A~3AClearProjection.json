@@ -1,0 +1,35 @@
+{
+  "id": "fw-47d10f590ec9e048",
+  "name": "IReplicationTarget::ClearProjection",
+  "description": "清除当前远端快照及 Owner 数据。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::IReplicationTarget::ClearProjection",
+      "header": "GameSproutFramework/ReplicationApi.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/ReplicationApi.h",
+      "signatures": [
+        {
+          "line": 43,
+          "condition": "",
+          "declaration": "virtual void ClearProjection() const noexcept = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "不返回结果。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由复制会话在 Runtime 所属线程同步调用。接口函数不得抛出异常。",
+      "lifetime": "字段缓冲由调用方提供。脚本接口、跨度及底层数据仅在本次调用期间借用。",
+      "usage": "解绑、回收或重置时调用。后续 HasReplica() 为 false，当前借用的回调快照不会中途重建。",
+      "example": "target.ClearProjection();"
+    }
+  }
+}

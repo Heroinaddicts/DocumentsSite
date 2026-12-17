@@ -1,0 +1,35 @@
+{
+  "id": "runtime-80af7dfec0c86e3ce68e",
+  "name": "IRigidbodyComponent::WakeUp",
+  "description": "请求激活已休眠的刚体，让后续同步以当前速度唤醒后端物体。",
+  "order": 47,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRigidbodyComponent::WakeUp",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 96,
+          "condition": "",
+          "declaration": "virtual void WakeUp() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。记录一次待处理的唤醒请求，重复调用合并。不会立即改写 IsSleeping 或增加额外冲量。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程提交，可在脚本固定更新中调用。由后续物理同步处理。",
+      "lifetime": "组件保留请求标志，在处理该刚体的同步分支后清除。会话重置也会取消未处理的请求。",
+      "usage": "无返回值。记录一次待处理的唤醒请求，重复调用合并。不会立即改写 IsSleeping 或增加额外冲量。\n无同步错误返回。未参与物理同步的刚体不会立即被激活，读取后端状态失败时也无法由此调用获知。需在后续状态发布后检查 IsSleeping。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseWakeUp(IRigidbodyComponent& body) {\n    body.WakeUp();\n}"
+    }
+  }
+}

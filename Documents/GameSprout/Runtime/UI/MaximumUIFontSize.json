@@ -1,0 +1,29 @@
+{
+  "id": "runtime-9abc668c9d14b8455167",
+  "name": "MaximumUIFontSize",
+  "description": "合法字号的包含上界，字号还须为有限正数。",
+  "order": 46,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "GameSproutRuntime::MaximumUIFontSize",
+      "header": "RuntimeUIApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeUIApi.h",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "inline constexpr float MaximumUIFontSize = 4096.0f;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期常量，读取不需要 Runtime 会话。",
+      "lifetime": "常量随相应定义所在程序或库生效。",
+      "usage": "先按 UTF-8 字节数检查文本长度，再校验编码和字号。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeUIApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool CheckLabel(const std::string& name, float size = DefaultUIFontSize) {\n    return name.size() <= MaximumUITextBytes && size <= MaximumUIFontSize &&\n           IsValidUIText(name) && IsValidUIFontSize(size);\n}"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "fw-2be13c669029e00c",
+  "name": "ServerScript::Handle",
+  "description": "注册同对象的业务请求处理器，允许无控制权的调用者进入业务校验。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ServerScript::Handle",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 310,
+          "condition": "",
+          "declaration": "template<class T, class F> bool Handle(F handler);",
+          "parameters": [
+            {
+              "name": "handler",
+              "type": "F",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "可转换为 std::function<Reply(const Caller&, const T&)> 的非空回调。T 用 GSF_REQUEST 声明。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功安装返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "时机不符、处理器为空、同实例重复注册同类型或已达 64 个处理器",
+          "effect": "返回 false，保留已有注册。"
+        },
+        {
+          "when": "规则返回拒绝、抛错或校验失败",
+          "effect": "属性修改回滚。抛错转为 Handler exception，原本接受但事务未提交转为 State rejected。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程处理。规则与回执由 Runtime 分别派发。",
+      "lifetime": "注册仅在当前规则实例存活期间有效。派发时重新解析目标对象，不固定到注册时的脚本指针。",
+      "usage": "只在 OnCreate 或 OnInitialized 注册。两种注册方式共用同一张表。需要控制权才能执行的操作应使用 HandleControlled。目标上无处理器时回复 Request not handled，多个匹配处理器时回复 Ambiguous request handler。有状态规则可直接写 State，外部副作用需自行管理。",
+      "example": "void OnInitialized(GameSproutRuntime::IGameSproutRuntime*) override {\n    const bool installed = Handle<UseItem>([](const Caller& caller, const UseItem& value) {\n        if (!caller.Player() || value.Item != 7) return Reply::Reject(\"Unavailable\");\n        return Reply::Accept();\n    });\n    if (!installed) return;\n}"
+    }
+  }
+}

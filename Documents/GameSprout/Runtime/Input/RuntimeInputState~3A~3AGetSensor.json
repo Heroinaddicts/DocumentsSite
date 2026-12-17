@@ -1,0 +1,58 @@
+{
+  "id": "runtime-de457da55fa110584d35",
+  "name": "RuntimeInputState::GetSensor",
+  "description": "按传感器设备身份获取最近一次样本、类型、时间戳和启用状态。",
+  "order": 97,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::RuntimeInputState::GetSensor",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 194,
+          "condition": "",
+          "declaration": "const InputSensorState* GetSensor(InputDeviceId id) const;",
+          "parameters": [
+            {
+              "name": "id",
+              "type": "InputDeviceId",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入当前会话中的非零传感器 ID，不能传入传感器种类代替 ID。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入当前会话中的非零传感器 ID，不能传入传感器种类代替 ID。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "const InputSensorState*",
+              "description": "返回 InputSensorState 只读指针。有效加速度按米每二次方秒计，角速度按弧度每秒计，坐标使用设备本地轴。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "查无此 ID ",
+          "effect": "返回 nullptr。传感器存在但未启用或 HasSample 为 false 时不能使用读数，失焦会清除采样状态。"
+        }
+      ],
+      "threading": "借用 Runtime 输入时在宿主线程读取。对自行复制的快照可做只读查询，不得与同一份数据的修改并发。",
+      "lifetime": "返回指针指向快照中的设备数组元素，调用者不能释放。输入事件、设备增删或下一次宿主帧操作后应凭 ID 重新查询。",
+      "usage": "返回 InputSensorState 只读指针。有效加速度按米每二次方秒计，角速度按弧度每秒计，坐标使用设备本地轴。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadSensor(const RuntimeInputState& runtimeInputState, InputDeviceId id) {\n    return runtimeInputState.GetSensor(id);\n}"
+    }
+  }
+}

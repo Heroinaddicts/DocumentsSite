@@ -1,0 +1,47 @@
+{
+  "id": "runtime-79a79bc09614363a7893",
+  "name": "IGameSproutRuntime::UnregisterInputViewportListener",
+  "description": "停止向一个宿主监听者派发游戏输入视口变化。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::UnregisterInputViewportListener",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 835,
+          "condition": "",
+          "declaration": "virtual void UnregisterInputViewportListener(IRuntimeInputViewportListener*);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "IRuntimeInputViewportListener *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "输入登记时使用的监听者指针。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值，移除该指针对应的订阅，不改变视口或其他监听者。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "宿主主线程调用，可在视口通知期间注销。",
+      "lifetime": "Runtime 不释放监听者，若正在回调须等其返回后再销毁。",
+      "usage": "无返回值，移除该指针对应的订阅，不改变视口或其他监听者。\n没有匹配订阅时无操作。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseUnregisterInputViewportListener(\n        IGameSproutRuntime& runtime,\n        IRuntimeInputViewportListener* runtimeInputViewportListener) {\n    runtime.UnregisterInputViewportListener(runtimeInputViewportListener);\n}"
+    }
+  }
+}

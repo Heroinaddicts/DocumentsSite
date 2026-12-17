@@ -1,0 +1,29 @@
+{
+  "id": "fw-56b638681a2a6652",
+  "name": "MaxReplicationFrameBytes",
+  "description": "单个对象复制帧的大小上限。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "GameSproutFramework::MaxReplicationFrameBytes",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "inline constexpr std::size_t MaxReplicationFrameBytes = 4 * 1024 * 1024;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "宿主可在编译期读取。",
+      "lifetime": "编译期常量，值为 4 MiB。",
+      "usage": "宿主在分配接收缓冲前先检查传输层声明的完整帧长度。仍需调用对应 Apply 方法校验内容。",
+      "example": "if (length > GameSproutFramework::MaxReplicationFrameBytes) return;"
+    }
+  }
+}

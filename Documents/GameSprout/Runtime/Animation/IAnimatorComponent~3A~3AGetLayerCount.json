@@ -1,0 +1,35 @@
+{
+  "id": "runtime-46678b50285160fe8458",
+  "name": "IAnimatorComponent::GetLayerCount",
+  "description": "准备控制器并获取可访问的层数。",
+  "order": 33,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::GetLayerCount",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 48,
+          "condition": "",
+          "declaration": "virtual std::uint32_t GetLayerCount() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint32_t",
+              "description": "返回含基础层的数量。只有默认片段且初始化成功时为 1。首次查询或资源换代可能重建实例状态。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "宿主线程调用。可能惰性加载骨架和控制器，资源回调中不可重入。",
+      "lifetime": "返回值是独立副本，不随组件之后的修改而更新。",
+      "usage": "返回含基础层的数量。只有默认片段且初始化成功时为 1。首次查询或资源换代可能重建实例状态。\n返回 0 表示无法准备，请先检查场景、骨架绑定和控制器资源，再查 GetLastError。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadLayerCount(const IAnimatorComponent& animator) {\n    return animator.GetLayerCount();\n}"
+    }
+  }
+}

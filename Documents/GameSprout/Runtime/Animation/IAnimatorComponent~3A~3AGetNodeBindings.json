@@ -1,0 +1,35 @@
+{
+  "id": "runtime-e019935ea0a63efb9fde",
+  "name": "IAnimatorComponent::GetNodeBindings",
+  "description": "遍历完整骨骼路径到运行实例 ID 的当前映射。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::GetNodeBindings",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 27,
+          "condition": "",
+          "declaration": "virtual const std::vector<AnimationNodeBinding>& GetNodeBindings() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const std::vector<AnimationNodeBinding>&",
+              "description": "返回按设置顺序存储的绑定数组的常量引用，读取不验证场景。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "仅在所属 Runtime 宿主线程使用。禁止递归推进 Update 或从资源提供者回调重入。",
+      "lifetime": "数组属于组件。替换绑定后迭代器可能失效，删除对象也会改动条目。跨回调只保存所需值并复核标识。",
+      "usage": "返回按设置顺序存储的绑定数组的常量引用，读取不验证场景。\n数组可为空，已删节点的 ID 可能为 0。访问前使用 ResolveBone 重新确认。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\ndecltype(auto) ReadNodeBindings(const IAnimatorComponent& animator) {\n    return animator.GetNodeBindings();\n}"
+    }
+  }
+}

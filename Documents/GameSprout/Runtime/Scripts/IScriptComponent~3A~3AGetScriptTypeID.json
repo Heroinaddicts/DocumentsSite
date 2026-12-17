@@ -1,0 +1,35 @@
+{
+  "id": "runtime-413cb4c15f9e90ec7fda",
+  "name": "IScriptComponent::GetScriptTypeID",
+  "description": "查出挂载用于匹配脚本注册表的类型 ID，适合跨热重载重新匹配声明。",
+  "order": 60,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IScriptComponent::GetScriptTypeID",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 173,
+          "condition": "",
+          "declaration": "virtual const std::string& GetScriptTypeID() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const std::string&",
+              "description": "返回挂载记录中的类型标识字符串引用，不是用户界面的显示名。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程调用，避免与场景销毁或脚本热重载并发。",
+      "lifetime": "字符串由脚本组件持有，跨移除、重载或场景切换请复制。",
+      "usage": "返回挂载记录中的类型标识字符串引用，不是用户界面的显示名。\n即使当前类型不可用仍可保有 ID，另用 IsScriptTypeAvailable 确认。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n\nusing namespace GameSproutRuntime;\n\ndecltype(auto) ReadScriptTypeID(const IScriptComponent& binding) {\n    return binding.GetScriptTypeID();\n}"
+    }
+  }
+}

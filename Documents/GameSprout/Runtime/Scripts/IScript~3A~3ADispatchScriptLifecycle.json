@@ -1,0 +1,75 @@
+{
+  "id": "runtime-0a644c173fc878dbe328",
+  "name": "IScript::DispatchScriptLifecycle",
+  "description": "在脚本生命周期保护范围内包裹一次实际回调。覆盖此钩子可在调用前后维护脚本局部状态。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "GameSproutRuntime::IScript::DispatchScriptLifecycle",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 129,
+          "condition": "",
+          "declaration": "virtual void DispatchScriptLifecycle(IGameSproutRuntime*, ScriptLifecyclePhase, const std::function<void()>& invoke);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "IGameSproutRuntime *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "借用当前脚本所属运行时。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "ScriptLifecyclePhase",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入当前阶段。External 包含 Runtime 派发的界面和物理回调。",
+              "constraints": []
+            },
+            {
+              "name": "invoke",
+              "type": "const std::function<void ()> &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入本次调用体，必须在返回前同步执行一次。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入本次调用体，必须在返回前同步执行一次。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。默认实现直接调用 invoke()。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "Runtime 所属线程同步执行，禁止递归推进帧。",
+      "lifetime": "不保存 invoke 与传入的 Runtime 指针。OnRelease 可能发生在初始化未完成时。",
+      "usage": "只在同步栈内调用 invoke 一次。若维护临时状态，用作用域对象在正常返回和异常展开时恢复。\n回调抛异常时先清理本次局部工作再重新抛出，交由外层分发逻辑处理。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptModule.h\"\n#include <functional>\n\nusing namespace GameSproutRuntime;\n\nclass CountCalls : public ScriptBehaviour {\n    unsigned calls = 0;\n    void DispatchScriptLifecycle(IGameSproutRuntime*, ScriptLifecyclePhase phase,\n                                 const std::function<void()>& invoke) override {\n        if (phase == ScriptLifecyclePhase::External) ++calls;\n        invoke();\n    }\n};\nGAMESPROUT_SCRIPT(CountCalls)"
+    }
+  }
+}

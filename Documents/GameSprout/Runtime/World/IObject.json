@@ -1,0 +1,29 @@
+{
+  "id": "runtime-a6fa0cc4ad3ff4a3bc73",
+  "name": "IObject",
+  "description": "Runtime 对象接口基类，对象销毁遵守所属场景或服务的生命周期。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::IObject",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 56,
+          "condition": "",
+          "declaration": "class IObject {\npublic:\n    virtual ~IObject();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "具体对象的创建者决定销毁时机，场景和组件指针均为借用。",
+      "usage": "组件在构造时绑定对象。派生类须给出组件类型和稳定的类型名。项目脚本使用 ScriptBehaviour，由脚本工厂建立对象关系。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nstruct Probe : IComponent {\n    explicit Probe(IGameObject* owner) : IComponent(owner) {}\n    const std::type_info& GetComponentType() const override { return typeid(Probe); }\n    const char* GetTypeName() const override { return \"Probe\"; }\n};"
+    }
+  }
+}

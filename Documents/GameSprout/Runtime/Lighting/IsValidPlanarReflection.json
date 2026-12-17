@@ -1,0 +1,47 @@
+{
+  "id": "runtime-7d438c6ab7f166c04dcc",
+  "name": "IsValidPlanarReflection",
+  "description": "检查水平平面反射的捕获尺度和接收范围。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::IsValidPlanarReflection",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 56,
+          "condition": "",
+          "declaration": "inline bool IsValidPlanarReflection(const PlanarReflectionSettings& settings);",
+          "parameters": [
+            {
+              "name": "settings",
+              "type": "const PlanarReflectionSettings &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入世界 Y 高度与最大距离，单位米。分辨率倍率 [0.125,1]，目标最长边 128 至 4096 像素，混合强度 [0,1]。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "满足全部限制返回 true，否则返回 false。只检查传入值，不修改数据。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值运算，输入在读取期间无并发写入即可跨线程使用。",
+      "lifetime": "仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "usage": "满足全部限制返回 true，否则返回 false。只检查传入值，不修改数据。\n浮点值须有限且最大距离大于 0。边长不要求二次幂，关闭反射也要提供有效数值。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsValidPlanarReflection(const PlanarReflectionSettings& settings) {\n    return GameSproutRuntime::IsValidPlanarReflection(settings);\n}"
+    }
+  }
+}

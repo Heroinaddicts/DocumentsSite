@@ -1,0 +1,35 @@
+{
+  "id": "fw-59ebf6d887301257",
+  "name": "ReplicationSession::Reset",
+  "description": "解除世界与所有连接、投影和服务绑定。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::Reset",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 33,
+          "condition": "",
+          "declaration": "void Reset() noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "不返回结果，后续可重新 Begin。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "仅宿主在 Runtime 所属线程的模拟外安全点调用，依次处理完整帧。",
+      "lifetime": "每个世界持有一个会话，释放场景和游戏模块前 Reset。传输缓冲由宿主持有，返回后不保留输入跨度。",
+      "usage": "同步派发内部调用时将清理推迟到派发退出。必须等清理完成后再销毁 Runtime、场景或脚本模块。空会话可以重复调用。",
+      "example": "session.Reset();"
+    }
+  }
+}

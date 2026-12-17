@@ -1,0 +1,48 @@
+{
+  "id": "runtime-758f904c09b1e504edeb",
+  "name": "EnvironmentEvent",
+  "description": "由运行时交付的具名环境事件。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::EnvironmentEvent",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 115,
+          "condition": "",
+          "declaration": "struct EnvironmentEvent {\n    std::string Type;\n    std::uint64_t Sequence=0;\n    std::vector<EnvironmentOverride> Payload;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Type",
+          "type": "std::string",
+          "value": "",
+          "description": "用于匹配事件描述和订阅的名称。"
+        },
+        {
+          "name": "Sequence",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "Runtime 分配的事件序号。"
+        },
+        {
+          "name": "Payload",
+          "type": "std::vector<EnvironmentOverride>",
+          "value": "",
+          "description": "按参数身份传递的事件载荷。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IEnvironmentRuntime::EmitEnvironmentEvent 使用。发出场景环境事件，内置 GameSprout.Lightning 会立即创建可叠加闪电并排队通知。\n入队时复制事件数据并记录场景 ID，派发前场景销毁会跳过通知。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseEmitEnvironmentEvent(\n        IEnvironmentRuntime& environment,\n        IScene& scene,\n        const EnvironmentEvent& environmentEvent) {\n    return environment.EmitEnvironmentEvent(scene, environmentEvent);\n}"
+    }
+  }
+}

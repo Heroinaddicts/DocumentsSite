@@ -1,0 +1,48 @@
+{
+  "id": "runtime-196b0dd4027d326af700",
+  "name": "AnimationNotificationType",
+  "description": "区分片段事件和状态机生命周期通知。",
+  "order": 68,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::AnimationNotificationType",
+      "header": "RuntimeAnimationData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationData.h",
+      "signatures": [
+        {
+          "line": 36,
+          "condition": "",
+          "declaration": "enum class AnimationNotificationType : std::uint8_t {\n    ClipEvent,\n    StateEnter,\n    StateExit\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "ClipEvent",
+          "type": "",
+          "value": "0",
+          "description": "播放跨过片段内的事件标记。"
+        },
+        {
+          "name": "StateEnter",
+          "type": "",
+          "value": "1",
+          "description": "动画状态机进入状态。"
+        },
+        {
+          "name": "StateExit",
+          "type": "",
+          "value": "2",
+          "description": "动画状态机离开状态。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 StateEnter 枚举值的精确相等。动画状态机进入状态。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationData.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsStateEnter(AnimationNotificationType value) {\n    return value == AnimationNotificationType::StateEnter;\n}"
+    }
+  }
+}

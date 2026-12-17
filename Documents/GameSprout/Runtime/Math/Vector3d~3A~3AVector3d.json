@@ -1,0 +1,89 @@
+{
+  "id": "runtime-6f067778375a28ca5114",
+  "name": "Vector3d::Vector3d",
+  "description": "初始化双精度三维零位移，适合作为累计世界位移的起点。\n从双精度分量建立局部平移或世界位移，无需经过单精度中间值。\n将已有的单精度三维向量提升为双精度，便于与世界点做位移运算。",
+  "order": 72,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::Vector3d::Vector3d",
+      "header": "Math/WorldMath.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/WorldMath.h",
+      "signatures": [
+        {
+          "line": 14,
+          "condition": "",
+          "declaration": "constexpr Vector3d() = default;",
+          "parameters": [],
+          "returns": []
+        },
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "constexpr Vector3d(double x, double y, double z);",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "double",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "m",
+              "description": "x 输入 X 分量，场景位移以米计。",
+              "constraints": []
+            },
+            {
+              "name": "y",
+              "type": "double",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "y 输入 Y 分量，使用与 X 相同的坐标基和单位。",
+              "constraints": []
+            },
+            {
+              "name": "z",
+              "type": "double",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "z 输入 Z 分量，使用与 X 相同的坐标基和单位。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        },
+        {
+          "line": 16,
+          "condition": "",
+          "declaration": "constexpr Vector3d(Vector3 value);",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "Vector3",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "value 输入已有的 Vector3 分量，坐标系和单位保持不变。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可在任意线程构造独立对象，构造完成后再向其他线程发布。",
+      "lifetime": "分量存储在新对象内，构造完成后无需保留输入。",
+      "usage": "以双精度世界点做差得到位移。远离世界原点时，先减去相机位置再转换到浮点渲染空间。\n重载 1　新 Vector3d 的 X、Y、Z 均为 0.0。\n重载 2　将三个 double 直接存入 Vector3d，保留输入精度。\n重载 3　按 XYZ 分量逐个扩展为 double，得到独立的 Vector3d。\n重载 1　初始化无失败分支。零位移缺少可归一化的方向。\n重载 2　按输入原值保存，不检查非有限分量，不执行单位换算。\n重载 3　不校验非有限分量。提升精度无法恢复源 float 已舍入掉的位移。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/WorldMath.h\"\n\nusing namespace GameSproutRuntime;\n\nVector3d CameraOffset(WorldPoint point) {\n    const WorldPoint eye{100000.0, 1.7, 0.0};\n    return point - eye;\n}"
+    }
+  }
+}

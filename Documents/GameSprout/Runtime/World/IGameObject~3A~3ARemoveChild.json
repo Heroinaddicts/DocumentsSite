@@ -1,0 +1,64 @@
+{
+  "id": "runtime-bb8d1fc81f42c2d4bbc1",
+  "name": "IGameObject::RemoveChild",
+  "description": "解除与指定直接子节点的挂接。",
+  "order": 39,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameObject::RemoveChild",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 197,
+          "condition": "",
+          "declaration": "virtual bool RemoveChild(IGameObject* child, bool keepWorldTransform = true) = 0;",
+          "parameters": [
+            {
+              "name": "child",
+              "type": "IGameObject *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "当前节点的直接子级，不能传后代或空指针。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "当前节点的直接子级，不能传后代或空指针。"
+                }
+              ]
+            },
+            {
+              "name": "keepWorldTransform",
+              "type": "bool",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "true",
+              "nullable": null,
+              "unit": "",
+              "description": "true 保持世界变换，false 保持原局部值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示接受解除，脱离节点进入帧尾回收集合。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属宿主线程，遍历或回调中的结构变更可延迟提交。",
+      "lifetime": "裸指针无法阻止回收。若要跨帧保留子树，在解除挂接提交后、帧尾前重新挂接或用 HoldDetachedObject 显式保留根。",
+      "usage": "true 表示接受解除，脱离节点进入帧尾回收集合。\n目标并非直接孩子或无法保持所需变换时失败。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseRemoveChild(IGameObject& node, IGameObject* child) {\n    return node.RemoveChild(child);\n}"
+    }
+  }
+}

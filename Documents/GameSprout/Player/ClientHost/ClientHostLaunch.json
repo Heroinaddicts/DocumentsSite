@@ -1,0 +1,73 @@
+{
+  "id": "player-3c728aa27e97efaa0dcc",
+  "name": "ClientHostLaunch",
+  "description": "一次本机客户端启动的连接参数。字符串视图仅在 Start 内有效，后续需要的字段由项目复制。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutHost::ClientHostLaunch",
+      "header": "GameSproutHost/ClientHostApi.h",
+      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ClientHostApi.h",
+      "signatures": [
+        {
+          "line": 50,
+          "condition": "",
+          "declaration": "struct ClientHostLaunch {\n    std::string_view Host;\n    std::uint16_t Port = 0;\n    std::string_view Transport;\n    std::string_view InstanceID;\n    std::uint32_t ClientIndex = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Host",
+          "type": "std::string_view",
+          "value": "",
+          "description": "数字 IPv4。项目自定义客户端仅接收 127.0.0.1，远程地址由 Framework 复制路径处理。"
+        },
+        {
+          "name": "Port",
+          "type": "std::uint16_t",
+          "value": "0",
+          "description": "已分配的非零游戏端口，采用主机字节序。传给套接字地址前按平台要求转换字节序。"
+        },
+        {
+          "name": "Transport",
+          "type": "std::string_view",
+          "value": "",
+          "description": "项目要使用的游戏协议，值为 udp 或 tcp。项目不支持该协议时应报告 Failed。"
+        },
+        {
+          "name": "InstanceID",
+          "type": "std::string_view",
+          "value": "",
+          "description": "本次目标实例标识，1 至 96 个 ASCII 字母、数字、下划线、点或连字符。项目应核对入场确认对应的实例。"
+        },
+        {
+          "name": "ClientIndex",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "同一次本地启动中的客户端编号，从 1 开始，仅用于区分进程，不能作为账号身份。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "自定义客户端传入非 127.0.0.1 地址",
+          "effect": "Player 拒绝启动，远程游戏连接要求 Framework 复制。"
+        },
+        {
+          "when": "Host、Transport、InstanceID 缺失或无效，Port、ClientIndex 为 0",
+          "effect": "Player 拒绝启动，不调用项目 Start。"
+        },
+        {
+          "when": "项目不支持指定的传输协议",
+          "effect": "项目应在 Start 中报告 Failed，说明原因。"
+        }
+      ],
+      "threading": "宿主在 Runtime 所属线程串行调用，避开 Runtime 内部回调。项目应及时返回，不能让异常越过动态库边界。",
+      "lifetime": "启动数据由宿主持有，只在 Start 调用期间有效。需要跨帧使用时复制字符串内容，单独复制视图不会延长有效期。",
+      "usage": "项目在 Start 内读取端点并复制需要保留的内容。Port 使用主机字节序。ClientIndex 区分同一次启动的进程，入场还需核实目标 InstanceID。",
+      "example": "#include <GameSproutHost/ClientHostApi.h>\n#include <string>\n\n// 在 Start 内按长度复制全部视图，返回的值可放入项目状态。\nstruct Destination {\n    std::string address, transport, instance;\n    std::uint16_t port;\n    std::uint32_t index;\n};\nDestination CopyDestination(const GameSproutHost::ClientHostLaunch& launch) {\n    return {std::string(launch.Host), std::string(launch.Transport),\n            std::string(launch.InstanceID), launch.Port, launch.ClientIndex};\n}"
+    }
+  }
+}

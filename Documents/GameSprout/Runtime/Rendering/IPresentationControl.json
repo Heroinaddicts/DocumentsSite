@@ -1,0 +1,29 @@
+{
+  "id": "runtime-5862a8dd2b1a6b53cb2a",
+  "name": "IPresentationControl",
+  "description": "从 IRuntimeViewport 通过 dynamic_cast 借用的可选窗口呈现控制接口。仅在视口存活且空闲时从窗口线程使用。遇到空指针或不支持的模式，由宿主决定回退策略。",
+  "order": 33,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::IPresentationControl",
+      "header": "RuntimeRenderApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeRenderApi.h",
+      "signatures": [
+        {
+          "line": 25,
+          "condition": "",
+          "declaration": "class IPresentationControl {\npublic:\n    virtual ~IPresentationControl() = default;\n    virtual bool SupportsPresentationMode(PresentationMode mode) const = 0;\n    virtual PresentationMode GetPresentationMode() const = 0;\n    virtual bool SetPresentationMode(PresentationMode mode, std::string& error) = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "视口由创建者释放，必须先于 Runtime 和资源服务销毁。从视口取得的扩展接口不可单独释放。",
+      "usage": "读取窗口交换链已确认的呈现模式，便于在请求切换后验证当前窗口实际采用的策略。\n返回枚举值副本，视口或表面重建、模式切换后须重查。不可跨视口复用控制指针。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeRenderApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadPresentationMode(const IPresentationControl& presentationControl) {\n    return presentationControl.GetPresentationMode();\n}"
+    }
+  }
+}

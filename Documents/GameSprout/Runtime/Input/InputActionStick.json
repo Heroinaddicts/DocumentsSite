@@ -1,0 +1,42 @@
+{
+  "id": "runtime-6118721d8bd65564c6fb",
+  "name": "InputActionStick",
+  "description": "将一对手柄轴作为二维输入。",
+  "order": 24,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::InputActionStick",
+      "header": "RuntimeInputActions.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputActions.h",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "enum class InputActionStick : std::uint8_t {\n    Left,\n    Right\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Left",
+          "type": "",
+          "value": "0",
+          "description": "左摇杆的 XY 组合。"
+        },
+        {
+          "name": "Right",
+          "type": "",
+          "value": "1",
+          "description": "右摇杆的 XY 组合。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Right 枚举值的精确相等。右摇杆的 XY 组合。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputActions.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsRight(InputActionStick value) {\n    return value == InputActionStick::Right;\n}"
+    }
+  }
+}

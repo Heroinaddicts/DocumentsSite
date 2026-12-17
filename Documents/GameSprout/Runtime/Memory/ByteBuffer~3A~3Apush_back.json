@@ -1,0 +1,53 @@
+{
+  "id": "runtime-192e58a8d41ab7325f92",
+  "name": "ByteBuffer::push_back",
+  "description": "在当前有效前缀末尾追加一个字节，容量用尽时先扩容。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ByteBuffer::push_back",
+      "header": "Memory/ByteBuffer.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Memory/ByteBuffer.h",
+      "signatures": [
+        {
+          "line": 98,
+          "condition": "",
+          "declaration": "void push_back(value_type value);",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "value_type",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "value 输入要复制的 uint8_t 值，范围为 0 到 255。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "value 输入要复制的 uint8_t 值，范围为 0 到 255。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。将值写到原大小对应的下标并将 size() 增加 1，旧前缀不变。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "无内置锁。可在任意线程独占修改，需同步其他对同一缓冲区及借出存储的访问。",
+      "lifetime": "参数按值复制。扩容时旧指针和引用失效，未扩容时原字节地址不变，原尾后位置不再是范围终点。",
+      "usage": "先预留足够容量，再设置有效长度。写入前检查下标处于有效前缀内。\n已达 max_size() 时抛 std::length_error，扩容失败会传播 std::bad_alloc。失败时不追加。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Memory/ByteBuffer.h\"\n\nusing namespace GameSproutRuntime;\n\nByteBuffer Message() {\n    ByteBuffer data;\n    if (data.capacity() < 16) data.reserve(16);\n    data.resize(4);\n    for (auto& b : data) b = 0;\n    data[0] = 1;\n    data.push_back(0xff);\n    return data;\n}"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "runtime-1f213b9d317d3083f520",
+  "name": "IRuntimeResourceProvider::LoadIndirectLighting",
+  "description": "装入烘焙间接光探针网格，供体积光照采样。",
+  "order": 48,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRuntimeResourceProvider::LoadIndirectLighting",
+      "header": "RuntimeResourceApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeResourceApi.h",
+      "signatures": [
+        {
+          "line": 220,
+          "condition": "",
+          "declaration": "virtual bool LoadIndirectLighting(const ResourceReference&,IndirectLightingRenderData& data,std::string& error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const ResourceReference &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，烘焙辐照度资源的 Guid 与 LocalID 组成的已发布资源引用。",
+              "constraints": []
+            },
+            {
+              "name": "data",
+              "type": "IndirectLightingRenderData &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出，成功后得到解码后的辐照度网格及探针系数。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出，失败时写入诊断文本，按布尔返回值判断是否可使用数据。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true 并填充 IndirectLightingRenderData。失败返回 false，调用方应丢弃输出。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在资源提供器所属线程同步调用。编辑器实现使用主线程，不能将服务指针交给工作线程查询。",
+      "lifetime": "资源引用仅在调用期间借用，输出数据由调用方持有。关联资源仍以身份引用，需要时另行加载。",
+      "usage": "成功返回 true 并填充 IndirectLightingRenderData。失败返回 false，调用方应丢弃输出。\n资源缺失或类型不符会失败。核对产物是否以 RawBytes 编码、带有 GSIRR001 标识，并检查辐照度网格解码错误。提供器未实现该能力时默认返回失败。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeResourceApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseLoadIndirectLighting(\n        IRuntimeResourceProvider& provider,\n        const ResourceReference& resource,\n        IndirectLightingRenderData& data,\n        std::string& error) {\n    return provider.LoadIndirectLighting(resource, data, error);\n}"
+    }
+  }
+}

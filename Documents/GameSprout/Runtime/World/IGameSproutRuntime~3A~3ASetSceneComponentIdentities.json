@@ -1,0 +1,80 @@
+{
+  "id": "runtime-93bf586c1520bc67be78",
+  "name": "IGameSproutRuntime::SetSceneComponentIdentities",
+  "description": "用完整快照原子替换一个场景的组件身份表，清除快照中未列出的旧绑定。",
+  "order": 100,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::SetSceneComponentIdentities",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 669,
+          "condition": "",
+          "declaration": "virtual bool SetSceneComponentIdentities(IScene*, const std::vector<SceneComponentIdentity>&, std::string& error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "IScene *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "输入本 Runtime 中仍存活的目标场景。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const std::vector<SceneComponentIdentity> &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入存活组件与非零 FileID 的完整列表，同场景内不得与对象或其他组件重号。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入存活组件与非零 FileID 的完整列表，同场景内不得与对象或其他组件重号。"
+                }
+              ]
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出错误说明，失败时读取。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，按实际组件实例建立双向索引并刷新脚本引用，空列表清空该场景组件映射。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "场景无效、组件待移除或不属于场景、ID 冲突、存活组件改号或回调内调用",
+          "effect": "返回 false，不替换原映射。"
+        }
+      ],
+      "threading": "宿主线程在更新、遍历及回调之外调用，允许在装配期间建立映射。",
+      "lifetime": "只保留规范化的组件身份，原生脚本指针会归到作者组件，输入数组无需保留。",
+      "usage": "成功返回 true，按实际组件实例建立双向索引并刷新脚本引用，空列表清空该场景组件映射。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n#include <vector>\n\nusing namespace GameSproutRuntime;\n\nbool TrySetSceneComponentIdentities(\n        IGameSproutRuntime& runtime,\n        IScene* scene,\n        const std::vector<SceneComponentIdentity>& values,\n        std::string& error) {\n    return runtime.SetSceneComponentIdentities(scene, values, error);\n}"
+    }
+  }
+}

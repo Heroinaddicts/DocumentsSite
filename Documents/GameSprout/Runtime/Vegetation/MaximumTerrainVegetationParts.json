@@ -1,0 +1,29 @@
+{
+  "id": "runtime-d43f8e6f23bb9b1bc4ff",
+  "name": "MaximumTerrainVegetationParts",
+  "description": "一个植被原型可包含的静态绘制部件上限。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "GameSproutRuntime::MaximumTerrainVegetationParts",
+      "header": "RuntimeTerrainVegetationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeTerrainVegetationApi.h",
+      "signatures": [
+        {
+          "line": 7,
+          "condition": "",
+          "declaration": "inline constexpr std::size_t MaximumTerrainVegetationParts = 256;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期常量，读取不需要 Runtime 会话。",
+      "lifetime": "常量随相应定义所在程序或库生效。",
+      "usage": "这里只做容量预检。真正提交前还应使用 ValidateTerrainVegetationData 校验来源、范围和变换。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeTerrainVegetationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool WithinBudget(const TerrainVegetationData& batch) {\n    if (batch.Instances.size() > MaximumTerrainVegetationInstances ||\n        batch.Parts.size() > MaximumTerrainVegetationParts) return false;\n    for (const auto& part : batch.Parts)\n        if (part.Materials.size() > MaximumTerrainVegetationMaterials) return false;\n    return true;\n}"
+    }
+  }
+}

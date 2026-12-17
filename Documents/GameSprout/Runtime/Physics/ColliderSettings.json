@@ -1,0 +1,60 @@
+{
+  "id": "runtime-2ad6fb78a19e24e5cd5a",
+  "name": "ColliderSettings",
+  "description": "碰撞形状共有的启用状态、局部偏移与物理材质。",
+  "order": 87,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::ColliderSettings",
+      "header": "RuntimePhysicsData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
+      "signatures": [
+        {
+          "line": 40,
+          "condition": "",
+          "declaration": "struct ColliderSettings {\n    bool Enabled = true;\n    bool IsTrigger = false;\n    Vector3 Center;\n    Quaternion Rotation;\n    ResourceReference Material;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Enabled",
+          "type": "bool",
+          "value": "true",
+          "description": "该碰撞体是否参与物理世界。"
+        },
+        {
+          "name": "IsTrigger",
+          "type": "bool",
+          "value": "false",
+          "description": "为真时报告区域交叠，不产生普通接触响应。"
+        },
+        {
+          "name": "Center",
+          "type": "Vector3",
+          "value": "",
+          "description": "碰撞几何中心相对对象的局部偏移。"
+        },
+        {
+          "name": "Rotation",
+          "type": "Quaternion",
+          "value": "",
+          "description": "相对宿主对象的局部旋转。"
+        },
+        {
+          "name": "Material",
+          "type": "ResourceReference",
+          "value": "",
+          "description": "物理表面资源引用，留空使用运行时默认材质。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IColliderComponent::GetColliderSettings 使用。读取所有碰撞器共用的启用、触发、局部中心与旋转、物理材质设置。\n引用指向组件内部配置，写入设置会改变所见内容，组件释放后失效。编辑时先按值复制，再调用 SetColliderSettings。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsData.h\"\n\nusing namespace GameSproutRuntime;\n\ndecltype(auto) ReadColliderSettings(const IColliderComponent& shape) {\n    return shape.GetColliderSettings();\n}"
+    }
+  }
+}

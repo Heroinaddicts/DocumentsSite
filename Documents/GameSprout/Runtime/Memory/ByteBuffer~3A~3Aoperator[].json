@@ -1,0 +1,84 @@
+{
+  "id": "runtime-cce9fa0e883291db4e55",
+  "name": "ByteBuffer::operator[]",
+  "description": "直接引用已有字节，允许原地修改单个值。\n对常量缓冲区按偏移读取现有字节，保留只读引用语义。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ByteBuffer::operator[]",
+      "header": "Memory/ByteBuffer.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Memory/ByteBuffer.h",
+      "signatures": [
+        {
+          "line": 72,
+          "condition": "",
+          "declaration": "value_type& operator[](size_type index) noexcept;",
+          "parameters": [
+            {
+              "name": "index",
+              "type": "size_type",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "index 输入从零开始的字节偏移，必须严格小于 size()。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "index 输入从零开始的字节偏移，必须严格小于 size()。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "value_type&",
+              "description": "返回 _Data[index] 的 uint8_t&。通过该引用赋值只改该字节，不会扩容或改变大小。"
+            }
+          ]
+        },
+        {
+          "line": 73,
+          "condition": "",
+          "declaration": "const value_type& operator[](size_type index) const noexcept;",
+          "parameters": [
+            {
+              "name": "index",
+              "type": "size_type",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "index 输入从零开始的字节偏移，必须严格小于 size()。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "index 输入从零开始的字节偏移，必须严格小于 size()。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "const value_type&",
+              "description": "返回 _Data[index] 的 const uint8_t&，不会构造字节副本。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "重载 1　任意线程可用。写入字节时同步对同一字节的其他访问，并阻止并发改变缓冲区存储。\n重载 2　可在任意线程借用只读数据。读取期间不能并发改写所读字节、释放或重分配存储。",
+      "lifetime": "借用内部字节，重新分配、释放或该索引被移出有效范围后不可继续使用。移动和交换时存储跟随新属主。",
+      "usage": "复制连续字节序列，非空时覆写副本首字节。扩容、交换或释放后重新获取迭代器与地址。\n重载 1　noexcept，无边界检查。不能以 capacity() 作为有效长度，访问底层数组之外会产生未定义行为。\n重载 2　noexcept，无边界检查。空缓冲区没有合法索引，访问底层数组之外会产生未定义行为。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Memory/ByteBuffer.h\"\n#include <vector>\n#include <cstddef>\n\nusing namespace GameSproutRuntime;\n\nByteBuffer CopyBytes(const std::vector<ByteBuffer::value_type>& input) {\n    ByteBuffer copy;\n    copy.assign(input.begin(), input.end());\n    ByteBuffer::size_type size = copy.size();\n    if (size && !copy.empty()) {\n        ByteBuffer::iterator first = copy.begin();\n        ByteBuffer::const_iterator limit = copy.end();\n        if (first != limit && copy.data() == first) copy[0] = 0;\n    }\n    return copy;\n}"
+    }
+  }
+}

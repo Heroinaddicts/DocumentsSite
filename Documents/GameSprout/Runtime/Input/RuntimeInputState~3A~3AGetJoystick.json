@@ -1,0 +1,58 @@
+{
+  "id": "runtime-ca61e62b98557eda80d6",
+  "name": "RuntimeInputState::GetJoystick",
+  "description": "按原始摇杆设备身份获取该设备的轴、按钮和方向帽列表，保留厂商定义的排列。",
+  "order": 95,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::RuntimeInputState::GetJoystick",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 192,
+          "condition": "",
+          "declaration": "const InputJoystickState* GetJoystick(InputDeviceId id) const;",
+          "parameters": [
+            {
+              "name": "id",
+              "type": "InputDeviceId",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入原始摇杆在当前会话中的非零 ID，按设备族精确匹配。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入原始摇杆在当前会话中的非零 ID，按设备族精确匹配。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "const InputJoystickState*",
+              "description": "找到时返回 InputJoystickState 只读指针。各列表长度取决于该设备上报的数量。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "列表中无对应 ID ",
+          "effect": "返回 nullptr，0 不表示任一设备。读取元素前还要检查各自索引。"
+        }
+      ],
+      "threading": "借用 Runtime 输入时在宿主线程读取。对自行复制的快照可做只读查询，不得与同一份数据的修改并发。",
+      "lifetime": "返回指针指向快照中的设备数组元素，调用者不能释放。输入事件、设备增删或下一次宿主帧操作后应凭 ID 重新查询。",
+      "usage": "找到时返回 InputJoystickState 只读指针。各列表长度取决于该设备上报的数量。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadJoystick(const RuntimeInputState& runtimeInputState, InputDeviceId id) {\n    return runtimeInputState.GetJoystick(id);\n}"
+    }
+  }
+}

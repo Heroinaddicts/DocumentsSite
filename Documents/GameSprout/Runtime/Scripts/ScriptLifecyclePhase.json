@@ -1,0 +1,78 @@
+{
+  "id": "runtime-bdd1f4f82933a975dfbd",
+  "name": "ScriptLifecyclePhase",
+  "description": "Runtime 传给脚本分发钩子 DispatchScriptLifecycle 的本次回调阶段。钩子须在当前线程同步调用一次 invoke，不能保存回调。异常时清理本地状态后重新抛出。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::ScriptLifecyclePhase",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 110,
+          "condition": "",
+          "declaration": "enum class ScriptLifecyclePhase : std::uint8_t {\n    OnCreate,\n    OnInitialized,\n    EarlyUpdate,\n    Update,\n    FixedUpdate,\n    LateUpdate,\n    External,\n    OnRelease\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "OnCreate",
+          "type": "",
+          "value": "0",
+          "description": "原生实例构造、作者字段和引用恢复、激活条件满足后首次执行创建逻辑。同批脚本此时可能还未初始化。"
+        },
+        {
+          "name": "OnInitialized",
+          "type": "",
+          "value": "1",
+          "description": "同批创建回调及相关结构变更提交后执行初始化，适合查询其他已创建的组件。"
+        },
+        {
+          "name": "EarlyUpdate",
+          "type": "",
+          "value": "2",
+          "description": "完整宿主帧开始时的可变步回调，在本帧的固定步之前执行，时间单位为秒。"
+        },
+        {
+          "name": "Update",
+          "type": "",
+          "value": "4",
+          "description": "可变步更新，在本帧固定步之后、动画求值之前执行，时间单位为秒。"
+        },
+        {
+          "name": "FixedUpdate",
+          "type": "",
+          "value": "3",
+          "description": "固定步脚本回调，每个固定步在对应物理步之前执行。一个宿主帧可有零到多个固定步，时间单位为秒。"
+        },
+        {
+          "name": "LateUpdate",
+          "type": "",
+          "value": "5",
+          "description": "动画求值后的可变步回调，可读取本帧已经更新的姿态，时间单位为秒。"
+        },
+        {
+          "name": "External",
+          "type": "",
+          "value": "6",
+          "description": "Runtime 为脚本派发的外部回调，包括界面点击、物理订阅、InvokeScript 同步调用和 PostScript 的实际交付。入队和直接调用普通成员函数都不会自动进入此阶段。"
+        },
+        {
+          "name": "OnRelease",
+          "type": "",
+          "value": "7",
+          "description": "脚本停止时执行清理，可能发生在初始化完成之前。带激活条件且从未进入 OnCreate 的等待实例停止时只清理订阅并析构。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "只在同步栈内调用 invoke 一次。若维护临时状态，用作用域对象在正常返回和异常展开时恢复。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptModule.h\"\n#include <functional>\n\nusing namespace GameSproutRuntime;\n\nclass CountCalls : public ScriptBehaviour {\n    unsigned calls = 0;\n    void DispatchScriptLifecycle(IGameSproutRuntime*, ScriptLifecyclePhase phase,\n                                 const std::function<void()>& invoke) override {\n        if (phase == ScriptLifecyclePhase::External) ++calls;\n        invoke();\n    }\n};\nGAMESPROUT_SCRIPT(CountCalls)"
+    }
+  }
+}

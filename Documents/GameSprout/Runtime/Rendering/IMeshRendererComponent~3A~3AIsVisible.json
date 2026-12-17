@@ -1,0 +1,35 @@
+{
+  "id": "runtime-e3a0ea7c0ae970789830",
+  "name": "IMeshRendererComponent::IsVisible",
+  "description": "查询网格渲染组件本身的可见开关。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IMeshRendererComponent::IsVisible",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 433,
+          "condition": "",
+          "declaration": "virtual bool IsVisible() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "返回保存的可见布尔值，不执行视锥测试。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程访问组件，与场景更新串行。",
+      "lifetime": "组件由节点拥有，返回值为独立副本，组件移除后不可继续调用。",
+      "usage": "返回保存的可见布尔值，不执行视锥测试。\n层级活动状态、层掩码、投射模式与资源可用性仍会影响实际绘制。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsVisible(const IMeshRendererComponent& meshRenderer) {\n    return meshRenderer.IsVisible();\n}"
+    }
+  }
+}

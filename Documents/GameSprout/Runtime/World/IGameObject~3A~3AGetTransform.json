@@ -1,0 +1,35 @@
+{
+  "id": "runtime-19ff93d9425b886a7b3b",
+  "name": "IGameObject::GetTransform",
+  "description": "取得每个节点唯一的固有变换。",
+  "order": 44,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameObject::GetTransform",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 206,
+          "condition": "",
+          "declaration": "virtual ITransformComponent* GetTransform() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "ITransformComponent*",
+              "description": "返回本对象的 Transform，场景根保持单位变换。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "Runtime 保有对象，返回的指针不延长寿命。结构变更后按身份重新查询。",
+      "usage": "新建节点自带变换。局部位置相对父级，用双精度向量表示。\n不允许移除固有变换，无须重复添加。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nIGameObject* AddMarker(IScene& scene) {\n    auto* marker = scene.CreateGameObject(\"Marker\");\n    if (marker) {\n        ITransformComponent* transform = marker->GetTransform();\n        transform->SetLocalPosition({0.0, 1.5, -2.0});\n    }\n    return marker;\n}"
+    }
+  }
+}

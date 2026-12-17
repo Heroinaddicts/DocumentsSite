@@ -1,0 +1,78 @@
+{
+  "id": "runtime-47dfe09586bedadb91f9",
+  "name": "TerrainVegetationData",
+  "description": "单个空间组的内联数据或外部植被块绑定。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::TerrainVegetationData",
+      "header": "RuntimeTerrainVegetationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeTerrainVegetationApi.h",
+      "signatures": [
+        {
+          "line": 30,
+          "condition": "",
+          "declaration": "struct TerrainVegetationData {\n    ResourceReference Source;\n    std::vector<TerrainVegetationPart> Parts;\n    std::vector<TerrainVegetationInstance> Instances;\n    ResourceReference Cell;\n    ResourceReference Prototype;\n    Vector3 BoundsMin{};\n    Vector3 BoundsMax{};\n    float StreamDistance = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Source",
+          "type": "ResourceReference",
+          "value": "",
+          "description": "用于追溯原始刷源的资源标识。"
+        },
+        {
+          "name": "Parts",
+          "type": "std::vector<TerrainVegetationPart>",
+          "value": "",
+          "description": "组内每株共用的绘制部件。"
+        },
+        {
+          "name": "Instances",
+          "type": "std::vector<TerrainVegetationInstance>",
+          "value": "",
+          "description": "各株稳定编号及相对放置矩阵。"
+        },
+        {
+          "name": "Cell",
+          "type": "ResourceReference",
+          "value": "",
+          "description": "外部植被实例块的资源引用。"
+        },
+        {
+          "name": "Prototype",
+          "type": "ResourceReference",
+          "value": "",
+          "description": "外部块解析得到的共享原型引用。"
+        },
+        {
+          "name": "BoundsMin",
+          "type": "Vector3",
+          "value": "{}",
+          "description": "外部块在宿主局部坐标中的包围盒下界。"
+        },
+        {
+          "name": "BoundsMax",
+          "type": "Vector3",
+          "value": "{}",
+          "description": "外部块在宿主局部坐标中的包围盒上界。"
+        },
+        {
+          "name": "StreamDistance",
+          "type": "float",
+          "value": "0",
+          "description": "加载外部块的世界空间距离，单位米，0 表示始终加载。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 ValidateTerrainVegetationData 使用。校验可写入场景组件的植被绑定，区分空组、内生批次和只引用外部块的形式。\n仅读取传入值，不保存引用，结果由调用方持有。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeTerrainVegetationApi.h\"\n#include \"RuntimeTerrainVegetationValidation.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseValidateTerrainVegetationData(const TerrainVegetationData& data, std::string& error) {\n    return GameSproutRuntime::ValidateTerrainVegetationData(data, error);\n}"
+    }
+  }
+}

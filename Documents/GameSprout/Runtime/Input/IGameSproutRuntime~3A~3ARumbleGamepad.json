@@ -1,0 +1,97 @@
+{
+  "id": "runtime-218317176d0cbd8b6ae4",
+  "name": "IGameSproutRuntime::RumbleGamepad",
+  "description": "向支持双频振动的手柄发送低频和高频马达强度。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::RumbleGamepad",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 872,
+          "condition": "",
+          "declaration": "bool RumbleGamepad(InputDeviceId id, float low, float high, std::uint32_t durationMs);",
+          "parameters": [
+            {
+              "name": "id",
+              "type": "InputDeviceId",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入当前已登记的手柄设备 ID。",
+              "constraints": []
+            },
+            {
+              "name": "low",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入低频马达强度，有限值限制到 [0,1]。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入低频马达强度，有限值限制到 [0,1]。"
+                }
+              ]
+            },
+            {
+              "name": "high",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入高频马达强度，有限值限制到 [0,1]。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入高频马达强度，有限值限制到 [0,1]。"
+                }
+              ]
+            },
+            {
+              "name": "durationMs",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "ms",
+              "description": "输入振动时长，单位毫秒。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "设备处理器接受归一化后的 Rumble 命令时返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "失焦、设备不存在、不支持对应振动、强度非有限、处理器未绑定或拒绝",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程同步请求设备处理，输入须启用且游戏获得焦点。",
+      "lifetime": "命令按值发送，不保留设备指针，设备移除后需重新取得有效 ID。",
+      "usage": "设备处理器接受归一化后的 Rumble 命令时返回 true。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool UseRumbleGamepad(\n        IGameSproutRuntime& runtime,\n        InputDeviceId id,\n        float low,\n        float high,\n        std::uint32_t durationMs) {\n    return runtime.RumbleGamepad(id, low, high, durationMs);\n}"
+    }
+  }
+}

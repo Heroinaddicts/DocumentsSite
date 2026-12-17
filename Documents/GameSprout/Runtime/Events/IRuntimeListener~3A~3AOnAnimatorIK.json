@@ -1,0 +1,52 @@
+{
+  "id": "runtime-31533062de3966bbbc11",
+  "name": "IRuntimeListener::OnAnimatorIK",
+  "description": "接收已评估动画片段发出的事件，适合转发脚步等标记。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRuntimeListener::OnAnimatorIK",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 514,
+          "condition": "",
+          "declaration": "virtual void OnAnimatorIK(const AnimatorIKNotification&);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const AnimatorIKNotification &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "包含事件来源与片段标记的当次通知。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值，宿主在 Update 尾部派发。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有相应片段事件",
+          "effect": "不会回放，先订阅再启动相关动作。"
+        }
+      ],
+      "threading": "Runtime 宿主线程回调，编辑应避开执行中的重入。",
+      "lifetime": "回调参数仅本次可用。复制所需值，释放监听者前先注销。",
+      "usage": "由宿主登记监听者，回调内只消费当前事件。销毁监听者前注销。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nstruct EventCount : IRuntimeListener {\n    unsigned count = 0;\n    void OnSceneNodeEvent(const SceneNodeEvent&) override {}\n    void OnAnimatorIK(const AnimatorIKNotification&) override { ++count; }\n};"
+    }
+  }
+}

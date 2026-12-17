@@ -1,0 +1,35 @@
+{
+  "id": "fw-1d3e79446dfe8a74",
+  "name": "PendingRequest::Error",
+  "description": "读取未入队原因。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::PendingRequest::Error",
+      "header": "GameSproutFramework/Requests.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Requests.h",
+      "signatures": [
+        {
+          "line": 308,
+          "condition": "",
+          "declaration": "[[nodiscard]] const std::string& Error() const noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const std::string&",
+              "description": "返回错误字符串的常量引用，默认票据或成功入队时为空。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程处理。规则与回执由 Runtime 分别派发。",
+      "lifetime": "引用至多与该票据同寿命。",
+      "usage": "在 Request 返回无效票据时使用。业务拒绝原因由异步 Reply 提供。",
+      "example": "if (!pending) { std::string reason = pending.Error(); }"
+    }
+  }
+}

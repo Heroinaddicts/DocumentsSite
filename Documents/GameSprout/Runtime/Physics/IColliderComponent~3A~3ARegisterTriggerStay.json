@@ -1,0 +1,52 @@
+{
+  "id": "runtime-d3927881247e2392500f",
+  "name": "IColliderComponent::RegisterTriggerStay",
+  "description": "在形状对继续重叠并且本步更新了触发接触时接收通知，适合刷新区域内的对象记录。",
+  "order": 63,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IColliderComponent::RegisterTriggerStay",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 123,
+          "condition": "",
+          "declaration": "virtual std::uint64_t RegisterTriggerStay(const fTriggerCallback&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const fTriggerCallback &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入非空回调。回调执行期间借用 TriggerEvent。使用 Self 和 Other 的完整身份区分同一对象上的多个触发形状，事件不带法线和速度。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "description": "成功返回本碰撞器内不复用的非零令牌，供 UnregisterTriggerStay 使用。不会立即调用监听器。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "空回调或令牌空间耗尽",
+          "effect": "返回 0。未更新或休眠的重叠对可以跳过持续通知。不要按回调次数累计停留时长。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程注册。各场景物理步完成后在该线程派发，派发中新增的回调不加入当前这次通知。",
+      "lifetime": "碰撞器保存回调副本，注销或碰撞器释放时解除，脚本调用中注册的监听还随所属脚本释放。事件引用仅本次回调内有效，延后使用需复制数据。",
+      "usage": "成功返回本碰撞器内不复用的非零令牌，供 UnregisterTriggerStay 使用。不会立即调用监听器。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseRegisterTriggerStay(\n        IColliderComponent& shape,\n        const IColliderComponent::fTriggerCallback& fTriggerCallback) {\n    return shape.RegisterTriggerStay(fTriggerCallback);\n}"
+    }
+  }
+}

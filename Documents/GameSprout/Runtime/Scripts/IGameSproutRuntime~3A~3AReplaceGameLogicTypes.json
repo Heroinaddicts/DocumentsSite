@@ -1,0 +1,91 @@
+{
+  "id": "runtime-a179bfbfbaa65a6f266e",
+  "name": "IGameSproutRuntime::ReplaceGameLogicTypes",
+  "description": "把脚本增删与整套游戏模块目录作为一次事务发布。",
+  "order": 31,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::ReplaceGameLogicTypes",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 806,
+          "condition": "",
+          "declaration": "virtual bool ReplaceGameLogicTypes(const std::vector<std::string>& removeScriptTypes, const std::vector<ScriptTypeRegistration>& scripts, const std::vector<GameModuleRegistration>& modules,std::string& error);",
+          "parameters": [
+            {
+              "name": "removeScriptTypes",
+              "type": "const std::vector<std::string> &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入本次移除的已注册脚本类型 ID，不可重复。",
+              "constraints": []
+            },
+            {
+              "name": "scripts",
+              "type": "const std::vector<ScriptTypeRegistration> &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入待注册的完整脚本描述列表，类型 ID 与原生类型须唯一，字段须有有效默认值及读写、校验回调。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入待注册的完整脚本描述列表，类型 ID 与原生类型须唯一，字段须有有效默认值及读写、校验回调。"
+                }
+              ]
+            },
+            {
+              "name": "modules",
+              "type": "const std::vector<GameModuleRegistration> &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入完整模块列表，名称和源 GUID 各自唯一，需包含源路径及创建、销毁函数，传空清空模块目录。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出错误说明，失败时读取。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "通过校验返回 true，同时替换模块表、更新指定脚本和作者字段，未提及的脚本类型保留。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "执行未停、移除项无效、脚本或模块描述冲突、准备失败",
+          "effect": "返回 false，旧登记与作者字段保持原状。"
+        }
+      ],
+      "threading": "由宿主线程在游戏执行和模块停止、退出 Runtime 回调后发布。",
+      "lifetime": "Runtime 复制登记信息，工厂、字段回调及 C++ 类型信息所属的代码库在移除登记和释放实例前必须保持加载。",
+      "usage": "通过校验返回 true，同时替换模块表、更新指定脚本和作者字段，未提及的脚本类型保留。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n#include <vector>\n\nusing namespace GameSproutRuntime;\n\nbool UseReplaceGameLogicTypes(\n        IGameSproutRuntime& runtime,\n        const std::vector<std::string>& removeScriptTypes,\n        const std::vector<ScriptTypeRegistration>& scripts,\n        const std::vector<GameModuleRegistration>& modules,\n        std::string& error) {\n    return runtime.ReplaceGameLogicTypes(removeScriptTypes, scripts, modules, error);\n}"
+    }
+  }
+}

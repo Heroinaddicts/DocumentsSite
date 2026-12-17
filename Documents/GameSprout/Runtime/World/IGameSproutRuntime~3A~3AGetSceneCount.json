@@ -1,0 +1,40 @@
+{
+  "id": "runtime-f910ffc952ccfea91bab",
+  "name": "IGameSproutRuntime::GetSceneCount",
+  "description": "取得当前可枚举的场景数，包含暂停模拟的场景。",
+  "order": 90,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::GetSceneCount",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 630,
+          "condition": "",
+          "declaration": "virtual std::size_t GetSceneCount() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::size_t",
+              "description": "返回场景列表的元素数，已暂存的编辑场景不计入。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "无场景",
+          "effect": "返回 0，无额外错误状态。"
+        }
+      ],
+      "threading": "在 Runtime 所属宿主线程调用。",
+      "lifetime": "数值为调用时的快照，场景创建、销毁或暂存恢复后需重新读取。",
+      "usage": "返回场景列表的元素数，已暂存的编辑场景不计入。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadSceneCount(const IGameSproutRuntime& runtime) {\n    return runtime.GetSceneCount();\n}"
+    }
+  }
+}

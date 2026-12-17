@@ -1,0 +1,54 @@
+{
+  "id": "runtime-7aac641440bf50b14da6",
+  "name": "PresentationMode",
+  "description": "窗口交换链如何将已提交的图像交给显示器。它与 RenderView::WaitForSurface 控制的取帧等待相互独立。新窗口默认使用 VSync。",
+  "order": 32,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::PresentationMode",
+      "header": "RuntimeRenderApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeRenderApi.h",
+      "signatures": [
+        {
+          "line": 21,
+          "condition": "",
+          "declaration": "enum class PresentationMode : std::uint8_t {\n    VSync,\n    Mailbox,\n    Immediate,\n    Unavailable = 255\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "VSync",
+          "type": "",
+          "value": "0",
+          "description": "按显示器的垂直刷新节奏呈现。新窗口使用此模式，若渲染未能及时完成，实际帧率仍可能低于刷新率。"
+        },
+        {
+          "name": "Mailbox",
+          "type": "",
+          "value": "1",
+          "description": "在显示器刷新时显示最近提交的画面，较旧的待显示帧可能被新帧取代。支持情况取决于当前交换链。"
+        },
+        {
+          "name": "Immediate",
+          "type": "",
+          "value": "2",
+          "description": "请求尽快显示已提交画面，可能出现画面撕裂。切换前检查当前后端和窗口是否支持。"
+        },
+        {
+          "name": "Unavailable",
+          "type": "",
+          "value": "255",
+          "description": "当前无法取得已确认的窗口呈现模式，例如离屏视口、运行中回调或表面失效。该值只表示查询状态，不能用它请求切换模式。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Mailbox 枚举值的精确相等。在显示器刷新时显示最近提交的画面，较旧的待显示帧可能被新帧取代。支持情况取决于当前交换链。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeRenderApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsMailbox(PresentationMode value) {\n    return value == PresentationMode::Mailbox;\n}"
+    }
+  }
+}

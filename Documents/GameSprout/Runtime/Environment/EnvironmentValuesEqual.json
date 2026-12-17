@@ -1,0 +1,69 @@
+{
+  "id": "runtime-c16fb772776c7adc3e51",
+  "name": "EnvironmentValuesEqual",
+  "description": "比较两个带类型的环境参数值，保留浮点、布尔、颜色、向量、引用和世界点之间的类型区别。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::EnvironmentValuesEqual",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 16,
+          "condition": "",
+          "declaration": "inline bool EnvironmentValuesEqual(const EnvironmentValue& first,const EnvironmentValue& second);",
+          "parameters": [
+            {
+              "name": "first",
+              "type": "const EnvironmentValue &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入左侧环境值。",
+              "constraints": []
+            },
+            {
+              "name": "second",
+              "type": "const EnvironmentValue &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入右侧环境值，须与左侧持有同一备选类型才可能相等。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入右侧环境值，须与左侧持有同一备选类型才可能相等。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "类型和值均相同才返回 true，向量逐分量、颜色含 alpha、资源按身份比较。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "类型不同",
+          "effect": "返回 false，不做数值转换或近似匹配。"
+        }
+      ],
+      "threading": "纯值运算，输入在读取期间无并发写入即可跨线程使用。",
+      "lifetime": "仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "usage": "类型和值均相同才返回 true，向量逐分量、颜色含 alpha、资源按身份比较。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseEnvironmentValuesEqual(const EnvironmentValue& first, const EnvironmentValue& second) {\n    return GameSproutRuntime::EnvironmentValuesEqual(first, second);\n}"
+    }
+  }
+}

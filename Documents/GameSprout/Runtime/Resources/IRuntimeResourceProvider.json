@@ -1,0 +1,29 @@
+{
+  "id": "runtime-1a813341130d6040bdcb",
+  "name": "IRuntimeResourceProvider",
+  "description": "宿主提供的运行时资源读取接口。按 Guid 和 LocalID 同步读取预处理数据，失败清空输出并说明原因。修订号用于缓存复核，提供器须存活到解除绑定。",
+  "order": 29,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::IRuntimeResourceProvider",
+      "header": "RuntimeResourceApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeResourceApi.h",
+      "signatures": [
+        {
+          "line": 175,
+          "condition": "",
+          "declaration": "class IRuntimeResourceProvider {\npublic:\n    virtual ~IRuntimeResourceProvider() = default;\n    virtual std::uint64_t GetRevision() const = 0;\n    virtual std::uint64_t GetResourceRevision(const ResourceReference&) const;\n    virtual bool LoadMesh(const ResourceReference& reference, MeshRenderData& data, std::string& error) = 0;\n    virtual bool LoadTexture(const ResourceReference& reference, TextureRenderData& data, std::string& error) = 0;\n    virtual bool LoadMaterial(const ResourceReference& reference, MaterialRenderData& data, std::string& error) = 0;\n    virtual bool LoadShader(const ResourceReference&,ShaderRenderData& data,std::string& error);\n    virtual bool LoadPhysicsMaterial(const ResourceReference&,PhysicsMaterialData& data,std::string& error);\n    virtual bool LoadModel(const ResourceReference&, ModelData& data, std::string& error);\n    virtual bool LoadPrefab(const ResourceReference&, PrefabData& data, std::string& error);\n    virtual bool LoadSkeleton(const ResourceReference&, SkeletonData& data, std::string& error);\n    virtual bool LoadAnimationClip(const ResourceReference&, AnimationClipData& data, std::string& error);\n    virtual bool LoadAnimatorController(const ResourceReference&, AnimatorControllerData& data, std::string& error);\n    virtual bool LoadHumanoidAvatar(const ResourceReference&, HumanoidAvatarData& data, std::string& error);\n    virtual bool LoadAvatarMask(const ResourceReference&, AvatarMaskData& data, std::string& error);\n    virtual bool LoadFont(const ResourceReference&, FontRenderData& data, std::string& error);\n    virtual bool LoadMeshCollision(const ResourceReference&, bool convex, std::vector<std::uint8_t>& bytes, std::string& error);\n    virtual bool ResolveTexturePrefetch(const ResourceReference&, TexturePrefetchSource& source);\n    virtual bool LoadEnvironment(const ResourceReference&,EnvironmentRenderData& data,std::string& error);\n    virtual bool LoadIndirectLighting(const ResourceReference&,IndirectLightingRenderData& data,std::string& error);\n    virtual bool LoadVegetationType(const ResourceReference&,TerrainVegetationData& data,std::string& error);\n    virtual bool LoadVegetationCell(const ResourceReference&,TerrainVegetationData& data,std::string& error);\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "实现须满足相应资源查询和预取方法各自的线程约定。",
+      "lifetime": "实现由调用方持有。先注销或解绑，在最后一次使用结束之后再释放实现对象和所属代码。",
+      "usage": "快速判断资源提供器是否发生过变化，用于决定是否进一步检查各缓存项。\n返回整数值，只能与同一提供器生命周期中的先前快照比较。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeResourceApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadRevision(const IRuntimeResourceProvider& provider) {\n    return provider.GetRevision();\n}"
+    }
+  }
+}

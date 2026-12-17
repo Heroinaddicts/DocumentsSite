@@ -1,0 +1,47 @@
+{
+  "id": "runtime-f4af75c30abb5e7f3ac6",
+  "name": "IGameObject::ForeachChild",
+  "description": "对每个直接子节点执行一次回调。",
+  "order": 37,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameObject::ForeachChild",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 190,
+          "condition": "",
+          "declaration": "virtual void ForeachChild(const fForeachChildCallback & callback) const = 0;",
+          "parameters": [
+            {
+              "name": "callback",
+              "type": "const fForeachChildCallback &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收一个借用子节点指针的同步回调。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值，层级修改在遍历结束后提交。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "回调不延长子节点寿命，跨遍历保留 ID。",
+      "usage": "遍历期间只记录实例标识。结构修改留到遍历后执行，届时先用 QueryGameObject 核对存活。\n空回调不执行，回调内不要依赖立即重排后的下标。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <vector>\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nstd::vector<std::uint64_t> ChildIds(IGameObject& parent) {\n    std::vector<std::uint64_t> ids;\n    IGameObject::fForeachChildCallback visit = [&](IGameObject* child) {\n        if (child) ids.push_back(child->GetInstanceID());\n    };\n    parent.ForeachChild(visit);\n    return ids;\n}"
+    }
+  }
+}

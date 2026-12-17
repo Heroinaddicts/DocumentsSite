@@ -1,0 +1,35 @@
+{
+  "id": "runtime-546daf9c7d2becaaa25e",
+  "name": "IGameObject::AddComponent",
+  "description": "按公开接口模板 C 向当前节点添加组件。",
+  "order": 45,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameObject::AddComponent",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 212,
+          "condition": "",
+          "declaration": "template<typename C> C* AddComponent();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "C*",
+              "description": "返回创建或复用的组件；重复添加碰撞体会产生新实例。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "Runtime 保有对象，返回的指针不延长寿命。结构变更后按身份重新查询。",
+      "usage": "返回创建或复用的组件。重复添加碰撞体会产生新实例。\n同类脚本重复添加返回空，普通单例内置组件返回已有实例。C 必须公开派生自 IComponent。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nIBoxColliderComponent* AddComponentForBox(IGameObject& owner) {\n    return owner.AddComponent<IBoxColliderComponent>();\n}"
+    }
+  }
+}

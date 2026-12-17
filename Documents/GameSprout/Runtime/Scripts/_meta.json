@@ -1,0 +1,6 @@
+{
+  "id": "runtime-98b3be17148d2918e6e0",
+  "name": "Scripts",
+  "description": "组件生命周期、原生脚本注册、反射字段及受控派发。",
+  "order": 4
+}

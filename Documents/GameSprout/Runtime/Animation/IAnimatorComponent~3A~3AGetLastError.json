@@ -1,0 +1,40 @@
+{
+  "id": "runtime-4cb1997acbe64e50c4ff",
+  "name": "IAnimatorComponent::GetLastError",
+  "description": "取得最近保留的动画诊断文本，定位资源、采样或绑定错误。",
+  "order": 44,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::GetLastError",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 60,
+          "condition": "",
+          "declaration": "virtual const std::string& GetLastError() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const std::string&",
+              "description": "返回组件内部字符串的常量引用，读取本身不清空错误。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "某些参数校验只",
+          "effect": "返回 false，不设置新文本。优先检查调用结果，避免误读旧错误。"
+        }
+      ],
+      "threading": "仅在所属 Runtime 宿主线程使用。禁止递归推进 Update 或从资源提供者回调重入。",
+      "lifetime": "仅借用。后续操作可能修改内容，移除组件会使引用失效，需留存时立即复制。",
+      "usage": "返回组件内部字符串的常量引用，读取本身不清空错误。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\ndecltype(auto) ReadLastError(const IAnimatorComponent& animator) {\n    return animator.GetLastError();\n}"
+    }
+  }
+}

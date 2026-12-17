@@ -1,0 +1,105 @@
+{
+  "id": "player-7727bc6dbbb8119c9636",
+  "name": "ServerHostLaunch",
+  "description": "仅在 Start 中借用的启动信息，包含实例和构建身份、监听端点与业务上下文，控制地址及凭据由 Server 宿主保管。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutHost::ServerHostLaunch",
+      "header": "GameSproutHost/ServerHostApi.h",
+      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ServerHostApi.h",
+      "signatures": [
+        {
+          "line": 28,
+          "condition": "",
+          "declaration": "struct ServerHostLaunch {\n    std::string_view InstanceID;\n    std::string_view AllocationID;\n    std::string_view ProfileID;\n    std::string_view BuildID;\n    std::string_view LaunchID;\n    std::uint64_t Generation = 0;\n    std::uint32_t HostProtocol = 0;\n    std::string_view ListenHost;\n    std::uint16_t Port = 0;\n    std::string_view Transport;\n    std::span<const ServerHostContextEntry> Context;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "InstanceID",
+          "type": "std::string_view",
+          "value": "",
+          "description": "本次托管游戏实例的唯一标识，跨帧关联业务状态时应复制保存。"
+        },
+        {
+          "name": "AllocationID",
+          "type": "std::string_view",
+          "value": "",
+          "description": "此次资源分配的标识，用于将游戏实例与申请结果关联。"
+        },
+        {
+          "name": "ProfileID",
+          "type": "std::string_view",
+          "value": "",
+          "description": "本次分配选用的服务器模板标识，供项目选择匹配的业务配置。"
+        },
+        {
+          "name": "BuildID",
+          "type": "std::string_view",
+          "value": "",
+          "description": "Server 宿主已核对的不可变游戏构建标识，供项目辨别本次实际运行版本。"
+        },
+        {
+          "name": "LaunchID",
+          "type": "std::string_view",
+          "value": "",
+          "description": "本次启动的身份标识，与实例 ID 及代次共同界定启动上下文。"
+        },
+        {
+          "name": "Generation",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "启动代次。0 是未填写的初值，当前 v1 宿主校验传入值为 1。由宿主提供，项目只读。"
+        },
+        {
+          "name": "HostProtocol",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "Server 宿主与托管服务商定的宿主协议号，v1 为 1，与动态库函数表的 ABI 版本分别校验。"
+        },
+        {
+          "name": "ListenHost",
+          "type": "std::string_view",
+          "value": "",
+          "description": "宿主分配的监听地址。当前自定义服务器收到 127.0.0.1，必须在该地址和指定端口绑定。"
+        },
+        {
+          "name": "Port",
+          "type": "std::uint16_t",
+          "value": "0",
+          "description": "分配的游戏端口号，采用主机字节序，范围 1 至 65535。默认 0 无效，不能借此申请随机端口。"
+        },
+        {
+          "name": "Transport",
+          "type": "std::string_view",
+          "value": "",
+          "description": "游戏监听传输协议，当前接受小写 tcp 或 udp，项目不支持时应报告绑定失败。"
+        },
+        {
+          "name": "Context",
+          "type": "std::span<const ServerHostContextEntry>",
+          "value": "",
+          "description": "业务键值对的只读视图，v1 最多 16 项，允许为空。需要保留时必须复制键值内容。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "启动数据校验失败，或构建标识、宿主协议不匹配",
+          "effect": "宿主拒绝启动，项目收不到 Start。"
+        },
+        {
+          "when": "不能使用指定端点或传输协议",
+          "effect": "项目填写 Failed、Stage 为 bind，并提供错误码。不可自行改用随机端口。"
+        }
+      ],
+      "threading": "宿主在 Runtime 所属线程串行调用，避开 Runtime 内部回调。项目应及时返回，不能让异常越过动态库边界。",
+      "lifetime": "启动数据由宿主持有，只在 Start 调用期间有效。需要跨帧使用时复制字符串内容，单独复制视图不会延长有效期。Context 的 span、条目及其字符串都遵守同一借用期限。",
+      "usage": "Start 只接收宿主校验后的业务视图。按 ListenHost、Port 和 Transport 绑定，不另选端口或协议。端口为主机字节序，控制端点、启动原文和凭据由宿主保留。标识和 Context 中的字符串均按长度读取。",
+      "example": "#include <GameSproutHost/ServerHostApi.h>\n#include <string>\n\nstruct Listener {\n    std::string address, protocol;\n    std::uint16_t port;\n};\n// 在 Start 内保存分配结果。项目绑定时使用同一地址、协议和端口。\nListener CopyListener(const GameSproutHost::ServerHostLaunch& launch) {\n    return {std::string(launch.ListenHost), std::string(launch.Transport), launch.Port};\n}"
+    }
+  }
+}

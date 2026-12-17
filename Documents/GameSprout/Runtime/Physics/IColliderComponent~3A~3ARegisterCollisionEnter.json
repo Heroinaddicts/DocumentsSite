@@ -1,0 +1,52 @@
+{
+  "id": "runtime-8fa03cacf56446f7c4b6",
+  "name": "IColliderComponent::RegisterCollisionEnter",
+  "description": "当两个实体碰撞器首次接触或从触发重叠切换到实体接触时，接收本侧的进入通知。",
+  "order": 56,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IColliderComponent::RegisterCollisionEnter",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 116,
+          "condition": "",
+          "declaration": "virtual std::uint64_t RegisterCollisionEnter(const fCollisionCallback&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const fCollisionCallback &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入非空回调。回调执行期间借用 CollisionEvent。可从 Self、Other 识别两侧，检查 Contacts 非空后读取世界接触点和朝向自身的法线。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "description": "成功返回本碰撞器内不复用的非零令牌，供 UnregisterCollisionEnter 使用。不会立即调用监听器。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "空回调或令牌空间耗尽",
+          "effect": "返回 0。仅对后续进入生效，已有接触不会补发进入。实体接触至少一侧须为动态刚体。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程注册。各场景物理步完成后在该线程派发，派发中新增的回调不加入当前这次通知。",
+      "lifetime": "碰撞器保存回调副本，注销或碰撞器释放时解除，脚本调用中注册的监听还随所属脚本释放。事件引用仅本次回调内有效，延后使用需复制数据。",
+      "usage": "保存该回调的登记结果。用同一碰撞体的 UnregisterCollisionEnter 注销后再销毁捕获的对象。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nstd::uint64_t Watch(IColliderComponent& shape, const IColliderComponent::fCollisionCallback& enter) {\n    return shape.RegisterCollisionEnter(enter);\n}"
+    }
+  }
+}

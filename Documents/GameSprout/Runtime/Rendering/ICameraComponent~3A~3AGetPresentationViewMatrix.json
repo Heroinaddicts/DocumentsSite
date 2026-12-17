@@ -1,0 +1,52 @@
+{
+  "id": "runtime-65e5fdb3b3a05ec2742f",
+  "name": "ICameraComponent::GetPresentationViewMatrix",
+  "description": "按显示时刻的呈现姿态取景，与 GetPresentationWorldMatrix 的眼点配对，避免和模拟姿态混用。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ICameraComponent::GetPresentationViewMatrix",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 459,
+          "condition": "",
+          "declaration": "virtual bool GetPresentationViewMatrix(Mat4d& output) const;",
+          "parameters": [
+            {
+              "name": "output",
+              "type": "Mat4d &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出双精度绝对世界到视图矩阵，观察方向在视图中为 −Z。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功写入 呈现世界姿态 对应的视图矩阵并返回 true，忽略缩放且已翻转 Z 轴。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "缺少变换、世界矩阵非有限、旋转求取或仿射求逆失败",
+          "effect": "返回 false，输出保持原值。"
+        }
+      ],
+      "threading": "在所属 Runtime 的宿主线程访问组件，与场景更新串行。",
+      "lifetime": "矩阵写入调用方存储，姿态变化后应重新计算。",
+      "usage": "成功写入 呈现世界姿态 对应的视图矩阵并返回 true，忽略缩放且已翻转 Z 轴。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool ReadPresentationViewMatrix(const ICameraComponent& camera, Mat4d& output) {\n    return camera.GetPresentationViewMatrix(output);\n}"
+    }
+  }
+}

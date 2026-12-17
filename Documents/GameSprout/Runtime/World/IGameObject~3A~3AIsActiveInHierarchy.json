@@ -1,0 +1,35 @@
+{
+  "id": "runtime-d88ba009dfd484193abf",
+  "name": "IGameObject::IsActiveInHierarchy",
+  "description": "判断节点沿整条父链能否保持激活。",
+  "order": 43,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameObject::IsActiveInHierarchy",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 204,
+          "condition": "",
+          "declaration": "virtual bool IsActiveInHierarchy() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "自身和祖先的有效激活状态共同决定结果。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "限当前对象存活期间调用，返回的值可复制保存。",
+      "usage": "查到对象后还要检查所属场景与层级激活状态。不要跨帧保留查询返回的裸指针。\nfalse 时逐级检查 IsActiveSelf。场景模拟暂停另行判断。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool InActiveTree(IGameSproutRuntime& runtime, std::uint64_t id) {\n    auto* node = runtime.QueryGameObject(id);\n    return node && node->GetScene() && node->IsActiveInHierarchy();\n}"
+    }
+  }
+}

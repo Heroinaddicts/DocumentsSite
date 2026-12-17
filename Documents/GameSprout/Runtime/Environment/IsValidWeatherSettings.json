@@ -1,0 +1,53 @@
+{
+  "id": "runtime-315d28e13f5d8769e308",
+  "name": "IsValidWeatherSettings",
+  "description": "检查可写入场景的完整天气配置，包括默认闪电与预设。",
+  "order": 64,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::IsValidWeatherSettings",
+      "header": "RuntimeWeatherApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeWeatherApi.h",
+      "signatures": [
+        {
+          "line": 105,
+          "condition": "",
+          "declaration": "inline bool IsValidWeatherSettings(const WeatherSettings& value);",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const WeatherSettings &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入天气设置。初始时间为有限小时，一天对应的模拟秒数有限且非负，零表示固定时间。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "初始时间为有限小时，一天对应的模拟秒数有限且非负，零表示固定时间。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "满足全部限制返回 true，否则返回 false。只检查传入值，不修改数据。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值运算，输入在读取期间无并发写入即可跨线程使用。",
+      "lifetime": "仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "usage": "满足全部限制返回 true，否则返回 false。只检查传入值，不修改数据。\n任一嵌套预设或闪电不合法均失败，即使天气关闭也检查。小时可超出一天，校验本身不回绕。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeWeatherApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsValidWeatherSettings(const WeatherSettings& value) {\n    return GameSproutRuntime::IsValidWeatherSettings(value);\n}"
+    }
+  }
+}

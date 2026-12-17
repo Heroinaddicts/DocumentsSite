@@ -1,0 +1,42 @@
+{
+  "id": "runtime-573a80d74fc83aa1dfda",
+  "name": "SkinBinding",
+  "description": "把网格骨骼槽绑定到骨架路径并抵消绑定姿态。",
+  "order": 62,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::SkinBinding",
+      "header": "RuntimeAnimationData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationData.h",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "struct SkinBinding {\n    std::string NodePath;\n    Mat4 InverseBindMatrix;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "NodePath",
+          "type": "std::string",
+          "value": "",
+          "description": "在目标骨架中查找节点的路径。"
+        },
+        {
+          "name": "InverseBindMatrix",
+          "type": "Mat4",
+          "value": "",
+          "description": "从绑定姿态下的网格坐标变换到骨骼局部坐标。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 NodePath。在目标骨架中查找节点的路径。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationData.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadNodePath(const SkinBinding& data) {\n    return data.NodePath;\n}"
+    }
+  }
+}

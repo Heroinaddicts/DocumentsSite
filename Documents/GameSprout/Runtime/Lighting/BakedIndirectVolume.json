@@ -1,0 +1,66 @@
+{
+  "id": "runtime-af85aa7ce1cb8dd5c6db",
+  "name": "BakedIndirectVolume",
+  "description": "世界空间轴对齐体积，规定烘焙间接光采样分布和边界混合。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::BakedIndirectVolume",
+      "header": "RuntimeIndirectLightingData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeIndirectLightingData.h",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "struct BakedIndirectVolume {\n    ResourceReference Asset;\n    WorldPoint Center{};\n    Vector3 Size{8,4,8};\n    float Intensity=1;\n    float BlendDistance=1;\n    std::uint32_t Priority=0;\n    bool operator==(const BakedIndirectVolume& other) const;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Asset",
+          "type": "ResourceReference",
+          "value": "",
+          "description": "预处理间接光系数网格资源。"
+        },
+        {
+          "name": "Center",
+          "type": "WorldPoint",
+          "value": "{}",
+          "description": "采样体积的双精度世界中心。"
+        },
+        {
+          "name": "Size",
+          "type": "Vector3",
+          "value": "{8,4,8}",
+          "description": "世界三轴上的完整尺寸，单样本轴在中心采样。"
+        },
+        {
+          "name": "Intensity",
+          "type": "float",
+          "value": "1",
+          "description": "烘焙间接光的混合强度，零时停用本体积。"
+        },
+        {
+          "name": "BlendDistance",
+          "type": "float",
+          "value": "1",
+          "description": "从体积内侧边界开始淡出的距离，单位米。"
+        },
+        {
+          "name": "Priority",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "较大值叠加在较小值之上，最高 255。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IsValidBakedIndirectVolume 使用。检查烘焙体积能否形成有限、非退化的世界包围盒和可用混合参数。\n仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeIndirectLightingData.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsValidBakedIndirectVolume(const BakedIndirectVolume& volume) {\n    return GameSproutRuntime::IsValidBakedIndirectVolume(volume);\n}"
+    }
+  }
+}

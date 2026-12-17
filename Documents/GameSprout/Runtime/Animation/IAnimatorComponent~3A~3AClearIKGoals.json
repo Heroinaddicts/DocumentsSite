@@ -1,0 +1,35 @@
+{
+  "id": "runtime-be5f0abb17a1acd99a2a",
+  "name": "IAnimatorComponent::ClearIKGoals",
+  "description": "同时撤销四肢的 IK 约束和注视目标。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::ClearIKGoals",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "virtual void ClearIKGoals() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。重置为默认权重，回调外已有控制器姿势时尝试重新求值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "宿主线程，允许在该 Animator 的 OnAnimatorIK 内设置。回调外可能同步重算姿势，勿嵌套求值。",
+      "lifetime": "设置按值保存在当前实例，Stop、替换配置或清除目标后失效，不写入作者场景。",
+      "usage": "无返回值。重置为默认权重，回调外已有控制器姿势时尝试重新求值。\n不返回求值状态，资源无效时已清除的目标也不会恢复。可检查 GetLastError 和下一帧姿势。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseClearIKGoals(IAnimatorComponent& animator) {\n    animator.ClearIKGoals();\n}"
+    }
+  }
+}

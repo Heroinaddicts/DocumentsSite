@@ -1,0 +1,52 @@
+{
+  "id": "runtime-5ede760d6f9df647e961",
+  "name": "IScene::SetEnvironmentLighting",
+  "description": "整份更新场景环境光配置。",
+  "order": 69,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IScene::SetEnvironmentLighting",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 306,
+          "condition": "",
+          "declaration": "virtual bool SetEnvironmentLighting(const EnvironmentLightingSettings&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const EnvironmentLightingSettings &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入从当前快照复制并调整的环境光设置，含相关资源引用。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示设置有效且已被场景接受。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "任一参数非法",
+          "effect": "返回 false，保留完整旧状态。"
+        }
+      ],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "只在对应场景存活时使用。稳定 FileID 以所属场景文档为作用域。",
+      "usage": "true 表示设置有效且已被场景接受。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetEnvironmentLighting(\n        IScene& scene,\n        const EnvironmentLightingSettings& environmentLightingSettings) {\n    return scene.SetEnvironmentLighting(environmentLightingSettings);\n}"
+    }
+  }
+}

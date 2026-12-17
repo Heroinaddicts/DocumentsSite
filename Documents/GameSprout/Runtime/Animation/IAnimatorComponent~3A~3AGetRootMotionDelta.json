@@ -1,0 +1,35 @@
+{
+  "id": "runtime-ec8557cb510d74ac1fa7",
+  "name": "IAnimatorComponent::GetRootMotionDelta",
+  "description": "读取最近求值的根运动增量，用于对照运动通知。",
+  "order": 26,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::GetRootMotionDelta",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 40,
+          "condition": "",
+          "declaration": "virtual RootMotionDelta GetRootMotionDelta() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "RootMotionDelta",
+              "description": "返回角色局部平移和旋转值，反映动画提取结果，不代表碰撞修正后的最终位移。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "仅在所属 Runtime 宿主线程使用。禁止递归推进 Update 或从资源提供者回调重入。",
+      "lifetime": "返回值可复制留存。内部增量在下一次求值开始时清空，不能当累计轨迹。",
+      "usage": "返回角色局部平移和旋转值，反映动画提取结果，不代表碰撞修正后的最终位移。\n无提取或暂停、定位后可能是零平移及单位旋转。此查询不生成运动事件。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadRootMotionDelta(const IAnimatorComponent& animator) {\n    return animator.GetRootMotionDelta();\n}"
+    }
+  }
+}

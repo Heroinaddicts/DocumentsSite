@@ -1,0 +1,35 @@
+{
+  "id": "runtime-37954a8583d5ed1932cf",
+  "name": "IScriptComponent::IsScriptTypeAvailable",
+  "description": "按当前脚本类型 ID 检查 Runtime 注册表，识别游戏库缺失或类型尚未加载。",
+  "order": 62,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IScriptComponent::IsScriptTypeAvailable",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 175,
+          "condition": "",
+          "declaration": "virtual bool IsScriptTypeAvailable() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "找到对应 ScriptTypeRegistration 时返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程调用，避免与场景销毁或脚本热重载并发。",
+      "lifetime": "由 Runtime 持有脚本组件。销毁节点或移除组件后不得继续使用组件指针，返回值可复制保存。",
+      "usage": "找到对应 ScriptTypeRegistration 时返回 true。\nfalse 不会清除挂载或暂存字段。true 只表示存在登记，不能保证构造和初始化成功。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsScriptTypeAvailable(const IScriptComponent& binding) {\n    return binding.IsScriptTypeAvailable();\n}"
+    }
+  }
+}

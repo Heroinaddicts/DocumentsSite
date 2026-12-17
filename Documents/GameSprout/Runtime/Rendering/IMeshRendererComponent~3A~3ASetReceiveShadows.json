@@ -1,0 +1,47 @@
+{
+  "id": "runtime-3f5f173be6896fac2deb",
+  "name": "IMeshRendererComponent::SetReceiveShadows",
+  "description": "单独控制内置 Lit 表面的阴影接收。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IMeshRendererComponent::SetReceiveShadows",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 437,
+          "condition": "",
+          "declaration": "virtual void SetReceiveShadows(bool enabled) = 0;",
+          "parameters": [
+            {
+              "name": "enabled",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 true 允许接收，false 关闭接收，不改变投射模式。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。值改变时写入开关并通知组件更新。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由宿主线程修改活动期内的组件，不与渲染或场景销毁并发。",
+      "lifetime": "输入在调用时复制，结果随组件保存至下次修改或组件销毁。",
+      "usage": "无返回值。值改变时写入开关并通知组件更新。\n布尔值无非法取值，不为未参与 Lit 光照的材质添加阴影处理。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseSetReceiveShadows(IMeshRendererComponent& meshRenderer, bool enabled) {\n    meshRenderer.SetReceiveShadows(enabled);\n}"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "runtime-16fe6706620243402a2a",
+  "name": "ByteBuffer::data",
+  "description": "借用有效前缀起始处的可写连续字节地址，供批量读写使用。\n从常量缓冲区借用连续字节首地址，供只读批量操作。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ByteBuffer::data",
+      "header": "Memory/ByteBuffer.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Memory/ByteBuffer.h",
+      "signatures": [
+        {
+          "line": 64,
+          "condition": "",
+          "declaration": "value_type* data() noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "value_type*",
+              "description": "返回内部 uint8_t*，不改变大小和容量。调用外部写入前先将 size() 调整到所需长度。"
+            }
+          ]
+        },
+        {
+          "line": 65,
+          "condition": "",
+          "declaration": "const value_type* data() const noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const value_type*",
+              "description": "返回内部 const uint8_t*，不复制内容，读取长度由 size() 决定。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "重载 1　获取和使用借出指针期间保持存储稳定。并发改写同一字节或更改存储须外部同步。\n重载 2　可在任意线程借用只读数据。读取期间不能并发改写所读字节、释放或重分配存储。",
+      "lifetime": "借用内部数组，调用方不得释放。重新分配或释放后失效，缩短后只可访问保留的前缀。交换和移动后应按新属主判断有效期。",
+      "usage": "复制连续字节序列，非空时覆写副本首字节。扩容、交换或释放后重新获取迭代器与地址。\n重载 1　noexcept。未分配时返回 nullptr，已清空但保留容量时可非空。只访问前 size() 个字节。\n重载 2　noexcept。没有分配时为 nullptr。size() 为零即使地址非空也不能解引用。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Memory/ByteBuffer.h\"\n#include <vector>\n#include <cstddef>\n\nusing namespace GameSproutRuntime;\n\nByteBuffer CopyBytes(const std::vector<ByteBuffer::value_type>& input) {\n    ByteBuffer copy;\n    copy.assign(input.begin(), input.end());\n    ByteBuffer::size_type size = copy.size();\n    if (size && !copy.empty()) {\n        ByteBuffer::iterator first = copy.begin();\n        ByteBuffer::const_iterator limit = copy.end();\n        if (first != limit && copy.data() == first) copy[0] = 0;\n    }\n    return copy;\n}"
+    }
+  }
+}

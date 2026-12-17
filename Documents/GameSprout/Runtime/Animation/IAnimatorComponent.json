@@ -1,0 +1,29 @@
+{
+  "id": "runtime-251ea4bc1eaff94daf7f",
+  "name": "IAnimatorComponent",
+  "description": "驱动骨架的控制器或单片段播放，设置状态机参数、图层权重并读取根运动。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::IAnimatorComponent",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 7,
+          "condition": "",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE IAnimatorComponent : public IComponent {\npublic:\n    virtual ResourceReference GetAvatar() const = 0;\n    virtual void SetAvatar(const ResourceReference&) = 0;\n    virtual bool SetIKGoal(AvatarIKGoal, const AnimatorIKGoal&) = 0;\n    virtual AnimatorIKGoal GetIKGoal(AvatarIKGoal) const = 0;\n    virtual bool SetLookAt(const AnimatorLookAt&) = 0;\n    virtual AnimatorLookAt GetLookAt() const = 0;\n    virtual void ClearIKGoals() = 0;\n    virtual ResourceReference GetSkeleton() const = 0;\n    virtual void SetSkeleton(const ResourceReference&) = 0;\n    virtual ResourceReference GetController() const = 0;\n    virtual void SetController(const ResourceReference&) = 0;\n    virtual ResourceReference GetDefaultClip() const = 0;\n    virtual void SetDefaultClip(const ResourceReference&) = 0;\n    virtual const std::vector<AnimationNodeBinding>& GetNodeBindings() const = 0;\n    virtual bool SetNodeBindings(const std::vector<AnimationNodeBinding>&) = 0;\n    virtual float GetSpeed() const = 0;\n    virtual bool SetSpeed(float) = 0;\n    virtual bool GetPlayOnStart() const = 0;\n    virtual void SetPlayOnStart(bool) = 0;\n    virtual bool GetLoop() const = 0;\n    virtual void SetLoop(bool) = 0;\n    virtual RootMotionMode GetRootMotionMode() const = 0;\n    virtual bool SetRootMotionMode(RootMotionMode) = 0;\n    virtual bool ApplyRootMotionDelta(const RootMotionDelta&) = 0;\n    virtual RootMotionDelta GetRootMotionDelta() const = 0;\n    virtual bool SetFloat(const std::string&, float) = 0;\n    virtual bool SetInt(const std::string&, std::int32_t) = 0;\n    virtual bool SetBool(const std::string&, bool) = 0;\n    virtual bool SetTrigger(const std::string&) = 0;\n    virtual bool ResetTrigger(const std::string&) = 0;\n    virtual bool GetParameter(const std::string&, double&) const = 0;\n    virtual std::uint32_t GetLayerCount() const = 0;\n    virtual std::string GetLayerName(std::uint32_t layer) const = 0;\n    virtual float GetLayerWeight(std::uint32_t layer) const = 0;\n    virtual bool SetLayerWeight(std::uint32_t layer, float weight) = 0;\n    virtual bool Play(const std::string& state = \"\", float normalizedTime = 0, std::uint32_t layer = 0) = 0;\n    virtual bool CrossFade(const std::string&, float seconds, float normalizedTime = 0, std::uint32_t layer = 0) = 0;\n    virtual void Pause() = 0;\n    virtual void Resume() = 0;\n    virtual void Stop() = 0;\n    virtual bool Seek(float seconds, std::uint32_t layer = 0) = 0;\n    virtual AnimatorPlaybackState GetPlaybackState(std::uint32_t layer = 0) const = 0;\n    virtual const std::string& GetLastError() const = 0;\n    virtual bool ResolveBone(const std::string& path, std::uint64_t& objectID) const = 0;\n    virtual bool PlayClip(const ResourceReference&, float seconds = 0, float speed = 1, bool loop = true) = 0;\n    virtual bool SetClipPlaybackPlaying(bool) = 0;\n    virtual bool SeekClip(float seconds) = 0;\n    virtual void StopClip() = 0;\n    virtual AnimationClipPlaybackState GetClipPlaybackState() const = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "对象和组件由 Runtime 管理。移除、停用或销毁后重新查找，不跨生命周期持有指针。",
+      "usage": "示例要求控制器含 Speed 浮点参数、基础层含 Run 状态。任一步失败可读取 GetLastError。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool StartRun(IAnimatorComponent& animator) {\n    if (!animator.SetFloat(\"Speed\", 2.0f)) return false;\n    return animator.Play(\"Run\", 0.0f, 0);\n}"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "runtime-1831f31b09d9d691ba38",
+  "name": "ILightComponent::GetShadows",
+  "description": "查看光源要求的级联、分辨率、滤波及静态缓存策略。",
+  "order": 51,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ILightComponent::GetShadows",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 297,
+          "condition": "",
+          "declaration": "const LightShadowSettings& GetShadows() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const LightShadowSettings&",
+              "description": "返回 LightSettings 中 Shadows 子对象的只读引用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程访问组件，与场景更新串行。",
+      "lifetime": "只读引用借自组件，后续设置会改变所见内容，移除前需要快照请按值复制。",
+      "usage": "返回 LightSettings 中 Shadows 子对象的只读引用。\n这是配置值，聚光阴影的实际分配还受场景预算和视图上限影响。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\ndecltype(auto) ReadShadows(const ILightComponent& light) {\n    return light.GetShadows();\n}"
+    }
+  }
+}

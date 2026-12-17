@@ -1,0 +1,48 @@
+{
+  "id": "fw-4e6db1731afec576",
+  "name": "Visibility",
+  "description": "为每个属性指定可见范围。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutFramework::Visibility",
+      "header": "GameSproutFramework/Schema.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Schema.h",
+      "signatures": [
+        {
+          "line": 5,
+          "condition": "",
+          "declaration": "enum class Visibility : std::uint8_t { Relevant = 0, Owner = 1, ServerOnly = 2 };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Relevant",
+          "type": "Visibility",
+          "value": "0",
+          "description": "所有接收方可见，进入普通 Reader 和 OwnerReader。"
+        },
+        {
+          "name": "Owner",
+          "type": "Visibility",
+          "value": "1",
+          "description": "仅向拥有归属的接收方额外开放，使用 OwnerState() 读取。"
+        },
+        {
+          "name": "ServerOnly",
+          "type": "Visibility",
+          "value": "2",
+          "description": "只留在规则端，任何接收方都不会收到。"
+        }
+      ],
+      "errors": [],
+      "threading": "可对本地值进行比较。",
+      "lifetime": "枚举按值传递，不持有任何对象。",
+      "usage": "Relevant 和 Owner 构成两级只读投影。服务器完整值还包含 ServerOnly。授控与属性归属分别设置。",
+      "example": "// Vitals.state.h\n#include <GameSproutFramework/Schema.h>\nstruct GS_STATE Vitals {\n    GS_ATTRIBUTE(Relevant) float Health = 100;\n    GS_ATTRIBUTE(Owner) std::int32_t Gold{};\n    GS_ATTRIBUTE(ServerOnly) bool Invincible{};\n};"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "runtime-e5407c8154516eb9c70e",
+  "name": "IRigidbodyComponent::IsContinuous",
+  "description": "检查该刚体是否请求连续碰撞检测，用于定位快速平移穿过薄面的问题。",
+  "order": 29,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRigidbodyComponent::IsContinuous",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 53,
+          "condition": "",
+          "declaration": "bool IsContinuous() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "返回 Continuous 开关，默认 false，true 对应后端 LinearCast 运动质量。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程读取存活组件，不与场景修改或释放并发。",
+      "lifetime": "按值返回，副本独立于组件。需要最新状态时重新读取。",
+      "usage": "返回 Continuous 开关，默认 false，true 对应后端 LinearCast 运动质量。\n仅读取配置，不查询后端最近的扫掠结果。即使为 true，也不表明本步发生了碰撞。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsContinuous(const IRigidbodyComponent& body) {\n    return body.IsContinuous();\n}"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "runtime-d03b665d5b48b1d5ecb7",
+  "name": "MeshColliderShape",
+  "description": "引用预处理的网格碰撞数据，动态刚体和触发器要求凸包。",
+  "order": 91,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::MeshColliderShape",
+      "header": "RuntimePhysicsData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
+      "signatures": [
+        {
+          "line": 57,
+          "condition": "",
+          "declaration": "struct MeshColliderShape {\n    ResourceReference Mesh;\n    bool Convex=false;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Mesh",
+          "type": "ResourceReference",
+          "value": "",
+          "description": "网格子资源身份，空引用表示没有碰撞几何。"
+        },
+        {
+          "name": "Convex",
+          "type": "bool",
+          "value": "false",
+          "description": "启用凸包，关闭时仅静态或运动学表面可使用原三角网格。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IMeshColliderComponent::SetShape 使用。选择网格碰撞所用的 Mesh 子资源和凸包或三角面表示，允许清空碰撞几何。\n组件复制 Mesh 标识和 Convex，不持有传入结构或源文件。外部网格由资源提供方按标识解析。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsData.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetShape(IMeshColliderComponent& meshCollider, const MeshColliderShape& meshColliderShape) {\n    return meshCollider.SetShape(meshColliderShape);\n}"
+    }
+  }
+}

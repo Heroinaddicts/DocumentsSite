@@ -1,0 +1,58 @@
+{
+  "id": "runtime-4b992c7c4ce036721cf3",
+  "name": "IAnimatorComponent::GetLayerWeight",
+  "description": "检查实例上的整层权重，与单根骨骼遮罩和过渡权重分开。",
+  "order": 35,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::GetLayerWeight",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 50,
+          "condition": "",
+          "declaration": "virtual float GetLayerWeight(std::uint32_t layer) const = 0;",
+          "parameters": [
+            {
+              "name": "layer",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入从 0 开始的层号，必须小于 GetLayerCount()。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入从 0 开始的层号，必须小于 GetLayerCount()。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "float",
+              "description": "返回当前层权重，基础层为 1。可能触发控制器初始化。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "越界或初始化失败",
+          "effect": "返回 0。用层数确认有效性，避免把失败误判为层已关闭。"
+        }
+      ],
+      "threading": "宿主线程调用。可能惰性加载骨架和控制器，资源回调中不可重入。",
+      "lifetime": "返回值是独立副本，不随组件之后的修改而更新。",
+      "usage": "返回当前层权重，基础层为 1。可能触发控制器初始化。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadLayerWeight(const IAnimatorComponent& animator) {\n    return animator.GetLayerWeight(0);\n}"
+    }
+  }
+}

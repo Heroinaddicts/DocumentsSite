@@ -1,0 +1,63 @@
+{
+  "id": "runtime-7e3bbf83bf4b52ccecb8",
+  "name": "TerrainVegetationStream::Find",
+  "description": "在已有提取结果中定位宿主的植被组，可供拾取等读取路径使用。",
+  "order": 27,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::TerrainVegetationStream::Find",
+      "header": "RuntimeVegetationStream.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeVegetationStream.h",
+      "signatures": [
+        {
+          "line": 117,
+          "condition": "",
+          "declaration": "const TerrainVegetationData* Find(std::uint64_t id,const TerrainVegetationData& binding) const;",
+          "parameters": [
+            {
+              "name": "id",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，当前场景内用于 Resolve 的宿主运行 ID。",
+              "constraints": []
+            },
+            {
+              "name": "binding",
+              "type": "const TerrainVegetationData &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，宿主当前组件绑定，包含外部 Cell 引用或内生组数据。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "const TerrainVegetationData*",
+              "description": "内生绑定直接返回其地址，外置组仅在条目已加载且 Cell 身份匹配时返回数据指针。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未命中、已卸载或绑定已换",
+          "effect": "返回 nullptr。不会发起文件读取或检查最新资源修订号。"
+        }
+      ],
+      "threading": "由当前视口在主线程串行使用，不能与同一缓存的提取或清理并发。",
+      "lifetime": "内生组借用组件数据，组件变化后失效。外置组借用视口缓存，只保证到下一次提取前有效。",
+      "usage": "内生绑定直接返回其地址，外置组仅在条目已加载且 Cell 身份匹配时返回数据指针。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeVegetationStream.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nauto UseFind(\n        const TerrainVegetationStream& stream,\n        std::uint64_t id,\n        const TerrainVegetationData& binding) {\n    return stream.Find(id, binding);\n}"
+    }
+  }
+}

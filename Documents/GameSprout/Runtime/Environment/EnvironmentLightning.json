@@ -1,0 +1,48 @@
+{
+  "id": "runtime-5175645ec75abaa48441",
+  "name": "EnvironmentLightning",
+  "description": "一个仍在生效的独立落雷，可与其他落雷重叠。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::EnvironmentLightning",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 96,
+          "condition": "",
+          "declaration": "struct EnvironmentLightning {\n    WeatherLightning Strike;\n    float Flash=0;\n    std::uint64_t Sequence=0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Strike",
+          "type": "WeatherLightning",
+          "value": "",
+          "description": "落点、形状、光照和持续时间参数。"
+        },
+        {
+          "name": "Flash",
+          "type": "float",
+          "value": "0",
+          "description": "相对峰值的当前闪光比例。"
+        },
+        {
+          "name": "Sequence",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "区分不同落雷请求的运行时序号。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Flash。相对峰值的当前闪光比例。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadFlash(const EnvironmentLightning& data) {\n    return data.Flash;\n}"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "runtime-51038138275a3f8ce364",
+  "name": "StateSync::FixedStepClock::StepSeconds",
+  "description": "每步时长，单位秒。等于 1.0 / Hertz，传给模拟时保持频率一致。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "GameSproutRuntime::StateSync::FixedStepClock::StepSeconds",
+      "header": "RuntimeStateSync.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeStateSync.h",
+      "signatures": [
+        {
+          "line": 129,
+          "condition": "",
+          "declaration": "static constexpr double StepSeconds = 1.0 / Hertz;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期常量，读取不需要 Runtime 会话。",
+      "lifetime": "常量随相应定义所在程序或库生效。",
+      "usage": "示例以每秒 3 米模拟，最多处理 4 步，并计算剩余时间对应的采样时刻。连续推进时让时钟与模拟对象一起存活，仅在重置时清空。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeStateSync.h\"\n\nusing namespace GameSproutRuntime;\n\ndouble Simulate(double seconds, double& position) {\n    StateSync::FixedStepClock<60> clock;\n    const auto count = clock.Accumulate(seconds, 4);\n    for (unsigned i = 0; i < count; ++i) {\n        position += 3.0 * clock.StepSeconds;\n        clock.Step();\n    }\n    const double sample = (clock.Tick() + clock.Fraction()) * clock.StepSeconds;\n    clock.Clear();\n    return sample;\n}"
+    }
+  }
+}

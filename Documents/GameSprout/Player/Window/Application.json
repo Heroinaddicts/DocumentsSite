@@ -1,0 +1,41 @@
+{
+  "id": "player-43fe3eafd228b08f67c2",
+  "name": "Application",
+  "description": "窗口化 Player 按 Runtime 注册的可选服务。单机和联机脚本均可在所属线程的回调内通过 Application::Find 借用它，读取或调整本窗口的帧调度策略。无窗口宿主可以不提供该服务。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutHost::Application",
+      "header": "GameSproutHost/ClientHostApi.h",
+      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ClientHostApi.h",
+      "signatures": [
+        {
+          "line": 31,
+          "condition": "",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE Application : public GameSproutRuntime::IRuntimeService {\npublic:\n    static constexpr std::string_view ServiceName = \"GameSproutHost.Application.1\";\n    static Application* Find(GameSproutRuntime::IGameSproutRuntime* runtime) {\n        auto* registry = dynamic_cast<GameSproutRuntime::IRuntimeServiceRegistry*>(runtime);\n        return registry ? dynamic_cast<Application*>(registry->FindRuntimeService(ServiceName)) : nullptr;\n    }\n    virtual FrameSettings GetSettings() const = 0;\n    virtual bool SetRunInBackground(bool enabled) = 0;\n    virtual bool SetTargetFrameRate(int fps) = 0;\n    virtual bool SetBackgroundFrameRate(int fps) = 0;\n    virtual bool SetVSyncCount(int count) = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "ServiceName",
+          "type": "const std::string_view",
+          "value": "\"GameSproutHost.Application.1\"",
+          "description": "窗口帧策略服务的注册名 GameSproutHost.Application.1。由宿主注册到对应 Runtime，脚本通常通过 Application::Find 查询并检查返回值。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "当前 Runtime 没有注册此服务",
+          "effect": "Application::Find 返回 nullptr，跳过窗口设置。"
+        }
+      ],
+      "threading": "在当前 Runtime 所属线程的脚本回调内访问窗口服务。",
+      "lifetime": "宿主持有服务。每次回调重新查询，不跨回调缓存或释放指针。",
+      "usage": "通过 Application::Find 查询当前 Runtime。先检查服务是否存在，再逐项检查 setter 的返回值。帧间采用新设置，各项独立生效。使用窗口服务无需提供多人宿主导出。",
+      "example": "#include <GameSproutHost/ClientHostApi.h>\nbool ConfigureWindow(GameSproutRuntime::IGameSproutRuntime* runtime) {\n    auto* app = GameSproutHost::Application::Find(runtime);\n    if (!app) return false;\n    const bool background = app->SetBackgroundFrameRate(30);\n    const bool run = app->SetRunInBackground(true);\n    return background && run;\n}"
+    }
+  }
+}

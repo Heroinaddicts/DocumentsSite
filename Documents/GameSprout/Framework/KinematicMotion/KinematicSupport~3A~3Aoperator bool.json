@@ -1,0 +1,35 @@
+{
+  "id": "fw-ffdc50893333a622",
+  "name": "KinematicSupport::operator bool",
+  "description": "检查是否取得了支撑对象。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::KinematicSupport::operator bool",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 169,
+          "condition": "",
+          "declaration": "explicit operator bool() const noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "Object 非零时返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由 Runtime 在所属线程执行，运动学刚体在 FixedUpdate 中推进。",
+      "lifetime": "独立的值副本，不持有刚体或脚本。",
+      "usage": "只检查快照中的 Object，下个固定步仍需重新查询。",
+      "example": "const auto support = ReadKinematicSupport(*runtime, hit);\nif (support) { auto platformVelocity = support.Velocity; }"
+    }
+  }
+}

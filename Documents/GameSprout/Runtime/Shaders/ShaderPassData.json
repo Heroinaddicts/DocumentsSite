@@ -1,0 +1,84 @@
+{
+  "id": "runtime-8e47d226987a694f25af",
+  "name": "ShaderPassData",
+  "description": "一次图形绘制通道的完整描述，组合顶点和片元程序、剔除、混合及深度状态。当前仅接受单一 Forward 通道。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::ShaderPassData",
+      "header": "RuntimeShaderData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeShaderData.h",
+      "signatures": [
+        {
+          "line": 60,
+          "condition": "",
+          "declaration": "struct ShaderPassData {\n    std::string Name=\"Forward\";\n    std::string LightMode=\"Forward\";\n    ShaderProgramData Vertex;\n    ShaderProgramData Fragment{ShaderProgramStage::Fragment,{},{},{}};\n    ShaderCullMode Cull=ShaderCullMode::Back;\n    ShaderBlendMode Blend=ShaderBlendMode::Opaque;\n    bool DepthTest=true;\n    bool DepthWrite=true;\n    ShaderDepthCompare DepthCompare=ShaderDepthCompare::LessEqual;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Name",
+          "type": "std::string",
+          "value": "\"Forward\"",
+          "description": "通道名称，默认 Forward。必须非空，可用命名区分用途，实际渲染路径由 LightMode 决定。"
+        },
+        {
+          "name": "LightMode",
+          "type": "std::string",
+          "value": "\"Forward\"",
+          "description": "通道的渲染路径标识，默认且当前只接受精确字符串 Forward，其他值导致着色器加载失败。"
+        },
+        {
+          "name": "Vertex",
+          "type": "ShaderProgramData",
+          "value": "",
+          "description": "顶点程序及其常量布局，初始阶段为 Vertex。标准输入为位置、法线、颜色和 UV，禁止顶点纹理采样。"
+        },
+        {
+          "name": "Fragment",
+          "type": "ShaderProgramData",
+          "value": "{ShaderProgramStage::Fragment,{},{},{}}",
+          "description": "片元程序和绑定布局，初始阶段为 Fragment。需提供有效平台代码，可声明片元纹理和常量。"
+        },
+        {
+          "name": "Cull",
+          "type": "ShaderCullMode",
+          "value": "ShaderCullMode::Back",
+          "description": "三角形剔除状态，默认 Back。天空叠加路径会强制关闭面剔除。"
+        },
+        {
+          "name": "Blend",
+          "type": "ShaderBlendMode",
+          "value": "ShaderBlendMode::Opaque",
+          "description": "颜色合成方式，默认 Opaque。选择 Alpha 或 PremultipliedAlpha 时要与片元输出是否预乘一致。"
+        },
+        {
+          "name": "DepthTest",
+          "type": "bool",
+          "value": "true",
+          "description": "默认 true，允许按 DepthCompare 测试已有深度。天空叠加管线会关闭此测试。"
+        },
+        {
+          "name": "DepthWrite",
+          "type": "bool",
+          "value": "true",
+          "description": "默认 true，控制更新深度缓冲。透明叠加可关闭以保留已有深度，天空叠加管线强制关闭。"
+        },
+        {
+          "name": "DepthCompare",
+          "type": "ShaderDepthCompare",
+          "value": "ShaderDepthCompare::LessEqual",
+          "description": "深度比较条件，默认 LessEqual，按更近或等距理解。导入时保持创作语义，避免重复反转。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Name。通道名称，默认 Forward。必须非空，可用命名区分用途，实际渲染路径由 LightMode 决定。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeShaderData.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadName(const ShaderPassData& data) {\n    return data.Name;\n}"
+    }
+  }
+}

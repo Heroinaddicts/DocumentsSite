@@ -1,0 +1,29 @@
+{
+  "id": "runtime-be451e3f55e8ffb2821d",
+  "name": "IWeatherScene",
+  "description": "查询或编辑场景天气配置的可选场景扩展。",
+  "order": 65,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::IWeatherScene",
+      "header": "RuntimeWeatherApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeWeatherApi.h",
+      "signatures": [
+        {
+          "line": 111,
+          "condition": "",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE IWeatherScene {\npublic:\n    virtual ~IWeatherScene() = default;\n    virtual WeatherSettings GetAuthoredWeatherSettings() const = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "从所属 Runtime 取得并借用。世界销毁后不可再使用。",
+      "usage": "在只有场景扩展接口时读取天气的创作配置，供序列化使用。\n输出由调用方持有，内容为调用时的独立副本，不随场景继续变化。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeWeatherApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadAuthoredWeatherSettings(const IWeatherScene& weatherScene) {\n    return weatherScene.GetAuthoredWeatherSettings();\n}"
+    }
+  }
+}

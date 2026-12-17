@@ -1,0 +1,47 @@
+{
+  "id": "runtime-0a4a2bb4e4e21784a734",
+  "name": "IRuntimeListener::OnSceneNodeEvent",
+  "description": "接收层级、节点或组件结构通知，按身份更新本地快照。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRuntimeListener::OnSceneNodeEvent",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 515,
+          "condition": "",
+          "declaration": "virtual void OnSceneNodeEvent(const SceneNodeEvent& event) = 0;",
+          "parameters": [
+            {
+              "name": "event",
+              "type": "const SceneNodeEvent &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "仅在回调期间有效的场景节点事件。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值，通知不回放注册前的历史。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "Runtime 宿主线程回调，编辑应避开执行中的重入。",
+      "lifetime": "回调参数仅本次可用。复制所需值，释放监听者前先注销。",
+      "usage": "在 BeginExecution 前注册。准备通知中仅读取初始装配结果，OnCreate 尚未开始。启动成功与失败都注销借用的监听者。\n节点可能已删除，处理时按 ID 重查，不假设原地址可用。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nstruct Startup : IRuntimeListener, IScriptPreparationListener {\n    bool prepared = false;\n    bool OnScriptsPrepared(std::string&) override { prepared = true; return true; }\n    void OnSceneNodeEvent(const SceneNodeEvent&) override {}\n};\nbool Start(IGameSproutRuntime& runtime, std::string& error) {\n    Startup events;\n    if (!runtime.RegisterListener(&events)) return false;\n    bool started = runtime.BeginExecution(error);\n    runtime.UnregisterListener(&events);\n    return started;\n}"
+    }
+  }
+}

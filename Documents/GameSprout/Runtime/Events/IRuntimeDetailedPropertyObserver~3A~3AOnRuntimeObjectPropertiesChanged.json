@@ -1,0 +1,75 @@
+{
+  "id": "runtime-1f87ce4eb7dec47167c4",
+  "name": "IRuntimeDetailedPropertyObserver::OnRuntimeObjectPropertiesChanged",
+  "description": "接收所观察对象在一次 Runtime 事件边界内合并的变化，区分作者属性、姿态与脚本字段。",
+  "order": 42,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRuntimeDetailedPropertyObserver::OnRuntimeObjectPropertiesChanged",
+      "header": "RuntimePropertyObserver.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePropertyObserver.h",
+      "signatures": [
+        {
+          "line": 25,
+          "condition": "",
+          "declaration": "virtual void OnRuntimeObjectPropertiesChanged(std::uint64_t sceneID, std::uint64_t objectID, RuntimePropertyChange changes) = 0;",
+          "parameters": [
+            {
+              "name": "sceneID",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，对象所属场景的运行时实例 ID。",
+              "constraints": []
+            },
+            {
+              "name": "objectID",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，被观察对象的运行时实例 ID，不能当作持久化 FileID。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入，被观察对象的运行时实例 ID，不能当作持久化 FileID。"
+                }
+              ]
+            },
+            {
+              "name": "changes",
+              "type": "RuntimePropertyChange",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，可同时包含 Authored、TransformPose、ScriptFields 的变化掩码。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。详细观察者收到三参数通知，作者属性变化还可触发场景节点事件。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程的事件派发期间执行。将需要安全点的场景装载推迟到回调之外。",
+      "lifetime": "宿主拥有观察者，销毁前解除订阅。按值保存 ID 和掩码，稍后查询时重新确认对象有效。",
+      "usage": "实现观察者的通知函数，保存值或对象标识，稍后按需重查。使用 RegisterObjectPropertyObserver 注册，在销毁前注销。\n离开场景或取消订阅的对象可能不再收到通知。调度器捕获回调异常，不自动重放。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePropertyObserver.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nstruct Watch : IRuntimePropertyObserver {\n    std::uint64_t dirty = 0;\n    void OnRuntimeObjectPropertiesChanged(std::uint64_t, std::uint64_t id) override {\n        dirty = id;\n    }\n};\nstruct Detail : IRuntimeDetailedPropertyObserver {\n    std::uint64_t dirty = 0;\n    RuntimePropertyChange last{};\n    void OnRuntimeObjectPropertiesChanged(std::uint64_t scene, std::uint64_t id,\n                                          RuntimePropertyChange change) override {\n        last = change;\n        dirty = id;\n    }\n};"
+    }
+  }
+}

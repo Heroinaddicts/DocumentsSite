@@ -1,0 +1,35 @@
+{
+  "id": "runtime-9aa73c4a4f116ef2857f",
+  "name": "ITextComponent::GetColor",
+  "description": "读取当前文字实例用于字形绘制的线性颜色和不透明度。",
+  "order": 56,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ITextComponent::GetColor",
+      "header": "RuntimeUIApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeUIApi.h",
+      "signatures": [
+        {
+          "line": 69,
+          "condition": "",
+          "declaration": "virtual Color GetColor() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "Color",
+              "description": "返回 Color 副本，默认不透明白色。读取不修改字体或图集。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程调用，与组件变更、布局和销毁串行执行。",
+      "lifetime": "组件由 Runtime 持有，返回独立值。后续修改不会同步到此前取出的副本。",
+      "usage": "返回 Color 副本，默认不透明白色。读取不修改字体或图集。\n没有失败返回。文字为空或透明度为零时，持有颜色值也不会显示文字。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeUIApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadColor(const ITextComponent& text) {\n    return text.GetColor();\n}"
+    }
+  }
+}

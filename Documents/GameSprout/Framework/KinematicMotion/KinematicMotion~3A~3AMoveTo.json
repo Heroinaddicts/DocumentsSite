@@ -1,0 +1,69 @@
+{
+  "id": "fw-5a76d1676b297ff1",
+  "name": "KinematicMotion::MoveTo",
+  "description": "暂存世界终点和固定步数，下一次权威推进时生效。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::KinematicMotion::MoveTo",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 103,
+          "condition": "",
+          "declaration": "bool MoveTo(Point target, std::uint32_t fixedSteps);",
+          "parameters": [
+            {
+              "name": "target",
+              "type": "Point",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "有限的三维世界坐标，含高度。",
+              "constraints": []
+            },
+            {
+              "name": "fixedSteps",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "步",
+              "description": "本段持续的固定步数。",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "至少需要一个固定步。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示命令已记录，仍需在每个固定步调用权威 FixedUpdate。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "步数为零或坐标非有限",
+          "effect": "返回 false，保留上一条待处理命令。"
+        }
+      ],
+      "threading": "由 Runtime 在所属线程执行，运动学刚体在 FixedUpdate 中推进。",
+      "lifetime": "每个物体、每个世界各持有一份运动器。解绑或回收时重置，不持有跨回调的刚体指针。",
+      "usage": "同一步最后一条有效命令生效。相同目标、相同时长不会从头重播。反向或重新计时从刚体实际位置起步，保留旋转。该方法本身不检查脚本权限。",
+      "example": "// 规则脚本中，motion 为成员，在之后的固定步继续推进。\nif (!motion.MoveTo({0, 3, 0}, 120)) return;"
+    }
+  }
+}

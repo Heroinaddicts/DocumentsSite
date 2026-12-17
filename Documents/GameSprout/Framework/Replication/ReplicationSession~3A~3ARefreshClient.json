@@ -1,0 +1,52 @@
+{
+  "id": "fw-fef4f4f96b0f70a4",
+  "name": "ReplicationSession::RefreshClient",
+  "description": "在客户端帧后给重新启用的脚本绑定现有投影。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::RefreshClient",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 49,
+          "condition": "",
+          "declaration": "bool RefreshClient(std::string& error);",
+          "parameters": [
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败时接收具体原因。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功或无需处理时返回 true。失败返回 false 并填写 error。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "会话不可用、正在派发、投影重绑失败",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "仅宿主在 Runtime 所属线程的模拟外安全点调用，依次处理完整帧。",
+      "lifetime": "每个世界持有一个会话，释放场景和游戏模块前 Reset。传输缓冲由宿主持有，返回后不保留输入跨度。",
+      "usage": "组件事件处理完毕后调用，即使当帧没有收到新属性。已绑定且没有变化时直接成功。",
+      "example": "if (!session.RefreshClient(error)) return;"
+    }
+  }
+}

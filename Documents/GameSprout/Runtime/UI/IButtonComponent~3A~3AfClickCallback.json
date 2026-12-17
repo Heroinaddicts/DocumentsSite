@@ -1,0 +1,29 @@
+{
+  "id": "runtime-7a0bd62704baac32fc09",
+  "name": "IButtonComponent::fClickCallback",
+  "description": "按钮点击时调用的无参函数，持有的资源应在解绑前保持有效。",
+  "order": 61,
+  "api": {
+    "C++": {
+      "kind": "alias",
+      "symbol": "GameSproutRuntime::IButtonComponent::fClickCallback",
+      "header": "RuntimeUIApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeUIApi.h",
+      "signatures": [
+        {
+          "line": 80,
+          "condition": "",
+          "declaration": "using fClickCallback = std::function<void()>;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "调用线程由使用此类型的入口决定，按相应回调契约执行。",
+      "lifetime": "不得让函数指针、闭包或其引用的上下文在实现代码卸载后仍可被调用。",
+      "usage": "保存注册成功返回的句柄。真实界面在挂接时注册、释放前注销，回调目标可能被销毁时应先重新查询。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeUIApi.h\"\n#include <functional>\n\nusing namespace GameSproutRuntime;\n\nvoid Listen(IButtonComponent& button, const IButtonComponent::fClickCallback& click,\n            const std::function<void()>& dispatch) {\n    auto token = button.RegisterClick(click);\n    if (!token) return;\n    try { dispatch(); }  // 此期间保持按钮和回调目标存活\n    catch (...) { button.UnregisterClick(token); throw; }\n    button.UnregisterClick(token);\n}"
+    }
+  }
+}

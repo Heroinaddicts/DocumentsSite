@@ -1,0 +1,35 @@
+{
+  "id": "fw-29fcf68a4dbaa13f",
+  "name": "Reply::Accepted",
+  "description": "读取业务请求的最终接受标志。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::Reply::Accepted",
+      "header": "GameSproutFramework/Requests.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Requests.h",
+      "signatures": [
+        {
+          "line": 225,
+          "condition": "",
+          "declaration": "[[nodiscard]] bool Accepted() const noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "无拒绝原因时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程处理。规则与回执由 Runtime 分别派发。",
+      "lifetime": "限当前世界和原请求实例。回调传入的引用不可保留，跨帧仅保存值或票据。",
+      "usage": "在异步结果回调中检查。PendingRequest 的布尔值只反映入队是否成功。",
+      "example": "auto pending = Request(UseItem{7}, [](Reply reply) {\n    if (!reply.Accepted()) { auto reason = reply.Reason(); }\n});\nif (!pending) { auto error = pending.Error(); }"
+    }
+  }
+}

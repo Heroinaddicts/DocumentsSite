@@ -1,0 +1,36 @@
+{
+  "id": "runtime-14faef166d0ec9c45e15",
+  "name": "IComponent",
+  "description": "附着到一个游戏对象的组件基类，Runtime 按阶段调用其受保护回调。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::IComponent",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 67,
+          "condition": "",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE IComponent : IObject {\npublic:\n    virtual ~IComponent();\n    IComponent(IGameObject * const gameObject);\n    virtual const std::type_info& GetComponentType() const = 0;\n    virtual const char* GetTypeName() const = 0;\n    virtual std::uint64_t GetComponentInstanceID() const;\n    IGameObject* GetGameObject() const;\n    IGameObject * const _GameObject;\nprotected:\n    virtual void OnCreate(IGameSproutRuntime * const runtime);\n    virtual void OnInitialized(IGameSproutRuntime * const runtime);\n    virtual void EarlyUpdate(IGameSproutRuntime * const runtime, float deltaSeconds);\n    virtual void Update(IGameSproutRuntime * const runtime, float deltaSeconds);\n    virtual void LateUpdate(IGameSproutRuntime * const runtime, float deltaSeconds);\n    virtual void FixedUpdate(IGameSproutRuntime * const runtime, float fixedDeltaSeconds);\n    virtual void OnRelease(IGameSproutRuntime * const runtime);\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_GameObject",
+          "type": "IGameObject *const",
+          "value": "",
+          "description": "组件借用的所属对象，构造后指向固定。可用 GetGameObject() 读取，不能越过对象寿命保存。"
+        }
+      ],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "对象和组件由 Runtime 管理。移除、停用或销毁后重新查找，不跨生命周期持有指针。",
+      "usage": "组件在构造时绑定对象。派生类须给出组件类型和稳定的类型名。项目脚本使用 ScriptBehaviour，由脚本工厂建立对象关系。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nstruct Probe : IComponent {\n    explicit Probe(IGameObject* owner) : IComponent(owner) {}\n    const std::type_info& GetComponentType() const override { return typeid(Probe); }\n    const char* GetTypeName() const override { return \"Probe\"; }\n};"
+    }
+  }
+}

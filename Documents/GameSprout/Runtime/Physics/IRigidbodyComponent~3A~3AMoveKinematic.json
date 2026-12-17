@@ -1,0 +1,75 @@
+{
+  "id": "runtime-9447ce6542a9eea26f61",
+  "name": "IRigidbodyComponent::MoveKinematic",
+  "description": "为运动学刚体设置下一固定步的世界位姿目标，用于移动平台等需沿步长到达终点的对象。",
+  "order": 45,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRigidbodyComponent::MoveKinematic",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 94,
+          "condition": "",
+          "declaration": "virtual bool MoveKinematic(WorldPoint position,Quaternion rotation) = 0;",
+          "parameters": [
+            {
+              "name": "position",
+              "type": "WorldPoint",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "m",
+              "description": "输入双精度世界位置 position，单位米，三个坐标都须有限，即使对象有父级也使用世界坐标。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入双精度世界位置 position，单位米，三个坐标都须有限，即使对象有父级也使用世界坐标。"
+                }
+              ]
+            },
+            {
+              "name": "rotation",
+              "type": "Quaternion",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入世界旋转 rotation，四元数分量按 XYZW 排列，须全部有限且不全为零，提交时归一化。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入世界旋转 rotation，四元数分量按 XYZW 排列，须全部有限且不全为零，提交时归一化。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "接受后返回 true 并保存目标。正时间物理同步才执行运动学移动，零时间射线查询会保留排队目标。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未启用、非 Kinematic、全冻结、位置非有限或旋转不可归一化",
+          "effect": "返回 false，保留原请求。后端应用失败由同步阶段报告。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程提交，可在脚本固定更新中调用。由后续物理同步处理。",
+      "lifetime": "目标按值保存，重复请求以最后目标为准。传送、进入全冻结或重置会话可取消该运动学目标。两类移动共享目标字段，同一步避免混用。",
+      "usage": "在固定步脚本中提交运动学刚体的目标世界位姿，留给随后的物理步消费。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Drive(IRigidbodyComponent& body, WorldPoint target, Quaternion rotation) {\n    return body.MoveKinematic(target, rotation);\n}"
+    }
+  }
+}

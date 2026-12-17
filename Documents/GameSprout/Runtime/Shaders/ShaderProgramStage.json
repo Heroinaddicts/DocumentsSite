@@ -1,0 +1,42 @@
+{
+  "id": "runtime-686ceaecd3aeb88c962f",
+  "name": "ShaderProgramStage",
+  "description": "区分生成裁剪坐标的顶点程序和生成片元输出的程序，决定可以使用哪些绑定。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::ShaderProgramStage",
+      "header": "RuntimeShaderData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeShaderData.h",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "enum class ShaderProgramStage : std::uint8_t {\n    Vertex,\n    Fragment\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Vertex",
+          "type": "",
+          "value": "0",
+          "description": "顶点处理阶段，可接收逐绘制矩阵、材质和帧常量。当前禁止声明纹理绑定。"
+        },
+        {
+          "name": "Fragment",
+          "type": "",
+          "value": "1",
+          "description": "片元处理阶段，可接收材质和帧常量、纹理及采样器，不能声明 Draw 块。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Fragment 枚举值的精确相等。片元处理阶段，可接收材质和帧常量、纹理及采样器，不能声明 Draw 块。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeShaderData.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsFragment(ShaderProgramStage value) {\n    return value == ShaderProgramStage::Fragment;\n}"
+    }
+  }
+}

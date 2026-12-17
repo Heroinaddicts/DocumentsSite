@@ -1,0 +1,29 @@
+{
+  "id": "runtime-0e9cb04e97b08462be66",
+  "name": "EnvironmentColorGradingLutParameter",
+  "description": "调色查找表的全局资源键，显示空间 RGB 按 N 张切片横排，宽 N² 高 N。",
+  "order": 29,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "GameSproutRuntime::EnvironmentColorGradingLutParameter",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 135,
+          "condition": "",
+          "declaration": "inline constexpr std::string_view EnvironmentColorGradingLutParameter=\"ColorGrading.LookupTexture\";",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期常量，读取不需要 Runtime 会话。",
+      "lifetime": "常量随相应定义所在程序或库生效。",
+      "usage": "资源型环境参数使用 ResourceReference 保存。查找参数时区分天空和调色键，闪电事件使用单独的事件类型。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nEnvironmentValue TextureParameter(ResourceReference texture) {\n    return EnvironmentValue{texture};\n}\nconstexpr auto skyKey = EnvironmentSkyPanoramaParameter;\nconstexpr auto gradingKey = EnvironmentColorGradingLutParameter;\nconstexpr auto lightningEvent = EnvironmentLightningEventType;"
+    }
+  }
+}

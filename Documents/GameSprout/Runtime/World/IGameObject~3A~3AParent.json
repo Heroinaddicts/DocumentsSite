@@ -1,0 +1,40 @@
+{
+  "id": "runtime-0ae0adfcfe47729939da",
+  "name": "IGameObject::Parent",
+  "description": "沿层级向上取一级父节点。",
+  "order": 31,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameObject::Parent",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 179,
+          "condition": "",
+          "declaration": "virtual IGameObject * Parent() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "IGameObject *",
+              "description": "返回直接父级。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "场景根或未挂接节点没有父级",
+          "effect": "返回 nullptr。"
+        }
+      ],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "Runtime 保有对象，返回的指针不延长寿命。结构变更后按身份重新查询。",
+      "usage": "返回直接父级。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseParent(const IGameObject& node) {\n    return node.Parent();\n}"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "runtime-5ebbd87c966eefc95777",
+  "name": "IMeshRendererComponent::GetMaterial",
+  "description": "按零基材质槽读取网格段使用的资源引用。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IMeshRendererComponent::GetMaterial",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 428,
+          "condition": "",
+          "declaration": "virtual ResourceReference GetMaterial(std::size_t slot) const = 0;",
+          "parameters": [
+            {
+              "name": "slot",
+              "type": "std::size_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入槽下标，对应 MeshSection.MaterialSlot。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "ResourceReference",
+              "description": "返回所存资源身份副本，不会加载材质。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程访问组件，与场景更新串行。",
+      "lifetime": "组件由节点拥有，返回值为独立副本，组件移除后不可继续调用。",
+      "usage": "返回所存资源身份副本，不会加载材质。\n越界返回空引用，与空槽的结果相同，可先查 GetMaterialCount。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadMaterial(const IMeshRendererComponent& meshRenderer) {\n    return meshRenderer.GetMaterial(0);\n}"
+    }
+  }
+}

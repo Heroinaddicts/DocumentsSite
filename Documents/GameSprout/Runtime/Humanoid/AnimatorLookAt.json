@@ -1,0 +1,66 @@
+{
+  "id": "runtime-f9cfe32249eca4b26abe",
+  "name": "AnimatorLookAt",
+  "description": "控制身体、头和眼睛朝向目标的注视求解。",
+  "order": 24,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::AnimatorLookAt",
+      "header": "RuntimeHumanData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeHumanData.h",
+      "signatures": [
+        {
+          "line": 56,
+          "condition": "",
+          "declaration": "struct AnimatorLookAt {\n    Vector3 Position;\n    float Weight = 0;\n    float BodyWeight = .5f;\n    float HeadWeight = 1;\n    float EyesWeight = 0;\n    float ClampWeight = .5f;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Position",
+          "type": "Vector3",
+          "value": "",
+          "description": "希望角色注视的目标位置。"
+        },
+        {
+          "name": "Weight",
+          "type": "float",
+          "value": "0",
+          "description": "整体注视强度，初值零。"
+        },
+        {
+          "name": "BodyWeight",
+          "type": "float",
+          "value": ".5f",
+          "description": "躯干参与注视的比例。"
+        },
+        {
+          "name": "HeadWeight",
+          "type": "float",
+          "value": "1",
+          "description": "头部转向目标的比例。"
+        },
+        {
+          "name": "EyesWeight",
+          "type": "float",
+          "value": "0",
+          "description": "眼睛参与注视的比例。"
+        },
+        {
+          "name": "ClampWeight",
+          "type": "float",
+          "value": ".5f",
+          "description": "对注视旋转幅度施加的限制强度。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IAnimatorComponent::SetLookAt 使用。为人形注视求解设置目标及脊柱、头和眼睛的参与程度。\n设置按值保存在当前实例，Stop、替换配置或清除目标后失效，不写入作者场景。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeHumanData.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetLookAt(IAnimatorComponent& animator, const AnimatorLookAt& animatorLookAt) {\n    return animator.SetLookAt(animatorLookAt);\n}"
+    }
+  }
+}

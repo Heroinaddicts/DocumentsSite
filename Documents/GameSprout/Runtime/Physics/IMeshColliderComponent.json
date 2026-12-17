@@ -1,0 +1,29 @@
+{
+  "id": "runtime-314a0fb5d7837a7a1c3c",
+  "name": "IMeshColliderComponent",
+  "description": "使用预处理网格的三角面或凸包作为碰撞形状。",
+  "order": 77,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::IMeshColliderComponent",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 152,
+          "condition": "",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE IMeshColliderComponent : public IColliderComponent {\npublic:\n    virtual MeshColliderShape GetShape() const = 0;\n    virtual bool SetShape(const MeshColliderShape&) = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "对象和组件由 Runtime 管理。移除、停用或销毁后重新查找，不跨生命周期持有指针。",
+      "usage": "读取网格碰撞器使用的 Mesh 子资源标识，判断当前选择凸包还是三角面。\n返回值持有资源标识的副本，不持有网格顶点、渲染器或后端形状。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadShape(const IMeshColliderComponent& meshCollider) {\n    return meshCollider.GetShape();\n}"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "runtime-9b471749437f73bdc28e",
+  "name": "InputGamepadState::Supports",
+  "description": "检查手柄报告的输出能力位，供请求震动、扳机震动或灯光前判断。",
+  "order": 81,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::InputGamepadState::Supports",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 121,
+          "condition": "",
+          "declaration": "bool Supports(InputDeviceCapability capability) const;",
+          "parameters": [
+            {
+              "name": "capability",
+              "type": "InputDeviceCapability",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 InputDeviceCapability 能力位，例如 Rumble、TriggerRumble 或 Led。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "Capabilities 与给定掩码按位相交非零即返回 true。查询不会向设备发送命令。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "零掩码及未公布的位",
+          "effect": "返回 false。组合掩码只要求任一位匹配，支持某项能力也不能保证输出命令成功。"
+        }
+      ],
+      "threading": "借用 Runtime 输入时在宿主线程读取。对自行复制的快照可做只读查询，不得与同一份数据的修改并发。",
+      "lifetime": "结果按值复制，可在源快照更新后保留，但只代表采样时的状态。",
+      "usage": "Capabilities 与给定掩码按位相交非零即返回 true。查询不会向设备发送命令。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseSupports(const InputGamepadState& inputGamepadState, InputDeviceCapability capability) {\n    return inputGamepadState.Supports(capability);\n}"
+    }
+  }
+}

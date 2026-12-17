@@ -1,0 +1,78 @@
+{
+  "id": "runtime-00a07341df3868f43a78",
+  "name": "AnimationClipData",
+  "description": "运行时可采样的动作片段，含轨道、事件和可选运动轨迹。",
+  "order": 72,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::AnimationClipData",
+      "header": "RuntimeAnimationData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationData.h",
+      "signatures": [
+        {
+          "line": 54,
+          "condition": "",
+          "declaration": "struct AnimationClipData {\n    ResourceReference SourceAvatar;\n    float Duration = 0;\n    float SampleRate = 30;\n    std::vector<std::string> Tracks;\n    std::vector<AnimationFrame> Frames;\n    std::string RootMotionNodePath;\n    std::vector<RootMotionDelta> RootMotion;\n    std::vector<AnimationEventData> Events;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "SourceAvatar",
+          "type": "ResourceReference",
+          "value": "",
+          "description": "源人形映射资源，空引用表示按骨架路径采样。"
+        },
+        {
+          "name": "Duration",
+          "type": "float",
+          "value": "0",
+          "description": "动画片段总秒数。"
+        },
+        {
+          "name": "SampleRate",
+          "type": "float",
+          "value": "30",
+          "description": "每秒采样次数，初值为 30。"
+        },
+        {
+          "name": "Tracks",
+          "type": "std::vector<std::string>",
+          "value": "",
+          "description": "按姿态数组顺序排列的动画节点路径。"
+        },
+        {
+          "name": "Frames",
+          "type": "std::vector<AnimationFrame>",
+          "value": "",
+          "description": "按时间排列的姿态样本。"
+        },
+        {
+          "name": "RootMotionNodePath",
+          "type": "std::string",
+          "value": "",
+          "description": "用于提取根运动的节点路径。"
+        },
+        {
+          "name": "RootMotion",
+          "type": "std::vector<RootMotionDelta>",
+          "value": "",
+          "description": "可为空，启用时逐帧记录相对起点的轨迹，首样本为单位变换。"
+        },
+        {
+          "name": "Events",
+          "type": "std::vector<AnimationEventData>",
+          "value": "",
+          "description": "按触发时间排序的片段事件。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IRuntimeResourceProvider::LoadAnimationClip 使用。为采样和根运动计算装入预处理轨道。\n资源引用仅在调用期间借用，输出数据由调用方持有。关联资源仍以身份引用，需要时另行加载。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationData.h\"\n#include \"RuntimeResourceApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseLoadAnimationClip(\n        IRuntimeResourceProvider& provider,\n        const ResourceReference& resource,\n        AnimationClipData& data,\n        std::string& error) {\n    return provider.LoadAnimationClip(resource, data, error);\n}"
+    }
+  }
+}

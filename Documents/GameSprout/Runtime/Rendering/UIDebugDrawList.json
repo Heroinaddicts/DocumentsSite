@@ -1,0 +1,36 @@
+{
+  "id": "runtime-ae793fee5d57f638d6a0",
+  "name": "UIDebugDrawList",
+  "description": "宿主提供的二维调试覆盖层，在 UI 之后单独绘制，Render 调用期间须保持有效。",
+  "order": 42,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::UIDebugDrawList",
+      "header": "RuntimeRenderApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeRenderApi.h",
+      "signatures": [
+        {
+          "line": 63,
+          "condition": "",
+          "declaration": "struct UIDebugDrawList {\n    std::vector<UIDebugTriangle> Triangles;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Triangles",
+          "type": "std::vector<UIDebugTriangle>",
+          "value": "",
+          "description": "屏幕三角形数组，空数组跳过绘制，当前每次最多 262,144 个三角形，超限会使渲染失败。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Triangles。屏幕三角形数组，空数组跳过绘制，当前每次最多 262,144 个三角形，超限会使渲染失败。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeRenderApi.h\"\n#include <cstddef>\n\nusing namespace GameSproutRuntime;\n\nstd::size_t CountTriangles(const UIDebugDrawList& data) {\n    return data.Triangles.size();\n}"
+    }
+  }
+}

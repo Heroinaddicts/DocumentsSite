@@ -1,0 +1,42 @@
+{
+  "id": "runtime-84c9aa88230af1478c8c",
+  "name": "AvatarMaskMode",
+  "description": "选择动画遮罩按哪种身份匹配。",
+  "order": 82,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::AvatarMaskMode",
+      "header": "RuntimeAnimationData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationData.h",
+      "signatures": [
+        {
+          "line": 91,
+          "condition": "",
+          "declaration": "enum class AvatarMaskMode : std::uint8_t {\n    Transform,\n    Humanoid\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Transform",
+          "type": "",
+          "value": "0",
+          "description": "通过骨架路径定位节点。"
+        },
+        {
+          "name": "Humanoid",
+          "type": "",
+          "value": "1",
+          "description": "按人形解剖部位分配影响。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Humanoid 枚举值的精确相等。按人形解剖部位分配影响。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationData.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsHumanoid(AvatarMaskMode value) {\n    return value == AvatarMaskMode::Humanoid;\n}"
+    }
+  }
+}

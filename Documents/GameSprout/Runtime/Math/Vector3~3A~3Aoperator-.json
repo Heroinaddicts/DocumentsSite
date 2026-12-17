@@ -1,0 +1,60 @@
+{
+  "id": "runtime-536067418d2edba8e428",
+  "name": "Vector3::operator-",
+  "description": "计算当前单精度三维向量相对另一向量的逐轴变化量。\n将单精度三维位移或方向整体反向。",
+  "order": 58,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::Vector3::operator-",
+      "header": "Math/Vector3.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/Vector3.h",
+      "signatures": [
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "constexpr Vector3 operator-(Vector3 value) const;",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "Vector3",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "value 输入作为减数的向量，坐标基和单位与当前向量相同。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector3",
+              "description": "返回以当前向量减去右侧向量得到的 Vector3，保留各轴符号。"
+            }
+          ]
+        },
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "constexpr Vector3 operator-() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector3",
+              "description": "返回 (-X,-Y,-Z) 的 Vector3，有限输入的长度不变。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可在任意线程并发只读调用，计算期间须避免并发改写参与运算的对象。",
+      "lifetime": "结果按值返回，可独立于参与计算的对象使用。",
+      "usage": "两个世界点相减得到双精度位移，取负后可用于反向平移。\n重载 1　逐分量运算不检查有限性或溢出，极端值相加减后应检查结果。\n重载 2　不会检查或替换无穷与 NaN，零向量取反后仍不可归一化。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/Vector3.h\"\n\nusing namespace GameSproutRuntime;\n\nWorldPoint Opposite(WorldPoint p, WorldPoint center) {\n    const Vector3d delta = p - center;\n    const Vector3d reverse = -delta;\n    return center + reverse;\n}\nVector3 Reverse(Vector3 start, Vector3 end) { return -(end - start); }"
+    }
+  }
+}

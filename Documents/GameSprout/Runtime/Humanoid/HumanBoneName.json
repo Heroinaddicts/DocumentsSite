@@ -1,0 +1,47 @@
+{
+  "id": "runtime-3d23c8623ef9f54ead3d",
+  "name": "HumanBoneName",
+  "description": "把人体角色转为标准名称，方便定位缺失映射。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::HumanBoneName",
+      "header": "HumanoidValidation.h",
+      "source": "GameSprout/GameSproutRuntime/Api/HumanoidValidation.h",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "inline const char* HumanBoneName(HumanBone bone);",
+          "parameters": [
+            {
+              "name": "bone",
+              "type": "HumanBone",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入人体骨骼角色，不是骨架节点序号。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "const char*",
+              "description": "返回 Hips、UpperChest 等英文角色名，不是模型导入路径。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值计算，可并行调用，不依赖场景或 Runtime。",
+      "lifetime": "返回静态字符串字面量，程序持有，无需释放，不能修改。",
+      "usage": "返回 Hips、UpperChest 等英文角色名，不是模型导入路径。\n无效角色返回 Invalid。不能把名称当作实际骨骼路径。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"HumanoidValidation.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseHumanBoneName(HumanBone bone) {\n    return GameSproutRuntime::HumanBoneName(bone);\n}"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "runtime-d7fa356750b29e34eca0",
+  "name": "IScriptActivationGate::IsScriptActivationReady",
+  "description": "脚本报告其首次 OnCreate 所需的数据是否齐备。Runtime 在恢复作者字段后检查，也会在宿主请求恢复时再次检查。",
+  "order": 54,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IScriptActivationGate::IsScriptActivationReady",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 154,
+          "condition": "",
+          "declaration": "virtual bool IsScriptActivationReady(const IGameSproutRuntime*) const noexcept = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const IGameSproutRuntime *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "输入当前脚本所属 Runtime 的只读借用指针，仅供同步判断就绪条件。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "返回 true 允许继续初始化。返回 false 只暂停当前实例，可经 GetLiveScript 查看，等待期间不执行创建、初始化、帧回调或脚本订阅。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "Runtime 在所属线程同步调用。实现须只读、可重复查询并遵守 noexcept，不能修改世界。",
+      "lifetime": "不可保存传入指针。等待实例由组件持有，未进入 OnCreate 就停止时清理订阅并析构，不调用业务 OnRelease。",
+      "usage": "由外部装配逻辑更新准备状态，再在安全点通过 IScriptActivation 请求恢复激活。查询本身保持只读。\n首次返回 false 表示等待，Runtime 不会逐帧重试。数据就绪后由宿主调用 ResumeScriptActivation，仍未就绪时请求被拒绝且继续等待。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n#include \"RuntimeScriptModule.h\"\n\nusing namespace GameSproutRuntime;\n\nstruct Deferred : ScriptBehaviour, IScriptActivationGate {\n    bool ready = false;\n    bool IsScriptActivationReady(const IGameSproutRuntime*) const noexcept override {\n        return ready;\n    }\n};\nGAMESPROUT_SCRIPT(Deferred)"
+    }
+  }
+}

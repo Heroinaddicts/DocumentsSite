@@ -1,0 +1,47 @@
+{
+  "id": "runtime-7da6e1dfc6b83ee62f05",
+  "name": "ResourceReference::operator==",
+  "description": "判断两个资源键是否精确指向同一对源身份和子资源编号。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ResourceReference::operator==",
+      "header": "ResourceReference.h",
+      "source": "GameSprout/GameSproutRuntime/Api/ResourceReference.h",
+      "signatures": [
+        {
+          "line": 11,
+          "condition": "",
+          "declaration": "bool operator==(const ResourceReference&) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const ResourceReference &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，另一个 ResourceReference，可为空引用。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "Guid 字符串和 64 位 LocalID 均相等时返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值计算，无宿主线程要求。共享输入在计算期间须保持不变。",
+      "lifetime": "仅读取传入值，不保存引用，结果由调用方持有。",
+      "usage": "Guid 字符串和 64 位 LocalID 均相等时返回 true。\n不会折叠 GUID 大小写或检查资源存在性，两个相同的无效键也会相等。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"ResourceReference.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(const ResourceReference& resourceReference, const ResourceReference& resource) {\n    return resourceReference == resource;\n}"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "runtime-afb5225984a33da88ada",
+  "name": "AnimatorParameter",
+  "description": "控制器对外暴露的具名变量定义。",
+  "order": 74,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::AnimatorParameter",
+      "header": "RuntimeAnimationData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationData.h",
+      "signatures": [
+        {
+          "line": 66,
+          "condition": "",
+          "declaration": "struct AnimatorParameter {\n    std::string Name;\n    AnimatorParameterType Type = AnimatorParameterType::Float;\n    double DefaultValue = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Name",
+          "type": "std::string",
+          "value": "",
+          "description": "脚本和转换条件使用的变量名。"
+        },
+        {
+          "name": "Type",
+          "type": "AnimatorParameterType",
+          "value": "AnimatorParameterType::Float",
+          "description": "规定数值、布尔或触发行为。"
+        },
+        {
+          "name": "DefaultValue",
+          "type": "double",
+          "value": "0",
+          "description": "初始化参数使用的数值，依 Type 解读。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Name。脚本和转换条件使用的变量名。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationData.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadName(const AnimatorParameter& data) {\n    return data.Name;\n}"
+    }
+  }
+}

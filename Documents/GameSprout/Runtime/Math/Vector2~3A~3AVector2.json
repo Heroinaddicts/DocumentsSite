@@ -1,0 +1,59 @@
+{
+  "id": "runtime-df3a29319b151e163cf5",
+  "name": "Vector2::Vector2",
+  "description": "构造零二维向量，可用作初始平面偏移或屏幕原点。\n用两个单精度分量表示平面坐标或尺寸。",
+  "order": 51,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::Vector2::Vector2",
+      "header": "Math/Vector2.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/Vector2.h",
+      "signatures": [
+        {
+          "line": 7,
+          "condition": "",
+          "declaration": "constexpr Vector2() = default;",
+          "parameters": [],
+          "returns": []
+        },
+        {
+          "line": 8,
+          "condition": "",
+          "declaration": "constexpr Vector2(float x, float y);",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "x 输入第一轴分量，屏幕空间通常为水平像素。",
+              "constraints": []
+            },
+            {
+              "name": "y",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "px",
+              "description": "y 输入第二轴分量，屏幕空间通常为垂直像素，与 X 使用同一坐标约定。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可在任意线程构造独立对象，构造完成后再向其他线程发布。",
+      "lifetime": "分量存储在新对象内，构造完成后无需保留输入。",
+      "usage": "重载 1　新向量的 X、Y 均为 0.0f。\n重载 2　构造按 X、Y 次序排列的 Vector2，不自动交换轴或翻转 Y。\n重载 1　以固定常量初始化，无输入或失败分支。\n重载 2　按输入原值保存，不检查非有限分量，不执行单位换算。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/Vector2.h\"\n\nusing namespace GameSproutRuntime;\n\nconstexpr Vector2 sample{640, 360};"
+    }
+  }
+}

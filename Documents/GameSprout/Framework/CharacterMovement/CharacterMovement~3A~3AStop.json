@@ -1,0 +1,63 @@
+{
+  "id": "fw-bf5e44d385f953b8",
+  "name": "CharacterMovement::Stop",
+  "description": "提交中性方向，结束水平目标或手动移动。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::CharacterMovement::Stop",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 517,
+          "condition": "",
+          "declaration": "InputDispatchResult Stop(const PlayerView& players, ID object);",
+          "parameters": [
+            {
+              "name": "players",
+              "type": "const PlayerView&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前回调的 ServerPlayers 或 ClientPlayers，来自 Players()。",
+              "constraints": []
+            },
+            {
+              "name": "object",
+              "type": "ID",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本世界普通对象的 Runtime ID，来自 Self() 或 GetInstanceID()，不传网络 ID。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "InputDispatchResult",
+              "description": "返回 InputDispatchResult。Executed 表示本地或权威已记录指令，Submitted 表示本机代理提交成功。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "角色未绑定、失活、暂停、释放中或仅有旁观权限",
+          "effect": "按身份返回 Pending、Invalid 或 Denied，不接管目标。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程处理输入和固定步。",
+      "lifetime": "每个角色分别保存移动器和表现偏移。解绑或换控时清除历史，不保存玩家视图。",
+      "usage": "服务器在消费目标的同一固定步回调中调用可把目标裁为 Cancelled。必须丢弃该步原提议并自行撤回已写入的速度，失焦另用 Move 传 Focused=false。",
+      "example": "const auto result = movement.Stop(Players(), Self());"
+    }
+  }
+}

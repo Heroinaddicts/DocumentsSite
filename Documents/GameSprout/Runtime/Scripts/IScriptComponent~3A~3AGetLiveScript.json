@@ -1,0 +1,40 @@
+{
+  "id": "runtime-1da1e4106885793504d6",
+  "name": "IScriptComponent::GetLiveScript",
+  "description": "只读借用脚本组件已经持有的原生实例，不触发构造、初始化或启用。",
+  "order": 65,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IScriptComponent::GetLiveScript",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 181,
+          "condition": "",
+          "declaration": "virtual const IScript* GetLiveScript() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const IScript*",
+              "description": "存在可访问的实例时返回 const IScript*。等待激活的实例也可能返回非空，不能据此判断 OnCreate 或 OnInitialized 已执行。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未构造、当前执行域排除该类型、停用、已请求停止、失败或组件被移除",
+          "effect": "返回 nullptr。接口默认实现也返回 nullptr，不会尝试补建。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程即时检查，不跨线程传递实例指针。",
+      "lifetime": "组件持有实例，下次回调或结构编辑即可使借用失效。需要长期使用的信息应复制为值，再次访问时重新查询。",
+      "usage": "以同一世界中刚取得的脚本指针为目标。回调可能停用对象，调用后不要沿用借用指针。入队成功仅表示已接收，目标先停止则丢弃回调。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool Notify(IGameSproutRuntime& runtime, IScriptComponent& binding, std::string& error) {\n    auto* dispatcher = dynamic_cast<IScriptDispatcher*>(&runtime);\n    const IScript* live = binding.GetLiveScript();\n    if (!dispatcher || !live) { error = \"Script unavailable\"; return false; }\n    return dispatcher->PostScript(live, [](IScript& script) {\n        if (auto* node = script.GetGameObject()) node->SetActive(false);\n    }, error);\n}"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "id": "runtime-523aacd7b379085e6623",
+  "name": "ValidateProjectSettings",
+  "description": "检查一份项目设置能否作为 Editor 和 Player 共用的完整配置值。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::ValidateProjectSettings",
+      "header": "RuntimeProjectSettings.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeProjectSettings.h",
+      "signatures": [
+        {
+          "line": 36,
+          "condition": "",
+          "declaration": "inline bool ValidateProjectSettings(const RuntimeProjectSettings& value,std::string& error);",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const RuntimeProjectSettings &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，待检的抗锯齿枚举、固定 32 层及碰撞行、标签和 NextTagID。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出，首个失败原因，开始检查前清空。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "抗锯齿为 Off、SSAA2x 或 SSAA4x，内置层固定、名称有效且唯一、矩阵对称、标签身份及高水位有效时返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "内置层或 Untagged 被改、标签数不在 1 至 65536、重复名称或 ID、ID 不小于 NextTagID 等",
+          "effect": "返回 false。不会核对磁盘版本或场景引用。"
+        }
+      ],
+      "threading": "纯值计算，无宿主线程要求。共享输入在计算期间须保持不变。",
+      "lifetime": "仅读取传入值，不保存引用，结果由调用方持有。",
+      "usage": "在允许修改设置的安全点复制当前快照，仅修改目标项。先验证数据，再由当前世界检查是否可以应用。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeProjectSettings.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool SetQuality(IGameSproutRuntime& runtime, std::string& error) {\n    RuntimeProjectSettings settings = runtime.GetProjectSettings();\n    settings.AntiAliasing = AntiAliasingMode::SSAA2x;\n    if (!ValidateProjectSettings(settings, error)) return false;\n    return runtime.SetProjectSettings(settings, error);\n}"
+    }
+  }
+}

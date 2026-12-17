@@ -1,0 +1,47 @@
+{
+  "id": "runtime-01721bfbade6125338f6",
+  "name": "IWeatherRuntime::UnsubscribeLightning",
+  "description": "停止指定的闪电回调，保留其他订阅。",
+  "order": 77,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IWeatherRuntime::UnsubscribeLightning",
+      "header": "RuntimeWeatherApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeWeatherApi.h",
+      "signatures": [
+        {
+          "line": 136,
+          "condition": "",
+          "declaration": "virtual void UnsubscribeLightning(std::uint64_t) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入同一 Runtime 的 SubscribeLightning 返回的订阅令牌。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。移除对应注册项，可阻止后续通知，不中断正在执行的回调。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由宿主线程调用，允许在对应回调内注销。",
+      "lifetime": "注销后 Runtime 释放注册持有的回调，当前正在派发的回调副本在调用结束后释放。",
+      "usage": "无返回值。移除对应注册项，可阻止后续通知，不中断正在执行的回调。\n零令牌、未知令牌或重复注销均无操作。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeWeatherApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nvoid UseUnsubscribeLightning(IWeatherRuntime& weather, std::uint64_t id) {\n    weather.UnsubscribeLightning(id);\n}"
+    }
+  }
+}

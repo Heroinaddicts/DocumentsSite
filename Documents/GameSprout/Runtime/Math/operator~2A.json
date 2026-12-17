@@ -1,0 +1,106 @@
+{
+  "id": "runtime-ec48526455c855a160cd",
+  "name": "operator*",
+  "description": "支持标量写在左侧的双精度三维向量缩放，例如距离乘单位方向。\n把左侧单精度矩阵提升后与双精度矩阵组合，适合投影矩阵乘绝对视图矩阵。",
+  "order": 82,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::operator*",
+      "header": "Math/WorldMath.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/WorldMath.h",
+      "signatures": [
+        {
+          "line": 35,
+          "condition": "",
+          "declaration": "constexpr Vector3d operator*(double s, Vector3d v);",
+          "parameters": [
+            {
+              "name": "s",
+              "type": "double",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "m",
+              "description": "s 输入 double 倍率或以米计的距离，负值反向。",
+              "constraints": []
+            },
+            {
+              "name": "v",
+              "type": "Vector3d",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "v 输入被缩放的 Vector3d，若按距离求位移，须为单位方向。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "v 输入被缩放的 Vector3d，若按距离求位移，须为单位方向。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector3d",
+              "description": "返回与 v * s 相同的 Vector3d，不改变输入。"
+            }
+          ]
+        },
+        {
+          "line": 101,
+          "condition": "",
+          "declaration": "constexpr Mat4d operator*(const Mat4& lhs, const Mat4d& rhs);",
+          "parameters": [
+            {
+              "name": "lhs",
+              "type": "const Mat4 &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "lhs 输入左侧 Mat4，例如从视图到裁剪空间的投影。",
+              "constraints": []
+            },
+            {
+              "name": "rhs",
+              "type": "const Mat4d &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "rhs 输入先作用的 Mat4d，例如世界到视图矩阵，其输出须匹配 lhs 的输入。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "rhs 输入先作用的 Mat4d，例如世界到视图矩阵，其输出须匹配 lhs 的输入。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Mat4d",
+              "description": "返回 Mat4d(lhs) * rhs 的双精度结果，不会先把右侧大坐标矩阵降为 float。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "无共享状态，可在任意线程对稳定输入重入调用。",
+      "lifetime": "结果按值返回，可独立于参与计算的对象使用。",
+      "usage": "重载 1　返回与 v * s 相同的 Vector3d，不改变输入。\n重载 2　返回 Mat4d(lhs) * rhs 的双精度结果，不会先把右侧大坐标矩阵降为 float。\n重载 1　不做长度限制。负倍率反向，零倍率将有限向量归零，溢出或非有限结果需自行处理。\n重载 2　不检查空间是否衔接、有限性或乘法溢出，左矩阵已有的单精度舍入仍会保留。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/WorldMath.h\"\n\nusing namespace GameSproutRuntime;\n\nauto Apply(double s, Vector3d v) {\n    return s * v;\n}"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "runtime-d72aec9a4ba7c023cb41",
+  "name": "Viewport::TryScreenToNdc",
+  "description": "将屏幕的物理像素位置按视口偏移和大小还原为 Y 向上的规范设备坐标。",
+  "order": 70,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::Viewport::TryScreenToNdc",
+      "header": "Math/Viewport.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/Viewport.h",
+      "signatures": [
+        {
+          "line": 17,
+          "condition": "",
+          "declaration": "bool TryScreenToNdc(Vector3 screen, Vector3& output) const;",
+          "parameters": [
+            {
+              "name": "screen",
+              "type": "Vector3",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "screen 输入与 Pixels 同一坐标系的连续物理像素 XY，Z 为要保留的有限深度。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "screen 输入与 Pixels 同一坐标系的连续物理像素 XY，Z 为要保留的有限深度。"
+                }
+              ]
+            },
+            {
+              "name": "output",
+              "type": "Vector3 &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "output 输出规范 XY 和原深度，视口中心对应 XY 为零。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true 并写入结果，视口外的点可能得到超出 [-1,1] 的分量。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "宽高非正或非有限、任一结果非有限",
+          "effect": "返回 false 并保留输出。不检查深度范围或点是否落在视口内。"
+        }
+      ],
+      "threading": "可在任意线程对稳定输入重入调用。写入同一输出对象时需要外部同步。",
+      "lifetime": "输出由调用方提供并持有，调用结束后不保留输入或输出的引用。",
+      "usage": "成功返回 true 并写入结果，视口外的点可能得到超出 [-1,1] 的分量。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/Viewport.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseTryScreenToNdc(const Viewport& viewport, Vector3 screen, Vector3& output) {\n    return viewport.TryScreenToNdc(screen, output);\n}"
+    }
+  }
+}

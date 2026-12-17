@@ -1,0 +1,29 @@
+{
+  "id": "runtime-09f920d562838c8b038a",
+  "name": "ITextComponent",
+  "description": "在画布上显示可校验的 UTF-8 文本并配置字号等外观。",
+  "order": 51,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::ITextComponent",
+      "header": "RuntimeUIApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeUIApi.h",
+      "signatures": [
+        {
+          "line": 61,
+          "condition": "",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE ITextComponent : public IComponent {\npublic:\n    virtual const std::string& GetText() const = 0;\n    virtual bool SetText(const std::string& text) = 0;\n    virtual const ResourceReference& GetFont() const = 0;\n    virtual void SetFont(const ResourceReference& font) = 0;\n    virtual Color GetColor() const = 0;\n    virtual void SetColor(Color color) = 0;\n    virtual float GetFontSize() const = 0;\n    virtual bool SetFontSize(float size) = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "对象和组件由 Runtime 管理。移除、停用或销毁后重新查找，不跨生命周期持有指针。",
+      "usage": "在画布上显示可校验的 UTF-8 文本并配置字号等外观。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeUIApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool ShowScore(ITextComponent& label, unsigned score) {\n    return label.SetText(std::to_string(score));\n}"
+    }
+  }
+}

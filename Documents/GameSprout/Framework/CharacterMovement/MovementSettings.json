@@ -1,0 +1,66 @@
+{
+  "id": "fw-052335a72c05780a",
+  "name": "MovementSettings",
+  "description": "设置角色水平推进、到达、受阻及权威核对参数。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutFramework::MovementSettings",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 79,
+          "condition": "",
+          "declaration": "struct MovementSettings {\n    float Speed = 3.f;\n    double ArrivalRadius = .01;\n    float BlockedSeconds = .5f;\n    double CorrectionTolerance = .05;\n    float VerificationSeconds = 5.f;\n    std::uint64_t SupportObject = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Speed",
+          "type": "float",
+          "value": "3.f",
+          "description": "水平满速，米每秒。"
+        },
+        {
+          "name": "ArrivalRadius",
+          "type": "double",
+          "value": ".01",
+          "description": "到达半径，米。只比较 XZ 平面距离。"
+        },
+        {
+          "name": "BlockedSeconds",
+          "type": "float",
+          "value": ".5f",
+          "description": "连续无有效进展的秒数，0 关闭超时。"
+        },
+        {
+          "name": "CorrectionTolerance",
+          "type": "double",
+          "value": ".05",
+          "description": "允许的位置偏差，米。"
+        },
+        {
+          "name": "VerificationSeconds",
+          "type": "float",
+          "value": "5.f",
+          "description": "持续模拟期间权威核对间隔，秒。"
+        },
+        {
+          "name": "SupportObject",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "本地运动学支撑刚体根 ID，离地、跳跃或失效时清零。"
+        }
+      ],
+      "errors": [],
+      "threading": "在 Runtime 所属线程处理输入和固定步。",
+      "lifetime": "按值传入固定步。支撑对象 ID 只在当前世界有效。",
+      "usage": "所有浮点参数必须有限。速度和核对周期为正，半径、受阻时间和校正容差非负。支撑物由项目脚底探测确认，默认驱动不自动探测地面。",
+      "example": "// 在脚本 FixedUpdate 中，dt 为当前固定步秒数。\nMovementSettings settings{};\nsettings.Speed = 4.f;\nconst auto step = movement.Drive(Players(), Self(), dt, settings);\nif (step.Status == MovementStatus::Invalid) return;"
+    }
+  }
+}

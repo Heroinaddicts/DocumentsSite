@@ -1,0 +1,52 @@
+{
+  "id": "runtime-08f5101483b7acf6d5bc",
+  "name": "IRigidbodyComponent::SetEnabled",
+  "description": "启用或停用刚体，保留运动参数和子碰撞器自己的启用状态。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRigidbodyComponent::SetEnabled",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 30,
+          "condition": "",
+          "declaration": "bool SetEnabled(bool enabled);",
+          "parameters": [
+            {
+              "name": "enabled",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 enabled。true 恢复刚体参与，false 令其截断上级刚体查找，仍启用的形状改按静态几何同步。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "完整设置有效即返回 true。切换时清除显示位姿覆盖并通知变更，下次同步更新形状归属。重复设置同值不会重复通知。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "布尔值本身无非法取值，整组设置校验失败",
+          "effect": "返回 false 且不改配置。若要让射线也忽略该形状，还应禁用碰撞器或设置查询过滤。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程修改组件。变更通知由 Runtime 调度，不在回调中递归推进物理。",
+      "lifetime": "组件保存配置值，不保留实参地址。组件由 Runtime 持有，移除后须重新查找。",
+      "usage": "完整设置有效即返回 true。切换时清除显示位姿覆盖并通知变更，下次同步更新形状归属。重复设置同值不会重复通知。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetEnabled(IRigidbodyComponent& body, bool enabled) {\n    return body.SetEnabled(enabled);\n}"
+    }
+  }
+}

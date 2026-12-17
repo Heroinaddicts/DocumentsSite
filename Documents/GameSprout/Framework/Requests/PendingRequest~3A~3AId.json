@@ -1,0 +1,35 @@
+{
+  "id": "fw-1b4b8b7f5dfb91df",
+  "name": "PendingRequest::Id",
+  "description": "取得原请求的本地编号。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::PendingRequest::Id",
+      "header": "GameSproutFramework/Requests.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Requests.h",
+      "signatures": [
+        {
+          "line": 307,
+          "condition": "",
+          "declaration": "[[nodiscard]] std::uint64_t Id() const noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "description": "成功入队时返回非零编号，其他情况为 0。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程处理。规则与回执由 Runtime 分别派发。",
+      "lifetime": "票据只弱引用待处理记录。复制或丢弃票据不会取消请求，跨实例、换连接或收到结果后不可重试。",
+      "usage": "单机在当前实例分配，联机在本次连接内分配。不可凭相同编号重建票据。",
+      "example": "if (pending) { auto id = pending.Id(); }"
+    }
+  }
+}

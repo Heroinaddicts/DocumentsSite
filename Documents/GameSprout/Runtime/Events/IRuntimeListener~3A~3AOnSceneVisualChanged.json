@@ -1,0 +1,47 @@
+{
+  "id": "runtime-9c5ca5bf999f9b697370",
+  "name": "IRuntimeListener::OnSceneVisualChanged",
+  "description": "接收合并后的场景视觉失效通知，触发按需重绘。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRuntimeListener::OnSceneVisualChanged",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 518,
+          "condition": "",
+          "declaration": "virtual void OnSceneVisualChanged(std::uint64_t);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要更新显示的场景实例号。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值，动画求值也能产生视觉变化。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "Runtime 宿主线程回调，编辑应避开执行中的重入。",
+      "lifetime": "回调参数仅本次可用。复制所需值，释放监听者前先注销。",
+      "usage": "由宿主登记监听者，回调内只消费当前事件。销毁监听者前注销。\n不能由此断言作者数据已修改，保存提示需检查文档状态。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nstruct EventCount : IRuntimeListener {\n    unsigned count = 0;\n    void OnSceneNodeEvent(const SceneNodeEvent&) override {}\n    void OnSceneVisualChanged(std::uint64_t) override { ++count; }\n};"
+    }
+  }
+}

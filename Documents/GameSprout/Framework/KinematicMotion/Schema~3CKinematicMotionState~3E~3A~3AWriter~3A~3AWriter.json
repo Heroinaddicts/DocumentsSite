@@ -1,0 +1,41 @@
+{
+  "id": "fw-c5d6e4fdf37f92a7",
+  "name": "Schema<KinematicMotionState>::Writer::Writer",
+  "description": "将运动段写入代理绑定到规则草稿。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::Schema<KinematicMotionState>::Writer::Writer",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 68,
+          "condition": "",
+          "declaration": "explicit Writer(Detail::Draft<T>& draft);",
+          "parameters": [
+            {
+              "name": "draft",
+              "type": "Detail::Draft<T>&",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "框架当前的运动段属性草稿。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由 Runtime 在所属线程执行，运动学刚体在 FixedUpdate 中推进。",
+      "lifetime": "草稿由规则持有，使用限制与该规则的 State 相同。",
+      "usage": "由框架创建，脚本使用已绑定的 State。不能通过新建 Writer 给客户端增加写权限。",
+      "example": "const Schema<KinematicMotionState>::Writer& writer = State;\nconst auto segment = writer.Read();"
+    }
+  }
+}

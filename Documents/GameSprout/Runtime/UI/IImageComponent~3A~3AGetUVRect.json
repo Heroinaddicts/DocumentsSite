@@ -1,0 +1,35 @@
+{
+  "id": "runtime-35ef00b5a392ebb87ecc",
+  "name": "IImageComponent::GetUVRect",
+  "description": "读取图像从贴图采样的 UV 子矩形。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IImageComponent::GetUVRect",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 362,
+          "condition": "",
+          "declaration": "virtual Rect GetUVRect() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "Rect",
+              "description": "返回包含起点和尺寸的 Rect 副本，默认起点 (0,0)、尺寸 (1,1)，覆盖整张纹理。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程调用，与组件变更、布局和销毁串行执行。",
+      "lifetime": "组件由 Runtime 持有，返回独立值。后续修改不会同步到此前取出的副本。",
+      "usage": "返回包含起点和尺寸的 Rect 副本，默认起点 (0,0)、尺寸 (1,1)，覆盖整张纹理。\n无错误码。UV 可能超出单位区间，不能当作控件像素边界。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadUVRect(const IImageComponent& image) {\n    return image.GetUVRect();\n}"
+    }
+  }
+}

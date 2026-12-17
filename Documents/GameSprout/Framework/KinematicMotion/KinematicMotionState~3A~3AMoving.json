@@ -1,0 +1,35 @@
+{
+  "id": "fw-bbf70c3e963b413c",
+  "name": "KinematicMotionState::Moving",
+  "description": "检查该采样时刻是否还有剩余步数。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::KinematicMotionState::Moving",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 29,
+          "condition": "",
+          "declaration": "[[nodiscard]] bool Moving() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "仅当 Elapsed 小于 Steps 时返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由 Runtime 在所属线程执行，运动学刚体在 FixedUpdate 中推进。",
+      "lifetime": "独立的值副本，不持有刚体或脚本。",
+      "usage": "只计算当前段的值，不读回物理世界，也不改变进度。",
+      "example": "const auto value = State.Read().Moving();"
+    }
+  }
+}

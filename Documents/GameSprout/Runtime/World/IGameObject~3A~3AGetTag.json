@@ -1,0 +1,35 @@
+{
+  "id": "runtime-3317306cf26d9b86f662",
+  "name": "IGameObject::GetTag",
+  "description": "取得当前语义标签对应的显示名。",
+  "order": 23,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameObject::GetTag",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 167,
+          "condition": "",
+          "declaration": "virtual const std::string& GetTag() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const std::string&",
+              "description": "返回项目设置中标签名称的只读引用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "借用到项目设置改变为止，长期使用请复制。",
+      "usage": "返回项目设置中标签名称的只读引用。\n不要按名称推断 Layer。两者独立。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\ndecltype(auto) ReadTag(const IGameObject& node) {\n    return node.GetTag();\n}"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "runtime-abf500a47e67295734f3",
+  "name": "HumanBoneMapping",
+  "description": "将标准人体骨位对齐到具体模型的参考轴。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::HumanBoneMapping",
+      "header": "RuntimeHumanData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeHumanData.h",
+      "signatures": [
+        {
+          "line": 23,
+          "condition": "",
+          "declaration": "struct HumanBoneMapping {\n    HumanBone Bone = HumanBone::Hips;\n    std::string Path;\n    Quaternion Axis;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Bone",
+          "type": "HumanBone",
+          "value": "HumanBone::Hips",
+          "description": "映射到的解剖骨位。"
+        },
+        {
+          "name": "Path",
+          "type": "std::string",
+          "value": "",
+          "description": "该骨位在源骨架中的层级路径。"
+        },
+        {
+          "name": "Axis",
+          "type": "Quaternion",
+          "value": "",
+          "description": "由几何导出的旋转，将标准解剖轴转到参考姿态模型空间。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Path。该骨位在源骨架中的层级路径。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeHumanData.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadPath(const HumanBoneMapping& data) {\n    return data.Path;\n}"
+    }
+  }
+}

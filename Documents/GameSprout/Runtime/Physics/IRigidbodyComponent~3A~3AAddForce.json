@@ -1,0 +1,58 @@
+{
+  "id": "runtime-2f906400375ed696e0ac",
+  "name": "IRigidbodyComponent::AddForce",
+  "description": "给已启用的动态刚体累加下一物理步使用的世界力，适合每个固定步持续推拉。",
+  "order": 43,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRigidbodyComponent::AddForce",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 92,
+          "condition": "",
+          "declaration": "virtual bool AddForce(Vector3) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "Vector3",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "N",
+              "description": "输入世界力向量，单位 N，三分量及与本步待施力相加的结果均须有限，无需预乘时间步长。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入世界力向量，单位 N，三分量及与本步待施力相加的结果均须有限，无需预乘时间步长。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，同一步多次提交相加。全冻结时合法请求返回 true 但不储存力。不会立刻改变线速度。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "刚体未启用、非 Dynamic、输入或累计结果非有限",
+          "effect": "返回 false，保留现有累计力。持续施力需要每步重新提交。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程提交，可在脚本固定更新中调用。由后续物理同步处理。",
+      "lifetime": "向量按值累加在组件中。正时间同步提交给后端后清空，零时间射线同步不消费。全冻结或会话重置会清除累计值。",
+      "usage": "成功返回 true，同一步多次提交相加。全冻结时合法请求返回 true 但不储存力。不会立刻改变线速度。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseAddForce(IRigidbodyComponent& body, Vector3 direction) {\n    return body.AddForce(direction);\n}"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "fw-5f5e4a3c7804e137",
+  "name": "NetworkIdentity::IsAuthority",
+  "description": "判断目标是否由本世界作权威模拟。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::NetworkIdentity::IsAuthority",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 45,
+          "condition": "",
+          "declaration": "bool IsAuthority() const noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "仅 Authority 返回 true。单机的 Local 返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在当前脚本获派的 Runtime 回调内调用。",
+      "lifetime": "每次进入回调重新取 Players()。只跨帧保存值，并在换世界或重连时重新核对身份。",
+      "usage": "只读取快照中的 Role。若要执行操作请在当前回调中调用 DispatchInput。",
+      "example": "const auto id = Players().Identity(Self());\nconst bool match = id.IsAuthority();"
+    }
+  }
+}

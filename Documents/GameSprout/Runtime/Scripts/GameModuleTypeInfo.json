@@ -1,0 +1,48 @@
+{
+  "id": "runtime-7bbd87a12a5607604a4a",
+  "name": "GameModuleTypeInfo",
+  "description": "运行时可查询的游戏模块身份描述。",
+  "order": 47,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::GameModuleTypeInfo",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 118,
+          "condition": "",
+          "declaration": "struct GameModuleTypeInfo {\n    std::string Name;\n    std::string SourceGuid;\n    std::string SourceFile;\n    bool operator==(const GameModuleTypeInfo&) const = default;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Name",
+          "type": "std::string",
+          "value": "",
+          "description": "按完整 C++ 名称定位模块。"
+        },
+        {
+          "name": "SourceGuid",
+          "type": "std::string",
+          "value": "",
+          "description": "定义该模块的源资产 GUID。"
+        },
+        {
+          "name": "SourceFile",
+          "type": "std::string",
+          "value": "",
+          "description": "模块声明所在源文件。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 GameModuleTypeInfo::operator== 使用。比较两个游戏模块的登记信息，判断同名模块是否还对应同一源。\n仅读取传入值，不保存引用，结果由调用方持有。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(\n        const GameModuleTypeInfo& gameModuleTypeInfo,\n        const GameModuleTypeInfo& gameModuleTypeInfo1) {\n    return gameModuleTypeInfo == gameModuleTypeInfo1;\n}"
+    }
+  }
+}

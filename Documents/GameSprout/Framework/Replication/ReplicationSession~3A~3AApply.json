@@ -1,0 +1,74 @@
+{
+  "id": "fw-ee4e358bf590b3cc",
+  "name": "ReplicationSession::Apply",
+  "description": "在客户端校验并应用收到的对象基线或增量，生成确认帧。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::Apply",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 46,
+          "condition": "",
+          "declaration": "bool Apply(std::span<const std::uint8_t> frame, std::vector<std::uint8_t>& ack, std::string& error);",
+          "parameters": [
+            {
+              "name": "frame",
+              "type": "std::span<const std::uint8_t>",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "可靠有序通道收到的一份完整帧，不含传输层长度前缀。",
+              "constraints": []
+            },
+            {
+              "name": "ack",
+              "type": "std::vector<std::uint8_t>&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收该对象帧的确认，调用前先清空。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败时接收具体原因。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，并回送非空 ack。失败返回 false 并填写 error。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "缺口、错误场景或代次、投影校验或对象绑定失败、派发中重入",
+          "effect": "返回 false，不确认失败帧。"
+        }
+      ],
+      "threading": "仅宿主在 Runtime 所属线程的模拟外安全点调用，依次处理完整帧。",
+      "lifetime": "每个世界持有一个会话，释放场景和游戏模块前 Reset。传输缓冲由宿主持有，返回后不保留输入跨度。",
+      "usage": "接收端按世界、场景、席位、序号和对象代次校验。完整投影校验后发布并恢复等待的表现脚本。切换到新连接时清除旧玩家与未决请求，单纯撤权换基线不等于重新入席。",
+      "example": "std::vector<std::uint8_t> ack;\nif (!session.Apply(frame, ack, error)) return;\nif (!ack.empty()) sendFrame(ack);"
+    }
+  }
+}

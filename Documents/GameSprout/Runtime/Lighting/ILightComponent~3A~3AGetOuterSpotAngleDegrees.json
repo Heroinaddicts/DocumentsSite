@@ -1,0 +1,35 @@
+{
+  "id": "runtime-f3d8c5b2fc097764a254",
+  "name": "ILightComponent::GetOuterSpotAngleDegrees",
+  "description": "取得聚光照射截止处的完整外锥角。",
+  "order": 49,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ILightComponent::GetOuterSpotAngleDegrees",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 292,
+          "condition": "",
+          "declaration": "float GetOuterSpotAngleDegrees() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "float",
+              "description": "返回 1 至 179 度范围内的外角，单位为度。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程访问组件，与场景更新串行。",
+      "lifetime": "组件由节点拥有，返回值为独立副本，组件移除后不可继续调用。",
+      "usage": "返回 1 至 179 度范围内的外角，单位为度。\n无失败状态，其他灯型仍保留此值，不能当作半角使用。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadOuterSpotAngleDegrees(const ILightComponent& light) {\n    return light.GetOuterSpotAngleDegrees();\n}"
+    }
+  }
+}

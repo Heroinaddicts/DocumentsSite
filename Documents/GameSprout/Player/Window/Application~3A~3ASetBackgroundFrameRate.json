@@ -1,0 +1,63 @@
+{
+  "id": "player-c1623d4889092c93b565",
+  "name": "Application::SetBackgroundFrameRate",
+  "description": "设置可见窗口失焦后的画面提交上限。可用于多开调试时让后台窗口跟随前台，也可以单独限制后台绘制开销。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutHost::Application::SetBackgroundFrameRate",
+      "header": "GameSproutHost/ClientHostApi.h",
+      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ClientHostApi.h",
+      "signatures": [
+        {
+          "line": 41,
+          "condition": "",
+          "declaration": "virtual bool SetBackgroundFrameRate(int fps) = 0;",
+          "parameters": [
+            {
+              "name": "fps",
+              "type": "int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "FPS",
+              "description": "传 -1 继承前台策略，或传 1 至 360 作为每秒帧数上限。0 无效。要在失焦后继续运行，还需允许 RunInBackground。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "-1",
+                  "description": "跟随前台策略。"
+                },
+                {
+                  "operator": "note",
+                  "value": "1..360",
+                  "description": "指定独立上限，0 无效。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "接受设置返回 true，在帧间采用新策略。只调整本窗口的提交频率，不改变固定步时长。窗口隐藏或最小化时仍跳过绘制。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "fps 既不是 -1 也不在 1 至 360 范围内，或启动参数含 --background-fps",
+          "effect": "返回 false，保留原后台帧率设置。"
+        }
+      ],
+      "threading": "在所属 Runtime 线程的脚本回调内设置，避免其他线程并发修改窗口策略。",
+      "lifetime": "宿主复制整数值并保留到该项再次修改或窗口服务销毁。借用的 Application 指针只在当前回调内使用。",
+      "usage": "仅对允许继续运行的可见失焦窗口生效。传 -1 可恢复前台策略。窗口隐藏或最小化时跳过绘制。",
+      "example": "#include <GameSproutHost/ClientHostApi.h>\nbool LimitUnfocusedWindow(GameSproutRuntime::IGameSproutRuntime* runtime) {\n    auto* app = GameSproutHost::Application::Find(runtime);\n    if (!app) return false;\n    return app->SetBackgroundFrameRate(30);\n}"
+    }
+  }
+}

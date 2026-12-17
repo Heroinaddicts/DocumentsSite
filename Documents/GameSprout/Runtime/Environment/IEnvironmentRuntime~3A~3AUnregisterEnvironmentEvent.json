@@ -1,0 +1,58 @@
+{
+  "id": "runtime-511efbd4df8e0a9eebda",
+  "name": "IEnvironmentRuntime::UnregisterEnvironmentEvent",
+  "description": "从当前 Runtime 注销自定义事件字段定义。",
+  "order": 41,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IEnvironmentRuntime::UnregisterEnvironmentEvent",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 156,
+          "condition": "",
+          "declaration": "virtual bool UnregisterEnvironmentEvent(const std::string&)=0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const std::string &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入事件类型标识，须与注册时的 Type 精确一致。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入事件类型标识，须与注册时的 Type 精确一致。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "找到并移除描述返回 true，不会注销监听者或撤回已排队的事件。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "内置 GameSprout.Lightning 或不存在的类型",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "由 Runtime 所属宿主线程调用，和场景时钟、注册表及事件派发串行。",
+      "lifetime": "仅在查找时借用标识，删除注册项不改动调用方已取出的副本。",
+      "usage": "找到并移除描述返回 true，不会注销监听者或撤回已排队的事件。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseUnregisterEnvironmentEvent(IEnvironmentRuntime& environment, const std::string& name) {\n    return environment.UnregisterEnvironmentEvent(name);\n}"
+    }
+  }
+}

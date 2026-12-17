@@ -1,0 +1,52 @@
+{
+  "id": "runtime-5ae8d98a8097887dca0e",
+  "name": "IGameObject::SetActive",
+  "description": "改变当前节点自身的激活开关，激活时安排初始化检查。",
+  "order": 41,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameObject::SetActive",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 202,
+          "condition": "",
+          "declaration": "virtual void SetActive(bool active) = 0;",
+          "parameters": [
+            {
+              "name": "active",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "true 启用本节点，false 关闭本节点。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值，后代自身开关不被覆盖。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "值未改变或目标已不可用",
+          "effect": "跳过。祖先关闭时启用自身仍不会在层级中激活。"
+        }
+      ],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "限当前对象存活期间调用，返回的值可复制保存。",
+      "usage": "无返回值，后代自身开关不被覆盖。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseSetActive(IGameObject& node, bool active) {\n    node.SetActive(active);\n}"
+    }
+  }
+}

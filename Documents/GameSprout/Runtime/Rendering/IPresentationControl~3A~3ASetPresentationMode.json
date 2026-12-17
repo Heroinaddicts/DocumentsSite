@@ -1,0 +1,69 @@
+{
+  "id": "runtime-991411a42addc36db2e6",
+  "name": "IPresentationControl::SetPresentationMode",
+  "description": "为一个空闲的窗口视口切换交换链呈现策略，不修改 RenderView 的取帧等待选项。",
+  "order": 36,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IPresentationControl::SetPresentationMode",
+      "header": "RuntimeRenderApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeRenderApi.h",
+      "signatures": [
+        {
+          "line": 32,
+          "condition": "",
+          "declaration": "virtual bool SetPresentationMode(PresentationMode mode, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "mode",
+              "type": "PresentationMode",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "目标呈现模式。切换前用 SupportsPresentationMode 检查当前窗口，传入 VSync、Mailbox 或 Immediate。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "调用方提供的可写诊断字符串。入口清空旧内容，失败时写入不能切换的原因。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "入口清空旧内容，失败时写入不能切换的原因。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "后端完成切换返回 true。可用 GetPresentationMode 核对结果。方法不会替调用方选择其他模式。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "表面不可用、请求非法或后端切换失败",
+          "effect": "返回 false。非法或不支持的请求保留原模式，重配失败则应重新查询，若返回 Unavailable 可重新设置或重建视口。"
+        }
+      ],
+      "threading": "在窗口线程、两帧之间调用。禁止在 Render、Runtime 回调、构建或关闭过程中重配窗口表面。",
+      "lifetime": "仅在本次调用期间借用错误字符串，控制接口由视口持有。重建视口后应重新取得扩展指针。",
+      "usage": "后端完成切换返回 true。可用 GetPresentationMode 核对结果。方法不会替调用方选择其他模式。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeRenderApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool TrySetPresentationMode(\n        IPresentationControl& presentationControl,\n        PresentationMode mode,\n        std::string& error) {\n    return presentationControl.SetPresentationMode(mode, error);\n}"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "runtime-463e5d0867d83fa813dc",
+  "name": "TerrainVegetationStream::TransformBounds",
+  "description": "将外置植被宿主的局部边界换算为包住旋转、缩放及剪切后区域的世界轴对齐包围盒。",
+  "order": 24,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::TerrainVegetationStream::TransformBounds",
+      "header": "RuntimeVegetationStream.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeVegetationStream.h",
+      "signatures": [
+        {
+          "line": 60,
+          "condition": "",
+          "declaration": "static WorldBounds TransformBounds(const TerrainVegetationData& binding,const Mat4d& world);",
+          "parameters": [
+            {
+              "name": "binding",
+              "type": "const TerrainVegetationData &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，含有序 BoundsMin 与 BoundsMax 的植被绑定，坐标在宿主局部空间。",
+              "constraints": []
+            },
+            {
+              "name": "world",
+              "type": "const Mat4d &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，宿主局部到世界的双精度仿射矩阵，平移以米计。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "WorldBounds",
+              "description": "返回 WorldBounds，中心由矩阵变换，半尺寸由线性部分各行绝对值乘局部半尺寸求得。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值计算，无宿主线程要求。共享输入在计算期间须保持不变。",
+      "lifetime": "仅读取传入值，不保存引用，结果由调用方持有。",
+      "usage": "返回 WorldBounds，中心由矩阵变换，半尺寸由线性部分各行绝对值乘局部半尺寸求得。\n不验证矩阵或边界次序，输入应先通过绑定校验，非有限值会污染距离判断。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeVegetationStream.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseTransformBounds(const TerrainVegetationData& binding, const Mat4d& world) {\n    return TerrainVegetationStream::TransformBounds(binding, world);\n}"
+    }
+  }
+}

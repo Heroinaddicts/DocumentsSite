@@ -1,0 +1,54 @@
+{
+  "id": "runtime-182400b76451dd83e74a",
+  "name": "Vector4d",
+  "description": "用于高精度齐次变换的双精度四分量向量。",
+  "order": 92,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::Vector4d",
+      "header": "Math/WorldMath.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/WorldMath.h",
+      "signatures": [
+        {
+          "line": 58,
+          "condition": "",
+          "declaration": "struct Vector4d {\n    double X=0;\n    double Y=0;\n    double Z=0;\n    double W=0;\n    constexpr Vector4d() = default;\n    constexpr Vector4d(double x,double y,double z,double w);\n    constexpr Vector4d(Vector4 v);\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "X",
+          "type": "double",
+          "value": "0",
+          "description": "齐次向量的双精度 X 分量。"
+        },
+        {
+          "name": "Y",
+          "type": "double",
+          "value": "0",
+          "description": "齐次向量的双精度 Y 分量。"
+        },
+        {
+          "name": "Z",
+          "type": "double",
+          "value": "0",
+          "description": "齐次向量的双精度 Z 分量。"
+        },
+        {
+          "name": "W",
+          "type": "double",
+          "value": "0",
+          "description": "双精度齐次权重，投影后参与透视除法。"
+        }
+      ],
+      "errors": [],
+      "threading": "独立数学值可在任意线程使用，不并发改写同一值。",
+      "lifetime": "由调用方按值保存，计算不依赖运行世界存活。",
+      "usage": "用于高精度齐次变换的双精度四分量向量。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/WorldMath.h\"\n\nusing namespace GameSproutRuntime;\n\nconstexpr Vector4d sample{100000.25, 0, 0, 1};"
+    }
+  }
+}

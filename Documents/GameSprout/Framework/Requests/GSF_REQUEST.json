@@ -1,0 +1,80 @@
+{
+  "id": "fw-3a85741d41583305",
+  "name": "GSF_REQUEST",
+  "description": "为请求类型声明可传输字段及其顺序。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "GSF_REQUEST",
+      "header": "GameSproutFramework/Requests.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Requests.h",
+      "signatures": [
+        {
+          "line": 316,
+          "condition": "正常编译时生成 constexpr GameSproutRequestLayout。",
+          "declaration": "#define GSF_REQUEST(Type, ...) \\\n    constexpr auto GameSproutRequestLayout(::std::type_identity<Type>) noexcept { \\\n        return ::GameSproutFramework::Detail::RequestCodec::DescribeRequest<__VA_ARGS__>( \\\n            ::std::type_identity<Type>{}, #Type, \"\" #__VA_ARGS__); \\\n    }",
+          "parameters": [
+            {
+              "name": "Type",
+              "type": "C++ 类型",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "可默认构造的请求类。",
+              "constraints": []
+            },
+            {
+              "name": "...",
+              "type": "成员指针包",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "",
+              "nullable": null,
+              "unit": "",
+              "description": "按传输顺序列出的非空数据成员指针。空类允许省略。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        },
+        {
+          "line": 5,
+          "condition": "GAMESPROUT_SCHEMA_SCAN == 1，扫描时展开为空。",
+          "declaration": "#define GSF_REQUEST(...)",
+          "parameters": [
+            {
+              "name": "...",
+              "type": "宏参数",
+              "direction": "in",
+              "required": false,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "扫描期间忽略的参数列表。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "非空类型漏掉整个成员列表、重复成员、成员不属于声明类型或字段类型不支持",
+          "effect": "编译期拒绝。未列出的其他成员不会通过网络传递。"
+        },
+        {
+          "when": "编码总量超过 4096 字节、字符串非法或浮点数非有限",
+          "effect": "Request 不入队。每个字符串另计 2 字节长度。"
+        }
+      ],
+      "threading": "布局在编译期确定。",
+      "lifetime": "放在双方共享的声明头中。使用带命名空间的类型拼写避免同名冲突。",
+      "usage": "放在请求类型所在命名空间，便于通过参数依赖查找找到布局。空类型可只传类型名。非空类型显式列出成员指针，按顺序逐项编码。支持 bool、8/16/32/64 位定宽整数、有限 float 和 double、固定底层类型的枚举及无 NUL 的 UTF-8 std::string。类型拼写、成员表拼写与次序及字段类型标签参与协议标识，忽略空白。",
+      "example": "struct UseItem { std::uint32_t Item{}; };\nGSF_REQUEST(UseItem, &UseItem::Item)\nstruct Ping {};\nGSF_REQUEST(Ping)"
+    }
+  }
+}

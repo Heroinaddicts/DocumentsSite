@@ -1,0 +1,35 @@
+{
+  "id": "runtime-2917f224f08d233f399a",
+  "name": "ICanvasComponent::GetReferenceResolution",
+  "description": "读取按屏幕尺寸缩放时用于计算宽高比值的设计分辨率。",
+  "order": 28,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ICanvasComponent::GetReferenceResolution",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 392,
+          "condition": "",
+          "declaration": "virtual Vector2 GetReferenceResolution() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector2",
+              "description": "返回设计宽度 X 和高度 Y 的副本，默认 1920 × 1080。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程调用，与组件变更、布局和销毁串行执行。",
+      "lifetime": "组件由 Runtime 持有，返回独立值。后续修改不会同步到此前取出的副本。",
+      "usage": "返回设计宽度 X 和高度 Y 的副本，默认 1920 × 1080。\n没有失败标记。此值不代表当前游戏画面的实际像素尺寸。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadReferenceResolution(const ICanvasComponent& canvas) {\n    return canvas.GetReferenceResolution();\n}"
+    }
+  }
+}

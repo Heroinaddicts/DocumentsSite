@@ -1,0 +1,29 @@
+{
+  "id": "runtime-69ea68a3cd6572008dd2",
+  "name": "InputDeviceId",
+  "description": "同一设备族在当前会话内的非零身份，不同设备族可使用相同数值。",
+  "order": 57,
+  "api": {
+    "C++": {
+      "kind": "alias",
+      "symbol": "GameSproutRuntime::InputDeviceId",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 27,
+          "condition": "",
+          "declaration": "using InputDeviceId = std::uint64_t;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "区分来自不同设备的触点时同时保存设备标识和触点标识。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nstruct ContactKey {\n    InputDeviceId device{};\n    InputContactId contact{};\n    bool operator==(const ContactKey&) const = default;\n};"
+    }
+  }
+}

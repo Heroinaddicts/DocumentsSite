@@ -1,0 +1,78 @@
+{
+  "id": "fw-4d15bfe1030e675c",
+  "name": "CharacterMovement::MoveTo",
+  "description": "向受控角色提交持久的水平目的地。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::CharacterMovement::MoveTo",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 512,
+          "condition": "",
+          "declaration": "InputDispatchResult MoveTo(const PlayerView& players, ID object, Point target);",
+          "parameters": [
+            {
+              "name": "players",
+              "type": "const PlayerView&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前回调的 ServerPlayers 或 ClientPlayers，来自 Players()。",
+              "constraints": []
+            },
+            {
+              "name": "object",
+              "type": "ID",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本世界普通对象的 Runtime ID，来自 Self() 或 GetInstanceID()，不传网络 ID。",
+              "constraints": []
+            },
+            {
+              "name": "target",
+              "type": "Point",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "米",
+              "description": "有限的双精度世界点。解算比较 XZ 距离，Y 不驱动竖直运动。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "InputDispatchResult",
+              "description": "返回 InputDispatchResult。Executed 表示本地或权威已记录指令，Submitted 表示本机代理提交成功。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "角色未绑定、失活、暂停、释放中或仅有旁观权限",
+          "effect": "按身份返回 Pending、Invalid 或 Denied，不接管目标。"
+        },
+        {
+          "when": "意图非法",
+          "effect": "返回 InvalidInput，不替换当前指令。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程处理输入和固定步。",
+      "lifetime": "每个角色分别保存移动器和表现偏移。解绑或换控时清除历史，不保存玩家视图。",
+      "usage": "在选定或改变目标时调用一次。后续步根据目标、速度及水平距离缩短末步。不要每帧再发送零方向。此接口没有步数参数，运动学平台应使用 KinematicMotion::MoveTo。",
+      "example": "// CharacterMovement movement 是每个角色独立保存的成员。\nconst auto result = movement.MoveTo(Players(), Self(), {8.0, 0.0, -2.0});"
+    }
+  }
+}

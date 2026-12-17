@@ -1,0 +1,86 @@
+{
+  "id": "runtime-b6e329695e1cf7b98c7e",
+  "name": "Vector4::Vector4",
+  "description": "构造四个分量全为零的单精度向量。\n为四维计算或齐次坐标显式设置 XYZW，保留指定的 W。",
+  "order": 65,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::Vector4::Vector4",
+      "header": "Math/Vector4.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/Vector4.h",
+      "signatures": [
+        {
+          "line": 9,
+          "condition": "",
+          "declaration": "constexpr Vector4() = default;",
+          "parameters": [],
+          "returns": []
+        },
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "constexpr Vector4(float x, float y, float z, float w);",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "x 输入第一分量，齐次输入时为源空间 X。",
+              "constraints": []
+            },
+            {
+              "name": "y",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "y 输入第二分量，齐次输入时为源空间 Y。",
+              "constraints": []
+            },
+            {
+              "name": "z",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "z 输入第三分量，齐次输入时为源空间 Z。",
+              "constraints": []
+            },
+            {
+              "name": "w",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "w 输入第四分量，仿射变换下的点用 1，方向用 0。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "重载 2　构造",
+          "effect": "不检查有限性或 W，做透视除法前应验证 W 可用。"
+        }
+      ],
+      "threading": "可在任意线程构造独立对象，构造完成后再向其他线程发布。",
+      "lifetime": "分量存储在新对象内，构造完成后无需保留输入。",
+      "usage": "重载 1　X、Y、Z、W 都初始化为 0.0f。\n重载 2　按原顺序构造 Vector4，不执行透视除法。\n重载 1　固定初始化不会失败。用作齐次点时需要另设 W 为 1。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/Vector4.h\"\n\nusing namespace GameSproutRuntime;\n\nconstexpr Vector4 sample{1, 2, 3, 1};"
+    }
+  }
+}

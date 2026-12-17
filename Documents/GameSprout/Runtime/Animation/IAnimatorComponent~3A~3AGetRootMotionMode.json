@@ -1,0 +1,35 @@
+{
+  "id": "runtime-7fda710bb91b02f985e4",
+  "name": "IAnimatorComponent::GetRootMotionMode",
+  "description": "检查 Animator 使用何种方式处理根轨迹。",
+  "order": 23,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::GetRootMotionMode",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 35,
+          "condition": "",
+          "declaration": "virtual RootMotionMode GetRootMotionMode() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "RootMotionMode",
+              "description": "返回 Disabled、ExtractOnly 或 ApplyToObject，读取不改变播放。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "仅在所属 Runtime 宿主线程使用。禁止递归推进 Update 或从资源提供者回调重入。",
+      "lifetime": "返回值是独立副本，不随组件之后的修改而更新。",
+      "usage": "返回 Disabled、ExtractOnly 或 ApplyToObject，读取不改变播放。\n模式本身不能证明片段含根轨迹，实际位移还取决于层遮罩与监听者处理。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadRootMotionMode(const IAnimatorComponent& animator) {\n    return animator.GetRootMotionMode();\n}"
+    }
+  }
+}

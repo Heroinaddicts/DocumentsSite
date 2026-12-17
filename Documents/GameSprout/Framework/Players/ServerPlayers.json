@@ -1,0 +1,29 @@
+{
+  "id": "fw-4d8bfe0c6b354ded",
+  "name": "ServerPlayers",
+  "description": "封装服务器授控、输入消费和运动发布。",
+  "order": 24,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutFramework::ServerPlayers",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 406,
+          "condition": "",
+          "declaration": "class ServerPlayers final : public PlayerView {\npublic:\n    using PlayerView::PlayerView;\n    bool GrantControl(PlayerHandle player, std::uint64_t object) const;\n    bool RevokeControl(PlayerHandle player) const;\n    std::uint64_t ControlledObject(PlayerHandle player) const;\n    PlayerInput ConsumeInput(PlayerHandle player, std::uint64_t object) const;\n    bool SetMotion(PlayerHandle player, std::uint64_t object, float yawDegrees, std::uint32_t action) const;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在当前脚本获派的 Runtime 回调内调用。",
+      "lifetime": "每次进入回调重新取 Players()。只跨帧保存值，并在换世界或重连时重新核对身份。",
+      "usage": "从 ServerScript 的 Players() 取得。单机脚本也会执行，但默认无联机名册。授控和运动不属于属性事务。",
+      "example": "auto players = Players();\nif (auto first = players.Find(1)) players.GrantControl(first, Self());"
+    }
+  }
+}

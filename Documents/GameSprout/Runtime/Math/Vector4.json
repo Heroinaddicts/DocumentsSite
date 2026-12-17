@@ -1,0 +1,54 @@
+{
+  "id": "runtime-7abc130dd30610efc218",
+  "name": "Vector4",
+  "description": "四个单精度分量，可用作齐次坐标或着色参数。",
+  "order": 64,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::Vector4",
+      "header": "Math/Vector4.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/Vector4.h",
+      "signatures": [
+        {
+          "line": 4,
+          "condition": "",
+          "declaration": "struct Vector4 {\n    float X = 0.0f;\n    float Y = 0.0f;\n    float Z = 0.0f;\n    float W = 0.0f;\n    constexpr Vector4() = default;\n    constexpr Vector4(float x, float y, float z, float w);\n    constexpr Vector4 operator+(Vector4 value) const;\n    constexpr Vector4 operator*(float value) const;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "X",
+          "type": "float",
+          "value": "0.0f",
+          "description": "四维量的第一分量。"
+        },
+        {
+          "name": "Y",
+          "type": "float",
+          "value": "0.0f",
+          "description": "四维量的第二分量。"
+        },
+        {
+          "name": "Z",
+          "type": "float",
+          "value": "0.0f",
+          "description": "四维量的第三分量。"
+        },
+        {
+          "name": "W",
+          "type": "float",
+          "value": "0.0f",
+          "description": "第四分量，齐次坐标中用于区分点与方向。"
+        }
+      ],
+      "errors": [],
+      "threading": "独立数学值可在任意线程使用，不并发改写同一值。",
+      "lifetime": "由调用方按值保存，计算不依赖运行世界存活。",
+      "usage": "四个单精度分量，可用作齐次坐标或着色参数。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/Vector4.h\"\n\nusing namespace GameSproutRuntime;\n\nconstexpr Vector4 sample{1, 2, 3, 1};"
+    }
+  }
+}

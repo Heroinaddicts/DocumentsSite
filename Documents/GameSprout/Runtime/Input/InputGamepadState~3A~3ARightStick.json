@@ -1,0 +1,35 @@
+{
+  "id": "runtime-ba84163aa537a1a6ac4b",
+  "name": "InputGamepadState::RightStick",
+  "description": "把标准手柄右摇杆的两根轴组合为方向向量，常用于视角控制。",
+  "order": 85,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::InputGamepadState::RightStick",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 132,
+          "condition": "",
+          "declaration": "Vector2 RightStick() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector2",
+              "description": "返回 (RightX, RightY)，X 右正、Y 上正，各轴按 −1 到 1 读取。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "借用 Runtime 输入时在宿主线程读取。对自行复制的快照可做只读查询，不得与同一份数据的修改并发。",
+      "lifetime": "结果按值复制，可在源快照更新后保留，但只代表采样时的状态。",
+      "usage": "返回 (RightX, RightY)，X 右正、Y 上正，各轴按 −1 到 1 读取。\n无失败分支。未施加灵敏度或死区，直接用于相机时由调用者决定是否翻转 Y 和限制长度。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseRightStick(const InputGamepadState& inputGamepadState) {\n    return inputGamepadState.RightStick();\n}"
+    }
+  }
+}

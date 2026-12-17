@@ -1,0 +1,63 @@
+{
+  "id": "runtime-271608e476e27ca9b804",
+  "name": "IGameObject::SetComponentIndex",
+  "description": "在对象内部重排组件槽位，用于恢复检查器中的原顺序。",
+  "order": 53,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameObject::SetComponentIndex",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 239,
+          "condition": "",
+          "declaration": "virtual bool SetComponentIndex(IComponent*, std::size_t);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "IComponent *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "本对象上存活的组件指针。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "std::size_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "目标索引从零开始，普通组件限制在第 1 槽至末槽。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示位置已满足或移动成功。Transform 始终占第零槽。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "执行或遍历中、对象不可用、组件待移除或不归属",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "宿主线程，必须在 Runtime 执行区间外调用。",
+      "lifetime": "只移动槽位，组件实例身份不变。",
+      "usage": "true 表示位置已满足或移动成功。Transform 始终占第零槽。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <cstddef>\n\nusing namespace GameSproutRuntime;\n\nbool TrySetComponentIndex(IGameObject& node, IComponent* component, std::size_t values) {\n    return node.SetComponentIndex(component, values);\n}"
+    }
+  }
+}

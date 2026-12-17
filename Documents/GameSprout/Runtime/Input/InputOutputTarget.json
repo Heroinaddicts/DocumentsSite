@@ -1,0 +1,42 @@
+{
+  "id": "runtime-547a87b4fcdb709de0d5",
+  "name": "InputOutputTarget",
+  "description": "区分输入反馈的接收方。",
+  "order": 98,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::InputOutputTarget",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 202,
+          "condition": "",
+          "declaration": "enum class InputOutputTarget : std::uint8_t {\n    Window,\n    Device\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Window",
+          "type": "",
+          "value": "0",
+          "description": "递交给宿主窗口的光标或输入法请求。"
+        },
+        {
+          "name": "Device",
+          "type": "",
+          "value": "1",
+          "description": "递交给特定硬件的反馈命令。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Device 枚举值的精确相等。递交给特定硬件的反馈命令。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsDevice(InputOutputTarget value) {\n    return value == InputOutputTarget::Device;\n}"
+    }
+  }
+}

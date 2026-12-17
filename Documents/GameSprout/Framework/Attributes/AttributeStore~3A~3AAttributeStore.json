@@ -1,0 +1,46 @@
+{
+  "id": "fw-83ebe1d5a4443ae2",
+  "name": "AttributeStore::AttributeStore",
+  "description": "以整份初值创建存储和差异基线。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::AttributeStore::AttributeStore",
+      "header": "GameSproutFramework/Attributes.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Attributes.h",
+      "signatures": [
+        {
+          "line": 323,
+          "condition": "",
+          "declaration": "explicit AttributeStore(T initial = {});",
+          "parameters": [
+            {
+              "name": "initial",
+              "type": "T",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "{}",
+              "nullable": null,
+              "unit": "",
+              "description": "初始完整状态，浮点字段必须有限。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "初值含非有限浮点字段",
+          "effect": "抛出 std::invalid_argument。"
+        }
+      ],
+      "threading": "编辑、注册、通知、注销和析构都在同一世界的所属线程串行完成。",
+      "lifetime": "编辑器和字段代理只供当前事务使用。跨回调保留值副本或订阅句柄。",
+      "usage": "省略参数时使用 T{}。初始值不会作为首批变更上报。",
+      "example": "AttributeStore<Vitals> store(Vitals{80.f, 5, false});"
+    }
+  }
+}

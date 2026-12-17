@@ -1,0 +1,29 @@
+{
+  "id": "runtime-61d638ad4c0ccfbfbd05",
+  "name": "DefaultRaycastLayers",
+  "description": "默认射线查询包含的层位，等于所有层去掉 Ignore Raycast。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "GameSproutRuntime::DefaultRaycastLayers",
+      "header": "RuntimeProjectSettings.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeProjectSettings.h",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "inline constexpr std::uint32_t DefaultRaycastLayers = AllLayers & ~(1u << IgnoreRaycastLayer);",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期常量，读取不需要 Runtime 会话。",
+      "lifetime": "常量随相应定义所在程序或库生效。",
+      "usage": "向下查询 30 米。返回 false 时，错误串为空表示正常未命中。要选中可见网格可改用渲染器的 Raycast。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeProjectSettings.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool FindFloor(IGameSproutRuntime& runtime, IScene& scene, WorldPoint start,\n               PhysicsRaycastHit& hit, std::string& error) {\n    WorldRay ray{start, {0.0, -1.0, 0.0}};\n    PhysicsQuerySettings filter{};\n    filter.CollisionMask = DefaultRaycastLayers;\n    return runtime.Raycast(&scene, ray, 30.0, hit, filter, error);\n}"
+    }
+  }
+}

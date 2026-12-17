@@ -1,0 +1,91 @@
+{
+  "id": "player-5b9b342ac134c51bbed1",
+  "name": "ClientHostAPI::Start",
+  "description": "BeginExecution 成功后调用一次。项目从空状态创建连接上下文，复制所需参数并填写初次状态，Runtime 指针仅当次调用有效。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "GameSproutHost::ClientHostAPI::Start",
+      "header": "GameSproutHost/ClientHostApi.h",
+      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ClientHostApi.h",
+      "signatures": [
+        {
+          "line": 82,
+          "condition": "",
+          "declaration": "void (*Start)(GameSproutRuntime::IGameSproutRuntime*, const ClientHostLaunch&, void*& state, ClientHostStatus&) noexcept = nullptr;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "GameSproutRuntime::IGameSproutRuntime*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "本次调用借用的 Runtime。仅可在所属线程访问，返回后不能保存该地址。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const ClientHostLaunch&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "宿主已校验的目标端点、目标实例与客户端编号。仅在本次调用内借用，后续所需内容要复制。",
+              "constraints": []
+            },
+            {
+              "name": "state",
+              "type": "void*&",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": true,
+              "unit": "",
+              "description": "宿主传入空指针。项目可写入自有状态地址，后续 Tick 和 Stop 收到同一指针。",
+              "constraints": [
+                {
+                  "operator": "eq",
+                  "value": "nullptr",
+                  "description": "进入 Start 时为空，允许返回时仍为空。"
+                }
+              ]
+            },
+            {
+              "name": "",
+              "type": "ClientHostStatus&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "宿主传入全新的状态对象，默认 Failed。填写本次入场状态，有新应答时可提供往返毫秒值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无直接返回值。用 state 交回项目上下文，通过状态引用报告初始结果。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "初始化失败",
+          "effect": "返回 Failed，填写 Code 和 Message。宿主不再调用 Tick，仍执行 Stop。"
+        }
+      ],
+      "threading": "宿主在 Runtime 所属线程串行调用，避开 Runtime 内部回调。项目应及时返回，不能让异常越过动态库边界。",
+      "lifetime": "启动数据由宿主持有，只在 Start 调用期间有效。需要跨帧使用时复制字符串内容，单独复制视图不会延长有效期。项目负责分配和释放 state。每次进入 Start 后，宿主都会在 EndExecution 和卸载动态库前调用一次 Stop，包括启动失败或 state 为空的情况。",
+      "usage": "BeginExecution 成功后调用一次，state 初值为空。复制所需连接参数并发起非阻塞入场。等待时返回 Connecting，确认目标实例已接纳后才能报告 Connected。",
+      "example": "#include <GameSproutHost/ClientHostApi.h>\n\nusing namespace GameSproutHost;\n// 宿主片段，已校验表并完成 BeginExecution。\nvoid Begin(const ClientHostAPI& table, GameSproutRuntime::IGameSproutRuntime& runtime,\n           const ClientHostLaunch& launch, void*& project, ClientHostStatus& first) {\n    project = nullptr;\n    first = ClientHostStatus{};\n    table.Start(&runtime, launch, project, first);\n    // 调用方检查 first，保留 project，所有退出路径均配对 Stop。\n}"
+    }
+  }
+}

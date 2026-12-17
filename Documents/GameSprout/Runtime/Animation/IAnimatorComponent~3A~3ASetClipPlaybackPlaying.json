@@ -1,0 +1,52 @@
+{
+  "id": "runtime-9d498057278b4c579858",
+  "name": "IAnimatorComponent::SetClipPlaybackPlaying",
+  "description": "临时暂停或继续已有直接片段，不切回控制器。",
+  "order": 47,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::SetClipPlaybackPlaying",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 66,
+          "condition": "",
+          "declaration": "virtual bool SetClipPlaybackPlaying(bool) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 true 继续推进，false 保持当前采样时间。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "重新核验并采样成功后返回 true，只改变直接播放的 Playing 标志，不回到片头。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "尚未 PlayClip 或当前姿势无法重采样",
+          "effect": "返回 false。播放完的非循环片段可先 SeekClip(0) 再继续。"
+        }
+      ],
+      "threading": "宿主线程调用。可能惰性加载骨架和控制器，资源回调中不可重入。",
+      "lifetime": "组件由 Runtime 持有。对象移除、组件销毁或世界切换后须重新查询。",
+      "usage": "重新核验并采样成功后返回 true，只改变直接播放的 Playing 标志，不回到片头。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetClipPlaybackPlaying(IAnimatorComponent& animator, bool enabled) {\n    return animator.SetClipPlaybackPlaying(enabled);\n}"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "fw-6f00b05440d7923a",
+  "name": "Reply",
+  "description": "规则接受或拒绝请求时返回的业务结果。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutFramework::Reply",
+      "header": "GameSproutFramework/Requests.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Requests.h",
+      "signatures": [
+        {
+          "line": 215,
+          "condition": "",
+          "declaration": "class Reply {\npublic:\n    static Reply Accept();\n    static Reply Reject(std::string_view reason);\n    [[nodiscard]] bool Accepted() const noexcept;\n    [[nodiscard]] const std::string& Reason() const noexcept;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程处理。规则与回执由 Runtime 分别派发。",
+      "lifetime": "限当前世界和原请求实例。回调传入的引用不可保留，跨帧仅保存值或票据。",
+      "usage": "处理器使用 Accept 或 Reject 构造结果。表现脚本在回调中检查 Accepted()，必要时复制 Reason()。",
+      "example": "auto pending = Request(UseItem{7}, [](Reply reply) {\n    if (!reply.Accepted()) { auto reason = reply.Reason(); }\n});\nif (!pending) { auto error = pending.Error(); }"
+    }
+  }
+}

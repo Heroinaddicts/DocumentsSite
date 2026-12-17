@@ -1,0 +1,52 @@
+{
+  "id": "fw-eba653b742da8007",
+  "name": "ClientPlayers::SubmitInput",
+  "description": "为本机当前控制者提交持续输入或跳跃边沿。",
+  "order": 34,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ClientPlayers::SubmitInput",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 454,
+          "condition": "",
+          "declaration": "bool SubmitInput(PlayerInput value) const;",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "PlayerInput",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "世界方向或目标点与焦点状态，失焦传 {{}, false, false}。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示采样成功，相同持续输入不一定产生新帧。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "本机未授控、输入非法或队列无法接收",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "在当前脚本获派的 Runtime 回调内调用。",
+      "lifetime": "每次进入回调重新取 Players()。只跨帧保存值，并在换世界或重连时重新核对身份。",
+      "usage": "没有目标参数。重复方向会合并，持续到下一次变化、撤控或失焦。按对象操作优先使用 DispatchInput 或 CharacterMovement，同一角色不要重复提交。",
+      "example": "auto players = Players();\nconst auto me = players.Local();\nif (me && players.HasControl(me)) players.SubmitInput({{0, 0, 1}, false, true});"
+    }
+  }
+}

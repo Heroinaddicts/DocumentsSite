@@ -1,0 +1,69 @@
+{
+  "id": "runtime-b9161535a87ffc3347dd",
+  "name": "IsValidTerrainMaterialWeights",
+  "description": "检查顶点颜色四通道能否作为地形材质的线性覆盖权重。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::IsValidTerrainMaterialWeights",
+      "header": "RuntimeResourceApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeResourceApi.h",
+      "signatures": [
+        {
+          "line": 45,
+          "condition": "",
+          "declaration": "inline bool IsValidTerrainMaterialWeights(const std::array<float,4>& weights,std::size_t targetCount);",
+          "parameters": [
+            {
+              "name": "weights",
+              "type": "const std::array<float, 4> &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，RGBA 四个浮点权重，分量在 0 到 1 之间，未使用通道必须为零。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入，RGBA 四个浮点权重，分量在 0 到 1 之间，未使用通道必须为零。"
+                }
+              ]
+            },
+            {
+              "name": "targetCount",
+              "type": "std::size_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，目标层数 0 到 4，不计基础层。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "所有通道合规且总和不超过 1.000001 时返回 true，余量留给基础层。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "层数超限、非有限值、通道越界或未启用通道非零",
+          "effect": "返回 false，不自动归一化。"
+        }
+      ],
+      "threading": "纯值计算，无宿主线程要求。共享输入在计算期间须保持不变。",
+      "lifetime": "仅读取传入值，不保存引用，结果由调用方持有。",
+      "usage": "所有通道合规且总和不超过 1.000001 时返回 true，余量留给基础层。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeResourceApi.h\"\n#include <cstddef>\n\nusing namespace GameSproutRuntime;\n\nbool UseIsValidTerrainMaterialWeights(const std::array<float, 4>& weights, std::size_t targetCount) {\n    return GameSproutRuntime::IsValidTerrainMaterialWeights(weights, targetCount);\n}"
+    }
+  }
+}

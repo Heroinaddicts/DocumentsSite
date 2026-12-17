@@ -1,0 +1,48 @@
+{
+  "id": "runtime-311f0929960c27ad108e",
+  "name": "AnimationEventData",
+  "description": "在片段时间轴上标记可交付给游戏的事件。",
+  "order": 66,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::AnimationEventData",
+      "header": "RuntimeAnimationData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationData.h",
+      "signatures": [
+        {
+          "line": 34,
+          "condition": "",
+          "declaration": "struct AnimationEventData {\n    float Time = 0;\n    std::string Name;\n    std::string Payload;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Time",
+          "type": "float",
+          "value": "0",
+          "description": "相对片段开头的触发秒数。"
+        },
+        {
+          "name": "Name",
+          "type": "std::string",
+          "value": "",
+          "description": "脚本识别事件用途的非空名称。"
+        },
+        {
+          "name": "Payload",
+          "type": "std::string",
+          "value": "",
+          "description": "随事件发送的自定义字符串。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Time。相对片段开头的触发秒数。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationData.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadTime(const AnimationEventData& data) {\n    return data.Time;\n}"
+    }
+  }
+}

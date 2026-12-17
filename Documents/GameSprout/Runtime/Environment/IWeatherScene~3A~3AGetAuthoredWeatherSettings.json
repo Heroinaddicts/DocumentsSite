@@ -1,0 +1,35 @@
+{
+  "id": "runtime-49087d9e6b657d6205a6",
+  "name": "IWeatherScene::GetAuthoredWeatherSettings",
+  "description": "在只有场景扩展接口时读取天气的创作配置，供序列化使用。",
+  "order": 66,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IWeatherScene::GetAuthoredWeatherSettings",
+      "header": "RuntimeWeatherApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeWeatherApi.h",
+      "signatures": [
+        {
+          "line": 114,
+          "condition": "",
+          "declaration": "virtual WeatherSettings GetAuthoredWeatherSettings() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "WeatherSettings",
+              "description": "按值返回启用标志、初始小时、昼夜周期、预设和默认闪电，不推进模拟或修改场景。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由 Runtime 所属宿主线程调用，和场景时钟、注册表及事件派发串行。",
+      "lifetime": "输出由调用方持有，内容为调用时的独立副本，不随场景继续变化。",
+      "usage": "按值返回启用标志、初始小时、昼夜周期、预设和默认闪电，不推进模拟或修改场景。\n需先取得有效 IWeatherScene，临时调时、云偏移和过渡进度不在结果中。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeWeatherApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadAuthoredWeatherSettings(const IWeatherScene& weatherScene) {\n    return weatherScene.GetAuthoredWeatherSettings();\n}"
+    }
+  }
+}

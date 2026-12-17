@@ -1,0 +1,80 @@
+{
+  "id": "runtime-f0ab32c3113558dc685f",
+  "name": "IRuntimeRenderer::AppendColliderWireframes",
+  "description": "按当前碰撞形状与变换追加调试线框，网格碰撞器用绑定几何或烹制后的凸包，无需启动物理世界。",
+  "order": 57,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRuntimeRenderer::AppendColliderWireframes",
+      "header": "RuntimeRenderApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeRenderApi.h",
+      "signatures": [
+        {
+          "line": 237,
+          "condition": "",
+          "declaration": "virtual bool AppendColliderWireframes(IScene* scene, const ColliderDebugOptions& options, DebugDrawList& draw) = 0;",
+          "parameters": [
+            {
+              "name": "scene",
+              "type": "IScene *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "输入本 Runtime 中仍有效的场景根指针，不可为空。",
+              "constraints": []
+            },
+            {
+              "name": "options",
+              "type": "const ColliderDebugOptions &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入选中对象 ID、是否包含子节点、绘制全部及深度检测选项。默认只处理选中子树，DrawAll 还包含活动且启用的碰撞器。",
+              "constraints": []
+            },
+            {
+              "name": "draw",
+              "type": "DebugDrawList &",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入输出调试图元列表，保留已有图元，合计上限 1048576 个顶点。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入输出调试图元列表，保留已有图元，合计上限 1048576 个顶点。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true。无选中且未启用 DrawAll 时不追加，选中范围内的禁用形状用灰色标示。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "无效场景、选中对象不在该场景或超出容量",
+          "effect": "返回 false 且保留旧列表。单个坏形状会跳过并记录到 GetLastError。"
+        }
+      ],
+      "threading": "宿主线程调用，禁止在 Runtime 或 provider 回调、构造期、Render 或其他渲染查询内重入。",
+      "lifetime": "场景和列表仅借用到调用结束。新线段以世界坐标值存入调用方列表，后续变换不会自动更新。",
+      "usage": "成功返回 true。无选中且未启用 DrawAll 时不追加，选中范围内的禁用形状用灰色标示。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeRenderApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseAppendColliderWireframes(\n        IRuntimeRenderer& renderer,\n        IScene* scene,\n        const ColliderDebugOptions& options,\n        DebugDrawList& draw) {\n    return renderer.AppendColliderWireframes(scene, options, draw);\n}"
+    }
+  }
+}

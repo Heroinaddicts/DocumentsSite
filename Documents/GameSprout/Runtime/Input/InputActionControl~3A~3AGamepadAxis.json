@@ -1,0 +1,64 @@
+{
+  "id": "runtime-bc618665b4f226892503",
+  "name": "InputActionControl::GamepadAxis",
+  "description": "描述一个标准手柄模拟轴，供标量动作读取单轴或扳机。",
+  "order": 31,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::InputActionControl::GamepadAxis",
+      "header": "RuntimeInputActions.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputActions.h",
+      "signatures": [
+        {
+          "line": 31,
+          "condition": "",
+          "declaration": "static constexpr InputActionControl GamepadAxis(InputGamepadAxis axis, InputDeviceId id = 0);",
+          "parameters": [
+            {
+              "name": "axis",
+              "type": "InputGamepadAxis",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 InputGamepadAxis，左右摇杆轴取 −1 到 1，扳机行程取 0 到 1。",
+              "constraints": []
+            },
+            {
+              "name": "id",
+              "type": "InputDeviceId",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "",
+              "description": "输入标准手柄的会话 ID，0 或省略表示匹配任一标准手柄。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "0",
+                  "description": "输入标准手柄的会话 ID，0 或省略表示匹配任一标准手柄。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "InputActionControl",
+              "description": "返回 GamepadAxis 控件描述。求值时按设备条件取绝对值最大的匹配轴值，保留符号。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值构造，可在任意线程或常量求值中调用，无需连接设备。",
+      "lifetime": "返回的控件描述按值保存索引和设备条件，不占用设备。指定的设备 ID 只适用于当前输入会话。",
+      "usage": "返回 GamepadAxis 控件描述。求值时按设备条件取绝对值最大的匹配轴值，保留符号。\n构造不校验轴编号。Bind 会拒绝 Count 或越界枚举，缺少设备时读数为零。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputActions.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseGamepadAxis(InputGamepadAxis axis) {\n    return InputActionControl::GamepadAxis(axis);\n}"
+    }
+  }
+}

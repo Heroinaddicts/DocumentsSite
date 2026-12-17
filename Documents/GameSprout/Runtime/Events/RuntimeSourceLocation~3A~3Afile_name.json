@@ -1,0 +1,35 @@
+{
+  "id": "runtime-fe7c663fa13f634c20a3",
+  "name": "RuntimeSourceLocation::file_name",
+  "description": "查询日志来源文件名。",
+  "order": 33,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::RuntimeSourceLocation::file_name",
+      "header": "RuntimeLogApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLogApi.h",
+      "signatures": [
+        {
+          "line": 19,
+          "condition": "!defined(__cpp_lib_source_location)",
+          "declaration": "constexpr const char* file_name() const noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const char*",
+              "description": "返回捕获时记录的借用指针。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在日志产生线程读取来源值。",
+      "lifetime": "来源值不复制文件名。显式传入的文件名存储需覆盖所有读取。",
+      "usage": "在包装函数的默认实参处获取位置，这样日志记录调用处。支持标准库 source_location 时直接使用其别名。\n不验证文件是否存在或行号是否有效。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLogApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid Trace(IGameSproutRuntime& runtime,\n           RuntimeSourceLocation origin = RuntimeSourceLocation::current()) {\n    if (origin.file_name() && origin.line())\n        runtime.Log(RuntimeLogLevel::Trace, \"sample\", origin);\n}"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "runtime-3f068dd5d836175e4917",
+  "name": "IEnvironmentRuntime::GetEnvironmentEvents",
+  "description": "列出此 Runtime 已注册的环境事件类型，供宿主选择或校对设置。",
+  "order": 42,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IEnvironmentRuntime::GetEnvironmentEvents",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 157,
+          "condition": "",
+          "declaration": "virtual std::vector<EnvironmentEventDescriptor> GetEnvironmentEvents() const=0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::vector<EnvironmentEventDescriptor>",
+              "description": "返回含内置闪电在内的事件类型与可选载荷字段定义组成的独立列表，不更改注册状态。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由 Runtime 所属宿主线程调用，和场景时钟、注册表及事件派发串行。",
+      "lifetime": "按值返回容器与描述副本，注册表后续变化不会更新这份结果。",
+      "usage": "返回含内置闪电在内的事件类型与可选载荷字段定义组成的独立列表，不更改注册状态。\n结果不含排队事件或监听者，未注册的普通事件不会因曾发出而出现在列表中。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadEnvironmentEvents(const IEnvironmentRuntime& environment) {\n    return environment.GetEnvironmentEvents();\n}"
+    }
+  }
+}

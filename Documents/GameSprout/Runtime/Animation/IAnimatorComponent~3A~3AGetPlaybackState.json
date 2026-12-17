@@ -1,0 +1,58 @@
+{
+  "id": "runtime-6f9ff5dea0cde6536f79",
+  "name": "IAnimatorComponent::GetPlaybackState",
+  "description": "查看一层的当前状态、目标状态、相位和过渡进度。",
+  "order": 43,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::GetPlaybackState",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 59,
+          "condition": "",
+          "declaration": "virtual AnimatorPlaybackState GetPlaybackState(std::uint32_t layer = 0) const = 0;",
+          "parameters": [
+            {
+              "name": "layer",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "",
+              "description": "输入从 0 开始的层号，必须小于 GetLayerCount()。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入从 0 开始的层号，必须小于 GetLayerCount()。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "AnimatorPlaybackState",
+              "description": "返回值快照。Time 为逻辑秒，NormalizedTime 可超过 1，过渡权重在 0 到 1 之间。同步层共享逻辑相位。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "无法初始化或层号无效",
+          "effect": "返回默认空状态，非空状态也应结合 Playing 判断是否推进。"
+        }
+      ],
+      "threading": "宿主线程调用。可能惰性加载骨架和控制器，资源回调中不可重入。",
+      "lifetime": "返回值是独立副本，不随组件之后的修改而更新。",
+      "usage": "返回值快照。Time 为逻辑秒，NormalizedTime 可超过 1，过渡权重在 0 到 1 之间。同步层共享逻辑相位。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadPlaybackState(const IAnimatorComponent& animator) {\n    return animator.GetPlaybackState();\n}"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "runtime-850b9777f58f4c64e0cf",
+  "name": "RuntimeSourceLocation::current",
+  "description": "捕获日志调用位置。",
+  "order": 32,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::RuntimeSourceLocation::current",
+      "header": "RuntimeLogApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLogApi.h",
+      "signatures": [
+        {
+          "line": 14,
+          "condition": "!defined(__cpp_lib_source_location)",
+          "declaration": "static constexpr RuntimeSourceLocation current(const char* file = __builtin_FILE(), std::uint_least32_t line = __builtin_LINE()) noexcept;",
+          "parameters": [
+            {
+              "name": "file",
+              "type": "const char *",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "__builtin_FILE()",
+              "nullable": false,
+              "unit": "",
+              "description": "输入文件名，默认取调用点所在文件。",
+              "constraints": []
+            },
+            {
+              "name": "line",
+              "type": "std::uint_least32_t",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "__builtin_LINE()",
+              "nullable": null,
+              "unit": "",
+              "description": "输入行号，默认取调用点所在行。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "RuntimeSourceLocation",
+              "description": "返回带有文件名指针和行号的来源值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在日志产生线程读取来源值。",
+      "lifetime": "来源值不复制文件名。显式传入的文件名存储需覆盖所有读取。",
+      "usage": "在包装函数的默认实参处获取位置，这样日志记录调用处。支持标准库 source_location 时直接使用其别名。\n不验证文件是否存在或行号是否有效。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLogApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid Trace(IGameSproutRuntime& runtime,\n           RuntimeSourceLocation origin = RuntimeSourceLocation::current()) {\n    if (origin.file_name() && origin.line())\n        runtime.Log(RuntimeLogLevel::Trace, \"sample\", origin);\n}"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "runtime-1da403e592a3f3f8cd51",
+  "name": "IEnvironmentRuntime::GetEnvironmentParameters",
+  "description": "列出此 Runtime 已注册的环境全局参数，供宿主选择或校对设置。",
+  "order": 38,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IEnvironmentRuntime::GetEnvironmentParameters",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 153,
+          "condition": "",
+          "declaration": "virtual std::vector<EnvironmentParameterDefinition> GetEnvironmentParameters() const=0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::vector<EnvironmentParameterDefinition>",
+              "description": "返回内置和扩展全局参数的标识、默认值和插值方法组成的独立列表，不更改注册状态。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由 Runtime 所属宿主线程调用，和场景时钟、注册表及事件派发串行。",
+      "lifetime": "按值返回容器与描述副本，注册表后续变化不会更新这份结果。",
+      "usage": "返回内置和扩展全局参数的标识、默认值和插值方法组成的独立列表，不更改注册状态。\n不列出效果实例局部参数，当前场景混合后的值要另行采样。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadEnvironmentParameters(const IEnvironmentRuntime& environment) {\n    return environment.GetEnvironmentParameters();\n}"
+    }
+  }
+}

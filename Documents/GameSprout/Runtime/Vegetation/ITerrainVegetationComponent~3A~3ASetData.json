@@ -1,0 +1,69 @@
+{
+  "id": "runtime-05a3dcc4cd31c53f3bc2",
+  "name": "ITerrainVegetationComponent::SetData",
+  "description": "校验并整体替换植被组件的内生批次或外部块绑定。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ITerrainVegetationComponent::SetData",
+      "header": "RuntimeTerrainVegetationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeTerrainVegetationApi.h",
+      "signatures": [
+        {
+          "line": 64,
+          "condition": "",
+          "declaration": "virtual bool SetData(const TerrainVegetationData& data, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "data",
+              "type": "const TerrainVegetationData &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，完整场景绑定。外置时使用 LocalID 为 1 的 Cell、局部边界和非负米制加载距离，不能同时携带展开后的部件或原型。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "外置时使用 LocalID 为 1 的 Cell、局部边界和非负米制加载距离，不能同时携带展开后的部件或原型。"
+                }
+              ]
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出，失败原因。成功时清空。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功复制数据后返回 true，并发送组件变化通知。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "场景绑定非法或分配失败",
+          "effect": "返回 false，保留原组。校验不会保证底层网格和块文件实际可载入。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程调用，避免与场景销毁或脚本热重载并发。",
+      "lifetime": "组件持有独立副本，输入可在返回后释放，先前读到的组内容不再有效。",
+      "usage": "成功复制数据后返回 true，并发送组件变化通知。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeTerrainVegetationApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool TrySetData(\n        ITerrainVegetationComponent& vegetation,\n        const TerrainVegetationData& data,\n        std::string& error) {\n    return vegetation.SetData(data, error);\n}"
+    }
+  }
+}

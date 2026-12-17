@@ -1,0 +1,54 @@
+{
+  "id": "runtime-e1e71e23c2eca98c97a7",
+  "name": "SkeletonNode",
+  "description": "导入骨架的一个节点，保留父子索引和局部参考变换。",
+  "order": 60,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::SkeletonNode",
+      "header": "RuntimeAnimationData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationData.h",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "struct SkeletonNode {\n    std::string Path;\n    std::string Name;\n    std::int32_t Parent = -1;\n    TransformPose Transform;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Path",
+          "type": "std::string",
+          "value": "",
+          "description": "定位骨骼的完整层级路径。"
+        },
+        {
+          "name": "Name",
+          "type": "std::string",
+          "value": "",
+          "description": "节点短名，可能在不同父节点下重复。"
+        },
+        {
+          "name": "Parent",
+          "type": "std::int32_t",
+          "value": "-1",
+          "description": "父节点在同一骨架数组的下标，−1 代表根。"
+        },
+        {
+          "name": "Transform",
+          "type": "TransformPose",
+          "value": "",
+          "description": "相对父节点的参考位置、旋转和缩放。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Path。定位骨骼的完整层级路径。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationData.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadPath(const SkeletonNode& data) {\n    return data.Path;\n}"
+    }
+  }
+}

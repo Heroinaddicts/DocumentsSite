@@ -1,0 +1,35 @@
+{
+  "id": "runtime-f0fb0a9636b68200eedc",
+  "name": "ILightComponent::GetInnerSpotAngleDegrees",
+  "description": "读取聚光灯完全照亮区域的完整内锥角。",
+  "order": 48,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ILightComponent::GetInnerSpotAngleDegrees",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 291,
+          "condition": "",
+          "declaration": "float GetInnerSpotAngleDegrees() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "float",
+              "description": "返回以度为单位的内角，范围从 0 到当前外角。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程访问组件，与场景更新串行。",
+      "lifetime": "组件由节点拥有，返回值为独立副本，组件移除后不可继续调用。",
+      "usage": "返回以度为单位的内角，范围从 0 到当前外角。\n其他灯型仍能读到保留的角度，该值只影响聚光几何。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadInnerSpotAngleDegrees(const ILightComponent& light) {\n    return light.GetInnerSpotAngleDegrees();\n}"
+    }
+  }
+}

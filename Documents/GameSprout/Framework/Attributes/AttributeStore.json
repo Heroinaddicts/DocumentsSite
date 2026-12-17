@@ -1,0 +1,34 @@
+{
+  "id": "fw-dfb420bff699fa13",
+  "name": "AttributeStore",
+  "description": "在权威端持有类型化属性和变更基线。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutFramework::AttributeStore",
+      "header": "GameSproutFramework/Attributes.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Attributes.h",
+      "signatures": [
+        {
+          "line": 243,
+          "condition": "",
+          "declaration": "template<class T> class AttributeStore final {\npublic:\n    explicit AttributeStore(T initial = {});\n    AttributeStore(const AttributeStore&) = delete;\n    AttributeStore& operator=(const AttributeStore&) = delete;\n    ~AttributeStore();\n    [[nodiscard]] T Read() const noexcept;\n    [[nodiscard]] auto ReadOwner() const;\n    [[nodiscard]] auto ReadRelevant() const;\n    template<auto Member, class F> requires Detail::ExactCallback<F, bool, Value<Member>, Value<Member>> [[nodiscard]] AttributeSubscription Validate(F check);\n    template<class F> requires Detail::ExactCallback<F, bool, const T&, const T&> [[nodiscard]] AttributeSubscription Validate(F check);\n    template<auto Member, class F> requires Detail::ExactCallback<F, void, Value<Member>> [[nodiscard]] AttributeSubscription Observe(F callback);\n    template<auto Member, class F> requires Detail::ExactCallback<F, void, Value<Member>, Value<Member>> [[nodiscard]] AttributeSubscription OnChanged(F callback);\n    template<class F> [[nodiscard]] EditResult Edit(F&& write);\n    [[nodiscard]] std::vector<std::uint64_t> TakeChanges();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "Schema 或状态类型不满足要求",
+          "effect": "编译期静态断言失败。"
+        }
+      ],
+      "threading": "编辑、注册、通知、注销和析构都在同一世界的所属线程串行完成。",
+      "lifetime": "存储拥有已提交状态、差异基线及回调。析构使订阅弱引用失效。",
+      "usage": "T 须有有效 Schema、可平凡复制且复制赋值不抛异常。存储不可复制。脚本作者通常通过 ServerScript<T>::State 使用自动事务。",
+      "example": "AttributeStore<Vitals> store;\nconst auto result = store.Edit([](auto& w) {\n    w.Health -= 10;\n    return w.Health.Get() >= 0.f;\n});\nif (!result) return;\nconst float health = store.Read().Health;"
+    }
+  }
+}

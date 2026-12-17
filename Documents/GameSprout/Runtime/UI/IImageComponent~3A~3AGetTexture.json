@@ -1,0 +1,35 @@
+{
+  "id": "runtime-e4a1c5afd90b1ea02aeb",
+  "name": "IImageComponent::GetTexture",
+  "description": "读取图像保存的纹理资源身份，供检查或重新绑定同一资源。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IImageComponent::GetTexture",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 358,
+          "condition": "",
+          "declaration": "virtual ResourceReference GetTexture() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "ResourceReference",
+              "description": "按值返回 ResourceReference，包含 GUID 和 LocalID，不加载纹理。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程调用，与组件变更、布局和销毁串行执行。",
+      "lifetime": "返回的是独立资源身份值，不持有纹理对象，也不会延长其驻留时间。",
+      "usage": "按值返回 ResourceReference，包含 GUID 和 LocalID，不加载纹理。\n允许空引用。即使有标识也不保证资源解析或 GPU 上传成功。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadTexture(const IImageComponent& image) {\n    return image.GetTexture();\n}"
+    }
+  }
+}

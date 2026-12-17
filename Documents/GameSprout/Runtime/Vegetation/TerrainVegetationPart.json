@@ -1,0 +1,72 @@
+{
+  "id": "runtime-b2cbb58161d8cd5f83ff",
+  "name": "TerrainVegetationPart",
+  "description": "相对单株原点的可绘制部件，可指定距离范围代替自动分级。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::TerrainVegetationPart",
+      "header": "RuntimeTerrainVegetationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeTerrainVegetationApi.h",
+      "signatures": [
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "struct TerrainVegetationPart {\n    ResourceReference Mesh;\n    std::vector<ResourceReference> Materials;\n    Mat4 LocalTransform;\n    ShadowCastingMode Casting = ShadowCastingMode::On;\n    bool ReceiveShadows = true;\n    float MinDistance = 0;\n    float MaxDistance = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Mesh",
+          "type": "ResourceReference",
+          "value": "",
+          "description": "该部件共享的网格引用。"
+        },
+        {
+          "name": "Materials",
+          "type": "std::vector<ResourceReference>",
+          "value": "",
+          "description": "与网格材质槽对应的表面资源。"
+        },
+        {
+          "name": "LocalTransform",
+          "type": "Mat4",
+          "value": "",
+          "description": "从部件局部位置变换到植株原点坐标系的矩阵。"
+        },
+        {
+          "name": "Casting",
+          "type": "ShadowCastingMode",
+          "value": "ShadowCastingMode::On",
+          "description": "部件是否以及如何投射阴影。"
+        },
+        {
+          "name": "ReceiveShadows",
+          "type": "bool",
+          "value": "true",
+          "description": "部件表面是否接收阴影。"
+        },
+        {
+          "name": "MinDistance",
+          "type": "float",
+          "value": "0",
+          "description": "从相机到植株原点的可见起始距离，单位米，包含下界。"
+        },
+        {
+          "name": "MaxDistance",
+          "type": "float",
+          "value": "0",
+          "description": "停止显示部件的距离，单位米，不含上界，0 表示不限。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Mesh。该部件共享的网格引用。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeTerrainVegetationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadMesh(const TerrainVegetationPart& data) {\n    return data.Mesh;\n}"
+    }
+  }
+}

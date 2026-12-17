@@ -1,0 +1,52 @@
+{
+  "id": "runtime-1971d6d8666a6314943f",
+  "name": "IEnvironmentRuntime::SubscribeEnvironmentEvents",
+  "description": "订阅注册之后产生的各场景环境事件，包括内置闪电。",
+  "order": 47,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IEnvironmentRuntime::SubscribeEnvironmentEvents",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 162,
+          "condition": "",
+          "declaration": "virtual std::uint64_t SubscribeEnvironmentEvents(EnvironmentEventCallback)=0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "EnvironmentEventCallback",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入可调用对象，接收发出事件的场景和只读事件，按 Type 区分载荷。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "description": "返回非零订阅令牌，只接收注册时序号之后的事件，不重放既有队列。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "空回调、Runtime 正在关闭或令牌耗尽",
+          "effect": "返回 0。注销后不再接收后续派发。"
+        }
+      ],
+      "threading": "宿主线程注册，Runtime 在事件边界回调，可在回调中注销自身，不能重入渲染。",
+      "lifetime": "Runtime 保存回调至注销或销毁。场景和事件只在回调期间借用，卸载回调代码前先注销。",
+      "usage": "保留订阅号，在监听对象释放前调用 UnsubscribeEnvironmentEvents。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n#include <utility>\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nstd::uint64_t Observe(IEnvironmentRuntime& env,\n                      IEnvironmentRuntime::EnvironmentEventCallback fn) {\n    return env.SubscribeEnvironmentEvents(std::move(fn));\n}"
+    }
+  }
+}

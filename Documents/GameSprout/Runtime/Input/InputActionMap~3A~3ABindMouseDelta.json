@@ -1,0 +1,69 @@
+{
+  "id": "runtime-65a5f0280fe5df33cff3",
+  "name": "InputActionMap::BindMouseDelta",
+  "description": "将游戏帧内累计的鼠标位移绑定为二维动作，适用于相机观察。",
+  "order": 46,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::InputActionMap::BindMouseDelta",
+      "header": "RuntimeInputActions.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputActions.h",
+      "signatures": [
+        {
+          "line": 101,
+          "condition": "",
+          "declaration": "bool BindMouseDelta(std::string_view name, InputActionBindingSettings settings = {});",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "std::string_view",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入已添加的 Vector2 动作名称，按完整字符串匹配。",
+              "constraints": []
+            },
+            {
+              "name": "settings",
+              "type": "InputActionBindingSettings",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "{}",
+              "nullable": null,
+              "unit": "",
+              "description": "输入绑定设置。DeadZone 为缩放前的有限非负幅度阈值，Scale 为有限倍数，负值反向，零跳过该绑定。默认阈值 0、倍数 1。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "DeadZone 为缩放前的有限非负幅度阈值，Scale 为有限倍数，负值反向，零跳过该绑定。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true。求值时使用 MouseDelta 的逻辑像素位移，右和下为正，保留原始幅度再应用死区与缩放。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "名称不存在、动作类型不匹配或绑定设置非法",
+          "effect": "返回 false，已有绑定保留。该绑定本身不要求按住鼠标键，拖拽条件需由调用者判断。"
+        }
+      ],
+      "threading": "由动作表拥有者串行调用。脚本通常在宿主线程配置和求值，表内没有并发写入保护。",
+      "lifetime": "名称只在本次查找时借用，绑定信息由动作表按值保存，直到清除该动作的绑定或销毁动作表。",
+      "usage": "成功返回 true。求值时使用 MouseDelta 的逻辑像素位移，右和下为正，保留原始幅度再应用死区与缩放。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputActions.h\"\n#include <string>\n#include <string_view>\n\nusing namespace GameSproutRuntime;\n\nbool UseBindMouseDelta(InputActionMap& actions, std::string_view name) {\n    return actions.BindMouseDelta(name);\n}"
+    }
+  }
+}

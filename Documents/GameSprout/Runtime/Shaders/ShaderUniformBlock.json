@@ -1,0 +1,54 @@
+{
+  "id": "runtime-d6f2b54e94a608e717e6",
+  "name": "ShaderUniformBlock",
+  "description": "描述一个阶段的常量缓冲绑定，包括槽号、字节长度、数据来源和材质反射成员。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::ShaderUniformBlock",
+      "header": "RuntimeShaderData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeShaderData.h",
+      "signatures": [
+        {
+          "line": 31,
+          "condition": "",
+          "declaration": "struct ShaderUniformBlock {\n    std::uint32_t Slot=0;\n    std::uint32_t Size=0;\n    ShaderUniformSource Source=ShaderUniformSource::Material;\n    std::vector<ShaderUniformMember> Members;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Slot",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "常量块在当前阶段的零基槽，默认 0。按数组下标连续排列，Draw 只能位于顶点槽 0。"
+        },
+        {
+          "name": "Size",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "常量块字节数，默认 0 需填充。合法值为 16 的正整数倍且不超过 16384，Draw 固定 256，Frame 固定 64。"
+        },
+        {
+          "name": "Source",
+          "type": "ShaderUniformSource",
+          "value": "ShaderUniformSource::Material",
+          "description": "数据填充方，默认 Material。切换到 Draw 或 Frame 时须同步使用对应的固定尺寸并清空成员列表。"
+        },
+        {
+          "name": "Members",
+          "type": "std::vector<ShaderUniformMember>",
+          "value": "",
+          "description": "仅 Material 块列出反射得到的成员，最多 512 项。Draw 和 Frame 为固定引擎布局，成员数组必须为空。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Slot。常量块在当前阶段的零基槽，默认 0。按数组下标连续排列，Draw 只能位于顶点槽 0。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeShaderData.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadSlot(const ShaderUniformBlock& data) {\n    return data.Slot;\n}"
+    }
+  }
+}

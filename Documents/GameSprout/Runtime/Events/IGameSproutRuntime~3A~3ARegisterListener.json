@@ -1,0 +1,52 @@
+{
+  "id": "runtime-fedb3c24122c24a06e7e",
+  "name": "IGameSproutRuntime::RegisterListener",
+  "description": "订阅此后产生的场景节点、动画及视觉变化等通知。",
+  "order": 26,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::RegisterListener",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 710,
+          "condition": "",
+          "declaration": "virtual bool RegisterListener(IRuntimeListener* listener) = 0;",
+          "parameters": [
+            {
+              "name": "listener",
+              "type": "IRuntimeListener *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "输入非空且未注册的 Runtime 监听者。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，不回放既往节点和动画事件。需要初始状态时先订阅再查询。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "空指针、重复注册、关闭中或监听序号耗尽",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "宿主线程登记，事件按批次派发，回调中新产生的节点事件留到后续批次。",
+      "lifetime": "监听者由调用方持有，销毁前必须注销，回调参数只在本次调用期间有效。",
+      "usage": "在 BeginExecution 前注册。准备通知中仅读取初始装配结果，OnCreate 尚未开始。启动成功与失败都注销借用的监听者。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nstruct Startup : IRuntimeListener, IScriptPreparationListener {\n    bool prepared = false;\n    bool OnScriptsPrepared(std::string&) override { prepared = true; return true; }\n    void OnSceneNodeEvent(const SceneNodeEvent&) override {}\n};\nbool Start(IGameSproutRuntime& runtime, std::string& error) {\n    Startup events;\n    if (!runtime.RegisterListener(&events)) return false;\n    bool started = runtime.BeginExecution(error);\n    runtime.UnregisterListener(&events);\n    return started;\n}"
+    }
+  }
+}

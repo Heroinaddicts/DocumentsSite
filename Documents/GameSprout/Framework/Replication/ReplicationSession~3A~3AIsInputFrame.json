@@ -1,0 +1,47 @@
+{
+  "id": "fw-ee913957d6ab4f41",
+  "name": "ReplicationSession::IsInputFrame",
+  "description": "识别输入帧的类型标记。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::IsInputFrame",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 69,
+          "condition": "",
+          "declaration": "static bool IsInputFrame(std::span<const std::uint8_t> bytes) noexcept;",
+          "parameters": [
+            {
+              "name": "bytes",
+              "type": "std::span<const std::uint8_t>",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "从有序传输链路取出的整帧字节，不附带传输层长度字段。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "标记匹配返回 true。不是该类帧或字节不足时返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "宿主静态判断，不访问会话状态。",
+      "lifetime": "只读输入跨度，调用结束即可释放。",
+      "usage": "在服务端分发可靠链路的整帧时调用。仅判断类型，内容校验和身份检查由 ApplyInputFrame 完成。",
+      "example": "if (ReplicationSession::IsInputFrame(bytes)) {\n    if (!session.ApplyInputFrame(peer, bytes, error)) return;\n}"
+    }
+  }
+}

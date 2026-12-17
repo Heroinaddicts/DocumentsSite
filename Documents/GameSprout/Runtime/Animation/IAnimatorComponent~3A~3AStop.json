@@ -1,0 +1,35 @@
+{
+  "id": "runtime-e1f5a19e8bea02743643",
+  "name": "IAnimatorComponent::Stop",
+  "description": "停止两种播放路径，退出活动状态并恢复作者变换。",
+  "order": 41,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::Stop",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 57,
+          "condition": "",
+          "declaration": "virtual void Stop() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。将各层时间置零、取消过渡，清除根运动、IK 目标和已求值姿势。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "宿主线程修改配置，避开求值及通知派发，以免使当前动画批次失效。",
+      "lifetime": "组件由 Runtime 持有。对象移除、组件销毁或世界切换后须重新查询。",
+      "usage": "无返回值。将各层时间置零、取消过渡，清除根运动、IK 目标和已求值姿势。\n不会将所有控制器参数重置为默认值。若需要指定初态，先显式恢复参数再 Play 指定状态。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseStop(IAnimatorComponent& animator) {\n    animator.Stop();\n}"
+    }
+  }
+}

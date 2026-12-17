@@ -1,0 +1,48 @@
+{
+  "id": "fw-3b91f8a55c1701ec",
+  "name": "ReplicationField",
+  "description": "跨脚本模块传递的单个标量字段。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutFramework::ReplicationField",
+      "header": "GameSproutFramework/ReplicationApi.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/ReplicationApi.h",
+      "signatures": [
+        {
+          "line": 14,
+          "condition": "",
+          "declaration": "struct ReplicationField {\n    std::uint64_t ID = 0;\n    std::uint8_t Type = 0;\n    std::uint64_t Bits = 0;\n    bool operator==(const ReplicationField&) const = default;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "ID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "模式中的稳定字段 ID。"
+        },
+        {
+          "name": "Type",
+          "type": "std::uint8_t",
+          "value": "0",
+          "description": "类型标签 1 至 7 依次为 float、double、bool、int32、uint32、int64、uint64。"
+        },
+        {
+          "name": "Bits",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "32 位值只占低位。浮点须有限，布尔只能是 0 或 1。"
+        }
+      ],
+      "errors": [],
+      "threading": "由复制会话在 Runtime 所属线程同步调用。接口函数不得抛出异常。",
+      "lifetime": "纯值数据，可复制保存。",
+      "usage": "框架按字段 ID、类型和位模式逐项编码。宿主用连续容器承载值，不直接发送 C++ 内存布局。",
+      "example": "if (source.ReplicationSchema() == 0) return;\nstd::vector<ReplicationField> fields(source.ReplicationFieldCount(owner));\nif (!source.ReadProjection(owner, fields)) return;"
+    }
+  }
+}

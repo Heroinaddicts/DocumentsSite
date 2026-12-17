@@ -1,0 +1,47 @@
+{
+  "id": "runtime-0450069a1cb6660384be",
+  "name": "Vector4::operator*",
+  "description": "用一个标量同时缩放四维向量的 XYZW。",
+  "order": 67,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::Vector4::operator*",
+      "header": "Math/Vector4.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/Vector4.h",
+      "signatures": [
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "constexpr Vector4 operator*(float value) const;",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "value 输入单精度倍率，若需保持齐次点可投影应避免零倍率。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector4",
+              "description": "返回四个分量逐一乘以倍率的 Vector4，包括 W。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可在任意线程并发只读调用，计算期间须避免并发改写参与运算的对象。",
+      "lifetime": "结果按值返回，可独立于参与计算的对象使用。",
+      "usage": "返回四个分量逐一乘以倍率的 Vector4，包括 W。\n不执行齐次除法或有限性检查。零倍率会使有限输入的 W 也变为零。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/Vector4.h\"\n\nusing namespace GameSproutRuntime;\n\nauto Apply(const Vector4& vector4, float value) {\n    return vector4 * value;\n}"
+    }
+  }
+}

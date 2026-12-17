@@ -1,0 +1,48 @@
+{
+  "id": "runtime-8a1131302553f864f96c",
+  "name": "RuntimePointerId",
+  "description": "按来源、设备与触点区分并行拖拽。",
+  "order": 61,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::RuntimePointerId",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 31,
+          "condition": "",
+          "declaration": "struct RuntimePointerId {\n    InputPointerKind Kind=InputPointerKind::Mouse;\n    InputDeviceId Device=0;\n    InputContactId Contact=0;\n    bool operator==(const RuntimePointerId&) const = default;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Kind",
+          "type": "InputPointerKind",
+          "value": "InputPointerKind::Mouse",
+          "description": "指针来自鼠标、触屏还是笔。"
+        },
+        {
+          "name": "Device",
+          "type": "InputDeviceId",
+          "value": "0",
+          "description": "产生事件的设备身份。"
+        },
+        {
+          "name": "Contact",
+          "type": "InputContactId",
+          "value": "0",
+          "description": "同一设备上的接触点身份。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IGameSproutRuntime::GetUIPointerCapture 使用。查询一个指针当前仍有效的 UI 捕获所有者。\n返回身份不持有对象，失焦、释放或对象失活后需重新查询。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadUIPointerCapture(const IGameSproutRuntime& runtime, RuntimePointerId runtimePointerId) {\n    return runtime.GetUIPointerCapture(runtimePointerId);\n}"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "runtime-7857774b52775de68fec",
+  "name": "IsValidLightShadows",
+  "description": "检查一盏灯的整组阴影参数，包括停用时保存的字段。",
+  "order": 30,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::IsValidLightShadows",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 228,
+          "condition": "",
+          "declaration": "inline bool IsValidLightShadows(const LightShadowSettings& settings);",
+          "parameters": [
+            {
+              "name": "settings",
+              "type": "const LightShadowSettings &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入阴影设置。强度与淡出起点在 [0,1]，距离和近平面为正米数，两种偏移在 [0,10] 阴影纹素，优先级不超过 255。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "强度与淡出起点在 [0,1]，距离和近平面为正米数，两种偏移在 [0,10] 阴影纹素，优先级不超过 255。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "满足全部限制返回 true，否则返回 false。只检查传入值，不修改数据。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值运算，输入在读取期间无并发写入即可跨线程使用。",
+      "lifetime": "仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "usage": "满足全部限制返回 true，否则返回 false。只检查传入值，不修改数据。\n数值非有限、图集边长或级联分割不合法、静态更新模式或滤波枚举未知都会失败。聚光近平面与射程的相对大小另由局部光几何校验。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsValidLightShadows(const LightShadowSettings& settings) {\n    return GameSproutRuntime::IsValidLightShadows(settings);\n}"
+    }
+  }
+}

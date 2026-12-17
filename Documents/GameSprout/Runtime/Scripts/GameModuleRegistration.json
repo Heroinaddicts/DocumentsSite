@@ -1,0 +1,66 @@
+{
+  "id": "runtime-3b69cb7bc4662d729fd1",
+  "name": "GameModuleRegistration",
+  "description": "注册游戏会话级模块时提供名称、来源及配对工厂。",
+  "order": 49,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::GameModuleRegistration",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 124,
+          "condition": "",
+          "declaration": "struct GameModuleRegistration {\n    std::string Name;\n    std::string SourceGuid;\n    std::string SourceFile;\n    IModule* (*Create)(IGameSproutRuntime*) = nullptr;\n    void (*Destroy)(IModule*) = nullptr;\n    ScriptTarget Target = ScriptTarget::Any;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Name",
+          "type": "std::string",
+          "value": "",
+          "description": "在游戏会话内用于查找实例的完整模块名。"
+        },
+        {
+          "name": "SourceGuid",
+          "type": "std::string",
+          "value": "",
+          "description": "提供工厂的源文件资产身份。"
+        },
+        {
+          "name": "SourceFile",
+          "type": "std::string",
+          "value": "",
+          "description": "发生构建诊断时用于定位声明的路径。"
+        },
+        {
+          "name": "Create",
+          "type": "IModule *(*)(IGameSproutRuntime *)",
+          "value": "nullptr",
+          "description": "接收所属 Runtime 并构造游戏模块实例。"
+        },
+        {
+          "name": "Destroy",
+          "type": "void (*)(IModule *)",
+          "value": "nullptr",
+          "description": "由模块提供方配对销毁该实例。"
+        },
+        {
+          "name": "Target",
+          "type": "ScriptTarget",
+          "value": "ScriptTarget::Any",
+          "description": "模块工厂的执行目标，默认 Any。启动会话时只为符合当前执行域的模块创建实例，未启动的模块无法通过 FindModule 取得。"
+        }
+      ],
+      "errors": [],
+      "threading": "在相应调用或登记阶段读取，避免并发改动。",
+      "lifetime": "保持来源字符串和登记信息所依赖的代码、数据有效，复制指针不会延长其指向内容的寿命。",
+      "usage": "示例读取 Name。在游戏会话内用于查找实例的完整模块名。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadName(const GameModuleRegistration& data) {\n    return data.Name;\n}"
+    }
+  }
+}

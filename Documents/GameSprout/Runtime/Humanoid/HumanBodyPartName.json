@@ -1,0 +1,47 @@
+{
+  "id": "runtime-3749235f8ab1c3a1bbd1",
+  "name": "HumanBodyPartName",
+  "description": "取得人体遮罩部位的稳定英文名称。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::HumanBodyPartName",
+      "header": "RuntimeHumanData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeHumanData.h",
+      "signatures": [
+        {
+          "line": 37,
+          "condition": "",
+          "declaration": "inline const char* HumanBodyPartName(HumanBodyPart part);",
+          "parameters": [
+            {
+              "name": "part",
+              "type": "HumanBodyPart",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 HumanBodyPart 的有效部位，Count 只是边界。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "const char*",
+              "description": "返回 Body、LeftFingers 等名称，适合记录遮罩诊断。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值计算，可并行调用，不依赖场景或 Runtime。",
+      "lifetime": "返回静态字符串字面量，程序持有，无需释放，不能修改。",
+      "usage": "返回 Body、LeftFingers 等名称，适合记录遮罩诊断。\n越界返回 Invalid，不能据此生成新部位。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeHumanData.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseHumanBodyPartName(HumanBodyPart part) {\n    return GameSproutRuntime::HumanBodyPartName(part);\n}"
+    }
+  }
+}

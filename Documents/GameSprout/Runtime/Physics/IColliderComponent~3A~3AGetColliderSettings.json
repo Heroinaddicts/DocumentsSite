@@ -1,0 +1,35 @@
+{
+  "id": "runtime-c4fa821d196ba683a8b0",
+  "name": "IColliderComponent::GetColliderSettings",
+  "description": "读取所有碰撞器共用的启用、触发、局部中心与旋转、物理材质设置。",
+  "order": 52,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IColliderComponent::GetColliderSettings",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 105,
+          "condition": "",
+          "declaration": "virtual const ColliderSettings& GetColliderSettings() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const ColliderSettings&",
+              "description": "返回 ColliderSettings 的常量引用。中心以局部米表示，空材质引用使用默认物理材质。具体尺寸另从 GetShape 读取。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程读取存活组件，不与场景修改或释放并发。",
+      "lifetime": "引用指向组件内部配置，写入设置会改变所见内容，组件释放后失效。编辑时先按值复制，再调用 SetColliderSettings。",
+      "usage": "返回 ColliderSettings 的常量引用。中心以局部米表示，空材质引用使用默认物理材质。具体尺寸另从 GetShape 读取。\n访问存活组件无失败返回。读取不会加载或验证材质资源，也不保证形状已同步。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\ndecltype(auto) ReadColliderSettings(const IColliderComponent& shape) {\n    return shape.GetColliderSettings();\n}"
+    }
+  }
+}

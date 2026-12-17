@@ -1,0 +1,42 @@
+{
+  "id": "runtime-f849f7b18b926106fd2f",
+  "name": "EnvironmentEffectStage",
+  "description": "选择环境效果进入渲染流程的阶段。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::EnvironmentEffectStage",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 14,
+          "condition": "",
+          "declaration": "enum class EnvironmentEffectStage : std::uint8_t {\n    Builtin,\n    SkyOverlay\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Builtin",
+          "type": "",
+          "value": "0",
+          "description": "由 Runtime 内置环境处理流程执行。"
+        },
+        {
+          "name": "SkyOverlay",
+          "type": "",
+          "value": "1",
+          "description": "在天空背景上叠加自定义效果。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 SkyOverlay 枚举值的精确相等。在天空背景上叠加自定义效果。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsSkyOverlay(EnvironmentEffectStage value) {\n    return value == EnvironmentEffectStage::SkyOverlay;\n}"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "runtime-7d12c4665e58d34e8a95",
+  "name": "IGameObject::GetComponent",
+  "description": "按已注册的公开接口 C 查询一个实例。",
+  "order": 46,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameObject::GetComponent",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 217,
+          "condition": "",
+          "declaration": "template<typename C> C* GetComponent() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "C*",
+              "description": "返回该类型的匹配组件指针。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "对象上没有对应类型的组件",
+          "effect": "返回 nullptr。要遍历同型碰撞体用 GetComponents。"
+        }
+      ],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "Runtime 保有对象，返回的指针不延长寿命。结构变更后按身份重新查询。",
+      "usage": "返回该类型的匹配组件指针。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nIBoxColliderComponent* GetComponentForBox(IGameObject& owner) {\n    return owner.GetComponent<IBoxColliderComponent>();\n}"
+    }
+  }
+}

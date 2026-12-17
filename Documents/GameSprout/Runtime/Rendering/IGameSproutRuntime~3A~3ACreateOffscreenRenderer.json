@@ -1,0 +1,85 @@
+{
+  "id": "runtime-bb43316fc6843b4349a9",
+  "name": "IGameSproutRuntime::CreateOffscreenRenderer",
+  "description": "建立可读回像素的离屏视口，无需绑定原生窗口。",
+  "order": 28,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::CreateOffscreenRenderer",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 626,
+          "condition": "",
+          "declaration": "virtual IRuntimeViewport* CreateOffscreenRenderer(std::uint32_t width, std::uint32_t height, IRuntimeResourceProvider*, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "width",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "px",
+              "description": "输入目标宽度，单位物理像素，0 暂停绘制。",
+              "constraints": []
+            },
+            {
+              "name": "height",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "px",
+              "description": "输入目标高度，单位物理像素，0 暂停绘制。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "IRuntimeResourceProvider *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "输入非空资源服务指针，供该视口解析渲染资源。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出错误说明，失败时读取。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IRuntimeViewport*",
+              "description": "成功返回独立视口，可 Resize 后绘制，普通读回为紧密排列的 RGBA8。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "资源服务为空、设备不可用、宽高乘积超过 128×1024×1024 像素、创建纹理失败或 Runtime 忙碌",
+          "effect": "返回 nullptr。"
+        }
+      ],
+      "threading": "由宿主线程在 Runtime 的更新、遍历和回调之外调用。",
+      "lifetime": "调用方负责 delete 视口，必须在销毁资源服务和 Runtime 之前释放。",
+      "usage": "调用方提供场景和相机均已配置的 RenderView。普通读回得到紧密排列的 RGBA8，连续捕获可复用视口，结束后先销毁视口。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeRenderApi.h\"\n#include \"RuntimeResourceApi.h\"\n#include <memory>\n#include <string>\n#include <vector>\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool Capture(IGameSproutRuntime& runtime, IRuntimeResourceProvider& provider,\n             const RenderView& view, std::vector<std::uint8_t>& rgba,\n             std::string& error) {\n    std::unique_ptr<IRuntimeViewport> target(\n        runtime.CreateOffscreenRenderer(640, 360, &provider, error));\n    if (!target) return false;\n    IRuntimeRenderer& renderer = *target;\n    if (!renderer.Render(view)) { error = renderer.GetLastError(); return false; }\n    return target->ReadPixels(rgba, error);\n}"
+    }
+  }
+}

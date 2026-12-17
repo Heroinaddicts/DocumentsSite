@@ -1,0 +1,35 @@
+{
+  "id": "runtime-da8efe97e90dd968e441",
+  "name": "IRigidbodyComponent::IsSleeping",
+  "description": "判断刚体上一次发布物理状态时是否处于睡眠状态。",
+  "order": 48,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRigidbodyComponent::IsSleeping",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 97,
+          "condition": "",
+          "declaration": "virtual bool IsSleeping() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "返回后端活动标记取反后的缓存，初始和会话重置时为 false。读取本身不会唤醒物体。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程读取存活组件，不与场景修改或释放并发。",
+      "lifetime": "按值返回，副本独立于组件。需要最新状态时重新读取。",
+      "usage": "返回后端活动标记取反后的缓存，初始和会话重置时为 false。读取本身不会唤醒物体。\n没有失败返回。首次状态发布前、刚请求唤醒后或暂停模拟时，该值不能说明后端此刻是否活跃。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsSleeping(const IRigidbodyComponent& body) {\n    return body.IsSleeping();\n}"
+    }
+  }
+}

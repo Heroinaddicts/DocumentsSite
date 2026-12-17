@@ -1,0 +1,35 @@
+{
+  "id": "runtime-634a30393d4550382e45",
+  "name": "IGameSproutRuntime::Render",
+  "description": "保留无目标、无相机的宿主渲染入口，当前实现不提交场景图像。",
+  "order": 29,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::Render",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 748,
+          "condition": "",
+          "declaration": "virtual void Render() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值，不选择主相机或窗口。实际绘制应向 IRuntimeViewport 传入 RenderView。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由宿主线程在 Runtime 的更新、遍历和回调之外调用。",
+      "lifetime": "不创建或持有视口，也不延长场景对象生命。",
+      "usage": "无返回值，不选择主相机或窗口。实际绘制应向 IRuntimeViewport 传入 RenderView。\n关闭、嵌套、构建或初始化期间跳过，调用成功与否均不能据此断定已有画面。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseRender(IGameSproutRuntime& runtime) {\n    runtime.Render();\n}"
+    }
+  }
+}

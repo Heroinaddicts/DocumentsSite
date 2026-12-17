@@ -1,0 +1,47 @@
+{
+  "id": "runtime-689d8548b5c1c666a780",
+  "name": "IAnimatorComponent::SetController",
+  "description": "指定常规播放使用的状态机、参数与动画层资源。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::SetController",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 24,
+          "condition": "",
+          "declaration": "virtual void SetController(const ResourceReference&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const ResourceReference &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入控制器 Guid 和 LocalID。传空 Guid 后才会尝试 DefaultClip。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。变更时清除当前播放、求值姿势与 IK，令层和资源缓存失效，并通知组件变更。相同引用不重置。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "宿主线程修改配置，避开求值及通知派发，以免使当前动画批次失效。",
+      "lifetime": "复制资源标识，不接管资源或调用者对象。重新加载时由资源提供者解析。",
+      "usage": "无返回值。变更时清除当前播放、求值姿势与 IK，令层和资源缓存失效，并通知组件变更。相同引用不重置。\n不会立即校验资源存在性。非空引用加载失败不会改用默认片段，修复引用或显式解除绑定。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseSetController(IAnimatorComponent& animator, const ResourceReference& resource) {\n    animator.SetController(resource);\n}"
+    }
+  }
+}

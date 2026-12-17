@@ -1,0 +1,29 @@
+{
+  "id": "runtime-3a6b0049ee8cb561f827",
+  "name": "EnvironmentLightningEventType",
+  "description": "触发一次独立落雷的内置事件名，可指定落点、颜色、时长与随机种子。",
+  "order": 27,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "GameSproutRuntime::EnvironmentLightningEventType",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 128,
+          "condition": "",
+          "declaration": "inline constexpr std::string_view EnvironmentLightningEventType=\"GameSprout.Lightning\";",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期常量，读取不需要 Runtime 会话。",
+      "lifetime": "常量随相应定义所在程序或库生效。",
+      "usage": "资源型环境参数使用 ResourceReference 保存。查找参数时区分天空和调色键，闪电事件使用单独的事件类型。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nEnvironmentValue TextureParameter(ResourceReference texture) {\n    return EnvironmentValue{texture};\n}\nconstexpr auto skyKey = EnvironmentSkyPanoramaParameter;\nconstexpr auto gradingKey = EnvironmentColorGradingLutParameter;\nconstexpr auto lightningEvent = EnvironmentLightningEventType;"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "runtime-953b76b34754fb834fc1",
+  "name": "IGameSproutRuntime::GetInputViewportSize",
+  "description": "获取游戏图像内容区的逻辑尺寸，适合与鼠标和触摸坐标配合使用。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::GetInputViewportSize",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 829,
+          "condition": "",
+          "declaration": "virtual Vector2 GetInputViewportSize() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector2",
+              "description": "按值返回 ContentRect 的宽高，单位为逻辑像素，排除画面两侧或上下留边。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属宿主线程调用。",
+      "lifetime": "为当前绑定的尺寸快照，视口变化后重新读取。",
+      "usage": "按值返回 ContentRect 的宽高，单位为逻辑像素，排除画面两侧或上下留边。\n没有有效游戏视口时两个分量均为 0，换算比例前应检查。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadInputViewportSize(const IGameSproutRuntime& runtime) {\n    return runtime.GetInputViewportSize();\n}"
+    }
+  }
+}

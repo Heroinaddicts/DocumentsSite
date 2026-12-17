@@ -1,0 +1,29 @@
+{
+  "id": "runtime-9dc04f337f63a8ccd5f1",
+  "name": "IWeatherRuntime::LightningCallback",
+  "description": "在天气系统触发落雷时接收场景和事件引用，回调结束后按需保留副本。",
+  "order": 69,
+  "api": {
+    "C++": {
+      "kind": "alias",
+      "symbol": "GameSproutRuntime::IWeatherRuntime::LightningCallback",
+      "header": "RuntimeWeatherApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeWeatherApi.h",
+      "signatures": [
+        {
+          "line": 125,
+          "condition": "",
+          "declaration": "using LightningCallback=std::function<void(IScene&,const WeatherLightningEvent&)>;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "调用线程由使用此类型的入口决定，按相应回调契约执行。",
+      "lifetime": "不得让函数指针、闭包或其引用的上下文在实现代码卸载后仍可被调用。",
+      "usage": "保留订阅号，在监听对象释放前调用 UnsubscribeLightning。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeWeatherApi.h\"\n#include <utility>\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nstd::uint64_t Observe(IWeatherRuntime& weather, IWeatherRuntime::LightningCallback fn) {\n    return weather.SubscribeLightning(std::move(fn));\n}"
+    }
+  }
+}

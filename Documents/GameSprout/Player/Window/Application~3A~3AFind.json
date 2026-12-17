@@ -1,0 +1,58 @@
+{
+  "id": "player-f5861a421f86784832c3",
+  "name": "Application::Find",
+  "description": "查询当前 Runtime 的宿主是否提供窗口帧调度服务，供单机或联机脚本决定能否控制本地显示策略。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutHost::Application::Find",
+      "header": "GameSproutHost/ClientHostApi.h",
+      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ClientHostApi.h",
+      "signatures": [
+        {
+          "line": 34,
+          "condition": "",
+          "declaration": "static Application* Find(GameSproutRuntime::IGameSproutRuntime* runtime);",
+          "parameters": [
+            {
+              "name": "runtime",
+              "type": "GameSproutRuntime::IGameSproutRuntime*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": true,
+              "unit": "",
+              "description": "传入当前脚本所属的 Runtime。多个世界或窗口分别查询各自的实例，允许传空指针。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "nullptr",
+                  "description": "查询结果为 nullptr。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Application*",
+              "description": "返回该 Runtime 注册的 Application 借用指针。查询不创建窗口，不修改调度设置。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有注册表、没有匹配的服务或 runtime 为空",
+          "effect": "返回 nullptr。"
+        }
+      ],
+      "threading": "在对应 Runtime 所属线程的脚本回调内调用，不能与服务卸载或 Runtime 销毁并发。",
+      "lifetime": "仅在当前回调中借用，不能释放或跨回调缓存指针。下次使用前重新查询。",
+      "usage": "先查当前 Runtime 的 IRuntimeServiceRegistry，再按 ServiceName 查找并检查类型。无窗口运行时可直接跳过呈现逻辑。",
+      "example": "#include <GameSproutHost/ClientHostApi.h>\nbool HasWindowPolicy(GameSproutRuntime::IGameSproutRuntime* runtime) {\n    return GameSproutHost::Application::Find(runtime) != nullptr;\n}"
+    }
+  }
+}

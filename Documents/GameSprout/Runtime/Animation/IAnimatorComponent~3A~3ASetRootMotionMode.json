@@ -1,0 +1,58 @@
+{
+  "id": "runtime-599d10feea3598b80707",
+  "name": "IAnimatorComponent::SetRootMotionMode",
+  "description": "决定保留轨迹、只提取增量或默认应用到 Animator 外层对象。",
+  "order": 24,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::SetRootMotionMode",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 36,
+          "condition": "",
+          "declaration": "virtual bool SetRootMotionMode(RootMotionMode) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "RootMotionMode",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 Disabled、ExtractOnly 或 ApplyToObject。后两者要求运动对象与被驱动骨骼分开。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "后两者要求运动对象与被驱动骨骼分开。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "合法模式返回 true。发生变化会重置播放、已求值姿势与 IK，随后重新准备资源。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "非法枚举或启用运动时绑定表包含 Animator 本体",
+          "effect": "返回 false，旧模式保留。把骨架根放入独立子节点后重试。"
+        }
+      ],
+      "threading": "宿主线程修改配置，避开求值及通知派发，以免使当前动画批次失效。",
+      "lifetime": "组件由 Runtime 持有。对象移除、组件销毁或世界切换后须重新查询。",
+      "usage": "合法模式返回 true。发生变化会重置播放、已求值姿势与 IK，随后重新准备资源。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetRootMotionMode(IAnimatorComponent& animator, RootMotionMode rootMotionMode) {\n    return animator.SetRootMotionMode(rootMotionMode);\n}"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "runtime-800c2d06149ee014346d",
+  "name": "PhysicsMaterialData",
+  "description": "接触表面的摩擦、反弹及其组合规则。",
+  "order": 81,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::PhysicsMaterialData",
+      "header": "RuntimePhysicsData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
+      "signatures": [
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "struct PhysicsMaterialData {\n    float Friction = 0.6f;\n    float Restitution = 0.0f;\n    PhysicsMaterialCombine FrictionCombine = PhysicsMaterialCombine::Average;\n    PhysicsMaterialCombine RestitutionCombine = PhysicsMaterialCombine::Average;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Friction",
+          "type": "float",
+          "value": "0.6f",
+          "description": "阻碍相对滑动的摩擦系数。"
+        },
+        {
+          "name": "Restitution",
+          "type": "float",
+          "value": "0.0f",
+          "description": "决定碰撞反弹程度的恢复系数。"
+        },
+        {
+          "name": "FrictionCombine",
+          "type": "PhysicsMaterialCombine",
+          "value": "PhysicsMaterialCombine::Average",
+          "description": "接触时如何合成双方的摩擦系数。"
+        },
+        {
+          "name": "RestitutionCombine",
+          "type": "PhysicsMaterialCombine",
+          "value": "PhysicsMaterialCombine::Average",
+          "description": "接触时如何合成双方的恢复系数。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IRuntimeResourceProvider::LoadPhysicsMaterial 使用。装入碰撞接触使用的材质系数及组合规则。\n资源引用仅在调用期间借用，输出数据由调用方持有。关联资源仍以身份引用，需要时另行加载。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsData.h\"\n#include \"RuntimeResourceApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseLoadPhysicsMaterial(\n        IRuntimeResourceProvider& provider,\n        const ResourceReference& resource,\n        PhysicsMaterialData& data,\n        std::string& error) {\n    return provider.LoadPhysicsMaterial(resource, data, error);\n}"
+    }
+  }
+}

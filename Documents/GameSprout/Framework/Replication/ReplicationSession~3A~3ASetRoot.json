@@ -1,0 +1,74 @@
+{
+  "id": "fw-17178336b0c604a0",
+  "name": "ReplicationSession::SetRoot",
+  "description": "添加或撤销服务端的显式复制根。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::SetRoot",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 38,
+          "condition": "",
+          "declaration": "bool SetRoot(std::uint64_t runtimeObject, bool enabled, std::string& error);",
+          "parameters": [
+            {
+              "name": "runtimeObject",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前服务端世界中的普通对象实例 ID。",
+              "constraints": []
+            },
+            {
+              "name": "enabled",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "true 添加，false 撤销显式根。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败时接收具体原因。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "操作成功或声明未变返回 true。失败返回 false 并填写 error。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "非服务端、ID 为 0、启用对象失效或树捕获失败",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "仅宿主在 Runtime 所属线程的模拟外安全点调用，依次处理完整帧。",
+      "lifetime": "每个世界持有一个会话，释放场景和游戏模块前 Reset。传输缓冲由宿主持有，返回后不保留输入跨度。",
+      "usage": "脚本运行前登记启动根。运行中变更时立即捕获选中的树以记录身份和作者节点。关闭只移除这项显式声明，规则脚本自动根或其他祖先仍可能覆盖对象。",
+      "example": "if (!session.SetRoot(objectID, true, error)) return;"
+    }
+  }
+}

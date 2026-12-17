@@ -1,0 +1,53 @@
+{
+  "id": "runtime-8686e3563832fd1cb302",
+  "name": "ILightComponent::SetSettings",
+  "description": "一次提交光源类型、开关、颜色、强度、受光层、几何及阴影，避免分步切换产生非法中间值。",
+  "order": 35,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ILightComponent::SetSettings",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 277,
+          "condition": "",
+          "declaration": "virtual bool SetSettings(const LightSettings& settings) = 0;",
+          "parameters": [
+            {
+              "name": "settings",
+              "type": "const LightSettings &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入完整 LightSettings，线性 RGB 和相对强度有限非负，alpha 在 [0,1]，射程用米，锥角用度。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入完整 LightSettings，线性 RGB 和相对强度有限非负，alpha 在 [0,1]，射程用米，锥角用度。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "整组设置通过校验返回 true，仅在实际变化时通知组件变更。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由宿主线程修改活动期内的组件，不与渲染或场景销毁并发。",
+      "lifetime": "输入在调用时复制，结果随组件保存至下次修改或组件销毁。",
+      "usage": "整组设置通过校验返回 true，仅在实际变化时通知组件变更。\n颜色、强度、局部光几何或任一阴影参数校验不通过均拒绝。失败返回 false，保留此前整份灯光设置。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetSettings(ILightComponent& light, const LightSettings& settings) {\n    return light.SetSettings(settings);\n}"
+    }
+  }
+}

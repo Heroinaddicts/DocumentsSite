@@ -1,0 +1,48 @@
+{
+  "id": "runtime-ba9a02626f1a32c02151",
+  "name": "InputDeviceKind",
+  "description": "热插拔事件中的独立设备族。",
+  "order": 89,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::InputDeviceKind",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 161,
+          "condition": "",
+          "declaration": "enum class InputDeviceKind : std::uint8_t {\n    Gamepad,\n    Joystick,\n    Sensor\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Gamepad",
+          "type": "",
+          "value": "0",
+          "description": "具有标准布局的手柄。"
+        },
+        {
+          "name": "Joystick",
+          "type": "",
+          "value": "1",
+          "description": "原始按键和方向帽设备。"
+        },
+        {
+          "name": "Sensor",
+          "type": "",
+          "value": "2",
+          "description": "加速度或角速度采样设备。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Joystick 枚举值的精确相等。原始按键和方向帽设备。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsJoystick(InputDeviceKind value) {\n    return value == InputDeviceKind::Joystick;\n}"
+    }
+  }
+}

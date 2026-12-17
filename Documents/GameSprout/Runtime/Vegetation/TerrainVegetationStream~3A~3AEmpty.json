@@ -1,0 +1,35 @@
+{
+  "id": "runtime-a35685247cc60b86971f",
+  "name": "TerrainVegetationStream::Empty",
+  "description": "检查当前视口是否还跟踪外置植被块宿主。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::TerrainVegetationStream::Empty",
+      "header": "RuntimeVegetationStream.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeVegetationStream.h",
+      "signatures": [
+        {
+          "line": 37,
+          "condition": "",
+          "declaration": "bool Empty() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "缓存条目表为空时返回 true，休眠或加载失败的条目仍计入表内。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由当前视口在主线程串行使用，不能与同一缓存的提取或清理并发。",
+      "lifetime": "仅读取缓存，返回布尔值，不改变条目寿命。",
+      "usage": "缓存条目表为空时返回 true，休眠或加载失败的条目仍计入表内。\n内生组直接借用绑定，不进入缓存。返回 true 不能推断场景中没有植被。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeVegetationStream.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseEmpty(const TerrainVegetationStream& stream) {\n    return stream.Empty();\n}"
+    }
+  }
+}

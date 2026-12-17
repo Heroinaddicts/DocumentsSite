@@ -1,0 +1,58 @@
+{
+  "id": "runtime-1164b2a520cb2dd6b429",
+  "name": "IGameSproutRuntime::FixedUpdate",
+  "description": "单独执行一次固定更新和物理步，适合显式步进或测试。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::FixedUpdate",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 746,
+          "condition": "",
+          "declaration": "virtual void FixedUpdate(float fixedDeltaSeconds);",
+          "parameters": [
+            {
+              "name": "fixedDeltaSeconds",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "s",
+              "description": "输入固定步时长，单位秒，实际执行要求有限且大于 0。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入固定步时长，单位秒，实际执行要求有限且大于 0。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。处理待初始化组件后，在 OnBeforeFixedStep 前派发本次推进开始时已排队的 PostScript 回调。与 AdvanceFrame 共用固定步序号和前后通知。步后发布当前姿态并派发通知，不运行变量帧和动画求值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "非所属线程、步长非正或非有限、序号耗尽、正在执行、构建或关闭",
+          "effect": "跳过且不通知。已进入固定步但脚本执行未开启时跳过物理，后置通知的 Success 为 false。"
+        }
+      ],
+      "threading": "宿主线程在构建范围外推进，禁止从帧回调重入。",
+      "lifetime": "仅本次固定步使用当前回调集合，不替宿主结束输入帧或回收临时对象。",
+      "usage": "自行调度固定步时，避免再次将同一步计入 AdvanceFrame。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\n// 仅用于自行分阶段调度的宿主。\nvoid OneStep(IGameSproutRuntime& runtime) {\n    if (runtime.IsExecuting()) runtime.FixedUpdate(1.0f / 60.0f);\n}"
+    }
+  }
+}

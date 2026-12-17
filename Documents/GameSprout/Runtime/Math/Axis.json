@@ -1,0 +1,66 @@
+{
+  "id": "runtime-52bbba67147b32225d61",
+  "name": "Axis",
+  "description": "带符号的笛卡尔轴，用于声明上方和前方。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::Axis",
+      "header": "Math/CoordinateSystem.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/CoordinateSystem.h",
+      "signatures": [
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "enum class Axis {\n    PositiveX,\n    NegativeX,\n    PositiveY,\n    NegativeY,\n    PositiveZ,\n    NegativeZ\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "PositiveX",
+          "type": "",
+          "value": "0",
+          "description": "沿 X 轴正方向。"
+        },
+        {
+          "name": "NegativeX",
+          "type": "",
+          "value": "1",
+          "description": "沿 X 轴负方向。"
+        },
+        {
+          "name": "PositiveY",
+          "type": "",
+          "value": "2",
+          "description": "沿 Y 轴正方向。"
+        },
+        {
+          "name": "NegativeY",
+          "type": "",
+          "value": "3",
+          "description": "沿 Y 轴负方向。"
+        },
+        {
+          "name": "PositiveZ",
+          "type": "",
+          "value": "4",
+          "description": "沿 Z 轴正方向。"
+        },
+        {
+          "name": "NegativeZ",
+          "type": "",
+          "value": "5",
+          "description": "沿 Z 轴负方向。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 NegativeX 枚举值的精确相等。沿 X 轴负方向。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/CoordinateSystem.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsNegativeX(Axis value) {\n    return value == Axis::NegativeX;\n}"
+    }
+  }
+}

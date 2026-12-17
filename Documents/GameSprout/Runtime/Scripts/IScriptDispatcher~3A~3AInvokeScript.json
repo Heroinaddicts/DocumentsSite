@@ -1,0 +1,86 @@
+{
+  "id": "runtime-52212a287eaee01bccdd",
+  "name": "IScriptDispatcher::InvokeScript",
+  "description": "在目标脚本的 ScriptLifecyclePhase::External 阶段同步执行一次回调，沿用脚本的生命周期和异常处理。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IScriptDispatcher::InvokeScript",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 545,
+          "condition": "",
+          "declaration": "virtual bool InvokeScript(const IScript* target, const std::function<void(IScript&)>& invoke, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "target",
+              "type": "const IScript *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "输入本 Runtime 中刚从 IScriptComponent::GetLiveScript() 取得的非空借用指针。目标须已初始化、启用，所在场景开启模拟且对象在层级中激活。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "目标须已初始化、启用，所在场景开启模拟且对象在层级中激活。"
+                }
+              ]
+            },
+            {
+              "name": "invoke",
+              "type": "const std::function<void (IScript &)> &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入非空函数，按常量引用借用。Runtime 在当前调用内传入目标 IScript&，回调必须同步完成。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "Runtime 在当前调用内传入目标 IScript&，回调必须同步完成。"
+                }
+              ]
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出本次派发的错误说明。入口清空，返回 false 时读取。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "回调及生命周期包装正常完成时返回 true。即使目标在回调中停用或移除了自身，也可能返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "错误线程、空函数、无效或跨世界目标、脚本未就绪或运行环境不可用",
+          "effect": "返回 false。回调抛错、生命周期包装未按约定调用或构建范围失衡时派发失败，Runtime 记录脚本错误并停止实例。"
+        }
+      ],
+      "threading": "仅 Runtime 所属线程，在对象构建范围外调用。嵌套派发其他脚本时，IsInvokingScript 只匹配最内层目标，退出后恢复外层身份。禁止重入帧推进。需要避免同步重入时使用 PostScript。",
+      "lifetime": "调用期间 Runtime 保护正在执行的实例，不保存函数。回调可能使原指针失效，返回后按对象与组件身份重新查询，不能保留 IScript&。",
+      "usage": "以同一世界中刚取得的脚本指针为目标。回调可能停用对象，调用后不要沿用借用指针。同步调用期间会设置当前脚本上下文。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool Notify(IGameSproutRuntime& runtime, IScriptComponent& binding, std::string& error) {\n    auto* dispatcher = dynamic_cast<IScriptDispatcher*>(&runtime);\n    const IScript* live = binding.GetLiveScript();\n    if (!dispatcher || !live) { error = \"Script unavailable\"; return false; }\n    return dispatcher->InvokeScript(live, [](IScript& script) {\n        if (auto* node = script.GetGameObject()) node->SetActive(false);\n    }, error);\n}"
+    }
+  }
+}

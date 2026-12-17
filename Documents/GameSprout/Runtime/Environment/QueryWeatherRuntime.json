@@ -1,0 +1,77 @@
+{
+  "id": "runtime-0af3683d9067ae71ac87",
+  "name": "QueryWeatherRuntime",
+  "description": "查询可修改的天气服务扩展，用于修改设置和管理事件订阅。\n查询只读的天气服务扩展，用于读取现有设置或快照。",
+  "order": 79,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::QueryWeatherRuntime",
+      "header": "RuntimeWeatherApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeWeatherApi.h",
+      "signatures": [
+        {
+          "line": 142,
+          "condition": "",
+          "declaration": "inline IWeatherRuntime* QueryWeatherRuntime(IGameSproutRuntime& runtime);",
+          "parameters": [
+            {
+              "name": "runtime",
+              "type": "IGameSproutRuntime &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入存活的可写Runtime引用，需由实现 IWeatherRuntime 的具体对象提供。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IWeatherRuntime*",
+              "description": "动态转换成功返回可写 IWeatherRuntime 指针，不分配新服务。"
+            }
+          ]
+        },
+        {
+          "line": 146,
+          "condition": "",
+          "declaration": "inline const IWeatherRuntime* QueryWeatherRuntime(const IGameSproutRuntime& runtime);",
+          "parameters": [
+            {
+              "name": "runtime",
+              "type": "const IGameSproutRuntime &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入存活的只读Runtime引用，需由实现 IWeatherRuntime 的具体对象提供。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "const IWeatherRuntime*",
+              "description": "动态转换成功返回只读 IWeatherRuntime 指针，不分配新服务。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "具体Runtime未实现 IWeatherRuntime ",
+          "effect": "返回 nullptr，解引用前先检查。"
+        }
+      ],
+      "threading": "由 Runtime 所属宿主线程调用，和场景时钟、注册表及事件派发串行。",
+      "lifetime": "指针借自传入的Runtime，不得单独释放或在其销毁后使用。",
+      "usage": "重载 1　动态转换成功返回可写 IWeatherRuntime 指针，不分配新服务。\n重载 2　动态转换成功返回只读 IWeatherRuntime 指针，不分配新服务。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeWeatherApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseQueryWeatherRuntime(IGameSproutRuntime& runtime) {\n    return GameSproutRuntime::QueryWeatherRuntime(runtime);\n}"
+    }
+  }
+}

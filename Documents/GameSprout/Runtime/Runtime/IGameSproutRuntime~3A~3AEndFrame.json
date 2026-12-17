@@ -1,0 +1,52 @@
+{
+  "id": "runtime-07f1a37bf5515eacddda",
+  "name": "IGameSproutRuntime::EndFrame",
+  "description": "在所有逻辑步和视口操作完成后提交命令，回收仍未挂入场景且未显式保留的临时子树。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::EndFrame",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 766,
+          "condition": "",
+          "declaration": "virtual bool EndFrame(std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出错误说明，失败时读取。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true 并派发动画和节点事件，不推进模拟。构建范围内返回 true 并暂缓清理。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "忙碌或关闭",
+          "effect": "返回 false。清理中异常或回调遗留构建范围也会失败，应检查错误及对象是否仍存活。"
+        }
+      ],
+      "threading": "宿主线程每帧调用一次，禁止从回调或遍历重入。",
+      "lifetime": "本批孤立对象的指针到此失效。释放回调中新建的临时对象留待后续批次处理。",
+      "usage": "宿主在开始执行后按帧驱动。一次 AdvanceFrame 可以执行零到多个固定步。视口提交完成后调用 EndFrame，停止会话用 EndExecution。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\n// 宿主已装载场景。示例只驱动一帧，失败时也尝试结束会话。\nbool RunFrame(IGameSproutRuntime& runtime, std::string& error) {\n    if (runtime.IsExecuting() || !runtime.BeginExecution(error)) return false;\n    constexpr float dt = 1.0f / 60.0f;\n    runtime.AdvanceFrame(dt, 1, dt, 1.0f);\n    std::string stopError;\n    bool frameOK = runtime.EndFrame(error);\n    bool stopOK = runtime.EndExecution(stopError);\n    if (!stopOK) error += stopError;\n    return frameOK && stopOK;\n}"
+    }
+  }
+}

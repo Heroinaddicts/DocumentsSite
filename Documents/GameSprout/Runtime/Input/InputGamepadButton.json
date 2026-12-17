@@ -1,0 +1,192 @@
+{
+  "id": "runtime-b0803c6207a9175fa646",
+  "name": "InputGamepadButton",
+  "description": "按布局位置统一不同品牌手柄按钮。",
+  "order": 68,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::InputGamepadButton",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 59,
+          "condition": "",
+          "declaration": "enum class InputGamepadButton : std::uint8_t {\n    South,\n    East,\n    West,\n    North,\n    Back,\n    Guide,\n    Start,\n    LeftStick,\n    RightStick,\n    LeftShoulder,\n    RightShoulder,\n    DpadUp,\n    DpadDown,\n    DpadLeft,\n    DpadRight,\n    Misc1,\n    RightPaddle1,\n    LeftPaddle1,\n    RightPaddle2,\n    LeftPaddle2,\n    Touchpad,\n    Misc2,\n    Misc3,\n    Misc4,\n    Misc5,\n    Misc6,\n    Count\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "South",
+          "type": "",
+          "value": "0",
+          "description": "面板下方按钮。"
+        },
+        {
+          "name": "East",
+          "type": "",
+          "value": "1",
+          "description": "面板右侧按钮。"
+        },
+        {
+          "name": "West",
+          "type": "",
+          "value": "2",
+          "description": "面板左侧按钮。"
+        },
+        {
+          "name": "North",
+          "type": "",
+          "value": "3",
+          "description": "面板上方按钮。"
+        },
+        {
+          "name": "Back",
+          "type": "",
+          "value": "4",
+          "description": "返回或选择键。"
+        },
+        {
+          "name": "Guide",
+          "type": "",
+          "value": "5",
+          "description": "手柄引导键。"
+        },
+        {
+          "name": "Start",
+          "type": "",
+          "value": "6",
+          "description": "开始菜单键。"
+        },
+        {
+          "name": "LeftStick",
+          "type": "",
+          "value": "7",
+          "description": "左摇杆按下。"
+        },
+        {
+          "name": "RightStick",
+          "type": "",
+          "value": "8",
+          "description": "右摇杆按下。"
+        },
+        {
+          "name": "LeftShoulder",
+          "type": "",
+          "value": "9",
+          "description": "左肩键。"
+        },
+        {
+          "name": "RightShoulder",
+          "type": "",
+          "value": "10",
+          "description": "右肩键。"
+        },
+        {
+          "name": "DpadUp",
+          "type": "",
+          "value": "11",
+          "description": "十字键向上。"
+        },
+        {
+          "name": "DpadDown",
+          "type": "",
+          "value": "12",
+          "description": "十字键向下。"
+        },
+        {
+          "name": "DpadLeft",
+          "type": "",
+          "value": "13",
+          "description": "十字键向左。"
+        },
+        {
+          "name": "DpadRight",
+          "type": "",
+          "value": "14",
+          "description": "十字键向右。"
+        },
+        {
+          "name": "Misc1",
+          "type": "",
+          "value": "15",
+          "description": "首个附加功能键。"
+        },
+        {
+          "name": "RightPaddle1",
+          "type": "",
+          "value": "16",
+          "description": "第一右背键。"
+        },
+        {
+          "name": "LeftPaddle1",
+          "type": "",
+          "value": "17",
+          "description": "第一左背键。"
+        },
+        {
+          "name": "RightPaddle2",
+          "type": "",
+          "value": "18",
+          "description": "第二右背键。"
+        },
+        {
+          "name": "LeftPaddle2",
+          "type": "",
+          "value": "19",
+          "description": "第二左背键。"
+        },
+        {
+          "name": "Touchpad",
+          "type": "",
+          "value": "20",
+          "description": "触控板按下，触点变化另读 TouchChanges。"
+        },
+        {
+          "name": "Misc2",
+          "type": "",
+          "value": "21",
+          "description": "扩展功能键 2，取决于手柄映射。"
+        },
+        {
+          "name": "Misc3",
+          "type": "",
+          "value": "22",
+          "description": "扩展功能键 3，取决于手柄映射。"
+        },
+        {
+          "name": "Misc4",
+          "type": "",
+          "value": "23",
+          "description": "扩展功能键 4，取决于手柄映射。"
+        },
+        {
+          "name": "Misc5",
+          "type": "",
+          "value": "24",
+          "description": "扩展功能键 5，取决于手柄映射。"
+        },
+        {
+          "name": "Misc6",
+          "type": "",
+          "value": "25",
+          "description": "扩展功能键 6，取决于手柄映射。"
+        },
+        {
+          "name": "Count",
+          "type": "",
+          "value": "26",
+          "description": "标准手柄按钮数组上界。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 East 枚举值的精确相等。面板右侧按钮。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsEast(InputGamepadButton value) {\n    return value == InputGamepadButton::East;\n}"
+    }
+  }
+}

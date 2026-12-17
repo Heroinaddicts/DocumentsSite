@@ -1,0 +1,74 @@
+{
+  "id": "runtime-c6ab5e8a7558563ba228",
+  "name": "FindEnvironmentValue",
+  "description": "在已解析环境快照中按目标与参数名查找指定类型 T 的值。",
+  "order": 24,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::FindEnvironmentValue",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 109,
+          "condition": "",
+          "declaration": "template<class T> const T* FindEnvironmentValue(const EnvironmentSnapshot& snapshot,std::string_view target,std::string_view parameter);",
+          "parameters": [
+            {
+              "name": "snapshot",
+              "type": "const EnvironmentSnapshot &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入解析快照，按 Values 原有顺序搜索。",
+              "constraints": []
+            },
+            {
+              "name": "target",
+              "type": "std::string_view",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入效果实例标识，空字符串查找全局参数。",
+              "constraints": []
+            },
+            {
+              "name": "parameter",
+              "type": "std::string_view",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入参数的精确注册名称。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "const T*",
+              "description": "返回首条同目标同名记录中 T 的只读指针，不复制值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "找不到记录或首个匹配项类型不是 T ",
+          "effect": "返回 nullptr，不回退到注册默认值。"
+        }
+      ],
+      "threading": "纯值运算，输入在读取期间无并发写入即可跨线程使用。",
+      "lifetime": "指针借用快照的变体存储，销毁、重写快照或移动对应元素前应复制值。",
+      "usage": "先解析当前场景环境快照，使用已注册的目标和参数名称查询。读取结果的指针只在快照未改动时使用。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n#include <string>\n#include <string_view>\n\nusing namespace GameSproutRuntime;\n\nconst float* ReadScalar(const EnvironmentSnapshot& snapshot,\n                        std::string_view target, std::string_view key) {\n    return FindEnvironmentValue<float>(snapshot, target, key);\n}"
+    }
+  }
+}

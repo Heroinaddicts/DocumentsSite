@@ -1,0 +1,115 @@
+{
+  "id": "runtime-cb5094b9d2dfe1766e62",
+  "name": "RuntimeMath::TryInverseAffine",
+  "description": "对单精度仿射矩阵求逆，支持剪切、反射和非均匀缩放。\n对双精度仿射矩阵求逆，支持剪切、反射和非均匀缩放。",
+  "order": 48,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::RuntimeMath::TryInverseAffine",
+      "header": "Math/TransformMath.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/TransformMath.h",
+      "signatures": [
+        {
+          "line": 155,
+          "condition": "",
+          "declaration": "inline bool TryInverseAffine(const Mat4& value, Mat4& output);",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const Mat4 &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "value 输入有限的 Mat4，最后一行必须精确为 (0,0,0,1)。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "value 输入有限的 Mat4，最后一行必须精确为 (0,0,0,1)。"
+                }
+              ]
+            },
+            {
+              "name": "output",
+              "type": "Mat4 &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "output 输出反向映射的 Mat4，逆平移与原平移使用同一长度单位。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，一次写入线性逆矩阵及负的逆变换平移。双精度中间量经范围检查后转为 float。"
+            }
+          ]
+        },
+        {
+          "line": 158,
+          "condition": "",
+          "declaration": "inline bool TryInverseAffine(const Mat4d& value, Mat4d& output);",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const Mat4d &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "value 输入有限的 Mat4d，最后一行必须精确为 (0,0,0,1)。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "value 输入有限的 Mat4d，最后一行必须精确为 (0,0,0,1)。"
+                }
+              ]
+            },
+            {
+              "name": "output",
+              "type": "Mat4d &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "output 输出反向映射的 Mat4d，逆平移与原平移使用同一长度单位。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，一次写入线性逆矩阵及负的逆变换平移。计算及结果均使用 double。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "重载 1　非有限或非仿射输入、零列、归一化列组成的行列式绝对值不超过 1e-10，或逆矩阵无法表示为有限单精度值",
+          "effect": "返回 false，保留输出。"
+        },
+        {
+          "when": "重载 2　非有限或非仿射输入、零列、归一化列组成的行列式绝对值不超过 1e-10，或逆矩阵无法表示为有限双精度值",
+          "effect": "返回 false，保留输出。"
+        }
+      ],
+      "threading": "可在任意线程对稳定输入重入调用。写入同一输出对象时需要外部同步。",
+      "lifetime": "输出由调用方提供并持有，调用结束后不保留输入或输出的引用。",
+      "usage": "求逆可能因变换奇异而失败。先检查结果再使用输出矩阵，世界位置计算保留双精度。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/TransformMath.h\"\n\nusing namespace GameSproutRuntime;\n\nbool WorldToLocal(const ITransformComponent& node, Mat4d& inverse) {\n    return RuntimeMath::TryInverseAffine(node.GetWorldMatrix(), inverse);\n}"
+    }
+  }
+}

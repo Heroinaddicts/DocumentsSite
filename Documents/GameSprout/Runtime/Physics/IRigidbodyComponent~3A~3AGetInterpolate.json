@@ -1,0 +1,35 @@
+{
+  "id": "runtime-cf4fd8d8c41ce550ccdb",
+  "name": "IRigidbodyComponent::GetInterpolate",
+  "description": "检查刚体是否请求固定步之间的显示位姿插值。",
+  "order": 31,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRigidbodyComponent::GetInterpolate",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 57,
+          "condition": "",
+          "declaration": "bool GetInterpolate() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "返回 Interpolate 开关，默认 false。开启后渲染可使用 GetPresentationWorldMatrix，物理仍使用模拟位姿。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程读取存活组件，不与场景修改或释放并发。",
+      "lifetime": "按值返回，副本独立于组件。需要最新状态时重新读取。",
+      "usage": "返回 Interpolate 开关，默认 false。开启后渲染可使用 GetPresentationWorldMatrix，物理仍使用模拟位姿。\n没有失败返回。开关为 true 时仍可能尚无两个有效样本，显示矩阵与模拟矩阵可以相同。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool ReadInterpolate(const IRigidbodyComponent& body) {\n    return body.GetInterpolate();\n}"
+    }
+  }
+}

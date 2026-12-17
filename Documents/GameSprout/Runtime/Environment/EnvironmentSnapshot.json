@@ -1,0 +1,54 @@
+{
+  "id": "runtime-2620bc43d6d307036cc7",
+  "name": "EnvironmentSnapshot",
+  "description": "给定视点和时钟下解析的环境结果，读取本身不推进时间。",
+  "order": 23,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::EnvironmentSnapshot",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 101,
+          "condition": "",
+          "declaration": "struct EnvironmentSnapshot {\n    std::vector<EnvironmentOverride> Values;\n    std::vector<EnvironmentResolvedEffect> Effects;\n    std::vector<EnvironmentLightning> Lightning;\n    double TimeSeconds=0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Values",
+          "type": "std::vector<EnvironmentOverride>",
+          "value": "",
+          "description": "合并图层、区域和曲线后的参数值。"
+        },
+        {
+          "name": "Effects",
+          "type": "std::vector<EnvironmentResolvedEffect>",
+          "value": "",
+          "description": "当前可供绘制的效果配置。"
+        },
+        {
+          "name": "Lightning",
+          "type": "std::vector<EnvironmentLightning>",
+          "value": "",
+          "description": "正在生效的独立落雷及各自强度。"
+        },
+        {
+          "name": "TimeSeconds",
+          "type": "double",
+          "value": "0",
+          "description": "本次解析使用的环境时钟秒数。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "先解析当前场景环境快照，使用已注册的目标和参数名称查询。读取结果的指针只在快照未改动时使用。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n#include <string>\n#include <string_view>\n\nusing namespace GameSproutRuntime;\n\nconst float* ReadScalar(const EnvironmentSnapshot& snapshot,\n                        std::string_view target, std::string_view key) {\n    return FindEnvironmentValue<float>(snapshot, target, key);\n}"
+    }
+  }
+}

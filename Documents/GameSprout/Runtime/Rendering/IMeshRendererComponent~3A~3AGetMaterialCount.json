@@ -1,0 +1,35 @@
+{
+  "id": "runtime-e797ba41f4936f2f29eb",
+  "name": "IMeshRendererComponent::GetMaterialCount",
+  "description": "确定当前材质引用表的长度及下一可追加槽号。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IMeshRendererComponent::GetMaterialCount",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 427,
+          "condition": "",
+          "declaration": "virtual std::size_t GetMaterialCount() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::size_t",
+              "description": "返回包含空槽的槽数，最多 1024。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程访问组件，与场景更新串行。",
+      "lifetime": "组件由节点拥有，返回值为独立副本，组件移除后不可继续调用。",
+      "usage": "返回包含空槽的槽数，最多 1024。\n零表示尚无槽位。数量与网格段数可不同，满表时不可继续追加。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadMaterialCount(const IMeshRendererComponent& meshRenderer) {\n    return meshRenderer.GetMaterialCount();\n}"
+    }
+  }
+}

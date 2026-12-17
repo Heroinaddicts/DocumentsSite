@@ -1,0 +1,91 @@
+{
+  "id": "runtime-870f4b511dae7b3bab3d",
+  "name": "InputActionMap::BindAxisComposite",
+  "description": "用两个数字控件构成带符号的一维轴，适合左右转向或加减速。",
+  "order": 42,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::InputActionMap::BindAxisComposite",
+      "header": "RuntimeInputActions.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputActions.h",
+      "signatures": [
+        {
+          "line": 74,
+          "condition": "",
+          "declaration": "bool BindAxisComposite(std::string_view name, InputActionControl negative, InputActionControl positive, InputActionBindingSettings settings = {});",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "std::string_view",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入已添加的 Axis 动作名。",
+              "constraints": []
+            },
+            {
+              "name": "negative",
+              "type": "InputActionControl",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入负向数字控件，单独按住时原始值为 −1。",
+              "constraints": []
+            },
+            {
+              "name": "positive",
+              "type": "InputActionControl",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入正向数字控件，单独按住时原始值为 1。",
+              "constraints": []
+            },
+            {
+              "name": "settings",
+              "type": "InputActionBindingSettings",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "{}",
+              "nullable": null,
+              "unit": "",
+              "description": "输入绑定设置。DeadZone 为缩放前的有限非负幅度阈值，Scale 为有限倍数，负值反向，零跳过该绑定。默认阈值 0、倍数 1。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "DeadZone 为缩放前的有限非负幅度阈值，Scale 为有限倍数，负值反向，零跳过该绑定。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true 并追加绑定，求值取正向减负向，同时按下或同时松开都为零。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "任一控件无效或为模拟轴、动作不存在或不是 Axis、设置非法",
+          "effect": "返回 false，不改变绑定。"
+        }
+      ],
+      "threading": "由动作表拥有者串行调用。脚本通常在宿主线程配置和求值，表内没有并发写入保护。",
+      "lifetime": "名称只在本次查找时借用，绑定信息由动作表按值保存，直到清除该动作的绑定或销毁动作表。",
+      "usage": "成功返回 true 并追加绑定，求值取正向减负向，同时按下或同时松开都为零。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputActions.h\"\n#include <string>\n#include <string_view>\n\nusing namespace GameSproutRuntime;\n\nbool UseBindAxisComposite(\n        InputActionMap& actions,\n        std::string_view name,\n        InputActionControl negative,\n        InputActionControl positive) {\n    return actions.BindAxisComposite(name, negative, positive);\n}"
+    }
+  }
+}

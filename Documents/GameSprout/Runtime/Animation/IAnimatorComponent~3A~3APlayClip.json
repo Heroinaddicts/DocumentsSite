@@ -1,0 +1,103 @@
+{
+  "id": "runtime-37ba73a77387aa077f40",
+  "name": "IAnimatorComponent::PlayClip",
+  "description": "绕过控制器单独采样片段，适合预览和脚本手动切换。不会派发动作事件、IK 或根运动。",
+  "order": 46,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::PlayClip",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 65,
+          "condition": "",
+          "declaration": "virtual bool PlayClip(const ResourceReference&, float seconds = 0, float speed = 1, bool loop = true) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const ResourceReference &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入已发布片段的非空 Guid 与非零 LocalID。人形片段须匹配目标 Avatar。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入已发布片段的非空 Guid 与非零 LocalID。"
+                }
+              ]
+            },
+            {
+              "name": "seconds",
+              "type": "float",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "s",
+              "description": "输入起点秒数，有限且非负，循环取余，非循环限到末帧。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入起点秒数，有限且非负，循环取余，非循环限到末帧。"
+                }
+              ]
+            },
+            {
+              "name": "speed",
+              "type": "float",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "1",
+              "nullable": null,
+              "unit": "",
+              "description": "输入本片段独立时间倍率，有限且非负，默认 1。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入本片段独立时间倍率，有限且非负，默认 1。"
+                }
+              ]
+            },
+            {
+              "name": "loop",
+              "type": "bool",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "true",
+              "nullable": null,
+              "unit": "",
+              "description": "输入是否循环，默认 true。非循环播完保持最后姿势。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，立即写入求值姿势，暂停常规控制器并保留其逻辑状态。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "参数、资源、绑定或骨骼占用出错",
+          "effect": "返回 false，切换失败保留上一有效片段姿势。后续帧资源失效可中止播放，查 GetLastError。"
+        }
+      ],
+      "threading": "宿主线程调用。可能惰性加载骨架和控制器，资源回调中不可重入。",
+      "lifetime": "资源引用按值保存。直接播放姿势是临时值，不写入作者变换。",
+      "usage": "成功返回 true，立即写入求值姿势，暂停常规控制器并保留其逻辑状态。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UsePlayClip(IAnimatorComponent& animator, const ResourceReference& resource) {\n    return animator.PlayClip(resource);\n}"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "runtime-489b4e2dd897953a6e42",
+  "name": "IRigidbodyComponent::GetSettings",
+  "description": "取得刚体完整配置，适合先复制、同时调整多个字段，再由 SetSettings 一次校验。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRigidbodyComponent::GetSettings",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 22,
+          "condition": "",
+          "declaration": "virtual const RigidbodySettings& GetSettings() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const RigidbodySettings&",
+              "description": "返回组件持有的 RigidbodySettings 常量引用，包括启用、运动类型、质量、重力倍率、阻尼、冻结掩码、连续检测和插值。速度与睡眠状态另外读取。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程读取存活组件，不与场景修改或释放并发。",
+      "lifetime": "引用借自当前刚体，写配置会改变引用所见内容，移除组件后失效。需要稳定快照时请按值复制。",
+      "usage": "返回组件持有的 RigidbodySettings 常量引用，包括启用、运动类型、质量、重力倍率、阻尼、冻结掩码、连续检测和插值。速度与睡眠状态另外读取。\n存活刚体上无失败分支。禁用时仍可读取配置，读取不代表物理体已创建或已同步。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\ndecltype(auto) ReadSettings(const IRigidbodyComponent& body) {\n    return body.GetSettings();\n}"
+    }
+  }
+}

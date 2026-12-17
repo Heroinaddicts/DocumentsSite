@@ -1,0 +1,47 @@
+{
+  "id": "runtime-0339b8ef7f0e1c0d96c5",
+  "name": "InputGamepadState::GetButton",
+  "description": "查询一只标准手柄的指定按钮，区分持续按住与当帧按下、松开。",
+  "order": 82,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::InputGamepadState::GetButton",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 122,
+          "condition": "",
+          "declaration": "InputButtonState GetButton(InputGamepadButton button) const;",
+          "parameters": [
+            {
+              "name": "button",
+              "type": "InputGamepadButton",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入标准手柄按钮枚举，例如 South、Start 或 DpadLeft。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "InputButtonState",
+              "description": "按值返回 InputButtonState，包含 Held、Pressed、Released。读取不消耗本帧边沿。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "借用 Runtime 输入时在宿主线程读取。对自行复制的快照可做只读查询，不得与同一份数据的修改并发。",
+      "lifetime": "结果按值复制，可在源快照更新后保留，但只代表采样时的状态。",
+      "usage": "按值返回 InputButtonState，包含 Held、Pressed、Released。读取不消耗本帧边沿。\n编号越界返回三个标志均为 false 的默认状态。设备是否存在需先通过 GetGamepad 判断。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadButton(const InputGamepadState& inputGamepadState, InputGamepadButton button) {\n    return inputGamepadState.GetButton(button);\n}"
+    }
+  }
+}

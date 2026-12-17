@@ -1,0 +1,35 @@
+{
+  "id": "runtime-74150b7481a1ab5ca428",
+  "name": "ITextComponent::GetFontSize",
+  "description": "查询排版使用的字号，便于在更改画布缩放前保存设计值。",
+  "order": 58,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ITextComponent::GetFontSize",
+      "header": "RuntimeUIApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeUIApi.h",
+      "signatures": [
+        {
+          "line": 72,
+          "condition": "",
+          "declaration": "virtual float GetFontSize() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "float",
+              "description": "返回画布布局单位中的字号，内置文本组件默认 24。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程调用，与组件变更、布局和销毁串行执行。",
+      "lifetime": "组件由 Runtime 持有，返回独立值。后续修改不会同步到此前取出的副本。",
+      "usage": "返回画布布局单位中的字号，内置文本组件默认 24。\n没有错误码。此值不包含画布缩放，也不保证等于屏幕上字形的实际像素高度。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeUIApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadFontSize(const ITextComponent& text) {\n    return text.GetFontSize();\n}"
+    }
+  }
+}

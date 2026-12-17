@@ -1,0 +1,72 @@
+{
+  "id": "runtime-0ef23a6928e013c5f525",
+  "name": "EnvironmentCurve",
+  "description": "用有序时间样本驱动一项全局或效果参数。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::EnvironmentCurve",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 65,
+          "condition": "",
+          "declaration": "struct EnvironmentCurve {\n    std::string Id;\n    std::string Target;\n    std::string Parameter;\n    std::vector<EnvironmentKeyframe> Keys;\n    bool Loop=false;\n    int Priority=0;\n    float Weight=1;\n    bool operator==(const EnvironmentCurve&) const = default;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Id",
+          "type": "std::string",
+          "value": "",
+          "description": "用于识别本条时间曲线的键。"
+        },
+        {
+          "name": "Target",
+          "type": "std::string",
+          "value": "",
+          "description": "效果实例 ID，空时修改全局环境。"
+        },
+        {
+          "name": "Parameter",
+          "type": "std::string",
+          "value": "",
+          "description": "由曲线驱动的参数标识。"
+        },
+        {
+          "name": "Keys",
+          "type": "std::vector<EnvironmentKeyframe>",
+          "value": "",
+          "description": "按秒数严格递增的样本序列。"
+        },
+        {
+          "name": "Loop",
+          "type": "bool",
+          "value": "false",
+          "description": "是否在采样区间结束后回绕。"
+        },
+        {
+          "name": "Priority",
+          "type": "int",
+          "value": "0",
+          "description": "多条曲线作用时的应用优先级。"
+        },
+        {
+          "name": "Weight",
+          "type": "float",
+          "value": "1",
+          "description": "曲线结果与已有值混合的比例。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 EnvironmentCurve::operator== 使用。判断两份环境曲线的标识、目标、参数、按序关键帧、循环标志、优先级与权重是否一致。\n仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(const EnvironmentCurve& environmentCurve, const EnvironmentCurve& environmentCurve1) {\n    return environmentCurve == environmentCurve1;\n}"
+    }
+  }
+}

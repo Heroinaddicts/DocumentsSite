@@ -1,0 +1,47 @@
+{
+  "id": "runtime-7c1b124ff5d0acf18432",
+  "name": "Viewport::NdcToScreen",
+  "description": "将 Y 向上的规范设备坐标映射为从视口左上角起算、Y 向下的连续物理像素。",
+  "order": 69,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::Viewport::NdcToScreen",
+      "header": "Math/Viewport.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/Viewport.h",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "Vector3 NdcToScreen(Vector3 ndc) const;",
+          "parameters": [
+            {
+              "name": "ndc",
+              "type": "Vector3",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "ndc 输入除以 W 后的 XYZ，可见区 XY 在 [-1,1]、Z 在 [0,1]。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector3",
+              "description": "返回加上 Pixels.Position 的 XY 和原样保留的 Z，不加半像素偏移。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可在任意线程并发只读调用，计算期间须避免并发改写参与运算的对象。",
+      "lifetime": "结果按值返回，可独立于参与计算的对象使用。",
+      "usage": "返回加上 Pixels.Position 的 XY 和原样保留的 Z，不加半像素偏移。\n不裁剪越界点，不检查视口尺寸或执行 DPI 换算。调用前应确认目标可用。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/Viewport.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseNdcToScreen(const Viewport& viewport, Vector3 ndc) {\n    return viewport.NdcToScreen(ndc);\n}"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "id": "runtime-9808ca33e6de77b829cf",
+  "name": "IGameSproutRuntime::HitTestUIRect",
+  "description": "测试游戏输入点是否落在指定屏幕 UI 的变换后矩形内。",
+  "order": 40,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::HitTestUIRect",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 841,
+          "condition": "",
+          "declaration": "virtual bool HitTestUIRect(std::uint64_t,Vector2) const;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入绑定游戏视口中、属于屏幕 Canvas 的层级激活对象实例 ID。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "Vector2",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "px",
+              "description": "输入宿主局部逻辑像素坐标，与输入状态中的鼠标、触点使用相同空间。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "点在游戏内容区内且逆变换后落入元素矩形则返回 true，不负责比较其他元素的前后顺序。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "超出区域、归属或激活不满足、布局或逆变换失败",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "在 Runtime 所属宿主线程调用。",
+      "lifetime": "只检查当前布局，不产生指针捕获或持有对象。",
+      "usage": "点在游戏内容区内且逆变换后落入元素矩形则返回 true，不负责比较其他元素的前后顺序。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool UseHitTestUIRect(const IGameSproutRuntime& runtime, std::uint64_t id, Vector2 point) {\n    return runtime.HitTestUIRect(id, point);\n}"
+    }
+  }
+}

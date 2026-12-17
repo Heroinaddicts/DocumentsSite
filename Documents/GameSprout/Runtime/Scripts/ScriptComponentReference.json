@@ -1,0 +1,60 @@
+{
+  "id": "runtime-f1a412d36b2294338e72",
+  "name": "ScriptComponentReference",
+  "description": "引用文档中的某一组件或会话中具体的存活实例。",
+  "order": 37,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::ScriptComponentReference",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 22,
+          "condition": "",
+          "declaration": "struct ScriptComponentReference {\n    bool Assigned = false;\n    std::uint64_t ComponentFileID = 0;\n    std::uint64_t RuntimeSceneID = 0;\n    std::uint64_t RuntimeObjectID = 0;\n    std::uint64_t RuntimeComponentID = 0;\n    bool operator==(const ScriptComponentReference&) const = default;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Assigned",
+          "type": "bool",
+          "value": "false",
+          "description": "区分空引用与已指定目标。"
+        },
+        {
+          "name": "ComponentFileID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "持久化引用使用的场景组件 FileID。"
+        },
+        {
+          "name": "RuntimeSceneID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "临时引用的运行场景，保存时不可写入。"
+        },
+        {
+          "name": "RuntimeObjectID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "临时引用中承载该组件的对象编号。"
+        },
+        {
+          "name": "RuntimeComponentID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "临时引用中用于区分同对象组件的实例号。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 ScriptComponentReference::operator== 使用。按持久或会话身份逐字段比较脚本组件引用。\n仅读取传入值，不保存引用，结果由调用方持有。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(\n        const ScriptComponentReference& scriptComponentReference,\n        const ScriptComponentReference& scriptComponentReference1) {\n    return scriptComponentReference == scriptComponentReference1;\n}"
+    }
+  }
+}

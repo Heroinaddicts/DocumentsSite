@@ -1,0 +1,52 @@
+{
+  "id": "runtime-b147c165703d521aabb2",
+  "name": "QueryWeatherScene",
+  "description": "从场景本身取得只读天气配置入口，便于没有 Runtime 句柄时序列化。",
+  "order": 67,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::QueryWeatherScene",
+      "header": "RuntimeWeatherApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeWeatherApi.h",
+      "signatures": [
+        {
+          "line": 117,
+          "condition": "",
+          "declaration": "inline const IWeatherScene* QueryWeatherScene(const IScene& scene);",
+          "parameters": [
+            {
+              "name": "scene",
+              "type": "const IScene &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入存活的只读场景引用，需由实现 IWeatherScene 的具体对象提供。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "const IWeatherScene*",
+              "description": "动态转换成功返回只读 IWeatherScene 指针，不分配新服务。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "具体场景未实现 IWeatherScene ",
+          "effect": "返回 nullptr，解引用前先检查。"
+        }
+      ],
+      "threading": "由 Runtime 所属宿主线程调用，和场景时钟、注册表及事件派发串行。",
+      "lifetime": "指针借自传入的场景，不得单独释放或在其销毁后使用。",
+      "usage": "动态转换成功返回只读 IWeatherScene 指针，不分配新服务。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeWeatherApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseQueryWeatherScene(const IScene& scene) {\n    return GameSproutRuntime::QueryWeatherScene(scene);\n}"
+    }
+  }
+}

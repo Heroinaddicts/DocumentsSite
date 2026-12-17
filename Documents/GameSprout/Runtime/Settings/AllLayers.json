@@ -1,0 +1,29 @@
+{
+  "id": "runtime-6caae5f9bd4aca626c6d",
+  "name": "AllLayers",
+  "description": "32 个层位全部置一的掩码，适用于显式包含全部层的查询。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "GameSproutRuntime::AllLayers",
+      "header": "RuntimeProjectSettings.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeProjectSettings.h",
+      "signatures": [
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "inline constexpr std::uint32_t AllLayers = 0xFFFFFFFFu;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期常量，读取不需要 Runtime 会话。",
+      "lifetime": "常量随相应定义所在程序或库生效。",
+      "usage": "层编号用于移位，多个层的掩码按位合并。掩码与单个层编号不可互换。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeProjectSettings.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nconstexpr std::uint32_t visible = AllLayers & ~(1u << UILayer);\nconstexpr std::uint32_t defaultObject = 1u << DefaultLayer;\nconstexpr std::uint32_t noRay = 1u << IgnoreRaycastLayer;"
+    }
+  }
+}

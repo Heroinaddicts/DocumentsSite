@@ -1,0 +1,74 @@
+{
+  "id": "runtime-61733321c54ae034b1e2",
+  "name": "IGameSproutRuntime::CreateViewport",
+  "description": "为宿主原生窗口创建带呈现表面的视口。",
+  "order": 27,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::CreateViewport",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 625,
+          "condition": "",
+          "declaration": "virtual IRuntimeViewport* CreateViewport(const NativeWindow&, IRuntimeResourceProvider*, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const NativeWindow &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入非空原生句柄和系统类型，使用当前平台支持的 Win32、Cocoa、X11 或 SDL 窗口。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "IRuntimeResourceProvider *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "输入非空资源服务指针，供该视口解析渲染资源。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出错误说明，失败时读取。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IRuntimeViewport*",
+              "description": "成功返回绑定该窗口的视口，绘制时提供 RenderView。窗口尺寸跟随表面，不支持离屏读回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "窗口或服务为空、窗口类型不支持、设备或表面创建失败、执行或关闭中",
+          "effect": "返回 nullptr。"
+        }
+      ],
+      "threading": "由宿主线程在 Runtime 的更新、遍历和回调之外调用。",
+      "lifetime": "由调用方在原生窗口、资源服务及 Runtime 销毁前 delete。更换窗口句柄需重建视口。",
+      "usage": "在窗口和资源服务都有效时创建视口，释放顺序与创建顺序相反。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeRenderApi.h\"\n#include \"RuntimeResourceApi.h\"\n#include <memory>\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nstd::unique_ptr<IRuntimeViewport> OpenViewport(\n        IGameSproutRuntime& runtime, const NativeWindow& window,\n        IRuntimeResourceProvider& provider, std::string& error) {\n    return std::unique_ptr<IRuntimeViewport>(\n        runtime.CreateViewport(window, &provider, error));\n}"
+    }
+  }
+}

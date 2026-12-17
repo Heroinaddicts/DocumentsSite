@@ -1,0 +1,47 @@
+{
+  "id": "runtime-2a7f06d1351f81d5db55",
+  "name": "IButtonComponent::SetInteractable",
+  "description": "控制后续按钮命中能否开始按压，关闭时同时撤销已有的按压反馈。",
+  "order": 63,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IButtonComponent::SetInteractable",
+      "header": "RuntimeUIApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeUIApi.h",
+      "signatures": [
+        {
+          "line": 82,
+          "condition": "",
+          "declaration": "virtual void SetInteractable(bool interactable) = 0;",
+          "parameters": [
+            {
+              "name": "interactable",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 true 允许交互，false 禁用交互并清除当前按压。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。开关实际变化时通知组件变更，重新启用不会补发先前的点击。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程调用，与组件变更、布局和销毁串行执行。",
+      "lifetime": "仅在组件有效时调用。组件保存参数值，不保留调用者的存储。",
+      "usage": "无返回值。开关实际变化时通知组件变更，重新启用不会补发先前的点击。\n重复设置相同值无操作。禁用按钮仍可能先于下层按钮被命中，不能用此开关实现点击穿透。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeUIApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseSetInteractable(IButtonComponent& button, bool interactable) {\n    button.SetInteractable(interactable);\n}"
+    }
+  }
+}

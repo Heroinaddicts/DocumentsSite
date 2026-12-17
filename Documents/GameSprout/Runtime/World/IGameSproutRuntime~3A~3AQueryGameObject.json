@@ -1,0 +1,58 @@
+{
+  "id": "runtime-34b631b3353db3f16742",
+  "name": "IGameSproutRuntime::QueryGameObject",
+  "description": "按本 Runtime 的实例 ID 查找场景根或普通对象，也可查到尚未挂入场景的对象。",
+  "order": 92,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::QueryGameObject",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 632,
+          "condition": "",
+          "declaration": "virtual IGameObject* QueryGameObject(std::uint64_t instanceID) const = 0;",
+          "parameters": [
+            {
+              "name": "instanceID",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 GetInstanceID 返回的运行期 ID，不能用场景 FileID 或资源 GUID 替代。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入 GetInstanceID 返回的运行期 ID，不能用场景 FileID 或资源 GUID 替代。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IGameObject*",
+              "description": "返回已登记的对象指针，不检查层级激活状态，也不保证对象没有排队销毁。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "不存在、已移除或位于暂存场景",
+          "effect": "返回 nullptr。使用前还应检查所需的归属和激活条件。"
+        }
+      ],
+      "threading": "在 Runtime 所属宿主线程调用。",
+      "lifetime": "指针由 Runtime 持有，对象销毁后失效，暂存场景期间不可访问。",
+      "usage": "查到对象后还要检查所属场景与层级激活状态。不要跨帧保留查询返回的裸指针。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool InActiveTree(IGameSproutRuntime& runtime, std::uint64_t id) {\n    auto* node = runtime.QueryGameObject(id);\n    return node && node->GetScene() && node->IsActiveInHierarchy();\n}"
+    }
+  }
+}

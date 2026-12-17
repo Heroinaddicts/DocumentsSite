@@ -1,0 +1,54 @@
+{
+  "id": "runtime-f7a6bec9a301a1fe0ba2",
+  "name": "Color",
+  "description": "由四个浮点通道组成，颜色空间由使用该颜色的接口规定。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::Color",
+      "header": "Math/Color.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/Color.h",
+      "signatures": [
+        {
+          "line": 4,
+          "condition": "",
+          "declaration": "struct Color {\n    float R = 1.0f;\n    float G = 1.0f;\n    float B = 1.0f;\n    float A = 1.0f;\n    constexpr Color() = default;\n    constexpr Color(float r, float g, float b, float a = 1.0f);\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "R",
+          "type": "float",
+          "value": "1.0f",
+          "description": "红色分量。"
+        },
+        {
+          "name": "G",
+          "type": "float",
+          "value": "1.0f",
+          "description": "绿色分量。"
+        },
+        {
+          "name": "B",
+          "type": "float",
+          "value": "1.0f",
+          "description": "蓝色分量。"
+        },
+        {
+          "name": "A",
+          "type": "float",
+          "value": "1.0f",
+          "description": "透明度或材质指定的第四通道。"
+        }
+      ],
+      "errors": [],
+      "threading": "独立数学值可在任意线程使用，不并发改写同一值。",
+      "lifetime": "由调用方按值保存，计算不依赖运行世界存活。",
+      "usage": "由四个浮点通道组成，颜色空间由使用该颜色的接口规定。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/Color.h\"\n\nusing namespace GameSproutRuntime;\n\nconstexpr Color sample{0.25f, 0.5f, 0.75f, 1.0f};"
+    }
+  }
+}

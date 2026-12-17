@@ -1,0 +1,75 @@
+{
+  "id": "runtime-856d862bcf1dabe47266",
+  "name": "HumanMath::Between",
+  "description": "求把一个方向旋向另一个方向的旋转，常用于校准肢段指向。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::HumanMath::Between",
+      "header": "HumanoidValidation.h",
+      "source": "GameSprout/GameSproutRuntime/Api/HumanoidValidation.h",
+      "signatures": [
+        {
+          "line": 30,
+          "condition": "",
+          "declaration": "inline Quaternion Between(Vector3 a,Vector3 b);",
+          "parameters": [
+            {
+              "name": "a",
+              "type": "Vector3",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入起始方向，非零有限向量，内部归一化。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入起始方向，非零有限向量，内部归一化。"
+                }
+              ]
+            },
+            {
+              "name": "b",
+              "type": "Vector3",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入目标方向，要求与起点使用同一坐标空间。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入目标方向，要求与起点使用同一坐标空间。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Quaternion",
+              "description": "返回旋转四元数。接近反向时选取垂直于起始方向的轴旋转半圈。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "任一方向无法归一化",
+          "effect": "返回单位旋转，与同向情形无法单凭返回值区分。"
+        }
+      ],
+      "threading": "纯值计算，可并行调用，不依赖场景或 Runtime。",
+      "lifetime": "参数按值传入，结果按值返回，无共享存储。",
+      "usage": "返回旋转四元数。接近反向时选取垂直于起始方向的轴旋转半圈。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"HumanoidValidation.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseBetween(Vector3 a, Vector3 b) {\n    return HumanMath::Between(a, b);\n}"
+    }
+  }
+}

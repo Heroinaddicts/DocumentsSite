@@ -1,0 +1,69 @@
+{
+  "id": "runtime-7e1788f2398457d55997",
+  "name": "IScene::SetComponentIdentities",
+  "description": "提交组件实例与作者文档 FileID 的绑定集合。",
+  "order": 66,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IScene::SetComponentIdentities",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 298,
+          "condition": "",
+          "declaration": "virtual bool SetComponentIdentities(const std::vector<SceneComponentIdentity>&, std::string& error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const std::vector<SceneComponentIdentity> &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "组件和文档身份的集合，组件指针须属于当前场景。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "组件和文档身份的集合，组件指针须属于当前场景。"
+                }
+              ]
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败时输出冲突或服务不可用的原因。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，整批身份一起生效。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "校验失败",
+          "effect": "返回 false，保留全部原身份。"
+        }
+      ],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "只在对应场景存活时使用。稳定 FileID 以所属场景文档为作用域。",
+      "usage": "成功返回 true，整批身份一起生效。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n#include <vector>\n\nusing namespace GameSproutRuntime;\n\nbool TrySetComponentIdentities(\n        IScene& scene,\n        const std::vector<SceneComponentIdentity>& values,\n        std::string& error) {\n    return scene.SetComponentIdentities(values, error);\n}"
+    }
+  }
+}

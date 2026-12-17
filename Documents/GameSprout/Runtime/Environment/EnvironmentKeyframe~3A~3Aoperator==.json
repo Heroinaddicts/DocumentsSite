@@ -1,0 +1,47 @@
+{
+  "id": "runtime-05facf115f0f09e7fc57",
+  "name": "EnvironmentKeyframe::operator==",
+  "description": "判断两份环境关键帧的秒数和带类型的参数值是否一致。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::EnvironmentKeyframe::operator==",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 61,
+          "condition": "",
+          "declaration": "bool operator==(const EnvironmentKeyframe& other) const;",
+          "parameters": [
+            {
+              "name": "other",
+              "type": "const EnvironmentKeyframe &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入另一份环境关键帧，与当前值逐项比较。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "所有比较项相同返回 true，任一不同返回 false，不改动环境关键帧。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值运算，输入在读取期间无并发写入即可跨线程使用。",
+      "lifetime": "仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "usage": "所有比较项相同返回 true，任一不同返回 false，不改动环境关键帧。\n秒数精确比较，值类型不同时直接判为不同，不参与插值。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(const EnvironmentKeyframe& environmentKeyframe, const EnvironmentKeyframe& other) {\n    return environmentKeyframe == other;\n}"
+    }
+  }
+}

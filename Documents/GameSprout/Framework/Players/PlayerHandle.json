@@ -1,0 +1,42 @@
+{
+  "id": "fw-c1d084761a15c121",
+  "name": "PlayerHandle",
+  "description": "用席位和入席代次标识同一世界内的一名玩家。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutFramework::PlayerHandle",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 21,
+          "condition": "",
+          "declaration": "struct PlayerHandle {\n    std::uint64_t Seat = 0;\n    std::uint64_t Generation = 0;\n    explicit operator bool() const noexcept;\n    bool operator==(const PlayerHandle&) const = default;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Seat",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "1 至 MaxPlayers，0 表示空句柄。"
+        },
+        {
+          "name": "Generation",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "本次入席的连接代次。对象复制流重置不等于重新入席。"
+        }
+      ],
+      "errors": [],
+      "threading": "在当前脚本获派的 Runtime 回调内调用。",
+      "lifetime": "按值保存，不持有 Runtime 对象。换世界、离席或换控后重新查询。",
+      "usage": "相同席位断开重连会得到新代次。跨帧使用前用 Find 再比较，不能将不同世界的句柄混用。",
+      "example": "const auto player = Players().Find(1);\nif (!player || Players().Find(player.Seat) != player) return;"
+    }
+  }
+}

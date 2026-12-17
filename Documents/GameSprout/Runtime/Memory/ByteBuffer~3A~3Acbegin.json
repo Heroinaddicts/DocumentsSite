@@ -1,0 +1,35 @@
+{
+  "id": "runtime-c4d1243bd35fb862926b",
+  "name": "ByteBuffer::cbegin",
+  "description": "显式请求只读起始迭代器，对可写缓冲区调用也不能通过它改写内容。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ByteBuffer::cbegin",
+      "header": "Memory/ByteBuffer.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Memory/ByteBuffer.h",
+      "signatures": [
+        {
+          "line": 68,
+          "condition": "",
+          "declaration": "const_iterator cbegin() const noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const_iterator",
+              "description": "返回 const uint8_t*，与常量 begin() 指向同一位置，通常与 cend() 配对。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可在任意线程借用只读数据。读取期间不能并发改写所读字节、释放或重分配存储。",
+      "lifetime": "借用内部数组，调用方不得释放。重新分配或释放后失效，缩短后只可访问保留的前缀。交换和移动后应按新属主判断有效期。",
+      "usage": "返回 const uint8_t*，与常量 begin() 指向同一位置，通常与 cend() 配对。\nnoexcept。空缓冲区的 cbegin() 与 cend() 相等，不得读取首字节。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Memory/ByteBuffer.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseCbegin(const ByteBuffer& bytes) {\n    return bytes.cbegin();\n}"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "runtime-223b31fb4c84e593dfde",
+  "name": "ILightComponent::SetIntensity",
+  "description": "改变相对照明倍率，不改线性颜色。",
+  "order": 43,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ILightComponent::SetIntensity",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 286,
+          "condition": "",
+          "declaration": "bool SetIntensity(float intensity);",
+          "parameters": [
+            {
+              "name": "intensity",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入有限非负倍率，零使光强为零，不使用流明单位。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入有限非负倍率，零使光强为零，不使用流明单位。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "整组设置通过校验返回 true，仅在实际变化时通知组件变更。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "负值、非有限值或整组设置无效",
+          "effect": "拒绝。失败返回 false，保留此前整份灯光设置。"
+        }
+      ],
+      "threading": "由宿主线程修改活动期内的组件，不与渲染或场景销毁并发。",
+      "lifetime": "输入在调用时复制，结果随组件保存至下次修改或组件销毁。",
+      "usage": "整组设置通过校验返回 true，仅在实际变化时通知组件变更。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetIntensity(ILightComponent& light, float intensity) {\n    return light.SetIntensity(intensity);\n}"
+    }
+  }
+}

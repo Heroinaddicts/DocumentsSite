@@ -1,0 +1,87 @@
+{
+  "id": "runtime-0d3705bc0283be327a33",
+  "name": "AdaptProjection",
+  "description": "按图形后端约定调整规范裁剪空间深度及 Y 轴。",
+  "order": 37,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::AdaptProjection",
+      "header": "Math/Projection.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/Projection.h",
+      "signatures": [
+        {
+          "line": 83,
+          "condition": "",
+          "declaration": "inline Mat4 AdaptProjection(const Mat4& canonicalProjection, ClipDepthRange depth, bool flipY);",
+          "parameters": [
+            {
+              "name": "canonicalProjection",
+              "type": "const Mat4 &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "canonicalProjection 输入以 [0,1] 为深度范围且未适配的规范投影。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "canonicalProjection 输入以 [0,1] 为深度范围且未适配的规范投影。"
+                }
+              ]
+            },
+            {
+              "name": "depth",
+              "type": "ClipDepthRange",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "depth 输入目标深度范围，MinusOneToOne 将 Z 改为 2Z-W，ZeroToOne 保留原值。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "depth 输入目标深度范围，MinusOneToOne 将 Z 改为 2Z-W，ZeroToOne 保留原值。"
+                }
+              ]
+            },
+            {
+              "name": "flipY",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "flipY 输入是否取反裁剪空间 Y 分量，须与后端的视口和剔除约定一致。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "flipY 输入是否取反裁剪空间 Y 分量，须与后端的视口和剔除约定一致。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Mat4",
+              "description": "返回适配后的投影副本，保持原矩阵不变，不会同步修改剔除状态。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "无共享状态，可在任意线程对稳定输入重入调用。",
+      "lifetime": "结果按值返回，可独立于参与计算的对象使用。",
+      "usage": "返回适配后的投影副本，保持原矩阵不变，不会同步修改剔除状态。\n不检查投影或重复适配。只有 MinusOneToOne 会改变深度，翻转 Y 后应核对图元绕序。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/Projection.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseAdaptProjection(const Mat4& canonicalProjection, ClipDepthRange depth, bool flipY) {\n    return GameSproutRuntime::AdaptProjection(canonicalProjection, depth, flipY);\n}"
+    }
+  }
+}

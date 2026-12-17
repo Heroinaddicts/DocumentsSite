@@ -1,0 +1,35 @@
+{
+  "id": "runtime-941c4817db0becedfc73",
+  "name": "TerrainVegetationStream::End",
+  "description": "结束当前提取轮次，清除这轮未被 Resolve 访问的外置宿主。",
+  "order": 26,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::TerrainVegetationStream::End",
+      "header": "RuntimeVegetationStream.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeVegetationStream.h",
+      "signatures": [
+        {
+          "line": 114,
+          "condition": "",
+          "declaration": "void End();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值，删除未见条目，保留已访问的缓存和距离外休眠记录。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由当前视口在主线程串行使用，不能与同一缓存的提取或清理并发。",
+      "lifetime": "缓存属于该视口的 TerrainVegetationStream，清理和下一轮提取可能使旧数据指针失效。",
+      "usage": "无返回值，删除未见条目，保留已访问的缓存和距离外休眠记录。\n漏掉仍有效的宿主会使其缓存被回收，后续用到时需重新解析。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeVegetationStream.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseEnd(TerrainVegetationStream& stream) {\n    stream.End();\n}"
+    }
+  }
+}

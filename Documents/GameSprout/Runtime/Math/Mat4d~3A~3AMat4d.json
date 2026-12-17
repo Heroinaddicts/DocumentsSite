@@ -1,0 +1,48 @@
+{
+  "id": "runtime-58bea5f22e503c7b04ee",
+  "name": "Mat4d::Mat4d",
+  "description": "创建双精度四阶单位矩阵，作为无变换或矩阵连乘的初始值。\n将单精度四阶矩阵逐元素提升为双精度，保留原列主序。",
+  "order": 95,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::Mat4d::Mat4d",
+      "header": "Math/WorldMath.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/WorldMath.h",
+      "signatures": [
+        {
+          "line": 68,
+          "condition": "",
+          "declaration": "constexpr Mat4d() = default;",
+          "parameters": [],
+          "returns": []
+        },
+        {
+          "line": 69,
+          "condition": "",
+          "declaration": "constexpr Mat4d(const Mat4& value);",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const Mat4 &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "value 输入只读 Mat4，复制全部 16 个元素，含最后一行。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可在任意线程构造独立对象，构造完成后再向其他线程发布。",
+      "lifetime": "分量存储在新对象内，构造完成后无需保留输入。",
+      "usage": "将已有局部矩阵扩展为双精度。转换前在 float 中已经损失的精度无法恢复。\n重载 1　主对角线四个元素为 1，其余为 0，平移列前三个元素均为 0。\n重载 2　构造独立的 Mat4d，无转置、坐标转换或平移修正。\n重载 1　固定常量初始化，没有失败分支。需要零矩阵时应显式改写对角线。\n重载 2　不检查非有限元素，已经舍入的 float 信息不会因提升精度而恢复。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/WorldMath.h\"\n\nusing namespace GameSproutRuntime;\n\nMat4d Widen(const Mat4& local) { return Mat4d(local); }"
+    }
+  }
+}

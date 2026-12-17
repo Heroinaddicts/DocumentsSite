@@ -1,0 +1,35 @@
+{
+  "id": "runtime-c2486a5a11d26deefaf6",
+  "name": "ITransformComponent::GetLocalScale",
+  "description": "读取相对父级的三轴缩放倍率。",
+  "order": 78,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ITransformComponent::GetLocalScale",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 328,
+          "condition": "",
+          "declaration": "virtual Vector3 GetLocalScale() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector3",
+              "description": "返回 Vector3，单位倍率为 (1,1,1)。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "Transform 归对象所有，读出的变换是当次快照，后续求值不会更新副本。",
+      "usage": "返回 Vector3，单位倍率为 (1,1,1)。\n局部倍率不包括父链缩放，任一零分量都可能导致矩阵不可逆。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadLocalScale(const ITransformComponent& transform) {\n    return transform.GetLocalScale();\n}"
+    }
+  }
+}

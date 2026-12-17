@@ -1,0 +1,48 @@
+{
+  "id": "runtime-8f1eb1c4f4a887bd1b0f",
+  "name": "Vector3",
+  "description": "单精度三维量，常用于法向、局部尺度和速度。",
+  "order": 55,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::Vector3",
+      "header": "Math/Vector3.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/Vector3.h",
+      "signatures": [
+        {
+          "line": 5,
+          "condition": "",
+          "declaration": "struct Vector3 {\n    float X = 0.0f;\n    float Y = 0.0f;\n    float Z = 0.0f;\n    constexpr Vector3() = default;\n    constexpr Vector3(float x, float y, float z);\n    constexpr Vector3 operator+(Vector3 value) const;\n    constexpr Vector3 operator-(Vector3 value) const;\n    constexpr Vector3 operator-() const;\n    constexpr Vector3 operator*(float value) const;\n    constexpr float Dot(Vector3 value) const;\n    constexpr Vector3 Cross(Vector3 value) const;\n    float Length() const;\n    bool TryNormalize(Vector3& output) const;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "X",
+          "type": "float",
+          "value": "0.0f",
+          "description": "沿 X 基向量的标量。"
+        },
+        {
+          "name": "Y",
+          "type": "float",
+          "value": "0.0f",
+          "description": "沿 Y 基向量的标量。"
+        },
+        {
+          "name": "Z",
+          "type": "float",
+          "value": "0.0f",
+          "description": "沿 Z 基向量的标量。"
+        }
+      ],
+      "errors": [],
+      "threading": "独立数学值可在任意线程使用，不并发改写同一值。",
+      "lifetime": "由调用方按值保存，计算不依赖运行世界存活。",
+      "usage": "单精度三维量，常用于法向、局部尺度和速度。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/Vector3.h\"\n\nusing namespace GameSproutRuntime;\n\nconstexpr Vector3 sample{0, 1, 0};"
+    }
+  }
+}

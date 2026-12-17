@@ -1,0 +1,53 @@
+{
+  "id": "runtime-700480d67b3dcfea23ee",
+  "name": "IRectTransformComponent::SetSizeDelta",
+  "description": "指定相对于锚点跨度的宽高增量，可用负值给拉伸布局留边距。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRectTransformComponent::SetSizeDelta",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 351,
+          "condition": "",
+          "declaration": "virtual void SetSizeDelta(Vector2 size) = 0;",
+          "parameters": [
+            {
+              "name": "size",
+              "type": "Vector2",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "布局单位",
+              "description": "输入布局单位的二维有限增量，X 作用于宽度，Y 作用于高度，允许负数。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入布局单位的二维有限增量，X 作用于宽度，Y 作用于高度，允许负数。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。增量变化时保存并通知。布局时按轴将锚点跨度加上缩放后的增量，最终尺寸最低为零。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程调用，与组件变更、布局和销毁串行执行。",
+      "lifetime": "仅在组件有效时调用。组件保存参数值，不保留调用者的存储。",
+      "usage": "无返回值。增量变化时保存并通知。布局时按轴将锚点跨度加上缩放后的增量，最终尺寸最低为零。\n非有限值会被忽略。增量过小可能使最终面积为零，无法正常显示和命中。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseSetSizeDelta(IRectTransformComponent& rectTransform, Vector2 size) {\n    rectTransform.SetSizeDelta(size);\n}"
+    }
+  }
+}

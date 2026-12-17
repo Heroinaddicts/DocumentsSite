@@ -1,0 +1,58 @@
+{
+  "id": "runtime-041020549b0ee184d471",
+  "name": "IRectTransformComponent::SetPivot",
+  "description": "设置矩形内部定位、旋转与缩放所围绕的枢轴。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRectTransformComponent::SetPivot",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 347,
+          "condition": "",
+          "declaration": "virtual void SetPivot(Vector2 pivot) = 0;",
+          "parameters": [
+            {
+              "name": "pivot",
+              "type": "Vector2",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入相对控件自身的归一化坐标，左下为 (0,0)，右上为 (1,1)，每轴有限且在闭区间内。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入相对控件自身的归一化坐标，左下为 (0,0)，右上为 (1,1)，每轴有限且在闭区间内。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。改变枢轴时只保存该比例并通知组件，不补偿原位置。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "任一分量非有限或超出 0 到 1 ",
+          "effect": "忽略整次设置，相同值没有通知。"
+        }
+      ],
+      "threading": "在所属 Runtime 的宿主线程调用，与组件变更、布局和销毁串行执行。",
+      "lifetime": "仅在组件有效时调用。组件保存参数值，不保留调用者的存储。",
+      "usage": "无返回值。改变枢轴时只保存该比例并通知组件，不补偿原位置。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseSetPivot(IRectTransformComponent& rectTransform, Vector2 pivot) {\n    rectTransform.SetPivot(pivot);\n}"
+    }
+  }
+}

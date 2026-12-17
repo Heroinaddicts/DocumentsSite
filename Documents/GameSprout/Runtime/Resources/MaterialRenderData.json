@@ -1,0 +1,192 @@
+{
+  "id": "runtime-1496d7f54cc800e07e54",
+  "name": "MaterialRenderData",
+  "description": "已解析的材质参数及其着色器与纹理引用。内置模型读取专用字段，自定义着色器还按属性名称和类型绑定数值与纹理。",
+  "order": 28,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::MaterialRenderData",
+      "header": "RuntimeResourceApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeResourceApi.h",
+      "signatures": [
+        {
+          "line": 135,
+          "condition": "",
+          "declaration": "struct MaterialRenderData {\n    Color BaseColor;\n    ResourceReference BaseColorTexture;\n    Vector4 BaseColorTextureST{1,1,0,0};\n    bool DoubleSided = false;\n    bool EnableGPUInstancing = true;\n    std::int32_t SortingPriority = 0;\n    MaterialShadingModel ShadingModel = MaterialShadingModel::Preview;\n    float Metallic = 0;\n    float Roughness = 0.5f;\n    bool SpecularHighlights = true;\n    bool EnvironmentReflections = true;\n    bool PlanarReflection = false;\n    ResourceReference NormalTexture;\n    Vector4 NormalTextureST{1,1,0,0};\n    float NormalScale = 1;\n    Color EmissionColor{0,0,0,1};\n    float Stylization = 0;\n    Color StylizedShadowTint{.65f,.75f,1,1};\n    float LightThreshold = .35f;\n    float LightSoftness = .25f;\n    float ColorSaturation = 1;\n    ResourceReference Shader;\n    std::vector<MaterialPropertyData> Properties;\n    std::vector<MaterialTextureData> Textures;\n    bool AlphaClip = false;\n    float AlphaCutoff = .5f;\n    bool Billboard = false;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "BaseColor",
+          "type": "Color",
+          "value": "",
+          "description": "表面基础色，默认线性 RGBA 白色 (1,1,1,1)。与基础贴图相乘，Alpha 也参与 Lit 裁切。"
+        },
+        {
+          "name": "BaseColorTexture",
+          "type": "ResourceReference",
+          "value": "",
+          "description": "基础颜色贴图的资源引用，默认空。绑定后使用 BaseColorTextureST 变换的 UV 采样。"
+        },
+        {
+          "name": "BaseColorTextureST",
+          "type": "Vector4",
+          "value": "{1,1,0,0}",
+          "description": "基础贴图的 UV 变换，XY 为平铺倍率，ZW 为偏移。默认 (1,1,0,0)，保留原坐标。"
+        },
+        {
+          "name": "DoubleSided",
+          "type": "bool",
+          "value": "false",
+          "description": "双面绘制开关，默认关闭。打开后允许表面背面参与绘制，适用于薄片几何。"
+        },
+        {
+          "name": "EnableGPUInstancing",
+          "type": "bool",
+          "value": "true",
+          "description": "允许运行时将兼容的绘制自动合并为实例批次，默认开启。网格或绘制通道不支持时仍按普通路径绘制。"
+        },
+        {
+          "name": "SortingPriority",
+          "type": "std::int32_t",
+          "value": "0",
+          "description": "同一不透明或透明类别内的绘制顺序，整数范围为 −50 至 50，默认 0，值越大绘制越晚。"
+        },
+        {
+          "name": "ShadingModel",
+          "type": "MaterialShadingModel",
+          "value": "MaterialShadingModel::Preview",
+          "description": "内置表面着色模型，默认 Preview。解码 GameSprout/Lit 材质时设为 Lit。"
+        },
+        {
+          "name": "Metallic",
+          "type": "float",
+          "value": "0",
+          "description": "内置 Lit 的金属度，范围 0 至 1，默认 0 表示非金属，1 表示金属。"
+        },
+        {
+          "name": "Roughness",
+          "type": "float",
+          "value": "0.5f",
+          "description": "内置 Lit 的感知粗糙度，范围 0 至 1，默认 0.5，值越大表面越粗糙。"
+        },
+        {
+          "name": "SpecularHighlights",
+          "type": "bool",
+          "value": "true",
+          "description": "内置 Lit 的直接光镜面高光开关，默认开启。关闭后环境镜面项仍由 EnvironmentReflections 决定。"
+        },
+        {
+          "name": "EnvironmentReflections",
+          "type": "bool",
+          "value": "true",
+          "description": "内置 Lit 的预过滤环境镜面反射开关，默认开启，与直接光高光分别控制。"
+        },
+        {
+          "name": "PlanarReflection",
+          "type": "bool",
+          "value": "false",
+          "description": "允许水平表面参与场景的平面反射通道，默认关闭。与环境贴图提供的反射分开控制。"
+        },
+        {
+          "name": "NormalTexture",
+          "type": "ResourceReference",
+          "value": "",
+          "description": "法线贴图的资源引用，默认空。Lit 采用线性采样的切线空间 RGB 和正 Y 约定。"
+        },
+        {
+          "name": "NormalTextureST",
+          "type": "Vector4",
+          "value": "{1,1,0,0}",
+          "description": "法线贴图独立的 UV 平铺倍率 XY 和偏移 ZW，默认 (1,1,0,0)，可与基础贴图使用不同变换。"
+        },
+        {
+          "name": "NormalScale",
+          "type": "float",
+          "value": "1",
+          "description": "切线空间法线贴图的强度倍率，默认 1，Lit 读取时要求有限且非负。"
+        },
+        {
+          "name": "EmissionColor",
+          "type": "Color",
+          "value": "{0,0,0,1}",
+          "description": "对应 Lit 材质的 Emission，使用线性 HDR 颜色，默认 (0,0,0,1)，即无自发光贡献。"
+        },
+        {
+          "name": "Stylization",
+          "type": "float",
+          "value": "0",
+          "description": "Lit 风格化着色的混合强度，范围 0 至 1，默认 0 保留常规 Lit 结果，不改变几何、实例分组或投影设置。"
+        },
+        {
+          "name": "StylizedShadowTint",
+          "type": "Color",
+          "value": "{.65f,.75f,1,1}",
+          "description": "风格化着色的暗部调色，对应材质 ShadowTint，默认线性 RGBA 为 (0.65,0.75,1,1)。"
+        },
+        {
+          "name": "LightThreshold",
+          "type": "float",
+          "value": ".35f",
+          "description": "风格化着色的明暗分界阈值，范围 0 至 1，默认 0.35，过渡宽度由 LightSoftness 控制。"
+        },
+        {
+          "name": "LightSoftness",
+          "type": "float",
+          "value": ".25f",
+          "description": "风格化明暗分界的过渡柔和度，范围 0 至 1，默认 0.25，配合 LightThreshold 使用。"
+        },
+        {
+          "name": "ColorSaturation",
+          "type": "float",
+          "value": "1",
+          "description": "风格化着色的颜色饱和度倍率，默认 1，必须为有限非负数，0 可去除饱和度。"
+        },
+        {
+          "name": "Shader",
+          "type": "ResourceReference",
+          "value": "",
+          "description": "自定义着色器的资源引用。为空时由 ShadingModel 选择内置着色路径，有引用时需能加载相应着色器及其参数布局。"
+        },
+        {
+          "name": "Properties",
+          "type": "std::vector<MaterialPropertyData>",
+          "value": "",
+          "description": "按名称和类型保存的非纹理参数。除自定义着色器参数外，Lit 还在此传递 ORM 重映射、扩展贴图变换和透射参数。"
+        },
+        {
+          "name": "Textures",
+          "type": "std::vector<MaterialTextureData>",
+          "value": "",
+          "description": "按名称保存的纹理绑定。自定义材质依据 Texture 属性填入，Lit 的 ORMTexture 与 TransmissionTexture 在有引用时也存于此处。"
+        },
+        {
+          "name": "AlphaClip",
+          "type": "bool",
+          "value": "false",
+          "description": "内置 Lit 的透明裁切开关，默认关闭。开启后按底色贴图、基础色和顶点色的 Alpha 乘积决定是否丢弃片元。"
+        },
+        {
+          "name": "AlphaCutoff",
+          "type": "float",
+          "value": ".5f",
+          "description": "开启裁切时使用的 Alpha 阈值，范围 0 至 1，默认 0.5。低于阈值的片元被丢弃。"
+        },
+        {
+          "name": "Billboard",
+          "type": "bool",
+          "value": "false",
+          "description": "内置 Lit 的多方向面片开关，默认关闭。只适用于已制作多朝向面片且各面有法线的资源，不会替普通网格生成面片。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IRuntimeResourceProvider::LoadMaterial 使用。沿 ExternalMaterial 重映射解析最终表面参数。\n资源引用仅在调用期间借用，输出数据由调用方持有。关联资源仍以身份引用，需要时另行加载。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeResourceApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseLoadMaterial(\n        IRuntimeResourceProvider& provider,\n        const ResourceReference& reference,\n        MaterialRenderData& data,\n        std::string& error) {\n    return provider.LoadMaterial(reference, data, error);\n}"
+    }
+  }
+}

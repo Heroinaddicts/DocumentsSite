@@ -1,0 +1,47 @@
+{
+  "id": "fw-5203c63396912ca1",
+  "name": "ReplicationSession::IsReplyFrame",
+  "description": "识别业务回执帧的类型标记。",
+  "order": 31,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::IsReplyFrame",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 79,
+          "condition": "",
+          "declaration": "static bool IsReplyFrame(std::span<const std::uint8_t> bytes) noexcept;",
+          "parameters": [
+            {
+              "name": "bytes",
+              "type": "std::span<const std::uint8_t>",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "从有序传输链路取出的整帧字节，不附带传输层长度字段。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "标记匹配返回 true。不是该类帧或字节不足时返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "宿主静态判断，不访问会话状态。",
+      "lifetime": "只读输入跨度，调用结束即可释放。",
+      "usage": "在客户端分发可靠链路的整帧时调用。仅判断类型，内容校验和身份检查由 ApplyReplyFrame 完成。",
+      "example": "if (ReplicationSession::IsReplyFrame(bytes)) {\n    if (!session.ApplyReplyFrame(bytes, error)) return;\n}"
+    }
+  }
+}

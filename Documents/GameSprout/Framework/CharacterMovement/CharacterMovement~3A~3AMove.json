@@ -1,0 +1,78 @@
+{
+  "id": "fw-0826ce9eb12d99ed",
+  "name": "CharacterMovement::Move",
+  "description": "按对象提交方向、跳跃边沿或失焦状态。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::CharacterMovement::Move",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 511,
+          "condition": "",
+          "declaration": "InputDispatchResult Move(const PlayerView&, ID object, PlayerInput input);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const PlayerView&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前回调的 ServerPlayers 或 ClientPlayers，来自 Players()。",
+              "constraints": []
+            },
+            {
+              "name": "object",
+              "type": "ID",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本世界普通对象的 Runtime ID，来自 Self() 或 GetInstanceID()，不传网络 ID。",
+              "constraints": []
+            },
+            {
+              "name": "input",
+              "type": "PlayerInput",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "世界方向长度至多 1，目标与非零方向互斥。跳跃只提交按下沿。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "InputDispatchResult",
+              "description": "返回 InputDispatchResult。Executed 表示本地或权威已记录指令，Submitted 表示本机代理提交成功。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "角色未绑定、失活、暂停、释放中或仅有旁观权限",
+          "effect": "按身份返回 Pending、Invalid 或 Denied，不接管目标。"
+        },
+        {
+          "when": "意图非法",
+          "effect": "返回 InvalidInput，不替换当前指令。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程处理输入和固定步。",
+      "lifetime": "每个角色分别保存移动器和表现偏移。解绑或换控时清除历史，不保存玩家视图。",
+      "usage": "同一持续方向无需每步重发。跳跃单独到达且目标仍在进行时可沿用原目标。新方向接管目标，失焦用 Focused=false 清理未消费跳跃。",
+      "example": "const auto result = movement.Move(Players(), Self(), {{0, 0, 1}, false, true});"
+    }
+  }
+}

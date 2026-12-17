@@ -1,0 +1,75 @@
+{
+  "id": "runtime-20bf854e092af168b710",
+  "name": "IWeatherRuntime::SetTimeOfDay",
+  "description": "直接调整已启用天气的当前时刻并重算日照，不改初始配置。",
+  "order": 73,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IWeatherRuntime::SetTimeOfDay",
+      "header": "RuntimeWeatherApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeWeatherApi.h",
+      "signatures": [
+        {
+          "line": 130,
+          "condition": "",
+          "declaration": "virtual bool SetTimeOfDay(IScene&,float hours) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "IScene &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入本 Runtime 中仍挂接的场景根，调用期间须有效。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入本 Runtime 中仍挂接的场景根，调用期间须有效。"
+                }
+              ]
+            },
+            {
+              "name": "hours",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "h",
+              "description": "输入有限小时数，可正可负，按 24 小时回绕。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入有限小时数，可正可负，按 24 小时回绕。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，实际时刻变化后更新 Daylight 并使画面失效。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "场景无效、天气关闭或小时数非有限",
+          "effect": "返回 false，当前时刻不变。"
+        }
+      ],
+      "threading": "由 Runtime 所属宿主线程调用，和场景时钟、注册表及事件派发串行。",
+      "lifetime": "按值写入场景模拟状态，后续推进或重新设置天气可改变时刻。",
+      "usage": "成功返回 true，实际时刻变化后更新 Daylight 并使画面失效。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeWeatherApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetTimeOfDay(IWeatherRuntime& weather, IScene& scene, float hours) {\n    return weather.SetTimeOfDay(scene, hours);\n}"
+    }
+  }
+}

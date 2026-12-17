@@ -1,0 +1,189 @@
+{
+  "id": "runtime-26be980b8c1d86e8184a",
+  "name": "RuntimeMath::IsFinite",
+  "description": "检查单精度三维数据能否安全进入后续的有限值运算。\n在计算或提交线性颜色前检查四个颜色通道的有限性。\n验证单精度矩阵的 16 个元素，包括齐次行。\n在双精度运算前检查位移、局部位置或方向的三个分量。\n验证绝对世界点是否包含无穷或 NaN，适合在相对坐标相减前筛查输入。\n检验双精度四阶矩阵的每个元素，覆盖平移列和齐次行。",
+  "order": 44,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::RuntimeMath::IsFinite",
+      "header": "Math/TransformMath.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/TransformMath.h",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "Math/TransformMath.h",
+          "declaration": "inline bool IsFinite(Vector3 value);",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "Vector3",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "value 输入任意 XYZ 单精度分量，可表示位置、方向或缩放。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "三个分量都不为 NaN 或无穷时返回 true，不修改输入。"
+            }
+          ]
+        },
+        {
+          "line": 16,
+          "condition": "Math/TransformMath.h",
+          "declaration": "inline bool IsFinite(Color value);",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "Color",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "value 输入线性 RGBA，包含透明度通道。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "R、G、B、A 全为有限 float 时返回 true，保留原通道值。"
+            }
+          ]
+        },
+        {
+          "line": 19,
+          "condition": "Math/TransformMath.h",
+          "declaration": "inline bool IsFinite(const Mat4& value);",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const Mat4 &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "value 输入待检查的 Mat4，可为仿射矩阵或投影矩阵。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "全部元素有限时返回 true，遇到第一个 NaN 或无穷即返回 false。"
+            }
+          ]
+        },
+        {
+          "line": 104,
+          "condition": "Math/WorldMath.h",
+          "declaration": "inline bool IsFinite(Vector3d v);",
+          "parameters": [
+            {
+              "name": "v",
+              "type": "Vector3d",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "v 输入待检查的 Vector3d，单位由使用空间决定。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "全部 XYZ 都是有限 double 时返回 true，零向量也通过。"
+            }
+          ]
+        },
+        {
+          "line": 105,
+          "condition": "Math/WorldMath.h",
+          "declaration": "inline bool IsFinite(WorldPoint p);",
+          "parameters": [
+            {
+              "name": "p",
+              "type": "WorldPoint",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "p 输入以米表示的绝对世界位置。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "三个坐标均为有限 double 时返回 true，不移动或修正原点。"
+            }
+          ]
+        },
+        {
+          "line": 106,
+          "condition": "Math/WorldMath.h",
+          "declaration": "inline bool IsFinite(const Mat4d& m);",
+          "parameters": [
+            {
+              "name": "m",
+              "type": "const Mat4d &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "m 输入世界、局部或其他待验证的 Mat4d。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "16 个 double 元素均有限时返回 true，发现 NaN 或无穷立即返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "重载 1　传入非有限分量",
+          "effect": "返回 false。true 只表示各分量有限，零向量仍需单独判断能否归一化。"
+        },
+        {
+          "when": "重载 2　传入非有限分量",
+          "effect": "返回 false。true 只表示各分量有限，不限制 HDR 亮度或 Alpha 的区间。"
+        },
+        {
+          "when": "重载 4　传入非有限分量",
+          "effect": "返回 false。true 只表示各分量有限，不保证能表示为 float，也不保证存在单位方向。"
+        },
+        {
+          "when": "重载 5　传入非有限分量",
+          "effect": "返回 false。true 只表示各分量有限，相减或缩窄后的结果仍需单独验证。"
+        }
+      ],
+      "threading": "无共享状态，可在任意线程对稳定输入重入调用。",
+      "lifetime": "结果按值返回，可独立于参与计算的对象使用。",
+      "usage": "各签名上标注的是声明所在头文件。GameSprout/GameSproutRuntime/Api/Math/TransformMath.h、GameSprout/GameSproutRuntime/Api/Math/WorldMath.h。\n重载 3　全零和奇异矩阵也可能通过。求逆前要另外检查仿射条件与可逆性。\n重载 6　有限性检查不判断最后一行、行列式或 float 范围。需要变换求逆时调用 TryInverseAffine。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/TransformMath.h\"\n#include \"Math/WorldMath.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsFinite(Vector3 value) {\n    return RuntimeMath::IsFinite(value);\n}"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "id": "runtime-49203f701dc1b109df93",
+  "name": "IGameSproutRuntime::SetScriptExecutionEnabled",
+  "description": "单独切换原生脚本执行状态，适用于无需完整游戏模块启动流程的宿主。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::SetScriptExecutionEnabled",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 678,
+          "condition": "",
+          "declaration": "virtual bool SetScriptExecutionEnabled(bool enabled, std::string& error);",
+          "parameters": [
+            {
+              "name": "enabled",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 true 允许脚本初始化，false 停止实例并关闭输入。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出错误说明，失败时读取。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true。状态切换时停止原实例、补齐默认值并排队初始化，开启本身不执行完整会话启动。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "存在活动游戏模块、正在执行、关闭或构建中",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "宿主线程在构建和 Runtime 操作之外调用，有活动模块时使用 BeginExecution 和 EndExecution。",
+      "lifetime": "保留作者组件，旧原生实例在状态切换后失效。",
+      "usage": "成功返回 true。状态切换时停止原实例、补齐默认值并排队初始化，开启本身不执行完整会话启动。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool TrySetScriptExecutionEnabled(IGameSproutRuntime& runtime, bool enabled, std::string& error) {\n    return runtime.SetScriptExecutionEnabled(enabled, error);\n}"
+    }
+  }
+}

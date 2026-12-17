@@ -1,0 +1,67 @@
+{
+  "id": "fw-8431b77455377623",
+  "name": "ClientScript::Request",
+  "description": "向当前脚本所在对象异步提交类型化业务请求。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ClientScript::Request",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 376,
+          "condition": "",
+          "declaration": "template<class T, class F> [[nodiscard]] PendingRequest Request(const T& value, F callback);",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const T&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "已声明布局的请求值，提交时立即编码。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "F",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "非空的 void(Reply) 可调用对象，按值保存，最多调用一次。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "PendingRequest",
+              "description": "PendingRequest。入队失败时 Id() 为 0，Error() 说明原因且不会调用回调。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未入席、目标无副本、上下文无效、回调为空、队列已满或负载无效",
+          "effect": "返回无效票据。"
+        },
+        {
+          "when": "原实例被释放或替换、目标失效、派发时停用或暂停",
+          "effect": "可能丢弃回执，恢复后不补发。不能据此推断规则未执行。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程处理。规则与回执由 Runtime 分别派发。",
+      "lifetime": "限当前世界和原请求实例。回调传入的引用不可保留，跨帧仅保存值或票据。",
+      "usage": "单机经 Runtime 排队，联机需要已入席且目标已有副本。目标由复制 ID 和代次标识，触发时在同一对象查找匹配规则。先检查票据，稍后在回调中读取业务结果。单实例最多 32 个未决回调，联机还受连接的 32 笔重放窗口限制。",
+      "example": "auto pending = Request(UseItem{7}, [](Reply reply) {\n    if (!reply.Accepted()) { auto reason = reply.Reason(); }\n});\nif (!pending) { auto error = pending.Error(); }"
+    }
+  }
+}

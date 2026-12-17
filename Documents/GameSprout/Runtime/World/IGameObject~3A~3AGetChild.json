@@ -1,0 +1,58 @@
+{
+  "id": "runtime-4bc4e247575d590a992c",
+  "name": "IGameObject::GetChild",
+  "description": "用当前层级顺序读取一个直接子节点。",
+  "order": 34,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameObject::GetChild",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 183,
+          "condition": "",
+          "declaration": "virtual IGameObject* GetChild(std::size_t index) const = 0;",
+          "parameters": [
+            {
+              "name": "index",
+              "type": "std::size_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "从零开始的子节点下标，小于 GetChildCount()。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "从零开始的子节点下标，小于 GetChildCount()。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IGameObject*",
+              "description": "返回对应子节点，不搜索孙节点。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "索引越界",
+          "effect": "返回 nullptr。"
+        }
+      ],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "Runtime 保有对象，返回的指针不延长寿命。结构变更后按身份重新查询。",
+      "usage": "返回对应子节点，不搜索孙节点。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadChild(const IGameObject& node) {\n    return node.GetChild(0);\n}"
+    }
+  }
+}

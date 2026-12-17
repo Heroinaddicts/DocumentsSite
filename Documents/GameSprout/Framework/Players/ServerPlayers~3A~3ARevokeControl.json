@@ -1,0 +1,56 @@
+{
+  "id": "fw-20c02597274a61bc",
+  "name": "ServerPlayers::RevokeControl",
+  "description": "撤销当前控制和待挂接授控请求。",
+  "order": 26,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ServerPlayers::RevokeControl",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 416,
+          "condition": "",
+          "declaration": "bool RevokeControl(PlayerHandle player) const;",
+          "parameters": [
+            {
+              "name": "player",
+              "type": "PlayerHandle",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前世界已入席的 PlayerHandle，席位与入席代次必须同时匹配。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "移除已有控制或待处理请求时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "视图失效、无玩家服务或句柄过期",
+          "effect": "返回 false，不改变现有关系。"
+        },
+        {
+          "when": "当前没有控制或待处理请求",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "在当前脚本获派的 Runtime 回调内调用。",
+      "lifetime": "每次进入回调重新取 Players()。只跨帧保存值，并在换世界或重连时重新核对身份。",
+      "usage": "角色对象仍由项目持有，需要时自行回收。重新授予要以新代次为准。",
+      "example": "const bool revoked = Players().RevokeControl(driver);"
+    }
+  }
+}

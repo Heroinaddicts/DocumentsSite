@@ -1,0 +1,58 @@
+{
+  "id": "runtime-8b1435e8661149e30baa",
+  "name": "RuntimePhysicsMath::CapsuleRadiusScale",
+  "description": "从胶囊的横截面选择统一缩放倍率，避免把圆截面拉成椭圆。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::RuntimePhysicsMath::CapsuleRadiusScale",
+      "header": "RuntimeColliderMath.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeColliderMath.h",
+      "signatures": [
+        {
+          "line": 29,
+          "condition": "",
+          "declaration": "inline float CapsuleRadiusScale(Vector3 scale,PhysicsAxis axis);",
+          "parameters": [
+            {
+              "name": "scale",
+              "type": "Vector3",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入形状局部坐标系的三轴缩放倍率，无量纲，可含镜像负号。",
+              "constraints": []
+            },
+            {
+              "name": "axis",
+              "type": "PhysicsAxis",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入胶囊局部纵轴 X、Y 或 Z，该轴不参与半径倍率计算。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "float",
+              "description": "返回垂直于纵轴的两条轴的最大绝对缩放。例如 Y 轴胶囊取 X、Z 中的较大绝对值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值计算，可在任意线程使用，不访问 Runtime 或物理世界。",
+      "lifetime": "输入和结果均按值传递，不持有外部资源。",
+      "usage": "返回垂直于纵轴的两条轴的最大绝对缩放。例如 Y 轴胶囊取 X、Z 中的较大绝对值。\n不校验有限性和退化轴。非法轴按 Z 分支取 X、Y，不能依赖该函数判断枚举是否合法。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeColliderMath.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseCapsuleRadiusScale(Vector3 scale, PhysicsAxis axis) {\n    return RuntimePhysicsMath::CapsuleRadiusScale(scale, axis);\n}"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "player-4d208e10724474a3022d",
+  "name": "ClientHostEntryName",
+  "description": "GameLogic 的本机多人客户端导出名 GetGameSproutClientHost。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "GameSproutHost::ClientHostEntryName",
+      "header": "GameSproutHost/ClientHostApi.h",
+      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ClientHostApi.h",
+      "signatures": [
+        {
+          "line": 46,
+          "condition": "",
+          "declaration": "inline constexpr const char* ClientHostEntryName = \"GetGameSproutClientHost\";",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "选择项目驱动但找不到对应导出",
+          "effect": "Player 拒绝启动自定义多人客户端。"
+        }
+      ],
+      "threading": "宿主在所属线程加载 GameLogic 后同步查询，在进入 Start 前完成校验。",
+      "lifetime": "名称指向静态字符串。通过名称取得的函数指针仅在当前动态库加载期间有效。",
+      "usage": "用该常量按名称解析 GameLogic 自身的 C 导出，再按 fGetClientHost 调用。普通单机启动不需要该入口。本机多人选择项目驱动时需要。远程直连使用 Framework 复制。",
+      "example": "#include <GameSproutHost/ClientHostApi.h>\n\n// resolve 由当前平台的模块加载器提供。\nGameSproutHost::fGetClientHost FindEntry(GameSproutHost::fGetClientHost (*resolve)(const char*)) {\n    return resolve ? resolve(GameSproutHost::ClientHostEntryName) : nullptr;\n}"
+    }
+  }
+}

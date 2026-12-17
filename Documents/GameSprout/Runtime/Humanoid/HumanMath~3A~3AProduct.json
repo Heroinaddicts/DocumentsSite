@@ -1,0 +1,58 @@
+{
+  "id": "runtime-781273c29a0a07468fca",
+  "name": "HumanMath::Product",
+  "description": "按旋转组合顺序计算四元数乘积。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::HumanMath::Product",
+      "header": "HumanoidValidation.h",
+      "source": "GameSprout/GameSproutRuntime/Api/HumanoidValidation.h",
+      "signatures": [
+        {
+          "line": 28,
+          "condition": "",
+          "declaration": "inline Quaternion Product(Quaternion a,Quaternion b);",
+          "parameters": [
+            {
+              "name": "a",
+              "type": "Quaternion",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入左侧旋转 a，层级组合中通常为父级。",
+              "constraints": []
+            },
+            {
+              "name": "b",
+              "type": "Quaternion",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入右侧旋转 b，作用到向量时先施加此旋转。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Quaternion",
+              "description": "返回 a 乘 b 后尝试归一化的结果。乘法不可交换。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值计算，可并行调用，不依赖场景或 Runtime。",
+      "lifetime": "参数按值传入，结果按值返回，无共享存储。",
+      "usage": "返回 a 乘 b 后尝试归一化的结果。乘法不可交换。\n不报告归一化失败。应先验证两个旋转有限、非零并避免极端幅值溢出。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"HumanoidValidation.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseProduct(Quaternion a, Quaternion b) {\n    return HumanMath::Product(a, b);\n}"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "id": "runtime-33ab49eb4191a9700624",
+  "name": "Mat4d::operator*",
+  "description": "在双精度中组合变换，按列向量约定先应用右侧矩阵，适合父世界矩阵乘子局部矩阵。\n将双精度四维列向量完整变换到目标齐次空间，可用于绝对世界点投影。",
+  "order": 97,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::Mat4d::operator*",
+      "header": "Math/WorldMath.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/WorldMath.h",
+      "signatures": [
+        {
+          "line": 74,
+          "condition": "",
+          "declaration": "constexpr Mat4d operator*(const Mat4d& rhs) const;",
+          "parameters": [
+            {
+              "name": "rhs",
+              "type": "const Mat4d &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "rhs 输入右侧 Mat4d，目标空间须与左矩阵的源空间衔接。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "rhs 输入右侧 Mat4d，目标空间须与左矩阵的源空间衔接。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Mat4d",
+              "description": "返回当前矩阵乘 rhs 的 Mat4d，对全部四行四列做双精度乘加，不更改原矩阵。"
+            }
+          ]
+        },
+        {
+          "line": 85,
+          "condition": "",
+          "declaration": "constexpr Vector4d operator*(Vector4d v) const;",
+          "parameters": [
+            {
+              "name": "v",
+              "type": "Vector4d",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "v 输入 Vector4d，世界点用 W=1，方向用 W=0，坐标需与矩阵输入空间一致。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector4d",
+              "description": "返回四个双精度行点积构成的 Vector4d，保留变换后的 W。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可在任意线程并发只读调用，计算期间须避免并发改写参与运算的对象。",
+      "lifetime": "结果按值返回，可独立于参与计算的对象使用。",
+      "usage": "重载 1　返回当前矩阵乘 rhs 的 Mat4d，对全部四行四列做双精度乘加，不更改原矩阵。\n重载 2　返回四个双精度行点积构成的 Vector4d，保留变换后的 W。\n重载 1　不会检测空间或单位混用、奇异性及运算溢出。含投影时需要对齐次结果另做透视除法。\n重载 2　不检查 W、溢出或可见性。投影后应验证 W 和裁剪范围再映射到屏幕。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/WorldMath.h\"\n\nusing namespace GameSproutRuntime;\n\nauto Apply(const Mat4d& mat4d, const Mat4d& rhs) {\n    return mat4d * rhs;\n}"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "runtime-47f9bee8b20171a80f35",
+  "name": "MaxBakedIndirectVolumes",
+  "description": "场景可配置的烘焙间接光体积数量上限。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "GameSproutRuntime::MaxBakedIndirectVolumes",
+      "header": "RuntimeIndirectLightingData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeIndirectLightingData.h",
+      "signatures": [
+        {
+          "line": 30,
+          "condition": "",
+          "declaration": "inline constexpr std::size_t MaxBakedIndirectVolumes=8;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期常量，读取不需要 Runtime 会话。",
+      "lifetime": "常量随相应定义所在程序或库生效。",
+      "usage": "只检查体数和一条轴的上限。提交时还要验证所有维度以及采样数组长度。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeIndirectLightingData.h\"\n#include <cstdint>\n#include <cstddef>\n\nusing namespace GameSproutRuntime;\n\nbool FitsGrid(std::size_t count, std::uint32_t axisSamples) {\n    return count <= MaxBakedIndirectVolumes && axisSamples <= MaxBakedIndirectAxis;\n}"
+    }
+  }
+}

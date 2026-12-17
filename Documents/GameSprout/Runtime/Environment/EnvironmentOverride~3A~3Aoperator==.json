@@ -1,0 +1,47 @@
+{
+  "id": "runtime-3dce47ad94b7fe22071e",
+  "name": "EnvironmentOverride::operator==",
+  "description": "判断两份环境覆盖项的目标实例标识、参数名及带类型的值是否一致。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::EnvironmentOverride::operator==",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 36,
+          "condition": "",
+          "declaration": "bool operator==(const EnvironmentOverride& other) const;",
+          "parameters": [
+            {
+              "name": "other",
+              "type": "const EnvironmentOverride &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入另一份环境覆盖项，与当前值逐项比较。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "所有比较项相同返回 true，任一不同返回 false，不改动环境覆盖项。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值运算，输入在读取期间无并发写入即可跨线程使用。",
+      "lifetime": "仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "usage": "所有比较项相同返回 true，任一不同返回 false，不改动环境覆盖项。\n空目标代表全局参数，不会与同名的实例参数合并。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(const EnvironmentOverride& environmentOverride, const EnvironmentOverride& other) {\n    return environmentOverride == other;\n}"
+    }
+  }
+}

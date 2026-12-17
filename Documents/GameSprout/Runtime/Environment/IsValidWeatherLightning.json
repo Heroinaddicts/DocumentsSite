@@ -1,0 +1,47 @@
+{
+  "id": "runtime-bfb86dabaec8c588289a",
+  "name": "IsValidWeatherLightning",
+  "description": "检查一次闪电的落点、几何、辐亮度和持续时间预算。",
+  "order": 63,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::IsValidWeatherLightning",
+      "header": "RuntimeWeatherApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeWeatherApi.h",
+      "signatures": [
+        {
+          "line": 94,
+          "condition": "",
+          "declaration": "inline bool IsValidWeatherLightning(const WeatherLightning& value);",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const WeatherLightning &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入世界落点各轴在 ±10000000 米内的闪电，高度和半径各 0.1 至 100000 米，持续 0.02 至 10 秒。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "满足全部限制返回 true，否则返回 false。只检查传入值，不修改数据。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值运算，输入在读取期间无并发写入即可跨线程使用。",
+      "lifetime": "仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "usage": "满足全部限制返回 true，否则返回 false。只检查传入值，不修改数据。\n所有浮点必须有限，线性 RGB 在 [0,8]，alpha 在 [0,1]，峰值倍率在 [0,64]。种子未受额外限制，校验不会触发闪电。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeWeatherApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsValidWeatherLightning(const WeatherLightning& value) {\n    return GameSproutRuntime::IsValidWeatherLightning(value);\n}"
+    }
+  }
+}

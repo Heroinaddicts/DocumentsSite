@@ -1,0 +1,52 @@
+{
+  "id": "runtime-d5390141eed6f8f94846",
+  "name": "ILightComponent::SetShadows",
+  "description": "整体应用此灯的投影、偏移、阴影预算和缓存参数。",
+  "order": 52,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ILightComponent::SetShadows",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 298,
+          "condition": "",
+          "declaration": "bool SetShadows(const LightShadowSettings& shadows);",
+          "parameters": [
+            {
+              "name": "shadows",
+              "type": "const LightShadowSettings &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入阴影设置，距离和近平面用米，分辨率为 256 至 4096 的二次幂像素，偏移用阴影纹素。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "整组设置通过校验返回 true，仅在实际变化时通知组件变更。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "非法级联、偏移、滤波或其他阴影字段，以及聚光投影近平面不小于射程",
+          "effect": "拒绝。失败返回 false，保留此前整份灯光设置。"
+        }
+      ],
+      "threading": "由宿主线程修改活动期内的组件，不与渲染或场景销毁并发。",
+      "lifetime": "输入在调用时复制，结果随组件保存至下次修改或组件销毁。",
+      "usage": "整组设置通过校验返回 true，仅在实际变化时通知组件变更。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetShadows(ILightComponent& light, const LightShadowSettings& shadows) {\n    return light.SetShadows(shadows);\n}"
+    }
+  }
+}

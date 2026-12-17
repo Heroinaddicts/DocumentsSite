@@ -1,0 +1,80 @@
+{
+  "id": "runtime-779b4a33302210109399",
+  "name": "ValidateHumanAvatar",
+  "description": "在采样前检查人形配置、骨架路径、人体祖先链和参考姿态能否配合使用。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::ValidateHumanAvatar",
+      "header": "HumanoidValidation.h",
+      "source": "GameSprout/GameSproutRuntime/Api/HumanoidValidation.h",
+      "signatures": [
+        {
+          "line": 58,
+          "condition": "",
+          "declaration": "inline bool ValidateHumanAvatar(const SkeletonData& skeleton,const HumanoidAvatarData& avatar,std::string& error);",
+          "parameters": [
+            {
+              "name": "skeleton",
+              "type": "const SkeletonData &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 1 到 100000 个节点的骨架，路径唯一，父索引有效无环。",
+              "constraints": []
+            },
+            {
+              "name": "avatar",
+              "type": "const HumanoidAvatarData &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入带有效骨架引用、唯一角色和路径、完整局部参考姿态的 Avatar。比例须有限且大于 0.000001。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "比例须有限且大于 0.000001。"
+                }
+              ]
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败时写入原因。成功不保证清空旧文本，仅在返回 false 时读取。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "通过结构和参考姿态检验返回 true，不修改 Avatar，也不加载其资源引用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "缺必需角色、错误祖先、旋转不可归一化或缩放非法",
+          "effect": "返回 false。须另行核对引用确实指向所给骨架。"
+        }
+      ],
+      "threading": "可在任意线程检查只读数据。每次调用使用独立的错误缓冲。",
+      "lifetime": "输入仅在调用期间借用。并行读取须保持输入不变，输出缓冲须独占。",
+      "usage": "通过结构和参考姿态检验返回 true，不修改 Avatar，也不加载其资源引用。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"HumanoidValidation.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseValidateHumanAvatar(\n        const SkeletonData& skeleton,\n        const HumanoidAvatarData& avatar,\n        std::string& error) {\n    return GameSproutRuntime::ValidateHumanAvatar(skeleton, avatar, error);\n}"
+    }
+  }
+}

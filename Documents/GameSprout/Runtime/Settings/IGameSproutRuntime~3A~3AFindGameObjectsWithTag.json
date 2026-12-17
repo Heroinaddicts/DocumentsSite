@@ -1,0 +1,69 @@
+{
+  "id": "runtime-f340f47d3ca0fb30d669",
+  "name": "IGameSproutRuntime::FindGameObjectsWithTag",
+  "description": "列出所有已挂接且层级激活的同标签普通对象。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::FindGameObjectsWithTag",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 646,
+          "condition": "",
+          "declaration": "virtual std::vector<IGameObject*> FindGameObjectsWithTag(const std::string&,const IScene* scene=nullptr) const = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const std::string &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入项目中已定义的完整标签名称。",
+              "constraints": []
+            },
+            {
+              "name": "scene",
+              "type": "const IScene *",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "nullptr",
+              "nullable": true,
+              "unit": "",
+              "description": "输入可选场景以限定范围，nullptr 搜索本 Runtime 所有可见场景。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入可选场景以限定范围，nullptr 搜索本 Runtime 所有可见场景。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::vector<IGameObject*>",
+              "description": "按实例 ID 递增返回指针数组，场景根不参与匹配。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "标签未定义、场景无效或没有匹配对象",
+          "effect": "返回空数组。"
+        }
+      ],
+      "threading": "在 Runtime 所属宿主线程调用。",
+      "lifetime": "数组按值返回，元素仍由 Runtime 持有，层级或激活状态改变后应重新查询。",
+      "usage": "按实例 ID 递增返回指针数组，场景根不参与匹配。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nauto UseFindGameObjectsWithTag(const IGameSproutRuntime& runtime, const std::string& name) {\n    return runtime.FindGameObjectsWithTag(name);\n}"
+    }
+  }
+}

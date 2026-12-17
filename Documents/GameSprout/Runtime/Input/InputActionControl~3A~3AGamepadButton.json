@@ -1,0 +1,64 @@
+{
+  "id": "runtime-33d8d9fec1da1ae19190",
+  "name": "InputActionControl::GamepadButton",
+  "description": "将标准手柄的语义按钮指定为数字输入，适合和键盘共同触发同一动作。",
+  "order": 30,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::InputActionControl::GamepadButton",
+      "header": "RuntimeInputActions.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputActions.h",
+      "signatures": [
+        {
+          "line": 28,
+          "condition": "",
+          "declaration": "static constexpr InputActionControl GamepadButton(InputGamepadButton button, InputDeviceId id = 0);",
+          "parameters": [
+            {
+              "name": "button",
+              "type": "InputGamepadButton",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入有效的 InputGamepadButton 枚举，例如 South 或 DpadUp。",
+              "constraints": []
+            },
+            {
+              "name": "id",
+              "type": "InputDeviceId",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "",
+              "description": "输入标准手柄的会话 ID，0 或省略表示匹配任一标准手柄。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "0",
+                  "description": "输入标准手柄的会话 ID，0 或省略表示匹配任一标准手柄。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "InputActionControl",
+              "description": "返回 GamepadButton 控件描述，后续可绑定按住状态与按键边沿。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值构造，可在任意线程或常量求值中调用，无需连接设备。",
+      "lifetime": "返回的控件描述按值保存索引和设备条件，不占用设备。指定的设备 ID 只适用于当前输入会话。",
+      "usage": "返回 GamepadButton 控件描述，后续可绑定按住状态与按键边沿。\n构造本身不检查枚举。Count 或更大编号在绑定时被拒绝，没有匹配手柄时为未按下。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputActions.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseGamepadButton(InputGamepadButton button) {\n    return InputActionControl::GamepadButton(button);\n}"
+    }
+  }
+}

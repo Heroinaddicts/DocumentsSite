@@ -1,0 +1,77 @@
+{
+  "id": "player-2e9293c56ce1395d9867",
+  "name": "ServerHostStatus",
+  "description": "Start 或 Tick 输出的一次业务状态快照，宿主每次重新初始化并在下次回调前复制要留存的错误文本。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutHost::ServerHostStatus",
+      "header": "GameSproutHost/ServerHostApi.h",
+      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ServerHostApi.h",
+      "signatures": [
+        {
+          "line": 47,
+          "condition": "",
+          "declaration": "struct ServerHostStatus {\n    ServerHostState State = ServerHostState::Failed;\n    std::uint32_t Players = 0;\n    std::string_view Stage;\n    std::string_view Code;\n    std::string_view Message;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "State",
+          "type": "ServerHostState",
+          "value": "ServerHostState::Failed",
+          "description": "本轮项目状态，默认 Failed，回调必须明确写入可接受的状态。"
+        },
+        {
+          "name": "Players",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "当前实际连接人数，默认 0。等待授权和报告 Drained 时必须为 0。"
+        },
+        {
+          "name": "Stage",
+          "type": "std::string_view",
+          "value": "",
+          "description": "失败发生的阶段，限 bind、load、init、run 或 drain，仅当 State 为 Failed 时读取。"
+        },
+        {
+          "name": "Code",
+          "type": "std::string_view",
+          "value": "",
+          "description": "稳定故障标识，长度 1 至 96 个 ASCII 字符，仅可使用字母、数字、下划线、点和连字符。"
+        },
+        {
+          "name": "Message",
+          "type": "std::string_view",
+          "value": "",
+          "description": "失败时提供的脱敏 UTF-8 简述，最多 512 字节。不包含启动数据或敏感值。当前宿主仅转发校验后的 Stage 和 Code。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "Starting 阶段人数非零，或在 Ready 后退回 Starting",
+          "effect": "宿主以 INVALID_START_STATUS 终止。"
+        },
+        {
+          "when": "Serving 阶段报告非 Ready 的普通状态",
+          "effect": "宿主以 INVALID_SERVING_STATUS 终止。"
+        },
+        {
+          "when": "Draining 阶段报告其他普通状态，或 Drained 仍有人在线",
+          "effect": "宿主以 INVALID_DRAIN_STATUS 终止。"
+        },
+        {
+          "when": "任一阶段返回 Failed",
+          "effect": "宿主复制有效 Stage 和 Code 并终止。格式无效时改报 run 和 INVALID_PROJECT_FAILURE。"
+        }
+      ],
+      "threading": "宿主在 Runtime 所属线程串行调用，避开 Runtime 内部回调。项目应及时返回，不能让异常越过动态库边界。",
+      "lifetime": "宿主为每次调用提供新的输出对象。失败文本由项目持有，必须有效到下一次回调开始前。宿主需在下一次回调（包括 Stop）前复制所需文本。",
+      "usage": "Start 和 Starting 阶段人数必须为 0，可从 Starting 变为 Ready，之后一直报告 Ready，直到开始排空。Serving 阶段须报告 Ready 和实际人数。Draining 阶段先拒绝新连接，清理完成且人数为 0 时报告 Drained。任何阶段可报 Failed。失败时填写 Stage、Code、Message。当前宿主只转发通过校验的 Stage 和 Code，不转发任意项目消息。",
+      "example": "#include <GameSproutHost/ServerHostApi.h>\n// 用静态文本保证错误视图在宿主读取和复制时仍有效。\nvoid ReportBindFailure(GameSproutHost::ServerHostStatus& out) noexcept {\n    out.State = GameSproutHost::ServerHostState::Failed;\n    out.Players = 0;\n    out.Stage = \"bind\";\n    out.Code = \"LISTENER_UNAVAILABLE\";\n    out.Message = \"Cannot bind the assigned endpoint\";\n}"
+    }
+  }
+}

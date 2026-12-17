@@ -1,0 +1,42 @@
+{
+  "id": "runtime-c714c7bf1d27268e25e4",
+  "name": "ClipDepthRange",
+  "description": "描述投影映射后的规范化深度取值区间。",
+  "order": 36,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::ClipDepthRange",
+      "header": "Math/Projection.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/Projection.h",
+      "signatures": [
+        {
+          "line": 81,
+          "condition": "",
+          "declaration": "enum class ClipDepthRange {\n    ZeroToOne,\n    MinusOneToOne\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "ZeroToOne",
+          "type": "",
+          "value": "0",
+          "description": "深度区间从 0 到 1。"
+        },
+        {
+          "name": "MinusOneToOne",
+          "type": "",
+          "value": "1",
+          "description": "深度区间从 −1 到 1。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 MinusOneToOne 枚举值的精确相等。深度区间从 −1 到 1。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/Projection.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsMinusOneToOne(ClipDepthRange value) {\n    return value == ClipDepthRange::MinusOneToOne;\n}"
+    }
+  }
+}

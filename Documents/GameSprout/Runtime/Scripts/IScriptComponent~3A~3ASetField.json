@@ -1,0 +1,86 @@
+{
+  "id": "runtime-ac2c37181a2fcff7a901",
+  "name": "IScriptComponent::SetField",
+  "description": "编辑一个脚本字段。已有原生实例且类型已登记时同步写入实例，并保留对应作者值。",
+  "order": 68,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IScriptComponent::SetField",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 188,
+          "condition": "",
+          "declaration": "virtual bool SetField(const std::string&, const ScriptValue&, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const std::string &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，非空稳定字段 ID，已注册类型要求与声明精确匹配。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入，非空稳定字段 ID，已注册类型要求与声明精确匹配。"
+                }
+              ]
+            },
+            {
+              "name": "",
+              "type": "const ScriptValue &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，新 ScriptValue，种类、结构和引用须匹配当前声明。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入，新 ScriptValue，种类、结构和引用须匹配当前声明。"
+                }
+              ]
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出，失败原因。成功时清空。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，更新该键并清除错误，必要时排队初始化并发送组件变化。未登记类型可暂存合法值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "空 ID、非法值、已注册类型下找不到字段、引用无效或原生写入失败",
+          "effect": "返回 false，不提交新的作者值。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程同步执行。原生写入期间避免重入整表替换或重载。",
+      "lifetime": "组件保存值副本。运行期临时引用不可直接持久化，指向的对象不会因此延长寿命。",
+      "usage": "成功返回 true，更新该键并清除错误，必要时排队初始化并发送组件变化。未登记类型可暂存合法值。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool TrySetField(\n        IScriptComponent& binding,\n        const std::string& name,\n        const ScriptValue& scriptValue,\n        std::string& error) {\n    return binding.SetField(name, scriptValue, error);\n}"
+    }
+  }
+}

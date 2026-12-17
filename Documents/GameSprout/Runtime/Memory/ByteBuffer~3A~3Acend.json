@@ -1,0 +1,35 @@
+{
+  "id": "runtime-89191cea5fa41d4da734",
+  "name": "ByteBuffer::cend",
+  "description": "显式取得只读尾后迭代器，与 cbegin() 一起限定有效前缀。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ByteBuffer::cend",
+      "header": "Memory/ByteBuffer.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Memory/ByteBuffer.h",
+      "signatures": [
+        {
+          "line": 71,
+          "condition": "",
+          "declaration": "const_iterator cend() const noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const_iterator",
+              "description": "非空时返回只读 data() + size()，空时直接返回只读 data()，无需对空指针做加法。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可在任意线程借用只读数据。读取期间不能并发改写所读字节、释放或重分配存储。",
+      "lifetime": "只借用当前尾后位置，不可解引用。长度、存储或所有权变化后重新取得，缓冲区释放后不可使用。",
+      "usage": "非空时返回只读 data() + size()，空时直接返回只读 data()，无需对空指针做加法。\nnoexcept。作为范围终点使用，最后一个字节仅在非空时才可通过前一位置读取。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Memory/ByteBuffer.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseCend(const ByteBuffer& bytes) {\n    return bytes.cend();\n}"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "runtime-5678ad5daf8587ab9e0e",
+  "name": "CoordinateConversion::ConvertDirection",
+  "description": "仅改变方向向量所在的轴基，避免单位比例改变长度。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::CoordinateConversion::ConvertDirection",
+      "header": "Math/CoordinateSystem.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/CoordinateSystem.h",
+      "signatures": [
+        {
+          "line": 91,
+          "condition": "",
+          "declaration": "Vector3 ConvertDirection(Vector3 value) const;",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "Vector3",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "value 输入源轴向下的方向，若要求单位方向需事先归一化。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "value 输入源轴向下的方向，若要求单位方向需事先归一化。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector3",
+              "description": "返回 Axes 乘以输入的三维向量，不乘 UnitScale。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可在任意线程并发只读调用，计算期间须避免并发改写参与运算的对象。",
+      "lifetime": "结果按值返回，可独立于参与计算的对象使用。",
+      "usage": "返回 Axes 乘以输入的三维向量，不乘 UnitScale。\n不归一化或验证有限性。要转换带长度的位移还需应用单位比例。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/CoordinateSystem.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseConvertDirection(const CoordinateConversion& coordinateConversion, Vector3 value) {\n    return coordinateConversion.ConvertDirection(value);\n}"
+    }
+  }
+}

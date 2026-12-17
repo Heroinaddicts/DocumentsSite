@@ -1,0 +1,47 @@
+{
+  "id": "runtime-19e4113687f60907840a",
+  "name": "IAnimatorComponent::SetDefaultClip",
+  "description": "为没有控制器的角色指定单状态常规播放源。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::SetDefaultClip",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 26,
+          "condition": "",
+          "declaration": "virtual void SetDefaultClip(const ResourceReference&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const ResourceReference &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入默认片段资源标识。空 Guid 移除该来源。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。变更时清除当前播放、求值姿势与 IK，令层和资源缓存失效，并通知组件变更。相同引用不重置。未指定控制器时下一次准备会构造 Base Layer 的 Default 状态。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "宿主线程修改配置，避开求值及通知派发，以免使当前动画批次失效。",
+      "lifetime": "复制资源标识，不接管资源或调用者对象。重新加载时由资源提供者解析。",
+      "usage": "无返回值。变更时清除当前播放、求值姿势与 IK，令层和资源缓存失效，并通知组件变更。相同引用不重置。未指定控制器时下一次准备会构造 Base Layer 的 Default 状态。\n存在控制器时该片段不参与常规采样。两者都为空时常规播放失败，须先绑定资源。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseSetDefaultClip(IAnimatorComponent& animator, const ResourceReference& resource) {\n    animator.SetDefaultClip(resource);\n}"
+    }
+  }
+}

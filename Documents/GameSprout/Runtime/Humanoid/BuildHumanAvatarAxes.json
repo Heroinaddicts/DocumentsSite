@@ -1,0 +1,81 @@
+{
+  "id": "runtime-a5e91e1d798f18bcc2d5",
+  "name": "BuildHumanAvatarAxes",
+  "description": "根据人体参考姿态计算各角色解剖坐标轴和身高，用于不同身材之间的动作重定向。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::BuildHumanAvatarAxes",
+      "header": "HumanoidValidation.h",
+      "source": "GameSprout/GameSproutRuntime/Api/HumanoidValidation.h",
+      "signatures": [
+        {
+          "line": 72,
+          "condition": "",
+          "declaration": "inline bool BuildHumanAvatarAxes(const SkeletonData& skeleton,HumanoidAvatarData& avatar,std::string& error);",
+          "parameters": [
+            {
+              "name": "skeleton",
+              "type": "const SkeletonData &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入骨架节点与父索引，路径须非空且唯一。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入骨架节点与父索引，路径须非空且唯一。"
+                }
+              ]
+            },
+            {
+              "name": "avatar",
+              "type": "HumanoidAvatarData &",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入输出人形配置。须提供骨架引用、角色映射和全部局部参考姿态。原轴向和比例将被覆盖。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "须提供骨架引用、角色映射和全部局部参考姿态。"
+                }
+              ]
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败时写入原因。成功不保证清空旧文本，仅在返回 false 时读取。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "通过初检、轴构建和复检才返回 true。HumanScale 为髋到头加髋到较远足部的距离，单位米。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可在任意线程处理独立数据，禁止并发写同一 Avatar。",
+      "lifetime": "输入仅在调用期间借用。并行读取须保持输入不变，输出缓冲须独占。",
+      "usage": "通过初检、轴构建和复检才返回 true。HumanScale 为髋到头加髋到较远足部的距离，单位米。\n进入函数先重置轴和比例，躯干基轴共线、骨段长度为零等会失败。对副本计算，成功后再替换原始配置。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"HumanoidValidation.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseBuildHumanAvatarAxes(\n        const SkeletonData& skeleton,\n        HumanoidAvatarData& avatar,\n        std::string& error) {\n    return GameSproutRuntime::BuildHumanAvatarAxes(skeleton, avatar, error);\n}"
+    }
+  }
+}

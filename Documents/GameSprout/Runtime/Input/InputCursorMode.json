@@ -1,0 +1,54 @@
+{
+  "id": "runtime-de2f0d5c48659d14c3d8",
+  "name": "InputCursorMode",
+  "description": "宿主窗口对鼠标光标的显示或约束方式。",
+  "order": 75,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::InputCursorMode",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 72,
+          "condition": "",
+          "declaration": "enum class InputCursorMode : std::uint8_t {\n    Normal,\n    Hidden,\n    Locked,\n    Confined\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Normal",
+          "type": "",
+          "value": "0",
+          "description": "使用普通可见光标。"
+        },
+        {
+          "name": "Hidden",
+          "type": "",
+          "value": "1",
+          "description": "隐藏光标显示。"
+        },
+        {
+          "name": "Locked",
+          "type": "",
+          "value": "2",
+          "description": "锁定光标以使用相对移动。"
+        },
+        {
+          "name": "Confined",
+          "type": "",
+          "value": "3",
+          "description": "将光标约束在窗口范围。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Hidden 枚举值的精确相等。隐藏光标显示。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsHidden(InputCursorMode value) {\n    return value == InputCursorMode::Hidden;\n}"
+    }
+  }
+}

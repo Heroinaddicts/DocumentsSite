@@ -1,0 +1,35 @@
+{
+  "id": "runtime-3f6b3bfb23a0f690865c",
+  "name": "IComponent::GetTypeName",
+  "description": "读取组件注册的稳定类型名称，用于文档类型识别。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IComponent::GetTypeName",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 75,
+          "condition": "",
+          "declaration": "virtual const char* GetTypeName() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const char*",
+              "description": "返回字符指针，如 GameSproutRuntime.Image。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由 Runtime 在宿主线程调度，禁止自行递归驱动帧。",
+      "lifetime": "返回字符串不由调用者释放，跨组件或模块卸载前复制。",
+      "usage": "返回字符指针，如 GameSproutRuntime.Image。\n类型名相同的实例还要靠组件身份区分。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadTypeName(const IComponent& component) {\n    return component.GetTypeName();\n}"
+    }
+  }
+}

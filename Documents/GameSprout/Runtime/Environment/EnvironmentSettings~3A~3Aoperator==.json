@@ -1,0 +1,47 @@
+{
+  "id": "runtime-3506764112d3a1b3fd89",
+  "name": "EnvironmentSettings::operator==",
+  "description": "判断两份环境编排配置的层、曲线与效果实例三个列表是否一致。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::EnvironmentSettings::operator==",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 81,
+          "condition": "",
+          "declaration": "bool operator==(const EnvironmentSettings&) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const EnvironmentSettings &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入另一份环境编排配置，与当前值逐项比较。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "所有比较项相同返回 true，任一不同返回 false，不改动环境编排配置。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值运算，输入在读取期间无并发写入即可跨线程使用。",
+      "lifetime": "仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "usage": "所有比较项相同返回 true，任一不同返回 false，不改动环境编排配置。\n各列表均按存储顺序比较，不求值，也不比较场景时钟或活动闪电。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(\n        const EnvironmentSettings& environmentSettings,\n        const EnvironmentSettings& environmentSettings1) {\n    return environmentSettings == environmentSettings1;\n}"
+    }
+  }
+}

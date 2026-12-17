@@ -1,0 +1,60 @@
+{
+  "id": "runtime-204657780e25fa85e917",
+  "name": "EnvironmentResolvedEffect",
+  "description": "针对当前环境快照解析出的绘制配置。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::EnvironmentResolvedEffect",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 90,
+          "condition": "",
+          "declaration": "struct EnvironmentResolvedEffect {\n    std::string Id;\n    std::string Type;\n    EnvironmentEffectStage Stage;\n    ResourceReference Material;\n    bool Reflections;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Id",
+          "type": "std::string",
+          "value": "",
+          "description": "发起效果的场景实例 ID。"
+        },
+        {
+          "name": "Type",
+          "type": "std::string",
+          "value": "",
+          "description": "解析所使用的效果类型。"
+        },
+        {
+          "name": "Stage",
+          "type": "EnvironmentEffectStage",
+          "value": "",
+          "description": "本次绘制应执行效果的阶段。"
+        },
+        {
+          "name": "Material",
+          "type": "ResourceReference",
+          "value": "",
+          "description": "已匹配的绘制材质引用。"
+        },
+        {
+          "name": "Reflections",
+          "type": "bool",
+          "value": "",
+          "description": "反射绘制是否纳入本效果。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Id。发起效果的场景实例 ID。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadId(const EnvironmentResolvedEffect& data) {\n    return data.Id;\n}"
+    }
+  }
+}

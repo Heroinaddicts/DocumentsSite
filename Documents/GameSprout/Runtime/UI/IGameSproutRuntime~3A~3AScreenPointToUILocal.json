@@ -1,0 +1,74 @@
+{
+  "id": "runtime-bce87948c3e051062fbd",
+  "name": "IGameSproutRuntime::ScreenPointToUILocal",
+  "description": "将游戏输入坐标经内容区和元素逆变换换算到 UI 枢轴坐标。",
+  "order": 37,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::ScreenPointToUILocal",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 838,
+          "condition": "",
+          "declaration": "virtual bool ScreenPointToUILocal(std::uint64_t,Vector2,Vector2&) const;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入绑定游戏视口中、属于屏幕 Canvas 的层级激活对象实例 ID。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "Vector2",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "px",
+              "description": "输入宿主局部逻辑像素坐标，与输入状态中的鼠标、触点使用相同空间。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "Vector2 &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出相对枢轴的 Canvas 单位坐标，X 向右、Y 向上。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功写入并返回 true，拖动时可得到矩形之外的位置。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "对象不属于游戏 UI、布局不可用、变换不可逆或坐标非有限",
+          "effect": "返回 false，输出不变。"
+        }
+      ],
+      "threading": "在 Runtime 所属宿主线程调用。",
+      "lifetime": "输出为本次布局的值，视口或 UI 布局变化后重新计算。",
+      "usage": "成功写入并返回 true，拖动时可得到矩形之外的位置。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool UseScreenPointToUILocal(\n        const IGameSproutRuntime& runtime,\n        std::uint64_t id,\n        Vector2 point,\n        Vector2& point3) {\n    return runtime.ScreenPointToUILocal(id, point, point3);\n}"
+    }
+  }
+}

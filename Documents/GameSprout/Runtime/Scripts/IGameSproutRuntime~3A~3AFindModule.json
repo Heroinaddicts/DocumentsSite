@@ -1,0 +1,77 @@
+{
+  "id": "runtime-d4e0f16a37eb5fe5c77b",
+  "name": "IGameSproutRuntime::FindModule",
+  "description": "按注册名查找当前游戏会话已创建的模块，不要求指定派生接口。\n按注册名找当前会话的模块，再以 dynamic_cast 检查请求的 C++ 接口。",
+  "order": 30,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::FindModule",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 798,
+          "condition": "",
+          "declaration": "virtual IModule* FindModule(const std::string&);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const std::string &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入登记的模块完整名称，通常为实现类的完整 C++ 名称。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IModule*",
+              "description": "返回 IModule 借用指针，允许在 Initialize 中查找同一会话的其他模块。"
+            }
+          ]
+        },
+        {
+          "line": 800,
+          "condition": "",
+          "declaration": "template<typename ModuleType> ModuleType* FindModule(const std::string& name);",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "const std::string &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入登记的模块完整名称，通常为实现类的完整 C++ 名称。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "ModuleType*",
+              "description": "返回可转换为 ModuleType 的模块指针，不创建新实例。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "重载 1　名称不存在、尚未创建或已释放",
+          "effect": "返回 nullptr，登记类型本身不会创建实例。"
+        }
+      ],
+      "threading": "重载 1　在 Runtime 所属宿主线程调用。\n重载 2　宿主线程调用，所有模块实例在进入 Initialize 前已登记。",
+      "lifetime": "模块由 Runtime 管理，借用指针最迟在该模块 Release 结束时失效。",
+      "usage": "示例要求游戏会话已注册名为 Audio、实现 IAudio 的模块。查询只借用现有实例。\n重载 2　模板参数须派生自 IModule。未创建、名称不匹配或动态类型不兼容时返回 nullptr。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nstruct IAudio : IModule { virtual void Mute() = 0; };\nbool Silence(IGameSproutRuntime& runtime) {\n    IAudio* audio = nullptr;\n    GET_MODULE((&runtime), audio, Audio);\n    // 同一查询也可写成 runtime.FindModule<IAudio>(\"Audio\")。\n    if (!audio) return false;\n    audio->Mute();\n    return true;\n}"
+    }
+  }
+}

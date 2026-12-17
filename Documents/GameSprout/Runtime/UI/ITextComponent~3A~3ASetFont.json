@@ -1,0 +1,47 @@
+{
+  "id": "runtime-dc9d902210828d556643",
+  "name": "ITextComponent::SetFont",
+  "description": "为文本指定字体资源或切换回内置字体。",
+  "order": 55,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ITextComponent::SetFont",
+      "header": "RuntimeUIApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeUIApi.h",
+      "signatures": [
+        {
+          "line": 68,
+          "condition": "",
+          "declaration": "virtual void SetFont(const ResourceReference& font) = 0;",
+          "parameters": [
+            {
+              "name": "font",
+              "type": "const ResourceReference &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入字体资源的 GUID 与 LocalID，空引用选用内置字体。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。复制变更后的身份并通知组件，不在此处加载字体图集。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程调用，与组件变更、布局和销毁串行执行。",
+      "lifetime": "组件只保存字体身份副本，不拥有传入引用或字体图集。",
+      "usage": "无返回值。复制变更后的身份并通知组件，不在此处加载字体图集。\n不验证引用是否可解析。绘制时若字体或图集纹理不可用，绘制器会尝试初始化内置字体。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeUIApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseSetFont(ITextComponent& text, const ResourceReference& font) {\n    text.SetFont(font);\n}"
+    }
+  }
+}

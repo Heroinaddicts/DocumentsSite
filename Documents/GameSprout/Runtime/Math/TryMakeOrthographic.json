@@ -1,0 +1,120 @@
+{
+  "id": "runtime-6100f043c2ab88d77b29",
+  "name": "TryMakeOrthographic",
+  "description": "按可见区域的完整高度构造正交反向深度投影，允许近面位于眼点。",
+  "order": 33,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::TryMakeOrthographic",
+      "header": "Math/Projection.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/Projection.h",
+      "signatures": [
+        {
+          "line": 30,
+          "condition": "",
+          "declaration": "inline bool TryMakeOrthographic(float height, float aspect, float nearPlane, float farPlane, Mat4& output);",
+          "parameters": [
+            {
+              "name": "height",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "m",
+              "description": "height 输入可见区域全高，单位为米，必须有限且为正。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "height 输入可见区域全高，单位为米，必须有限且为正。"
+                }
+              ]
+            },
+            {
+              "name": "aspect",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "aspect 输入实际渲染目标的像素宽除以像素高，必须有限且为正。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "aspect 输入实际渲染目标的像素宽除以像素高，必须有限且为正。"
+                }
+              ]
+            },
+            {
+              "name": "nearPlane",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "m",
+              "description": "nearPlane 输入近面距离，单位为米，可以为零，须有限且非负。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "nearPlane 输入近面距离，单位为米，可以为零，须有限且非负。"
+                }
+              ]
+            },
+            {
+              "name": "farPlane",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "m",
+              "description": "farPlane 输入远裁剪面沿视轴的距离，单位为米，须有限并大于近面距离。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "farPlane 输入远裁剪面沿视轴的距离，单位为米，须有限并大于近面距离。"
+                }
+              ]
+            },
+            {
+              "name": "output",
+              "type": "Mat4 &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "output 输出单精度正交投影矩阵，尚未适配图形后端。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，水平覆盖宽度为 height 乘 aspect，深度从近面的 1 线性降至远面的 0。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "参数超界或非有限、结果非有限、XY 缩放非正或深度系数为零",
+          "effect": "返回 false，输出不变。"
+        }
+      ],
+      "threading": "可在任意线程对稳定输入重入调用。写入同一输出对象时需要外部同步。",
+      "lifetime": "输出由调用方提供并持有，调用结束后不保留输入或输出的引用。",
+      "usage": "成功返回 true，水平覆盖宽度为 height 乘 aspect，深度从近面的 1 线性降至远面的 0。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/Projection.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseTryMakeOrthographic(\n        float height,\n        float aspect,\n        float nearPlane,\n        float farPlane,\n        Mat4& output) {\n    return GameSproutRuntime::TryMakeOrthographic(height, aspect, nearPlane, farPlane, output);\n}"
+    }
+  }
+}

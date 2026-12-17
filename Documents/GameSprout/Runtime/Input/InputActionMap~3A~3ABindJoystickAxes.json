@@ -1,0 +1,108 @@
+{
+  "id": "runtime-c8b69073ba352515fea9",
+  "name": "InputActionMap::BindJoystickAxes",
+  "description": "把同一原始摇杆的两个轴配为二维输入，保留设备报告的轴方向。",
+  "order": 45,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::InputActionMap::BindJoystickAxes",
+      "header": "RuntimeInputActions.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputActions.h",
+      "signatures": [
+        {
+          "line": 95,
+          "condition": "",
+          "declaration": "bool BindJoystickAxes(std::string_view name, std::uint16_t x, std::uint16_t y, InputDeviceId id = 0, InputActionBindingSettings settings = {});",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "std::string_view",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入已添加的 Vector2 动作名称，按完整字符串匹配。",
+              "constraints": []
+            },
+            {
+              "name": "x",
+              "type": "std::uint16_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入映射到 X 的零基轴索引。",
+              "constraints": []
+            },
+            {
+              "name": "y",
+              "type": "std::uint16_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入映射到 Y 的零基轴索引，按设备方向取值。",
+              "constraints": []
+            },
+            {
+              "name": "id",
+              "type": "InputDeviceId",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "",
+              "description": "输入原始摇杆的会话 ID，0 或省略表示匹配任一原始摇杆。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "0",
+                  "description": "输入原始摇杆的会话 ID，0 或省略表示匹配任一原始摇杆。"
+                }
+              ]
+            },
+            {
+              "name": "settings",
+              "type": "InputActionBindingSettings",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "{}",
+              "nullable": null,
+              "unit": "",
+              "description": "输入绑定设置。DeadZone 为缩放前的有限非负幅度阈值，Scale 为有限倍数，负值反向，零跳过该绑定。默认阈值 0、倍数 1。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "DeadZone 为缩放前的有限非负幅度阈值，Scale 为有限倍数，负值反向，零跳过该绑定。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功追加返回 true。求值时两轴必须同时存在于同一设备，组合向量在缩放前限长到 1。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "名称不存在、动作类型不匹配或绑定设置非法",
+          "effect": "返回 false，已有绑定保留。绑定时不校验轴数量，任一轴缺失时该设备贡献零向量。"
+        }
+      ],
+      "threading": "由动作表拥有者串行调用。脚本通常在宿主线程配置和求值，表内没有并发写入保护。",
+      "lifetime": "名称只在本次查找时借用，绑定信息由动作表按值保存，直到清除该动作的绑定或销毁动作表。",
+      "usage": "成功追加返回 true。求值时两轴必须同时存在于同一设备，组合向量在缩放前限长到 1。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputActions.h\"\n#include <string>\n#include <string_view>\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool UseBindJoystickAxes(\n        InputActionMap& actions,\n        std::string_view name,\n        std::uint16_t x,\n        std::uint16_t y) {\n    return actions.BindJoystickAxes(name, x, y);\n}"
+    }
+  }
+}

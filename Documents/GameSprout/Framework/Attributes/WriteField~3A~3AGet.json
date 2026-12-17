@@ -1,0 +1,35 @@
+{
+  "id": "fw-f1cd633b27caf4f5",
+  "name": "WriteField::Get",
+  "description": "按值读取当前字段。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::WriteField::Get",
+      "header": "GameSproutFramework/Attributes.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Attributes.h",
+      "signatures": [
+        {
+          "line": 223,
+          "condition": "",
+          "declaration": "V Get() const noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "V",
+              "description": "字段类型 V 的值副本。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑、注册、通知、注销和析构都在同一世界的所属线程串行完成。",
+      "lifetime": "编辑器和字段代理只供当前事务使用。跨回调保留值副本或订阅句柄。",
+      "usage": "当前写事务读候选值，草稿不可见时回退到最近一次提交值。",
+      "example": "const float hp = State.Health.Get();"
+    }
+  }
+}

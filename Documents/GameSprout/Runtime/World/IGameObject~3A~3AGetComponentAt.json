@@ -1,0 +1,58 @@
+{
+  "id": "runtime-a2ab6e3b504db8aa1475",
+  "name": "IGameObject::GetComponentAt",
+  "description": "按组件槽位查询节点上的实际组件。",
+  "order": 50,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameObject::GetComponentAt",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 235,
+          "condition": "",
+          "declaration": "virtual IComponent* GetComponentAt(std::size_t index) const = 0;",
+          "parameters": [
+            {
+              "name": "index",
+              "type": "std::size_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "从零开始的槽位，小于 GetComponentCount()。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "从零开始的槽位，小于 GetComponentCount()。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IComponent*",
+              "description": "返回指定位置的组件，首槽是固有 Transform。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "越界",
+          "effect": "返回 nullptr，组件重排后应重新取下标。"
+        }
+      ],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "Runtime 保有对象，返回的指针不延长寿命。结构变更后按身份重新查询。",
+      "usage": "返回指定位置的组件，首槽是固有 Transform。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadComponentAt(const IGameObject& node) {\n    return node.GetComponentAt(0);\n}"
+    }
+  }
+}

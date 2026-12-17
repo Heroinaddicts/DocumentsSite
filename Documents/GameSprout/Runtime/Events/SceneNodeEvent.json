@@ -1,0 +1,78 @@
+{
+  "id": "runtime-6df42fa0c36070afba9b",
+  "name": "SceneNodeEvent",
+  "description": "运行时交付的节点或场景变更快照，按事件类型读取相关字段。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::SceneNodeEvent",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 500,
+          "condition": "",
+          "declaration": "struct SceneNodeEvent {\n    SceneNodeEventType Type = SceneNodeEventType::Create;\n    std::uint64_t SceneID = 0;\n    std::uint64_t ObjectID = 0;\n    std::uint64_t ParentID = 0;\n    std::uint64_t OldParentID = 0;\n    std::string Name;\n    std::string ComponentType;\n    std::string Error;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Type",
+          "type": "SceneNodeEventType",
+          "value": "SceneNodeEventType::Create",
+          "description": "本次变化的事件种类。"
+        },
+        {
+          "name": "SceneID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "被修改的场景身份。"
+        },
+        {
+          "name": "ObjectID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "受影响的节点运行时编号。"
+        },
+        {
+          "name": "ParentID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "操作完成后的父级身份。"
+        },
+        {
+          "name": "OldParentID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "重新挂接前的父级身份，可用于移除旧树项。"
+        },
+        {
+          "name": "Name",
+          "type": "std::string",
+          "value": "",
+          "description": "名称相关通知中提供的节点名。"
+        },
+        {
+          "name": "ComponentType",
+          "type": "std::string",
+          "value": "",
+          "description": "涉及的组件接口类型标识。"
+        },
+        {
+          "name": "Error",
+          "type": "std::string",
+          "value": "",
+          "description": "操作失败时的诊断文本。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IRuntimeListener::OnSceneNodeEvent 使用。接收层级、节点或组件结构通知，按身份更新本地快照。\n回调参数仅本次可用。复制所需值，释放监听者前先注销。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nstruct Startup : IRuntimeListener, IScriptPreparationListener {\n    bool prepared = false;\n    bool OnScriptsPrepared(std::string&) override { prepared = true; return true; }\n    void OnSceneNodeEvent(const SceneNodeEvent&) override {}\n};\nbool Start(IGameSproutRuntime& runtime, std::string& error) {\n    Startup events;\n    if (!runtime.RegisterListener(&events)) return false;\n    bool started = runtime.BeginExecution(error);\n    runtime.UnregisterListener(&events);\n    return started;\n}"
+    }
+  }
+}

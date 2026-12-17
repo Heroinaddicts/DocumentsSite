@@ -1,0 +1,54 @@
+{
+  "id": "runtime-4e0862102bf83d9d5f09",
+  "name": "CollisionEvent",
+  "description": "派发给发生实体碰撞的组件的相对接触数据。",
+  "order": 96,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::CollisionEvent",
+      "header": "RuntimePhysicsData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
+      "signatures": [
+        {
+          "line": 78,
+          "condition": "",
+          "declaration": "struct CollisionEvent {\n    ColliderIdentity Self;\n    ColliderIdentity Other;\n    Vector3 RelativeVelocity;\n    std::vector<PhysicsContact> Contacts;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Self",
+          "type": "ColliderIdentity",
+          "value": "",
+          "description": "接收回调一方的碰撞体身份。"
+        },
+        {
+          "name": "Other",
+          "type": "ColliderIdentity",
+          "value": "",
+          "description": "与当前碰撞体发生接触的另一方。"
+        },
+        {
+          "name": "RelativeVelocity",
+          "type": "Vector3",
+          "value": "",
+          "description": "两碰撞体间的相对速度。"
+        },
+        {
+          "name": "Contacts",
+          "type": "std::vector<PhysicsContact>",
+          "value": "",
+          "description": "这次事件报告的接触点集合，读取前检查数量。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Self。接收回调一方的碰撞体身份。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsData.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadSelf(const CollisionEvent& data) {\n    return data.Self;\n}"
+    }
+  }
+}

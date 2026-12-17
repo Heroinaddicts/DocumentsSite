@@ -1,0 +1,54 @@
+{
+  "id": "runtime-4b1ebd253a00dc14dcf7",
+  "name": "ShaderProgramCode",
+  "description": "同一程序阶段面向一种格式与平台的代码变体，包含真实入口和程序字节，供设备选择支持的格式。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::ShaderProgramCode",
+      "header": "RuntimeShaderData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeShaderData.h",
+      "signatures": [
+        {
+          "line": 48,
+          "condition": "",
+          "declaration": "struct ShaderProgramCode {\n    ShaderProgramFormat Format=ShaderProgramFormat::SPIRV;\n    ShaderProgramPlatform Platform=ShaderProgramPlatform::Vulkan;\n    std::string EntryPoint;\n    std::vector<std::uint8_t> Bytes;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Format",
+          "type": "ShaderProgramFormat",
+          "value": "ShaderProgramFormat::SPIRV",
+          "description": "指明 Bytes 的编码，默认 SPIRV。格式必须受支持，同一程序中格式与平台的组合不得重复。"
+        },
+        {
+          "name": "Platform",
+          "type": "ShaderProgramPlatform",
+          "value": "ShaderProgramPlatform::Vulkan",
+          "description": "目标平台标记，默认 Vulkan。与 Format 一起区分变体，Metallib 按当前 Apple 构建目标筛选。"
+        },
+        {
+          "name": "EntryPoint",
+          "type": "std::string",
+          "value": "",
+          "description": "目标代码中的实际入口名，必须为 1 至 256 字节且不含内嵌零字符。"
+        },
+        {
+          "name": "Bytes",
+          "type": "std::vector<std::uint8_t>",
+          "value": "",
+          "description": "非空程序字节，单份最多 64 MiB。MSL 末尾须含零字节，SPIR-V 至少 20 字节且总长度为 4 的倍数。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 EntryPoint。目标代码中的实际入口名，必须为 1 至 256 字节且不含内嵌零字符。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeShaderData.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadEntryPoint(const ShaderProgramCode& data) {\n    return data.EntryPoint;\n}"
+    }
+  }
+}

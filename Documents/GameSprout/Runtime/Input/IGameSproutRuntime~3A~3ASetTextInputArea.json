@@ -1,0 +1,92 @@
+{
+  "id": "runtime-327526bb4330a4f5a11c",
+  "name": "IGameSproutRuntime::SetTextInputArea",
+  "description": "向窗口提交输入法候选区和插入点位置。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::SetTextInputArea",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 867,
+          "condition": "",
+          "declaration": "bool SetTextInputArea(Vector2 position, Vector2 size, std::int32_t cursor=0);",
+          "parameters": [
+            {
+              "name": "position",
+              "type": "Vector2",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "px",
+              "description": "输入候选区起点，宿主局部逻辑像素，须有限。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入候选区起点，宿主局部逻辑像素，须有限。"
+                }
+              ]
+            },
+            {
+              "name": "size",
+              "type": "Vector2",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "px",
+              "description": "输入宽高，单位逻辑像素，两个分量须有限且非负。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入宽高，单位逻辑像素，两个分量须有限且非负。"
+                }
+              ]
+            },
+            {
+              "name": "cursor",
+              "type": "std::int32_t",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "",
+              "description": "输入插入点相对矩形左边的水平逻辑像素偏移，非负，默认 0。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入插入点相对矩形左边的水平逻辑像素偏移，非负，默认 0。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "经参数检查且窗口处理器接受时返回 true，文本输入需另行启动。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "坐标非法、宽高或偏移为负、失焦、处理器不可用或拒绝",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程同步调用窗口处理器，输入须启用且游戏获得焦点。",
+      "lifetime": "矩形和偏移按值传递，编辑框移动后应重新提交。",
+      "usage": "经参数检查且窗口处理器接受时返回 true，文本输入需另行启动。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetTextInputArea(IGameSproutRuntime& runtime, Vector2 position, Vector2 size) {\n    return runtime.SetTextInputArea(position, size);\n}"
+    }
+  }
+}

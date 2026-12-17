@@ -1,0 +1,34 @@
+{
+  "id": "player-111136a278353948ad5d",
+  "name": "ServerHostEntryName",
+  "description": "GameLogic 的项目服务器导出名 GetGameSproutServerHost。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "GameSproutHost::ServerHostEntryName",
+      "header": "GameSproutHost/ServerHostApi.h",
+      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ServerHostApi.h",
+      "signatures": [
+        {
+          "line": 18,
+          "condition": "",
+          "declaration": "inline constexpr const char* ServerHostEntryName = \"GetGameSproutServerHost\";",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "选择项目驱动但找不到对应导出",
+          "effect": "服务器在加载阶段报告 SERVER_HOST_ABI。"
+        }
+      ],
+      "threading": "宿主在所属线程加载 GameLogic 后同步查询，在进入 Start 前完成校验。",
+      "lifetime": "名称指向静态字符串。通过名称取得的函数指针仅在当前动态库加载期间有效。",
+      "usage": "用该常量按名称解析 GameLogic 自身的 C 导出，再按 fGetServerHost 调用。托管服务器选择项目驱动时需要该入口。使用 --direct-ipv4 时要求 Framework 复制。",
+      "example": "#include <GameSproutHost/ServerHostApi.h>\n\n// resolve 由当前平台的模块加载器提供。\nGameSproutHost::fGetServerHost FindEntry(GameSproutHost::fGetServerHost (*resolve)(const char*)) {\n    return resolve ? resolve(GameSproutHost::ServerHostEntryName) : nullptr;\n}"
+    }
+  }
+}

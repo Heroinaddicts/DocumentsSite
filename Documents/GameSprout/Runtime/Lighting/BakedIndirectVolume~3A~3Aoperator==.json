@@ -1,0 +1,47 @@
+{
+  "id": "runtime-f260723481e3f48df2e4",
+  "name": "BakedIndirectVolume::operator==",
+  "description": "判断两份烘焙间接光体积的资源身份、世界中心、尺寸、强度、边界混合距离与优先级是否一致。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::BakedIndirectVolume::operator==",
+      "header": "RuntimeIndirectLightingData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeIndirectLightingData.h",
+      "signatures": [
+        {
+          "line": 22,
+          "condition": "",
+          "declaration": "bool operator==(const BakedIndirectVolume& other) const;",
+          "parameters": [
+            {
+              "name": "other",
+              "type": "const BakedIndirectVolume &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入另一份烘焙间接光体积，与当前值逐项比较。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "所有比较项相同返回 true，任一不同返回 false，不改动烘焙间接光体积。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值运算，输入在读取期间无并发写入即可跨线程使用。",
+      "lifetime": "仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "usage": "所有比较项相同返回 true，任一不同返回 false，不改动烘焙间接光体积。\n浮点按分量精确比较，不做容差判断或合法性检查。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeIndirectLightingData.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(const BakedIndirectVolume& bakedIndirectVolume, const BakedIndirectVolume& other) {\n    return bakedIndirectVolume == other;\n}"
+    }
+  }
+}

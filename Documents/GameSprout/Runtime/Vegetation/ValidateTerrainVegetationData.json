@@ -1,0 +1,64 @@
+{
+  "id": "runtime-e1118254d2149d331f7e",
+  "name": "ValidateTerrainVegetationData",
+  "description": "校验可写入场景组件的植被绑定，区分空组、内生批次和只引用外部块的形式。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::ValidateTerrainVegetationData",
+      "header": "RuntimeTerrainVegetationValidation.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeTerrainVegetationValidation.h",
+      "signatures": [
+        {
+          "line": 7,
+          "condition": "",
+          "declaration": "inline bool ValidateTerrainVegetationData(const TerrainVegetationData& data, std::string& error);",
+          "parameters": [
+            {
+              "name": "data",
+              "type": "const TerrainVegetationData &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，场景组数据。外置块要求小写非零 GUID 和 LocalID 1、有序有限局部边界与非负加载距离，内生组使用来源、部件和实例。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "外置块要求小写非零 GUID 和 LocalID 1、有序有限局部边界与非负加载距离，内生组使用来源、部件和实例。"
+                }
+              ]
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出，首个非法绑定、部件、矩阵或实例身份的诊断，入口清空。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "符合约束返回 true。允许完全空组，非空内生批次需有效来源和至少一个部件。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值计算，无宿主线程要求。共享输入在计算期间须保持不变。",
+      "lifetime": "仅读取传入值，不保存引用，结果由调用方持有。",
+      "usage": "符合约束返回 true。允许完全空组，非空内生批次需有效来源和至少一个部件。\n不能携带已解析 Prototype 或混用两种存储。超过 256 部件、每部件 1024 材质槽或 32768 株、距离区间无效、局部变换不可逆、株 ID 为零或重复均返回 false。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeTerrainVegetationValidation.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseValidateTerrainVegetationData(const TerrainVegetationData& data, std::string& error) {\n    return GameSproutRuntime::ValidateTerrainVegetationData(data, error);\n}"
+    }
+  }
+}

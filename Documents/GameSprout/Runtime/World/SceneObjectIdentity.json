@@ -1,0 +1,42 @@
+{
+  "id": "runtime-3830293e9c4f040122a8",
+  "name": "SceneObjectIdentity",
+  "description": "在装配或保存期间关联运行对象和文档对象。",
+  "order": 55,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::SceneObjectIdentity",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 254,
+          "condition": "",
+          "declaration": "struct SceneObjectIdentity {\n    std::uint64_t ObjectID = 0;\n    std::uint64_t FileID = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "ObjectID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "仅在当前 Runtime 内有效的对象实例号。"
+        },
+        {
+          "name": "FileID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "场景文档内的稳定编号，根使用 0，普通节点须非零。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 ObjectID。仅在当前 Runtime 内有效的对象实例号。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadObjectID(const SceneObjectIdentity& data) {\n    return data.ObjectID;\n}"
+    }
+  }
+}

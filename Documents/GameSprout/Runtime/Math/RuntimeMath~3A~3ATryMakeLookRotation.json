@@ -1,0 +1,86 @@
+{
+  "id": "runtime-7aa911b0cce82104913b",
+  "name": "RuntimeMath::TryMakeLookRotation",
+  "description": "计算物体朝向，使局部 +Z 跟随指定前方、+Y 跟随正交化后的上方向。",
+  "order": 47,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::RuntimeMath::TryMakeLookRotation",
+      "header": "Math/TransformMath.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/TransformMath.h",
+      "signatures": [
+        {
+          "line": 110,
+          "condition": "",
+          "declaration": "inline bool TryMakeLookRotation(Vector3 forward, Vector3 worldUp, Quaternion& output);",
+          "parameters": [
+            {
+              "name": "forward",
+              "type": "Vector3",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "forward 输入要对齐的前方向，必须有限且非零。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "forward 输入要对齐的前方向，必须有限且非零。"
+                }
+              ]
+            },
+            {
+              "name": "worldUp",
+              "type": "Vector3",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "worldUp 输入与前方向同一空间的参考上方向，须有限、非零且不共线。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "worldUp 输入与前方向同一空间的参考上方向，须有限、非零且不共线。"
+                }
+              ]
+            },
+            {
+              "name": "output",
+              "type": "Quaternion &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "output 输出单位四元数。写入局部旋转时，输入方向应已在父空间内。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，将以归一化的上方向叉乘前方所得右轴、修正上轴和前轴组成的正交基转为四元数。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "方向不可归一化、上方向与前方共线或结果四元数无效",
+          "effect": "返回 false，保留输出。更换参考上方向或修正前方。"
+        }
+      ],
+      "threading": "可在任意线程对稳定输入重入调用。写入同一输出对象时需要外部同步。",
+      "lifetime": "输出由调用方提供并持有，调用结束后不保留输入或输出的引用。",
+      "usage": "成功返回 true，将以归一化的上方向叉乘前方所得右轴、修正上轴和前轴组成的正交基转为四元数。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/TransformMath.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseTryMakeLookRotation(Vector3 forward, Vector3 worldUp, Quaternion& output) {\n    return RuntimeMath::TryMakeLookRotation(forward, worldUp, output);\n}"
+    }
+  }
+}

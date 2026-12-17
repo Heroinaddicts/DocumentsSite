@@ -1,0 +1,29 @@
+{
+  "id": "fw-2357aeef85c69093",
+  "name": "ServerScript::GameSproutScriptTarget",
+  "description": "声明脚本的 Server 执行目标。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "GameSproutFramework::ServerScript::GameSproutScriptTarget",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 321,
+          "condition": "",
+          "declaration": "static constexpr auto GameSproutScriptTarget = GameSproutRuntime::ScriptTarget::Server;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期读取。",
+      "lifetime": "静态编译期常量。",
+      "usage": "由脚本注册器读取，带状态的脚本沿用无状态基类的常量。Standalone 同时允许两种目标。",
+      "example": "static_assert(ServerScript<>::GameSproutScriptTarget == GameSproutRuntime::ScriptTarget::Server);"
+    }
+  }
+}

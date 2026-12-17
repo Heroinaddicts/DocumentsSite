@@ -1,0 +1,69 @@
+{
+  "id": "runtime-d66399d23a6ba7cfb4f5",
+  "name": "IRuntimeResourceProvider::LoadMesh",
+  "description": "装入渲染用的顶点和索引数据，供后续上传。",
+  "order": 32,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRuntimeResourceProvider::LoadMesh",
+      "header": "RuntimeResourceApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeResourceApi.h",
+      "signatures": [
+        {
+          "line": 184,
+          "condition": "",
+          "declaration": "virtual bool LoadMesh(const ResourceReference& reference, MeshRenderData& data, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "reference",
+              "type": "const ResourceReference &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，网格或模型内 Mesh 子项的 Guid 与 LocalID 组成的已发布资源引用。",
+              "constraints": []
+            },
+            {
+              "name": "data",
+              "type": "MeshRenderData &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出，成功后得到顶点与 UInt32 索引字节、布局、分段、包围盒及可选蒙皮和地形绑定。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出，失败时写入诊断文本，按布尔返回值判断是否可使用数据。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true 并填充 MeshRenderData。失败返回 false，调用方应丢弃输出。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在资源提供器所属线程同步调用。编辑器实现使用主线程，不能将服务指针交给工作线程查询。",
+      "lifetime": "资源引用仅在调用期间借用，输出数据由调用方持有。关联资源仍以身份引用，需要时另行加载。",
+      "usage": "成功返回 true 并填充 MeshRenderData。失败返回 false，调用方应丢弃输出。\n资源缺失或类型不符会失败。检查顶点与索引区布局、索引范围及可选顶点属性。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeResourceApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseLoadMesh(\n        IRuntimeResourceProvider& provider,\n        const ResourceReference& reference,\n        MeshRenderData& data,\n        std::string& error) {\n    return provider.LoadMesh(reference, data, error);\n}"
+    }
+  }
+}

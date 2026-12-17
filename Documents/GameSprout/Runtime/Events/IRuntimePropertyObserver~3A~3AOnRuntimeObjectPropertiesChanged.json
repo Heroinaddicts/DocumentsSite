@@ -1,0 +1,63 @@
+{
+  "id": "runtime-ee2ea885cc184e9a6330",
+  "name": "IRuntimePropertyObserver::OnRuntimeObjectPropertiesChanged",
+  "description": "在安全派发点通知观察对象的属性可能变化。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRuntimePropertyObserver::OnRuntimeObjectPropertiesChanged",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 531,
+          "condition": "",
+          "declaration": "virtual void OnRuntimeObjectPropertiesChanged(std::uint64_t sceneID,std::uint64_t objectID) = 0;",
+          "parameters": [
+            {
+              "name": "sceneID",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "被观察对象所属场景的运行时 ID。",
+              "constraints": []
+            },
+            {
+              "name": "objectID",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "被观察对象的运行时 ID。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值，使用身份重新获取值快照。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "对象消失时结束观察，编辑请求等 IsExecuting() ",
+          "effect": "返回 false 后再提交。"
+        }
+      ],
+      "threading": "Runtime 宿主线程回调，编辑应避开执行中的重入。",
+      "lifetime": "回调参数仅本次可用。复制所需值，释放监听者前先注销。",
+      "usage": "实现观察者的通知函数，保存值或对象标识，稍后按需重查。使用 RegisterObjectPropertyObserver 注册，在销毁前注销。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePropertyObserver.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nstruct Watch : IRuntimePropertyObserver {\n    std::uint64_t dirty = 0;\n    void OnRuntimeObjectPropertiesChanged(std::uint64_t, std::uint64_t id) override {\n        dirty = id;\n    }\n};\nstruct Detail : IRuntimeDetailedPropertyObserver {\n    std::uint64_t dirty = 0;\n    RuntimePropertyChange last{};\n    void OnRuntimeObjectPropertiesChanged(std::uint64_t scene, std::uint64_t id,\n                                          RuntimePropertyChange change) override {\n        last = change;\n        dirty = id;\n    }\n};"
+    }
+  }
+}

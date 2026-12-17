@@ -1,0 +1,47 @@
+{
+  "id": "runtime-ace1939334168b47dec1",
+  "name": "ILightComponent::SetCullingMask",
+  "description": "限定此灯影响的对象层，不调整相机的可见性筛选。",
+  "order": 45,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ILightComponent::SetCullingMask",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 288,
+          "condition": "",
+          "declaration": "bool SetCullingMask(std::uint32_t mask);",
+          "parameters": [
+            {
+              "name": "mask",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 32 位掩码，第 n 位控制第 n 层，零排除全部层。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "整组设置通过校验返回 true，仅在实际变化时通知组件变更。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由宿主线程修改活动期内的组件，不与渲染或场景销毁并发。",
+      "lifetime": "输入在调用时复制，结果随组件保存至下次修改或组件销毁。",
+      "usage": "整组设置通过校验返回 true，仅在实际变化时通知组件变更。\n所有掩码组合都可用，仍经整组灯光校验。失败返回 false，保留此前整份灯光设置。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool TrySetCullingMask(ILightComponent& light, std::uint32_t mask) {\n    return light.SetCullingMask(mask);\n}"
+    }
+  }
+}

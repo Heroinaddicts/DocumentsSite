@@ -1,0 +1,60 @@
+{
+  "id": "runtime-f781958f6c1ab951814a",
+  "name": "ScriptTypeInfo",
+  "description": "登记脚本类型时使用的可传递描述，不依赖原生函数指针。",
+  "order": 44,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::ScriptTypeInfo",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 98,
+          "condition": "",
+          "declaration": "struct ScriptTypeInfo {\n    std::string TypeID;\n    std::string Name;\n    std::string SourceFile;\n    std::vector<ScriptFieldInfo> Fields;\n    ScriptTarget Target = ScriptTarget::Any;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "TypeID",
+          "type": "std::string",
+          "value": "",
+          "description": "用于查找注册项和保存组件类型的标识。"
+        },
+        {
+          "name": "Name",
+          "type": "std::string",
+          "value": "",
+          "description": "供开发者识别的脚本类型名。"
+        },
+        {
+          "name": "SourceFile",
+          "type": "std::string",
+          "value": "",
+          "description": "声明该脚本类型的源文件路径。"
+        },
+        {
+          "name": "Fields",
+          "type": "std::vector<ScriptFieldInfo>",
+          "value": "",
+          "description": "脚本暴露给序列化和编辑器的字段列表。"
+        },
+        {
+          "name": "Target",
+          "type": "ScriptTarget",
+          "value": "ScriptTarget::Any",
+          "description": "该类型的执行目标，默认 Any。执行域不匹配时，场景和预制体保留作者组件、字段与启用状态，重新启动时再判断。按模板 AddComponent<T>() 添加被排除的类型时返回 nullptr。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 ProjectSerializedScriptFields 使用。按当前注册类型对齐一份持久化脚本字段表，保留仍匹配的作者值。\n仅读取传入值，不保存引用，结果由调用方持有。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n#include \"RuntimeScriptFieldValues.h\"\n#include <string>\n#include <map>\n\nusing namespace GameSproutRuntime;\n\nauto UseProjectSerializedScriptFields(\n        const std::map<std::string, ScriptValue>& values,\n        const ScriptTypeInfo* type) {\n    return GameSproutRuntime::ProjectSerializedScriptFields(values, type);\n}"
+    }
+  }
+}

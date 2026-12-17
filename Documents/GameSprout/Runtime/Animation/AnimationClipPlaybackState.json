@@ -1,0 +1,72 @@
+{
+  "id": "runtime-cd6d1dc0fa6ff9206c1f",
+  "name": "AnimationClipPlaybackState",
+  "description": "独立于控制器的临时单片段播放快照。",
+  "order": 88,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::AnimationClipPlaybackState",
+      "header": "RuntimeAnimationData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationData.h",
+      "signatures": [
+        {
+          "line": 129,
+          "condition": "",
+          "declaration": "struct AnimationClipPlaybackState {\n    ResourceReference Clip;\n    bool Active = false;\n    bool Playing = false;\n    bool Loop = true;\n    float Time = 0;\n    float Duration = 0;\n    float Speed = 1;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Clip",
+          "type": "ResourceReference",
+          "value": "",
+          "description": "当前单独采样的片段标识。"
+        },
+        {
+          "name": "Active",
+          "type": "bool",
+          "value": "false",
+          "description": "是否处于单片段模式。"
+        },
+        {
+          "name": "Playing",
+          "type": "bool",
+          "value": "false",
+          "description": "播放时间是否正在推进。"
+        },
+        {
+          "name": "Loop",
+          "type": "bool",
+          "value": "true",
+          "description": "片段结束后是否回绕。"
+        },
+        {
+          "name": "Time",
+          "type": "float",
+          "value": "0",
+          "description": "当前采样秒数。"
+        },
+        {
+          "name": "Duration",
+          "type": "float",
+          "value": "0",
+          "description": "片段总时长，单位秒。"
+        },
+        {
+          "name": "Speed",
+          "type": "float",
+          "value": "1",
+          "description": "片段时间推进倍率。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Clip。当前单独采样的片段标识。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationData.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadClip(const AnimationClipPlaybackState& data) {\n    return data.Clip;\n}"
+    }
+  }
+}

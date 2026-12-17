@@ -1,0 +1,29 @@
+{
+  "id": "runtime-a6c7ee779c43e5fd4a07",
+  "name": "Pi",
+  "description": "单精度圆周率，用于弧度制角度计算。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "GameSproutRuntime::Pi",
+      "header": "Math/CoordinateSystem.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/CoordinateSystem.h",
+      "signatures": [
+        {
+          "line": 24,
+          "condition": "",
+          "declaration": "inline constexpr float Pi = 3.14159265358979323846f;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期常量，读取不需要 Runtime 会话。",
+      "lifetime": "常量随相应定义所在程序或库生效。",
+      "usage": "角度与弧度换算只改变单位。相机垂直视场使用弧度，聚光灯角度参数使用度。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/CoordinateSystem.h\"\n\nusing namespace GameSproutRuntime;\n\nconstexpr float quarterTurn = Pi * 0.5f;\nconstexpr float degrees = RadiansToDegrees(quarterTurn);\nconstexpr float radians = DegreesToRadians(90.0f);"
+    }
+  }
+}

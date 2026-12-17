@@ -1,0 +1,63 @@
+{
+  "id": "runtime-7e66790607f92a7fc51b",
+  "name": "IGameSproutRuntime::RegisterObjectPropertyObserver",
+  "description": "为单个已挂接对象订阅合并后的属性变化，并在首次订阅时建立脚本字段基线。",
+  "order": 24,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::RegisterObjectPropertyObserver",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 633,
+          "condition": "",
+          "declaration": "virtual bool RegisterObjectPropertyObserver(std::uint64_t,IRuntimePropertyObserver*);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入被观察对象的 Runtime 实例 ID。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "IRuntimePropertyObserver *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "输入该对象尚未登记的非空属性观察者。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true。首次登记建立快照，后续有变化时通知，详细观察者还会收到变化标志。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "对象不在存活场景、观察者为空或重复、序号耗尽或建基线时已失去订阅",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "在 Runtime 所属宿主线程调用。",
+      "lifetime": "监听者由调用方持有，销毁前必须注销，回调参数只在本次调用期间有效。",
+      "usage": "成功返回 true。首次登记建立快照，后续有变化时通知，详细观察者还会收到变化标志。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool UseRegisterObjectPropertyObserver(\n        IGameSproutRuntime& runtime,\n        std::uint64_t id,\n        IRuntimePropertyObserver* runtimePropertyObserver) {\n    return runtime.RegisterObjectPropertyObserver(id, runtimePropertyObserver);\n}"
+    }
+  }
+}

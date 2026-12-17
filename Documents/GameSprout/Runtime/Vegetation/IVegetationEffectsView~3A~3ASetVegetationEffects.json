@@ -1,0 +1,58 @@
+{
+  "id": "runtime-b475c01f2809dcf8078b",
+  "name": "IVegetationEffectsView::SetVegetationEffects",
+  "description": "为当前视口整体设置植被效果，按变化内容使绘制准备或阴影缓存失效。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IVegetationEffectsView::SetVegetationEffects",
+      "header": "RuntimeVegetationEffectsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeVegetationEffectsApi.h",
+      "signatures": [
+        {
+          "line": 27,
+          "condition": "",
+          "declaration": "virtual bool SetVegetationEffects(const VegetationEffectsSettings& settings)=0;",
+          "parameters": [
+            {
+              "name": "settings",
+              "type": "const VegetationEffectsSettings &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，过渡宽度和距离用米，风速用周期每秒，固定时间用秒。风强、透光与远距过滤强度为 0 到 1，非零风向按世界 XZ 指定。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "风强、透光与远距过滤强度为 0 到 1，非零风向按世界 XZ 指定。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "校验成功返回 true，替换本视口参数，不写入场景、材质或项目采样档位。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "数值非有限、风向长度小于 1e-6、负风速或宽度、负 RGB、强度越界、起始距离为负或终点不大于起点",
+          "effect": "返回 false 并保留整套旧设置。"
+        }
+      ],
+      "threading": "在视口所属的宿主线程访问，与渲染提交串行。",
+      "lifetime": "接口由视口提供，随视口失效。设置或统计按值交付，可由调用方独立保存。",
+      "usage": "校验成功返回 true，替换本视口参数，不写入场景、材质或项目采样档位。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeVegetationEffectsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetVegetationEffects(\n        IVegetationEffectsView& vegetationEffectsView,\n        const VegetationEffectsSettings& settings) {\n    return vegetationEffectsView.SetVegetationEffects(settings);\n}"
+    }
+  }
+}

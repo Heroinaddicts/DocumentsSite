@@ -1,0 +1,35 @@
+{
+  "id": "runtime-590a6a226f008a25df06",
+  "name": "IRectTransformComponent::GetAnchorMax",
+  "description": "读取子矩形相对父矩形的右上锚点，用于确定可拉伸区域的上界。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRectTransformComponent::GetAnchorMax",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 344,
+          "condition": "",
+          "declaration": "virtual Vector2 GetAnchorMax() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector2",
+              "description": "返回归一化的 X、Y 分量，右上角为 (1,1)，内置组件初始为 (0.5,0.5)。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程调用，与组件变更、布局和销毁串行执行。",
+      "lifetime": "组件由 Runtime 持有，返回独立值。后续修改不会同步到此前取出的副本。",
+      "usage": "返回归一化的 X、Y 分量，右上角为 (1,1)，内置组件初始为 (0.5,0.5)。\n无错误码。锚点未包含锚定位置和尺寸增量，不是控件最终外边界。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadAnchorMax(const IRectTransformComponent& rectTransform) {\n    return rectTransform.GetAnchorMax();\n}"
+    }
+  }
+}

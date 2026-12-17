@@ -1,0 +1,35 @@
+{
+  "id": "runtime-690b71bd53246d8a1cb2",
+  "name": "IAnimatorComponent::GetClipPlaybackState",
+  "description": "区分直接片段的播放、暂停、非循环停在末帧和未启用四种情况。",
+  "order": 50,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::GetClipPlaybackState",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 70,
+          "condition": "",
+          "declaration": "virtual AnimationClipPlaybackState GetClipPlaybackState() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "AnimationClipPlaybackState",
+              "description": "返回 Active、Playing、片段标识、时间与时长（秒）、速度和循环设置。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "仅在所属 Runtime 宿主线程使用。禁止递归推进 Update 或从资源提供者回调重入。",
+      "lifetime": "返回值是独立副本，不随组件之后的修改而更新。",
+      "usage": "返回 Active、Playing、片段标识、时间与时长（秒）、速度和循环设置。\n无直接播放时 Active 为 false，其余默认字段不代表一个有效片段。控制器进度另查 GetPlaybackState。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadClipPlaybackState(const IAnimatorComponent& animator) {\n    return animator.GetClipPlaybackState();\n}"
+    }
+  }
+}

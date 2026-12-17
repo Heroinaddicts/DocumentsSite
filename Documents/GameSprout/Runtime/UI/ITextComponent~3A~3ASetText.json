@@ -1,0 +1,52 @@
+{
+  "id": "runtime-320986cad9f54d2f6b59",
+  "name": "ITextComponent::SetText",
+  "description": "验证并替换整段 UTF-8 文字，适用于更新按钮标题或计数。",
+  "order": 53,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ITextComponent::SetText",
+      "header": "RuntimeUIApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeUIApi.h",
+      "signatures": [
+        {
+          "line": 65,
+          "condition": "",
+          "declaration": "virtual bool SetText(const std::string& text) = 0;",
+          "parameters": [
+            {
+              "name": "text",
+              "type": "const std::string &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 UTF-8 字符串，允许空串，按字节计长且最多 65536 字节。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "有效时返回 true，仅当内容不同才复制字符串并通知组件变更。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "长度超限或编码非法",
+          "effect": "返回 false，旧内容保留。编码合法不保证所选字体包含全部字形。"
+        }
+      ],
+      "threading": "在所属 Runtime 的宿主线程调用，与组件变更、布局和销毁串行执行。",
+      "lifetime": "仅在组件有效时调用。组件保存参数值，不保留调用者的存储。",
+      "usage": "有效时返回 true，仅当内容不同才复制字符串并通知组件变更。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeUIApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool ShowScore(ITextComponent& label, unsigned score) {\n    return label.SetText(std::to_string(score));\n}"
+    }
+  }
+}

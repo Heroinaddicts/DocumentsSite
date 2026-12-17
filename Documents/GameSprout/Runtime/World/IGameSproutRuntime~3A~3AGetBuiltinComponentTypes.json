@@ -1,0 +1,35 @@
+{
+  "id": "runtime-b1f3a40f6dbdcdfbd3f6",
+  "name": "IGameSproutRuntime::GetBuiltinComponentTypes",
+  "description": "列出字符串接口支持的内置组件目录，用于构建组件选择器。",
+  "order": 93,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::GetBuiltinComponentTypes",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 647,
+          "condition": "",
+          "declaration": "virtual std::vector<BuiltinComponentInfo> GetBuiltinComponentTypes() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::vector<BuiltinComponentInfo>",
+              "description": "按值返回类型 ID、显示名、分类、是否固有及是否允许多实例。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属宿主线程调用。",
+      "lifetime": "返回值为独立副本，调用方可自行保存。",
+      "usage": "按值返回类型 ID、显示名、分类、是否固有及是否允许多实例。\n无单独失败信号。列表包含固有 Transform，不能把所有条目都当作可新增类型。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadBuiltinComponentTypes(const IGameSproutRuntime& runtime) {\n    return runtime.GetBuiltinComponentTypes();\n}"
+    }
+  }
+}

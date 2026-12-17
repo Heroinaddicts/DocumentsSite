@@ -1,0 +1,48 @@
+{
+  "id": "runtime-04bceeb505c8c0620751",
+  "name": "EnvironmentOverride",
+  "description": "对全局或某个效果实例的单个参数赋值。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::EnvironmentOverride",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 32,
+          "condition": "",
+          "declaration": "struct EnvironmentOverride {\n    std::string Target;\n    std::string Parameter;\n    EnvironmentValue Value=0.f;\n    bool operator==(const EnvironmentOverride& other) const;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Target",
+          "type": "std::string",
+          "value": "",
+          "description": "空字符串指全局参数，否则填效果实例 ID。"
+        },
+        {
+          "name": "Parameter",
+          "type": "std::string",
+          "value": "",
+          "description": "目标参数定义中的标识。"
+        },
+        {
+          "name": "Value",
+          "type": "EnvironmentValue",
+          "value": "0.f",
+          "description": "需要与目标参数类型一致的覆盖值。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 EnvironmentOverride::operator== 使用。判断两份环境覆盖项的目标实例标识、参数名及带类型的值是否一致。\n仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(const EnvironmentOverride& environmentOverride, const EnvironmentOverride& other) {\n    return environmentOverride == other;\n}"
+    }
+  }
+}

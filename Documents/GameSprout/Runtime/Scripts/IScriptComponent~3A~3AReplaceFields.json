@@ -1,0 +1,63 @@
+{
+  "id": "runtime-e2d99666af702df1baf9",
+  "name": "IScriptComponent::ReplaceFields",
+  "description": "在原生实例启动前精确替换整份作者字段，用于文档事务和恢复快照。",
+  "order": 69,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IScriptComponent::ReplaceFields",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 191,
+          "condition": "",
+          "declaration": "virtual bool ReplaceFields(const std::map<std::string, ScriptValue>&, std::string& error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const std::map<std::string, ScriptValue> &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，完整的字段 ID 到持久化值的映射，省略的旧键会被移除。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出，失败原因。成功时清空。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，原子替换映射，清理旧缺失引用和错误，安排初始化并通知组件变化。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "已有原生实例或正在调用脚本",
+          "effect": "拒绝。空键、临时引用、已注册类型的未知键和声明不匹配均返回 false，原字段保持不变。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程、实例启动前且没有脚本调用在栈时执行。",
+      "lifetime": "先复制候选值再交换。调用者不必继续保存输入，旧字段元素引用会失效。",
+      "usage": "成功返回 true，原子替换映射，清理旧缺失引用和错误，安排初始化并通知组件变化。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n#include <string>\n#include <map>\n\nusing namespace GameSproutRuntime;\n\nbool UseReplaceFields(\n        IScriptComponent& binding,\n        const std::map<std::string, ScriptValue>& values,\n        std::string& error) {\n    return binding.ReplaceFields(values, error);\n}"
+    }
+  }
+}

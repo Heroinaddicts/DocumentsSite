@@ -1,0 +1,35 @@
+{
+  "id": "runtime-096f135ebf79ea31157b",
+  "name": "IRectTransformComponent::GetAnchorMin",
+  "description": "读取子矩形相对父矩形的左下锚点，用于确定可拉伸区域的下界。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRectTransformComponent::GetAnchorMin",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 343,
+          "condition": "",
+          "declaration": "virtual Vector2 GetAnchorMin() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector2",
+              "description": "返回归一化的 X、Y 分量，左下角为 (0,0)，内置组件初始为 (0.5,0.5)。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程调用，与组件变更、布局和销毁串行执行。",
+      "lifetime": "组件由 Runtime 持有，返回独立值。后续修改不会同步到此前取出的副本。",
+      "usage": "返回归一化的 X、Y 分量，左下角为 (0,0)，内置组件初始为 (0.5,0.5)。\n无错误码。与最大锚点重合时表示固定锚点，布局仍可由尺寸增量提供宽高。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadAnchorMin(const IRectTransformComponent& rectTransform) {\n    return rectTransform.GetAnchorMin();\n}"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "runtime-d2ad4fa199c000177c81",
+  "name": "IRectTransformComponent::GetSizeDelta",
+  "description": "查询锚点跨度之外额外增加或扣除的布局尺寸。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRectTransformComponent::GetSizeDelta",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 350,
+          "condition": "",
+          "declaration": "virtual Vector2 GetSizeDelta() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector2",
+              "description": "返回宽高增量副本，单位为画布布局单位，内置组件初值为 (100,100)。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程调用，与组件变更、布局和销毁串行执行。",
+      "lifetime": "组件由 Runtime 持有，返回独立值。后续修改不会同步到此前取出的副本。",
+      "usage": "返回宽高增量副本，单位为画布布局单位，内置组件初值为 (100,100)。\n没有错误码。负值是合法的收缩量，拉伸时需与锚点跨度相加才能得到实际宽高。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadSizeDelta(const IRectTransformComponent& rectTransform) {\n    return rectTransform.GetSizeDelta();\n}"
+    }
+  }
+}

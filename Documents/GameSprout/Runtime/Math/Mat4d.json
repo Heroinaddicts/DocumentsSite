@@ -1,0 +1,36 @@
+{
+  "id": "runtime-43ac7afdb5803893e847",
+  "name": "Mat4d",
+  "description": "CPU 世界变换使用的双精度四阶矩阵，乘法约定与 Mat4 一致。",
+  "order": 94,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::Mat4d",
+      "header": "Math/WorldMath.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/WorldMath.h",
+      "signatures": [
+        {
+          "line": 65,
+          "condition": "",
+          "declaration": "struct Mat4d {\n    double Data[16] = {1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1};\n    constexpr Mat4d() = default;\n    constexpr Mat4d(const Mat4& value);\n    constexpr double& operator()(std::size_t row, std::size_t column);\n    constexpr double operator()(std::size_t row, std::size_t column) const;\n    constexpr Mat4d operator*(const Mat4d& rhs) const;\n    constexpr WorldPoint Translation() const;\n    constexpr Vector4d operator*(Vector4d v) const;\n    constexpr Vector3d TransformVector(Vector3d v) const;\n    constexpr WorldPoint TransformPoint(WorldPoint p) const;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Data",
+          "type": "double[16]",
+          "value": "{1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1}",
+          "description": "16 个按列存放的双精度数，平移在下标 12 到 14。"
+        }
+      ],
+      "errors": [],
+      "threading": "独立数学值可在任意线程使用，不并发改写同一值。",
+      "lifetime": "由调用方按值保存，计算不依赖运行世界存活。",
+      "usage": "求逆可能因变换奇异而失败。先检查结果再使用输出矩阵，世界位置计算保留双精度。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/WorldMath.h\"\n\nusing namespace GameSproutRuntime;\n\nbool WorldToLocal(const ITransformComponent& node, Mat4d& inverse) {\n    return RuntimeMath::TryInverseAffine(node.GetWorldMatrix(), inverse);\n}"
+    }
+  }
+}

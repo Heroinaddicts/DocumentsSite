@@ -1,0 +1,54 @@
+{
+  "id": "runtime-8ffaa1f385fe41d9f038",
+  "name": "DebugLine",
+  "description": "临时世界空间线段，按深度测试开关分批绘制，每条占两个调试顶点，不进入场景存档。",
+  "order": 38,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::DebugLine",
+      "header": "RuntimeRenderApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeRenderApi.h",
+      "signatures": [
+        {
+          "line": 44,
+          "condition": "",
+          "declaration": "struct DebugLine {\n    WorldPoint From;\n    WorldPoint To;\n    Color Tint;\n    bool DepthTest = false;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "From",
+          "type": "WorldPoint",
+          "value": "",
+          "description": "线段起点的双精度世界位置，单位米，任一坐标非有限会使本次调试绘制校验失败。"
+        },
+        {
+          "name": "To",
+          "type": "WorldPoint",
+          "value": "",
+          "description": "线段终点的双精度世界位置，单位米，可与起点共同定义任意方向的有限线段。"
+        },
+        {
+          "name": "Tint",
+          "type": "Color",
+          "value": "",
+          "description": "线段统一颜色，默认白色。线性 RGB 须有限且非负，透明度须在 0 到 1 之间。"
+        },
+        {
+          "name": "DepthTest",
+          "type": "bool",
+          "value": "false",
+          "description": "默认关闭，线段覆盖三维场景。开启后接受场景深度遮挡，同一层的线段绘制在填充三角形之后。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 From。线段起点的双精度世界位置，单位米，任一坐标非有限会使本次调试绘制校验失败。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeRenderApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadFrom(const DebugLine& data) {\n    return data.From;\n}"
+    }
+  }
+}

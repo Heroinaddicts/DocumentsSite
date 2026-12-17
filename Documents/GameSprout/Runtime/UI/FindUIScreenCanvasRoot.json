@@ -1,0 +1,58 @@
+{
+  "id": "runtime-8c27a2b45eb502da4e0b",
+  "name": "FindUIScreenCanvasRoot",
+  "description": "从控件本身向父级查找用于屏幕布局的最外层画布，遇到世界空间画布停止向上查找。",
+  "order": 48,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::FindUIScreenCanvasRoot",
+      "header": "RuntimeUIApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeUIApi.h",
+      "signatures": [
+        {
+          "line": 28,
+          "condition": "",
+          "declaration": "inline IGameObject* FindUIScreenCanvasRoot(IGameObject& object);",
+          "parameters": [
+            {
+              "name": "object",
+              "type": "IGameObject &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入当前有效的游戏对象，起点自身须带 RectTransform 或 Canvas 组件。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入当前有效的游戏对象，起点自身须带 RectTransform 或 Canvas 组件。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IGameObject*",
+              "description": "返回已找到的最外层屏幕画布所属对象，可为起点自身。只遍历父链，不改变层级。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "起点没有这两种组件或相应区间内没有屏幕画布",
+          "effect": "返回 nullptr。找到画布不保证节点已启用或可点击。"
+        }
+      ],
+      "threading": "在所属 Runtime 的宿主线程调用，与组件变更、布局和销毁串行执行。",
+      "lifetime": "起点和返回对象均由 Runtime 管理。跨帧保留实例 ID，层级或渲染模式变化后重新查找。",
+      "usage": "返回已找到的最外层屏幕画布所属对象，可为起点自身。只遍历父链，不改变层级。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeUIApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseFindUIScreenCanvasRoot(IGameObject& object) {\n    return GameSproutRuntime::FindUIScreenCanvasRoot(object);\n}"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "runtime-15c150600aca501884be",
+  "name": "ICapsuleColliderComponent",
+  "description": "按主轴、含端盖总高度和半径定义胶囊碰撞。",
+  "order": 74,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::ICapsuleColliderComponent",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 145,
+          "condition": "",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE ICapsuleColliderComponent : public IColliderComponent {\npublic:\n    virtual CapsuleColliderShape GetShape() const = 0;\n    virtual bool SetShape(const CapsuleColliderShape&) = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "对象和组件由 Runtime 管理。移除、停用或销毁后重新查找，不跨生命周期持有指针。",
+      "usage": "读取胶囊沿哪个局部轴延伸及其未缩放的半径和总高。\n按值返回，副本独立于组件。需要最新状态时重新读取。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadShape(const ICapsuleColliderComponent& capsuleCollider) {\n    return capsuleCollider.GetShape();\n}"
+    }
+  }
+}

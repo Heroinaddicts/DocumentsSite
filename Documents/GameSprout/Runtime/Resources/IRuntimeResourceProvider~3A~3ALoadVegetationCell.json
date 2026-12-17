@@ -1,0 +1,75 @@
+{
+  "id": "runtime-4e07e620b182471c5125",
+  "name": "IRuntimeResourceProvider::LoadVegetationCell",
+  "description": "读取块并继续解析其引用的原型，为流式加载提供完整植被组。",
+  "order": 50,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRuntimeResourceProvider::LoadVegetationCell",
+      "header": "RuntimeResourceApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeResourceApi.h",
+      "signatures": [
+        {
+          "line": 228,
+          "condition": "",
+          "declaration": "virtual bool LoadVegetationCell(const ResourceReference&,TerrainVegetationData& data,std::string& error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const ResourceReference &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，已发布的 .vegcell 植被块主项引用，Guid 必须有效，LocalID 固定为 1。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入，已发布的 .vegcell 植被块主项引用，Guid 必须有效，LocalID 固定为 1。"
+                }
+              ]
+            },
+            {
+              "name": "data",
+              "type": "TerrainVegetationData &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出，成功后得到块引用 Cell、原型 Prototype、来源 Source、渲染部件和本块全部实例，同时登记原型依赖。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出，失败时写入诊断文本，按布尔返回值判断是否可使用数据。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true 并填充 TerrainVegetationData。失败返回 false，调用方应丢弃输出。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在资源提供器所属线程同步调用。编辑器实现使用主线程，不能将服务指针交给工作线程查询。",
+      "lifetime": "资源引用仅在调用期间借用，输出数据由调用方持有。关联资源仍以身份引用，需要时另行加载。",
+      "usage": "成功返回 true 并填充 TerrainVegetationData。失败返回 false，调用方应丢弃输出。\n资源缺失或类型不符会失败。核对植被块的资源键及实例数据，确认所引用的原型也能装载。提供器未实现该能力时默认返回失败。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeResourceApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseLoadVegetationCell(\n        IRuntimeResourceProvider& provider,\n        const ResourceReference& resource,\n        TerrainVegetationData& data,\n        std::string& error) {\n    return provider.LoadVegetationCell(resource, data, error);\n}"
+    }
+  }
+}

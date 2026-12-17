@@ -1,0 +1,63 @@
+{
+  "id": "fw-a008fd8d409395e5",
+  "name": "ReplicationSession::ApplyReplyFrame",
+  "description": "客户端接收并处理业务回执帧。",
+  "order": 30,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::ApplyReplyFrame",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 77,
+          "condition": "",
+          "declaration": "bool ApplyReplyFrame(std::span<const std::uint8_t> bytes, std::string& error);",
+          "parameters": [
+            {
+              "name": "bytes",
+              "type": "std::span<const std::uint8_t>",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "从有序传输链路取出的整帧字节，不附带传输层长度字段。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败时接收具体原因。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "协议处理成功或允许忽略时返回 true。失败返回 false 并填写 error。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "回复跨连接、序号未知、未发送就收到结果、数据非法或重入派发",
+          "effect": "返回 false，宿主按可靠连接错误处理。"
+        }
+      ],
+      "threading": "仅宿主在 Runtime 所属线程的模拟外安全点调用，依次处理完整帧。",
+      "lifetime": "每个世界持有一个会话，释放场景和游戏模块前 Reset。传输缓冲由宿主持有，返回后不保留输入跨度。",
+      "usage": "按连接和请求号取出等待记录，核对原对象、复制代次、脚本组件和票据，再同步调用原实例。重复结果或目标不再可用时不补发。",
+      "example": "if (ReplicationSession::IsReplyFrame(bytes)) {\n    if (!session.ApplyReplyFrame(bytes, error)) return;\n}"
+    }
+  }
+}

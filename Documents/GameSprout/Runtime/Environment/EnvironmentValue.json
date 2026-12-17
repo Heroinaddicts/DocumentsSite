@@ -1,0 +1,29 @@
+{
+  "id": "runtime-54f5a240de82e5a95cf4",
+  "name": "EnvironmentValue",
+  "description": "环境参数的联合值，可承载标量、开关、向量、颜色、资源引用或双精度世界点。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "alias",
+      "symbol": "GameSproutRuntime::EnvironmentValue",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "using EnvironmentValue=std::variant<float,bool,Vector3,Color,ResourceReference,WorldPoint>;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "资源型环境参数使用 ResourceReference 保存。查找参数时区分天空和调色键，闪电事件使用单独的事件类型。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nEnvironmentValue TextureParameter(ResourceReference texture) {\n    return EnvironmentValue{texture};\n}\nconstexpr auto skyKey = EnvironmentSkyPanoramaParameter;\nconstexpr auto gradingKey = EnvironmentColorGradingLutParameter;\nconstexpr auto lightningEvent = EnvironmentLightningEventType;"
+    }
+  }
+}

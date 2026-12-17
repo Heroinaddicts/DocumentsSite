@@ -1,0 +1,58 @@
+{
+  "id": "runtime-d35802a498d6a57c8316",
+  "name": "IAnimatorComponent::SeekClip",
+  "description": "重新采样当前直接播放的片段，不改变暂停标志。",
+  "order": 48,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::SeekClip",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 67,
+          "condition": "",
+          "declaration": "virtual bool SeekClip(float seconds) = 0;",
+          "parameters": [
+            {
+              "name": "seconds",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "s",
+              "description": "输入有限非负秒数。循环按时长取余，非循环限到结尾。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入有限非负秒数。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "采样成功才更新片段时间和骨骼姿势并返回 true，控制器时钟保持冻结。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "无活动片段、时间无效或采样失败",
+          "effect": "返回 false，旧片段快照和姿势保留，检查 GetLastError。"
+        }
+      ],
+      "threading": "宿主线程调用。可能惰性加载骨架和控制器，资源回调中不可重入。",
+      "lifetime": "组件由 Runtime 持有。对象移除、组件销毁或世界切换后须重新查询。",
+      "usage": "采样成功才更新片段时间和骨骼姿势并返回 true，控制器时钟保持冻结。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseSeekClip(IAnimatorComponent& animator, float seconds) {\n    return animator.SeekClip(seconds);\n}"
+    }
+  }
+}

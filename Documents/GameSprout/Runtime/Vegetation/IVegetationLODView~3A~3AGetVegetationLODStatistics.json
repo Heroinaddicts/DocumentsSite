@@ -1,0 +1,35 @@
+{
+  "id": "runtime-9b36668df09b512d3cd7",
+  "name": "IVegetationLODView::GetVegetationLODStatistics",
+  "description": "查看主颜色视图中可自动简化的可见植株分档，辅助判断距离优化是否生效。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IVegetationLODView::GetVegetationLODStatistics",
+      "header": "RuntimeTerrainVegetationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeTerrainVegetationApi.h",
+      "signatures": [
+        {
+          "line": 52,
+          "condition": "",
+          "declaration": "virtual TerrainVegetationLODStatistics GetVegetationLODStatistics() const=0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "TerrainVegetationLODStatistics",
+              "description": "返回 TerrainVegetationLODStatistics 的副本，VisibleInstances 三项为源级、中级和远级株数，每株按主视图计一次。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在视口所属的宿主线程访问，与渲染提交串行。",
+      "lifetime": "接口由视口提供，随视口失效。设置或统计按值交付，可由调用方独立保存。",
+      "usage": "返回 TerrainVegetationLODStatistics 的副本，VisibleInstances 三项为源级、中级和远级株数，每株按主视图计一次。\n没有适用植株或尚无绘制结果时计数可为零。不能按此推断全场景总株数或阴影绘制次数。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeTerrainVegetationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadVegetationLODStatistics(const IVegetationLODView& vegetationLODView) {\n    return vegetationLODView.GetVegetationLODStatistics();\n}"
+    }
+  }
+}

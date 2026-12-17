@@ -1,0 +1,35 @@
+{
+  "id": "runtime-f2802b872efb3d9a8ccf",
+  "name": "ILightComponent::IsEnabled",
+  "description": "判断灯光组件自身是否允许参与照明。",
+  "order": 36,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ILightComponent::IsEnabled",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 279,
+          "condition": "",
+          "declaration": "bool IsEnabled() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "返回保存的 Enabled 开关，不改变节点活动状态。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程访问组件，与场景更新串行。",
+      "lifetime": "组件由节点拥有，返回值为独立副本，组件移除后不可继续调用。",
+      "usage": "返回保存的 Enabled 开关，不改变节点活动状态。\n即使为 true，非活动层级、强度为零或层掩码不匹配也可能没有贡献。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsEnabled(const ILightComponent& light) {\n    return light.IsEnabled();\n}"
+    }
+  }
+}

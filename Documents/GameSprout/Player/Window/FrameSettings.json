@@ -1,0 +1,59 @@
+{
+  "id": "player-fe2d37d49c70a62cf5f9",
+  "name": "FrameSettings",
+  "description": "一个 Player 窗口请求的帧调度设置。GetSettings 返回独立快照，修改快照不改变窗口策略。要更新窗口，分别调用 Application 的设置方法并检查各自的返回值。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutHost::FrameSettings",
+      "header": "GameSproutHost/ClientHostApi.h",
+      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ClientHostApi.h",
+      "signatures": [
+        {
+          "line": 19,
+          "condition": "",
+          "declaration": "struct FrameSettings {\n    int TargetFrameRate = 60;\n    int BackgroundFrameRate = -1;\n    bool RunInBackground = true;\n    int VSyncCount = 1;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "TargetFrameRate",
+          "type": "int",
+          "value": "60",
+          "description": "关闭垂直同步时前台画面提交的目标帧率，范围 1 至 360，默认每秒 60 帧。实际帧率还受渲染耗时和窗口调度影响。"
+        },
+        {
+          "name": "BackgroundFrameRate",
+          "type": "int",
+          "value": "-1",
+          "description": "可见窗口失焦后的画面提交频率。默认 -1 跟随前台策略，1 至 360 表示单独的每秒帧数上限。窗口隐藏或最小化时跳过绘制。"
+        },
+        {
+          "name": "RunInBackground",
+          "type": "bool",
+          "value": "true",
+          "description": "窗口失焦后是否继续推进游戏帧，默认 true。关闭时暂停常规更新和绘制，宿主仍处理窗口与内置连接消息。系统挂起优先于该设置。"
+        },
+        {
+          "name": "VSyncCount",
+          "type": "int",
+          "value": "1",
+          "description": "默认 1，前台由交换链按显示刷新节奏呈现。设为 0 时由 Player 按目标帧率调度，具体交换链模式取决于窗口和图形后端支持。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "调用设置方法时传入无效值或该项已被命令行锁定",
+          "effect": "对应方法返回 false，窗口保留原请求值。"
+        }
+      ],
+      "threading": "在当前 Runtime 所属线程的脚本回调内访问窗口服务。保存的值副本不依赖查询线程。",
+      "lifetime": "按值返回，可以在回调结束后读取快照。宿主后续设置不会改写已取得的值。",
+      "usage": "从 GetSettings 取得请求值。修改快照只会改变副本。要使目标帧率成为前台调度依据，需另行设 VSyncCount 为 0。四项设置均不改变游戏固定步长。",
+      "example": "#include <GameSproutHost/ClientHostApi.h>\nbool ReadWindow(GameSproutRuntime::IGameSproutRuntime* runtime,\n                GameSproutHost::FrameSettings& snapshot) {\n    auto* app = GameSproutHost::Application::Find(runtime);\n    if (!app) return false;\n    snapshot = app->GetSettings();\n    return true;\n}"
+    }
+  }
+}

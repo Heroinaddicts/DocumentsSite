@@ -1,0 +1,35 @@
+{
+  "id": "runtime-5b95192ba6bac6d7cb17",
+  "name": "IMeshRendererComponent::GetShadowCastingMode",
+  "description": "读取网格在阴影通道中的投射与面剔除方式。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IMeshRendererComponent::GetShadowCastingMode",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 434,
+          "condition": "",
+          "declaration": "virtual ShadowCastingMode GetShadowCastingMode() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "ShadowCastingMode",
+              "description": "返回 Off、On、TwoSided 或 ShadowsOnly，默认 On。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程访问组件，与场景更新串行。",
+      "lifetime": "组件由节点拥有，返回值为独立副本，组件移除后不可继续调用。",
+      "usage": "返回 Off、On、TwoSided 或 ShadowsOnly，默认 On。\nShadowsOnly 省略相机网格绘制，即使可见开关为 true 也不显示颜色。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadShadowCastingMode(const IMeshRendererComponent& meshRenderer) {\n    return meshRenderer.GetShadowCastingMode();\n}"
+    }
+  }
+}

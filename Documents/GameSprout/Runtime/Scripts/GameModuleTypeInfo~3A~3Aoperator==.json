@@ -1,0 +1,47 @@
+{
+  "id": "runtime-6921c53e5e506e7a03b4",
+  "name": "GameModuleTypeInfo::operator==",
+  "description": "比较两个游戏模块的登记信息，判断同名模块是否还对应同一源。",
+  "order": 48,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::GameModuleTypeInfo::operator==",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 122,
+          "condition": "",
+          "declaration": "bool operator==(const GameModuleTypeInfo&) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const GameModuleTypeInfo &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，与当前项对照的 GameModuleTypeInfo。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "名称 Name、SourceGuid 和 SourceFile 三个字符串逐项相等时返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值计算，无宿主线程要求。共享输入在计算期间须保持不变。",
+      "lifetime": "仅读取传入值，不保存引用，结果由调用方持有。",
+      "usage": "名称 Name、SourceGuid 和 SourceFile 三个字符串逐项相等时返回 true。\n区分字符串大小写，不解析物理路径，也不检查动态库是否已装载。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(\n        const GameModuleTypeInfo& gameModuleTypeInfo,\n        const GameModuleTypeInfo& gameModuleTypeInfo1) {\n    return gameModuleTypeInfo == gameModuleTypeInfo1;\n}"
+    }
+  }
+}

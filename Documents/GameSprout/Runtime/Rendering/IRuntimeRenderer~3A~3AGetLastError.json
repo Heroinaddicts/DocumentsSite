@@ -1,0 +1,35 @@
+{
+  "id": "runtime-ca775b4f65de52e3cf01",
+  "name": "IRuntimeRenderer::GetLastError",
+  "description": "读取渲染器对最近一次渲染或查询保存的诊断，包括整帧成功时跳过的资源。",
+  "order": 51,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRuntimeRenderer::GetLastError",
+      "header": "RuntimeRenderApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeRenderApi.h",
+      "signatures": [
+        {
+          "line": 215,
+          "condition": "",
+          "declaration": "virtual const std::string& GetLastError() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const std::string&",
+              "description": "返回内部诊断字符串常量引用，读取自身不清空内容。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在宿主线程于操作返回后读取，不与下一次渲染或查询并发。",
+      "lifetime": "引用由渲染器持有，后续操作可清空或替换内容，需要保留请立即复制。",
+      "usage": "返回内部诊断字符串常量引用，读取自身不清空内容。\n空字符串不保证有命中或确实提交了画面，需同时检查对应返回值和统计。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeRenderApi.h\"\n\nusing namespace GameSproutRuntime;\n\ndecltype(auto) ReadLastError(const IRuntimeRenderer& renderer) {\n    return renderer.GetLastError();\n}"
+    }
+  }
+}

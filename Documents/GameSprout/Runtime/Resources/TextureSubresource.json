@@ -1,0 +1,66 @@
+{
+  "id": "runtime-3aa4c378d57a77948273",
+  "name": "TextureSubresource",
+  "description": "一个 mip 级中一个二维图像或立方体面的布局记录，描述像素尺寸、行跨度与数据起点。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::TextureSubresource",
+      "header": "RuntimeResourceApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeResourceApi.h",
+      "signatures": [
+        {
+          "line": 81,
+          "condition": "",
+          "declaration": "struct TextureSubresource {\n    std::uint32_t MipLevel = 0;\n    std::uint32_t ArrayLayer = 0;\n    std::uint32_t Width = 0;\n    std::uint32_t Height = 0;\n    std::uint32_t RowPitch = 0;\n    std::uint64_t Offset = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "MipLevel",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "分辨率级别下标，0 表示原始尺寸，必须小于总级数。同级所有面排列完再进入下一级。"
+        },
+        {
+          "name": "ArrayLayer",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "本级的层序号，从 0 开始。二维纹理只能为 0，立方体的 0 至 5 分别对应 +X、−X、+Y、−Y、+Z、−Z。"
+        },
+        {
+          "name": "Width",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "本层的像素宽度，等于基础宽度右移 MipLevel 位后的值，最小为 1。"
+        },
+        {
+          "name": "Height",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "本层的像素高度，等于基础高度右移 MipLevel 位后的值，最小为 1。"
+        },
+        {
+          "name": "RowPitch",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "相邻两行起点的字节间隔，至少为宽度乘每像素字节数，且必须是每像素字节数的整数倍。"
+        },
+        {
+          "name": "Offset",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "首行相对数据起点的字节偏移。加上 RowPitch × Height 后不可越界，所占区间不得与其他子资源重叠。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 MipLevel。分辨率级别下标，0 表示原始尺寸，必须小于总级数。同级所有面排列完再进入下一级。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeResourceApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadMipLevel(const TextureSubresource& data) {\n    return data.MipLevel;\n}"
+    }
+  }
+}

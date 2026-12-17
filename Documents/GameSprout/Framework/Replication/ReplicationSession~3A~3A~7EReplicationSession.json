@@ -1,0 +1,29 @@
+{
+  "id": "fw-ad50c607afa8eaf8",
+  "name": "ReplicationSession::~ReplicationSession",
+  "description": "销毁宿主会话并释放内部绑定。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::~ReplicationSession",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 23,
+          "condition": "",
+          "declaration": "~ReplicationSession();",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "仅宿主在 Runtime 所属线程的模拟外安全点调用，依次处理完整帧。",
+      "lifetime": "每个世界持有一个会话，释放场景和游戏模块前 Reset。传输缓冲由宿主持有，返回后不保留输入跨度。",
+      "usage": "活动会话持有对 Runtime 的借用，必须在 Runtime 及模块仍有效时释放。不要在回调中析构会话。",
+      "example": "session.Reset(); // 销毁场景和模块之前解除绑定。"
+    }
+  }
+}

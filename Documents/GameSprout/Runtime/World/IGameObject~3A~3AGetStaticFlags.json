@@ -1,0 +1,35 @@
+{
+  "id": "runtime-c944eb76ee94d6a8e6fe",
+  "name": "IGameObject::GetStaticFlags",
+  "description": "读取对象当前的静态用途标志集合。",
+  "order": 27,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameObject::GetStaticFlags",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 173,
+          "condition": "",
+          "declaration": "virtual StaticFlags GetStaticFlags() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "StaticFlags",
+              "description": "返回 StaticFlags 位集合，可按单个位判断。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "限当前对象存活期间调用，返回的值可复制保存。",
+      "usage": "返回 StaticFlags 位集合，可按单个位判断。\n标志只表达作者意图，不能据此判定已完成烘焙。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadStaticFlags(const IGameObject& node) {\n    return node.GetStaticFlags();\n}"
+    }
+  }
+}

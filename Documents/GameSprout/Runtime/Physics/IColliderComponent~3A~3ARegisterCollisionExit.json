@@ -1,0 +1,58 @@
+{
+  "id": "runtime-1cdbc458fcacd354603a",
+  "name": "IColliderComponent::RegisterCollisionExit",
+  "description": "当一对实体分离、对方形状被移除或这对接触改为触发重叠时，接收原实体接触的退出通知。",
+  "order": 58,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IColliderComponent::RegisterCollisionExit",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 118,
+          "condition": "",
+          "declaration": "virtual std::uint64_t RegisterCollisionExit(const fCollisionCallback&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const fCollisionCallback &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入非空回调。回调执行期间借用 CollisionEvent。按 Self、Other 身份清理接触记录，Contacts 可能沿用上次接触点，不能用来推断当前间距。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "按 Self、Other 身份清理接触记录，Contacts 可能沿用上次接触点，不能用来推断当前间距。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "description": "成功返回本碰撞器内不复用的非零令牌，供 UnregisterCollisionExit 使用。不会立即调用监听器。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "空回调或令牌空间耗尽",
+          "effect": "返回 0。接收侧已移除、禁用或不再活动时可能收不到退出。对方对象可能已失效，应容许重新查找失败。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程注册。各场景物理步完成后在该线程派发，派发中新增的回调不加入当前这次通知。",
+      "lifetime": "碰撞器保存回调副本，注销或碰撞器释放时解除，脚本调用中注册的监听还随所属脚本释放。事件引用仅本次回调内有效，延后使用需复制数据。",
+      "usage": "成功返回本碰撞器内不复用的非零令牌，供 UnregisterCollisionExit 使用。不会立即调用监听器。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseRegisterCollisionExit(\n        IColliderComponent& shape,\n        const IColliderComponent::fCollisionCallback& fCollisionCallback) {\n    return shape.RegisterCollisionExit(fCollisionCallback);\n}"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "runtime-bf39ae8c7d05c713edb4",
+  "name": "Quaternion",
+  "description": "四元数旋转表示，单位旋转的向量部为零、标量部为一。",
+  "order": 38,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::Quaternion",
+      "header": "Math/Quaternion.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/Quaternion.h",
+      "signatures": [
+        {
+          "line": 5,
+          "condition": "",
+          "declaration": "struct Quaternion {\n    float X = 0.0f;\n    float Y = 0.0f;\n    float Z = 0.0f;\n    float W = 1.0f;\n    constexpr Quaternion() = default;\n    constexpr Quaternion(float x, float y, float z, float w);\n    bool TryNormalize(Quaternion& output) const;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "X",
+          "type": "float",
+          "value": "0.0f",
+          "description": "旋转四元数向量部的 X 分量。"
+        },
+        {
+          "name": "Y",
+          "type": "float",
+          "value": "0.0f",
+          "description": "旋转四元数向量部的 Y 分量。"
+        },
+        {
+          "name": "Z",
+          "type": "float",
+          "value": "0.0f",
+          "description": "旋转四元数向量部的 Z 分量。"
+        },
+        {
+          "name": "W",
+          "type": "float",
+          "value": "1.0f",
+          "description": "四元数的标量部。"
+        }
+      ],
+      "errors": [],
+      "threading": "独立数学值可在任意线程使用，不并发改写同一值。",
+      "lifetime": "由调用方按值保存，计算不依赖运行世界存活。",
+      "usage": "四元数旋转表示，单位旋转的向量部为零、标量部为一。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/Quaternion.h\"\n\nusing namespace GameSproutRuntime;\n\nconstexpr Quaternion sample{0, 0, 0, 1};"
+    }
+  }
+}

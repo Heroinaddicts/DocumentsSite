@@ -1,0 +1,97 @@
+{
+  "id": "runtime-bc97d4714baf5094adfd",
+  "name": "HumanMath::World",
+  "description": "按父索引展开局部 TRS，得到模型空间的参考姿态或求解中间姿态。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::HumanMath::World",
+      "header": "HumanoidValidation.h",
+      "source": "GameSprout/GameSproutRuntime/Api/HumanoidValidation.h",
+      "signatures": [
+        {
+          "line": 38,
+          "condition": "",
+          "declaration": "inline bool World(const SkeletonData& skeleton,const std::vector<TransformPose>& local,std::vector<TransformPose>& world,std::string& error);",
+          "parameters": [
+            {
+              "name": "skeleton",
+              "type": "const SkeletonData &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入骨架，根父索引为 -1，其余父索引必须有效且无环。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入骨架，根父索引为 -1，其余父索引必须有效且无环。"
+                }
+              ]
+            },
+            {
+              "name": "local",
+              "type": "const std::vector<TransformPose> &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入与节点等长同序的局部姿态，位置以米计，旋转可归一化，缩放须为正且均匀。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入与节点等长同序的局部姿态，位置以米计，旋转可归一化，缩放须为正且均匀。"
+                }
+              ]
+            },
+            {
+              "name": "world",
+              "type": "std::vector<TransformPose> &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出模型空间姿态，同骨架顺序。使用与输入不同的容器。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败时写入原因。成功不保证清空旧文本，仅在返回 false 时读取。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "完整展开所有节点返回 true，不包含 Animator 在游戏世界中的放置变换。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "数量不符、非法层级或无效 TRS ",
+          "effect": "返回 false。输出可能已改长或部分写入，失败后丢弃。"
+        }
+      ],
+      "threading": "可在任意线程处理独立输入输出，不允许共享可变姿态容器。",
+      "lifetime": "输入仅在调用期间借用。并行读取须保持输入不变，输出缓冲须独占。",
+      "usage": "完整展开所有节点返回 true，不包含 Animator 在游戏世界中的放置变换。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"HumanoidValidation.h\"\n#include <string>\n#include <vector>\n\nusing namespace GameSproutRuntime;\n\nbool UseWorld(\n        const SkeletonData& skeleton,\n        const std::vector<TransformPose>& local,\n        std::vector<TransformPose>& world,\n        std::string& error) {\n    return HumanMath::World(skeleton, local, world, error);\n}"
+    }
+  }
+}

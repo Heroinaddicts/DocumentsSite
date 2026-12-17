@@ -1,0 +1,47 @@
+{
+  "id": "runtime-0a39d27110bbb19e97ef",
+  "name": "GetBuiltinMeshReference",
+  "description": "构造可写入场景和 Prefab 的内置几何体网格引用，无需项目中的模型文件。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::GetBuiltinMeshReference",
+      "header": "RuntimeBuiltinResources.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeBuiltinResources.h",
+      "signatures": [
+        {
+          "line": 22,
+          "condition": "",
+          "declaration": "inline ResourceReference GetBuiltinMeshReference(PrimitiveType type);",
+          "parameters": [
+            {
+              "name": "type",
+              "type": "PrimitiveType",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，PrimitiveType 中 Cube 至 Quad 的六种原始几何体之一。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "ResourceReference",
+              "description": "返回 BuiltinMeshGuid 和枚举序号加一构成的资源键。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值计算，无宿主线程要求。共享输入在计算期间须保持不变。",
+      "lifetime": "仅读取传入值，不保存引用，结果由调用方持有。",
+      "usage": "返回 BuiltinMeshGuid 和枚举序号加一构成的资源键。\n未知枚举值返回空 GUID 和 LocalID 0，不分配新资源。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeBuiltinResources.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadBuiltinMeshReference(PrimitiveType type) {\n    return GameSproutRuntime::GetBuiltinMeshReference(type);\n}"
+    }
+  }
+}

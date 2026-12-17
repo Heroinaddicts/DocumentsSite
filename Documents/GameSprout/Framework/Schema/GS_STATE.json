@@ -1,0 +1,41 @@
+{
+  "id": "fw-d13a0d7f09e60ea5",
+  "name": "GS_STATE",
+  "description": "将全局普通结构体标为脚本状态声明。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "GS_STATE",
+      "header": "GameSproutFramework/Schema.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Schema.h",
+      "signatures": [
+        {
+          "line": 9,
+          "condition": "GAMESPROUT_SCHEMA_SCAN == 1",
+          "declaration": "#define GS_STATE [[clang::annotate(\"GameSprout.State\", 0x47535354)]]",
+          "parameters": [],
+          "returns": []
+        },
+        {
+          "line": 12,
+          "condition": "未定义 GAMESPROUT_SCHEMA_SCAN 或值不为 1",
+          "declaration": "#define GS_STATE",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "含私有成员、继承、指针、位域或自定义成员函数",
+          "effect": "状态声明扫描不接受，改用普通数据字段。"
+        }
+      ],
+      "threading": "由声明扫描工具在编译时读取。",
+      "lifetime": "编译期标记，不创建对象。",
+      "usage": "在 Assets 内的同名 .state.h 中定义单个唯一类型，至少有一个公开可写字段。声明文件只依赖 Schema.h。编译器扫描后生成 GameLogic.attributes.h，普通编译时标记展开为空。",
+      "example": "// Vitals.state.h\n#include <GameSproutFramework/Schema.h>\nstruct GS_STATE Vitals {\n    GS_ATTRIBUTE(Relevant) float Health = 100;\n    GS_ATTRIBUTE(Owner) std::int32_t Gold{};\n    GS_ATTRIBUTE(ServerOnly) bool Invincible{};\n};"
+    }
+  }
+}

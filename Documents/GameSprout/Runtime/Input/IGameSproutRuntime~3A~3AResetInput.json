@@ -1,0 +1,35 @@
+{
+  "id": "runtime-b7416c2efa1988e764d8",
+  "name": "IGameSproutRuntime::ResetInput",
+  "description": "清除焦点、按键、文本、设备和指针状态，并请求复位活动输出。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::ResetInput",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 702,
+          "condition": "",
+          "declaration": "virtual void ResetInput();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值，清空当前输入快照与捕获，不改变脚本执行开关。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "宿主线程调用，可能同步调用已绑定的输出处理器。",
+      "lifetime": "此前的事件和设备引用失效，重新获取焦点及登记设备后再读取新状态。",
+      "usage": "无返回值，清空当前输入快照与捕获，不改变脚本执行开关。\n没有失败返回。没有输出处理器时仍清理本地状态，不能据此断定硬件已复位。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseResetInput(IGameSproutRuntime& runtime) {\n    runtime.ResetInput();\n}"
+    }
+  }
+}

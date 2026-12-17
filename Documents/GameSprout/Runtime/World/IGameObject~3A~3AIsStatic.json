@@ -1,0 +1,35 @@
+{
+  "id": "runtime-e23c38e04b9065289b3d",
+  "name": "IGameObject::IsStatic",
+  "description": "判断是否设置了至少一项静态用途。",
+  "order": 29,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameObject::IsStatic",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 175,
+          "condition": "",
+          "declaration": "bool IsStatic() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "当 GetStaticFlags() 不等于 None 时返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "限当前对象存活期间调用，返回的值可复制保存。",
+      "usage": "当 GetStaticFlags() 不等于 None 时返回 true。\n不能代替对具体用途位或烘焙状态的检查。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsStatic(const IGameObject& node) {\n    return node.IsStatic();\n}"
+    }
+  }
+}

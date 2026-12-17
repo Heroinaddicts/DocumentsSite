@@ -1,0 +1,85 @@
+{
+  "id": "fw-cc3de132d20a1649",
+  "name": "ReplicationSession::BuildReplyFrame",
+  "description": "服务端生成一份业务回执帧。",
+  "order": 29,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::BuildReplyFrame",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 76,
+          "condition": "",
+          "declaration": "bool BuildReplyFrame(std::uint64_t peer, std::vector<std::uint8_t>& bytes, std::string& error);",
+          "parameters": [
+            {
+              "name": "peer",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "从 1 开始的席位编号。",
+              "constraints": [
+                {
+                  "operator": "gte",
+                  "value": "1",
+                  "description": "0 表示无席位。"
+                },
+                {
+                  "operator": "lte",
+                  "value": "MaxPlayers",
+                  "description": "当前上限为 32。"
+                }
+              ]
+            },
+            {
+              "name": "bytes",
+              "type": "std::vector<std::uint8_t>&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收帧字节，调用时先清空。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败时接收具体原因。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，输出为空时无需发送。失败返回 false 并填写 error。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "席位不存在、正在派发或编码失败",
+          "effect": "返回 false，不发送输出。"
+        }
+      ],
+      "threading": "仅宿主在 Runtime 所属线程的模拟外安全点调用，依次处理完整帧。",
+      "lifetime": "每个世界持有一个会话，释放场景和游戏模块前 Reset。传输缓冲由宿主持有，返回后不保留输入跨度。",
+      "usage": "每次最多取出该连接的一份结果。成功和拒绝结果均须可靠送达，不可转交复用相同席位的新连接。构建后按顺序可靠发送，无法入发送队列时结束连接，避免跳过帧。",
+      "example": "std::vector<std::uint8_t> bytes;\nif (!session.BuildReplyFrame(peer, bytes, error)) return;\nif (!bytes.empty()) sendFrame(bytes);"
+    }
+  }
+}

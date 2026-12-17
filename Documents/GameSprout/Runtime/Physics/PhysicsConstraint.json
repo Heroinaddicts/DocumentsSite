@@ -1,0 +1,90 @@
+{
+  "id": "runtime-408cb4f1fcd476ea6427",
+  "name": "PhysicsConstraint",
+  "description": "按世界轴限制刚体平移和转动的位标记，允许组合。",
+  "order": 84,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::PhysicsConstraint",
+      "header": "RuntimePhysicsData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "enum class PhysicsConstraint : std::uint32_t {\n    None=0,\n    FreezePositionX=1u,\n    FreezePositionY=2u,\n    FreezePositionZ=4u,\n    FreezeRotationX=8u,\n    FreezeRotationY=16u,\n    FreezeRotationZ=32u,\n    FreezePosition=7u,\n    FreezeRotation=56u,\n    FreezeAll=63u\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "None",
+          "type": "",
+          "value": "0",
+          "description": "保留六个运动自由度。"
+        },
+        {
+          "name": "FreezePositionX",
+          "type": "",
+          "value": "1u",
+          "description": "锁住世界 X 方向的平移。"
+        },
+        {
+          "name": "FreezePositionY",
+          "type": "",
+          "value": "2u",
+          "description": "锁住世界 Y 方向的平移。"
+        },
+        {
+          "name": "FreezePositionZ",
+          "type": "",
+          "value": "4u",
+          "description": "锁住世界 Z 方向的平移。"
+        },
+        {
+          "name": "FreezeRotationX",
+          "type": "",
+          "value": "8u",
+          "description": "禁止绕世界 X 轴转动。"
+        },
+        {
+          "name": "FreezeRotationY",
+          "type": "",
+          "value": "16u",
+          "description": "禁止绕世界 Y 轴转动。"
+        },
+        {
+          "name": "FreezeRotationZ",
+          "type": "",
+          "value": "32u",
+          "description": "禁止绕世界 Z 轴转动。"
+        },
+        {
+          "name": "FreezePosition",
+          "type": "",
+          "value": "7u",
+          "description": "组合三轴位置锁，仍可旋转。"
+        },
+        {
+          "name": "FreezeRotation",
+          "type": "",
+          "value": "56u",
+          "description": "组合三轴转动锁，仍可平移。"
+        },
+        {
+          "name": "FreezeAll",
+          "type": "",
+          "value": "63u",
+          "description": "六个自由度全锁，依然可参与碰撞和触发检测。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 FreezePositionX 枚举值的精确相等。锁住世界 X 方向的平移。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsData.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsFreezePositionX(PhysicsConstraint value) {\n    return value == PhysicsConstraint::FreezePositionX;\n}"
+    }
+  }
+}

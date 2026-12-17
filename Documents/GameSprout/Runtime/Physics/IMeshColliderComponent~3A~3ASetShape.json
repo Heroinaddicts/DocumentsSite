@@ -1,0 +1,58 @@
+{
+  "id": "runtime-b3b3d34fc3cedc10b3ba",
+  "name": "IMeshColliderComponent::SetShape",
+  "description": "选择网格碰撞所用的 Mesh 子资源和凸包或三角面表示，允许清空碰撞几何。",
+  "order": 79,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IMeshColliderComponent::SetShape",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 157,
+          "condition": "",
+          "declaration": "virtual bool SetShape(const MeshColliderShape&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const MeshColliderShape &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "只读输入 MeshColliderShape。空 Guid 配零 LocalID 表示清空，其他引用须为 32 位小写十六进制 Guid 配非零 LocalID。动态刚体或触发器使用有效几何时须设 Convex。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "空 Guid 配零 LocalID 表示清空，其他引用须为 32 位小写十六进制 Guid 配非零 LocalID。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "引用格式正确即返回 true。引用或 Convex 变化才保存并通知，几何准备与运动类型检查留到同步。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "引用格式不合法",
+          "effect": "返回 false 且不改原配置。同步时可能因读取、几何解码或非凸形状用于动态刚体或触发器失败。检查资源并改用凸包或静态、运动学实体。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程修改组件。变更通知由 Runtime 调度，不在回调中递归推进物理。",
+      "lifetime": "组件复制 Mesh 标识和 Convex，不持有传入结构或源文件。外部网格由资源提供方按标识解析。",
+      "usage": "引用格式正确即返回 true。引用或 Convex 变化才保存并通知，几何准备与运动类型检查留到同步。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetShape(IMeshColliderComponent& meshCollider, const MeshColliderShape& meshColliderShape) {\n    return meshCollider.SetShape(meshColliderShape);\n}"
+    }
+  }
+}

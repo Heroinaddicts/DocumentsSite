@@ -1,0 +1,42 @@
+{
+  "id": "runtime-b9efc06386c3d45d72cd",
+  "name": "Bounds",
+  "description": "单精度轴对齐包围盒，可由中心加减半尺寸求角点。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::Bounds",
+      "header": "Math/Bounds.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/Bounds.h",
+      "signatures": [
+        {
+          "line": 5,
+          "condition": "",
+          "declaration": "struct Bounds {\n    Vector3 Center;\n    Vector3 Extents;\n    constexpr Vector3 Min() const;\n    constexpr Vector3 Max() const;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Center",
+          "type": "Vector3",
+          "value": "",
+          "description": "包围盒两个对角点的中点。"
+        },
+        {
+          "name": "Extents",
+          "type": "Vector3",
+          "value": "",
+          "description": "沿三轴的非负半尺寸，完整边长需乘二。"
+        }
+      ],
+      "errors": [],
+      "threading": "独立数学值可在任意线程使用，不并发改写同一值。",
+      "lifetime": "由调用方按值保存，计算不依赖运行世界存活。",
+      "usage": "配合 IMeshComponent::GetLocalBounds 使用。读取渲染器最近为该组件填入的网格局部轴对齐包围盒。\n组件由节点拥有，返回值为独立副本，组件移除后不可继续调用。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/Bounds.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadLocalBounds(const IMeshComponent& mesh) {\n    return mesh.GetLocalBounds();\n}"
+    }
+  }
+}

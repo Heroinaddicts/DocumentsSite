@@ -1,0 +1,52 @@
+{
+  "id": "runtime-1e35c7aea5c8d0192941",
+  "name": "PrimitiveName",
+  "description": "取得内置几何体枚举对应的固定英文名称，适合显示默认网格名。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::PrimitiveName",
+      "header": "RuntimeBuiltinResources.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeBuiltinResources.h",
+      "signatures": [
+        {
+          "line": 11,
+          "condition": "",
+          "declaration": "inline const char* PrimitiveName(PrimitiveType type);",
+          "parameters": [
+            {
+              "name": "type",
+              "type": "PrimitiveType",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，要显示的 PrimitiveType 枚举。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "const char*",
+              "description": "返回与具体枚举一致的 Cube、Sphere、Capsule、Cylinder、Plane 或 Quad 字符串。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未定义的枚举值",
+          "effect": "返回 nullptr，调用方应检查后再读取。"
+        }
+      ],
+      "threading": "仅按枚举分支，可在任意线程查询。",
+      "lifetime": "返回静态字面量，不由调用者释放。",
+      "usage": "返回与具体枚举一致的 Cube、Sphere、Capsule、Cylinder、Plane 或 Quad 字符串。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeBuiltinResources.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UsePrimitiveName(PrimitiveType type) {\n    return GameSproutRuntime::PrimitiveName(type);\n}"
+    }
+  }
+}

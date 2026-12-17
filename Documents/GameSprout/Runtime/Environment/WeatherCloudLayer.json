@@ -1,0 +1,60 @@
+{
+  "id": "runtime-5addb0da6ce918b453d8",
+  "name": "WeatherCloudLayer",
+  "description": "单层云纹理的空间分布与运动。",
+  "order": 52,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::WeatherCloudLayer",
+      "header": "RuntimeWeatherApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeWeatherApi.h",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "struct WeatherCloudLayer {\n    float Coverage = .22f;\n    float Density = .75f;\n    float Scale = 2;\n    float WindDirectionDegrees = 0;\n    float WindSpeed = .018f;\n    bool operator==(const WeatherCloudLayer&) const = default;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Coverage",
+          "type": "float",
+          "value": ".22f",
+          "description": "天空中云的覆盖比例，范围 0 到 1。"
+        },
+        {
+          "name": "Density",
+          "type": "float",
+          "value": ".75f",
+          "description": "被云覆盖区域的不透明度，范围 0 到 1。"
+        },
+        {
+          "name": "Scale",
+          "type": "float",
+          "value": "2",
+          "description": "云图案的相对频率，范围 0.125 到 64。"
+        },
+        {
+          "name": "WindDirectionDegrees",
+          "type": "float",
+          "value": "0",
+          "description": "世界 XZ 风向角，0 度朝 +X，90 度朝 +Z。"
+        },
+        {
+          "name": "WindSpeed",
+          "type": "float",
+          "value": ".018f",
+          "description": "纹理坐标每秒移动的周期数，范围 0 到 2。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 WeatherCloudLayer::operator== 使用。判断两份云层配置的覆盖率、密度、纹理频率、风向与风速是否一致。\n仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeWeatherApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(const WeatherCloudLayer& weatherCloudLayer, const WeatherCloudLayer& weatherCloudLayer1) {\n    return weatherCloudLayer == weatherCloudLayer1;\n}"
+    }
+  }
+}

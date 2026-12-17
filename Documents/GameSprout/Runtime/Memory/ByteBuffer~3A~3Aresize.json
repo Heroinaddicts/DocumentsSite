@@ -1,0 +1,53 @@
+{
+  "id": "runtime-eaee7d878e30a69804cc",
+  "name": "ByteBuffer::resize",
+  "description": "调整有效字节数，增长时将新暴露的字节全部置零。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ByteBuffer::resize",
+      "header": "Memory/ByteBuffer.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Memory/ByteBuffer.h",
+      "signatures": [
+        {
+          "line": 91,
+          "condition": "",
+          "declaration": "void resize(size_type count);",
+          "parameters": [
+            {
+              "name": "count",
+              "type": "size_type",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "count 输入目标有效总字节数，范围为 0 到 max_size()。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "count 输入目标有效总字节数，范围为 0 到 max_size()。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。保留原有公共前缀，缩短不降容量，超容量时按所需大小与饱和倍增容量的较大值扩容。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "无内置锁。可在任意线程独占修改，需同步其他对同一缓冲区及借出存储的访问。",
+      "lifetime": "重分配后旧借用全部失效。原地调整只保留公共前缀的有效访问，长度改变后要重取尾后迭代器。",
+      "usage": "先预留足够容量，再设置有效长度。写入前检查下标处于有效前缀内。\n超过 max_size() 抛 std::length_error，数组分配失败会传播 std::bad_alloc。失败时原长度和内容不变。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Memory/ByteBuffer.h\"\n\nusing namespace GameSproutRuntime;\n\nByteBuffer Message() {\n    ByteBuffer data;\n    if (data.capacity() < 16) data.reserve(16);\n    data.resize(4);\n    for (auto& b : data) b = 0;\n    data[0] = 1;\n    data.push_back(0xff);\n    return data;\n}"
+    }
+  }
+}

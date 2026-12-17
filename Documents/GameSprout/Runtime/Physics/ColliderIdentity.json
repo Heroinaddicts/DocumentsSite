@@ -1,0 +1,48 @@
+{
+  "id": "runtime-6e225096a6afa5e5e825",
+  "name": "ColliderIdentity",
+  "description": "按运行场景、对象和组件区分同一对象上的多个碰撞体。",
+  "order": 93,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::ColliderIdentity",
+      "header": "RuntimePhysicsData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
+      "signatures": [
+        {
+          "line": 69,
+          "condition": "",
+          "declaration": "struct ColliderIdentity {\n    std::uint64_t SceneID=0;\n    std::uint64_t ObjectID=0;\n    std::uint64_t ComponentID=0;\n    bool operator==(const ColliderIdentity&) const = default;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "SceneID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "碰撞体所在的运行场景身份。"
+        },
+        {
+          "name": "ObjectID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "拥有该碰撞组件的运行时对象身份。"
+        },
+        {
+          "name": "ComponentID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "对象内部的碰撞组件实例标识。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 ColliderIdentity::operator== 使用。比较两个碰撞器身份，区分同一对象上的多个形状及不同场景中的实例。\n仅借用右侧身份到本次比较结束，结果布尔值可独立保存。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsData.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(const ColliderIdentity& colliderIdentity, const ColliderIdentity& colliderIdentity1) {\n    return colliderIdentity == colliderIdentity1;\n}"
+    }
+  }
+}

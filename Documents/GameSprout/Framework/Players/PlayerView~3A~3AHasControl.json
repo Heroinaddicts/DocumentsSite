@@ -1,0 +1,47 @@
+{
+  "id": "fw-931879759d776ce3",
+  "name": "PlayerView::HasControl",
+  "description": "检查玩家当前的控制关系。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::PlayerView::HasControl",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 389,
+          "condition": "",
+          "declaration": "bool HasControl(PlayerHandle player) const;",
+          "parameters": [
+            {
+              "name": "player",
+              "type": "PlayerHandle",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前世界已入席的 PlayerHandle，席位与入席代次必须同时匹配。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "控制关系有效时为 true，不代表任意本地对象都能提交输入。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在当前脚本获派的 Runtime 回调内调用。",
+      "lifetime": "每次进入回调重新取 Players()。只跨帧保存值，并在换世界或重连时重新核对身份。",
+      "usage": "可查询其他玩家。服务器要求真实对象仍在本场景，复制目标需与代次吻合。未复制的模拟体在客户端绑定模型前也可能为真。",
+      "example": "auto players = Players();\nconst auto me = players.Local();\nif (!me || !players.HasControl(me)) return;"
+    }
+  }
+}

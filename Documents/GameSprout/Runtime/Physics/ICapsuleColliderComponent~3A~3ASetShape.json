@@ -1,0 +1,58 @@
+{
+  "id": "runtime-4ba0e6c2ba5ff8796c2a",
+  "name": "ICapsuleColliderComponent::SetShape",
+  "description": "一起设置胶囊半径、完整高度和局部纵轴，避免逐项改动产生非法中间尺寸。",
+  "order": 76,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ICapsuleColliderComponent::SetShape",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 148,
+          "condition": "",
+          "declaration": "virtual bool SetShape(const CapsuleColliderShape&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const CapsuleColliderShape &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "只读输入 CapsuleColliderShape。Radius 为正、Height 至少为两倍半径，两者为有限局部米值。Axis 只能取 X、Y、Z。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "Radius 为正、Height 至少为两倍半径，两者为有限局部米值。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "通过检查返回 true，有变化才保存并通知。同步按横向最大绝对倍率缩放半径，总高不低于缩放后的直径。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "非有限尺寸、非正半径、总高不足或轴非法",
+          "effect": "返回 false，原形状不变。总高等于直径是合法边界。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程修改组件。变更通知由 Runtime 调度，不在回调中递归推进物理。",
+      "lifetime": "组件保存配置值，不保留实参地址。组件由 Runtime 持有，移除后须重新查找。",
+      "usage": "通过检查返回 true，有变化才保存并通知。同步按横向最大绝对倍率缩放半径，总高不低于缩放后的直径。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetShape(\n        ICapsuleColliderComponent& capsuleCollider,\n        const CapsuleColliderShape& capsuleColliderShape) {\n    return capsuleCollider.SetShape(capsuleColliderShape);\n}"
+    }
+  }
+}

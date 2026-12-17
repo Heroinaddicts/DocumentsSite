@@ -1,0 +1,35 @@
+{
+  "id": "runtime-260c199c3ff45f8674d6",
+  "name": "ByteBuffer::clear",
+  "description": "丢弃全部有效字节，同时保留已分配数组以备复用。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ByteBuffer::clear",
+      "header": "Memory/ByteBuffer.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Memory/ByteBuffer.h",
+      "signatures": [
+        {
+          "line": 75,
+          "condition": "",
+          "declaration": "void clear() noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。size() 变为 0，容量和底层指针不变，begin() 等于 end()。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "无内置锁。可在任意线程独占修改，需同步其他对同一缓冲区及借出存储的访问。",
+      "lifetime": "缓冲区继续拥有原存储，但原字节不再属于可访问范围。重新增长后再取新范围。",
+      "usage": "无返回值。size() 变为 0，容量和底层指针不变，begin() 等于 end()。\nnoexcept，重复清空有效。不会擦除旧内容，不能当作敏感数据清零操作。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Memory/ByteBuffer.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseClear(ByteBuffer& bytes) {\n    bytes.clear();\n}"
+    }
+  }
+}

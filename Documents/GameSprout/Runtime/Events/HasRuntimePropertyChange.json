@@ -1,0 +1,58 @@
+{
+  "id": "runtime-8a38ef8bb7333be3842d",
+  "name": "HasRuntimePropertyChange",
+  "description": "判断合并后的属性通知是否涉及指定类别，可用于过滤姿态或脚本字段变化。",
+  "order": 40,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::HasRuntimePropertyChange",
+      "header": "RuntimePropertyObserver.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePropertyObserver.h",
+      "signatures": [
+        {
+          "line": 17,
+          "condition": "",
+          "declaration": "inline constexpr bool HasRuntimePropertyChange(RuntimePropertyChange changes, RuntimePropertyChange flag);",
+          "parameters": [
+            {
+              "name": "changes",
+              "type": "RuntimePropertyChange",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，通知携带的 RuntimePropertyChange 位集。",
+              "constraints": []
+            },
+            {
+              "name": "flag",
+              "type": "RuntimePropertyChange",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，待检查的一位或多位变化类别。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "按位交集非空即为 true，多位掩码按任意命中判断。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值计算，无宿主线程要求。共享输入在计算期间须保持不变。",
+      "lifetime": "仅读取传入值，不保存引用，结果由调用方持有。",
+      "usage": "按位交集非空即为 true，多位掩码按任意命中判断。\nNone 与任意值都不相交。不会验证未定义位。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePropertyObserver.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseHasRuntimePropertyChange(RuntimePropertyChange changes, RuntimePropertyChange flag) {\n    return GameSproutRuntime::HasRuntimePropertyChange(changes, flag);\n}"
+    }
+  }
+}

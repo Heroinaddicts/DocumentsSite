@@ -1,0 +1,63 @@
+{
+  "id": "runtime-ad48f64b35ac81f6dd96",
+  "name": "IGameSproutRuntime::UnregisterObjectPropertyObserver",
+  "description": "取消指定观察者对一个对象的属性订阅，其他对象上的订阅保留。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::UnregisterObjectPropertyObserver",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 634,
+          "condition": "",
+          "declaration": "virtual void UnregisterObjectPropertyObserver(std::uint64_t,IRuntimePropertyObserver*);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入被观察对象的 Runtime 实例 ID。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "IRuntimePropertyObserver *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "输入与注册时相同的观察者指针。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值，最后一名观察者移除后丢弃该对象的待通知状态与字段快照。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未找到对象订阅或指定观察者",
+          "effect": "不影响其他登记。"
+        }
+      ],
+      "threading": "宿主线程调用，允许在通知回调中取消。",
+      "lifetime": "观察者由外部持有，释放前应逐个对象取消其登记。",
+      "usage": "无返回值，最后一名观察者移除后丢弃该对象的待通知状态与字段快照。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nvoid UseUnregisterObjectPropertyObserver(\n        IGameSproutRuntime& runtime,\n        std::uint64_t id,\n        IRuntimePropertyObserver* runtimePropertyObserver) {\n    runtime.UnregisterObjectPropertyObserver(id, runtimePropertyObserver);\n}"
+    }
+  }
+}

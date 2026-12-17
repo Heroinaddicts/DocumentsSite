@@ -1,0 +1,48 @@
+{
+  "id": "runtime-82318c0c7f32bda30be1",
+  "name": "CanvasScreenMatchMode",
+  "description": "屏幕宽高比与参考分辨率不一致时的布局策略。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::CanvasScreenMatchMode",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 370,
+          "condition": "",
+          "declaration": "enum class CanvasScreenMatchMode {\n    MatchWidthOrHeight,\n    Expand,\n    Shrink\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "MatchWidthOrHeight",
+          "type": "",
+          "value": "0",
+          "description": "在宽度与高度缩放比例之间按权重匹配。"
+        },
+        {
+          "name": "Expand",
+          "type": "",
+          "value": "1",
+          "description": "扩展逻辑布局空间以容纳参考尺寸。"
+        },
+        {
+          "name": "Shrink",
+          "type": "",
+          "value": "2",
+          "description": "收缩逻辑布局空间以适配显示范围。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Expand 枚举值的精确相等。扩展逻辑布局空间以容纳参考尺寸。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsExpand(CanvasScreenMatchMode value) {\n    return value == CanvasScreenMatchMode::Expand;\n}"
+    }
+  }
+}

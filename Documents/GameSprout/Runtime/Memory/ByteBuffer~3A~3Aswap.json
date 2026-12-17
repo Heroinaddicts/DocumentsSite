@@ -1,0 +1,47 @@
+{
+  "id": "runtime-c809cf23b7c6af5f66b4",
+  "name": "ByteBuffer::swap",
+  "description": "与另一缓冲区常数时间交换整个存储状态，包括预留但未使用的容量。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ByteBuffer::swap",
+      "header": "Memory/ByteBuffer.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Memory/ByteBuffer.h",
+      "signatures": [
+        {
+          "line": 76,
+          "condition": "",
+          "declaration": "void swap(ByteBuffer& other) noexcept;",
+          "parameters": [
+            {
+              "name": "other",
+              "type": "ByteBuffer &",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "other 输入输出，参与交换的另一可写 ByteBuffer，允许与自身相同。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。指针、大小和容量两两互换，不逐字节复制或释放数组。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "任意线程可操作，调用期间须独占两个缓冲区，并同步对借出指针的访问。",
+      "lifetime": "已有数据指针仍指向原数组，数组改由另一对象持有。后续访问和释放以交换后的属主为准。",
+      "usage": "无返回值。指针、大小和容量两两互换，不逐字节复制或释放数组。\nnoexcept，不分配内存。自交换保持状态不变。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Memory/ByteBuffer.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseSwap(ByteBuffer& bytes, ByteBuffer& other) {\n    bytes.swap(other);\n}"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "fw-9743cbc43e118ba9",
+  "name": "KinematicMotionState::Position",
+  "description": "计算该采样时刻的世界坐标。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::KinematicMotionState::Position",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 30,
+          "condition": "",
+          "declaration": "[[nodiscard]] GameSproutRuntime::WorldPoint Position() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "GameSproutRuntime::WorldPoint",
+              "description": "按 Elapsed / Steps 线性插值，完成或零步时直接返回终点。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由 Runtime 在所属线程执行，运动学刚体在 FixedUpdate 中推进。",
+      "lifetime": "独立的值副本，不持有刚体或脚本。",
+      "usage": "只计算当前段的值，不读回物理世界，也不改变进度。",
+      "example": "const auto value = State.Read().Position();"
+    }
+  }
+}

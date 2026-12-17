@@ -1,0 +1,366 @@
+{
+  "id": "runtime-dc025853bb8a86f1fda0",
+  "name": "HumanBone",
+  "description": "人形重定向使用的解剖骨位，与模型节点名解耦。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::HumanBone",
+      "header": "RuntimeHumanData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeHumanData.h",
+      "signatures": [
+        {
+          "line": 8,
+          "condition": "",
+          "declaration": "enum class HumanBone : std::uint8_t {\n    Hips,\n    LeftUpperLeg,\n    RightUpperLeg,\n    LeftLowerLeg,\n    RightLowerLeg,\n    LeftFoot,\n    RightFoot,\n    Spine,\n    Chest,\n    Neck,\n    Head,\n    LeftShoulder,\n    RightShoulder,\n    LeftUpperArm,\n    RightUpperArm,\n    LeftLowerArm,\n    RightLowerArm,\n    LeftHand,\n    RightHand,\n    LeftToes,\n    RightToes,\n    LeftEye,\n    RightEye,\n    Jaw,\n    LeftThumbProximal,\n    LeftThumbIntermediate,\n    LeftThumbDistal,\n    LeftIndexProximal,\n    LeftIndexIntermediate,\n    LeftIndexDistal,\n    LeftMiddleProximal,\n    LeftMiddleIntermediate,\n    LeftMiddleDistal,\n    LeftRingProximal,\n    LeftRingIntermediate,\n    LeftRingDistal,\n    LeftLittleProximal,\n    LeftLittleIntermediate,\n    LeftLittleDistal,\n    RightThumbProximal,\n    RightThumbIntermediate,\n    RightThumbDistal,\n    RightIndexProximal,\n    RightIndexIntermediate,\n    RightIndexDistal,\n    RightMiddleProximal,\n    RightMiddleIntermediate,\n    RightMiddleDistal,\n    RightRingProximal,\n    RightRingIntermediate,\n    RightRingDistal,\n    RightLittleProximal,\n    RightLittleIntermediate,\n    RightLittleDistal,\n    UpperChest,\n    Count\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Hips",
+          "type": "",
+          "value": "0",
+          "description": "骨盆，与人体尺度测量的起点对应。"
+        },
+        {
+          "name": "LeftUpperLeg",
+          "type": "",
+          "value": "1",
+          "description": "左大腿骨。"
+        },
+        {
+          "name": "RightUpperLeg",
+          "type": "",
+          "value": "2",
+          "description": "右大腿骨。"
+        },
+        {
+          "name": "LeftLowerLeg",
+          "type": "",
+          "value": "3",
+          "description": "左小腿骨。"
+        },
+        {
+          "name": "RightLowerLeg",
+          "type": "",
+          "value": "4",
+          "description": "右小腿骨。"
+        },
+        {
+          "name": "LeftFoot",
+          "type": "",
+          "value": "5",
+          "description": "左脚骨。"
+        },
+        {
+          "name": "RightFoot",
+          "type": "",
+          "value": "6",
+          "description": "右脚骨。"
+        },
+        {
+          "name": "Spine",
+          "type": "",
+          "value": "7",
+          "description": "腰部脊柱段。"
+        },
+        {
+          "name": "Chest",
+          "type": "",
+          "value": "8",
+          "description": "胸部脊柱段。"
+        },
+        {
+          "name": "Neck",
+          "type": "",
+          "value": "9",
+          "description": "颈部骨。"
+        },
+        {
+          "name": "Head",
+          "type": "",
+          "value": "10",
+          "description": "头部骨。"
+        },
+        {
+          "name": "LeftShoulder",
+          "type": "",
+          "value": "11",
+          "description": "左肩带骨。"
+        },
+        {
+          "name": "RightShoulder",
+          "type": "",
+          "value": "12",
+          "description": "右肩带骨。"
+        },
+        {
+          "name": "LeftUpperArm",
+          "type": "",
+          "value": "13",
+          "description": "左上臂骨。"
+        },
+        {
+          "name": "RightUpperArm",
+          "type": "",
+          "value": "14",
+          "description": "右上臂骨。"
+        },
+        {
+          "name": "LeftLowerArm",
+          "type": "",
+          "value": "15",
+          "description": "左前臂骨。"
+        },
+        {
+          "name": "RightLowerArm",
+          "type": "",
+          "value": "16",
+          "description": "右前臂骨。"
+        },
+        {
+          "name": "LeftHand",
+          "type": "",
+          "value": "17",
+          "description": "左手掌骨。"
+        },
+        {
+          "name": "RightHand",
+          "type": "",
+          "value": "18",
+          "description": "右手掌骨。"
+        },
+        {
+          "name": "LeftToes",
+          "type": "",
+          "value": "19",
+          "description": "左脚趾骨。"
+        },
+        {
+          "name": "RightToes",
+          "type": "",
+          "value": "20",
+          "description": "右脚趾骨。"
+        },
+        {
+          "name": "LeftEye",
+          "type": "",
+          "value": "21",
+          "description": "左眼球骨。"
+        },
+        {
+          "name": "RightEye",
+          "type": "",
+          "value": "22",
+          "description": "右眼球骨。"
+        },
+        {
+          "name": "Jaw",
+          "type": "",
+          "value": "23",
+          "description": "下颌骨。"
+        },
+        {
+          "name": "LeftThumbProximal",
+          "type": "",
+          "value": "24",
+          "description": "左手拇指近掌的第一段骨映射。"
+        },
+        {
+          "name": "LeftThumbIntermediate",
+          "type": "",
+          "value": "25",
+          "description": "左手拇指中间段骨映射。"
+        },
+        {
+          "name": "LeftThumbDistal",
+          "type": "",
+          "value": "26",
+          "description": "左手拇指靠指尖的末段骨映射。"
+        },
+        {
+          "name": "LeftIndexProximal",
+          "type": "",
+          "value": "27",
+          "description": "左手食指近掌的第一段骨映射。"
+        },
+        {
+          "name": "LeftIndexIntermediate",
+          "type": "",
+          "value": "28",
+          "description": "左手食指中间段骨映射。"
+        },
+        {
+          "name": "LeftIndexDistal",
+          "type": "",
+          "value": "29",
+          "description": "左手食指靠指尖的末段骨映射。"
+        },
+        {
+          "name": "LeftMiddleProximal",
+          "type": "",
+          "value": "30",
+          "description": "左手中指近掌的第一段骨映射。"
+        },
+        {
+          "name": "LeftMiddleIntermediate",
+          "type": "",
+          "value": "31",
+          "description": "左手中指中间段骨映射。"
+        },
+        {
+          "name": "LeftMiddleDistal",
+          "type": "",
+          "value": "32",
+          "description": "左手中指靠指尖的末段骨映射。"
+        },
+        {
+          "name": "LeftRingProximal",
+          "type": "",
+          "value": "33",
+          "description": "左手无名指近掌的第一段骨映射。"
+        },
+        {
+          "name": "LeftRingIntermediate",
+          "type": "",
+          "value": "34",
+          "description": "左手无名指中间段骨映射。"
+        },
+        {
+          "name": "LeftRingDistal",
+          "type": "",
+          "value": "35",
+          "description": "左手无名指靠指尖的末段骨映射。"
+        },
+        {
+          "name": "LeftLittleProximal",
+          "type": "",
+          "value": "36",
+          "description": "左手小指近掌的第一段骨映射。"
+        },
+        {
+          "name": "LeftLittleIntermediate",
+          "type": "",
+          "value": "37",
+          "description": "左手小指中间段骨映射。"
+        },
+        {
+          "name": "LeftLittleDistal",
+          "type": "",
+          "value": "38",
+          "description": "左手小指靠指尖的末段骨映射。"
+        },
+        {
+          "name": "RightThumbProximal",
+          "type": "",
+          "value": "39",
+          "description": "右手拇指近掌的第一段骨映射。"
+        },
+        {
+          "name": "RightThumbIntermediate",
+          "type": "",
+          "value": "40",
+          "description": "右手拇指中间段骨映射。"
+        },
+        {
+          "name": "RightThumbDistal",
+          "type": "",
+          "value": "41",
+          "description": "右手拇指靠指尖的末段骨映射。"
+        },
+        {
+          "name": "RightIndexProximal",
+          "type": "",
+          "value": "42",
+          "description": "右手食指近掌的第一段骨映射。"
+        },
+        {
+          "name": "RightIndexIntermediate",
+          "type": "",
+          "value": "43",
+          "description": "右手食指中间段骨映射。"
+        },
+        {
+          "name": "RightIndexDistal",
+          "type": "",
+          "value": "44",
+          "description": "右手食指靠指尖的末段骨映射。"
+        },
+        {
+          "name": "RightMiddleProximal",
+          "type": "",
+          "value": "45",
+          "description": "右手中指近掌的第一段骨映射。"
+        },
+        {
+          "name": "RightMiddleIntermediate",
+          "type": "",
+          "value": "46",
+          "description": "右手中指中间段骨映射。"
+        },
+        {
+          "name": "RightMiddleDistal",
+          "type": "",
+          "value": "47",
+          "description": "右手中指靠指尖的末段骨映射。"
+        },
+        {
+          "name": "RightRingProximal",
+          "type": "",
+          "value": "48",
+          "description": "右手无名指近掌的第一段骨映射。"
+        },
+        {
+          "name": "RightRingIntermediate",
+          "type": "",
+          "value": "49",
+          "description": "右手无名指中间段骨映射。"
+        },
+        {
+          "name": "RightRingDistal",
+          "type": "",
+          "value": "50",
+          "description": "右手无名指靠指尖的末段骨映射。"
+        },
+        {
+          "name": "RightLittleProximal",
+          "type": "",
+          "value": "51",
+          "description": "右手小指近掌的第一段骨映射。"
+        },
+        {
+          "name": "RightLittleIntermediate",
+          "type": "",
+          "value": "52",
+          "description": "右手小指中间段骨映射。"
+        },
+        {
+          "name": "RightLittleDistal",
+          "type": "",
+          "value": "53",
+          "description": "右手小指靠指尖的末段骨映射。"
+        },
+        {
+          "name": "UpperChest",
+          "type": "",
+          "value": "54",
+          "description": "胸部与颈部之间的上胸骨。"
+        },
+        {
+          "name": "Count",
+          "type": "",
+          "value": "55",
+          "description": "人形骨位总数，不能映射到实际骨骼。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 LeftUpperLeg 枚举值的精确相等。左大腿骨。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeHumanData.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsLeftUpperLeg(HumanBone value) {\n    return value == HumanBone::LeftUpperLeg;\n}"
+    }
+  }
+}

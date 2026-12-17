@@ -1,0 +1,48 @@
+{
+  "id": "runtime-eff11d0bc46c7ce5edd2",
+  "name": "FixedStepEvent",
+  "description": "一次固定步的通知值。AdvanceFrame 中每个实际执行的固定步和显式 FixedUpdate 共用同一套前后通知。零步帧或被拒绝的推进请求不会产生通知。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::FixedStepEvent",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 571,
+          "condition": "",
+          "declaration": "struct FixedStepEvent {\n    std::uint64_t Step = 0;\n    float DeltaSeconds = 0;\n    bool Success = false;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Step",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "本 Runtime 的固定步序号，从 1 开始，每步递增。前后通知共用一个序号，失败步也占号，结束并重启执行会话不会归零。"
+        },
+        {
+          "name": "DeltaSeconds",
+          "type": "float",
+          "value": "0",
+          "description": "宿主为本次固定步传入的时长，单位秒，有限且大于 0。同一帧内每一步都使用该步长。"
+        },
+        {
+          "name": "Success",
+          "type": "bool",
+          "value": "false",
+          "description": "只在 OnAfterFixedStep 中表示结果。物理推进成功且此前未记录本步错误时为 true。跳过物理或本步失败时为 false。前置通知中固定为 false，后置通知中的异常不改变已发布的结果。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "在已启动会话的宿主安全点订阅。示例显式推进一个固定步，只记录 Success 为真的完成事件，退出作用域前解除订阅。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nstruct Steps : IFixedStepListener {\n    std::uint64_t started = 0, completed = 0;\n    void OnBeforeFixedStep(const FixedStepEvent& e) override { started = e.Step; }\n    void OnAfterFixedStep(const FixedStepEvent& e) override {\n        if (e.Success) completed = e.Step;\n    }\n};\nvoid InspectOneStep(IGameSproutRuntime& runtime) {\n    auto* events = dynamic_cast<IFixedStepRuntime*>(&runtime);\n    Steps steps;\n    if (!events || !events->RegisterFixedStepListener(&steps)) return;\n    runtime.FixedUpdate(1.0f / 60.0f);\n    events->UnregisterFixedStepListener(&steps);\n}"
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "runtime-b0770e23c5344c4e65e7",
+  "name": "Color::Color",
+  "description": "构造不透明的线性白色，可作为颜色相乘时的初始值。\n按线性 RGB 和不透明度构造颜色，保留高动态范围通道。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::Color::Color",
+      "header": "Math/Color.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/Color.h",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "constexpr Color() = default;",
+          "parameters": [],
+          "returns": []
+        },
+        {
+          "line": 11,
+          "condition": "",
+          "declaration": "constexpr Color(float r, float g, float b, float a = 1.0f);",
+          "parameters": [
+            {
+              "name": "r",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "r 输入线性红色强度，HDR 时可超过 1。",
+              "constraints": []
+            },
+            {
+              "name": "g",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "g 输入线性绿色强度，HDR 时可超过 1。",
+              "constraints": []
+            },
+            {
+              "name": "b",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "b 输入线性蓝色强度，HDR 时可超过 1。",
+              "constraints": []
+            },
+            {
+              "name": "a",
+              "type": "float",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "1.0f",
+              "nullable": null,
+              "unit": "",
+              "description": "a 输入不透明度，通常取 [0,1]，默认 1 表示完全不透明。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可在任意线程构造独立对象，构造完成后再向其他线程发布。",
+      "lifetime": "分量存储在新对象内，构造完成后无需保留输入。",
+      "usage": "重载 1　新颜色的 R、G、B、A 均为 1.0f。\n重载 2　将四个单精度值直接写到对应通道，不预乘 Alpha。\n重载 1　固定常量初始化，无颜色空间转换或失败分支。\n重载 2　不执行 sRGB 解码、范围裁剪或有限性检查。调用方应先转换颜色空间并校验输入。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/Color.h\"\n\nusing namespace GameSproutRuntime;\n\nconstexpr Color sample{0.25f, 0.5f, 0.75f, 1.0f};"
+    }
+  }
+}

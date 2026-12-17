@@ -1,0 +1,35 @@
+{
+  "id": "runtime-1fc1bc69dbf9c31aaf4d",
+  "name": "IGameSproutRuntime::GetInputState",
+  "description": "查询宿主已提交的焦点、键鼠、触控、设备和文本输入状态。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::GetInputState",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 698,
+          "condition": "",
+          "declaration": "virtual const RuntimeInputState& GetInputState() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const RuntimeInputState&",
+              "description": "返回只读引用，不消耗事件。一次宿主帧中的多个固定步可能看到相同的输入边沿。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "宿主线程调用，脚本可在固定或变量更新中读取。",
+      "lifetime": "由 Runtime 持有，仅在下一次输入或宿主帧操作前稳定。需要历史值时复制。",
+      "usage": "初始化时建立一次映射。在宿主提交本帧输入后求值一次，复用结果直到下一帧，避免多次消费同一个按下边沿。\n无单独失败信号，读取设备数据前应检查焦点、连接和样本有效性。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputActions.h\"\n\nusing namespace GameSproutRuntime;\n\nbool BindJump(InputActionMap& actions) {\n    return actions.AddAction(\"Jump\", InputActionType::Button) &&\n           actions.Bind(\"Jump\", InputActionControl::Key(InputKey::Space));\n}\nbool EvaluateJump(InputActionMap& actions, IGameSproutRuntime& runtime) {\n    actions.Evaluate(runtime.GetInputState());\n    const InputActionState* jump = actions.GetAction(\"Jump\");\n    return jump && jump->Button.Pressed;\n}"
+    }
+  }
+}

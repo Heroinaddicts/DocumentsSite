@@ -1,0 +1,86 @@
+{
+  "id": "runtime-088a775b951979b8576d",
+  "name": "IRigidbodyComponent::Teleport",
+  "description": "请求在下次同步直接设置世界位姿，适合重生、复位或移动全冻结的刚体。",
+  "order": 46,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRigidbodyComponent::Teleport",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 95,
+          "condition": "",
+          "declaration": "virtual bool Teleport(WorldPoint position,Quaternion rotation,bool clearVelocity=true) = 0;",
+          "parameters": [
+            {
+              "name": "position",
+              "type": "WorldPoint",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "m",
+              "description": "输入双精度世界位置 position，单位米，三个坐标都须有限，即使对象有父级也使用世界坐标。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入双精度世界位置 position，单位米，三个坐标都须有限，即使对象有父级也使用世界坐标。"
+                }
+              ]
+            },
+            {
+              "name": "rotation",
+              "type": "Quaternion",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入世界旋转 rotation，四元数分量按 XYZW 排列，须全部有限且不全为零，提交时归一化。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入世界旋转 rotation，四元数分量按 XYZW 排列，须全部有限且不全为零，提交时归一化。"
+                }
+              ]
+            },
+            {
+              "name": "clearVelocity",
+              "type": "bool",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "true",
+              "nullable": null,
+              "unit": "",
+              "description": "输入 clearVelocity，默认 true，应用传送后把后端线速度和角速度置零。false 保留速度。该选项不清除待提交的力和冲量。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "合法返回 true。保存传送、取消先前运动学目标并立即撤掉插值显示覆盖。处理该刚体的下一次同步即可应用传送，逻辑变换需等状态发布。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "位置非有限或旋转不可归一化",
+          "effect": "返回 false，不覆盖原请求。提交不检查启用、运动类型或全冻结，未同步的刚体不会立即跳转。后端应用失败由同步报告。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程提交，可在脚本固定更新中调用。由后续物理同步处理。",
+      "lifetime": "组件复制目标和清速选项。后一次传送会覆盖前一次，会话重置取消待处理请求。与 MoveKinematic 共享目标字段，应分步提交。",
+      "usage": "第三个参数决定是否同时清除速度。瞬移后查询要等状态同步。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool ResetPose(IRigidbodyComponent& body, WorldPoint checkpoint) {\n    return body.Teleport(checkpoint, Quaternion{}, true);\n}"
+    }
+  }
+}

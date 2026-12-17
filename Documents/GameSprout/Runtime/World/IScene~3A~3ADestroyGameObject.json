@@ -1,0 +1,53 @@
+{
+  "id": "runtime-8729dae8b5f1f476d3bf",
+  "name": "IScene::DestroyGameObject",
+  "description": "请求销毁指定对象和整棵子树。",
+  "order": 60,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IScene::DestroyGameObject",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 283,
+          "condition": "",
+          "declaration": "virtual bool DestroyGameObject(IGameObject* gameObject) = 0;",
+          "parameters": [
+            {
+              "name": "gameObject",
+              "type": "IGameObject *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "本场景内的普通存活节点，不能传其他场景的对象。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "本场景内的普通存活节点，不能传其他场景的对象。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示请求被接受，执行区间内可能延迟提交。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "成功后停止借用该对象、后代及它们的组件。",
+      "usage": "true 表示请求被接受，执行区间内可能延迟提交。\n不能用此函数销毁场景根，销毁整个场景需经 Runtime。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseDestroyGameObject(IScene& scene, IGameObject* gameObject) {\n    return scene.DestroyGameObject(gameObject);\n}"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "runtime-5046dc1b3e2fe9340215",
+  "name": "WorldBounds",
+  "description": "双精度世界空间轴对齐包围盒。",
+  "order": 87,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::WorldBounds",
+      "header": "Math/WorldMath.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/WorldMath.h",
+      "signatures": [
+        {
+          "line": 45,
+          "condition": "",
+          "declaration": "struct WorldBounds {\n    WorldPoint Center;\n    Vector3d Extents;\n    constexpr WorldPoint Min() const;\n    constexpr WorldPoint Max() const;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Center",
+          "type": "WorldPoint",
+          "value": "",
+          "description": "世界空间中心点，单位米。"
+        },
+        {
+          "name": "Extents",
+          "type": "Vector3d",
+          "value": "",
+          "description": "从中心到各轴边界的非负半尺寸。"
+        }
+      ],
+      "errors": [],
+      "threading": "独立数学值可在任意线程使用，不并发改写同一值。",
+      "lifetime": "由调用方按值保存，计算不依赖运行世界存活。",
+      "usage": "配合 IRuntimeRenderer::GetWorldBounds 使用。计算对象保守世界轴对齐包围盒，可用于聚焦不可见或非活动对象。\n场景仅在查询期间借用，结果是独立值，后续变换或姿态变化需重新查询。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/WorldMath.h\"\n#include \"RuntimeRenderApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool ReadWorldBounds(\n        IRuntimeRenderer& renderer,\n        IScene* scene,\n        std::uint64_t objectID,\n        WorldBounds& bounds) {\n    return renderer.GetWorldBounds(scene, objectID, bounds);\n}"
+    }
+  }
+}

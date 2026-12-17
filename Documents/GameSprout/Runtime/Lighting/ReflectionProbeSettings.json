@@ -1,0 +1,90 @@
+{
+  "id": "runtime-1a1eeba4f85788b0d821",
+  "name": "ReflectionProbeSettings",
+  "description": "指定局部反射环境、捕获原点、投影盒与混合范围。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::ReflectionProbeSettings",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 68,
+          "condition": "",
+          "declaration": "struct ReflectionProbeSettings {\n    bool Enabled = true;\n    bool BoxProjection = true;\n    ResourceReference Environment;\n    WorldPoint CapturePosition;\n    WorldPoint Center;\n    Vector3 Size{10,10,10};\n    float BlendDistance = 1;\n    float Intensity = 1;\n    std::int32_t Priority = 0;\n    std::uint32_t CullingMask = ~0u;\n    bool operator==(const ReflectionProbeSettings& other) const;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Enabled",
+          "type": "bool",
+          "value": "true",
+          "description": "该探针是否参与局部反射计算。"
+        },
+        {
+          "name": "BoxProjection",
+          "type": "bool",
+          "value": "true",
+          "description": "启用盒投影以校正观察位置改变造成的视差。"
+        },
+        {
+          "name": "Environment",
+          "type": "ResourceReference",
+          "value": "",
+          "description": "按世界轴捕获并预处理的环境立方体资源。"
+        },
+        {
+          "name": "CapturePosition",
+          "type": "WorldPoint",
+          "value": "",
+          "description": "捕获该立方体时相机的双精度世界位置，单位米。"
+        },
+        {
+          "name": "Center",
+          "type": "WorldPoint",
+          "value": "",
+          "description": "影响范围的世界中心，可区别于捕获原点。"
+        },
+        {
+          "name": "Size",
+          "type": "Vector3",
+          "value": "{10,10,10}",
+          "description": "轴对齐影响盒的完整尺寸，单位米。"
+        },
+        {
+          "name": "BlendDistance",
+          "type": "float",
+          "value": "1",
+          "description": "从盒边界向内与天空混合的距离，不超过最短边一半。"
+        },
+        {
+          "name": "Intensity",
+          "type": "float",
+          "value": "1",
+          "description": "局部反射亮度倍率。"
+        },
+        {
+          "name": "Priority",
+          "type": "std::int32_t",
+          "value": "0",
+          "description": "多个局部探针重叠时的选择优先级。"
+        },
+        {
+          "name": "CullingMask",
+          "type": "std::uint32_t",
+          "value": "~0u",
+          "description": "探针设置对应的对象图层过滤位。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IsValidReflectionProbe 使用。检查局部反射探针的盒体和捕获点能否用于单精度相对坐标计算。\n仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsValidReflectionProbe(const ReflectionProbeSettings& probe) {\n    return GameSproutRuntime::IsValidReflectionProbe(probe);\n}"
+    }
+  }
+}

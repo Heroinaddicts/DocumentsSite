@@ -1,0 +1,35 @@
+{
+  "id": "runtime-733149ec2a37169d8f2b",
+  "name": "IAnimatorComponent::GetLookAt",
+  "description": "读取注视点和身体、头、眼、角度限制各项设置。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::GetLookAt",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 19,
+          "condition": "",
+          "declaration": "virtual AnimatorLookAt GetLookAt() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "AnimatorLookAt",
+              "description": "返回模型局部空间的注视目标配置，不是当前的实际视线方向。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "仅在所属 Runtime 宿主线程使用。禁止递归推进 Update 或从资源提供者回调重入。",
+      "lifetime": "返回值是独立副本，不随组件之后的修改而更新。",
+      "usage": "返回模型局部空间的注视目标配置，不是当前的实际视线方向。\n未设置或清除后返回默认配置，总权重为 0。缺眼部映射不会在此处报错。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadLookAt(const IAnimatorComponent& animator) {\n    return animator.GetLookAt();\n}"
+    }
+  }
+}

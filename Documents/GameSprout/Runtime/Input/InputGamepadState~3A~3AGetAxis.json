@@ -1,0 +1,52 @@
+{
+  "id": "runtime-4397721accdd21ea1f1d",
+  "name": "InputGamepadState::GetAxis",
+  "description": "从指定手柄快照读取单根标准轴，保留摇杆或扳机的实际幅度。",
+  "order": 83,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::InputGamepadState::GetAxis",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 126,
+          "condition": "",
+          "declaration": "float GetAxis(InputGamepadAxis axis) const;",
+          "parameters": [
+            {
+              "name": "axis",
+              "type": "InputGamepadAxis",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 InputGamepadAxis 轴枚举。左右摇杆 X 向右、Y 向上，扳机表示按压行程。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "float",
+              "description": "返回已存储的浮点值。Runtime 上报的摇杆每轴在 −1 到 1，扳机在 0 到 1，不额外施加死区。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "编号越界",
+          "effect": "返回 0，和轴位于中点或扳机未按下的数值相同。"
+        }
+      ],
+      "threading": "借用 Runtime 输入时在宿主线程读取。对自行复制的快照可做只读查询，不得与同一份数据的修改并发。",
+      "lifetime": "结果按值复制，可在源快照更新后保留，但只代表采样时的状态。",
+      "usage": "返回已存储的浮点值。Runtime 上报的摇杆每轴在 −1 到 1，扳机在 0 到 1，不额外施加死区。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadAxis(const InputGamepadState& inputGamepadState, InputGamepadAxis axis) {\n    return inputGamepadState.GetAxis(axis);\n}"
+    }
+  }
+}

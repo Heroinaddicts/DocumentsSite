@@ -1,0 +1,78 @@
+{
+  "id": "runtime-102e2fa9204baf9eddec",
+  "name": "FontGlyph",
+  "description": "单个 Unicode 字符的图集像素矩形和排版度量。定位字形时从基线起点加偏移，排下一个字符时按步进量移动。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::FontGlyph",
+      "header": "RuntimeResourceApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeResourceApi.h",
+      "signatures": [
+        {
+          "line": 122,
+          "condition": "",
+          "declaration": "struct FontGlyph {\n    std::uint32_t Codepoint = 0;\n    std::uint32_t X = 0;\n    std::uint32_t Y = 0;\n    std::uint32_t Width = 0;\n    std::uint32_t Height = 0;\n    float BearingX = 0;\n    float BearingY = 0;\n    float AdvanceX = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Codepoint",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "查找字形所用的 Unicode 码点，默认 0，与字体文件内部的字形序号分开存储。"
+        },
+        {
+          "name": "X",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "字形位图左边缘相对图集左边缘的像素坐标，默认 0，向右递增。"
+        },
+        {
+          "name": "Y",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "字形位图上边缘相对图集上边缘的像素坐标，默认 0，向下递增。"
+        },
+        {
+          "name": "Width",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "图集内字形位图的像素宽度，默认 0，不能用来代替 AdvanceX。"
+        },
+        {
+          "name": "Height",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "字形位图在图集内占用的高度，单位为像素，默认 0，排版行高另由字体度量决定。"
+        },
+        {
+          "name": "BearingX",
+          "type": "float",
+          "value": "0",
+          "description": "基线起点到字形位图左边缘的水平偏移，单位为像素，向右为正，允许为负。"
+        },
+        {
+          "name": "BearingY",
+          "type": "float",
+          "value": "0",
+          "description": "基线到字形位图上边缘的垂直偏移，单位为像素，向下为正，位于基线上方时为负。"
+        },
+        {
+          "name": "AdvanceX",
+          "type": "float",
+          "value": "0",
+          "description": "绘制后排版笔沿 X 轴前进的像素数，默认 0，空白字符也可能有步进量。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Codepoint。查找字形所用的 Unicode 码点，默认 0，与字体文件内部的字形序号分开存储。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeResourceApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadCodepoint(const FontGlyph& data) {\n    return data.Codepoint;\n}"
+    }
+  }
+}

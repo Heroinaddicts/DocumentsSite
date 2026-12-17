@@ -1,0 +1,42 @@
+{
+  "id": "fw-227e0efa1ec0e406",
+  "name": "KinematicSupport",
+  "description": "命中运动学支撑面时的刚体对象与接触点速度。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutFramework::KinematicSupport",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 166,
+          "condition": "",
+          "declaration": "struct KinematicSupport {\n    std::uint64_t Object = 0;\n    GameSproutRuntime::Vector3 Velocity{};\n    explicit operator bool() const noexcept;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Object",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "附着刚体所在对象的本地 ID，可能不同于被命中的子对象。"
+        },
+        {
+          "name": "Velocity",
+          "type": "GameSproutRuntime::Vector3",
+          "value": "{}",
+          "description": "世界空间接触点速度，包含旋转产生的分量。"
+        }
+      ],
+      "errors": [],
+      "threading": "由 Runtime 在所属线程执行，运动学刚体在 FixedUpdate 中推进。",
+      "lifetime": "独立的值副本，不持有刚体或脚本。",
+      "usage": "可用布尔转换检查有效性。是否属于可站立地面以及何时脱离由调用方决定。",
+      "example": "const auto support = ReadKinematicSupport(*runtime, hit);\nif (support) { auto platformVelocity = support.Velocity; }"
+    }
+  }
+}

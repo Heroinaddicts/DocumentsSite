@@ -1,0 +1,35 @@
+{
+  "id": "runtime-2d2cbadb6ddb5999616a",
+  "name": "IAnimatorComponent::StopClip",
+  "description": "关闭直接片段覆盖并回到作者姿势，保留控制器时钟和参数。",
+  "order": 49,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::StopClip",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 69,
+          "condition": "",
+          "declaration": "virtual void StopClip() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。移除临时姿势、清除根增量并让控制器保持暂停。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "宿主线程修改配置，避开求值及通知派发，以免使当前动画批次失效。",
+      "lifetime": "组件由 Runtime 持有。对象移除、组件销毁或世界切换后须重新查询。",
+      "usage": "无返回值。移除临时姿势、清除根增量并让控制器保持暂停。\n无活动直接片段时为空操作。需显式 Resume 或 Play 才恢复控制器采样。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseStopClip(IAnimatorComponent& animator) {\n    animator.StopClip();\n}"
+    }
+  }
+}

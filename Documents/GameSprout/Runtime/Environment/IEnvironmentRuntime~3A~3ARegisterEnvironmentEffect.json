@@ -1,0 +1,58 @@
+{
+  "id": "runtime-308937bb4e01eadb1262",
+  "name": "IEnvironmentRuntime::RegisterEnvironmentEffect",
+  "description": "注册可由场景效果实例引用的自定义天空叠加效果。",
+  "order": 35,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IEnvironmentRuntime::RegisterEnvironmentEffect",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 150,
+          "condition": "",
+          "declaration": "virtual bool RegisterEnvironmentEffect(const EnvironmentEffectDescriptor&)=0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const EnvironmentEffectDescriptor &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入唯一非空且不含 NUL 的类型，阶段仅 SkyOverlay，材质需非全零的 32 位十六进制 GUID 和非零 LocalID，参数定义合法且名字唯一。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入唯一非空且不含 NUL 的类型，阶段仅 SkyOverlay，材质需非全零的 32 位十六进制 GUID 和非零 LocalID，参数定义合法且名字唯一。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true 并使现有场景画面失效，后续环境解析可找到该类型。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "关闭中、类型重复、阶段非法、材质为空或格式错误、字段名重复或定义非法",
+          "effect": "返回 false，不替换原注册。"
+        }
+      ],
+      "threading": "由 Runtime 所属宿主线程调用，和场景时钟、注册表及事件派发串行。",
+      "lifetime": "Runtime 复制并保存描述，直至注销或 Runtime 销毁。资源字段只复制身份。",
+      "usage": "成功返回 true 并使现有场景画面失效，后续环境解析可找到该类型。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseRegisterEnvironmentEffect(\n        IEnvironmentRuntime& environment,\n        const EnvironmentEffectDescriptor& environmentEffectDescriptor) {\n    return environment.RegisterEnvironmentEffect(environmentEffectDescriptor);\n}"
+    }
+  }
+}

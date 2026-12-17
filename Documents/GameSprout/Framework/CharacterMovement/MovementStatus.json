@@ -1,0 +1,66 @@
+{
+  "id": "fw-441736273bf9a6e1",
+  "name": "MovementStatus",
+  "description": "描述角色移动指令或固定步的处理状态。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutFramework::MovementStatus",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 52,
+          "condition": "",
+          "declaration": "enum class MovementStatus { Invalid, Idle, Moving, Arrived, Blocked, Cancelled };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Invalid",
+          "type": "MovementStatus",
+          "value": "",
+          "description": "本步不能执行或参数无效。"
+        },
+        {
+          "name": "Idle",
+          "type": "MovementStatus",
+          "value": "",
+          "description": "当前无水平推进。"
+        },
+        {
+          "name": "Moving",
+          "type": "MovementStatus",
+          "value": "",
+          "description": "按方向或目标继续移动。"
+        },
+        {
+          "name": "Arrived",
+          "type": "MovementStatus",
+          "value": "",
+          "description": "目标已进入水平到达半径。"
+        },
+        {
+          "name": "Blocked",
+          "type": "MovementStatus",
+          "value": "",
+          "description": "推进长时间缺少足够进展。"
+        },
+        {
+          "name": "Cancelled",
+          "type": "MovementStatus",
+          "value": "",
+          "description": "服务器取消目标或明确拒绝这次目标移动。"
+        }
+      ],
+      "errors": [],
+      "threading": "可对本地值进行比较。",
+      "lifetime": "枚举按值传递，不持有任何对象。",
+      "usage": "提交指令后可查 Status。对本步处理失败应直接检查返回的 MovementStep::Status，避免把旧状态当成结果。",
+      "example": "// 在脚本 FixedUpdate 中，dt 为当前固定步秒数。\nMovementSettings settings{};\nsettings.Speed = 4.f;\nconst auto step = movement.Drive(Players(), Self(), dt, settings);\nif (step.Status == MovementStatus::Invalid) return;"
+    }
+  }
+}

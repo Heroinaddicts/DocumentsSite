@@ -1,0 +1,35 @@
+{
+  "id": "runtime-1d0336da6e890aeac115",
+  "name": "IGameObject::GetComponents",
+  "description": "收集所有可动态转换为 C 的组件，例如全部碰撞体。",
+  "order": 47,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameObject::GetComponents",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 222,
+          "condition": "",
+          "declaration": "template<typename C> std::vector<C*> GetComponents() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::vector<C*>",
+              "description": "按槽位顺序返回新的指针数组。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "Runtime 保有对象，返回的指针不延长寿命。结构变更后按身份重新查询。",
+      "usage": "按槽位顺序返回新的指针数组。\n无匹配返回空数组，数组不追踪后续组件增删。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <vector>\n\nusing namespace GameSproutRuntime;\n\nstd::vector<IBoxColliderComponent*> GetComponentsForBox(IGameObject& owner) {\n    return owner.GetComponents<IBoxColliderComponent>();\n}"
+    }
+  }
+}

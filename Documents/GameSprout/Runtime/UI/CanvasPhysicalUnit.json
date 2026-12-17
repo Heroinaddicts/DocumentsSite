@@ -1,0 +1,60 @@
+{
+  "id": "runtime-ac09815b9a2f6dd49ba3",
+  "name": "CanvasPhysicalUnit",
+  "description": "物理尺寸画布采用的排版或长度单位。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::CanvasPhysicalUnit",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 371,
+          "condition": "",
+          "declaration": "enum class CanvasPhysicalUnit {\n    Centimeters,\n    Millimeters,\n    Inches,\n    Points,\n    Picas\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Centimeters",
+          "type": "",
+          "value": "0",
+          "description": "按厘米换算像素。"
+        },
+        {
+          "name": "Millimeters",
+          "type": "",
+          "value": "1",
+          "description": "按毫米换算像素。"
+        },
+        {
+          "name": "Inches",
+          "type": "",
+          "value": "2",
+          "description": "按英寸换算像素。"
+        },
+        {
+          "name": "Points",
+          "type": "",
+          "value": "3",
+          "description": "排版点，1 英寸含 72 点。"
+        },
+        {
+          "name": "Picas",
+          "type": "",
+          "value": "4",
+          "description": "排版派卡，1 英寸含 6 派卡。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Millimeters 枚举值的精确相等。按毫米换算像素。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsMillimeters(CanvasPhysicalUnit value) {\n    return value == CanvasPhysicalUnit::Millimeters;\n}"
+    }
+  }
+}

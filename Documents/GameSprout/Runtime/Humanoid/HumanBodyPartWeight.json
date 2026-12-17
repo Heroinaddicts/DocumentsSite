@@ -1,0 +1,42 @@
+{
+  "id": "runtime-c2d17f2a2cab0af7234d",
+  "name": "HumanBodyPartWeight",
+  "description": "按人体区域设置姿态遮罩。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::HumanBodyPartWeight",
+      "header": "RuntimeHumanData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeHumanData.h",
+      "signatures": [
+        {
+          "line": 36,
+          "condition": "",
+          "declaration": "struct HumanBodyPartWeight {\n    HumanBodyPart Part = HumanBodyPart::Body;\n    float Weight = 1;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Part",
+          "type": "HumanBodyPart",
+          "value": "HumanBodyPart::Body",
+          "description": "权重所控制的身体区域。"
+        },
+        {
+          "name": "Weight",
+          "type": "float",
+          "value": "1",
+          "description": "对该区域施加动画的比例。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Weight。对该区域施加动画的比例。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeHumanData.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadWeight(const HumanBodyPartWeight& data) {\n    return data.Weight;\n}"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "runtime-9bf273f140172280f8e0",
+  "name": "IGameObject::SetTagID",
+  "description": "用项目标签标识为当前节点指定语义标签。",
+  "order": 24,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameObject::SetTagID",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 168,
+          "condition": "",
+          "declaration": "virtual bool SetTagID(std::uint64_t tagID) = 0;",
+          "parameters": [
+            {
+              "name": "tagID",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "项目标签的稳定 ID，不是对象 ID 或标签表下标。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "返回绑定结果；改父节点不会重新继承标签。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "限当前对象存活期间调用，返回的值可复制保存。",
+      "usage": "返回绑定结果。改父节点不会重新继承标签。\n标签未定义或节点不可用时失败，先核对当前项目设置。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool TrySetTagID(IGameObject& node, std::uint64_t tagID) {\n    return node.SetTagID(tagID);\n}"
+    }
+  }
+}

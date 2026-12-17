@@ -1,0 +1,35 @@
+{
+  "id": "runtime-b3d31352ce3cfd9bb1a8",
+  "name": "IGameObject::GetTagID",
+  "description": "读取对象当前绑定的项目标签 ID。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameObject::GetTagID",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 166,
+          "condition": "",
+          "declaration": "virtual std::uint64_t GetTagID() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "description": "返回标识标签定义的整数，不是位掩码。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "限当前对象存活期间调用，返回的值可复制保存。",
+      "usage": "返回标识标签定义的整数，不是位掩码。\n不要将此 ID 当作场景对象实例号或数组索引。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadTagID(const IGameObject& node) {\n    return node.GetTagID();\n}"
+    }
+  }
+}

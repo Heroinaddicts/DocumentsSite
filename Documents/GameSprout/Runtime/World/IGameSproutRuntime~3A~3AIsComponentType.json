@@ -1,0 +1,63 @@
+{
+  "id": "runtime-e425874a5ff4f99a1c4e",
+  "name": "IGameSproutRuntime::IsComponentType",
+  "description": "核对组件的类型标识，支持 Component、Collider 类别及脚本类型 ID。",
+  "order": 103,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::IsComponentType",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 674,
+          "condition": "",
+          "declaration": "virtual bool IsComponentType(const IComponent*, const std::string&) const;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const IComponent *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "输入本 Runtime 的组件或当前原生脚本实例。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const std::string &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入完整类型名或脚本 ID。脚本也接受 GameSproutRuntime.Script 和 GameSproutRuntime.ScriptComponent。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "规范化脚本指针后比较，匹配具体类型或支持的通用类别时返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "指针为空、组件未登记、场景暂存或类型不匹配",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "在 Runtime 所属宿主线程调用。",
+      "lifetime": "只检查本次传入的借用指针，不保留或延长组件寿命。",
+      "usage": "规范化脚本指针后比较，匹配具体类型或支持的通用类别时返回 true。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseIsComponentType(\n        const IGameSproutRuntime& runtime,\n        const IComponent* component,\n        const std::string& name) {\n    return runtime.IsComponentType(component, name);\n}"
+    }
+  }
+}

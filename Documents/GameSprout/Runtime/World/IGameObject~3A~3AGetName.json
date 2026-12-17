@@ -1,0 +1,35 @@
+{
+  "id": "runtime-d4d36994aa229f727a07",
+  "name": "IGameObject::GetName",
+  "description": "读取对象的显示名称。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameObject::GetName",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 161,
+          "condition": "",
+          "declaration": "virtual const std::string& GetName() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const std::string&",
+              "description": "返回只读字符串引用，允许与兄弟节点重名。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "节点持有，改名或销毁前复制字符串。",
+      "usage": "返回只读字符串引用，允许与兄弟节点重名。\n不能将可改名的文本用作持久身份。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\ndecltype(auto) ReadName(const IGameObject& node) {\n    return node.GetName();\n}"
+    }
+  }
+}

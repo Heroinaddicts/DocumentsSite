@@ -1,0 +1,29 @@
+{
+  "id": "runtime-ec974e64f811e9ed3e88",
+  "name": "IRuntimeServiceRegistry",
+  "description": "每个 Runtime 独立的可选服务注册表。宿主或脚本可在所属线程用 dynamic_cast 从 IGameSproutRuntime 查询，转换失败表示该实例不提供此扩展。登记可跨执行会话保留。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::IRuntimeServiceRegistry",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 561,
+          "condition": "",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE IRuntimeServiceRegistry {\npublic:\n    virtual ~IRuntimeServiceRegistry() = default;\n    virtual bool RegisterRuntimeService(std::string_view name, IRuntimeService* service) = 0;\n    virtual void UnregisterRuntimeService(std::string_view name, IRuntimeService* service) = 0;\n    virtual IRuntimeService* FindRuntimeService(std::string_view name) const = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "从所属 Runtime 取得并借用。世界销毁后不可再使用。",
+      "usage": "注册成功后按同一名称和同一指针注销。注册表不接管实例或实现代码的寿命。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nstruct Counter : IRuntimeService { unsigned visits = 0; };\nbool CheckLookup(IGameSproutRuntime& runtime) {\n    auto* registry = dynamic_cast<IRuntimeServiceRegistry*>(&runtime);\n    Counter counter;\n    if (!registry || !registry->RegisterRuntimeService(\"Counter\", &counter)) return false;\n    auto* found = dynamic_cast<Counter*>(registry->FindRuntimeService(\"Counter\"));\n    if (found) ++found->visits;\n    registry->UnregisterRuntimeService(\"Counter\", &counter);\n    return counter.visits == 1;\n}"
+    }
+  }
+}

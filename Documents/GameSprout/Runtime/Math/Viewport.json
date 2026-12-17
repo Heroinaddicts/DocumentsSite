@@ -1,0 +1,36 @@
+{
+  "id": "runtime-42f5c3992f2e2a6e0571",
+  "name": "Viewport",
+  "description": "以物理像素指定绘制区域，不负责宿主逻辑坐标或 DPI 换算。",
+  "order": 68,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::Viewport",
+      "header": "Math/Viewport.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/Viewport.h",
+      "signatures": [
+        {
+          "line": 8,
+          "condition": "",
+          "declaration": "struct Viewport {\n    Rect Pixels;\n    Vector3 NdcToScreen(Vector3 ndc) const;\n    bool TryScreenToNdc(Vector3 screen, Vector3& output) const;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Pixels",
+          "type": "Rect",
+          "value": "",
+          "description": "以左上为原点、向右向下为正的像素矩形。"
+        }
+      ],
+      "errors": [],
+      "threading": "独立数学值可在任意线程使用，不并发改写同一值。",
+      "lifetime": "由调用方按值保存，计算不依赖运行世界存活。",
+      "usage": "示例读取 Pixels。以左上为原点、向右向下为正的像素矩形。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/Viewport.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadPixels(const Viewport& data) {\n    return data.Pixels;\n}"
+    }
+  }
+}

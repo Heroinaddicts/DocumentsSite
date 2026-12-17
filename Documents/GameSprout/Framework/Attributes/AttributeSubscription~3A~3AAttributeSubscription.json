@@ -1,0 +1,48 @@
+{
+  "id": "fw-4cc06a296ae47dec",
+  "name": "AttributeSubscription::AttributeSubscription",
+  "description": "创建空订阅句柄或从已有句柄接管订阅。",
+  "order": 23,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::AttributeSubscription::AttributeSubscription",
+      "header": "GameSproutFramework/Attributes.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Attributes.h",
+      "signatures": [
+        {
+          "line": 39,
+          "condition": "默认构造空句柄。",
+          "declaration": "AttributeSubscription() = default;",
+          "parameters": [],
+          "returns": []
+        },
+        {
+          "line": 42,
+          "condition": "移动构造并接管原句柄的注销权。",
+          "declaration": "AttributeSubscription(AttributeSubscription&& other) noexcept;",
+          "parameters": [
+            {
+              "name": "other",
+              "type": "AttributeSubscription&&",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "转入登记的源句柄，转移后为空。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑、注册、通知、注销和析构都在同一世界的所属线程串行完成。",
+      "lifetime": "订阅句柄归调用方，移动可转交注销权。句柄不延长属性存储的生命周期。",
+      "usage": "订阅不能复制。可先默认构造脚本成员，等规则初始化完成后再为其移动赋值。",
+      "example": "auto original = store.Observe<&Vitals::Health>([](float hp) {\n    // 用 hp 更新本地显示值。\n});\nAttributeSubscription active(std::move(original));"
+    }
+  }
+}

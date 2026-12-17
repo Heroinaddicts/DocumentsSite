@@ -1,0 +1,35 @@
+{
+  "id": "fw-7ad1918f2ea61c4a",
+  "name": "PendingRequest::operator bool",
+  "description": "检查请求最初是否成功入队。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::PendingRequest::operator bool",
+      "header": "GameSproutFramework/Requests.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Requests.h",
+      "signatures": [
+        {
+          "line": 306,
+          "condition": "",
+          "declaration": "explicit operator bool() const noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "Id() 非零时为 true，已收到回执也不会变回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程处理。规则与回执由 Runtime 分别派发。",
+      "lifetime": "票据只弱引用待处理记录。复制或丢弃票据不会取消请求，跨实例、换连接或收到结果后不可重试。",
+      "usage": "只读票据编号，不能据此判断是否仍在等待或是否可以重发。",
+      "example": "auto pending = Request(UseItem{7}, [](Reply reply) {\n    if (!reply.Accepted()) { auto reason = reply.Reason(); }\n});\nif (!pending) { auto error = pending.Error(); }"
+    }
+  }
+}

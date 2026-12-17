@@ -1,0 +1,29 @@
+{
+  "id": "runtime-2b88aa846e95d5efdc6a",
+  "name": "IRuntimePropertyObserver",
+  "description": "观察某个存活对象的值变化，在运行时事件边界合并交付，销毁前解绑。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::IRuntimePropertyObserver",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 528,
+          "condition": "",
+          "declaration": "class IRuntimePropertyObserver {\npublic:\n    virtual ~IRuntimePropertyObserver() = default;\n    virtual void OnRuntimeObjectPropertiesChanged(std::uint64_t sceneID,std::uint64_t objectID) = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "实现由调用方持有。先注销或解绑，在最后一次使用结束之后再释放实现对象和所属代码。",
+      "usage": "实现观察者的通知函数，保存值或对象标识，稍后按需重查。使用 RegisterObjectPropertyObserver 注册，在销毁前注销。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePropertyObserver.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nstruct Watch : IRuntimePropertyObserver {\n    std::uint64_t dirty = 0;\n    void OnRuntimeObjectPropertiesChanged(std::uint64_t, std::uint64_t id) override {\n        dirty = id;\n    }\n};\nstruct Detail : IRuntimeDetailedPropertyObserver {\n    std::uint64_t dirty = 0;\n    RuntimePropertyChange last{};\n    void OnRuntimeObjectPropertiesChanged(std::uint64_t scene, std::uint64_t id,\n                                          RuntimePropertyChange change) override {\n        last = change;\n        dirty = id;\n    }\n};"
+    }
+  }
+}

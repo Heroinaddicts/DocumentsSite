@@ -1,0 +1,6 @@
+{
+  "id": "fw-fb95237da65aecf7",
+  "name": "ReplicationApi",
+  "description": "脚本 DLL 与复制会话间的同步字段投影接口。",
+  "order": 8
+}

@@ -1,0 +1,47 @@
+{
+  "id": "runtime-dd0b565ff8769210e02d",
+  "name": "RuntimeInputState::GetMouseButton",
+  "description": "读取指定鼠标键的游戏帧状态，适用于判断拖拽是否仍在进行。",
+  "order": 93,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::RuntimeInputState::GetMouseButton",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 187,
+          "condition": "",
+          "declaration": "InputButtonState GetMouseButton(InputMouseButton button) const;",
+          "parameters": [
+            {
+              "name": "button",
+              "type": "InputMouseButton",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入标准鼠标按钮枚举 Left、Right、Middle、X1 或 X2。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "InputButtonState",
+              "description": "返回 InputButtonState 副本。Held 持续到松开，Pressed 与 Released 为本帧边沿，并非控件点击判定。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "借用 Runtime 输入时在宿主线程读取。对自行复制的快照可做只读查询，不得与同一份数据的修改并发。",
+      "lifetime": "结果按值复制，可在源快照更新后保留，但只代表采样时的状态。",
+      "usage": "返回 InputButtonState 副本。Held 持续到松开，Pressed 与 Released 为本帧边沿，并非控件点击判定。\n按钮编号越界返回默认空状态。失焦会释放按键，即使没有收到正常的鼠标抬起事件。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadMouseButton(const RuntimeInputState& runtimeInputState, InputMouseButton button) {\n    return runtimeInputState.GetMouseButton(button);\n}"
+    }
+  }
+}

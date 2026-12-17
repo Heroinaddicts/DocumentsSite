@@ -1,0 +1,42 @@
+{
+  "id": "runtime-022e44820f5f73ae4f83",
+  "name": "EnvironmentEffectInstance",
+  "description": "场景对一种已注册环境效果的具名实例声明。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::EnvironmentEffectInstance",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 73,
+          "condition": "",
+          "declaration": "struct EnvironmentEffectInstance {\n    std::string Id;\n    std::string Type;\n    bool operator==(const EnvironmentEffectInstance&) const = default;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Id",
+          "type": "std::string",
+          "value": "",
+          "description": "供局部覆盖和曲线引用的实例标识。"
+        },
+        {
+          "name": "Type",
+          "type": "std::string",
+          "value": "",
+          "description": "用于查找注册描述的效果类型名。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 EnvironmentEffectInstance::operator== 使用。判断两份环境效果实例的实例标识和所引用的效果类型是否一致。\n仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(\n        const EnvironmentEffectInstance& environmentEffectInstance,\n        const EnvironmentEffectInstance& environmentEffectInstance1) {\n    return environmentEffectInstance == environmentEffectInstance1;\n}"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "fw-c75efcbc1c4d085f",
+  "name": "AttributeStore::Edit",
+  "description": "在一份候选状态上执行同步写入并原子提交。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::AttributeStore::Edit",
+      "header": "GameSproutFramework/Attributes.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Attributes.h",
+      "signatures": [
+        {
+          "line": 366,
+          "condition": "",
+          "declaration": "template<class F> [[nodiscard]] EditResult Edit(F&& write);",
+          "parameters": [
+            {
+              "name": "write",
+              "type": "F&&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收 Schema<T>::Writer& 的同步函数，返回 false 可主动拒绝。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "EditResult",
+              "description": "EditResult，包含提交状态和观察者失败标记。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "写入或校验抛出异常",
+          "effect": "返回 Exception，不发布候选值。"
+        },
+        {
+          "when": "重入同一存储",
+          "effect": "内层返回 Busy。编辑或校验期间重入也会中断外层提交，通知期间重入不撤回提交。"
+        },
+        {
+          "when": "无变化或写入无效",
+          "effect": "分别返回 Unchanged 或 InvalidValue。"
+        }
+      ],
+      "threading": "编辑、注册、通知、注销和析构都在同一世界的所属线程串行完成。",
+      "lifetime": "编辑器和字段代理只供当前事务使用。跨回调保留值副本或订阅句柄。",
+      "usage": "写入函数返回 void 或 bool。先检查写入结果与变更，再封存草稿并校验，提交成功后按顺序通知。属性之外的副作用不随回滚撤销。",
+      "example": "AttributeStore<Vitals> store;\nconst auto result = store.Edit([](auto& w) {\n    w.Health -= 10;\n    return w.Health.Get() >= 0.f;\n});\nif (!result) return;\nconst float health = store.Read().Health;"
+    }
+  }
+}

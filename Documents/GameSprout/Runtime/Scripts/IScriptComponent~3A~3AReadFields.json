@@ -1,0 +1,58 @@
+{
+  "id": "runtime-49513363b44d832d1ccb",
+  "name": "IScriptComponent::ReadFields",
+  "description": "读取当前可观察的字段快照，在原生实例运行时通过登记的读取器取值。",
+  "order": 67,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IScriptComponent::ReadFields",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 185,
+          "condition": "",
+          "declaration": "virtual bool ReadFields(std::map<std::string,ScriptValue>& snapshot,std::string& error) const;",
+          "parameters": [
+            {
+              "name": "snapshot",
+              "type": "std::map<std::string, ScriptValue> &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出，按字段 ID 索引的独立快照，实现成功后才交换到调用者的映射。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出，失败原因。成功时清空。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true。原生实例可读时用运行值覆盖快照中的对应字段，其余沿用作者值，不改序列化基线。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程同步调用，读取期间会进入脚本访问作用域，避免重入替换或重载。",
+      "lifetime": "输出映射由调用方持有。临时运行时对象引用只在原场景对象仍有效时可解析。",
+      "usage": "成功返回 true。原生实例可读时用运行值覆盖快照中的对应字段，其余沿用作者值，不改序列化基线。\n读取器缺失、抛出异常、返回类型不匹配或值未通过校验时返回 false，原快照不被部分覆盖。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n#include <string>\n#include <map>\n\nusing namespace GameSproutRuntime;\n\nbool UseReadFields(\n        const IScriptComponent& binding,\n        std::map<std::string, ScriptValue>& snapshot,\n        std::string& error) {\n    return binding.ReadFields(snapshot, error);\n}"
+    }
+  }
+}

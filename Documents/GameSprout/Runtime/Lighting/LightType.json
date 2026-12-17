@@ -1,0 +1,48 @@
+{
+  "id": "runtime-26362a05cf8150a4c36e",
+  "name": "LightType",
+  "description": "指定局部光或平行光的发射几何。",
+  "order": 24,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::LightType",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 162,
+          "condition": "",
+          "declaration": "enum class LightType : std::uint8_t {\n    Directional = 0,\n    Point,\n    Spot\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Directional",
+          "type": "",
+          "value": "0",
+          "description": "沿本地正 Z 方向均匀发射的平行光，支持阴影。"
+        },
+        {
+          "name": "Point",
+          "type": "",
+          "value": "1",
+          "description": "以对象世界位置向各方向发光。"
+        },
+        {
+          "name": "Spot",
+          "type": "",
+          "value": "2",
+          "description": "从对象世界位置沿本地正 Z 发射锥形光束，支持阴影。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Point 枚举值的精确相等。以对象世界位置向各方向发光。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsPoint(LightType value) {\n    return value == LightType::Point;\n}"
+    }
+  }
+}

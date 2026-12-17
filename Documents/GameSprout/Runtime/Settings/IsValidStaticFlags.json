@@ -1,0 +1,52 @@
+{
+  "id": "runtime-f4bd226b7e07a82bf042",
+  "name": "IsValidStaticFlags",
+  "description": "在反序列化或设置静态声明前拦截当前 SDK 未定义的标志位。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::IsValidStaticFlags",
+      "header": "RuntimeStaticFlags.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeStaticFlags.h",
+      "signatures": [
+        {
+          "line": 35,
+          "condition": "",
+          "declaration": "constexpr bool IsValidStaticFlags(StaticFlags value) noexcept;",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "StaticFlags",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，32 位 StaticFlags 掩码，可组合多项。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "仅包含 Everything 定义的低 8 位时为 true，None 也有效。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "出现任何其他位",
+          "effect": "返回 false，不会自动清位，也不会改变物体运动类型。"
+        }
+      ],
+      "threading": "纯值计算，无宿主线程要求。共享输入在计算期间须保持不变。",
+      "lifetime": "仅读取传入值，不保存引用，结果由调用方持有。",
+      "usage": "仅包含 Everything 定义的低 8 位时为 true，None 也有效。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeStaticFlags.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsValidStaticFlags(StaticFlags value) {\n    return GameSproutRuntime::IsValidStaticFlags(value);\n}"
+    }
+  }
+}

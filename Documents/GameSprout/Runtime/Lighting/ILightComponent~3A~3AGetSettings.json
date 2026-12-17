@@ -1,0 +1,35 @@
+{
+  "id": "runtime-1f47be7d1951e1d8e2bc",
+  "name": "ILightComponent::GetSettings",
+  "description": "取得整份灯光配置，便于同时编辑锥角、射程和阴影近平面。",
+  "order": 34,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ILightComponent::GetSettings",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 273,
+          "condition": "",
+          "declaration": "virtual const LightSettings& GetSettings() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const LightSettings&",
+              "description": "返回 LightSettings 常量引用，含灯型、启用、颜色、强度、掩码、几何和阴影。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程访问组件，与场景更新串行。",
+      "lifetime": "只读引用借自组件，后续设置会改变所见内容，移除前需要快照请按值复制。",
+      "usage": "返回 LightSettings 常量引用，含灯型、启用、颜色、强度、掩码、几何和阴影。\n不含节点姿态、活动状态或各个视口的阴影缓存。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\ndecltype(auto) ReadSettings(const ILightComponent& light) {\n    return light.GetSettings();\n}"
+    }
+  }
+}

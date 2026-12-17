@@ -1,0 +1,35 @@
+{
+  "id": "fw-0636a05c45c06f8c",
+  "name": "ClientPlayers::Local",
+  "description": "取得本机连接的玩家句柄。",
+  "order": 31,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ClientPlayers::Local",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 439,
+          "condition": "",
+          "declaration": "PlayerHandle Local() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "PlayerHandle",
+              "description": "本机玩家或空句柄。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在当前脚本获派的 Runtime 回调内调用。",
+      "lifetime": "每次进入回调重新取 Players()。只跨帧保存值，并在换世界或重连时重新核对身份。",
+      "usage": "首份有效玩家名册到达前为空。场景中的本地对象身份请用 Identity 查询。",
+      "example": "auto players = Players();\nconst auto me = players.Local();\nif (!me) return;"
+    }
+  }
+}

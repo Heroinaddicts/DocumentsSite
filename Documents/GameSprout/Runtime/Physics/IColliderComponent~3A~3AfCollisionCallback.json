@@ -1,0 +1,29 @@
+{
+  "id": "runtime-2cb3fdc7b9c901b9aed2",
+  "name": "IColliderComponent::fCollisionCallback",
+  "description": "碰撞进入、持续或离开的通知函数，事件引用仅在回调期间有效。",
+  "order": 50,
+  "api": {
+    "C++": {
+      "kind": "alias",
+      "symbol": "GameSproutRuntime::IColliderComponent::fCollisionCallback",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 103,
+          "condition": "",
+          "declaration": "using fCollisionCallback=std::function<void(const CollisionEvent&)>;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "调用线程由使用此类型的入口决定，按相应回调契约执行。",
+      "lifetime": "不得让函数指针、闭包或其引用的上下文在实现代码卸载后仍可被调用。",
+      "usage": "保存该回调的登记结果。用同一碰撞体的 UnregisterCollisionEnter 注销后再销毁捕获的对象。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nstd::uint64_t Watch(IColliderComponent& shape, const IColliderComponent::fCollisionCallback& enter) {\n    return shape.RegisterCollisionEnter(enter);\n}"
+    }
+  }
+}

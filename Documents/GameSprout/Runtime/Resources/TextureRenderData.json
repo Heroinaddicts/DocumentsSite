@@ -1,0 +1,84 @@
+{
+  "id": "runtime-a7ccbf5ff9f6f0f74647",
+  "name": "TextureRenderData",
+  "description": "已加载的纹理像素及其解释方式，包含采样状态、颜色空间、维度和各 mip 与面的字节布局。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::TextureRenderData",
+      "header": "RuntimeResourceApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeResourceApi.h",
+      "signatures": [
+        {
+          "line": 87,
+          "condition": "",
+          "declaration": "struct TextureRenderData {\n    std::uint32_t Width = 0;\n    std::uint32_t Height = 0;\n    bool SRGB = true;\n    ByteBuffer Pixels;\n    SamplerSettings Sampler;\n    TexturePixelFormat Format = TexturePixelFormat::RGBA8;\n    TextureDimension Dimension = TextureDimension::Texture2D;\n    std::uint32_t MipLevels = 1;\n    std::vector<TextureSubresource> Subresources;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Width",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "第 0 级纹理宽度，单位为像素，初值 0，加载后必须为正，供校验各级宽度和行跨度。"
+        },
+        {
+          "name": "Height",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "第 0 级纹理高度，单位为像素，初值 0，加载后必须为正，立方体要求与宽度相等。"
+        },
+        {
+          "name": "SRGB",
+          "type": "bool",
+          "value": "true",
+          "description": "是否将颜色通道作为 sRGB 编码读取，默认 true。线性法线图应关闭，RGBA16Float 格式禁止开启。"
+        },
+        {
+          "name": "Pixels",
+          "type": "ByteBuffer",
+          "value": "",
+          "description": "持有解码后所有纹理级别与各面的连续字节，子资源偏移相对于该缓冲区开头计算。"
+        },
+        {
+          "name": "Sampler",
+          "type": "SamplerSettings",
+          "value": "",
+          "description": "该纹理的过滤与寻址配置，结构默认级内线性、最近 mip、边缘钳制，各向异性倍率为 1。"
+        },
+        {
+          "name": "Format",
+          "type": "TexturePixelFormat",
+          "value": "TexturePixelFormat::RGBA8",
+          "description": "Pixels 中的通道编码，默认 RGBA8，切换格式时需同步校验每行字节数及 SRGB 标志。"
+        },
+        {
+          "name": "Dimension",
+          "type": "TextureDimension",
+          "value": "TextureDimension::Texture2D",
+          "description": "像素组织方式，默认 Texture2D 每级一层。Cube 每级六面且基本宽高相等。"
+        },
+        {
+          "name": "MipLevels",
+          "type": "std::uint32_t",
+          "value": "1",
+          "description": "包含第 0 级在内的总级数，默认 1，合法范围从 1 到最大边长的二进制位数。"
+        },
+        {
+          "name": "Subresources",
+          "type": "std::vector<TextureSubresource>",
+          "value": "",
+          "description": "按级别再按层排列的像素布局。仅当提供器直接返回单级紧密排列的二维像素时，允许用空表表示默认布局。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IRuntimeResourceProvider::LoadTexture 使用。读取已处理的纹理像素和采样信息，供创建纹理。\n资源引用仅在调用期间借用，输出数据由调用方持有。关联资源仍以身份引用，需要时另行加载。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeResourceApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseLoadTexture(\n        IRuntimeResourceProvider& provider,\n        const ResourceReference& reference,\n        TextureRenderData& data,\n        std::string& error) {\n    return provider.LoadTexture(reference, data, error);\n}"
+    }
+  }
+}

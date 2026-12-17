@@ -1,0 +1,35 @@
+{
+  "id": "runtime-3f86c93314da24c0a5db",
+  "name": "GetGameSproutRuntimeAbiVersion",
+  "description": "动态加载时查询运行库公开 C++ 布局及调用约定的 ABI 版本。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GetGameSproutRuntimeAbiVersion",
+      "header": "GameSproutRuntimeExport.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeExport.h",
+      "signatures": [
+        {
+          "line": 54,
+          "condition": "!defined(GAMESPROUT_RUNTIME_STATIC_LINK)",
+          "declaration": "extern \"C\" GAMESPROUT_RUNTIME_API unsigned GAMESPROUT_RUNTIME_CALL GetGameSproutRuntimeAbiVersion() noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "unsigned",
+              "description": "返回库编译时的 RuntimeABIVersion 无符号值，供宿主在调用工厂前与本地 SDK 对比。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "无实例依赖，可在宿主加载动态库后查询，避免与卸载并发。",
+      "lifetime": "版本按值返回。函数地址仅在提供它的动态库保持加载时有效。",
+      "usage": "返回库编译时的 RuntimeABIVersion 无符号值，供宿主在调用工厂前与本地 SDK 对比。\n入口本身不抛异常。静态链接模式无此动态导出，动态库缺少符号或版本不符时停止创建实例。MSVC 另核对运行库兼容位。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"GameSproutRuntimeExport.h\"\n\nusing namespace GameSproutRuntime;\n\n#if !defined(GAMESPROUT_RUNTIME_STATIC_LINK)\nbool SameApi() {\n    return RuntimeABIVersion == GetGameSproutRuntimeAbiVersion();\n}\n#endif"
+    }
+  }
+}

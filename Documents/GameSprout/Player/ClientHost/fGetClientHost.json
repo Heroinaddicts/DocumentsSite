@@ -1,0 +1,40 @@
+{
+  "id": "player-f040075e2336c1f4dddf",
+  "name": "fGetClientHost",
+  "description": "取得多人客户端函数表的无参导出函数类型。宿主校验返回指针、版本及三个回调，普通单机启动无需该表。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "GameSproutHost::fGetClientHost",
+      "header": "GameSproutHost/ClientHostApi.h",
+      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ClientHostApi.h",
+      "signatures": [
+        {
+          "line": 89,
+          "condition": "",
+          "declaration": "using fGetClientHost = const ClientHostAPI* (*)() noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const ClientHostAPI*",
+              "description": "由 GameLogic 持有的只读函数表。宿主先检查非空与 Version，再验证 Start、Tick、Stop 三个函数指针。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "选择项目驱动后找不到入口、返回空表、版本不符或任一回调为空",
+          "effect": "Player 拒绝启动自定义多人客户端。未进入 Start，无需配对 Stop。"
+        }
+      ],
+      "threading": "宿主在所属线程加载 GameLogic 后同步查询，在进入 Start 前完成校验。",
+      "lifetime": "函数表及回调由 GameLogic 持有，保持只读且有效直至卸载。宿主不得释放，卸载后不得再调用。",
+      "usage": "将按 ClientHostEntryName 在 GameLogic 中解析到的入口地址转为该函数指针类型。只调用已确认存在的入口，检查表后再开始执行会话。普通单机启动不需要该入口。本机多人选择项目驱动时需要。远程直连使用 Framework 复制。",
+      "example": "#include <GameSproutHost/ClientHostApi.h>\n\nconst GameSproutHost::ClientHostAPI* CheckTable(GameSproutHost::fGetClientHost get) {\n    const auto* table = get ? get() : nullptr;\n    if (!table || table->Version != GameSproutHost::ClientHostABIVersion) return nullptr;\n    if (!table->Start || !table->Tick || !table->Stop) return nullptr;\n    return table;\n}"
+    }
+  }
+}

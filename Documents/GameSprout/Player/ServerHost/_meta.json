@@ -1,0 +1,6 @@
+{
+  "id": "player-serverhost",
+  "name": "ServerHost",
+  "description": "项目自定义的服务器。绑定指定端点，等候授权，按宿主阶段接纳玩家或排空连接。",
+  "order": 3
+}

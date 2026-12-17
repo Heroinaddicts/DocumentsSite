@@ -1,0 +1,35 @@
+{
+  "id": "runtime-badb342d46f203ab3911",
+  "name": "IGameObject::IsActiveSelf",
+  "description": "检查节点本身的激活开关。",
+  "order": 42,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameObject::IsActiveSelf",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 203,
+          "condition": "",
+          "declaration": "virtual bool IsActiveSelf() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "返回本地激活值，不合并父级。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "限当前对象存活期间调用，返回的值可复制保存。",
+      "usage": "返回本地激活值，不合并父级。\ntrue 也可能因祖先未激活而不参与层级更新。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsActiveSelf(const IGameObject& node) {\n    return node.IsActiveSelf();\n}"
+    }
+  }
+}

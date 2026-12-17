@@ -1,0 +1,54 @@
+{
+  "id": "runtime-4633ea93312fd8177e04",
+  "name": "ScriptEnumValue",
+  "description": "供字段检查器显示并写回的一个原生枚举选项。",
+  "order": 42,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::ScriptEnumValue",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 82,
+          "condition": "",
+          "declaration": "struct ScriptEnumValue {\n    std::string Name;\n    std::int64_t Value = 0;\n    bool IsUnsigned = false;\n    std::uint64_t UnsignedValue = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Name",
+          "type": "std::string",
+          "value": "",
+          "description": "原生枚举成员的标识符。"
+        },
+        {
+          "name": "Value",
+          "type": "std::int64_t",
+          "value": "0",
+          "description": "有符号枚举使用的整数载荷。"
+        },
+        {
+          "name": "IsUnsigned",
+          "type": "bool",
+          "value": "false",
+          "description": "指明应读取无符号还是有符号数值。"
+        },
+        {
+          "name": "UnsignedValue",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "无符号枚举使用的完整 64 位值。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Name。原生枚举成员的标识符。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadName(const ScriptEnumValue& data) {\n    return data.Name;\n}"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "runtime-fe4869eaddd6c9e5c478",
+  "name": "IAnimatorComponent::SetIKGoal",
+  "description": "指定左右手脚的位置、旋转与肘膝弯曲提示，供启用 IKPass 的人形层求解。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::SetIKGoal",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 16,
+          "condition": "",
+          "declaration": "virtual bool SetIKGoal(AvatarIKGoal, const AnimatorIKGoal&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "AvatarIKGoal",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入四个有效 AvatarIKGoal 肢端之一。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const AnimatorIKGoal &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入模型局部空间 Position 和 Hint，单位米。Rotation 须可归一化。三项权重均须有限且在 0 到 1。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "Rotation 须可归一化。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "返回 true 表示已接收并规范化目标。已有控制器姿势时在回调外可立即重算。超出肢长的目标会限制到可达范围。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "宿主线程，允许在该 Animator 的 OnAnimatorIK 内设置。回调外可能同步重算姿势，勿嵌套求值。",
+      "lifetime": "设置按值保存在当前实例，Stop、替换配置或清除目标后失效，不写入作者场景。",
+      "usage": "返回 true 表示已接收并规范化目标。已有控制器姿势时在回调外可立即重算。超出肢长的目标会限制到可达范围。\n非法目标、数值或正权重缺少有效 Avatar 会失败。后续重算失败时目标可能已写入，需读取或清除。未开 IKPass 时设置不产生求解。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetIKGoal(\n        IAnimatorComponent& animator,\n        AvatarIKGoal avatarIKGoal,\n        const AnimatorIKGoal& animatorIKGoal) {\n    return animator.SetIKGoal(avatarIKGoal, animatorIKGoal);\n}"
+    }
+  }
+}

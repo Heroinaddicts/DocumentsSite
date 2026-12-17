@@ -1,0 +1,35 @@
+{
+  "id": "runtime-7a0921760ca11c1061ce",
+  "name": "IMeshComponent::GetMesh",
+  "description": "读取组件绑定的网格资源身份。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IMeshComponent::GetMesh",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 406,
+          "condition": "",
+          "declaration": "virtual ResourceReference GetMesh() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "ResourceReference",
+              "description": "返回 Guid 与 LocalID 的副本，不持有网格数据。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程访问组件，与场景更新串行。",
+      "lifetime": "组件由节点拥有，返回值为独立副本，组件移除后不可继续调用。",
+      "usage": "返回 Guid 与 LocalID 的副本，不持有网格数据。\n空身份表示未绑定，有值也不保证 provider 可以加载。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadMesh(const IMeshComponent& mesh) {\n    return mesh.GetMesh();\n}"
+    }
+  }
+}

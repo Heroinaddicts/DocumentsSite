@@ -1,0 +1,35 @@
+{
+  "id": "runtime-7768c443b5ce48f6bc8c",
+  "name": "WorldBounds::Min",
+  "description": "求双精度世界轴对齐包围盒沿各轴的下界。",
+  "order": 88,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::WorldBounds::Min",
+      "header": "Math/WorldMath.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/WorldMath.h",
+      "signatures": [
+        {
+          "line": 48,
+          "condition": "",
+          "declaration": "constexpr WorldPoint Min() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "WorldPoint",
+              "description": "返回 Center - Extents 的 WorldPoint 最小角点，单位为米。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可在任意线程并发只读调用，计算期间须避免并发改写参与运算的对象。",
+      "lifetime": "结果按值返回，可独立于参与计算的对象使用。",
+      "usage": "返回 Center - Extents 的 WorldPoint 最小角点，单位为米。\n半尺寸应非负且与中心使用同一单位。负分量可能使下界大于上界，函数不校验或重排。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/WorldMath.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseMin(const WorldBounds& worldBounds) {\n    return worldBounds.Min();\n}"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "runtime-f07f01e80222bdfe43a2",
+  "name": "IRectTransformComponent::SetAnchoredPosition",
+  "description": "按画布坐标移动控件的锚定位置，不改变锚点和尺寸。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRectTransformComponent::SetAnchoredPosition",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 349,
+          "condition": "",
+          "declaration": "virtual void SetAnchoredPosition(Vector2 position) = 0;",
+          "parameters": [
+            {
+              "name": "position",
+              "type": "Vector2",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "布局单位",
+              "description": "输入相对锚点参考位置的有限偏移，单位为布局单位，X 向右、Y 向上，可为负值。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入相对锚点参考位置的有限偏移，单位为布局单位，X 向右、Y 向上，可为负值。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。位置变化时保存并通知组件，布局时按画布缩放换算，屏幕 Y 方向会翻转。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程调用，与组件变更、布局和销毁串行执行。",
+      "lifetime": "仅在组件有效时调用。组件保存参数值，不保留调用者的存储。",
+      "usage": "无返回值。位置变化时保存并通知组件，布局时按画布缩放换算，屏幕 Y 方向会翻转。\n任一分量非有限则忽略。不会把控件自动限制在父矩形内。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseSetAnchoredPosition(IRectTransformComponent& rectTransform, Vector2 position) {\n    rectTransform.SetAnchoredPosition(position);\n}"
+    }
+  }
+}

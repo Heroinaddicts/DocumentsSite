@@ -1,0 +1,63 @@
+{
+  "id": "runtime-d109b51a87f1dcf64453",
+  "name": "IGameSproutRuntime::QuerySceneObjectByFileID",
+  "description": "根据场景及持久化文件编号查找对象，适用于恢复场景内引用。",
+  "order": 97,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::QuerySceneObjectByFileID",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 662,
+          "condition": "",
+          "declaration": "virtual IGameObject* QuerySceneObjectByFileID(const IScene*, std::uint64_t) const;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const IScene *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "输入本 Runtime 中仍存活的目标场景。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入已绑定的场景文件编号，0 仅查询已绑定的场景根。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IGameObject*",
+              "description": "返回该场景内已挂接的对象指针，不要求对象激活。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "场景无效、映射缺失或对象已脱离、待销毁",
+          "effect": "返回 nullptr。"
+        }
+      ],
+      "threading": "在 Runtime 所属宿主线程调用。",
+      "lifetime": "指针由 Runtime 持有，对象销毁后失效，暂存场景期间不可访问。",
+      "usage": "返回该场景内已挂接的对象指针，不要求对象激活。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nauto UseQuerySceneObjectByFileID(\n        const IGameSproutRuntime& runtime,\n        const IScene* scene,\n        std::uint64_t id) {\n    return runtime.QuerySceneObjectByFileID(scene, id);\n}"
+    }
+  }
+}

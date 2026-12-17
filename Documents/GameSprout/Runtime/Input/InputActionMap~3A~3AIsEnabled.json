@@ -1,0 +1,35 @@
+{
+  "id": "runtime-65a8c7b8e86251c62875",
+  "name": "InputActionMap::IsEnabled",
+  "description": "读取整张动作表的求值开关，方便区分手动禁用与设备失焦。",
+  "order": 51,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::InputActionMap::IsEnabled",
+      "header": "RuntimeInputActions.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputActions.h",
+      "signatures": [
+        {
+          "line": 126,
+          "condition": "",
+          "declaration": "bool IsEnabled() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "返回当前启用标志，默认 true。该查询不会采样设备。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由动作表拥有者串行调用。脚本通常在宿主线程配置和求值，表内没有并发写入保护。",
+      "lifetime": "返回独立布尔值，仅反映读取时的开关。",
+      "usage": "返回当前启用标志，默认 true。该查询不会采样设备。\n没有失败返回。启用并不保证输入有焦点、动作有绑定或有设备连接。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputActions.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsEnabled(const InputActionMap& actions) {\n    return actions.IsEnabled();\n}"
+    }
+  }
+}

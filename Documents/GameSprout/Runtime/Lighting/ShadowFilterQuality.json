@@ -1,0 +1,48 @@
+{
+  "id": "runtime-934d5f587fa57cb290fc",
+  "name": "ShadowFilterQuality",
+  "description": "启用软阴影后用于选择可见度采样核。",
+  "order": 26,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::ShadowFilterQuality",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 171,
+          "condition": "",
+          "declaration": "enum class ShadowFilterQuality : std::uint8_t {\n    Low = 0,\n    Medium = 1,\n    High = 2\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Low",
+          "type": "",
+          "value": "0",
+          "description": "方向光双线性可见度，聚光灯使用 2×2 核。"
+        },
+        {
+          "name": "Medium",
+          "type": "",
+          "value": "1",
+          "description": "使用 3×3 核，方向光对相邻窗口做子纹素插值。"
+        },
+        {
+          "name": "High",
+          "type": "",
+          "value": "2",
+          "description": "使用 5×5 核，保留方向光的子纹素插值。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Medium 枚举值的精确相等。使用 3×3 核，方向光对相邻窗口做子纹素插值。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsMedium(ShadowFilterQuality value) {\n    return value == ShadowFilterQuality::Medium;\n}"
+    }
+  }
+}

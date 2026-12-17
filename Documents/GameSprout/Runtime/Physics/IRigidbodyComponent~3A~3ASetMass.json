@@ -1,0 +1,58 @@
+{
+  "id": "runtime-2e259af75bf68cc1c62e",
+  "name": "IRigidbodyComponent::SetMass",
+  "description": "调整刚体质量，影响动态刚体受到相同力或冲量时的响应。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRigidbodyComponent::SetMass",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 38,
+          "condition": "",
+          "declaration": "bool SetMass(float mass);",
+          "parameters": [
+            {
+              "name": "mass",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "kg",
+              "description": "输入 mass，单位 kg，必须有限且严格大于零。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入 mass，单位 kg，必须有限且严格大于零。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "校验通过返回 true，质量不同才更新并发出组件变更通知，后续同步使用新质量。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "零、负质量或非有限值",
+          "effect": "返回 false 并保留原质量。固定物体应使用静态形状或冻结约束。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程修改组件。变更通知由 Runtime 调度，不在回调中递归推进物理。",
+      "lifetime": "组件保存配置值，不保留实参地址。组件由 Runtime 持有，移除后须重新查找。",
+      "usage": "校验通过返回 true，质量不同才更新并发出组件变更通知，后续同步使用新质量。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetMass(IRigidbodyComponent& body, float mass) {\n    return body.SetMass(mass);\n}"
+    }
+  }
+}

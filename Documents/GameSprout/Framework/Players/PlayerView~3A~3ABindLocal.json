@@ -1,0 +1,52 @@
+{
+  "id": "fw-dcd46229857a4e10",
+  "name": "PlayerView::BindLocal",
+  "description": "登记只在本世界使用的对象。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::PlayerView::BindLocal",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 350,
+          "condition": "",
+          "declaration": "bool BindLocal(std::uint64_t object) const;",
+          "parameters": [
+            {
+              "name": "object",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本世界普通对象的 Runtime ID，来自 Self() 或 GetInstanceID()，不传网络 ID。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "新登记成功时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "无服务、重连中、对象未挂接、重复或与复制及授控冲突",
+          "effect": "返回 false，不改变现有绑定。"
+        }
+      ],
+      "threading": "在当前脚本获派的 Runtime 回调内调用。",
+      "lifetime": "每次进入回调重新取 Players()。只跨帧保存值，并在换世界或重连时重新核对身份。",
+      "usage": "只对确定不参与复制的道具调用。首份对象基线保留无关声明，进入复制、获得控制或连接替换后原声明失效。单机不需要登记。",
+      "example": "const bool changed = Players().BindLocal(Self());"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "runtime-9c2f8954677a09626cac",
+  "name": "TerrainVegetationInstance",
+  "description": "一株植物的组内身份及相对变换，不创建独立场景节点。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::TerrainVegetationInstance",
+      "header": "RuntimeTerrainVegetationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeTerrainVegetationApi.h",
+      "signatures": [
+        {
+          "line": 25,
+          "condition": "",
+          "declaration": "struct TerrainVegetationInstance {\n    std::uint64_t ID = 0;\n    Mat4 LocalTransform;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "ID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "组内稳定株号，与数组次序无关。"
+        },
+        {
+          "name": "LocalTransform",
+          "type": "Mat4",
+          "value": "",
+          "description": "从单株坐标变换到批次宿主局部坐标的矩阵。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 ID。组内稳定株号，与数组次序无关。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeTerrainVegetationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadID(const TerrainVegetationInstance& data) {\n    return data.ID;\n}"
+    }
+  }
+}

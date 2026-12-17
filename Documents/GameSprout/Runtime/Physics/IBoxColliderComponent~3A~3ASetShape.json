@@ -1,0 +1,58 @@
+{
+  "id": "runtime-458bd72329d42726eba3",
+  "name": "IBoxColliderComponent::SetShape",
+  "description": "替换盒碰撞器的三条完整边长，保持中心、方向和触发设置不变。",
+  "order": 70,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IBoxColliderComponent::SetShape",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 134,
+          "condition": "",
+          "declaration": "virtual bool SetShape(const BoxColliderShape&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const BoxColliderShape &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "只读输入 BoxColliderShape。Size 三分量均须有限且大于零，单位为局部米，不能传半长。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "Size 三分量均须有限且大于零，单位为局部米，不能传半长。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "合法时返回 true。尺寸变化才保存、增加修订并通知组件变更，同步时按各轴绝对缩放换算成半长。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "任一轴非正或非有限",
+          "effect": "返回 false，保留原尺寸。零缩放和剪切须在变换上修复，可能在后续同步时才报错。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程修改组件。变更通知由 Runtime 调度，不在回调中递归推进物理。",
+      "lifetime": "组件保存配置值，不保留实参地址。组件由 Runtime 持有，移除后须重新查找。",
+      "usage": "合法时返回 true。尺寸变化才保存、增加修订并通知组件变更，同步时按各轴绝对缩放换算成半长。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetShape(IBoxColliderComponent& boxCollider, const BoxColliderShape& boxColliderShape) {\n    return boxCollider.SetShape(boxColliderShape);\n}"
+    }
+  }
+}

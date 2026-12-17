@@ -1,0 +1,44 @@
+{
+  "id": "player-e171b7ab687d2c5dd35a",
+  "name": "GetGameSproutServerHost",
+  "description": "由项目实现的可选 C 导出，向托管服务器提供 ServerHostAPI 只读函数表。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GetGameSproutServerHost",
+      "header": "GameSproutHost/ServerHostApi.h",
+      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ServerHostApi.h",
+      "signatures": [
+        {
+          "line": 77,
+          "condition": "GameLogic 选择实现项目自定义宿主入口",
+          "declaration": "extern \"C\" GAMESPROUT_SERVER_HOST_EXPORT const ServerHostAPI* GetGameSproutServerHost() noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const ServerHostAPI*",
+              "description": "由 GameLogic 持有的只读函数表。宿主先检查非空与 Version，再验证 Start、Tick、Stop 三个函数指针。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "选择项目驱动后找不到入口、返回空表、版本不符或任一回调为空",
+          "effect": "服务器在加载阶段报告 SERVER_HOST_ABI。未进入 Start，无需配对 Stop。"
+        },
+        {
+          "when": "GameLogic 同时导出 Framework 标记且只导出一个自定义入口",
+          "effect": "宿主拒绝不完整的混合配置。"
+        }
+      ],
+      "threading": "宿主在所属线程加载 GameLogic 后同步查询，在进入 Start 前完成校验。",
+      "lifetime": "函数表及回调由 GameLogic 持有，保持只读且有效直至卸载。宿主不得释放，卸载后不得再调用。",
+      "usage": "头文件用注释约定导出签名。项目在 GameLogic 中以 C 链接和指定导出宏实现。托管服务器选择项目驱动时需要该入口。使用 --direct-ipv4 时要求 Framework 复制。未导出 Framework 标记时，项目可只提供当前角色的入口。若同时导出 GetGameSproutFrameworkReplicationVersion，两个自定义入口都存在时选择项目实现，只存在一个时拒绝启动。仅有版本为 1 的 Framework 标记时走内置复制。GameLogic 与宿主使用一致的 C++20 SDK、架构和运行库。",
+      "example": "#include <GameSproutHost/ServerHostApi.h>\n\n// 回调由项目实现，表和函数的有效期覆盖整个动态库加载周期。\nusing namespace GameSproutHost;\nvoid ServerStart(GameSproutRuntime::IGameSproutRuntime*, const ServerHostLaunch&, void*& state, ServerHostStatus&) noexcept;\nvoid ServerTick(GameSproutRuntime::IGameSproutRuntime*, void* state, ServerHostPhase, ServerHostStatus&) noexcept;\nvoid ServerStop(GameSproutRuntime::IGameSproutRuntime*, void* state) noexcept;\n\nextern \"C\" GAMESPROUT_SERVER_HOST_EXPORT const GameSproutHost::ServerHostAPI* GetGameSproutServerHost() noexcept {\n    static const ServerHostAPI table{ServerHostABIVersion, ServerStart, ServerTick, ServerStop};\n    return &table;\n}"
+    }
+  }
+}

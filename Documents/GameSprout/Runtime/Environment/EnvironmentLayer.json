@@ -1,0 +1,60 @@
+{
+  "id": "runtime-2307219ebdd28bad1dbb",
+  "name": "EnvironmentLayer",
+  "description": "按优先级叠加的环境参数集合，可限定生效区域。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::EnvironmentLayer",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 50,
+          "condition": "",
+          "declaration": "struct EnvironmentLayer {\n    std::string Id;\n    std::vector<EnvironmentOverride> Overrides;\n    int Priority=0;\n    float Weight=1;\n    std::optional<EnvironmentRegion> Region;\n    bool operator==(const EnvironmentLayer&) const = default;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Id",
+          "type": "std::string",
+          "value": "",
+          "description": "图层的唯一标识，同优先级按此确定顺序。"
+        },
+        {
+          "name": "Overrides",
+          "type": "std::vector<EnvironmentOverride>",
+          "value": "",
+          "description": "本层要修改的目标参数列表。"
+        },
+        {
+          "name": "Priority",
+          "type": "int",
+          "value": "0",
+          "description": "数值小的环境层先应用。"
+        },
+        {
+          "name": "Weight",
+          "type": "float",
+          "value": "1",
+          "description": "本层参与最终参数混合的比例。"
+        },
+        {
+          "name": "Region",
+          "type": "std::optional<EnvironmentRegion>",
+          "value": "",
+          "description": "可选世界空间作用盒，未指定时不按区域过滤。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 EnvironmentLayer::operator== 使用。判断两份环境层的标识、覆盖项顺序、优先级、权重及可选区域是否一致。\n仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(const EnvironmentLayer& environmentLayer, const EnvironmentLayer& environmentLayer1) {\n    return environmentLayer == environmentLayer1;\n}"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": "runtime-c9786aec788ef5923b32",
+  "name": "IScene::BindObjectIdentity",
+  "description": "为一个已经属于场景的对象绑定文档身份。",
+  "order": 65,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IScene::BindObjectIdentity",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 294,
+          "condition": "",
+          "declaration": "virtual bool BindObjectIdentity(IGameObject*, std::uint64_t, std::string& error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "IGameObject *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "当前场景中的目标节点，调用方不转移所有权。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "场景根用零，普通节点用非零文档号。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "场景根用零，普通节点用非零文档号。"
+                }
+              ]
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因的输出字符串。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示该节点可以按所给 FileID 定位。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "普通对象使用零 ID、身份冲突或不属于当前场景",
+          "effect": "不可视为绑定成功。"
+        }
+      ],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "只在对应场景存活时使用。稳定 FileID 以所属场景文档为作用域。",
+      "usage": "true 表示该节点可以按所给 FileID 定位。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool UseBindObjectIdentity(IScene& scene, IGameObject* node, std::uint64_t id, std::string& error) {\n    return scene.BindObjectIdentity(node, id, error);\n}"
+    }
+  }
+}

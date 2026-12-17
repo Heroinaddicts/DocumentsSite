@@ -1,0 +1,42 @@
+{
+  "id": "runtime-598b33ccf19552f7f264",
+  "name": "Plane",
+  "description": "按法向和常数项表达的平面，满足 Dot(Normal, point) + Distance = 0。",
+  "order": 30,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::Plane",
+      "header": "Math/Plane.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/Plane.h",
+      "signatures": [
+        {
+          "line": 5,
+          "condition": "",
+          "declaration": "struct Plane {\n    Vector3 Normal{0.0f, 1.0f, 0.0f};\n    float Distance = 0.0f;\n    constexpr float SignedDistance(Vector3 point) const;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Normal",
+          "type": "Vector3",
+          "value": "{0.0f, 1.0f, 0.0f}",
+          "description": "单位平面法向，用于判断点所在半空间。"
+        },
+        {
+          "name": "Distance",
+          "type": "float",
+          "value": "0.0f",
+          "description": "平面方程中的有符号常数项。"
+        }
+      ],
+      "errors": [],
+      "threading": "独立数学值可在任意线程使用，不并发改写同一值。",
+      "lifetime": "由调用方按值保存，计算不依赖运行世界存活。",
+      "usage": "配合 CoordinateConversion::ConvertPlane 使用。转换满足 Normal·point + Distance = 0 的平面，保持点相对平面的正负侧。\n结果按值返回，可独立于参与计算的对象使用。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/Plane.h\"\n#include \"Math/CoordinateSystem.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseConvertPlane(const CoordinateConversion& coordinateConversion, const Plane& value) {\n    return coordinateConversion.ConvertPlane(value);\n}"
+    }
+  }
+}

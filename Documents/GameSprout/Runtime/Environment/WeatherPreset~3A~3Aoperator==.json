@@ -1,0 +1,47 @@
+{
+  "id": "runtime-3e8bd10760a9f9a4e2ed",
+  "name": "WeatherPreset::operator==",
+  "description": "判断两份天气预设的两层云、星空强度密度与角度、云色及雾、日光和环境光倍率是否一致。",
+  "order": 55,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::WeatherPreset::operator==",
+      "header": "RuntimeWeatherApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeWeatherApi.h",
+      "signatures": [
+        {
+          "line": 29,
+          "condition": "",
+          "declaration": "bool operator==(const WeatherPreset& other) const;",
+          "parameters": [
+            {
+              "name": "other",
+              "type": "const WeatherPreset &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入另一份天气预设，与当前值逐项比较。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "所有比较项相同返回 true，任一不同返回 false，不改动天气预设。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值运算，输入在读取期间无并发写入即可跨线程使用。",
+      "lifetime": "仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "usage": "所有比较项相同返回 true，任一不同返回 false，不改动天气预设。\n浮点按分量精确比较，不做容差判断或合法性检查。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeWeatherApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(const WeatherPreset& weatherPreset, const WeatherPreset& other) {\n    return weatherPreset == other;\n}"
+    }
+  }
+}

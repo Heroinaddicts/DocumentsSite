@@ -1,0 +1,102 @@
+{
+  "id": "runtime-0cb4afd175b897839ce0",
+  "name": "VegetationEffectsSettings",
+  "description": "作用于单个视口的植被表现选项，不保存到场景或材质。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::VegetationEffectsSettings",
+      "header": "RuntimeVegetationEffectsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeVegetationEffectsApi.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "struct VegetationEffectsSettings {\n    float LODTransitionWidth=4;\n    bool SmoothBillboards=true;\n    float WindStrength=0;\n    float WindSpeed=1;\n    Vector2 WindDirection{1,0};\n    float LeafTransmission=0;\n    Color SeasonTint{1,1,1,1};\n    float DistanceAAStart=40;\n    float DistanceAAEnd=80;\n    float DistanceAAStrength=0;\n    bool UseFixedTime=false;\n    double FixedTimeSeconds=0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "LODTransitionWidth",
+          "type": "float",
+          "value": "4",
+          "description": "相邻细节级别的过渡带总宽度，米，0 表示直接切换。"
+        },
+        {
+          "name": "SmoothBillboards",
+          "type": "bool",
+          "value": "true",
+          "description": "在广告牌视角变化时启用平滑过渡。"
+        },
+        {
+          "name": "WindStrength",
+          "type": "float",
+          "value": "0",
+          "description": "每米高度的水平偏移比例，范围 0 到 1。"
+        },
+        {
+          "name": "WindSpeed",
+          "type": "float",
+          "value": "1",
+          "description": "风动每秒周期数，不能为负。"
+        },
+        {
+          "name": "WindDirection",
+          "type": "Vector2",
+          "value": "{1,0}",
+          "description": "世界 XZ 平面风向，使用时归一化。"
+        },
+        {
+          "name": "LeafTransmission",
+          "type": "float",
+          "value": "0",
+          "description": "裁切叶片背光透射强度，范围 0 到 1。"
+        },
+        {
+          "name": "SeasonTint",
+          "type": "Color",
+          "value": "{1,1,1,1}",
+          "description": "线性 RGB 乘色，忽略 Alpha。"
+        },
+        {
+          "name": "DistanceAAStart",
+          "type": "float",
+          "value": "40",
+          "description": "开始远景植被过滤的距离，单位米。"
+        },
+        {
+          "name": "DistanceAAEnd",
+          "type": "float",
+          "value": "80",
+          "description": "远景过滤达到完整权重的距离，单位米，必须大于起点。"
+        },
+        {
+          "name": "DistanceAAStrength",
+          "type": "float",
+          "value": "0",
+          "description": "远处叶片在超采样颜色和阴影遮罩中的过滤强度，0 到 1，不改变项目采样网格。"
+        },
+        {
+          "name": "UseFixedTime",
+          "type": "bool",
+          "value": "false",
+          "description": "是否固定植被时间以便复现实验。"
+        },
+        {
+          "name": "FixedTimeSeconds",
+          "type": "double",
+          "value": "0",
+          "description": "固定风动相位使用的秒数。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IVegetationEffectsView::SetVegetationEffects 使用。为当前视口整体设置植被效果，按变化内容使绘制准备或阴影缓存失效。\n接口由视口提供，随视口失效。设置或统计按值交付，可由调用方独立保存。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeVegetationEffectsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetVegetationEffects(\n        IVegetationEffectsView& vegetationEffectsView,\n        const VegetationEffectsSettings& settings) {\n    return vegetationEffectsView.SetVegetationEffects(settings);\n}"
+    }
+  }
+}

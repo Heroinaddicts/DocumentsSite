@@ -1,0 +1,35 @@
+{
+  "id": "runtime-4baa4f7c62e7ad960db2",
+  "name": "IScene::GetEnvironmentLighting",
+  "description": "读取当前场景的环境照明设置，便于复制后修改。",
+  "order": 68,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IScene::GetEnvironmentLighting",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 304,
+          "condition": "",
+          "declaration": "virtual const EnvironmentLightingSettings& GetEnvironmentLighting() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const EnvironmentLightingSettings&",
+              "description": "返回完整设置的只读引用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "场景持有该引用，修改设置或卸载场景前先复制。",
+      "usage": "返回完整设置的只读引用。\n仅反映场景配置，不能证明关联资源或 GPU 上传已就绪。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\ndecltype(auto) ReadEnvironmentLighting(const IScene& scene) {\n    return scene.GetEnvironmentLighting();\n}"
+    }
+  }
+}

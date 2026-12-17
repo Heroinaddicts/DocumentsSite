@@ -1,0 +1,29 @@
+{
+  "id": "fw-c257e2d821d4cc2e",
+  "name": "PendingRequest",
+  "description": "脚本发起请求时立即获得的入队结果和重试票据。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutFramework::PendingRequest",
+      "header": "GameSproutFramework/Requests.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Requests.h",
+      "signatures": [
+        {
+          "line": 297,
+          "condition": "",
+          "declaration": "class PendingRequest {\npublic:\n    PendingRequest() = default;\n    explicit operator bool() const noexcept;\n    [[nodiscard]] std::uint64_t Id() const noexcept;\n    [[nodiscard]] const std::string& Error() const noexcept;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程处理。规则与回执由 Runtime 分别派发。",
+      "lifetime": "票据只弱引用待处理记录。复制或丢弃票据不会取消请求，跨实例、换连接或收到结果后不可重试。",
+      "usage": "先判断票据，再等待回调。票据有效不保证业务已接受。超时或断开连接时结果可能未知，重新调用 Request 会生成一笔新业务。",
+      "example": "auto pending = Request(UseItem{7}, [](Reply reply) {\n    if (!reply.Accepted()) { auto reason = reply.Reason(); }\n});\nif (!pending) { auto error = pending.Error(); }"
+    }
+  }
+}

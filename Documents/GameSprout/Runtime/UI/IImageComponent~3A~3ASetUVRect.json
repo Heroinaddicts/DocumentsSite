@@ -1,0 +1,53 @@
+{
+  "id": "runtime-5adeab0f33bd5839ed3b",
+  "name": "IImageComponent::SetUVRect",
+  "description": "设置图像的采样起点和范围，以显示纹理中的一个区域。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IImageComponent::SetUVRect",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 363,
+          "condition": "",
+          "declaration": "virtual void SetUVRect(const Rect& rect) = 0;",
+          "parameters": [
+            {
+              "name": "rect",
+              "type": "const Rect &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 UV 单位的 Rect，Position 和 Size 每轴均须有限，宽高可为零但不能为负。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入 UV 单位的 Rect，Position 和 Size 每轴均须有限，宽高可为零但不能为负。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。不同的合法矩形写入后通知组件变更，不裁剪到单位区间。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程调用，与组件变更、布局和销毁串行执行。",
+      "lifetime": "仅在组件有效时调用。组件保存参数值，不保留调用者的存储。",
+      "usage": "无返回值。不同的合法矩形写入后通知组件变更，不裁剪到单位区间。\n任何非有限分量或负尺寸都会使整次修改被忽略。重复设置无通知。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseSetUVRect(IImageComponent& image, const Rect& rect) {\n    image.SetUVRect(rect);\n}"
+    }
+  }
+}

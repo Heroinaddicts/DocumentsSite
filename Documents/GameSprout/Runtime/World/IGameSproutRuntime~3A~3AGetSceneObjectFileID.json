@@ -1,0 +1,63 @@
+{
+  "id": "runtime-e89a18346f2d9b355f96",
+  "name": "IGameSproutRuntime::GetSceneObjectFileID",
+  "description": "反查对象已登记的场景文件编号，供序列化和引用修复。",
+  "order": 98,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::GetSceneObjectFileID",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 663,
+          "condition": "",
+          "declaration": "virtual bool GetSceneObjectFileID(const IGameObject*, std::uint64_t&) const;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const IGameObject *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "输入要反查的本 Runtime 对象。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "std::uint64_t &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出所属场景的 FileID，成功才写入，已绑定的场景根为 0。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "找到对应场景的绑定返回 true，不会自动分配文件编号。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "对象未知、无场景、已暂存、未绑定或绑定归属不同",
+          "effect": "返回 false，输出保持原值。"
+        }
+      ],
+      "threading": "在 Runtime 所属宿主线程调用。",
+      "lifetime": "返回编号是场景内的值。销毁过程中若映射仍在，仍可用于记录缺失引用。",
+      "usage": "找到对应场景的绑定返回 true，不会自动分配文件编号。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool ReadSceneObjectFileID(\n        const IGameSproutRuntime& runtime,\n        const IGameObject* node,\n        std::uint64_t& id) {\n    return runtime.GetSceneObjectFileID(node, id);\n}"
+    }
+  }
+}

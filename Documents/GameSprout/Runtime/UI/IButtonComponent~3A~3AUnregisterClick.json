@@ -1,0 +1,58 @@
+{
+  "id": "runtime-d3c91eb540b3a0e1185e",
+  "name": "IButtonComponent::UnregisterClick",
+  "description": "用登记时的令牌移除本按钮上一条点击订阅，防止之后再次调用。",
+  "order": 66,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IButtonComponent::UnregisterClick",
+      "header": "RuntimeUIApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeUIApi.h",
+      "signatures": [
+        {
+          "line": 89,
+          "condition": "",
+          "declaration": "virtual bool UnregisterClick(std::uint64_t token) = 0;",
+          "parameters": [
+            {
+              "name": "token",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入同一按钮的 RegisterClick 返回的非零令牌。不同按钮可以拥有相同数值的令牌。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入同一按钮的 RegisterClick 返回的非零令牌。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "找到并删除订阅时返回 true。派发中尚未执行的该项会跳过，正在执行的回调继续到返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "0、未知或已注销的令牌",
+          "effect": "返回 false。不得在失效的按钮指针上重试。"
+        }
+      ],
+      "threading": "宿主线程调用，允许在点击回调内同步注销。",
+      "lifetime": "令牌仅在对应按钮的这次订阅期间有效。删除登记项不会提前销毁当前正在执行的回调副本。",
+      "usage": "保存注册成功返回的句柄。真实界面在挂接时注册、释放前注销，回调目标可能被销毁时应先重新查询。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeUIApi.h\"\n#include <functional>\n\nusing namespace GameSproutRuntime;\n\nvoid Listen(IButtonComponent& button, const IButtonComponent::fClickCallback& click,\n            const std::function<void()>& dispatch) {\n    auto token = button.RegisterClick(click);\n    if (!token) return;\n    try { dispatch(); }  // 此期间保持按钮和回调目标存活\n    catch (...) { button.UnregisterClick(token); throw; }\n    button.UnregisterClick(token);\n}"
+    }
+  }
+}

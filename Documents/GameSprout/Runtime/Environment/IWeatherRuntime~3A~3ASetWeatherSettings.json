@@ -1,0 +1,75 @@
+{
+  "id": "runtime-f8d7fec280fa2cd8e968",
+  "name": "IWeatherRuntime::SetWeatherSettings",
+  "description": "应用完整天气配置，统一初始小时和风向、星空角度的周期表示。",
+  "order": 71,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IWeatherRuntime::SetWeatherSettings",
+      "header": "RuntimeWeatherApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeWeatherApi.h",
+      "signatures": [
+        {
+          "line": 128,
+          "condition": "",
+          "declaration": "virtual bool SetWeatherSettings(IScene&,const WeatherSettings&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "IScene &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入本 Runtime 中仍挂接的场景根，调用期间须有效。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入本 Runtime 中仍挂接的场景根，调用期间须有效。"
+                }
+              ]
+            },
+            {
+              "name": "",
+              "type": "const WeatherSettings &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入完整天气设置。小时须有限，昼夜周期为非负模拟秒数，零固定时间。预设和默认闪电均须通过校验。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "小时须有限，昼夜周期为非负模拟秒数，零固定时间。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true。规范化后有变化才刷新画面并记录 WeatherSettingsChanged。更换预设会取消原过渡，关闭会清除云偏移与天气接口发起的活动闪电。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "场景无效或校验不通过",
+          "effect": "返回 false，原设置不变。关闭天气仍可保留环境事件发起的独立闪电。"
+        }
+      ],
+      "threading": "由 Runtime 所属宿主线程调用，和场景时钟、注册表及事件派发串行。",
+      "lifetime": "配置复制到场景，传入对象可在调用后释放。运行状态随场景销毁。",
+      "usage": "成功返回 true。规范化后有变化才刷新画面并记录 WeatherSettingsChanged。更换预设会取消原过渡，关闭会清除云偏移与天气接口发起的活动闪电。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeWeatherApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetWeatherSettings(\n        IWeatherRuntime& weather,\n        IScene& scene,\n        const WeatherSettings& weatherSettings) {\n    return weather.SetWeatherSettings(scene, weatherSettings);\n}"
+    }
+  }
+}

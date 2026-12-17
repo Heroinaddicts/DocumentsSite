@@ -1,0 +1,52 @@
+{
+  "id": "runtime-d9210d311da20d1207e8",
+  "name": "IsValidShadowCastingMode",
+  "description": "检查投影模式是否为已定义的单一枚举值。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::IsValidShadowCastingMode",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 420,
+          "condition": "",
+          "declaration": "inline bool IsValidShadowCastingMode(ShadowCastingMode mode);",
+          "parameters": [
+            {
+              "name": "mode",
+              "type": "ShadowCastingMode",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待校验的 ShadowCastingMode，不是可组合位掩码。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "仅 Off、On、TwoSided 和 ShadowsOnly 返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "非法枚举",
+          "effect": "返回 false。此检查不保证设备已创建阴影贴图。"
+        }
+      ],
+      "threading": "纯值检查，可在调用方线程执行。",
+      "lifetime": "不保存参数，不访问场景或组件。",
+      "usage": "仅 Off、On、TwoSided 和 ShadowsOnly 返回 true。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsValidShadowCastingMode(ShadowCastingMode mode) {\n    return GameSproutRuntime::IsValidShadowCastingMode(mode);\n}"
+    }
+  }
+}

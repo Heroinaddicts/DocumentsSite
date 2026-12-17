@@ -1,0 +1,29 @@
+{
+  "id": "fw-f4b37e3a858971f1",
+  "name": "Schema<KinematicMotionState>::OwnerReader",
+  "description": "为 Owner 视图提供与公开投影相同的值类型。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "alias",
+      "symbol": "GameSproutFramework::Schema<KinematicMotionState>::OwnerReader",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 54,
+          "condition": "",
+          "declaration": "using OwnerReader = T;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期确定。",
+      "lifetime": "类型和静态元数据不持有运行时对象。",
+      "usage": "该模式没有额外私有字段。别名相同并不授予访问其他模式的 Owner 字段的权限。",
+      "example": "static_assert(std::is_same_v<Schema<KinematicMotionState>::OwnerReader, KinematicMotionState>);"
+    }
+  }
+}

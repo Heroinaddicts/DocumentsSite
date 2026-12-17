@@ -1,0 +1,42 @@
+{
+  "id": "runtime-952e5d4e6403ef30abab",
+  "name": "StateSync::Pose",
+  "description": "PoseBuffer 采样得到的世界位姿，按值保存位置和朝向。调用方负责区分实体及其代次，采样失败时原有位姿保持不变。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::StateSync::Pose",
+      "header": "RuntimeStateSync.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeStateSync.h",
+      "signatures": [
+        {
+          "line": 32,
+          "condition": "",
+          "declaration": "struct Pose {\n    WorldPoint Position;\n    Quaternion Rotation;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Position",
+          "type": "WorldPoint",
+          "value": "",
+          "description": "双精度世界位置，单位为米。PoseBuffer 在相邻快照之间按时间线性插值，超出历史范围时取最近的端点。"
+        },
+        {
+          "name": "Rotation",
+          "type": "Quaternion",
+          "value": "",
+          "description": "世界朝向，四元数分量按 XYZW 排列。PoseBuffer 写入时将有效旋转归一化，采样时沿较短的旋转弧插值。"
+        }
+      ],
+      "errors": [],
+      "threading": "由持有实例的线程使用，不能同时读写同一实例。",
+      "lifetime": "状态由持有者管理，跨帧保留同一实例以复用数据，释放时不再使用内部借用地址。",
+      "usage": "示例在第 10 步和第 11 步中点得到 X = 100000.5 米。超出浮点数能精确表示的整数范围时用 SampleAt。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeStateSync.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Midpoint(StateSync::Pose& middle) {\n    StateSync::PoseBuffer<8> history;\n    if (!history.Push(10, {100000.0, 0, 0}, Quaternion{}) ||\n        !history.Push(11, {100001.0, 0, 0}, Quaternion{})) return false;\n    if (history.Size() != 2 || history.LatestTick() != 11) return false;\n    StateSync::Pose check;\n    if (!history.Sample(10.5, check) || !history.SampleAt(10, 0.5, middle)) return false;\n    history.Clear();\n    return middle.Position == check.Position;\n}"
+    }
+  }
+}

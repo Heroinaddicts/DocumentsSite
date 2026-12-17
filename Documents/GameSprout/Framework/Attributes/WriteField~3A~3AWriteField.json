@@ -1,0 +1,41 @@
+{
+  "id": "fw-06f548d36cbd777a",
+  "name": "WriteField::WriteField",
+  "description": "将单个字段的写入代理绑定到框架属性草稿。",
+  "order": 26,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::WriteField::WriteField",
+      "header": "GameSproutFramework/Attributes.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Attributes.h",
+      "signatures": [
+        {
+          "line": 220,
+          "condition": "",
+          "declaration": "explicit WriteField(Detail::Draft<T>& draft) noexcept;",
+          "parameters": [
+            {
+              "name": "draft",
+              "type": "Detail::Draft<T>&",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "由属性存储持有、与 Member 所指状态同类型的草稿。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑、注册、通知、注销和析构都在同一世界的所属线程串行完成。",
+      "lifetime": "绑定使用引用，草稿寿命必须覆盖代理。不得把回调内的字段代理保存到外部。",
+      "usage": "供生成的 Schema<T>::Writer 构造函数初始化字段使用。游戏脚本在 State 或 Edit 回调收到的 Writer 上访问字段，不自行持有 Detail 草稿。",
+      "example": "struct HealthWriter {\n    WriteField<&Vitals::Health> Health;\n    explicit HealthWriter(GameSproutFramework::Detail::Draft<Vitals>& draft) : Health(draft) {}\n};"
+    }
+  }
+}

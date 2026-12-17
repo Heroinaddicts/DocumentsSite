@@ -1,0 +1,29 @@
+{
+  "id": "runtime-fc45dd7890ef02f75ada",
+  "name": "IVegetationEffectsView",
+  "description": "按视口查询的植被效果扩展，拒绝非法值时保留全部上次设置。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::IVegetationEffectsView",
+      "header": "RuntimeVegetationEffectsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeVegetationEffectsApi.h",
+      "signatures": [
+        {
+          "line": 24,
+          "condition": "",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE IVegetationEffectsView {\npublic:\n    virtual ~IVegetationEffectsView()=default;\n    virtual bool SetVegetationEffects(const VegetationEffectsSettings& settings)=0;\n    virtual VegetationEffectsSettings GetVegetationEffects() const=0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "视口由创建者释放，必须先于 Runtime 和资源服务销毁。从视口取得的扩展接口不可单独释放。",
+      "usage": "查阅当前视口的植被过渡、风、季节色调、背光和远距过滤参数。\n接口由视口提供，随视口失效。设置或统计按值交付，可由调用方独立保存。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeVegetationEffectsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadVegetationEffects(const IVegetationEffectsView& vegetationEffectsView) {\n    return vegetationEffectsView.GetVegetationEffects();\n}"
+    }
+  }
+}

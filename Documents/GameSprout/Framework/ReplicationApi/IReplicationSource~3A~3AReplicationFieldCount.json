@@ -1,0 +1,47 @@
+{
+  "id": "fw-605c69025190f4d9",
+  "name": "IReplicationSource::ReplicationFieldCount",
+  "description": "取得当前接收方应看到的完整字段数。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::IReplicationSource::ReplicationFieldCount",
+      "header": "GameSproutFramework/ReplicationApi.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/ReplicationApi.h",
+      "signatures": [
+        {
+          "line": 31,
+          "condition": "",
+          "declaration": "virtual std::size_t ReplicationFieldCount(bool owner) const noexcept = 0;",
+          "parameters": [
+            {
+              "name": "owner",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前接收方是否有权访问 Owner 字段，由权威归属决定。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::size_t",
+              "description": "所需 ReplicationField 元素数，无状态源为 0。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由复制会话在 Runtime 所属线程同步调用。接口函数不得抛出异常。",
+      "lifetime": "字段缓冲由调用方提供。脚本接口、跨度及底层数据仅在本次调用期间借用。",
+      "usage": "公开投影只含 Relevant，获得授权后再加 Owner。永远不包含 ServerOnly。",
+      "example": "if (source.ReplicationSchema() == 0) return;\nstd::vector<ReplicationField> fields(source.ReplicationFieldCount(owner));\nif (!source.ReadProjection(owner, fields)) return;"
+    }
+  }
+}

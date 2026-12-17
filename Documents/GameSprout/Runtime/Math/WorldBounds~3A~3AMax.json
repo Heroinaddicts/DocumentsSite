@@ -1,0 +1,35 @@
+{
+  "id": "runtime-2de15955dedd66d00d28",
+  "name": "WorldBounds::Max",
+  "description": "求双精度世界轴对齐包围盒沿各轴的上界。",
+  "order": 89,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::WorldBounds::Max",
+      "header": "Math/WorldMath.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/WorldMath.h",
+      "signatures": [
+        {
+          "line": 49,
+          "condition": "",
+          "declaration": "constexpr WorldPoint Max() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "WorldPoint",
+              "description": "返回 Center + Extents 的 WorldPoint 最大角点，单位为米。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可在任意线程并发只读调用，计算期间须避免并发改写参与运算的对象。",
+      "lifetime": "结果按值返回，可独立于参与计算的对象使用。",
+      "usage": "返回 Center + Extents 的 WorldPoint 最大角点，单位为米。\nExtents 按非负半尺寸解释。不会将完整尺寸除以二，也不会检查非有限或溢出。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/WorldMath.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseMax(const WorldBounds& worldBounds) {\n    return worldBounds.Max();\n}"
+    }
+  }
+}

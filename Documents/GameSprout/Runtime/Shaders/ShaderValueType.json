@@ -1,0 +1,66 @@
+{
+  "id": "runtime-410e06c3c43365f52eb6",
+  "name": "ShaderValueType",
+  "description": "常量成员和材质数值属性共同使用的精确数据类型，限定为 32 位浮点标量与向量、带符号或无符号整数。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::ShaderValueType",
+      "header": "RuntimeShaderData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeShaderData.h",
+      "signatures": [
+        {
+          "line": 18,
+          "condition": "",
+          "declaration": "enum class ShaderValueType : std::uint8_t {\n    Float,\n    Int,\n    UInt,\n    Float2,\n    Float3,\n    Float4\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Float",
+          "type": "",
+          "value": "0",
+          "description": "单个有限 32 位浮点数，读取 Numbers 的第一个分量并写入 4 字节，是默认属性类型。"
+        },
+        {
+          "name": "Int",
+          "type": "",
+          "value": "1",
+          "description": "有符号 32 位整数，从 Integer 读取并按原始 4 字节写入，避免经浮点转换而损失精度。"
+        },
+        {
+          "name": "UInt",
+          "type": "",
+          "value": "2",
+          "description": "无符号 32 位整数，从 Unsigned 读取并按原始 4 字节写入，适合传递标志位。"
+        },
+        {
+          "name": "Float2",
+          "type": "",
+          "value": "3",
+          "description": "两个有限 32 位浮点分量，依序取 Numbers 前两项，占 8 字节，可表示二维纹理坐标。"
+        },
+        {
+          "name": "Float3",
+          "type": "",
+          "value": "4",
+          "description": "三个有限 32 位浮点分量，依序取 Numbers 前三项，占 12 字节，后续字段位置以反射偏移为准。"
+        },
+        {
+          "name": "Float4",
+          "type": "",
+          "value": "5",
+          "description": "四个有限 32 位浮点分量，读取完整 Numbers 数组，占 16 字节，可表示颜色或纹理缩放与偏移。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Int 枚举值的精确相等。有符号 32 位整数，从 Integer 读取并按原始 4 字节写入，避免经浮点转换而损失精度。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeShaderData.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsInt(ShaderValueType value) {\n    return value == ShaderValueType::Int;\n}"
+    }
+  }
+}

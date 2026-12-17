@@ -1,0 +1,6 @@
+{
+  "id": "fw-3ceccb70f35d31c9",
+  "name": "CharacterMovement",
+  "description": "角色的持续输入、目的地、动态刚体固定步与表现校正。",
+  "order": 5
+}

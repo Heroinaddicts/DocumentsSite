@@ -1,0 +1,85 @@
+{
+  "id": "runtime-35fe90b068cbaf77d3ba",
+  "name": "IPrefabOriginRuntime::GetPrefabOrigin",
+  "description": "通过可选的预制体来源扩展，读取动态实例中原始节点创建时的身份，换父不会改变来源。",
+  "order": 87,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IPrefabOriginRuntime::GetPrefabOrigin",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 615,
+          "condition": "",
+          "declaration": "virtual bool GetPrefabOrigin(const IGameObject*, ResourceReference&, std::uint64_t& rootRuntimeId, std::uint64_t& sourceId) const = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const IGameObject *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "输入本 Runtime 有效场景中原始实例节点的借用指针。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "ResourceReference &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出创建实例所用的资源引用，直接传入 PrefabData 创建时写入空引用。",
+              "constraints": []
+            },
+            {
+              "name": "rootRuntimeId",
+              "type": "std::uint64_t &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出实例原根的运行时 ID，适合将同一次创建的节点归组。",
+              "constraints": []
+            },
+            {
+              "name": "sourceId",
+              "type": "std::uint64_t &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出模板内该对象的源 ID，对应 PrefabObjectMapping 的 SourceID。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "找到创建时的来源记录返回 true，并同时写入资源、原根 ID 和源对象 ID。查询不会加载资源。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "非所属线程、空指针、对象不在当前 Runtime 的有效场景中，或普通作者节点和实例化后新加的节点没有来源记录",
+          "effect": "返回 false，三个输出均不改写。"
+        }
+      ],
+      "threading": "限 Runtime 所属线程，只读查询已挂接对象。",
+      "lifetime": "扩展指针借自 Runtime。返回的身份值不延长原根寿命，原根可能已销毁，使用时按 ID 重新查询。",
+      "usage": "找到创建时的来源记录返回 true，并同时写入资源、原根 ID 和源对象 ID。查询不会加载资源。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool ReadPrefabOrigin(\n        const IPrefabOriginRuntime& prefabOriginRuntime,\n        const IGameObject* node,\n        ResourceReference& resource,\n        std::uint64_t& rootRuntimeId,\n        std::uint64_t& sourceId) {\n    return prefabOriginRuntime.GetPrefabOrigin(node, resource, rootRuntimeId, sourceId);\n}"
+    }
+  }
+}

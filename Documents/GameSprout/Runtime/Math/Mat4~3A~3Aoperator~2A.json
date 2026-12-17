@@ -1,0 +1,72 @@
+{
+  "id": "runtime-22c552b93371e929b752",
+  "name": "Mat4::operator*",
+  "description": "按列向量顺序组合两个单精度四阶矩阵，先作用右矩阵。\n将单精度四维列向量乘以当前矩阵，得到完整齐次结果。",
+  "order": 29,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::Mat4::operator*",
+      "header": "Math/Mat4.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/Mat4.h",
+      "signatures": [
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "constexpr Mat4 operator*(const Mat4& value) const;",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const Mat4 &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "value 输入右侧 Mat4，其输出空间应与当前矩阵的输入空间一致。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Mat4",
+              "description": "返回当前矩阵乘 value 的 Mat4，每项为左矩阵行与右矩阵列的单精度乘加结果。"
+            }
+          ]
+        },
+        {
+          "line": 22,
+          "condition": "",
+          "declaration": "constexpr Vector4 operator*(Vector4 value) const;",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "Vector4",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "value 输入 XYZW 列向量，仿射点取 W=1，方向取 W=0。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector4",
+              "description": "返回四行与输入分别点积的 Vector4，包括变换后的 W。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可在任意线程并发只读调用，计算期间须避免并发改写参与运算的对象。",
+      "lifetime": "结果按值返回，可独立于参与计算的对象使用。",
+      "usage": "重载 1　返回当前矩阵乘 value 的 Mat4，每项为左矩阵行与右矩阵列的单精度乘加结果。\n重载 2　返回四行与输入分别点积的 Vector4，包括变换后的 W。\n重载 1　不检查空间是否匹配或数值溢出。对大世界平移应使用双精度路径避免消去小位移。\n重载 2　不做透视除法、视锥裁剪或有限性检查。转换到 NDC 前要验证 W。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/Mat4.h\"\n\nusing namespace GameSproutRuntime;\n\nauto Apply(const Mat4& mat4, const Mat4& value) {\n    return mat4 * value;\n}"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "fw-1a96c1c4c5e6f042",
+  "name": "Caller::ControlsTarget",
+  "description": "读取服务端对本次请求的控制判定。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::Caller::ControlsTarget",
+      "header": "GameSproutFramework/Requests.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Requests.h",
+      "signatures": [
+        {
+          "line": 212,
+          "condition": "",
+          "declaration": "[[nodiscard]] bool ControlsTarget() const noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "单机或本次控制核验通过时返回 true。之后换控不修改这份快照。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程处理。规则与回执由 Runtime 分别派发。",
+      "lifetime": "限当前世界和原请求实例。回调传入的引用不可保留，跨帧仅保存值或票据。",
+      "usage": "联机要求发送时附带的控制代次仍匹配当前玩家和目标。转交后再交回同一人也要重新请求。Owner 私有属性授权与此判断无关。",
+      "example": "if (!caller.ControlsTarget()) return Reply::Reject(\"Control required\");"
+    }
+  }
+}

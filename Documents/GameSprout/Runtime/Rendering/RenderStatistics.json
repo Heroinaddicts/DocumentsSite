@@ -1,0 +1,276 @@
+{
+  "id": "runtime-a1514fbfe5279a05f79b",
+  "name": "RenderStatistics",
+  "description": "视口最近一次渲染操作的统计，按帧重新计数。读取时先检查 Render 结果，跨帧比较应复制统计值。",
+  "order": 48,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::RenderStatistics",
+      "header": "RuntimeRenderApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeRenderApi.h",
+      "signatures": [
+        {
+          "line": 156,
+          "condition": "",
+          "declaration": "struct RenderStatistics {\n    std::uint32_t DrawCalls = 0;\n    std::uint32_t Triangles = 0;\n    std::uint32_t VisibleObjects = 0;\n    std::uint32_t SkippedObjects = 0;\n    std::uint32_t Width = 0;\n    std::uint32_t Height = 0;\n    std::uint32_t InstancedDrawCalls = 0;\n    std::uint32_t InstancedInstances = 0;\n    std::uint32_t SavedDrawCalls = 0;\n    std::uint32_t InstanceBufferUploads = 0;\n    std::uint64_t ResidentInstanceBytes = 0;\n    std::uint32_t SceneSnapshotRebuilds = 0;\n    std::uint32_t LightSnapshotRebuilds = 0;\n    std::uint32_t ShadowDrawCalls = 0;\n    std::uint32_t ShadowMapUpdates = 0;\n    std::uint32_t ShadowCascadeCount = 0;\n    bool RequiresContinuousRendering = false;\n    bool LayeredShadows = false;\n    std::uint32_t StaticShadowMapUpdates = 0;\n    std::uint32_t DynamicShadowMapUpdates = 0;\n    std::uint32_t StaticShadowDrawCalls = 0;\n    std::uint32_t DynamicShadowDrawCalls = 0;\n    std::uint32_t UIDrawCalls = 0;\n    std::uint32_t UITriangles = 0;\n    std::uint32_t StaticShadowCascadesUpdated = 0;\n    std::uint64_t InstanceTransformUploadBytes = 0;\n    std::uint64_t InstanceVisibilityUploadBytes = 0;\n    bool TexturePrefetchPending = false;\n    std::uint32_t PrefetchedTextures = 0;\n    std::uint64_t PrefetchUploadBytes = 0;\n    std::uint32_t SpotShadowLights = 0;\n    std::uint32_t SpotShadowTilesUpdated = 0;\n    std::uint32_t SpotShadowDrawCalls = 0;\n    std::uint32_t PlanarReflectionDrawCalls = 0;\n    std::uint32_t PlanarReflectionWidth = 0;\n    std::uint32_t PlanarReflectionHeight = 0;\n    std::uint32_t ReflectionProbeDrawCalls = 0;\n    std::uint64_t InstanceSkinPaletteUploadBytes = 0;\n    std::uint32_t SkinnedInstancedDrawCalls = 0;\n    std::uint32_t SkinnedInstancedInstances = 0;\n    std::uint32_t VisibleVegetationInstances = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "DrawCalls",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "当前视口颜色绘制次数，含参考网格、天空、场景、调试、UI 和实际执行的全屏合成，阴影及平面反射采集另计。"
+        },
+        {
+          "name": "Triangles",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "当前视口颜色绘制的三角形数，网格按分段三角数乘实例数累计，含 UI 和填充调试几何，线段不计入。"
+        },
+        {
+          "name": "VisibleObjects",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "至少有一个分段进入主颜色绘制列表的对象条目数，同一植被实例的不同部件可能分别计数。"
+        },
+        {
+          "name": "SkippedObjects",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "抽取或准备期间因剔除、资源、变换或分段不可用等原因跳过的条目数，部分分段可见的对象可能也计入。"
+        },
+        {
+          "name": "Width",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "实际颜色目标宽度，单位像素。窗口暂不可用或离屏目标暂停时为 0，内部超采样不改变此值。"
+        },
+        {
+          "name": "Height",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "实际颜色目标高度，单位像素。与宽度一起用于判断本次是否取得有效绘制目标。"
+        },
+        {
+          "name": "InstancedDrawCalls",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "主颜色绘制中一次提交超过一个实例的批次数，已包含在 DrawCalls 中，逐对象绘制不计入。"
+        },
+        {
+          "name": "InstancedInstances",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "多实例颜色批次所覆盖的网格分段实例总数，一个对象有多个分段时可重复计数。"
+        },
+        {
+          "name": "SavedDrawCalls",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "相对于相同分段逐实例绘制节省的颜色提交次数，每个多实例批次按实例数减 1 累加。"
+        },
+        {
+          "name": "InstanceBufferUploads",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "本帧实例变换、可见索引和蒙皮调色板等缓冲的上传批次数，一批可包含多段局部写入。"
+        },
+        {
+          "name": "ResidentInstanceBytes",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "当前视口持有的实例变换、索引、骨骼调色板及相关阴影实例缓冲容量之和，单位字节，包含预留空间。"
+        },
+        {
+          "name": "SceneSnapshotRebuilds",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "本帧 CPU 重新构建场景对象快照的次数，复用已有快照或仅增量更新时可为 0。"
+        },
+        {
+          "name": "LightSnapshotRebuilds",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "本帧 CPU 重新抽取光源快照的次数，沿用旧光照快照时为 0。"
+        },
+        {
+          "name": "ShadowDrawCalls",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "主视口阴影深度绘制次数，包含方向光阴影各层和聚光灯阴影，与主颜色 DrawCalls 分开统计。"
+        },
+        {
+          "name": "ShadowMapUpdates",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "阴影图集更新次数，分层时静态与动态分别计数，聚光灯图集更新也计入，完整复用时可为 0。"
+        },
+        {
+          "name": "ShadowCascadeCount",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "本帧使用的方向光阴影级联数，缓存命中时仍可能非零，无方向光阴影时为 0。"
+        },
+        {
+          "name": "RequiresContinuousRendering",
+          "type": "bool",
+          "value": "false",
+          "description": "是否需要宿主持续请求重绘，例如可见着色器读取帧数据或植被风动按实时推进，默认关闭。"
+        },
+        {
+          "name": "LayeredShadows",
+          "type": "bool",
+          "value": "false",
+          "description": "是否按静态和动态层处理方向光阴影，可由静态投影缓存或交互变换预览触发，默认关闭。"
+        },
+        {
+          "name": "StaticShadowMapUpdates",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "分层方向光静态图集在本帧的更新次数，局部修补也计入，复用时为 0。"
+        },
+        {
+          "name": "DynamicShadowMapUpdates",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "分层方向光动态图集本帧的更新次数，反映活动投影物或交互预览产生的刷新工作。"
+        },
+        {
+          "name": "StaticShadowDrawCalls",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "静态方向光阴影层实际执行的深度绘制次数，包含在 ShadowDrawCalls 中。"
+        },
+        {
+          "name": "DynamicShadowDrawCalls",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "动态方向光阴影层实际执行的深度绘制次数，独立于静态层和聚光灯的绘制数。"
+        },
+        {
+          "name": "UIDrawCalls",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "本帧屏幕 UI 绘制批次数，计入总 DrawCalls，宿主的屏幕调试覆盖层另计。"
+        },
+        {
+          "name": "UITriangles",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "屏幕 UI 批次按顶点数除以 3 累计的三角形数，已计入 Triangles，不含屏幕调试三角形。"
+        },
+        {
+          "name": "StaticShadowCascadesUpdated",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "本帧实际触及的静态方向光阴影级联图块数，按更新掩码计数，包含只修补局部的图块。"
+        },
+        {
+          "name": "InstanceTransformUploadBytes",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "本帧实际上传的实例变换数据量，单位字节。完整替换计整包，局部写入只累计更新区间。"
+        },
+        {
+          "name": "InstanceVisibilityUploadBytes",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "本帧颜色和阴影等实例流上传的可见索引数据量，单位字节，索引序列未变时跳过对应上传。"
+        },
+        {
+          "name": "TexturePrefetchPending",
+          "type": "bool",
+          "value": "false",
+          "description": "是否仍有纹理预读、排队或分帧上传工作，按需绘制的宿主在为真时应继续请求后续帧。"
+        },
+        {
+          "name": "PrefetchedTextures",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "本帧通过预取完成上传并成功建立采样器的纹理数量，不包含只读入或部分上传的纹理。"
+        },
+        {
+          "name": "PrefetchUploadBytes",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "本帧通过预取路径成功上传的纹理行数据量，单位字节，按上传行数乘行跨度累计。"
+        },
+        {
+          "name": "SpotShadowLights",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "经过接收物、视锥、距离、优先级与数量预算筛选并取得有效阴影投影的聚光灯数。"
+        },
+        {
+          "name": "SpotShadowTilesUpdated",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "聚光灯阴影图集本帧实际更新的图块数，缓存复用的灯即使被选中也不计入更新。"
+        },
+        {
+          "name": "SpotShadowDrawCalls",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "聚光灯阴影阶段新增的深度绘制次数，是 ShadowDrawCalls 中对应聚光灯的部分。"
+        },
+        {
+          "name": "PlanarReflectionDrawCalls",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "平面反射采集视图执行的颜色绘制次数，与主视口颜色绘制分开统计，未采集时为 0。"
+        },
+        {
+          "name": "PlanarReflectionWidth",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "本帧平面反射采集目标宽度，单位像素，未执行采集时为 0。"
+        },
+        {
+          "name": "PlanarReflectionHeight",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "本帧平面反射采集目标高度，单位像素，未执行采集时为 0。"
+        },
+        {
+          "name": "ReflectionProbeDrawCalls",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "主颜色绘制中使用局部反射探针立方体贴图的批次数，按批次统计，不代表探针数量。"
+        },
+        {
+          "name": "InstanceSkinPaletteUploadBytes",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "本帧实例蒙皮骨骼调色板的上传字节数，包含实际上传的矩阵区间以及布局改变时的偏移表。"
+        },
+        {
+          "name": "SkinnedInstancedDrawCalls",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "主颜色多实例批次中使用蒙皮的绘制次数，是 InstancedDrawCalls 的子集。"
+        },
+        {
+          "name": "SkinnedInstancedInstances",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "多实例蒙皮颜色批次内的实例总数，按网格分段累计，同一角色的不同分段可分别计数。"
+        },
+        {
+          "name": "VisibleVegetationInstances",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "对主相机颜色画面贡献至少一个可见分段的植被株数，同一株的多个原型部件和材质分段只计一次。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 DrawCalls。当前视口颜色绘制次数，含参考网格、天空、场景、调试、UI 和实际执行的全屏合成，阴影及平面反射采集另计。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeRenderApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadDrawCalls(const RenderStatistics& data) {\n    return data.DrawCalls;\n}"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "runtime-c9b4275ffa28d489f38b",
+  "name": "CameraProjection",
+  "description": "从相机空间投射到画面的几何方式。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::CameraProjection",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 442,
+          "condition": "",
+          "declaration": "enum class CameraProjection {\n    Perspective,\n    Orthographic\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Perspective",
+          "type": "",
+          "value": "0",
+          "description": "透视投影，远处同等尺寸的对象看起来更小。"
+        },
+        {
+          "name": "Orthographic",
+          "type": "",
+          "value": "1",
+          "description": "正交投影，使用固定垂直跨度且尺寸不随距离缩小。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Orthographic 枚举值的精确相等。正交投影，使用固定垂直跨度且尺寸不随距离缩小。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsOrthographic(CameraProjection value) {\n    return value == CameraProjection::Orthographic;\n}"
+    }
+  }
+}

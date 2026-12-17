@@ -1,0 +1,88 @@
+{
+  "id": "fw-a30f688c69f8adcc",
+  "name": "PlayerView::DispatchInput",
+  "description": "按目标当前身份同步执行或向本人角色提交输入。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::PlayerView::DispatchInput",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 360,
+          "condition": "",
+          "declaration": "InputDispatchResult DispatchInput(std::uint64_t object, PlayerInput input, const std::function<void(const PlayerInput&)>& execute = {}) const;",
+          "parameters": [
+            {
+              "name": "object",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本世界普通对象的 Runtime ID，来自 Self() 或 GetInstanceID()，不传网络 ID。",
+              "constraints": []
+            },
+            {
+              "name": "input",
+              "type": "PlayerInput",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前帧的输入值，失焦先清零，再校验方向和目标。",
+              "constraints": []
+            },
+            {
+              "name": "execute",
+              "type": "const std::function<void(const PlayerInput&)>&",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "{}",
+              "nullable": true,
+              "unit": "",
+              "description": "本地与权威路径同步调用 void(const PlayerInput&)，不会保存或发送函数。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "{}",
+                  "description": "只有不需要在本端执行时才可省略。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "InputDispatchResult",
+              "description": "InputDispatchResult，Submitted 只表示收下意图，不能据此播放已获准的奖励。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "目标停用、暂停、脚本释放或没有控制权",
+          "effect": "返回 Denied，不执行或提交。"
+        },
+        {
+          "when": "输入非法或缺少本地函数",
+          "effect": "分别返回 InvalidInput、MissingHandler。"
+        },
+        {
+          "when": "本地函数抛异常",
+          "effect": "异常交回当前生命周期处理，不转换为成功结果。"
+        }
+      ],
+      "threading": "在当前脚本获派的 Runtime 回调内调用。",
+      "lifetime": "每次进入回调重新取 Players()。只跨帧保存值，并在换世界或重连时重新核对身份。",
+      "usage": "Local 与 Authority 需要同步函数。AutonomousProxy 只提交输入，SimulatedProxy 拒绝。判定 Invalid、Pending 后检查发起者和目标的层级活动、场景模拟开关及释放阶段。",
+      "example": "const auto result = Players().DispatchInput(Self(), {{0, 0, 1}, false, true},\n    [](const PlayerInput& input) { /* 在本世界同步处理 input.Wish */ });"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "runtime-5c0178aa13e78546ef13",
+  "name": "StateSync::FixedStepClock",
+  "description": "按指定频率记录完成的固定步数并累计不足一步的时间。Hertz 必须大于零，默认每秒 60 步。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::StateSync::FixedStepClock",
+      "header": "RuntimeStateSync.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeStateSync.h",
+      "signatures": [
+        {
+          "line": 126,
+          "condition": "",
+          "declaration": "template<std::uint32_t Hertz = 60>\nclass FixedStepClock {\npublic:\n    static constexpr double StepSeconds = 1.0 / Hertz;\n    std::uint64_t Tick() const noexcept;\n    std::uint64_t Step() noexcept;\n    void Clear() noexcept;\n    std::uint32_t Accumulate(double seconds, std::uint32_t maxSteps) noexcept;\n    double Fraction() const noexcept;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由持有实例的线程使用，不能同时读写同一实例。",
+      "lifetime": "状态由持有者管理，跨帧保留同一实例以复用数据，释放时不再使用内部借用地址。",
+      "usage": "示例以每秒 3 米模拟，最多处理 4 步，并计算剩余时间对应的采样时刻。连续推进时让时钟与模拟对象一起存活，仅在重置时清空。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeStateSync.h\"\n\nusing namespace GameSproutRuntime;\n\ndouble Simulate(double seconds, double& position) {\n    StateSync::FixedStepClock<60> clock;\n    const auto count = clock.Accumulate(seconds, 4);\n    for (unsigned i = 0; i < count; ++i) {\n        position += 3.0 * clock.StepSeconds;\n        clock.Step();\n    }\n    const double sample = (clock.Tick() + clock.Fraction()) * clock.StepSeconds;\n    clock.Clear();\n    return sample;\n}"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "runtime-170cea396b125289ecb9",
+  "name": "ShaderCullMode",
+  "description": "按三角形朝向选择剔除面。网格管线会依据镜像变换调整正面绕序。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::ShaderCullMode",
+      "header": "RuntimeShaderData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeShaderData.h",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "enum class ShaderCullMode : std::uint8_t {\n    Off,\n    Front,\n    Back\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Off",
+          "type": "",
+          "value": "0",
+          "description": "关闭正背面剔除，适合需要双面显示的薄片，深度和混合仍由各自的状态控制。"
+        },
+        {
+          "name": "Front",
+          "type": "",
+          "value": "1",
+          "description": "剔除正面，只让背向的三角形进入后续光栅化。"
+        },
+        {
+          "name": "Back",
+          "type": "",
+          "value": "2",
+          "description": "剔除背面，保留正面，是普通网格通道的默认设置。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Front 枚举值的精确相等。剔除正面，只让背向的三角形进入后续光栅化。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeShaderData.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsFront(ShaderCullMode value) {\n    return value == ShaderCullMode::Front;\n}"
+    }
+  }
+}

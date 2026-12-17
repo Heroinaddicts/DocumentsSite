@@ -1,0 +1,48 @@
+{
+  "id": "runtime-30e6b05f5c2e1be6cd52",
+  "name": "InputButtonState",
+  "description": "离散按钮的持续状态和当帧变化。同一帧内按下又松开时两个边沿可同时为真。",
+  "order": 78,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::InputButtonState",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 102,
+          "condition": "",
+          "declaration": "struct InputButtonState {\n    bool Held=false;\n    bool Pressed=false;\n    bool Released=false;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Held",
+          "type": "bool",
+          "value": "false",
+          "description": "当前仍按住。"
+        },
+        {
+          "name": "Pressed",
+          "type": "bool",
+          "value": "false",
+          "description": "本帧发生按下边沿，键盘自动重复不会产生新的按下边沿。"
+        },
+        {
+          "name": "Released",
+          "type": "bool",
+          "value": "false",
+          "description": "本帧发生释放边沿。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Held。当前仍按住。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadHeld(const InputButtonState& data) {\n    return data.Held;\n}"
+    }
+  }
+}

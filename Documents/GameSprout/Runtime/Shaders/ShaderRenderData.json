@@ -1,0 +1,42 @@
+{
+  "id": "runtime-6e95f67b4c690b1f8f8b",
+  "name": "ShaderRenderData",
+  "description": "资源提供器交给 Runtime 的一份预处理自定义着色器，描述名称与绘制通道，程序加载失败会产生资源诊断。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::ShaderRenderData",
+      "header": "RuntimeShaderData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeShaderData.h",
+      "signatures": [
+        {
+          "line": 69,
+          "condition": "",
+          "declaration": "struct ShaderRenderData {\n    std::string Name;\n    std::vector<ShaderPassData> Passes;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Name",
+          "type": "std::string",
+          "value": "",
+          "description": "着色器的描述名称，默认空字符串。资源由 Guid 和 LocalID 定位，实际程序入口另存于各代码变体。"
+        },
+        {
+          "name": "Passes",
+          "type": "std::vector<ShaderPassData>",
+          "value": "",
+          "description": "绘制通道列表，默认空。当前必须恰有一个名称非空且 LightMode 为 Forward 的通道，否则加载失败。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IRuntimeResourceProvider::LoadShader 使用。读取图形程序及反射信息，为各渲染后端建立管线提供输入。\n资源引用仅在调用期间借用，输出数据由调用方持有。关联资源仍以身份引用，需要时另行加载。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeShaderData.h\"\n#include \"RuntimeResourceApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseLoadShader(\n        IRuntimeResourceProvider& provider,\n        const ResourceReference& resource,\n        ShaderRenderData& data,\n        std::string& error) {\n    return provider.LoadShader(resource, data, error);\n}"
+    }
+  }
+}

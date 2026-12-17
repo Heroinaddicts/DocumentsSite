@@ -1,0 +1,171 @@
+{
+  "id": "runtime-6d9e8a09aada4cfc1f6f",
+  "name": "IGameSproutRuntime::AdvanceFrame",
+  "description": "推进完整宿主帧，直接显示当前物理姿态并合并插值历史。\n推进完整帧，并在固定步完成后按给定比例发布上一物理姿态到当前姿态的插值。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::AdvanceFrame",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 742,
+          "condition": "",
+          "declaration": "virtual void AdvanceFrame(float deltaSeconds, std::uint32_t fixedStepCount, float fixedDeltaSeconds) = 0;",
+          "parameters": [
+            {
+              "name": "deltaSeconds",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "s",
+              "description": "输入本帧变量时长，单位秒，须有限且非负。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入本帧变量时长，单位秒，须有限且非负。"
+                }
+              ]
+            },
+            {
+              "name": "fixedStepCount",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入宿主时钟算出的固定步数，0 表示本帧无固定步。",
+              "constraints": []
+            },
+            {
+              "name": "fixedDeltaSeconds",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "s",
+              "description": "输入每个固定步的秒数，须有限且非负，有固定步时须大于 0。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入每个固定步的秒数，须有限且非负，有固定步时须大于 0。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。前置更新后执行零至多个固定步，每步依次通知 OnBeforeFixedStep、运行模块和组件固定更新、推进物理、通知 OnAfterFixedStep。随后发布当前姿态，执行变量更新、动画及通知、后置更新。"
+            }
+          ]
+        },
+        {
+          "line": 850,
+          "condition": "",
+          "declaration": "virtual void AdvanceFrame(float deltaSeconds, std::uint32_t fixedStepCount, float fixedDeltaSeconds, float physicsInterpolationAlpha);",
+          "parameters": [
+            {
+              "name": "deltaSeconds",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "s",
+              "description": "输入本帧变量时长，单位秒，须有限且非负。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入本帧变量时长，单位秒，须有限且非负。"
+                }
+              ]
+            },
+            {
+              "name": "fixedStepCount",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入宿主时钟算出的固定步数，0 表示本帧无固定步。",
+              "constraints": []
+            },
+            {
+              "name": "fixedDeltaSeconds",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "s",
+              "description": "输入每个固定步的秒数，须有限且非负，有固定步时须大于 0。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入每个固定步的秒数，须有限且非负，有固定步时须大于 0。"
+                }
+              ]
+            },
+            {
+              "name": "physicsInterpolationAlpha",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入剩余固定步时间与步长的比值，有限值会限制到 [0,1]。",
+              "constraints": [
+                {
+                  "operator": "gte",
+                  "value": "0",
+                  "description": "只接受有限比例。"
+                },
+                {
+                  "operator": "lte",
+                  "value": "1",
+                  "description": "1 取当前模拟位姿。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。前置更新后逐步派发固定步前后通知。所有固定步结束后才发布插值姿态供变量更新、动画和后置阶段使用，显示延迟一个固定步。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "重载 1　非所属线程、时长非法、剩余固定步序号不足、忙碌、关闭或正在构建",
+          "effect": "跳过。组件回调错误可通过 OperationFailed 事件观察。"
+        },
+        {
+          "when": "重载 2　非所属线程、比例非有限、步长或帧时长非法、剩余固定步序号不足、忙碌、关闭或正在构建",
+          "effect": "跳过本次推进。"
+        }
+      ],
+      "threading": "宿主线程在构建范围外推进，禁止从帧回调重入。",
+      "lifetime": "帧入口确定 PostScript 批次。帧时长为正或有固定步时，在初始化和确定组件集合后、EarlyUpdate 前处理一次。回调中新加的组件从下一帧起接收帧回调。",
+      "usage": "宿主在开始执行后按帧驱动。一次 AdvanceFrame 可以执行零到多个固定步。视口提交完成后调用 EndFrame，停止会话用 EndExecution。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\n// 宿主已装载场景。示例只驱动一帧，失败时也尝试结束会话。\nbool RunFrame(IGameSproutRuntime& runtime, std::string& error) {\n    if (runtime.IsExecuting() || !runtime.BeginExecution(error)) return false;\n    constexpr float dt = 1.0f / 60.0f;\n    runtime.AdvanceFrame(dt, 1, dt, 1.0f);\n    std::string stopError;\n    bool frameOK = runtime.EndFrame(error);\n    bool stopOK = runtime.EndExecution(stopError);\n    if (!stopOK) error += stopError;\n    return frameOK && stopOK;\n}"
+    }
+  }
+}

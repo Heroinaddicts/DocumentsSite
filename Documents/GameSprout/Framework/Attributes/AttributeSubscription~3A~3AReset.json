@@ -1,0 +1,35 @@
+{
+  "id": "fw-f90e80eb00390f06",
+  "name": "AttributeSubscription::Reset",
+  "description": "立即解除当前订阅。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::AttributeSubscription::Reset",
+      "header": "GameSproutFramework/Attributes.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Attributes.h",
+      "signatures": [
+        {
+          "line": 54,
+          "condition": "",
+          "declaration": "void Reset() noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值，空句柄重复调用也安全。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑、注册、通知、注销和析构都在同一世界的所属线程串行完成。",
+      "lifetime": "订阅句柄归调用方，移动可转交注销权。句柄不延长属性存储的生命周期。",
+      "usage": "可在回调内注销。正在执行的回调会正常返回，尚未进入的已移除项将被跳过。",
+      "example": "watch.Reset();"
+    }
+  }
+}

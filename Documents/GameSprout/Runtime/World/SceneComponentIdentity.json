@@ -1,0 +1,42 @@
+{
+  "id": "runtime-7720ddd67711fef478f0",
+  "name": "SceneComponentIdentity",
+  "description": "提交场景组件与作者文档的对应关系。",
+  "order": 56,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::SceneComponentIdentity",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 259,
+          "condition": "",
+          "declaration": "struct SceneComponentIdentity {\n    IComponent* Component = nullptr;\n    std::uint64_t FileID = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Component",
+          "type": "IComponent *",
+          "value": "nullptr",
+          "description": "本次身份登记使用的存活组件指针。"
+        },
+        {
+          "name": "FileID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "文档范围内非零且唯一的组件编号。"
+        }
+      ],
+      "errors": [],
+      "threading": "在提供或消费此数据的接口允许的线程使用。",
+      "lifetime": "复制结构不会延长其中指针、视图或回调所引用对象的寿命。",
+      "usage": "示例读取 FileID。文档范围内非零且唯一的组件编号。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadFileID(const SceneComponentIdentity& data) {\n    return data.FileID;\n}"
+    }
+  }
+}

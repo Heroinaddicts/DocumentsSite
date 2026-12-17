@@ -1,0 +1,35 @@
+{
+  "id": "fw-99ed415a10222a3f",
+  "name": "CharacterMovement::Reset",
+  "description": "清除本地移动器的角色绑定、意图、进度和状态。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::CharacterMovement::Reset",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 509,
+          "condition": "",
+          "declaration": "void Reset() noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "不发送停止命令，不直接清理已写入的刚体速度。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程处理输入和固定步。",
+      "lifetime": "每个角色分别保存移动器和表现偏移。解绑或换控时清除历史，不保存玩家视图。",
+      "usage": "在解绑、复用或换控时调用。要主动停下先对旧对象调用 Stop，并确保运动器处理停止意图。",
+      "example": "movement.Reset();"
+    }
+  }
+}

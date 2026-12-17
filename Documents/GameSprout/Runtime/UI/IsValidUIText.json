@@ -1,0 +1,52 @@
+{
+  "id": "runtime-859f6382d91754a5360c",
+  "name": "IsValidUIText",
+  "description": "按运行时文本组件的字节限制和 UTF-8 编码规则预检字符串。",
+  "order": 50,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::IsValidUIText",
+      "header": "RuntimeUIApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeUIApi.h",
+      "signatures": [
+        {
+          "line": 44,
+          "condition": "",
+          "declaration": "inline bool IsValidUIText(std::string_view text);",
+          "parameters": [
+            {
+              "name": "text",
+              "type": "std::string_view",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入待检查的只读字节视图，长度按字节计，空串合法，允许包含编码为零的字符。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "不超过 65536 字节且编码完整合法时返回 true。只检查编码，不渲染、不修改字符串。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "超过上限、截断序列、无效续字节、过长编码、代理区或超过 Unicode 最大码点",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "只做本地数值或字节检查，可在任意线程调用。",
+      "lifetime": "仅在调用中借用 string_view 指向的字节，调用方保证期间有效且不被修改。",
+      "usage": "先按 UTF-8 字节数检查文本长度，再校验编码和字号。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeUIApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool CheckLabel(const std::string& name, float size = DefaultUIFontSize) {\n    return name.size() <= MaximumUITextBytes && size <= MaximumUIFontSize &&\n           IsValidUIText(name) && IsValidUIFontSize(size);\n}"
+    }
+  }
+}

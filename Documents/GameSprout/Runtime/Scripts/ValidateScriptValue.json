@@ -1,0 +1,108 @@
+{
+  "id": "runtime-74760d1954ab78459cf0",
+  "name": "ValidateScriptValue",
+  "description": "在脚本写入或持久化前递归检查数值、字符串、引用及字典键的基本合法性。",
+  "order": 77,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::ValidateScriptValue",
+      "header": "RuntimeScriptFieldValues.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptFieldValues.h",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "inline bool ValidateScriptValue(const ScriptValue& value,std::string& error,bool persistent=false,std::size_t depth=0,std::size_t* budget=nullptr);",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const ScriptValue &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，待检查的脚本值树。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出，失败说明。部分短路条件仅返回 false，调用者应同时检查布尔结果。",
+              "constraints": []
+            },
+            {
+              "name": "persistent",
+              "type": "bool",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "false",
+              "nullable": null,
+              "unit": "",
+              "description": "输入，默认 false 允许有效的会话引用，true 禁止持久化临时对象或组件 ID。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入，默认 false 允许有效的会话引用，true 禁止持久化临时对象或组件 ID。"
+                }
+              ]
+            },
+            {
+              "name": "depth",
+              "type": "std::size_t",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "",
+              "description": "输入，根深度默认 0，超过 32 拒绝。",
+              "constraints": [
+                {
+                  "operator": "lte",
+                  "value": "32",
+                  "description": "嵌套深度不能超过 32。"
+                }
+              ]
+            },
+            {
+              "name": "budget",
+              "type": "std::size_t *",
+              "direction": "inout",
+              "required": false,
+              "defaultValue": "nullptr",
+              "nullable": true,
+              "unit": "",
+              "description": "可选输入输出，剩余可访问节点数指针，逐项递减。空指针使用本次调用的 10000 个节点预算。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "整个值树有效时返回 true 并清空错误。检查不会改变脚本值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "预算耗尽、非有限分量、字符串超过 1 MiB 或含 NUL、资源及对象身份组合非法、字典键重复或类型不支持",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "可在任意线程校验独立值，外部预算与诊断字符串须独占。",
+      "lifetime": "只在调用期间借用值和预算指针，失败也会消耗已遍历部分的预算。",
+      "usage": "整个值树有效时返回 true 并清空错误。检查不会改变脚本值。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptFieldValues.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseValidateScriptValue(const ScriptValue& value, std::string& error) {\n    return GameSproutRuntime::ValidateScriptValue(value, error);\n}"
+    }
+  }
+}

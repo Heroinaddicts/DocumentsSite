@@ -1,0 +1,42 @@
+{
+  "id": "runtime-ea1b287bf618244e5e59",
+  "name": "Ray",
+  "description": "单精度空间射线，参数距离与起点采用相同单位。",
+  "order": 41,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::Ray",
+      "header": "Math/Ray.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/Ray.h",
+      "signatures": [
+        {
+          "line": 5,
+          "condition": "",
+          "declaration": "struct Ray {\n    Vector3 Origin;\n    Vector3 Direction{0.0f, 0.0f, -1.0f};\n    constexpr Vector3 GetPoint(float distance) const;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Origin",
+          "type": "Vector3",
+          "value": "",
+          "description": "计算射线点的起始位置。"
+        },
+        {
+          "name": "Direction",
+          "type": "Vector3",
+          "value": "{0.0f, 0.0f, -1.0f}",
+          "description": "从起点出发的单位方向。"
+        }
+      ],
+      "errors": [],
+      "threading": "独立数学值可在任意线程使用，不并发改写同一值。",
+      "lifetime": "由调用方按值保存，计算不依赖运行世界存活。",
+      "usage": "配合 CoordinateConversion::ConvertRay 使用。同时转换射线的起点和方向，只有起点参与长度换算。\n结果按值返回，可独立于参与计算的对象使用。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/Ray.h\"\n#include \"Math/CoordinateSystem.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseConvertRay(const CoordinateConversion& coordinateConversion, const Ray& value) {\n    return coordinateConversion.ConvertRay(value);\n}"
+    }
+  }
+}

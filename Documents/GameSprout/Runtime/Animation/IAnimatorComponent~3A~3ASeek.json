@@ -1,0 +1,69 @@
+{
+  "id": "runtime-1381271752752d7664b1",
+  "name": "IAnimatorComponent::Seek",
+  "description": "按逻辑秒定位当前控制器状态，同时取消该源层的过渡。",
+  "order": 42,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::Seek",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 58,
+          "condition": "",
+          "declaration": "virtual bool Seek(float seconds, std::uint32_t layer = 0) = 0;",
+          "parameters": [
+            {
+              "name": "seconds",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "s",
+              "description": "输入有限且非负的秒数，使用状态时钟，不能传归一化相位。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入有限且非负的秒数，使用状态时钟，不能传归一化相位。"
+                }
+              ]
+            },
+            {
+              "name": "layer",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "",
+              "description": "输入零基层号，默认 0。同步层转到其源层，影响整组。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true。同步相关层，清空本帧根增量，尝试刷新姿势，不补发跳过区间的运动。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "非法时间、层或求值失败",
+          "effect": "返回 false。求值失败时钟可能已改。直接片段激活时仍优先显示片段，应改用 SeekClip。"
+        }
+      ],
+      "threading": "宿主线程调用。可能惰性加载骨架和控制器，资源回调中不可重入。",
+      "lifetime": "组件由 Runtime 持有。对象移除、组件销毁或世界切换后须重新查询。",
+      "usage": "成功返回 true。同步相关层，清空本帧根增量，尝试刷新姿势，不补发跳过区间的运动。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseSeek(IAnimatorComponent& animator, float seconds) {\n    return animator.Seek(seconds);\n}"
+    }
+  }
+}

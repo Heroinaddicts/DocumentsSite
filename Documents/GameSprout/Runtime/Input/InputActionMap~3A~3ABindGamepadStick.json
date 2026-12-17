@@ -1,0 +1,97 @@
+{
+  "id": "runtime-e9794024061b748ee134",
+  "name": "InputActionMap::BindGamepadStick",
+  "description": "把同一标准手柄的左或右摇杆绑定为二维方向，防止从不同手柄拼接两轴。",
+  "order": 44,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::InputActionMap::BindGamepadStick",
+      "header": "RuntimeInputActions.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputActions.h",
+      "signatures": [
+        {
+          "line": 86,
+          "condition": "",
+          "declaration": "bool BindGamepadStick(std::string_view name, InputActionStick stick, InputDeviceId id = 0, InputActionBindingSettings settings = {});",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "std::string_view",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入已添加的 Vector2 动作名称，按完整字符串匹配。",
+              "constraints": []
+            },
+            {
+              "name": "stick",
+              "type": "InputActionStick",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 InputActionStick::Left 或 Right，X 向右、Y 向上。",
+              "constraints": []
+            },
+            {
+              "name": "id",
+              "type": "InputDeviceId",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "",
+              "description": "输入标准手柄的会话 ID，0 或省略表示匹配任一标准手柄。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "0",
+                  "description": "输入标准手柄的会话 ID，0 或省略表示匹配任一标准手柄。"
+                }
+              ]
+            },
+            {
+              "name": "settings",
+              "type": "InputActionBindingSettings",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "{}",
+              "nullable": null,
+              "unit": "",
+              "description": "输入绑定设置。DeadZone 为缩放前的有限非负幅度阈值，Scale 为有限倍数，负值反向，零跳过该绑定。默认阈值 0、倍数 1。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "DeadZone 为缩放前的有限非负幅度阈值，Scale 为有限倍数，负值反向，零跳过该绑定。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功追加返回 true。每个摇杆向量先限长到 1，再从匹配设备选幅度最大的向量，最后应用死区和缩放。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "名称不存在、动作类型不匹配或绑定设置非法",
+          "effect": "返回 false，已有绑定保留。非法摇杆枚举也会失败。未连接设备允许绑定，求值为零。"
+        }
+      ],
+      "threading": "由动作表拥有者串行调用。脚本通常在宿主线程配置和求值，表内没有并发写入保护。",
+      "lifetime": "名称只在本次查找时借用，绑定信息由动作表按值保存，直到清除该动作的绑定或销毁动作表。",
+      "usage": "成功追加返回 true。每个摇杆向量先限长到 1，再从匹配设备选幅度最大的向量，最后应用死区和缩放。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputActions.h\"\n#include <string>\n#include <string_view>\n\nusing namespace GameSproutRuntime;\n\nbool UseBindGamepadStick(InputActionMap& actions, std::string_view name, InputActionStick stick) {\n    return actions.BindGamepadStick(name, stick);\n}"
+    }
+  }
+}

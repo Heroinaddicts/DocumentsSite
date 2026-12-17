@@ -1,0 +1,35 @@
+{
+  "id": "runtime-94844472e4329fbedfe6",
+  "name": "ISkinnedMeshRendererComponent::GetReceiveShadows",
+  "description": "查询同一网格对象的接收阴影开关。",
+  "order": 58,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ISkinnedMeshRendererComponent::GetReceiveShadows",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 95,
+          "condition": "",
+          "declaration": "bool GetReceiveShadows() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "委托同对象的 MeshRenderer，缺少该组件时返回默认 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "仅在所属 Runtime 宿主线程使用。禁止递归推进 Update 或从资源提供者回调重入。",
+      "lifetime": "返回值是独立副本，不随组件之后的修改而更新。",
+      "usage": "委托同对象的 MeshRenderer，缺少该组件时返回默认 true。\n返回 true 不能证明已装配渲染器或画面中有有效阴影，必要时另查组件。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool ReadReceiveShadows(const ISkinnedMeshRendererComponent& skinnedMeshRenderer) {\n    return skinnedMeshRenderer.GetReceiveShadows();\n}"
+    }
+  }
+}

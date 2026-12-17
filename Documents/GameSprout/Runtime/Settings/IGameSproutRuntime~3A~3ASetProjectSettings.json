@@ -1,0 +1,69 @@
+{
+  "id": "runtime-df9093b97d6c94ddf431",
+  "name": "IGameSproutRuntime::SetProjectSettings",
+  "description": "校验后原子发布整套项目设置，同时更新标签名称索引。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::SetProjectSettings",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 642,
+          "condition": "",
+          "declaration": "virtual bool SetProjectSettings(const RuntimeProjectSettings&,std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const RuntimeProjectSettings &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入完整项目设置，保留内置层和 Untagged，碰撞矩阵必须对称，抗锯齿限 Off、SSAA2x、SSAA4x。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入完整项目设置，保留内置层和 Untagged，碰撞矩阵必须对称，抗锯齿限 Off、SSAA2x、SSAA4x。"
+                }
+              ]
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出错误说明，失败时读取。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true。值相同则不重复发布，标签改名通知关联对象，碰撞矩阵在后续物理同步生效。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "预检未通过",
+          "effect": "返回 false 并保留原值。非激活或临时节点引用的标签也不能删除。"
+        }
+      ],
+      "threading": "宿主线程在构建和 Runtime 操作之外调用。",
+      "lifetime": "Runtime 保存副本，替换后重新获取借用的标签名称。",
+      "usage": "在允许修改设置的安全点复制当前快照，仅修改目标项。先验证数据，再由当前世界检查是否可以应用。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool SetQuality(IGameSproutRuntime& runtime, std::string& error) {\n    RuntimeProjectSettings settings = runtime.GetProjectSettings();\n    settings.AntiAliasing = AntiAliasingMode::SSAA2x;\n    if (!ValidateProjectSettings(settings, error)) return false;\n    return runtime.SetProjectSettings(settings, error);\n}"
+    }
+  }
+}

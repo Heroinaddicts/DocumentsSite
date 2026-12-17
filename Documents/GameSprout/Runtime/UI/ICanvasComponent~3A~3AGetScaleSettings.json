@@ -1,0 +1,35 @@
+{
+  "id": "runtime-060913f57df8397ee07c",
+  "name": "ICanvasComponent::GetScaleSettings",
+  "description": "读取画布采用的缩放模式、屏幕匹配、物理单位、DPI 回退和安全区配置。",
+  "order": 32,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ICanvasComponent::GetScaleSettings",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 398,
+          "condition": "",
+          "declaration": "virtual CanvasScaleSettings GetScaleSettings() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "CanvasScaleSettings",
+              "description": "按值返回完整设置。默认按屏幕尺寸缩放，取扩展画布模式，安全区关闭。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程调用，与组件变更、布局和销毁串行执行。",
+      "lifetime": "组件由 Runtime 持有，返回独立值。后续修改不会同步到此前取出的副本。",
+      "usage": "按值返回完整设置。默认按屏幕尺寸缩放，取扩展画布模式，安全区关闭。\n无错误码。读取结果是保存的配置，实际缩放仍取决于输出尺寸和设备 DPI。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadScaleSettings(const ICanvasComponent& canvas) {\n    return canvas.GetScaleSettings();\n}"
+    }
+  }
+}

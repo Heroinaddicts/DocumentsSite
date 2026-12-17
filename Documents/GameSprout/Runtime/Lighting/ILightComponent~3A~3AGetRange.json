@@ -1,0 +1,35 @@
+{
+  "id": "runtime-9a6bc57692ac46de8f69",
+  "name": "ILightComponent::GetRange",
+  "description": "读取点光源或聚光灯衰减到零的世界距离。",
+  "order": 46,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ILightComponent::GetRange",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 289,
+          "condition": "",
+          "declaration": "float GetRange() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "float",
+              "description": "返回以米计的正射程，不乘节点缩放。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程访问组件，与场景更新串行。",
+      "lifetime": "组件由节点拥有，返回值为独立副本，组件移除后不可继续调用。",
+      "usage": "返回以米计的正射程，不乘节点缩放。\n平行光也保留该字段，但不按它截断直射光。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadRange(const ILightComponent& light) {\n    return light.GetRange();\n}"
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": "runtime-51c26d08064e4c9d04d0",
+  "name": "TryReconstructViewDepth",
+  "description": "从规范反向深度还原沿相机视轴的距离，可用于透视或正交深度读回。",
+  "order": 34,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::TryReconstructViewDepth",
+      "header": "Math/Projection.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/Projection.h",
+      "signatures": [
+        {
+          "line": 47,
+          "condition": "",
+          "declaration": "inline bool TryReconstructViewDepth(const Mat4& projection, double ndcDepth, double& viewDepth);",
+          "parameters": [
+            {
+              "name": "projection",
+              "type": "const Mat4 &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "projection 输入尚未乘视图或做后端适配的规范投影矩阵，深度和 W 不得依赖 XY。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "projection 输入尚未乘视图或做后端适配的规范投影矩阵，深度和 W 不得依赖 XY。"
+                }
+              ]
+            },
+            {
+              "name": "ndcDepth",
+              "type": "double",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "ndcDepth 输入透视除法后的规范 Z，范围 [0,1]，近为 1，远为 0。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "ndcDepth 输入透视除法后的规范 Z，范围 [0,1]，近为 1，远为 0。"
+                }
+              ]
+            },
+            {
+              "name": "viewDepth",
+              "type": "double &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "viewDepth 输出非负的 -view.z，单位与投影近远面一致，通常为米。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "viewDepth 输出非负的 -view.z，单位与投影近远面一致，通常为米。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true 并写入双精度轴向距离。斜视线的实际长度还需结合像素方向计算。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "深度越界或为 NaN、深度或 W 行含 XY 项、分母非正或非有限、结果为负或非有限",
+          "effect": "返回 false，输出不变。"
+        }
+      ],
+      "threading": "可在任意线程对稳定输入重入调用。写入同一输出对象时需要外部同步。",
+      "lifetime": "输出由调用方提供并持有，调用结束后不保留输入或输出的引用。",
+      "usage": "成功返回 true 并写入双精度轴向距离。斜视线的实际长度还需结合像素方向计算。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/Projection.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseTryReconstructViewDepth(const Mat4& projection, double ndcDepth, double& viewDepth) {\n    return GameSproutRuntime::TryReconstructViewDepth(projection, ndcDepth, viewDepth);\n}"
+    }
+  }
+}

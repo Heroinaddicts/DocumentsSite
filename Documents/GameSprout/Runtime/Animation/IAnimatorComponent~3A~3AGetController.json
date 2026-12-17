@@ -1,0 +1,35 @@
+{
+  "id": "runtime-c5772e8a5ae9d5f79346",
+  "name": "IAnimatorComponent::GetController",
+  "description": "查看 Animator 被指定的控制器资源。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::GetController",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 23,
+          "condition": "",
+          "declaration": "virtual ResourceReference GetController() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "ResourceReference",
+              "description": "返回作者配置的控制器标识，不包含默认片段临时生成的内部控制器。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "仅在所属 Runtime 宿主线程使用。禁止递归推进 Update 或从资源提供者回调重入。",
+      "lifetime": "返回值是独立副本，不随组件之后的修改而更新。",
+      "usage": "返回作者配置的控制器标识，不包含默认片段临时生成的内部控制器。\n空引用时仍可由 DefaultClip 驱动。非空资源无法加载时不会自动改走默认片段。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadController(const IAnimatorComponent& animator) {\n    return animator.GetController();\n}"
+    }
+  }
+}

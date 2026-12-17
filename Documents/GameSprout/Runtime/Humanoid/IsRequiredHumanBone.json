@@ -1,0 +1,52 @@
+{
+  "id": "runtime-f22783f837609978f6a7",
+  "name": "IsRequiredHumanBone",
+  "description": "判断标准人形重定向对给定骨骼角色是否强制要求映射。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::IsRequiredHumanBone",
+      "header": "HumanoidValidation.h",
+      "source": "GameSprout/GameSproutRuntime/Api/HumanoidValidation.h",
+      "signatures": [
+        {
+          "line": 14,
+          "condition": "",
+          "declaration": "inline bool IsRequiredHumanBone(HumanBone bone);",
+          "parameters": [
+            {
+              "name": "bone",
+              "type": "HumanBone",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入人体骨骼角色，不是骨架节点序号。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "髋、脊柱、头和两侧上下臂、手、上下腿、脚共 15 个角色返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "可选角色或无效枚举",
+          "effect": "返回 false，不能据此判定角色是否合法。"
+        }
+      ],
+      "threading": "纯值计算，可并行调用，不依赖场景或 Runtime。",
+      "lifetime": "参数按值传入，结果按值返回，无共享存储。",
+      "usage": "髋、脊柱、头和两侧上下臂、手、上下腿、脚共 15 个角色返回 true。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"HumanoidValidation.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsRequiredHumanBone(HumanBone bone) {\n    return GameSproutRuntime::IsRequiredHumanBone(bone);\n}"
+    }
+  }
+}

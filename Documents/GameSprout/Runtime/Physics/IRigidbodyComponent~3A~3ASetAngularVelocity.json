@@ -1,0 +1,58 @@
+{
+  "id": "runtime-b01dc063fd2dcbf23c45",
+  "name": "IRigidbodyComponent::SetAngularVelocity",
+  "description": "直接设置组件的世界角速度，保留当前线速度和角阻尼配置。",
+  "order": 42,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRigidbodyComponent::SetAngularVelocity",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 91,
+          "condition": "",
+          "declaration": "virtual bool SetAngularVelocity(Vector3) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "Vector3",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "rad/s",
+              "description": "输入世界角速度向量，单位 rad/s，各分量必须有限。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入世界角速度向量，单位 rad/s，各分量必须有限。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "合法返回 true 并更新速度修订。全冻结时保存零，其他情况复制输入。提交时不检查刚体开关或运动类型。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "NaN 或无穷分量",
+          "effect": "返回 false 并保留旧角速度。同一组件因配置或几何改变而重建后端时可能沿用旧速度，需先完成重建，再单独写速度。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程提交，可在脚本固定更新中调用。由后续物理同步处理。",
+      "lifetime": "按值写入组件缓存，后续模拟发布可覆盖该值，会话重置时清零。",
+      "usage": "合法返回 true 并更新速度修订。全冻结时保存零，其他情况复制输入。提交时不检查刚体开关或运动类型。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetAngularVelocity(IRigidbodyComponent& body, Vector3 direction) {\n    return body.SetAngularVelocity(direction);\n}"
+    }
+  }
+}

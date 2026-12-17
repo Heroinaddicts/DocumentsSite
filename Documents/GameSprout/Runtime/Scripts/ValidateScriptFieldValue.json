@@ -1,0 +1,92 @@
+{
+  "id": "runtime-9eb78a4d4f2997ae6e23",
+  "name": "ValidateScriptFieldValue",
+  "description": "递归检查一个脚本值是否满足声明的种类、枚举和容器形状。",
+  "order": 78,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::ValidateScriptFieldValue",
+      "header": "RuntimeScriptFieldValues.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptFieldValues.h",
+      "signatures": [
+        {
+          "line": 67,
+          "condition": "",
+          "declaration": "inline bool ValidateScriptFieldValue(const ScriptFieldInfo& schema,const ScriptValue& value,std::string& error,std::size_t depth=0);",
+          "parameters": [
+            {
+              "name": "schema",
+              "type": "const ScriptFieldInfo &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，字段声明，含默认种类、可选枚举、子声明和定长要求。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入，字段声明，含默认种类、可选枚举、子声明和定长要求。"
+                }
+              ]
+            },
+            {
+              "name": "value",
+              "type": "const ScriptValue &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，待匹配的 ScriptValue。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出，类型、枚举或结构不匹配的诊断。缺少结构成员等分支可能直接返回 false。",
+              "constraints": []
+            },
+            {
+              "name": "depth",
+              "type": "std::size_t",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "",
+              "description": "输入，当前递归层数，根从 0 开始，超过 32 拒绝。",
+              "constraints": [
+                {
+                  "operator": "lte",
+                  "value": "32",
+                  "description": "嵌套深度不能超过 32。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "种类一致、枚举在声明中、成员键和数量正确、序列及字典子项匹配时返回 true 并清空错误。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值计算，无宿主线程要求。共享输入在计算期间须保持不变。",
+      "lifetime": "仅读取传入值，不保存引用，结果由调用方持有。",
+      "usage": "种类一致、枚举在声明中、成员键和数量正确、序列及字典子项匹配时返回 true 并清空错误。\n返回 false 后不要应用字段。该检查不代替 ValidateScriptValue 的有限数、引用与预算校验。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptFieldValues.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseValidateScriptFieldValue(\n        const ScriptFieldInfo& schema,\n        const ScriptValue& value,\n        std::string& error) {\n    return GameSproutRuntime::ValidateScriptFieldValue(schema, value, error);\n}"
+    }
+  }
+}

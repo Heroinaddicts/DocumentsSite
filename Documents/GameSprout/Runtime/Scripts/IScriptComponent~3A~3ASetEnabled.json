@@ -1,0 +1,47 @@
+{
+  "id": "runtime-05d52bc2071cf5892506",
+  "name": "IScriptComponent::SetEnabled",
+  "description": "切换这一处脚本挂载的执行意图，可在排查错误后重新启用。",
+  "order": 64,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IScriptComponent::SetEnabled",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 177,
+          "condition": "",
+          "declaration": "virtual void SetEnabled(bool) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，false 请求停止该实例，true 将挂载加入初始化队列。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。开关实际变化时清理失败标志与旧错误，通知组件变化。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程调用，避免与场景销毁或脚本热重载并发。",
+      "lifetime": "开关属于组件，停止可能使原生实例失效，后续应重新取得运行对象。",
+      "usage": "无返回值。开关实际变化时清理失败标志与旧错误，通知组件变化。\n重复设置相同值直接返回。启用不保证立即初始化，后续检查可用性和 GetScriptError。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseSetEnabled(IScriptComponent& binding, bool enabled) {\n    binding.SetEnabled(enabled);\n}"
+    }
+  }
+}

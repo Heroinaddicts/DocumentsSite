@@ -1,0 +1,42 @@
+{
+  "id": "runtime-40e1d757e2b87fffb0e9",
+  "name": "Rect",
+  "description": "二维矩形，以起始角和非负尺寸表示。",
+  "order": 43,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::Rect",
+      "header": "Math/Rect.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/Rect.h",
+      "signatures": [
+        {
+          "line": 5,
+          "condition": "",
+          "declaration": "struct Rect {\n    Vector2 Position;\n    Vector2 Size;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Position",
+          "type": "Vector2",
+          "value": "",
+          "description": "屏幕中为左上角，纹理空间中为最小 UV。"
+        },
+        {
+          "name": "Size",
+          "type": "Vector2",
+          "value": "",
+          "description": "沿两轴的非负宽和高。"
+        }
+      ],
+      "errors": [],
+      "threading": "独立数学值可在任意线程使用，不并发改写同一值。",
+      "lifetime": "由调用方按值保存，计算不依赖运行世界存活。",
+      "usage": "配合 IImageComponent::GetUVRect 使用。读取图像从贴图采样的 UV 子矩形。\n组件由 Runtime 持有，返回独立值。后续修改不会同步到此前取出的副本。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/Rect.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadUVRect(const IImageComponent& image) {\n    return image.GetUVRect();\n}"
+    }
+  }
+}

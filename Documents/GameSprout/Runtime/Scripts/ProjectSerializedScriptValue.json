@@ -1,0 +1,58 @@
+{
+  "id": "runtime-e663f20190b7064f6e3f",
+  "name": "ProjectSerializedScriptValue",
+  "description": "将已有结构、序列、字典或标量递归对齐到当前单个脚本字段声明。",
+  "order": 79,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::ProjectSerializedScriptValue",
+      "header": "RuntimeScriptFieldValues.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptFieldValues.h",
+      "signatures": [
+        {
+          "line": 90,
+          "condition": "",
+          "declaration": "inline ScriptValue ProjectSerializedScriptValue(const ScriptValue& value,const ScriptFieldInfo& schema);",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const ScriptValue &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，已保存的字段值和其类型标记。",
+              "constraints": []
+            },
+            {
+              "name": "schema",
+              "type": "const ScriptFieldInfo &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，当前字段的默认值、结构成员、元素模式及定长约束。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "ScriptValue",
+              "description": "返回对齐后的值。结构按成员 ID 重组，定长序列截断或用元素默认值补齐，字典按键和值的声明分别递归处理。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值计算，无宿主线程要求。共享输入在计算期间须保持不变。",
+      "lifetime": "仅读取传入值，不保存引用，结果由调用方持有。",
+      "usage": "返回对齐后的值。结构按成员 ID 重组，定长序列截断或用元素默认值补齐，字典按键和值的声明分别递归处理。\n种类变化、子声明形状不符或投影后未通过持久化与声明校验时使用相应默认值，不提供错误字符串。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptFieldValues.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseProjectSerializedScriptValue(const ScriptValue& value, const ScriptFieldInfo& schema) {\n    return GameSproutRuntime::ProjectSerializedScriptValue(value, schema);\n}"
+    }
+  }
+}

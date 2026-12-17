@@ -1,0 +1,58 @@
+{
+  "id": "runtime-17a9ed52de6035e257be",
+  "name": "IScene::CreateGameObject",
+  "description": "创建归属于本场景的游戏对象，可直接指定父节点。",
+  "order": 59,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IScene::CreateGameObject",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 281,
+          "condition": "",
+          "declaration": "virtual IGameObject* CreateGameObject(const std::string& name, IGameObject* parent = nullptr) = 0;",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "const std::string &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "对象显示名称，不承担唯一标识职责。",
+              "constraints": []
+            },
+            {
+              "name": "parent",
+              "type": "IGameObject *",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "nullptr",
+              "nullable": true,
+              "unit": "",
+              "description": "父节点；传空时挂在本场景根下。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IGameObject*",
+              "description": "成功返回新节点，可从返回值取得 Transform。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "场景拥有新节点，销毁子树或场景后指针失效。",
+      "usage": "新建节点自带变换。局部位置相对父级，用双精度向量表示。\n其他场景的父级被拒绝，使用结果前先判空。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nIGameObject* AddMarker(IScene& scene) {\n    auto* marker = scene.CreateGameObject(\"Marker\");\n    if (marker) {\n        ITransformComponent* transform = marker->GetTransform();\n        transform->SetLocalPosition({0.0, 1.5, -2.0});\n    }\n    return marker;\n}"
+    }
+  }
+}

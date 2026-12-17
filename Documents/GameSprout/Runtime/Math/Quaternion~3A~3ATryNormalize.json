@@ -1,0 +1,52 @@
+{
+  "id": "runtime-886eddc8cdb4593273c4",
+  "name": "Quaternion::TryNormalize",
+  "description": "把非单位四元数转换为表示同一朝向的单位四元数，先按最大绝对分量缩放以减少溢出风险。",
+  "order": 40,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::Quaternion::TryNormalize",
+      "header": "Math/Quaternion.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/Quaternion.h",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "bool TryNormalize(Quaternion& output) const;",
+          "parameters": [
+            {
+              "name": "output",
+              "type": "Quaternion &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "output 输出归一化后的 XYZW 单精度四元数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "四个分量有限且不全为零时写入归一化结果并返回 true，不强制 W 为正。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "含 NaN、无穷或四个分量全零",
+          "effect": "返回 false，保留输出。无旋转应使用默认构造的单位四元数。"
+        }
+      ],
+      "threading": "可在任意线程对稳定输入重入调用。写入同一输出对象时需要外部同步。",
+      "lifetime": "输出由调用方提供并持有，调用结束后不保留输入或输出的引用。",
+      "usage": "四个分量有限且不全为零时写入归一化结果并返回 true，不强制 W 为正。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/Quaternion.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseTryNormalize(const Quaternion& quaternion, Quaternion& output) {\n    return quaternion.TryNormalize(output);\n}"
+    }
+  }
+}

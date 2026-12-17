@@ -1,0 +1,52 @@
+{
+  "id": "runtime-f45136900a9a52c07875",
+  "name": "IGameObject::SetLayer",
+  "description": "设置对象单独所属的 Layer，影响掩码过滤。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameObject::SetLayer",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 165,
+          "condition": "",
+          "declaration": "virtual bool SetLayer(std::uint8_t layer) = 0;",
+          "parameters": [
+            {
+              "name": "layer",
+              "type": "std::uint8_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "单个槽位号，可使用未命名槽位；不要传移位后的位掩码。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示该槽位已生效或和原值相同。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "超出 0 至 31 或目标不可用",
+          "effect": "返回 false，保留原层。"
+        }
+      ],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "限当前对象存活期间调用，返回的值可复制保存。",
+      "usage": "true 表示该槽位已生效或和原值相同。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetLayer(IGameObject& node) {\n    return node.SetLayer(0);\n}"
+    }
+  }
+}

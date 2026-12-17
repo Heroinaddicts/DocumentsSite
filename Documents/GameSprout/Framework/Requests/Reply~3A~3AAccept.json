@@ -1,0 +1,35 @@
+{
+  "id": "fw-c179f552320390be",
+  "name": "Reply::Accept",
+  "description": "构造接受结果。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::Reply::Accept",
+      "header": "GameSproutFramework/Requests.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Requests.h",
+      "signatures": [
+        {
+          "line": 219,
+          "condition": "",
+          "declaration": "static Reply Accept();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "Reply",
+              "description": "拒绝原因为空的 Reply。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程处理。规则与回执由 Runtime 分别派发。",
+      "lifetime": "限当前世界和原请求实例。回调传入的引用不可保留，跨帧仅保存值或票据。",
+      "usage": "在业务校验通过后返回。有状态规则的属性事务随后仍须通过校验。",
+      "example": "return Reply::Accept();"
+    }
+  }
+}

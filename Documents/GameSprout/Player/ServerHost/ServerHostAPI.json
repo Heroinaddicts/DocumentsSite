@@ -1,0 +1,59 @@
+{
+  "id": "player-101d19319098b4fd27f9",
+  "name": "ServerHostAPI",
+  "description": "由游戏动态库持有的只读函数表，宿主按版本和三个回调的完整性校验，卸载后不可再用。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutHost::ServerHostAPI",
+      "header": "GameSproutHost/ServerHostApi.h",
+      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ServerHostApi.h",
+      "signatures": [
+        {
+          "line": 70,
+          "condition": "",
+          "declaration": "struct ServerHostAPI {\n    std::uint32_t Version = ServerHostABIVersion;\n    void (*Start)(GameSproutRuntime::IGameSproutRuntime*, const ServerHostLaunch&, void*& state, ServerHostStatus&) noexcept = nullptr;\n    void (*Tick)(GameSproutRuntime::IGameSproutRuntime*, void* state, ServerHostPhase, ServerHostStatus&) noexcept = nullptr;\n    void (*Stop)(GameSproutRuntime::IGameSproutRuntime*, void* state) noexcept = nullptr;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Version",
+          "type": "std::uint32_t",
+          "value": "ServerHostABIVersion",
+          "description": "函数表的 ABI 版本，默认等于 ServerHostABIVersion，版本不匹配时拒绝调用项目回调。"
+        },
+        {
+          "name": "Start",
+          "type": "void (*)(GameSproutRuntime::IGameSproutRuntime*, const ServerHostLaunch&, void*&, ServerHostStatus&) noexcept",
+          "value": "nullptr",
+          "description": "执行会话启动后在宿主线程调用一次，项目接收借用的 Runtime 与启动数据，创建自有状态、绑定端点并输出初始状态。"
+        },
+        {
+          "name": "Tick",
+          "type": "void (*)(GameSproutRuntime::IGameSproutRuntime*, void*, ServerHostPhase, ServerHostStatus&) noexcept",
+          "value": "nullptr",
+          "description": "宿主线程按当前授权阶段串行调用，项目用自有状态推进初始化、服务或排空，并返回人数及业务状态。"
+        },
+        {
+          "name": "Stop",
+          "type": "void (*)(GameSproutRuntime::IGameSproutRuntime*, void*) noexcept",
+          "value": "nullptr",
+          "description": "每次进入 Start 后必须调用一次，包括部分失败和空状态。项目释放端点、线程与状态，先于 EndExecution 和卸载执行。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "选择项目驱动后找不到入口、返回空表、版本不符或任一回调为空",
+          "effect": "服务器在加载阶段报告 SERVER_HOST_ABI。未进入 Start，无需配对 Stop。"
+        }
+      ],
+      "threading": "宿主在 Runtime 所属线程串行调用，避开 Runtime 内部回调。项目应及时返回，不能让异常越过动态库边界。",
+      "lifetime": "函数表及回调由 GameLogic 持有，保持只读且有效直至卸载。宿主不得释放，卸载后不得再调用。每次启动的项目状态独立存放在 state 中。",
+      "usage": "宿主先检查表地址、Version 和三个回调，校验通过后按 Start、Tick、Stop 的顺序使用。每次进入 Start 后，宿主都会在 EndExecution 和卸载动态库前调用一次 Stop，包括启动失败或 state 为空的情况。GameLogic 与宿主使用一致的 C++20 SDK、架构和运行库。",
+      "example": "#include <GameSproutHost/ServerHostApi.h>\n\n// 回调由项目实现，表和函数的有效期覆盖整个动态库加载周期。\nusing namespace GameSproutHost;\nvoid ServerStart(GameSproutRuntime::IGameSproutRuntime*, const ServerHostLaunch&, void*& state, ServerHostStatus&) noexcept;\nvoid ServerTick(GameSproutRuntime::IGameSproutRuntime*, void* state, ServerHostPhase, ServerHostStatus&) noexcept;\nvoid ServerStop(GameSproutRuntime::IGameSproutRuntime*, void* state) noexcept;\n\n[[maybe_unused]] const ServerHostAPI callbacks{ServerHostABIVersion, ServerStart, ServerTick, ServerStop};"
+    }
+  }
+}

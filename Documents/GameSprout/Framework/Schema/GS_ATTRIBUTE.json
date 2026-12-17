@@ -1,0 +1,77 @@
+{
+  "id": "fw-23e2219662cee670",
+  "name": "GS_ATTRIBUTE",
+  "description": "标记状态字段并声明复制可见性。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "GS_ATTRIBUTE",
+      "header": "GameSproutFramework/Schema.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Schema.h",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "GAMESPROUT_SCHEMA_SCAN == 1",
+          "declaration": "#define GS_ATTRIBUTE(x) [[clang::annotate(\"GameSprout.Attribute\", 0x47534154, int(::GameSproutFramework::Visibility::x))]]",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "macro",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "传入枚举项的短名，不加 Visibility::。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "Relevant / Owner / ServerOnly",
+                  "description": "决定可读投影和发送范围。"
+                }
+              ]
+            }
+          ],
+          "returns": []
+        },
+        {
+          "line": 13,
+          "condition": "未定义 GAMESPROUT_SCHEMA_SCAN 或值不为 1",
+          "declaration": "#define GS_ATTRIBUTE(x)",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "macro",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "传入枚举项的短名，不加 Visibility::。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "Relevant / Owner / ServerOnly",
+                  "description": "决定可读投影和发送范围。"
+                }
+              ]
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "含私有成员、继承、指针、位域或自定义成员函数",
+          "effect": "状态声明扫描不接受，改用普通数据字段。"
+        }
+      ],
+      "threading": "由声明扫描工具在编译时读取。",
+      "lifetime": "编译期标记，不创建对象。",
+      "usage": "每个字段只标一次。支持 bool、float、double 和有符号或无符号 32、64 位整数。初值使用字面量或花括号。扫描时生成 Clang 注解。",
+      "example": "// Vitals.state.h\n#include <GameSproutFramework/Schema.h>\nstruct GS_STATE Vitals {\n    GS_ATTRIBUTE(Relevant) float Health = 100;\n    GS_ATTRIBUTE(Owner) std::int32_t Gold{};\n    GS_ATTRIBUTE(ServerOnly) bool Invincible{};\n};"
+    }
+  }
+}

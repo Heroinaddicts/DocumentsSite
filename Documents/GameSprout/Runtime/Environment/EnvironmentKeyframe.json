@@ -1,0 +1,42 @@
+{
+  "id": "runtime-e8ca7683e89d6b88d47d",
+  "name": "EnvironmentKeyframe",
+  "description": "环境时间曲线上一个已知采样点。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::EnvironmentKeyframe",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 58,
+          "condition": "",
+          "declaration": "struct EnvironmentKeyframe {\n    float Seconds=0;\n    EnvironmentValue Value=0.f;\n    bool operator==(const EnvironmentKeyframe& other) const;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Seconds",
+          "type": "float",
+          "value": "0",
+          "description": "关键帧位于环境时钟的秒数。"
+        },
+        {
+          "name": "Value",
+          "type": "EnvironmentValue",
+          "value": "0.f",
+          "description": "该时刻的目标参数值。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 EnvironmentKeyframe::operator== 使用。判断两份环境关键帧的秒数和带类型的参数值是否一致。\n仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(const EnvironmentKeyframe& environmentKeyframe, const EnvironmentKeyframe& other) {\n    return environmentKeyframe == other;\n}"
+    }
+  }
+}

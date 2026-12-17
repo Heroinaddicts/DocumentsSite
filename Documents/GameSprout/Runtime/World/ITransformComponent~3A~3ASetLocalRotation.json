@@ -1,0 +1,58 @@
+{
+  "id": "runtime-b7bdcf16ada0af86409a",
+  "name": "ITransformComponent::SetLocalRotation",
+  "description": "设置局部旋转并将有效四元数归一化。",
+  "order": 77,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ITransformComponent::SetLocalRotation",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 327,
+          "condition": "",
+          "declaration": "virtual bool SetLocalRotation(Quaternion rotation) = 0;",
+          "parameters": [
+            {
+              "name": "rotation",
+              "type": "Quaternion",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "有限非零四元数，分量不是角度。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "有限非零四元数，分量不是角度。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "返回是否接受，包括与当前朝向相同的有效输入。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "零四元数或非有限分量",
+          "effect": "返回 false 并保留原值。场景根只接受单位朝向。"
+        }
+      ],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "Transform 归对象所有，读出的变换是当次快照，后续求值不会更新副本。",
+      "usage": "返回是否接受，包括与当前朝向相同的有效输入。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetLocalRotation(ITransformComponent& transform, Quaternion rotation) {\n    return transform.SetLocalRotation(rotation);\n}"
+    }
+  }
+}

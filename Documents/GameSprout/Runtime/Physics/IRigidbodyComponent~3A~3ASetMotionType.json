@@ -1,0 +1,52 @@
+{
+  "id": "runtime-4bca3516f72ee5201771",
+  "name": "IRigidbodyComponent::SetMotionType",
+  "description": "切换刚体的运动驱动方式，其他配置继续保留。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRigidbodyComponent::SetMotionType",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 34,
+          "condition": "",
+          "declaration": "bool SetMotionType(PhysicsMotionType motionType);",
+          "parameters": [
+            {
+              "name": "motionType",
+              "type": "PhysicsMotionType",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 motionType。Dynamic 接受力和冲量，Kinematic 使用 MoveKinematic 的世界位姿目标。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "合法返回 true。类型发生变化时撤掉显示位姿覆盖并通知组件变更，物理同步按新类型构建刚体。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "无效枚举或整组校验失败",
+          "effect": "返回 false，不改旧值。切换到 Dynamic 前检查有效网格形状已设 Convex，否则之后的同步可能失败。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程修改组件。变更通知由 Runtime 调度，不在回调中递归推进物理。",
+      "lifetime": "组件保存配置值，不保留实参地址。组件由 Runtime 持有，移除后须重新查找。",
+      "usage": "合法返回 true。类型发生变化时撤掉显示位姿覆盖并通知组件变更，物理同步按新类型构建刚体。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetMotionType(IRigidbodyComponent& body, PhysicsMotionType motionType) {\n    return body.SetMotionType(motionType);\n}"
+    }
+  }
+}

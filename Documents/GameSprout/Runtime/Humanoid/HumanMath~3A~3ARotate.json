@@ -1,0 +1,69 @@
+{
+  "id": "runtime-35705e54f5e0706c4223",
+  "name": "HumanMath::Rotate",
+  "description": "在不引入位移和缩放的情况下旋转一个三维向量。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::HumanMath::Rotate",
+      "header": "HumanoidValidation.h",
+      "source": "GameSprout/GameSproutRuntime/Api/HumanoidValidation.h",
+      "signatures": [
+        {
+          "line": 29,
+          "condition": "",
+          "declaration": "inline Vector3 Rotate(Quaternion q,Vector3 p);",
+          "parameters": [
+            {
+              "name": "q",
+              "type": "Quaternion",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入有限非零旋转四元数，内部尝试归一化。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入有限非零旋转四元数，内部尝试归一化。"
+                }
+              ]
+            },
+            {
+              "name": "p",
+              "type": "Vector3",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入待旋转的方向或相对原点的偏移。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector3",
+              "description": "返回旋转后的向量，沿用输入单位。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "无法归一化",
+          "effect": "不报错，非法分量可能传播。调用前先验证旋转和向量。"
+        }
+      ],
+      "threading": "纯值计算，可并行调用，不依赖场景或 Runtime。",
+      "lifetime": "参数按值传入，结果按值返回，无共享存储。",
+      "usage": "返回旋转后的向量，沿用输入单位。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"HumanoidValidation.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseRotate(Quaternion q, Vector3 p) {\n    return HumanMath::Rotate(q, p);\n}"
+    }
+  }
+}

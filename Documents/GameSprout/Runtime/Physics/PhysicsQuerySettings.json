@@ -1,0 +1,48 @@
+{
+  "id": "runtime-9194457c9362c73f8b37",
+  "name": "PhysicsQuerySettings",
+  "description": "控制显式物理查询的碰撞层、触发器和排除对象。",
+  "order": 98,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::PhysicsQuerySettings",
+      "header": "RuntimePhysicsData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
+      "signatures": [
+        {
+          "line": 84,
+          "condition": "",
+          "declaration": "struct PhysicsQuerySettings {\n    std::uint32_t CollisionMask=DefaultRaycastLayers;\n    bool IncludeTriggers=false;\n    std::vector<std::uint64_t> IgnoredObjectIDs;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "CollisionMask",
+          "type": "std::uint32_t",
+          "value": "DefaultRaycastLayers",
+          "description": "按位选择可命中的 Layer，独立于项目碰撞矩阵，默认忽略 Ignore Raycast。"
+        },
+        {
+          "name": "IncludeTriggers",
+          "type": "bool",
+          "value": "false",
+          "description": "是否让射线命中触发器，默认跳过。"
+        },
+        {
+          "name": "IgnoredObjectIDs",
+          "type": "std::vector<std::uint64_t>",
+          "value": "",
+          "description": "当前场景对象的 GetInstanceID 列表，不接受文档 FileID。排除对象及其复合刚体子碰撞体，独立的后代刚体需另列。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "向下查询 30 米。返回 false 时，错误串为空表示正常未命中。要选中可见网格可改用渲染器的 Raycast。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsData.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool FindFloor(IGameSproutRuntime& runtime, IScene& scene, WorldPoint start,\n               PhysicsRaycastHit& hit, std::string& error) {\n    WorldRay ray{start, {0.0, -1.0, 0.0}};\n    PhysicsQuerySettings filter{};\n    filter.CollisionMask = DefaultRaycastLayers;\n    return runtime.Raycast(&scene, ray, 30.0, hit, filter, error);\n}"
+    }
+  }
+}

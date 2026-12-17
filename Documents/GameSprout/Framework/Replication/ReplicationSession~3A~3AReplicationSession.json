@@ -1,0 +1,29 @@
+{
+  "id": "fw-040843c5442dfd5a",
+  "name": "ReplicationSession::ReplicationSession",
+  "description": "构造尚未绑定运行世界的宿主会话。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::ReplicationSession",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 22,
+          "condition": "",
+          "declaration": "ReplicationSession();",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "仅宿主在 Runtime 所属线程的模拟外安全点调用，依次处理完整帧。",
+      "lifetime": "每个世界持有一个会话，释放场景和游戏模块前 Reset。传输缓冲由宿主持有，返回后不保留输入跨度。",
+      "usage": "将会话保存在世界宿主中，随后任选一个 Begin 方法。",
+      "example": "ReplicationSession session;\nstd::string error;\nif (!session.BeginServer(runtime, scene, guid, error)) return;\n// 保留会话，随后启动模拟并调用 RefreshServer。"
+    }
+  }
+}

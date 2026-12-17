@@ -1,0 +1,35 @@
+{
+  "id": "runtime-f0c7123df034cba5a26e",
+  "name": "IRectTransformComponent::GetPivot",
+  "description": "读取控件内部的归一化枢轴，用于解释偏移、缩放和旋转中心。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRectTransformComponent::GetPivot",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 346,
+          "condition": "",
+          "declaration": "virtual Vector2 GetPivot() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector2",
+              "description": "返回相对于自身矩形的位置，左下为 (0,0)，默认中心 (0.5,0.5)。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程调用，与组件变更、布局和销毁串行执行。",
+      "lifetime": "组件由 Runtime 持有，返回独立值。后续修改不会同步到此前取出的副本。",
+      "usage": "返回相对于自身矩形的位置，左下为 (0,0)，默认中心 (0.5,0.5)。\n没有失败返回。需要结合父布局与实际尺寸才能得到画面中的枢轴位置。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadPivot(const IRectTransformComponent& rectTransform) {\n    return rectTransform.GetPivot();\n}"
+    }
+  }
+}

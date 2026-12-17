@@ -1,0 +1,47 @@
+{
+  "id": "runtime-e9c1f2880ae50f12b2d7",
+  "name": "EnvironmentCurve::operator==",
+  "description": "判断两份环境曲线的标识、目标、参数、按序关键帧、循环标志、优先级与权重是否一致。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::EnvironmentCurve::operator==",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 71,
+          "condition": "",
+          "declaration": "bool operator==(const EnvironmentCurve&) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const EnvironmentCurve &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入另一份环境曲线，与当前值逐项比较。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "所有比较项相同返回 true，任一不同返回 false，不改动环境曲线。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值运算，输入在读取期间无并发写入即可跨线程使用。",
+      "lifetime": "仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "usage": "所有比较项相同返回 true，任一不同返回 false，不改动环境曲线。\n比较已存的关键帧，不按当前时间采样，同一时刻取值相同也可能返回 false。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(const EnvironmentCurve& environmentCurve, const EnvironmentCurve& environmentCurve1) {\n    return environmentCurve == environmentCurve1;\n}"
+    }
+  }
+}

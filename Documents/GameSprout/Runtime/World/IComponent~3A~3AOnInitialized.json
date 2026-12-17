@@ -1,0 +1,47 @@
+{
+  "id": "runtime-28f686ee39ec58b4f5db",
+  "name": "IComponent::OnInitialized",
+  "description": "本批节点、属性和引用提交后做依赖检查和事件登记。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "GameSproutRuntime::IComponent::OnInitialized",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 93,
+          "condition": "",
+          "declaration": "virtual void OnInitialized(IGameSproutRuntime * const runtime);",
+          "parameters": [
+            {
+              "name": "runtime",
+              "type": "IGameSproutRuntime *const",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "装配当前对象的 Runtime。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值，成功初始化后才进入帧调度。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由 Runtime 在宿主线程调度，禁止自行递归驱动帧。",
+      "lifetime": "组件由 Runtime 构造并销毁，回调只借用宿主，不能自行释放。",
+      "usage": "将类型声明和标记交给 GameLogic 构建工具。由 Runtime 构造脚本并派发生命周期。按固定步推进计时，变量帧可能没有固定步。\n不保证别的组件已执行初始化回调，资源已绑定也不保证 GPU 就绪。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptModule.h\"\n#include \"RuntimeLogApi.h\"\n\nusing namespace GameSproutRuntime;\n\nclass Elapsed : public ScriptBehaviour {\n    GAMESPROUT_SERIALIZE_FIELD float rate = 1.0f;\n    float elapsed = 0.0f, displayed = 0.0f;\n    bool ready = false;\n    bool reached = false;\n    void OnCreate(IGameSproutRuntime*) override { elapsed = 0.0f; }\n    void OnInitialized(IGameSproutRuntime*) override { ready = true; }\n    void EarlyUpdate(IGameSproutRuntime*, float) override { displayed = elapsed; }\n    void FixedUpdate(IGameSproutRuntime*, float dt) override { elapsed += dt * rate; }\n    void Update(IGameSproutRuntime*, float) override {\n        reached = ready && displayed < 1.0f && elapsed >= 1.0f;\n    }\n    void LateUpdate(IGameSproutRuntime* runtime, float) override {\n        if (reached) runtime->Log(RuntimeLogLevel::Debug, \"elapsed one second\");\n    }\n    void OnRelease(IGameSproutRuntime*) override { ready = false; }\n};\nGAMESPROUT_SCRIPT(Elapsed)"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "runtime-be31d04c04ef2557c899",
+  "name": "IRigidbodyComponent::GetMass",
+  "description": "读取用于物理模拟的刚体质量设置，便于按预期速度变化估算冲量。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRigidbodyComponent::GetMass",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 37,
+          "condition": "",
+          "declaration": "float GetMass() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "float",
+              "description": "返回以 kg 表示的正数，默认 1 kg。读取不根据形状体积重算质量。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程读取存活组件，不与场景修改或释放并发。",
+      "lifetime": "按值返回，副本独立于组件。需要最新状态时重新读取。",
+      "usage": "返回以 kg 表示的正数，默认 1 kg。读取不根据形状体积重算质量。\n无独立失败返回。即使刚体为运动学或已禁用，仍返回其配置质量，不能据此推断会响应力。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadMass(const IRigidbodyComponent& body) {\n    return body.GetMass();\n}"
+    }
+  }
+}

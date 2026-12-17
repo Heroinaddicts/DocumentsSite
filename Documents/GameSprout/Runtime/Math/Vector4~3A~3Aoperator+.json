@@ -1,0 +1,47 @@
+{
+  "id": "runtime-acc33a44149c85a94956",
+  "name": "Vector4::operator+",
+  "description": "把两个单精度四维向量逐分量相加，包括第四分量。",
+  "order": 66,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::Vector4::operator+",
+      "header": "Math/Vector4.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/Vector4.h",
+      "signatures": [
+        {
+          "line": 11,
+          "condition": "",
+          "declaration": "constexpr Vector4 operator+(Vector4 value) const;",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "Vector4",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "value 输入与当前值同一表示空间和标度的 XYZW 向量。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector4",
+              "description": "返回四个分量之和，两个 W 为 1 的输入相加后 W 为 2。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可在任意线程并发只读调用，计算期间须避免并发改写参与运算的对象。",
+      "lifetime": "结果按值返回，可独立于参与计算的对象使用。",
+      "usage": "返回四个分量之和，两个 W 为 1 的输入相加后 W 为 2。\n不恢复齐次点的单位 W，也不检查溢出或非有限值。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/Vector4.h\"\n\nusing namespace GameSproutRuntime;\n\nauto Apply(const Vector4& vector4, Vector4 value) {\n    return vector4 + value;\n}"
+    }
+  }
+}

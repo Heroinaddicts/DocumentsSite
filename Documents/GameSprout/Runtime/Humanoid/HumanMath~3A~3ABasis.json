@@ -1,0 +1,69 @@
+{
+  "id": "runtime-028f31383b2493a0c6b0",
+  "name": "HumanMath::Basis",
+  "description": "将按列排列的解剖基轴转换为旋转四元数。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::HumanMath::Basis",
+      "header": "HumanoidValidation.h",
+      "source": "GameSprout/GameSproutRuntime/Api/HumanoidValidation.h",
+      "signatures": [
+        {
+          "line": 31,
+          "condition": "",
+          "declaration": "inline Quaternion Basis(Vector3 x,Vector3 y,Vector3 z);",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "Vector3",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入模型空间单位 X 轴，沿骨段方向。",
+              "constraints": []
+            },
+            {
+              "name": "y",
+              "type": "Vector3",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入与 X、Z 正交的单位 Y 轴。",
+              "constraints": []
+            },
+            {
+              "name": "z",
+              "type": "Vector3",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入使三轴构成右手正交基的单位 Z 轴。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Quaternion",
+              "description": "按旋转矩阵迹或主对角项分支构造四元数，再尝试归一化。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值计算，可并行调用，不依赖场景或 Runtime。",
+      "lifetime": "参数按值传入，结果按值返回，无共享存储。",
+      "usage": "按旋转矩阵迹或主对角项分支构造四元数，再尝试归一化。\n没有失败标志，不自动正交化。先排除非有限、共线、反射或含缩放的基轴。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"HumanoidValidation.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseBasis(Vector3 x, Vector3 y, Vector3 z) {\n    return HumanMath::Basis(x, y, z);\n}"
+    }
+  }
+}

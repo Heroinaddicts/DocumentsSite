@@ -1,0 +1,57 @@
+{
+  "id": "player-d22fe422917a5309dc7b",
+  "name": "ServerHostPhase",
+  "description": "Server 宿主在每次 Tick 传入的服务阶段，决定本轮是否可以接收新玩家。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutHost::ServerHostPhase",
+      "header": "GameSproutHost/ServerHostApi.h",
+      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ServerHostApi.h",
+      "signatures": [
+        {
+          "line": 44,
+          "condition": "",
+          "declaration": "enum class ServerHostPhase : std::uint8_t { Starting, Serving, Draining };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Starting",
+          "type": "GameSproutHost::ServerHostPhase",
+          "value": "0",
+          "description": "项目继续初始化或等待授权，即使已报告 Ready 也不得接客，在线人数应为 0。"
+        },
+        {
+          "name": "Serving",
+          "type": "GameSproutHost::ServerHostPhase",
+          "value": "1",
+          "description": "已获得有效授权，项目可在本次回调内接收玩家并更新实际人数。"
+        },
+        {
+          "name": "Draining",
+          "type": "GameSproutHost::ServerHostPhase",
+          "value": "2",
+          "description": "不可逆的排空阶段，立即拒绝新玩家，继续清理已有业务直至能安全退出。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "项目在 Starting 阶段报告玩家人数大于 0",
+          "effect": "宿主以 INVALID_START_STATUS 终止。"
+        },
+        {
+          "when": "进入 Draining 后仍按正常服务报告 Ready",
+          "effect": "宿主以 INVALID_DRAIN_STATUS 终止。"
+        }
+      ],
+      "threading": "宿主在 Runtime 所属线程串行调用，避开 Runtime 内部回调。项目应及时返回，不能让异常越过动态库边界。",
+      "lifetime": "阶段按值传递。Serving 的接入许可只在本次调用期间有效，不能缓存给后续帧或工作线程。",
+      "usage": "宿主每次 Tick 都提供新阶段，项目以当前参数判断接入权限。Starting 即使业务已 Ready 也不接纳新玩家。Draining 一经进入不可回退，人数为 0 时仍可继续清理。",
+      "example": "#include <GameSproutHost/ServerHostApi.h>\n// 在每次 Tick 内检查阶段。排空与启动期间都不接受新玩家。\nvoid HandleAdmissions(GameSproutHost::ServerHostPhase phase,\n                      void (*acceptPending)() noexcept) noexcept {\n    if (phase == GameSproutHost::ServerHostPhase::Serving && acceptPending)\n        acceptPending();\n}"
+    }
+  }
+}

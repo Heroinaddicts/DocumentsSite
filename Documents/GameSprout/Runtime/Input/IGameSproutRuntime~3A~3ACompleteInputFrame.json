@@ -1,0 +1,35 @@
+{
+  "id": "runtime-92960ee4cc620d99929d",
+  "name": "IGameSproutRuntime::CompleteInputFrame",
+  "description": "结束整轮游戏输入消费，清除本帧按下和松开边沿、位移、滚轮、提交文本及设备变化。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::CompleteInputFrame",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 705,
+          "condition": "",
+          "declaration": "virtual void CompleteInputFrame();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值，保留按住状态，清理结束的触点和已失效的指针捕获。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "仅宿主线程在本帧全部固定步与变量更新之后调用一次。",
+      "lifetime": "本帧事件列表及其元素引用不再有效，跨帧需要的记录应提前复制。",
+      "usage": "无返回值，保留按住状态，清理结束的触点和已失效的指针捕获。\n没有重复调用保护，在子步或视口之间提前调用会使后续消费者错过边沿。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseCompleteInputFrame(IGameSproutRuntime& runtime) {\n    runtime.CompleteInputFrame();\n}"
+    }
+  }
+}

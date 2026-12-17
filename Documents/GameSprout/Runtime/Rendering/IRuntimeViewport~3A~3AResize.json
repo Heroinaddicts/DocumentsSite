@@ -1,0 +1,80 @@
+{
+  "id": "runtime-61ccc098f839a13f2c02",
+  "name": "IRuntimeViewport::Resize",
+  "description": "替换离屏颜色目标，或通过零尺寸暂停离屏渲染。",
+  "order": 60,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRuntimeViewport::Resize",
+      "header": "RuntimeRenderApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeRenderApi.h",
+      "signatures": [
+        {
+          "line": 249,
+          "condition": "",
+          "declaration": "virtual bool Resize(std::uint32_t width, std::uint32_t height, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "width",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "px",
+              "description": "输入新宽度，单位像素，零表示暂停。",
+              "constraints": []
+            },
+            {
+              "name": "height",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "px",
+              "description": "输入新高度，单位像素，任一边为零时释放目标，两边乘积不得超过 134217728。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入新高度，单位像素，任一边为零时释放目标，两边乘积不得超过 134217728。"
+                }
+              ]
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出错误字符串，成功清空，失败时提供原因。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，重置帧统计、已提交相机和线性捕获状态。恢复非零尺寸后需重新渲染。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "窗口视口、运行中或关闭中、像素数超限或新纹理创建失败",
+          "effect": "返回 false，保留原离屏目标。"
+        }
+      ],
+      "threading": "宿主线程在 Runtime 和视口均空闲、未关闭时调用，不能从渲染或资源回调重入。",
+      "lifetime": "视口持有新目标，成功替换后释放旧目标。错误字符串由调用方持有。",
+      "usage": "成功返回 true，重置帧统计、已提交相机和线性捕获状态。恢复非零尺寸后需重新渲染。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeRenderApi.h\"\n#include <string>\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool UseResize(\n        IRuntimeViewport& target,\n        std::uint32_t width,\n        std::uint32_t height,\n        std::string& error) {\n    return target.Resize(width, height, error);\n}"
+    }
+  }
+}

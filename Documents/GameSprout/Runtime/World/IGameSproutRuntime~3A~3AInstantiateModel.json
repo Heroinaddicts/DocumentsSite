@@ -1,0 +1,85 @@
+{
+  "id": "runtime-8e1e00363fb738a089b2",
+  "name": "IGameSproutRuntime::InstantiateModel",
+  "description": "通过资源服务加载模型，按层级创建节点、网格和材质，有骨架时配置动画与蒙皮。",
+  "order": 104,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::InstantiateModel",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 722,
+          "condition": "",
+          "declaration": "virtual IGameObject* InstantiateModel(IScene*, const ResourceReference&, IGameObject*, std::string& error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "IScene *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "输入本 Runtime 中仍存活的目标场景。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const ResourceReference &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入模型资源的 GUID 与 LocalID，需可由当前服务解析。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "IGameObject *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": true,
+              "unit": "",
+              "description": "输入该场景的父对象，传 nullptr 挂到场景根。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出错误说明，失败时读取。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IGameObject*",
+              "description": "成功返回新建模型的容器根，骨架模型有动画时取首个片段为默认片段。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "缺少资源服务、父节点跨场景、层级或变换非法、骨骼或网格无法绑定",
+          "effect": "返回 nullptr，装配失败会尝试销毁半成品。"
+        }
+      ],
+      "threading": "由宿主线程在 Runtime 的更新、遍历和回调之外调用。",
+      "lifetime": "指针由 Runtime 持有，对象销毁后失效，暂存场景期间不可访问。",
+      "usage": "成功返回新建模型的容器根，骨架模型有动画时取首个片段为默认片段。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nauto UseInstantiateModel(\n        IGameSproutRuntime& runtime,\n        IScene* scene,\n        const ResourceReference& resource,\n        IGameObject* node,\n        std::string& error) {\n    return runtime.InstantiateModel(scene, resource, node, error);\n}"
+    }
+  }
+}

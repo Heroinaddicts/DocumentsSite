@@ -1,0 +1,47 @@
+{
+  "id": "runtime-e12b07d5d28fe59bbd2a",
+  "name": "PlanarReflectionSettings::operator==",
+  "description": "判断两份水平镜面设置的启用状态、世界高度、分辨率倍率与上限、强度、最远距离和捕获层掩码是否一致。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::PlanarReflectionSettings::operator==",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 53,
+          "condition": "",
+          "declaration": "bool operator==(const PlanarReflectionSettings&) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const PlanarReflectionSettings &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入另一份水平镜面设置，与当前值逐项比较。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "所有比较项相同返回 true，任一不同返回 false，不改动水平镜面设置。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值运算，输入在读取期间无并发写入即可跨线程使用。",
+      "lifetime": "仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "usage": "所有比较项相同返回 true，任一不同返回 false，不改动水平镜面设置。\n浮点按分量精确比较，不做容差判断或合法性检查。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(\n        const PlanarReflectionSettings& planarReflectionSettings,\n        const PlanarReflectionSettings& planarReflectionSettings1) {\n    return planarReflectionSettings == planarReflectionSettings1;\n}"
+    }
+  }
+}

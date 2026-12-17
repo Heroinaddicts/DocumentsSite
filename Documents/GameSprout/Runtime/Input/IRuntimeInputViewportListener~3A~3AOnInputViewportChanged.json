@@ -1,0 +1,47 @@
+{
+  "id": "runtime-c14177803a1ef98a9777",
+  "name": "IRuntimeInputViewportListener::OnInputViewportChanged",
+  "description": "接收游戏输入视口或其关联场景发生实际变化的通知，用于更新坐标转换和安全区布局。",
+  "order": 67,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRuntimeInputViewportListener::OnInputViewportChanged",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 57,
+          "condition": "",
+          "declaration": "virtual void OnInputViewportChanged(const RuntimeInputViewportMetrics&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const RuntimeInputViewportMetrics &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入只读视口快照。ContentRect 和 SafeArea 使用宿主逻辑像素，RenderSize 使用物理像素，Revision 由 Runtime 递增，解绑后内容区域清空。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。有效视口写入后同步通知，注册本身不会补发初值。先注册再调用 GetInputViewportMetrics 读取现状。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "宿主主线程同步派发。可在回调内注销，新增监听器不参加本轮通知，禁止重入设置视口。",
+      "lifetime": "快照只在回调内借用，需要留存时复制。Runtime 不拥有监听器，销毁前必须注销。",
+      "usage": "通过 RegisterInputViewportListener 注册，回调内复制最新指标，监听者销毁前解除登记。\n相同视口和场景不会通知。分发中重设视口会被忽略，监听器抛出的异常由 Runtime 捕获。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nstruct SizeWatcher : IRuntimeInputViewportListener {\n    RuntimeInputViewportMetrics latest{};\n    void OnInputViewportChanged(const RuntimeInputViewportMetrics& metrics) override {\n        latest = metrics;\n    }\n};"
+    }
+  }
+}

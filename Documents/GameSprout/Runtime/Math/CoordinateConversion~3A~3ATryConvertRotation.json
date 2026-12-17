@@ -1,0 +1,69 @@
+{
+  "id": "runtime-b1ac63cf0dd557584042",
+  "name": "CoordinateConversion::TryConvertRotation",
+  "description": "将旋转四元数换基，手性变化时对向量部补偿反射，单位比例不影响旋转。",
+  "order": 23,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::CoordinateConversion::TryConvertRotation",
+      "header": "Math/CoordinateSystem.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/CoordinateSystem.h",
+      "signatures": [
+        {
+          "line": 108,
+          "condition": "",
+          "declaration": "bool TryConvertRotation(const Quaternion& value, Quaternion& output) const;",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const Quaternion &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "value 输入源基下按 XYZW 排列的有限非零四元数。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "value 输入源基下按 XYZW 排列的有限非零四元数。"
+                }
+              ]
+            },
+            {
+              "name": "output",
+              "type": "Quaternion &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "output 输出目标基下的旋转四元数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true。先归一化，再将 XYZ 乘 Axes，若 ReversesWinding 为真则将该结果取反，W 保留归一化后的值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "源四元数为零或含非有限分量",
+          "effect": "返回 false，输出不变。转换器须先经 TryCreate 构建。"
+        }
+      ],
+      "threading": "可在任意线程对稳定输入重入调用。写入同一输出对象时需要外部同步。",
+      "lifetime": "输出由调用方提供并持有，调用结束后不保留输入或输出的引用。",
+      "usage": "成功返回 true。先归一化，再将 XYZ 乘 Axes，若 ReversesWinding 为真则将该结果取反，W 保留归一化后的值。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/CoordinateSystem.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseTryConvertRotation(\n        const CoordinateConversion& coordinateConversion,\n        const Quaternion& value,\n        Quaternion& output) {\n    return coordinateConversion.TryConvertRotation(value, output);\n}"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "runtime-edb70d84d173d1329e59",
+  "name": "TransformPose",
+  "description": "动画与骨架使用的单精度局部位姿，区别于双精度世界坐标。",
+  "order": 90,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::TransformPose",
+      "header": "RuntimePose.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePose.h",
+      "signatures": [
+        {
+          "line": 5,
+          "condition": "",
+          "declaration": "struct TransformPose {\n    Vector3 Position;\n    Quaternion Rotation;\n    Vector3 Scale{1,1,1};\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Position",
+          "type": "Vector3",
+          "value": "",
+          "description": "相对参考节点的局部位移。"
+        },
+        {
+          "name": "Rotation",
+          "type": "Quaternion",
+          "value": "",
+          "description": "局部旋转四元数。"
+        },
+        {
+          "name": "Scale",
+          "type": "Vector3",
+          "value": "{1,1,1}",
+          "description": "各轴尺寸倍率，初始均为 1。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Position。相对参考节点的局部位移。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePose.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadPosition(const TransformPose& data) {\n    return data.Position;\n}"
+    }
+  }
+}

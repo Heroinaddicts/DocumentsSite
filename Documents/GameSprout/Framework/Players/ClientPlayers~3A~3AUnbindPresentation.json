@@ -1,0 +1,67 @@
+{
+  "id": "fw-d71f0532b92ec451",
+  "name": "ClientPlayers::UnbindPresentation",
+  "description": "解除客户端模型根与授控玩家的关联。",
+  "order": 33,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ClientPlayers::UnbindPresentation",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 449,
+          "condition": "",
+          "declaration": "bool UnbindPresentation(PlayerHandle player, std::uint64_t object) const;",
+          "parameters": [
+            {
+              "name": "player",
+              "type": "PlayerHandle",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前世界已入席的 PlayerHandle，席位与入席代次必须同时匹配。",
+              "constraints": []
+            },
+            {
+              "name": "object",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "客户端表现根的 Runtime ID，不能是场景根。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "已改变本世界中的表现绑定时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "视图失效、无玩家服务或句柄过期",
+          "effect": "返回 false，不改变现有关系。"
+        },
+        {
+          "when": "玩家、模型根不匹配或已解绑",
+          "effect": "返回 false，保留当前关系。"
+        }
+      ],
+      "threading": "在当前脚本获派的 Runtime 回调内调用。",
+      "lifetime": "每次进入回调重新取 Players()。只跨帧保存值，并在换世界或重连时重新核对身份。",
+      "usage": "停止对应水平驱动并清除该模型的模拟记录。延迟清理之前检查控制代次，不能用于撤销服务器授权。",
+      "example": "auto players = Players();\nif (players.ControlGeneration(player) == expected && expected)\n    players.UnbindPresentation(player, rootID);"
+    }
+  }
+}

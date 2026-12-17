@@ -1,0 +1,85 @@
+{
+  "id": "runtime-464021619cc056c1ae69",
+  "name": "StateSync::PoseBuffer::SampleAt",
+  "description": "将整数步号与步内比例分开传入，避免大步号转浮点时丢失相邻步。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::StateSync::PoseBuffer::SampleAt",
+      "header": "RuntimeStateSync.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeStateSync.h",
+      "signatures": [
+        {
+          "line": 70,
+          "condition": "",
+          "declaration": "bool SampleAt(std::uint64_t tick, double fraction, Pose& result) const noexcept;",
+          "parameters": [
+            {
+              "name": "tick",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "tick",
+              "description": "输入整数步号，按时间线计数。",
+              "constraints": []
+            },
+            {
+              "name": "fraction",
+              "type": "double",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入步内比例，范围 [0,1)。",
+              "constraints": [
+                {
+                  "operator": "gte",
+                  "value": "0",
+                  "description": "零取整数步。"
+                },
+                {
+                  "operator": "lt",
+                  "value": "1",
+                  "description": "整步进位应计入 tick。"
+                }
+              ]
+            },
+            {
+              "name": "result",
+              "type": "Pose&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出插值后的位置和旋转。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，时间越界时取最近端点。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "历史为空或比例不在 [0,1) ",
+          "effect": "返回 false，保持输出原值。"
+        }
+      ],
+      "threading": "由持有该值的线程调用，不并发修改同一实例。",
+      "lifetime": "姿态按值存入缓冲区，输出为独立副本。切换对象代次或世界时清空历史。",
+      "usage": "示例在第 10 步和第 11 步中点得到 X = 100000.5 米。超出浮点数能精确表示的整数范围时用 SampleAt。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeStateSync.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Midpoint(StateSync::Pose& middle) {\n    StateSync::PoseBuffer<8> history;\n    if (!history.Push(10, {100000.0, 0, 0}, Quaternion{}) ||\n        !history.Push(11, {100001.0, 0, 0}, Quaternion{})) return false;\n    if (history.Size() != 2 || history.LatestTick() != 11) return false;\n    StateSync::Pose check;\n    if (!history.Sample(10.5, check) || !history.SampleAt(10, 0.5, middle)) return false;\n    history.Clear();\n    return middle.Position == check.Position;\n}"
+    }
+  }
+}

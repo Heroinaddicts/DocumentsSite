@@ -1,0 +1,63 @@
+{
+  "id": "runtime-4a4d6a074394109ecd78",
+  "name": "IRuntimeResourceProvider::ResolveTexturePrefetch",
+  "description": "为后台预取解析纹理文件和不可变布局，避免工作线程回调资源服务。",
+  "order": 46,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRuntimeResourceProvider::ResolveTexturePrefetch",
+      "header": "RuntimeResourceApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeResourceApi.h",
+      "signatures": [
+        {
+          "line": 214,
+          "condition": "",
+          "declaration": "virtual bool ResolveTexturePrefetch(const ResourceReference&, TexturePrefetchSource& source);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const ResourceReference &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，准备预取的 Texture 身份。",
+              "constraints": []
+            },
+            {
+              "name": "source",
+              "type": "TexturePrefetchSource &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出，绝对 UTF-8 产物路径、总字节数、格式、采样和子资源信息，不含已加载像素。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示可按描述读取文件。false 时仍可使用同步 LoadTexture。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未支持预取、文件不可定位或描述无效均可",
+          "effect": "返回 false，没有单独的错误输出。"
+        }
+      ],
+      "threading": "在提供器所属线程解析，工作线程只读取已复制的文件描述和相应文件。",
+      "lifetime": "输出为调用者拥有的值，提供器须保证预取期间文件可读且内容与描述一致。",
+      "usage": "true 表示可按描述读取文件。false 时仍可使用同步 LoadTexture。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeResourceApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseResolveTexturePrefetch(\n        IRuntimeResourceProvider& provider,\n        const ResourceReference& resource,\n        TexturePrefetchSource& source) {\n    return provider.ResolveTexturePrefetch(resource, source);\n}"
+    }
+  }
+}

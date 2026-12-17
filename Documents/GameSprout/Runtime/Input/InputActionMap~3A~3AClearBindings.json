@@ -1,0 +1,52 @@
+{
+  "id": "runtime-500eae42d46c1f17e1cb",
+  "name": "InputActionMap::ClearBindings",
+  "description": "清除单个动作的所有输入来源并立即归零读数，保留名称和类型供重新绑定。",
+  "order": 49,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::InputActionMap::ClearBindings",
+      "header": "RuntimeInputActions.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputActions.h",
+      "signatures": [
+        {
+          "line": 113,
+          "condition": "",
+          "declaration": "bool ClearBindings(std::string_view name);",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "std::string_view",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入需要重新映射的现有动作名称，本次调用只读。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "找到动作即返回 true，即使此前没有绑定也成功。其他动作和全表启用状态不变。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "找不到名称",
+          "effect": "返回 false。清除不会合成 Released 事件。"
+        }
+      ],
+      "threading": "由动作表拥有者串行调用。脚本通常在宿主线程配置和求值，表内没有并发写入保护。",
+      "lifetime": "调用后动作记录仍在表内，原来的绑定值已销毁，已借用的动作状态会反映归零值。",
+      "usage": "找到动作即返回 true，即使此前没有绑定也成功。其他动作和全表启用状态不变。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputActions.h\"\n#include <string>\n#include <string_view>\n\nusing namespace GameSproutRuntime;\n\nbool UseClearBindings(InputActionMap& actions, std::string_view name) {\n    return actions.ClearBindings(name);\n}"
+    }
+  }
+}

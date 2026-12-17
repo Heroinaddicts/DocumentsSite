@@ -1,0 +1,81 @@
+{
+  "id": "runtime-4f5912e6dbdd4075df31",
+  "name": "IRigidbodyComponent::SetConstraints",
+  "description": "用原始无符号掩码替换六个世界轴冻结位，适合已有整数配置的调用方。\n使用类型化的 PhysicsConstraint 枚举或按位或表达式一次替换全部世界轴冻结设置。",
+  "order": 34,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRigidbodyComponent::SetConstraints",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 62,
+          "condition": "",
+          "declaration": "bool SetConstraints(std::uint32_t constraints);",
+          "parameters": [
+            {
+              "name": "constraints",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入完整 constraints 掩码，1、2、4 对应冻结 X、Y、Z 平移，8、16、32 对应冻结相应旋转。只允许 0 至 63。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "整组设置有效返回 true，相同值不重复通知。实际变更会通知组件。进入 FreezeAll 会清速度、力、冲量与待执行的运动学目标，保留显式传送和形状参与。"
+            }
+          ]
+        },
+        {
+          "line": 65,
+          "condition": "",
+          "declaration": "bool SetConstraints(PhysicsConstraint constraints);",
+          "parameters": [
+            {
+              "name": "constraints",
+              "type": "PhysicsConstraint",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入完整标志组合。None 解除所有冻结，FreezeAll 锁定六个自由度。要保留未指定轴，可改用单轴 setter。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "转换为无符号掩码并调用整数重载。合法返回 true，重复设置相同值不重新通知。实际变更会通知组件。进入 FreezeAll 会清速度、力、冲量与待执行的运动学目标，保留显式传送和形状参与。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "重载 1　掩码含未知高位或整组配置校验失败",
+          "effect": "返回 false，不截断输入也不写入部分约束。"
+        },
+        {
+          "when": "重载 2　强制转换构造的非法枚举若含低六位以外的位",
+          "effect": "返回 false，原设置不变。解锁不会恢复已清的运动量。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程修改组件。变更通知由 Runtime 调度，不在回调中递归推进物理。",
+      "lifetime": "组件保存配置值，不保留实参地址。组件由 Runtime 持有，移除后须重新查找。",
+      "usage": "重载 1　整组设置有效返回 true，相同值不重复通知。实际变更会通知组件。进入 FreezeAll 会清速度、力、冲量与待执行的运动学目标，保留显式传送和形状参与。\n重载 2　转换为无符号掩码并调用整数重载。合法返回 true，重复设置相同值不重新通知。实际变更会通知组件。进入 FreezeAll 会清速度、力、冲量与待执行的运动学目标，保留显式传送和形状参与。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool TrySetConstraints(IRigidbodyComponent& body, std::uint32_t constraints) {\n    return body.SetConstraints(constraints);\n}"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "runtime-014631c01fa4195ab54f",
+  "name": "IComponent::IComponent",
+  "description": "在派生组件构造阶段记录所属节点。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IComponent::IComponent",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 70,
+          "condition": "",
+          "declaration": "IComponent(IGameObject * const gameObject);",
+          "parameters": [
+            {
+              "name": "gameObject",
+              "type": "IGameObject *const",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "由 Runtime 工厂传入的宿主节点，非拥有关系。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "构造只在所属宿主的组件创建路径中执行。",
+      "lifetime": "组件由 Runtime 构造并销毁，回调只借用宿主，不能自行释放。",
+      "usage": "组件在构造时绑定对象。派生类须给出组件类型和稳定的类型名。项目脚本使用 ScriptBehaviour，由脚本工厂建立对象关系。\n构造完成后 _GameObject 固定指向该节点。\n构造不代表登记和初始化完成，不在此阶段查找尚未装配的同批引用。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nstruct Probe : IComponent {\n    explicit Probe(IGameObject* owner) : IComponent(owner) {}\n    const std::type_info& GetComponentType() const override { return typeid(Probe); }\n    const char* GetTypeName() const override { return \"Probe\"; }\n};"
+    }
+  }
+}

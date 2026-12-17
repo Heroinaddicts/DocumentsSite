@@ -1,0 +1,35 @@
+{
+  "id": "runtime-fbcae7d497cc64a45b65",
+  "name": "Mat4d::Translation",
+  "description": "读取仿射矩阵所映射的源空间原点在目标空间的位置。",
+  "order": 98,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::Mat4d::Translation",
+      "header": "Math/WorldMath.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/WorldMath.h",
+      "signatures": [
+        {
+          "line": 84,
+          "condition": "",
+          "declaration": "constexpr WorldPoint Translation() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "WorldPoint",
+              "description": "将第四列前三个 double 元素复制为 WorldPoint。世界矩阵给出世界位置，局部矩阵给出父空间位置。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可在任意线程并发只读调用，计算期间须避免并发改写参与运算的对象。",
+      "lifetime": "结果按值返回，可独立于参与计算的对象使用。",
+      "usage": "将第四列前三个 double 元素复制为 WorldPoint。世界矩阵给出世界位置，局部矩阵给出父空间位置。\n直接读取 Data[12..14]，不会验证仿射行或除以 W。投影矩阵的该列不能当作相机世界位置。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/WorldMath.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseTranslation(const Mat4d& mat4d) {\n    return mat4d.Translation();\n}"
+    }
+  }
+}

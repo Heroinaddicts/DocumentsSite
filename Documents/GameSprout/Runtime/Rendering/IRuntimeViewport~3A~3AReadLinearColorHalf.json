@@ -1,0 +1,63 @@
+{
+  "id": "runtime-d51086be661f0f809711",
+  "name": "IRuntimeViewport::ReadLinearColorHalf",
+  "description": "读取离屏场景在曝光、色调映射和叠加前的线性颜色。",
+  "order": 61,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRuntimeViewport::ReadLinearColorHalf",
+      "header": "RuntimeRenderApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeRenderApi.h",
+      "signatures": [
+        {
+          "line": 252,
+          "condition": "",
+          "declaration": "virtual bool ReadLinearColorHalf(std::vector<std::uint8_t>& pixels, std::string& error);",
+          "parameters": [
+            {
+              "name": "pixels",
+              "type": "std::vector<std::uint8_t> &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出像素字节数组，调用前的内容会被清除。 自上而下紧排 RGBA，每通道小端 IEEE binary16，每像素 8 字节。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出错误字符串，成功清空，失败时提供原因。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功读取最近一次 CaptureLinearColor 离屏 3D 提交的原分辨率图像返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "不支持线性读回、窗口视口、没有有效捕获、调用时机错误或设备读取失败",
+          "effect": "返回 false 并清空像素。"
+        }
+      ],
+      "threading": "宿主线程在 Runtime 和视口均空闲、未关闭时调用，不能从渲染或资源回调重入。",
+      "lifetime": "像素和错误信息由调用方持有，成功读出的字节可在下一帧继续使用。 捕获资格在下次 Render 或成功 Resize 时失效。",
+      "usage": "成功读取最近一次 CaptureLinearColor 离屏 3D 提交的原分辨率图像返回 true。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeRenderApi.h\"\n#include <string>\n#include <vector>\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool UseReadLinearColorHalf(\n        IRuntimeViewport& target,\n        std::vector<std::uint8_t>& pixels,\n        std::string& error) {\n    return target.ReadLinearColorHalf(pixels, error);\n}"
+    }
+  }
+}

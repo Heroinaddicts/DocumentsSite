@@ -1,0 +1,35 @@
+{
+  "id": "runtime-4cf1a394baf194532c06",
+  "name": "IRigidbodyComponent::GetMotionType",
+  "description": "区分由物理驱动的动态刚体和接收位置目标的运动学刚体。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRigidbodyComponent::GetMotionType",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 33,
+          "condition": "",
+          "declaration": "PhysicsMotionType GetMotionType() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "PhysicsMotionType",
+              "description": "返回 PhysicsMotionType，初始为 Dynamic，运动学为 Kinematic。FreezeAll 不会改写此属性。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程读取存活组件，不与场景修改或释放并发。",
+      "lifetime": "按值返回，副本独立于组件。需要最新状态时重新读取。",
+      "usage": "返回 PhysicsMotionType，初始为 Dynamic，运动学为 Kinematic。FreezeAll 不会改写此属性。\n没有静态枚举值。禁用刚体或不附着刚体时形状可以是静态，不能仅凭此返回值判断有效运动状态。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadMotionType(const IRigidbodyComponent& body) {\n    return body.GetMotionType();\n}"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "runtime-f03a5195f2f14bca1905",
+  "name": "ColliderIdentity::operator==",
+  "description": "比较两个碰撞器身份，区分同一对象上的多个形状及不同场景中的实例。",
+  "order": 94,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ColliderIdentity::operator==",
+      "header": "RuntimePhysicsData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
+      "signatures": [
+        {
+          "line": 71,
+          "condition": "",
+          "declaration": "bool operator==(const ColliderIdentity&) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const ColliderIdentity &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入待比较的身份，包含 SceneID、ObjectID、ComponentID，调用期间保持可读。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "三项实例 ID 逐一相等时返回 true，否则返回 false。不会查询场景。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "任意线程均可比较，比较期间双方数据不得被并发修改。",
+      "lifetime": "仅借用右侧身份到本次比较结束，结果布尔值可独立保存。",
+      "usage": "三项实例 ID 逐一相等时返回 true，否则返回 false。不会查询场景。\n相等不保证组件存活，也不核对所属 Runtime。两个全零默认身份也相等，应在同一 Runtime 内使用有效 ID 重新查找。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsData.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(const ColliderIdentity& colliderIdentity, const ColliderIdentity& colliderIdentity1) {\n    return colliderIdentity == colliderIdentity1;\n}"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "runtime-b0c7cc629e73eebe30ce",
+  "name": "IScene::BindObjectIdentities",
+  "description": "批量登记对象的场景文件身份，便于装配或保存后重新定位。",
+  "order": 67,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IScene::BindObjectIdentities",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 301,
+          "condition": "",
+          "declaration": "virtual bool BindObjectIdentities(const std::vector<SceneObjectIdentity>&, std::string& error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const std::vector<SceneObjectIdentity> &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本场景内的对象实例号和文档 FileID 对。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "调用方提供的错误输出，失败时读取。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "返回该批绑定是否被接受。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "只在对应场景存活时使用。稳定 FileID 以所属场景文档为作用域。",
+      "usage": "返回该批绑定是否被接受。\n校验失败或宿主未提供此能力时读取 error，不应继续发布依赖这些 ID 的文档。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n#include <vector>\n\nusing namespace GameSproutRuntime;\n\nbool UseBindObjectIdentities(\n        IScene& scene,\n        const std::vector<SceneObjectIdentity>& values,\n        std::string& error) {\n    return scene.BindObjectIdentities(values, error);\n}"
+    }
+  }
+}

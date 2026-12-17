@@ -1,0 +1,58 @@
+{
+  "id": "runtime-e2a370b46b9f0b2d5c84",
+  "name": "ProjectSerializedScriptFields",
+  "description": "按当前注册类型对齐一份持久化脚本字段表，保留仍匹配的作者值。",
+  "order": 80,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::ProjectSerializedScriptFields",
+      "header": "RuntimeScriptFieldValues.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptFieldValues.h",
+      "signatures": [
+        {
+          "line": 108,
+          "condition": "",
+          "declaration": "inline std::map<std::string,ScriptValue> ProjectSerializedScriptFields(const std::map<std::string,ScriptValue>& values,const ScriptTypeInfo* type);",
+          "parameters": [
+            {
+              "name": "values",
+              "type": "const std::map<std::string, ScriptValue> &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，反序列化的稳定字段 ID 到 ScriptValue 映射。",
+              "constraints": []
+            },
+            {
+              "name": "type",
+              "type": "const ScriptTypeInfo *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": true,
+              "unit": "",
+              "description": "输入，可空的当前 ScriptTypeInfo 指针。未注册时传 nullptr。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::map<std::string,ScriptValue>",
+              "description": "返回独立映射。类型已知时按声明逐项投影，补上新字段默认值，跳过已删除字段。类型未知时原样复制。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值计算，无宿主线程要求。共享输入在计算期间须保持不变。",
+      "lifetime": "仅读取传入值，不保存引用，结果由调用方持有。",
+      "usage": "返回独立映射。类型已知时按声明逐项投影，补上新字段默认值，跳过已删除字段。类型未知时原样复制。\n不报告文档格式错误。未知类型保留的内容尚未校验，载入文档时仍须检查原始持久值。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptFieldValues.h\"\n#include <string>\n#include <map>\n\nusing namespace GameSproutRuntime;\n\nauto UseProjectSerializedScriptFields(\n        const std::map<std::string, ScriptValue>& values,\n        const ScriptTypeInfo* type) {\n    return GameSproutRuntime::ProjectSerializedScriptFields(values, type);\n}"
+    }
+  }
+}

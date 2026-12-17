@@ -1,0 +1,41 @@
+{
+  "id": "player-19478262882324d29341",
+  "name": "GAMESPROUT_CLIENT_HOST_EXPORT",
+  "description": "标记 GameLogic 的客户端宿主入口 GetGameSproutClientHost，配合 extern \"C\" 导出，函数表的有效期持续至动态库卸载。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "GAMESPROUT_CLIENT_HOST_EXPORT",
+      "header": "GameSproutHost/ClientHostApi.h",
+      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ClientHostApi.h",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "defined(_WIN32)",
+          "declaration": "#define GAMESPROUT_CLIENT_HOST_EXPORT __declspec(dllexport)",
+          "parameters": [],
+          "returns": []
+        },
+        {
+          "line": 12,
+          "condition": "!defined(_WIN32)",
+          "declaration": "#define GAMESPROUT_CLIENT_HOST_EXPORT __attribute__((visibility(\"default\")))",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "入口不可见或导出名因 C++ 名字修饰而不匹配",
+          "effect": "项目驱动无法按 ClientHostEntryName 解析入口。"
+        }
+      ],
+      "threading": "宏在编译期展开。宿主在所属线程加载 GameLogic 后同步查询，在进入 Start 前完成校验。",
+      "lifetime": "宏自身不分配资源。函数表及回调由 GameLogic 持有，保持只读且有效直至卸载。宿主不得释放，卸载后不得再调用。",
+      "usage": "与 extern \"C\" 一起标注项目实现的 GetGameSproutClientHost。宏只指定导出可见性，项目仍需提供函数体并保持表有效。GameLogic 与宿主使用一致的 C++20 SDK、架构和运行库。",
+      "example": "#include <GameSproutHost/ClientHostApi.h>\n\n// 放在实现此入口的 GameLogic 源文件中，函数体由项目提供。\nextern \"C\" GAMESPROUT_CLIENT_HOST_EXPORT const GameSproutHost::ClientHostAPI* GetGameSproutClientHost() noexcept;"
+    }
+  }
+}

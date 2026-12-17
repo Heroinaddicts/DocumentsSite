@@ -1,0 +1,35 @@
+{
+  "id": "fw-218baf21b7754dd5",
+  "name": "ServerScript::ReplicateSubtree",
+  "description": "将无状态规则所在对象声明为复制根。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ServerScript::ReplicateSubtree",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 309,
+          "condition": "",
+          "declaration": "void ReplicateSubtree() noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "设置脚本实例标记，不立即发送数据。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由 Runtime 在所属线程同步派发。不要从工作线程或另一个脚本的回调访问当前草稿。",
+      "lifetime": "标记随脚本实例存在。",
+      "usage": "在 ServerScript<> 派生类构造时调用，以便启动前记录作者对象。联机复制会话会采集符合条件的子树。有状态脚本已自动成为根。",
+      "example": "struct Door : ServerScript<> {\n    Door() { ReplicateSubtree(); }\n};"
+    }
+  }
+}

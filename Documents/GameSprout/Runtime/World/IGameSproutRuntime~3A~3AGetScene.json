@@ -1,0 +1,58 @@
+{
+  "id": "runtime-47e70145cdda0064c8ce",
+  "name": "IGameSproutRuntime::GetScene",
+  "description": "按当前场景列表的排列顺序取得场景根，跳过已暂存的场景。",
+  "order": 91,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::GetScene",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 631,
+          "condition": "",
+          "declaration": "virtual IScene* GetScene(std::size_t index) const = 0;",
+          "parameters": [
+            {
+              "name": "index",
+              "type": "std::size_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入从零开始的索引，须小于当前 GetSceneCount()。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入从零开始的索引，须小于当前 GetSceneCount()。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IScene*",
+              "description": "返回该位置的场景指针，不改变列表。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "越界",
+          "effect": "返回 nullptr，枚举期间若修改场景应重新取得列表。"
+        }
+      ],
+      "threading": "在 Runtime 所属宿主线程调用。",
+      "lifetime": "仅借用，场景销毁后失效。场景增删或暂存恢复会改变索引对应关系。",
+      "usage": "返回该位置的场景指针，不改变列表。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadScene(const IGameSproutRuntime& runtime) {\n    return runtime.GetScene(0);\n}"
+    }
+  }
+}

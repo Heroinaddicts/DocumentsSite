@@ -1,0 +1,63 @@
+{
+  "id": "fw-30200272e08e552a",
+  "name": "Caller::Caller",
+  "description": "从已验证的玩家、执行模式和控制结果构造调用上下文。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::Caller::Caller",
+      "header": "GameSproutFramework/Requests.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Requests.h",
+      "signatures": [
+        {
+          "line": 207,
+          "condition": "",
+          "declaration": "Caller(PlayerHandle player, bool standalone, bool controlsTarget = false);",
+          "parameters": [
+            {
+              "name": "player",
+              "type": "PlayerHandle",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前玩家句柄。",
+              "constraints": []
+            },
+            {
+              "name": "standalone",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次调用是否来自单机。",
+              "constraints": []
+            },
+            {
+              "name": "controlsTarget",
+              "type": "bool",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "false",
+              "nullable": null,
+              "unit": "",
+              "description": "服务端已核对调用者、目标和控制代次的结果。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程处理。规则与回执由 Runtime 分别派发。",
+      "lifetime": "限当前世界和原请求实例。回调传入的引用不可保留，跨帧仅保存值或票据。",
+      "usage": "通常由框架创建。手工构造的值不会授予席位、控制权或 Owner。单机模式始终允许受控调用。",
+      "example": "Caller local({1, 1}, true);"
+    }
+  }
+}

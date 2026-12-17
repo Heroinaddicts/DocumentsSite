@@ -1,0 +1,52 @@
+{
+  "id": "runtime-f77f1e77cddb6a2aa0a2",
+  "name": "IRuntimeServiceRegistry::FindRuntimeService",
+  "description": "从当前 Runtime 的服务注册表按完整名称查找已有服务。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRuntimeServiceRegistry::FindRuntimeService",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 566,
+          "condition": "",
+          "declaration": "virtual IRuntimeService* FindRuntimeService(std::string_view name) const = 0;",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "std::string_view",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入注册时使用的名称，区分大小写，字符串只需在本次查询期间有效。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IRuntimeService*",
+              "description": "命中时返回 IRuntimeService 借用指针，不创建服务。可用 dynamic_cast 转换到约定的具体接口并检查结果。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "名称未登记、非所属线程或 Runtime 关闭中",
+          "effect": "返回 nullptr。接口转换失败时不可调用该服务。"
+        }
+      ],
+      "threading": "仅在 Runtime 所属线程查询，包括该线程上的脚本回调。",
+      "lifetime": "查询不会延长服务寿命。服务可能被注销或换成其他实例，每次脚本回调应重新查询。Runtime 销毁后不得沿用注册表或查询结果。",
+      "usage": "注册成功后按同一名称和同一指针注销。注册表不接管实例或实现代码的寿命。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nstruct Counter : IRuntimeService { unsigned visits = 0; };\nbool CheckLookup(IGameSproutRuntime& runtime) {\n    auto* registry = dynamic_cast<IRuntimeServiceRegistry*>(&runtime);\n    Counter counter;\n    if (!registry || !registry->RegisterRuntimeService(\"Counter\", &counter)) return false;\n    auto* found = dynamic_cast<Counter*>(registry->FindRuntimeService(\"Counter\"));\n    if (found) ++found->visits;\n    registry->UnregisterRuntimeService(\"Counter\", &counter);\n    return counter.visits == 1;\n}"
+    }
+  }
+}

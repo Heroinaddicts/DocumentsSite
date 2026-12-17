@@ -1,0 +1,38 @@
+{
+  "id": "fw-8065072d0c37f90b",
+  "name": "WriteField",
+  "description": "为生成的 Writer 提供单字段受检读写代理。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutFramework::WriteField",
+      "header": "GameSproutFramework/Attributes.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Attributes.h",
+      "signatures": [
+        {
+          "line": 150,
+          "condition": "",
+          "declaration": "template<auto Member> class WriteField {\npublic:\n    explicit WriteField(Detail::Draft<T>& draft) noexcept;\n    WriteField(const WriteField&) = delete;\n    WriteField& operator=(const WriteField&) = delete;\n    V Get() const noexcept;\n    operator V() const noexcept;\n    template<class U> requires Accepts<U> void operator=(const U& input);\n    template<class U> requires (Accepts<U> && !std::same_as<V, bool>) void operator+=(const U& input);\n    template<class U> requires (Accepts<U> && !std::same_as<V, bool>) void operator-=(const U& input);\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "不在当前规则写回调或有效 Edit 内",
+          "effect": "抛出 std::logic_error。"
+        },
+        {
+          "when": "数值越界、浮点非有限或运算溢出",
+          "effect": "候选值无效，本笔属性修改不提交。"
+        }
+      ],
+      "threading": "编辑、注册、通知、注销和析构都在同一世界的所属线程串行完成。",
+      "lifetime": "编辑器和字段代理只供当前事务使用。跨回调保留值副本或订阅句柄。",
+      "usage": "Member 为成员指针，V 为对应值类型。代理不能复制或暴露可写引用。整数支持范围检查，浮点接受数值，布尔只接受布尔。",
+      "example": "AttributeStore<Vitals> store;\nconst auto result = store.Edit([](auto& w) {\n    w.Health -= 10;\n    return w.Health.Get() >= 0.f;\n});\nif (!result) return;\nconst float health = store.Read().Health;"
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "id": "fw-353a54ac4c25c24c",
+  "name": "CharacterMovement::Resolve",
+  "description": "纯计算一步水平移动，不访问世界或发送输入。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::CharacterMovement::Resolve",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 520,
+          "condition": "",
+          "declaration": "static MovementStep Resolve(PlayerMotion pose, PlayerInput input, float seconds, MovementSettings settings = {});",
+          "parameters": [
+            {
+              "name": "pose",
+              "type": "PlayerMotion",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "初始世界位置、竖直速度和偏航角须有限。",
+              "constraints": []
+            },
+            {
+              "name": "input",
+              "type": "PlayerInput",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "方向或目的地意图，失焦按中性输入计算。",
+              "constraints": []
+            },
+            {
+              "name": "seconds",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "秒",
+              "description": "当前固定步秒数，必须有限。",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "传 Runtime 实际派发的固定步长。"
+                }
+              ]
+            },
+            {
+              "name": "settings",
+              "type": "MovementSettings",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "{}",
+              "nullable": null,
+              "unit": "",
+              "description": "水平速度、到达半径、受阻时间、校正参数和本地支撑物。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "MovementStep",
+              "description": "包含方向、水平速度、角度和目标的 MovementStep。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "输入、距离、姿态或设置不合法",
+          "effect": "返回默认 MovementStep，状态为 Invalid。"
+        }
+      ],
+      "threading": "可在持有独立值的线程计算。",
+      "lifetime": "纯值计算，返回值独立于实参。",
+      "usage": "投影到 XZ 平面并保留 Velocity.Y，按 atan2(X,Z) 得到偏航角。进入半径返回 Arrived。此函数不做碰撞、受阻计时、权限或校正。",
+      "example": "const auto step = CharacterMovement::Resolve(PlayerMotion{}, {{0, 0, 1}}, 1.f / 60);\nconst auto velocity = step.Velocity;"
+    }
+  }
+}

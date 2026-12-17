@@ -1,0 +1,58 @@
+{
+  "id": "runtime-28342113e8e755961956",
+  "name": "IGameObject::AddChild",
+  "description": "把节点放到当前节点下，可组装独立子树后整体挂入场景。",
+  "order": 38,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameObject::AddChild",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 195,
+          "condition": "",
+          "declaration": "virtual bool AddChild(IGameObject* child, bool keepWorldTransform = true) = 0;",
+          "parameters": [
+            {
+              "name": "child",
+              "type": "IGameObject *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "由同一 Runtime 管理的待挂接节点。",
+              "constraints": []
+            },
+            {
+              "name": "keepWorldTransform",
+              "type": "bool",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "true",
+              "nullable": null,
+              "unit": "",
+              "description": "默认 true，重算局部变换保持世界姿态；false 保留局部值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示已接受挂接；延迟时等结构提交后查父级。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属宿主线程，遍历或回调中的结构变更可延迟提交。",
+      "lifetime": "不转移 C++ 对象所有权，父级移除后注意帧尾回收。",
+      "usage": "true 表示已接受挂接。延迟时等结构提交后查父级。\n拒绝空节点、循环、场景根或跨场景挂接。保世界变换遇奇异父矩阵或不可表达的 TRS 时保留原层级。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseAddChild(IGameObject& node, IGameObject* child) {\n    return node.AddChild(child);\n}"
+    }
+  }
+}

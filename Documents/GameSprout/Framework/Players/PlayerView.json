@@ -1,0 +1,29 @@
+{
+  "id": "fw-f140f6fe1bbd225a",
+  "name": "PlayerView",
+  "description": "给规则与表现脚本提供共同的对象、玩家和运动查询。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutFramework::PlayerView",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 307,
+          "condition": "",
+          "declaration": "class PlayerView {\npublic:\n    explicit PlayerView(const std::shared_ptr<Detail::PlayerCall>& call);\n    explicit operator bool() const;\n    NetworkIdentity Identity(std::uint64_t object) const;\n    bool BindLocal(std::uint64_t object) const;\n    bool UnbindLocal(std::uint64_t object) const;\n    InputDispatchResult DispatchInput(std::uint64_t object, PlayerInput input, const std::function<void(const PlayerInput&)>& execute = {}) const;\n    PlayerHandle Find(std::uint64_t seat) const;\n    bool HasControl(PlayerHandle player) const;\n    std::uint64_t ControlGeneration(PlayerHandle player) const;\n    bool Sample(PlayerHandle player, PlayerMotion& out) const;\n    bool Latest(PlayerHandle player, PlayerMotion& out) const;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在当前脚本获派的 Runtime 回调内调用。",
+      "lifetime": "每次进入回调重新取 Players()。只跨帧保存值，并在换世界或重连时重新核对身份。",
+      "usage": "从受保护的 Players() 取得 ServerPlayers 或 ClientPlayers，按需以 const PlayerView& 传给本次调用内的函数。单机没有联网服务，仍可查询本地对象。",
+      "example": "const auto result = Players().DispatchInput(Self(), {{0, 0, 1}, false, true},\n    [](const PlayerInput& input) { /* 在本世界同步处理 input.Wish */ });"
+    }
+  }
+}

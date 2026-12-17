@@ -1,0 +1,52 @@
+{
+  "id": "runtime-762dbe51dbb1a12030a4",
+  "name": "IGameSproutRuntime::SynchronizePhysics",
+  "description": "将当前变换与碰撞配置同步到物理世界，不执行时间积分。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::SynchronizePhysics",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 637,
+          "condition": "",
+          "declaration": "virtual bool SynchronizePhysics(std::string& error);",
+          "parameters": [
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出错误说明，失败时读取。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true 并刷新观察属性与通知，不触发游戏脚本更新、碰撞或触发器事件。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "构建、执行、关闭或物理准备失败",
+          "effect": "返回 false，修正错误后在空闲点重试。"
+        }
+      ],
+      "threading": "宿主线程在构建范围和 Runtime 回调之外调用。",
+      "lifetime": "同步结果保存在 Runtime 物理系统内，后续编辑或会话重置会改变该状态。",
+      "usage": "成功返回 true 并刷新观察属性与通知，不触发游戏脚本更新、碰撞或触发器事件。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseSynchronizePhysics(IGameSproutRuntime& runtime, std::string& error) {\n    return runtime.SynchronizePhysics(error);\n}"
+    }
+  }
+}

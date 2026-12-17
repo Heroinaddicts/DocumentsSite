@@ -1,0 +1,77 @@
+{
+  "id": "player-127d625f0cab3cf724aa",
+  "name": "ServerHostState",
+  "description": "项目向 Server 宿主返回的业务状态，需与当前宿主阶段相符，失败和排空完成后不再执行 Tick。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutHost::ServerHostState",
+      "header": "GameSproutHost/ServerHostApi.h",
+      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ServerHostApi.h",
+      "signatures": [
+        {
+          "line": 45,
+          "condition": "",
+          "declaration": "enum class ServerHostState : std::uint8_t { Starting, Ready, Draining, Drained, Failed };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Starting",
+          "type": "GameSproutHost::ServerHostState",
+          "value": "0",
+          "description": "监听或业务初始化仍在进行，后续通过 Tick 推进，不应阻塞宿主主循环。"
+        },
+        {
+          "name": "Ready",
+          "type": "GameSproutHost::ServerHostState",
+          "value": "1",
+          "description": "指定端点已绑定且业务准备完成，等待授权和正常服务期间均保持此状态，接入权限取决于宿主阶段。"
+        },
+        {
+          "name": "Draining",
+          "type": "GameSproutHost::ServerHostState",
+          "value": "2",
+          "description": "已停止新接入，尚有玩家退出或业务清理待完成，即使人数为 0 也可保持此状态。"
+        },
+        {
+          "name": "Drained",
+          "type": "GameSproutHost::ServerHostState",
+          "value": "3",
+          "description": "排空完成且在线人数为 0，宿主可以开始最终释放并确认退出。"
+        },
+        {
+          "name": "Failed",
+          "type": "GameSproutHost::ServerHostState",
+          "value": "4",
+          "description": "不可恢复的项目错误，须提供故障阶段与稳定代码，宿主结束本次执行并调用 Stop。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "Starting 阶段人数非零，或在 Ready 后退回 Starting",
+          "effect": "宿主以 INVALID_START_STATUS 终止。"
+        },
+        {
+          "when": "Serving 阶段报告非 Ready 的普通状态",
+          "effect": "宿主以 INVALID_SERVING_STATUS 终止。"
+        },
+        {
+          "when": "Draining 阶段报告其他普通状态，或 Drained 仍有人在线",
+          "effect": "宿主以 INVALID_DRAIN_STATUS 终止。"
+        },
+        {
+          "when": "任一阶段返回 Failed",
+          "effect": "宿主复制有效 Stage 和 Code 并终止。格式无效时改报 run 和 INVALID_PROJECT_FAILURE。"
+        }
+      ],
+      "threading": "宿主在 Runtime 所属线程串行调用，避开 Runtime 内部回调。项目应及时返回，不能让异常越过动态库边界。",
+      "lifetime": "每次用新的状态对象按值返回。Drained 和 Failed 均为终态，之后不再调用 Tick。",
+      "usage": "Start 和 Starting 阶段人数必须为 0，可从 Starting 变为 Ready，之后一直报告 Ready，直到开始排空。Serving 阶段须报告 Ready 和实际人数。Draining 阶段先拒绝新连接，清理完成且人数为 0 时报告 Drained。任何阶段可报 Failed。Ready 表示已绑定且业务初始化成功。新玩家的接入权限由当前 ServerHostPhase 决定。",
+      "example": "#include <GameSproutHost/ServerHostApi.h>\n// 已进入 Draining，已停止新接入。即使无人在线也要等待清理结束。\nvoid ReportDrain(GameSproutHost::ServerHostStatus& out,\n                 std::uint32_t online, bool cleanupComplete) noexcept {\n    using State = GameSproutHost::ServerHostState;\n    out.Players = online;\n    out.State = online == 0 && cleanupComplete ? State::Drained : State::Draining;\n}"
+    }
+  }
+}

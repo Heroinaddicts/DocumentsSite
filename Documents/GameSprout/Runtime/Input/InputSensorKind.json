@@ -1,0 +1,72 @@
+{
+  "id": "runtime-b741534140f4d12fe91b",
+  "name": "InputSensorKind",
+  "description": "识别运动传感器和左右分体来源。",
+  "order": 73,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::InputSensorKind",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 68,
+          "condition": "",
+          "declaration": "enum class InputSensorKind : std::uint8_t {\n    Unknown,\n    Accelerometer,\n    Gyroscope,\n    AccelerometerLeft,\n    GyroscopeLeft,\n    AccelerometerRight,\n    GyroscopeRight\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Unknown",
+          "type": "",
+          "value": "0",
+          "description": "设备尚未报告可识别类型。"
+        },
+        {
+          "name": "Accelerometer",
+          "type": "",
+          "value": "1",
+          "description": "整体设备的线加速度，米每二次方秒。"
+        },
+        {
+          "name": "Gyroscope",
+          "type": "",
+          "value": "2",
+          "description": "整体设备的角速度，弧度每秒。"
+        },
+        {
+          "name": "AccelerometerLeft",
+          "type": "",
+          "value": "3",
+          "description": "左侧分体加速度计。"
+        },
+        {
+          "name": "GyroscopeLeft",
+          "type": "",
+          "value": "4",
+          "description": "左侧分体陀螺仪。"
+        },
+        {
+          "name": "AccelerometerRight",
+          "type": "",
+          "value": "5",
+          "description": "右侧分体加速度计。"
+        },
+        {
+          "name": "GyroscopeRight",
+          "type": "",
+          "value": "6",
+          "description": "右侧分体陀螺仪。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Accelerometer 枚举值的精确相等。整体设备的线加速度，米每二次方秒。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsAccelerometer(InputSensorKind value) {\n    return value == InputSensorKind::Accelerometer;\n}"
+    }
+  }
+}

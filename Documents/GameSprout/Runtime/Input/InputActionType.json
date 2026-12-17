@@ -1,0 +1,48 @@
+{
+  "id": "runtime-776e089b3af94a2a1569",
+  "name": "InputActionType",
+  "description": "绑定求值后产生的动作数据类型。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::InputActionType",
+      "header": "RuntimeInputActions.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputActions.h",
+      "signatures": [
+        {
+          "line": 11,
+          "condition": "",
+          "declaration": "enum class InputActionType : std::uint8_t {\n    Button,\n    Axis,\n    Vector2\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Button",
+          "type": "",
+          "value": "0",
+          "description": "数字开关，读取按下、保持、松开。"
+        },
+        {
+          "name": "Axis",
+          "type": "",
+          "value": "1",
+          "description": "一维连续量，例如油门。"
+        },
+        {
+          "name": "Vector2",
+          "type": "",
+          "value": "2",
+          "description": "二维向量，例如移动摇杆。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "初始化时建立一次映射。在宿主提交本帧输入后求值一次，复用结果直到下一帧，避免多次消费同一个按下边沿。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputActions.h\"\n\nusing namespace GameSproutRuntime;\n\nbool BindJump(InputActionMap& actions) {\n    return actions.AddAction(\"Jump\", InputActionType::Button) &&\n           actions.Bind(\"Jump\", InputActionControl::Key(InputKey::Space));\n}\nbool EvaluateJump(InputActionMap& actions, IGameSproutRuntime& runtime) {\n    actions.Evaluate(runtime.GetInputState());\n    const InputActionState* jump = actions.GetAction(\"Jump\");\n    return jump && jump->Button.Pressed;\n}"
+    }
+  }
+}

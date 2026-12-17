@@ -1,0 +1,36 @@
+{
+  "id": "runtime-f02511081c2e45b5c72a",
+  "name": "PrefabData",
+  "description": "已预处理的预制体对象文档，仅承载二进制资源数据。",
+  "order": 111,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::PrefabData",
+      "header": "RuntimePrefabApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePrefabApi.h",
+      "signatures": [
+        {
+          "line": 8,
+          "condition": "",
+          "declaration": "struct PrefabData {\n    std::vector<std::uint8_t> Bytes;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Bytes",
+          "type": "std::vector<std::uint8_t>",
+          "value": "",
+          "description": "格式为 GameSproutPrefab 的 BinaryValueLE1 包裹字节。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IRuntimeResourceProvider::LoadPrefab 使用。取回可交给 InstantiatePrefabData 的对象模板。\n资源引用仅在调用期间借用，输出数据由调用方持有。关联资源仍以身份引用，需要时另行加载。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePrefabApi.h\"\n#include \"RuntimeResourceApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseLoadPrefab(\n        IRuntimeResourceProvider& provider,\n        const ResourceReference& resource,\n        PrefabData& data,\n        std::string& error) {\n    return provider.LoadPrefab(resource, data, error);\n}"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "runtime-984a56f0bb2036f1b238",
+  "name": "IScene::BindAuthoringIdentities",
+  "description": "将一次编辑新增的对象和组件 FileID 增量发布到场景索引。",
+  "order": 72,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IScene::BindAuthoringIdentities",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 315,
+          "condition": "",
+          "declaration": "virtual bool BindAuthoringIdentities(const std::vector<SceneObjectIdentity>&, const std::vector<SceneComponentBinding>&,std::string& error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const std::vector<SceneObjectIdentity> &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次新增对象的运行时 ID 与文档 FileID 对照表。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const std::vector<SceneComponentBinding> &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "组件的宿主 ID、组件实例号和目标 FileID 列表。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出失败原因，用于报告本次被拒绝的事务。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示两种绑定已一起提交，既有映射仍保留。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "只在对应场景存活时使用。稳定 FileID 以所属场景文档为作用域。",
+      "usage": "true 表示两种绑定已一起提交，既有映射仍保留。\n若身份校验失败两份索引均保持原状。宿主不支持时也返回 false。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n#include <vector>\n\nusing namespace GameSproutRuntime;\n\nbool UseBindAuthoringIdentities(\n        IScene& scene,\n        const std::vector<SceneObjectIdentity>& values,\n        const std::vector<SceneComponentBinding>& values2,\n        std::string& error) {\n    return scene.BindAuthoringIdentities(values, values2, error);\n}"
+    }
+  }
+}

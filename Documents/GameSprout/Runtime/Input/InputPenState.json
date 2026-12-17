@@ -1,0 +1,90 @@
+{
+  "id": "runtime-8427003b06a982ba6b39",
+  "name": "InputPenState",
+  "description": "手写笔感应范围、笔尖接触和姿态快照。",
+  "order": 87,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::InputPenState",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 143,
+          "condition": "",
+          "declaration": "struct InputPenState {\n    InputDeviceId Id=0;\n    bool InRange=false;\n    bool HasPosition=false;\n    InputButtonState Tip;\n    std::uint32_t Buttons=0;\n    Vector2 Position;\n    Vector2 Delta;\n    Vector2 Tilt;\n    float Pressure=0;\n    float Twist=0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Id",
+          "type": "InputDeviceId",
+          "value": "0",
+          "description": "笔设备身份。"
+        },
+        {
+          "name": "InRange",
+          "type": "bool",
+          "value": "false",
+          "description": "笔是否在感应区内。"
+        },
+        {
+          "name": "HasPosition",
+          "type": "bool",
+          "value": "false",
+          "description": "位置数据当前是否有效。"
+        },
+        {
+          "name": "Tip",
+          "type": "InputButtonState",
+          "value": "",
+          "description": "笔尖的按住和按放边沿。"
+        },
+        {
+          "name": "Buttons",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "笔的多按钮位掩码。"
+        },
+        {
+          "name": "Position",
+          "type": "Vector2",
+          "value": "",
+          "description": "最近有效的笔尖逻辑坐标。"
+        },
+        {
+          "name": "Delta",
+          "type": "Vector2",
+          "value": "",
+          "description": "笔尖在本帧的移动量。"
+        },
+        {
+          "name": "Tilt",
+          "type": "Vector2",
+          "value": "",
+          "description": "笔身相对输入面的两个倾斜分量。"
+        },
+        {
+          "name": "Pressure",
+          "type": "float",
+          "value": "0",
+          "description": "笔尖压力读数。"
+        },
+        {
+          "name": "Twist",
+          "type": "float",
+          "value": "0",
+          "description": "笔身绕轴扭转读数。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 InRange。笔是否在感应区内。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadInRange(const InputPenState& data) {\n    return data.InRange;\n}"
+    }
+  }
+}

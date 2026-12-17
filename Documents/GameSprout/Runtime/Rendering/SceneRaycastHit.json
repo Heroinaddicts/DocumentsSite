@@ -1,0 +1,78 @@
+{
+  "id": "runtime-1fc6f4440ae54f2b92a5",
+  "name": "SceneRaycastHit",
+  "description": "渲染器对可拾取网格的最近三角形命中结果，使用当前已求值的蒙皮姿态。未命中或查询失败时输出清空。",
+  "order": 46,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::SceneRaycastHit",
+      "header": "RuntimeRenderApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeRenderApi.h",
+      "signatures": [
+        {
+          "line": 137,
+          "condition": "",
+          "declaration": "struct SceneRaycastHit {\n    std::uint64_t ObjectID = 0;\n    double Distance = 0;\n    WorldPoint Position;\n    Vector3 Normal;\n    std::uint32_t TriangleIndex = 0;\n    std::uint32_t SectionIndex = 0;\n    std::uint32_t PartIndex = 0;\n    std::uint64_t InstanceID = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "ObjectID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "命中网格所属对象的 Runtime 实例 ID，植被返回组宿主 ID。默认 0 表示没有对象。"
+        },
+        {
+          "name": "Distance",
+          "type": "double",
+          "value": "0",
+          "description": "沿归一化的世界射线从起点到交点的双精度距离，单位米，不受原方向向量长度影响。"
+        },
+        {
+          "name": "Position",
+          "type": "WorldPoint",
+          "value": "",
+          "description": "射线与三角形交点的双精度绝对世界坐标，单位米。"
+        },
+        {
+          "name": "Normal",
+          "type": "Vector3",
+          "value": "",
+          "description": "由变换后两条边叉乘并归一化得到的世界几何法线，保留镜像绕序，不使用材质法线贴图。"
+        },
+        {
+          "name": "TriangleIndex",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "命中三角形在当前网格索引序列中的零基编号，按该三角形首个索引位置除以 3 计算。"
+        },
+        {
+          "name": "SectionIndex",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "命中三角形所属的网格分段序号，从 0 开始，定位材质时还要读取该分段的材质槽。"
+        },
+        {
+          "name": "PartIndex",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "植被命中的原型部件零基序号，普通网格使用 0，需结合 InstanceID 区分。"
+        },
+        {
+          "name": "InstanceID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "植被组内稳定的单株身份，须与 ObjectID 联合使用，普通网格命中为 0。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "在有资源服务的视口内使用世界空间射线。未命中时读取渲染器的 GetLastError 区分无结果和查询错误。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeRenderApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool PickMesh(IRuntimeRenderer& renderer, IScene& scene,\n              const WorldRay& ray, SceneRaycastHit& hit) {\n    return renderer.Raycast(&scene, ray, hit);\n}"
+    }
+  }
+}

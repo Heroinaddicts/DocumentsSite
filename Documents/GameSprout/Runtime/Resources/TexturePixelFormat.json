@@ -1,0 +1,42 @@
+{
+  "id": "runtime-792fc22cabd18d835c35",
+  "name": "TexturePixelFormat",
+  "description": "决定解码后各像素的通道存储、每像素字节数及可否使用 sRGB 解释。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::TexturePixelFormat",
+      "header": "RuntimeResourceApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeResourceApi.h",
+      "signatures": [
+        {
+          "line": 78,
+          "condition": "",
+          "declaration": "enum class TexturePixelFormat : std::uint8_t {\n    RGBA8,\n    RGBA16Float\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "RGBA8",
+          "type": "",
+          "value": "0",
+          "description": "默认 RGBA 四通道格式，每通道 8 位，每像素 4 字节，可依 SRGB 标志区分颜色与线性数据。"
+        },
+        {
+          "name": "RGBA16Float",
+          "type": "",
+          "value": "1",
+          "description": "RGBA 各通道为 16 位半精度浮点数，每像素 8 字节，适用于线性 HDR 数据，不能同时启用 SRGB。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 RGBA16Float 枚举值的精确相等。RGBA 各通道为 16 位半精度浮点数，每像素 8 字节，适用于线性 HDR 数据，不能同时启用 SRGB。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeResourceApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsRGBA16Float(TexturePixelFormat value) {\n    return value == TexturePixelFormat::RGBA16Float;\n}"
+    }
+  }
+}

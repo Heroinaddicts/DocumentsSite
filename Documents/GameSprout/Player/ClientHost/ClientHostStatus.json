@@ -1,0 +1,67 @@
+{
+  "id": "player-00a112e9f98536746a96",
+  "name": "ClientHostStatus",
+  "description": "每次 Start 或 Tick 独立填写的输出。默认 Failed，项目必须显式返回当次状态。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutHost::ClientHostStatus",
+      "header": "GameSproutHost/ClientHostApi.h",
+      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ClientHostApi.h",
+      "signatures": [
+        {
+          "line": 60,
+          "condition": "",
+          "declaration": "struct ClientHostStatus {\n    ClientHostState State = ClientHostState::Failed;\n    std::string_view Code;\n    std::string_view Message;\n    double RoundTripMilliseconds = -1.0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "State",
+          "type": "ClientHostState",
+          "value": "ClientHostState::Failed",
+          "description": "本次回调结束时的入场状态。连接后仍需更新，失联应返回 Failed。"
+        },
+        {
+          "name": "Code",
+          "type": "std::string_view",
+          "value": "",
+          "description": "失败时的稳定错误码，1 至 96 个 ASCII 字母、数字、下划线、点或连字符。宿主须在下一次回调前复制。"
+        },
+        {
+          "name": "Message",
+          "type": "std::string_view",
+          "value": "",
+          "description": "失败时的脱敏 UTF-8 说明，最多 512 字节。保持到下一次回调开始前有效。当前 Player 的失败输出只使用错误码。"
+        },
+        {
+          "name": "RoundTripMilliseconds",
+          "type": "double",
+          "value": "-1.0",
+          "description": "仅在 Connected 且收到新的匹配应答时填写一次有限非负毫秒值。没有新样本时保持负数。启用测量的 Player 连续 3 秒未收到新样本后不再显示旧值。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "已连接后退回 Connecting 或返回未知状态",
+          "effect": "Player 以 INVALID_CLIENT_STATUS 结束本次连接。"
+        },
+        {
+          "when": "报告 Failed",
+          "effect": "有效 Code 成为失败标识，格式无效时用 INVALID_CLIENT_STATUS。后续只做清理。"
+        },
+        {
+          "when": "往返耗时为负数、非有限值，或未启用测量",
+          "effect": "Player 忽略本轮测量。连续 3 秒无新样本时旧值过期。"
+        }
+      ],
+      "threading": "宿主在 Runtime 所属线程串行调用，避开 Runtime 内部回调。项目应及时返回，不能让异常越过动态库边界。",
+      "lifetime": "宿主为每次调用提供新的输出对象。失败文本由项目持有，必须有效到下一次回调开始前。宿主需在下一次回调（包括 Stop）前复制所需文本。",
+      "usage": "每次 Start、Tick 显式填写 State。目标实例接纳前报告 Connecting，接纳后保持 Connected。失联时报告 Failed，不能退回 Connecting。只有收到新的、匹配的游戏应答才报告往返毫秒值。连接失败时填写稳定 Code 与脱敏 Message。当前 Player 的错误输出只使用错误码。",
+      "example": "#include <GameSproutHost/ClientHostApi.h>\n#include <cmath>\n\n// 目标实例已接纳本机。调用方区分新应答和上次测量结果。\nvoid ReportConnected(GameSproutHost::ClientHostStatus& out,\n                     bool matchedNewReply, double elapsedMs) noexcept {\n    out.State = GameSproutHost::ClientHostState::Connected;\n    if (matchedNewReply && std::isfinite(elapsedMs) && elapsedMs >= 0)\n        out.RoundTripMilliseconds = elapsedMs;\n    // 没有新测量时保留本轮默认值 -1.0。\n}"
+    }
+  }
+}

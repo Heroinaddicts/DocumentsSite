@@ -1,0 +1,86 @@
+{
+  "id": "runtime-47b5461964a5f3e2f4b6",
+  "name": "InputActionMap::BindTouchDelta",
+  "description": "使用屏幕触点的帧内累计位移，适合单指滑动或检测移动最明显的手指。",
+  "order": 47,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::InputActionMap::BindTouchDelta",
+      "header": "RuntimeInputActions.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputActions.h",
+      "signatures": [
+        {
+          "line": 105,
+          "condition": "",
+          "declaration": "bool BindTouchDelta(std::string_view name, InputDeviceId id = 0, InputActionBindingSettings settings = {});",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "std::string_view",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入已添加的 Vector2 动作名称，按完整字符串匹配。",
+              "constraints": []
+            },
+            {
+              "name": "id",
+              "type": "InputDeviceId",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "",
+              "description": "输入屏幕触摸设备 ID，0 或省略时不按设备筛选。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "0",
+                  "description": "输入屏幕触摸设备 ID，0 或省略时不按设备筛选。"
+                }
+              ]
+            },
+            {
+              "name": "settings",
+              "type": "InputActionBindingSettings",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "{}",
+              "nullable": null,
+              "unit": "",
+              "description": "输入绑定设置。DeadZone 为缩放前的有限非负幅度阈值，Scale 为有限倍数，负值反向，零跳过该绑定。默认阈值 0、倍数 1。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "DeadZone 为缩放前的有限非负幅度阈值，Scale 为有限倍数，负值反向，零跳过该绑定。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功追加返回 true。按逻辑像素选取幅度最大的未取消触点，包含当帧正常结束的触点，右下为正。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "名称不存在、动作类型不匹配或绑定设置非法",
+          "effect": "返回 false，已有绑定保留。未匹配到触点时结果为零，不能依靠本绑定持续追踪同一手指。"
+        }
+      ],
+      "threading": "由动作表拥有者串行调用。脚本通常在宿主线程配置和求值，表内没有并发写入保护。",
+      "lifetime": "名称只在本次查找时借用，绑定信息由动作表按值保存，直到清除该动作的绑定或销毁动作表。",
+      "usage": "成功追加返回 true。按逻辑像素选取幅度最大的未取消触点，包含当帧正常结束的触点，右下为正。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputActions.h\"\n#include <string>\n#include <string_view>\n\nusing namespace GameSproutRuntime;\n\nbool UseBindTouchDelta(InputActionMap& actions, std::string_view name) {\n    return actions.BindTouchDelta(name);\n}"
+    }
+  }
+}

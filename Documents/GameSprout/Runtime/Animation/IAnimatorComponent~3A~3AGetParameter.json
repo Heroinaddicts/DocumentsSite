@@ -1,0 +1,63 @@
+{
+  "id": "runtime-332218ba596b5aaa8ccf",
+  "name": "IAnimatorComponent::GetParameter",
+  "description": "以统一的数值形式检查控制器参数，包括尚未消费的触发器。",
+  "order": 32,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::GetParameter",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 47,
+          "condition": "",
+          "declaration": "virtual bool GetParameter(const std::string&, double&) const = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const std::string &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入精确参数名，区分大小写。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "double &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出当前值。Bool 和 Trigger 使用 0 或 1 表示。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "找到参数才写入输出并返回 true。首次准备时可能从定义重建默认值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "准备失败或无同名参数",
+          "effect": "返回 false，输出保持原值，不能当成本次读取结果。"
+        }
+      ],
+      "threading": "宿主线程调用。可能惰性加载骨架和控制器，资源回调中不可重入。",
+      "lifetime": "名称只在调用期间借用，输出由调用者持有。",
+      "usage": "找到参数才写入输出并返回 true。首次准备时可能从定义重建默认值。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool ReadParameter(const IAnimatorComponent& animator, const std::string& name, double& value) {\n    return animator.GetParameter(name, value);\n}"
+    }
+  }
+}

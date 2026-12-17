@@ -1,0 +1,35 @@
+{
+  "id": "runtime-46b5724882a982aa8659",
+  "name": "IComponent::GetComponentType",
+  "description": "取得注册时使用的 C++ 接口类型，用于当前进程的类型匹配。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IComponent::GetComponentType",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 73,
+          "condition": "",
+          "declaration": "virtual const std::type_info& GetComponentType() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const std::type_info&",
+              "description": "返回公开接口的 type_info 引用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由 Runtime 在宿主线程调度，禁止自行递归驱动帧。",
+      "lifetime": "由对应类型所在模块持有，卸载库前停止使用。",
+      "usage": "返回公开接口的 type_info 引用。\n实现类 RTTI 和 hash_code 均不适合保存到场景。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\ndecltype(auto) ReadComponentType(const IComponent& component) {\n    return component.GetComponentType();\n}"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "runtime-e26102c464c27544c490",
+  "name": "PrimitiveType",
+  "description": "选择引擎提供的基础几何网格，和碰撞形状分别配置。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::PrimitiveType",
+      "header": "RuntimeBuiltinResources.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeBuiltinResources.h",
+      "signatures": [
+        {
+          "line": 5,
+          "condition": "",
+          "declaration": "enum class PrimitiveType : std::uint8_t {\n    Cube,\n    Sphere,\n    Capsule,\n    Cylinder,\n    Plane,\n    Quad\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Cube",
+          "type": "",
+          "value": "0",
+          "description": "内置立方体网格。"
+        },
+        {
+          "name": "Sphere",
+          "type": "",
+          "value": "1",
+          "description": "内置球面网格。"
+        },
+        {
+          "name": "Capsule",
+          "type": "",
+          "value": "2",
+          "description": "内置带半球两端的胶囊网格。"
+        },
+        {
+          "name": "Cylinder",
+          "type": "",
+          "value": "3",
+          "description": "内置平底圆柱网格。"
+        },
+        {
+          "name": "Plane",
+          "type": "",
+          "value": "4",
+          "description": "用于铺设地面的内置平面。"
+        },
+        {
+          "name": "Quad",
+          "type": "",
+          "value": "5",
+          "description": "用于展示贴片的四边形网格。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Sphere 枚举值的精确相等。内置球面网格。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeBuiltinResources.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsSphere(PrimitiveType value) {\n    return value == PrimitiveType::Sphere;\n}"
+    }
+  }
+}

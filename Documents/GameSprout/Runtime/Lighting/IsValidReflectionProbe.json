@@ -1,0 +1,53 @@
+{
+  "id": "runtime-a44cb9884c941f6ce1bc",
+  "name": "IsValidReflectionProbe",
+  "description": "检查局部反射探针的盒体和捕获点能否用于单精度相对坐标计算。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::IsValidReflectionProbe",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 89,
+          "condition": "",
+          "declaration": "inline bool IsValidReflectionProbe(const ReflectionProbeSettings& probe);",
+          "parameters": [
+            {
+              "name": "probe",
+              "type": "const ReflectionProbeSettings &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入探针，世界中心、捕获点、盒体全尺寸和渐变距离以米计。环境引用须完整或为空，强度非负，渐变距离为 0 到最短边的一半。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "环境引用须完整或为空，强度非负，渐变距离为 0 到最短边的一半。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "满足全部限制返回 true，否则返回 false。只检查传入值，不修改数据。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值运算，输入在读取期间无并发写入即可跨线程使用。",
+      "lifetime": "仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "usage": "满足全部限制返回 true，否则返回 false。只检查传入值，不修改数据。\n非有限值、非正半尺寸或任一轴中心至捕获点距离加半尺寸超出 float 表示范围均失败。不读取立方体资源。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsValidReflectionProbe(const ReflectionProbeSettings& probe) {\n    return GameSproutRuntime::IsValidReflectionProbe(probe);\n}"
+    }
+  }
+}

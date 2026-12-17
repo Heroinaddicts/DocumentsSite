@@ -1,0 +1,72 @@
+{
+  "id": "runtime-78d2cc07c442e3a7b6d9",
+  "name": "InputGamepadAxis",
+  "description": "手柄归一化模拟输入索引。",
+  "order": 69,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::InputGamepadAxis",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 64,
+          "condition": "",
+          "declaration": "enum class InputGamepadAxis : std::uint8_t {\n    LeftX,\n    LeftY,\n    RightX,\n    RightY,\n    LeftTrigger,\n    RightTrigger,\n    Count\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "LeftX",
+          "type": "",
+          "value": "0",
+          "description": "左摇杆水平量，向右为正，范围 [-1,1]。"
+        },
+        {
+          "name": "LeftY",
+          "type": "",
+          "value": "1",
+          "description": "左摇杆垂直量，向上为正，范围 [-1,1]。"
+        },
+        {
+          "name": "RightX",
+          "type": "",
+          "value": "2",
+          "description": "右摇杆水平量，向右为正，范围 [-1,1]。"
+        },
+        {
+          "name": "RightY",
+          "type": "",
+          "value": "3",
+          "description": "右摇杆垂直量，向上为正，范围 [-1,1]。"
+        },
+        {
+          "name": "LeftTrigger",
+          "type": "",
+          "value": "4",
+          "description": "左扳机行程 [0,1]。"
+        },
+        {
+          "name": "RightTrigger",
+          "type": "",
+          "value": "5",
+          "description": "右扳机行程 [0,1]。"
+        },
+        {
+          "name": "Count",
+          "type": "",
+          "value": "6",
+          "description": "标准手柄模拟轴数组上界。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 LeftY 枚举值的精确相等。左摇杆垂直量，向上为正，范围 [-1,1]。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsLeftY(InputGamepadAxis value) {\n    return value == InputGamepadAxis::LeftY;\n}"
+    }
+  }
+}

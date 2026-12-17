@@ -1,0 +1,42 @@
+{
+  "id": "runtime-bf9c51fb2603818355e9",
+  "name": "RootMotionDelta",
+  "description": "刚体根运动，在片段中相对起点累计，在通知中表示本次增量。",
+  "order": 65,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::RootMotionDelta",
+      "header": "RuntimeAnimationData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationData.h",
+      "signatures": [
+        {
+          "line": 33,
+          "condition": "",
+          "declaration": "struct RootMotionDelta {\n    Vector3 Translation;\n    Quaternion Rotation;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Translation",
+          "type": "Vector3",
+          "value": "",
+          "description": "根节点随动作产生的局部平移。"
+        },
+        {
+          "name": "Rotation",
+          "type": "Quaternion",
+          "value": "",
+          "description": "与平移一起组合的局部旋转四元数。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IAnimatorComponent::GetRootMotionDelta 使用。读取最近求值的根运动增量，用于对照运动通知。\n返回值可复制留存。内部增量在下一次求值开始时清空，不能当累计轨迹。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationData.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadRootMotionDelta(const IAnimatorComponent& animator) {\n    return animator.GetRootMotionDelta();\n}"
+    }
+  }
+}

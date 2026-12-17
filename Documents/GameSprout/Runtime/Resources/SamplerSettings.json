@@ -1,0 +1,66 @@
+{
+  "id": "runtime-581d41d64e17805c9ef5",
+  "name": "SamplerSettings",
+  "description": "纹理采样状态，分别控制级内缩放、跨级过滤、UV 越界寻址及斜视角下的各向异性采样。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::SamplerSettings",
+      "header": "RuntimeResourceApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeResourceApi.h",
+      "signatures": [
+        {
+          "line": 72,
+          "condition": "",
+          "declaration": "struct SamplerSettings {\n    TextureFilter MinFilter = TextureFilter::Linear;\n    TextureFilter MagFilter = TextureFilter::Linear;\n    TextureAddressMode AddressU = TextureAddressMode::ClampToEdge;\n    TextureAddressMode AddressV = TextureAddressMode::ClampToEdge;\n    TextureFilter MipFilter = TextureFilter::Nearest;\n    float MaxAnisotropy = 1;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "MinFilter",
+          "type": "TextureFilter",
+          "value": "TextureFilter::Linear",
+          "description": "缩小纹理时在所选 mip 内的采样方式，默认 Linear，跨级插值另由 MipFilter 控制。"
+        },
+        {
+          "name": "MagFilter",
+          "type": "TextureFilter",
+          "value": "TextureFilter::Linear",
+          "description": "放大纹理时的级内过滤，默认 Linear，像素画需要保留硬边时可选择 Nearest。"
+        },
+        {
+          "name": "AddressU",
+          "type": "TextureAddressMode",
+          "value": "TextureAddressMode::ClampToEdge",
+          "description": "横向 U 坐标超出纹理范围时的寻址方式。结构初值为 ClampToEdge，预处理纹理按 WrapU 设置。"
+        },
+        {
+          "name": "AddressV",
+          "type": "TextureAddressMode",
+          "value": "TextureAddressMode::ClampToEdge",
+          "description": "纵向 V 坐标超出纹理范围时的寻址方式。结构初值为 ClampToEdge，预处理纹理按 WrapV 设置。"
+        },
+        {
+          "name": "MipFilter",
+          "type": "TextureFilter",
+          "value": "TextureFilter::Nearest",
+          "description": "相邻 mip 级之间的过滤方式，默认 Nearest 选择最近级别，三线性采样使用 Linear 混合相邻级。"
+        },
+        {
+          "name": "MaxAnisotropy",
+          "type": "float",
+          "value": "1",
+          "description": "最大各向异性倍率，默认 1。预处理设置接受 1 至 16 的整数，单级纹理或点采样降至 1。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 MaxAnisotropy。最大各向异性倍率，默认 1。预处理设置接受 1 至 16 的整数，单级纹理或点采样降至 1。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeResourceApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadMaxAnisotropy(const SamplerSettings& data) {\n    return data.MaxAnisotropy;\n}"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "runtime-d42a44de83caf0d28a03",
+  "name": "CoordinateConversion::ConvertPlane",
+  "description": "转换满足 Normal·point + Distance = 0 的平面，保持点相对平面的正负侧。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::CoordinateConversion::ConvertPlane",
+      "header": "Math/CoordinateSystem.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/CoordinateSystem.h",
+      "signatures": [
+        {
+          "line": 97,
+          "condition": "",
+          "declaration": "Plane ConvertPlane(const Plane& value) const;",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const Plane &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "value 输入源空间平面，Normal 应为单位向量，Distance 用源长度单位。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Plane",
+              "description": "返回法线经 ConvertNormal、常数项经 ConvertDistance 换算后的 Plane。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可在任意线程并发只读调用，计算期间须避免并发改写参与运算的对象。",
+      "lifetime": "结果按值返回，可独立于参与计算的对象使用。",
+      "usage": "返回法线经 ConvertNormal、常数项经 ConvertDistance 换算后的 Plane。\n假定坐标原点重合。不检测无效法线，原点平移需要另行更新平面常数。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/CoordinateSystem.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseConvertPlane(const CoordinateConversion& coordinateConversion, const Plane& value) {\n    return coordinateConversion.ConvertPlane(value);\n}"
+    }
+  }
+}

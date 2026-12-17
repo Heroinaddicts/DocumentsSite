@@ -1,0 +1,60 @@
+{
+  "id": "runtime-9eb6db7afb40db262e8d",
+  "name": "RuntimePointerEvent",
+  "description": "本帧按到达顺序交付的主鼠标、手指或笔尖事件。",
+  "order": 63,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::RuntimePointerEvent",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 37,
+          "condition": "",
+          "declaration": "struct RuntimePointerEvent {\n    RuntimePointerId Pointer;\n    InputPointerPhase Phase=InputPointerPhase::Cancel;\n    Vector2 Position;\n    Vector2 Delta;\n    std::uint64_t Timestamp=0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Pointer",
+          "type": "RuntimePointerId",
+          "value": "",
+          "description": "用于关联同一次拖动的身份。"
+        },
+        {
+          "name": "Phase",
+          "type": "InputPointerPhase",
+          "value": "InputPointerPhase::Cancel",
+          "description": "本次按下、移动、抬起或取消。"
+        },
+        {
+          "name": "Position",
+          "type": "Vector2",
+          "value": "",
+          "description": "事发时的宿主逻辑像素位置，右下为正。"
+        },
+        {
+          "name": "Delta",
+          "type": "Vector2",
+          "value": "",
+          "description": "本次指针在宿主逻辑像素中的位移。"
+        },
+        {
+          "name": "Timestamp",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "宿主提供的输入事件时间戳。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Timestamp。宿主提供的输入事件时间戳。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadTimestamp(const RuntimePointerEvent& data) {\n    return data.Timestamp;\n}"
+    }
+  }
+}

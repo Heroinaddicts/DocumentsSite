@@ -1,0 +1,35 @@
+{
+  "id": "runtime-6fe4cee92c7967881e0a",
+  "name": "IRigidbodyComponent::GetLinearDamping",
+  "description": "读取控制平移速度衰减的线性阻尼系数。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRigidbodyComponent::GetLinearDamping",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 45,
+          "condition": "",
+          "declaration": "float GetLinearDamping() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "float",
+              "description": "返回配置中的非负 LinearDamping，单位为每秒，默认 0.05。该系数与控制自转的 AngularDamping 分开保存。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程读取存活组件，不与场景修改或释放并发。",
+      "lifetime": "按值返回，副本独立于组件。需要最新状态时重新读取。",
+      "usage": "返回配置中的非负 LinearDamping，单位为每秒，默认 0.05。该系数与控制自转的 AngularDamping 分开保存。\n存活刚体上无失败分支。该值只描述阻尼配置，实际速度还受步长、力和碰撞影响。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadLinearDamping(const IRigidbodyComponent& body) {\n    return body.GetLinearDamping();\n}"
+    }
+  }
+}

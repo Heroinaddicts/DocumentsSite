@@ -1,0 +1,46 @@
+{
+  "id": "fw-c3586bb272a028d2",
+  "name": "PlayerView::PlayerView",
+  "description": "从框架当前脚本调用记录构造弱绑定玩家视图。",
+  "order": 35,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::PlayerView::PlayerView",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 335,
+          "condition": "",
+          "declaration": "explicit PlayerView(const std::shared_ptr<Detail::PlayerCall>& call);",
+          "parameters": [
+            {
+              "name": "call",
+              "type": "const std::shared_ptr<Detail::PlayerCall>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "框架提供的非空调用记录，构造时会读取其中令牌。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "记录过期、令牌变化或栈顶已切换到另一脚本",
+          "effect": "后续视图操作按无效上下文处理。"
+        }
+      ],
+      "threading": "在当前脚本获派的 Runtime 回调内调用。",
+      "lifetime": "每次进入回调重新取 Players()。只跨帧保存值，并在换世界或重连时重新核对身份。",
+      "usage": "ServerPlayers 和 ClientPlayers 继承此构造函数。脚本通过 Players() 获取有效视图，无需自行创建内部调用记录。每次派发会分配独立令牌。",
+      "example": "auto view = Players();\nconst auto current = view.Identity(Self());"
+    }
+  }
+}

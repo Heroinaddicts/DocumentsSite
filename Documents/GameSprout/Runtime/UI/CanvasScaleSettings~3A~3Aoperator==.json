@@ -1,0 +1,47 @@
+{
+  "id": "runtime-a64d70cadeff21696322",
+  "name": "CanvasScaleSettings::operator==",
+  "description": "逐字段比较两份画布缩放配置，包含安全区开关和当前模式暂未使用的选项。",
+  "order": 23,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::CanvasScaleSettings::operator==",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 378,
+          "condition": "",
+          "declaration": "bool operator==(const CanvasScaleSettings&) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const CanvasScaleSettings &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入待比较的另一份 CanvasScaleSettings，以只读引用传入。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "所有成员按各自的相等运算均相等时返回 true，否则返回 false。无写入。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "只比较调用方提供的值，可在任意线程执行，比较期间不得并发修改输入。",
+      "lifetime": "两个结构仅在比较期间借用，结果是独立布尔值。",
+      "usage": "所有成员按各自的相等运算均相等时返回 true，否则返回 false。无写入。\n浮点比较没有容差，NaN 与自身也不相等。此操作不验证参数是否适用于画布。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(\n        const CanvasScaleSettings& canvasScaleSettings,\n        const CanvasScaleSettings& canvasScaleSettings1) {\n    return canvasScaleSettings == canvasScaleSettings1;\n}"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "runtime-3a017927efcefe44f7b0",
+  "name": "BuiltinComponentInfo",
+  "description": "宿主用于列举和创建内置组件的能力描述。",
+  "order": 50,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::BuiltinComponentInfo",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 132,
+          "condition": "",
+          "declaration": "struct BuiltinComponentInfo {\n    std::string TypeID;\n    std::string Name;\n    std::string Category;\n    bool Intrinsic = false;\n    bool AllowMultiple = false;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "TypeID",
+          "type": "std::string",
+          "value": "",
+          "description": "跨宿主识别并请求组件类型的稳定键。"
+        },
+        {
+          "name": "Name",
+          "type": "std::string",
+          "value": "",
+          "description": "添加组件时显示的名称。"
+        },
+        {
+          "name": "Category",
+          "type": "std::string",
+          "value": "",
+          "description": "按用途归类组件的分组名。"
+        },
+        {
+          "name": "Intrinsic",
+          "type": "bool",
+          "value": "false",
+          "description": "标明对象固有组件，编辑工具据此区分常规增删。"
+        },
+        {
+          "name": "AllowMultiple",
+          "type": "bool",
+          "value": "false",
+          "description": "是否允许同一游戏对象附加多个此类型实例。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 TypeID。跨宿主识别并请求组件类型的稳定键。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadTypeID(const BuiltinComponentInfo& data) {\n    return data.TypeID;\n}"
+    }
+  }
+}

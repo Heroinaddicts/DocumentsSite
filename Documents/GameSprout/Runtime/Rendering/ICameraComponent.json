@@ -1,0 +1,29 @@
+{
+  "id": "runtime-a3f88a3380bfa69d93fe",
+  "name": "ICameraComponent",
+  "description": "提供游戏视角与投影设置，参数校验失败时不替换当前配置。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::ICameraComponent",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 452,
+          "condition": "",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE ICameraComponent : public IComponent {\npublic:\n    virtual const CameraSettings& GetSettings() const = 0;\n    virtual bool SetSettings(const CameraSettings& settings) = 0;\n    virtual bool GetViewMatrix(Mat4d& output) const = 0;\n    virtual bool GetProjectionMatrix(float aspect, Mat4& output) const = 0;\n    virtual bool GetPresentationViewMatrix(Mat4d& output) const;\n    bool LookAt(WorldPoint worldTarget, Vector3 worldUp = {0.0f, 1.0f, 0.0f});\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "对象和组件由 Runtime 管理。移除、停用或销毁后重新查找，不跨生命周期持有指针。",
+      "usage": "先复制当前相机设置，保持投影模式及剔除掩码，只调整近远平面。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool ChangeRange(ICameraComponent& camera) {\n    CameraSettings settings = camera.GetSettings();\n    settings.NearPlane = 0.1f;\n    settings.FarPlane = 1000.0f;\n    return camera.SetSettings(settings);\n}"
+    }
+  }
+}

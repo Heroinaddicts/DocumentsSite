@@ -1,0 +1,48 @@
+{
+  "id": "runtime-97e9a4f39c7fcd104963",
+  "name": "RuntimePhysicsMath::ColliderFrame",
+  "description": "将碰撞体仿射变换分解成位姿与独立尺度，便于保持球面及胶囊横截面为圆形。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::RuntimePhysicsMath::ColliderFrame",
+      "header": "RuntimeColliderMath.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeColliderMath.h",
+      "signatures": [
+        {
+          "line": 8,
+          "condition": "",
+          "declaration": "struct ColliderFrame {\n    Vector3 Position;\n    Quaternion Rotation;\n    Vector3 Scale{1,1,1};\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Position",
+          "type": "Vector3",
+          "value": "",
+          "description": "应用碰撞体中心偏移后的坐标。"
+        },
+        {
+          "name": "Rotation",
+          "type": "Quaternion",
+          "value": "",
+          "description": "分离尺度后的碰撞体朝向。"
+        },
+        {
+          "name": "Scale",
+          "type": "Vector3",
+          "value": "{1,1,1}",
+          "description": "从变换中提取的各轴尺寸倍率。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Position。应用碰撞体中心偏移后的坐标。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeColliderMath.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadPosition(const RuntimePhysicsMath::ColliderFrame& data) {\n    return data.Position;\n}"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "runtime-47842802750b675cd45e",
+  "name": "RootMotionNotification",
+  "description": "将角色根运动交给游戏层处理的事件。",
+  "order": 70,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::RootMotionNotification",
+      "header": "RuntimeAnimationData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationData.h",
+      "signatures": [
+        {
+          "line": 48,
+          "condition": "",
+          "declaration": "struct RootMotionNotification {\n    std::uint64_t SceneID = 0;\n    std::uint64_t ObjectID = 0;\n    RootMotionDelta Delta;\n    RootMotionMode Mode = RootMotionMode::Disabled;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "SceneID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "角色所在运行场景的标识。"
+        },
+        {
+          "name": "ObjectID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "产生运动的动画对象标识。"
+        },
+        {
+          "name": "Delta",
+          "type": "RootMotionDelta",
+          "value": "",
+          "description": "角色局部空间的本次刚体增量，右乘到累计变换。"
+        },
+        {
+          "name": "Mode",
+          "type": "RootMotionMode",
+          "value": "RootMotionMode::Disabled",
+          "description": "本次提取的处理方式，用于避免对对象重复施加运动。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IRuntimeListener::OnRootMotion 使用。决定是否由游戏逻辑接管根运动位移。\n回调参数仅本次可用。复制所需值，释放监听者前先注销。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationData.h\"\n\nusing namespace GameSproutRuntime;\n\nstruct EventCount : IRuntimeListener {\n    unsigned count = 0;\n    void OnSceneNodeEvent(const SceneNodeEvent&) override {}\n    bool OnRootMotion(const RootMotionNotification&) override { ++count; return false; }\n};"
+    }
+  }
+}

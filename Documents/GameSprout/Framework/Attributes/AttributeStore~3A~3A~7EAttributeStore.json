@@ -1,0 +1,29 @@
+{
+  "id": "fw-78b9be0740e32646",
+  "name": "AttributeStore::~AttributeStore",
+  "description": "标记存储关闭并释放拥有的登记。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::AttributeStore::~AttributeStore",
+      "header": "GameSproutFramework/Attributes.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Attributes.h",
+      "signatures": [
+        {
+          "line": 332,
+          "condition": "",
+          "declaration": "~AttributeStore();",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑、注册、通知、注销和析构都在同一世界的所属线程串行完成。",
+      "lifetime": "编辑器和字段代理只供当前事务使用。跨回调保留值副本或订阅句柄。",
+      "usage": "回调中销毁存储会阻止后续登记继续派发。此前已提交的值不会回滚。",
+      "example": "{ AttributeStore<Vitals> temporary; } // 离开作用域时释放。"
+    }
+  }
+}

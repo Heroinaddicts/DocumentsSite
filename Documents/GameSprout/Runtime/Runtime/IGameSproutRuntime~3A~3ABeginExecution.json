@@ -1,0 +1,52 @@
+{
+  "id": "runtime-7d7a6b0948007c47b244",
+  "name": "IGameSproutRuntime::BeginExecution",
+  "description": "启动完整游戏会话，分阶段启动模块、准备脚本、提交创建回调的结构改动并初始化物理。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::BeginExecution",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 692,
+          "condition": "",
+          "declaration": "virtual bool BeginExecution(std::string& error);",
+          "parameters": [
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出错误说明，失败时读取。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true 并启用输入。符合执行域且通过激活检查的首批活动脚本在第一帧前完成初始化，等待数据的实例可稍后通过 IScriptActivation 恢复。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "已启动、忙碌或关闭",
+          "effect": "拒绝。启动中失败会停止本次脚本和模块、重置物理并返回 false，场景变化仍需宿主检查。"
+        }
+      ],
+      "threading": "由宿主线程在构建范围外、脚本与游戏模块停止时调用，禁止重入。",
+      "lifetime": "本次创建的脚本和模块由 Runtime 管理，正常结束时配对调用 EndExecution。",
+      "usage": "宿主在开始执行后按帧驱动。一次 AdvanceFrame 可以执行零到多个固定步。视口提交完成后调用 EndFrame，停止会话用 EndExecution。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\n// 宿主已装载场景。示例只驱动一帧，失败时也尝试结束会话。\nbool RunFrame(IGameSproutRuntime& runtime, std::string& error) {\n    if (runtime.IsExecuting() || !runtime.BeginExecution(error)) return false;\n    constexpr float dt = 1.0f / 60.0f;\n    runtime.AdvanceFrame(dt, 1, dt, 1.0f);\n    std::string stopError;\n    bool frameOK = runtime.EndFrame(error);\n    bool stopOK = runtime.EndExecution(stopError);\n    if (!stopOK) error += stopError;\n    return frameOK && stopOK;\n}"
+    }
+  }
+}

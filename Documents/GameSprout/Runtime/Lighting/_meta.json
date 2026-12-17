@@ -1,0 +1,6 @@
+{
+  "id": "runtime-9ad67cbc83f173fd5432",
+  "name": "Lighting",
+  "description": "灯光、阴影、环境光、反射及烘焙数据。",
+  "order": 12
+}

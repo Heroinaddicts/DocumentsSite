@@ -1,0 +1,120 @@
+{
+  "id": "runtime-de5cbecae9019da14bcd",
+  "name": "MeshRenderData",
+  "description": "可上传至渲染缓冲区的预处理网格，包含交错顶点、UInt32 三角索引、子网格和局部包围盒，可附带蒙皮或静态地形数据。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::MeshRenderData",
+      "header": "RuntimeResourceApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeResourceApi.h",
+      "signatures": [
+        {
+          "line": 21,
+          "condition": "",
+          "declaration": "struct MeshRenderData {\n    std::vector<std::uint8_t> Bytes;\n    std::uint32_t VertexCount = 0;\n    std::uint32_t VertexStride = 0;\n    std::uint32_t IndexCount = 0;\n    std::uint64_t IndexOffset = 0;\n    std::uint32_t PositionOffset = 0;\n    std::uint32_t NormalOffset = 12;\n    std::int32_t ColorOffset = -1;\n    std::int32_t UVOffset = -1;\n    std::int32_t BoneIndicesOffset = -1;\n    std::int32_t BoneWeightsOffset = -1;\n    std::vector<SkinBinding> Bones;\n    std::vector<MeshSection> Sections;\n    Bounds LocalBounds;\n    std::vector<ResourceReference> TerrainMaterials;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Bytes",
+          "type": "std::vector<std::uint8_t>",
+          "value": "",
+          "description": "网格持有的原始字节，先是顶点区，随后为 UInt32 索引区。运行时校验上限为 512 MiB。"
+        },
+        {
+          "name": "VertexCount",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "顶点记录总数，初值 0，有效网格必须大于 0。索引引用顶点时从 0 开始计数。"
+        },
+        {
+          "name": "VertexStride",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "交错顶点记录的字节步长，必须为正且按 4 字节对齐，各启用属性的末尾不可超过该步长。"
+        },
+        {
+          "name": "IndexCount",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "整个网格的 UInt32 索引条数，初值 0，绘制时必须为正且是 3 的倍数。"
+        },
+        {
+          "name": "IndexOffset",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "从 Bytes 开头到索引区的字节偏移，按 4 字节对齐，不能与顶点重叠。预处理产物将索引紧接在顶点区之后。"
+        },
+        {
+          "name": "PositionOffset",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "顶点内 Float32 三分量局部位置的字节偏移，默认 0，必须能在一个步长内读取 12 字节。"
+        },
+        {
+          "name": "NormalOffset",
+          "type": "std::uint32_t",
+          "value": "12",
+          "description": "顶点内 Float32 三分量法线的字节偏移，默认 12，必须能在一个步长内读取全部分量。"
+        },
+        {
+          "name": "ColorOffset",
+          "type": "std::int32_t",
+          "value": "-1",
+          "description": "顶点内 Float32 四分量颜色的字节偏移，默认 −1 表示无颜色。有地形目标层时必须提供，RGBA 改作四层线性权重。"
+        },
+        {
+          "name": "UVOffset",
+          "type": "std::int32_t",
+          "value": "-1",
+          "description": "顶点内 Float32 二分量纹理坐标的字节偏移，默认 −1 表示无 UV，存在时需在步长内容纳 8 字节。"
+        },
+        {
+          "name": "BoneIndicesOffset",
+          "type": "std::int32_t",
+          "value": "-1",
+          "description": "顶点内四个 UInt32 骨骼索引的字节偏移，默认 −1 表示缺失，必须与骨骼权重通道同时提供。"
+        },
+        {
+          "name": "BoneWeightsOffset",
+          "type": "std::int32_t",
+          "value": "-1",
+          "description": "顶点内四个 Float32 蒙皮权重的字节偏移，默认 −1 表示缺失，各权重与对应的骨骼索引配对。"
+        },
+        {
+          "name": "Bones",
+          "type": "std::vector<SkinBinding>",
+          "value": "",
+          "description": "蒙皮骨骼的绑定路径和逆绑定矩阵表，按顶点骨骼索引寻址。预处理要求路径非空且唯一，最多 65536 项。"
+        },
+        {
+          "name": "Sections",
+          "type": "std::vector<MeshSection>",
+          "value": "",
+          "description": "按索引范围划分的子网格列表，每段指定独立材质槽。预处理网格至少需要一段，范围不可超出索引区。"
+        },
+        {
+          "name": "LocalBounds",
+          "type": "Bounds",
+          "value": "",
+          "description": "网格局部坐标中的轴对齐包围盒，中心与顶点采用相同单位，三个半尺寸均须非负。"
+        },
+        {
+          "name": "TerrainMaterials",
+          "type": "std::vector<ResourceReference>",
+          "value": "",
+          "description": "静态地形材质表，空表沿用普通槽和顶点色。第 0 项为基础，空引用沿用段材质。第 1 至 4 项为 Preview 或 Lit 目标，未分配权重及缺失目标的贡献归基础。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IRuntimeResourceProvider::LoadMesh 使用。装入渲染用的顶点和索引数据，供后续上传。\n资源引用仅在调用期间借用，输出数据由调用方持有。关联资源仍以身份引用，需要时另行加载。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeResourceApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseLoadMesh(\n        IRuntimeResourceProvider& provider,\n        const ResourceReference& reference,\n        MeshRenderData& data,\n        std::string& error) {\n    return provider.LoadMesh(reference, data, error);\n}"
+    }
+  }
+}

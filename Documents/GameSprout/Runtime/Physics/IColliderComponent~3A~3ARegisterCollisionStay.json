@@ -1,0 +1,52 @@
+{
+  "id": "runtime-65323a463b3b38350888",
+  "name": "IColliderComponent::RegisterCollisionStay",
+  "description": "在同一对实体持续接触且本步有接触更新时接收通知，用于刷新支撑点或相对速度。",
+  "order": 57,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IColliderComponent::RegisterCollisionStay",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 117,
+          "condition": "",
+          "declaration": "virtual std::uint64_t RegisterCollisionStay(const fCollisionCallback&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const fCollisionCallback &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入非空回调。回调执行期间借用 CollisionEvent。RelativeVelocity 为自身减对方的世界线速度，单位 m/s。Contacts 中的 Separation 为穿透深度的负值，单位米。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "description": "成功返回本碰撞器内不复用的非零令牌，供 UnregisterCollisionStay 使用。不会立即调用监听器。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "空回调或令牌空间耗尽",
+          "effect": "返回 0。休眠或本步没有新接触数据时可能不调用。缺少持续通知不能直接判定分离。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程注册。各场景物理步完成后在该线程派发，派发中新增的回调不加入当前这次通知。",
+      "lifetime": "碰撞器保存回调副本，注销或碰撞器释放时解除，脚本调用中注册的监听还随所属脚本释放。事件引用仅本次回调内有效，延后使用需复制数据。",
+      "usage": "成功返回本碰撞器内不复用的非零令牌，供 UnregisterCollisionStay 使用。不会立即调用监听器。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseRegisterCollisionStay(\n        IColliderComponent& shape,\n        const IColliderComponent::fCollisionCallback& fCollisionCallback) {\n    return shape.RegisterCollisionStay(fCollisionCallback);\n}"
+    }
+  }
+}

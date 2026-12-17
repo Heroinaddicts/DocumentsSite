@@ -1,0 +1,80 @@
+{
+  "id": "runtime-41b9e0b1304ff72f6dff",
+  "name": "IScriptDispatcher::PostScript",
+  "description": "为目标脚本的当前原生实例排队一个回调，在下一次有效模拟推进中按入队顺序通过 External 阶段派发。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IScriptDispatcher::PostScript",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 547,
+          "condition": "",
+          "declaration": "virtual bool PostScript(const IScript* target, std::function<void(IScript&)> invoke, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "target",
+              "type": "const IScript *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "输入从本 Runtime 的 GetLiveScript() 即时取得的非空指针。目标须启用、已进入 OnCreate 且位于开启模拟的活动场景层级。可在 OnCreate 中排队，实际派发还要求实例已初始化。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "目标须启用、已进入 OnCreate 且位于开启模拟的活动场景层级。"
+                }
+              ]
+            },
+            {
+              "name": "invoke",
+              "type": "std::function<void (IScript &)>",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "按值输入非空函数。入队后 Runtime 持有函数及其捕获值，交付时传入临时借用的 IScript&。请按值捕获必要数据，避免捕获栈引用或脚本裸指针。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出入队错误，入口清空。此字符串只用于本次调用，后续派发不会回写。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "返回 true 只表示已入队。AdvanceFrame 在帧时长为正或存在固定步时，于初始化后、EarlyUpdate 前派发一次。显式 FixedUpdate 在固定步通知前派发。Update(0)、ProcessPendingEvents 和 EndFrame 不消费队列。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "错误线程、空函数、目标不可用、待处理数达到 4096、序号耗尽或入队失败",
+          "effect": "返回 false。交付时回调异常按 InvokeScript 的脚本错误处理，可查看 GetScriptError 或 OperationFailed 通知。"
+        }
+      ],
+      "threading": "入队和执行均在 Runtime 所属线程。推进开始时确定本批范围。初始化或回调中追加的任务留到下一次推进，即使当前帧还有多个固定步也不递归执行。",
+      "lifetime": "交付前重新核对对象、组件和原生实例。实例停止、移除或届时不可用会丢弃任务，包括同一批中尚未执行的回调。重新启用不会继承旧任务。关闭脚本执行、注销脚本类型或销毁 Runtime 时清空队列，卸载代码前须完成清理。",
+      "usage": "以同一世界中刚取得的脚本指针为目标。回调可能停用对象，调用后不要沿用借用指针。入队成功仅表示已接收，目标先停止则丢弃回调。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool Notify(IGameSproutRuntime& runtime, IScriptComponent& binding, std::string& error) {\n    auto* dispatcher = dynamic_cast<IScriptDispatcher*>(&runtime);\n    const IScript* live = binding.GetLiveScript();\n    if (!dispatcher || !live) { error = \"Script unavailable\"; return false; }\n    return dispatcher->PostScript(live, [](IScript& script) {\n        if (auto* node = script.GetGameObject()) node->SetActive(false);\n    }, error);\n}"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "runtime-ead0de00d8b7e34fb713",
+  "name": "IGameSproutRuntime::GetInputViewportMetrics",
+  "description": "读取游戏画面在宿主中的实际内容区、渲染尺寸、安全区、密度、方向及修订号。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::GetInputViewportMetrics",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 832,
+          "condition": "",
+          "declaration": "virtual RuntimeInputViewportMetrics GetInputViewportMetrics() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "RuntimeInputViewportMetrics",
+              "description": "按值返回已规范化的视口信息，内容区与安全区用逻辑像素，渲染尺寸用目标像素。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属宿主线程调用。",
+      "lifetime": "返回快照可保留，视口变化后按新修订号刷新。",
+      "usage": "按值返回已规范化的视口信息，内容区与安全区用逻辑像素，渲染尺寸用目标像素。\n未绑定时内容区为空，安全区空也可能表示平台未提供信息。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadInputViewportMetrics(const IGameSproutRuntime& runtime) {\n    return runtime.GetInputViewportMetrics();\n}"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "id": "runtime-3702e375f5e1f3e12645",
+  "name": "IRuntimeViewport::ReadPixels",
+  "description": "读取离屏颜色目标的最终 RGBA8 画面，适合截图与显示像素对照。",
+  "order": 59,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRuntimeViewport::ReadPixels",
+      "header": "RuntimeRenderApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeRenderApi.h",
+      "signatures": [
+        {
+          "line": 247,
+          "condition": "",
+          "declaration": "virtual bool ReadPixels(std::vector<std::uint8_t>& pixels, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "pixels",
+              "type": "std::vector<std::uint8_t> &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出像素字节数组，调用前的内容会被清除。 按目标像素宽高紧排，每像素 4 字节。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出错误字符串，成功清空，失败时提供原因。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功读出当前离屏颜色目标返回 true，不触发新一帧渲染。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "窗口视口、离屏目标为零尺寸、忙碌或设备读回失败",
+          "effect": "返回 false，像素清空。需要有效新画面时先确认 Render 提交成功。"
+        }
+      ],
+      "threading": "宿主线程在 Runtime 和视口均空闲、未关闭时调用，不能从渲染或资源回调重入。",
+      "lifetime": "像素和错误信息由调用方持有，成功读出的字节可在下一帧继续使用。",
+      "usage": "调用方提供场景和相机均已配置的 RenderView。普通读回得到紧密排列的 RGBA8，连续捕获可复用视口，结束后先销毁视口。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeRenderApi.h\"\n#include \"RuntimeResourceApi.h\"\n#include <memory>\n#include <string>\n#include <vector>\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool Capture(IGameSproutRuntime& runtime, IRuntimeResourceProvider& provider,\n             const RenderView& view, std::vector<std::uint8_t>& rgba,\n             std::string& error) {\n    std::unique_ptr<IRuntimeViewport> target(\n        runtime.CreateOffscreenRenderer(640, 360, &provider, error));\n    if (!target) return false;\n    IRuntimeRenderer& renderer = *target;\n    if (!renderer.Render(view)) { error = renderer.GetLastError(); return false; }\n    return target->ReadPixels(rgba, error);\n}"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "runtime-05635d8f850a31b81574",
+  "name": "IRigidbodySweep",
+  "description": "通过 dynamic_cast 从已挂接的 IRigidbodyComponent 借用的可选扩展。按最近同步的物理位姿查询实体形状能沿指定方向平移多远，只读查询不推进模拟。扩展随组件失效。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::IRigidbodySweep",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 14,
+          "condition": "",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE IRigidbodySweep {\npublic:\n    virtual ~IRigidbodySweep() = default;\n    virtual bool Sweep(Vector3d displacement, double& safeFraction, std::string& error) const = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "对象和组件由 Runtime 管理。移除、停用或销毁后重新查找，不跨生命周期持有指针。",
+      "usage": "先从已挂接的刚体获取可选接口。按安全比例计算允许位移，移动命令另行提交。新建或更换形状后需先完成物理同步。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool AllowedMove(IRigidbodyComponent& body, Vector3d displacement,\n                 Vector3d& allowed, std::string& error) {\n    auto* query = dynamic_cast<const IRigidbodySweep*>(&body);\n    if (!query) { error = \"Sweep unavailable\"; return false; }\n    double limit = 0.0;\n    if (!query->Sweep(displacement, limit, error)) return false;\n    allowed = displacement * limit;\n    return true;\n}"
+    }
+  }
+}

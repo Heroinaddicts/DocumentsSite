@@ -1,0 +1,54 @@
+{
+  "id": "runtime-b72484771f746bd18c80",
+  "name": "InputActionControl",
+  "description": "描述动作绑定到的按键、轴或触点。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::InputActionControl",
+      "header": "RuntimeInputActions.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputActions.h",
+      "signatures": [
+        {
+          "line": 16,
+          "condition": "",
+          "declaration": "struct InputActionControl {\n    enum class Kind : std::uint8_t {\n        Key,\n        MouseButton,\n        MouseAxis,\n        GamepadButton,\n        GamepadAxis,\n        JoystickButton,\n        JoystickAxis,\n        JoystickHat,\n        TouchPress,\n        PenTip\n    };\n    Kind Type = Kind::Key;\n    std::uint16_t Index = 0;\n    InputDeviceId DeviceId = 0;\n    InputJoystickHat Direction = InputJoystickHat::Centered;\n    static constexpr InputActionControl Key(InputKey key);\n    static constexpr InputActionControl MouseButton(InputMouseButton button);\n    static constexpr InputActionControl MouseAxis(InputActionMouseAxis axis);\n    static constexpr InputActionControl GamepadButton(InputGamepadButton button, InputDeviceId id = 0);\n    static constexpr InputActionControl GamepadAxis(InputGamepadAxis axis, InputDeviceId id = 0);\n    static constexpr InputActionControl JoystickButton(std::uint16_t index, InputDeviceId id = 0);\n    static constexpr InputActionControl JoystickAxis(std::uint16_t index, InputDeviceId id = 0);\n    static constexpr InputActionControl JoystickHat(std::uint16_t index, InputJoystickHat direction, InputDeviceId id = 0);\n    static constexpr InputActionControl TouchPress(InputDeviceId id = 0);\n    static constexpr InputActionControl PenTip(InputDeviceId id = 0);\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Type",
+          "type": "Kind",
+          "value": "Kind::Key",
+          "description": "选择读取哪类设备控件。"
+        },
+        {
+          "name": "Index",
+          "type": "std::uint16_t",
+          "value": "0",
+          "description": "按 Type 解释为按键、按钮、轴或帽开关的索引。"
+        },
+        {
+          "name": "DeviceId",
+          "type": "InputDeviceId",
+          "value": "0",
+          "description": "限制匹配设备，0 接受同类任意已连接设备。"
+        },
+        {
+          "name": "Direction",
+          "type": "InputJoystickHat",
+          "value": "InputJoystickHat::Centered",
+          "description": "帽开关触发所需方向位。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "初始化时建立一次映射。在宿主提交本帧输入后求值一次，复用结果直到下一帧，避免多次消费同一个按下边沿。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputActions.h\"\n\nusing namespace GameSproutRuntime;\n\nbool BindJump(InputActionMap& actions) {\n    return actions.AddAction(\"Jump\", InputActionType::Button) &&\n           actions.Bind(\"Jump\", InputActionControl::Key(InputKey::Space));\n}\nbool EvaluateJump(InputActionMap& actions, IGameSproutRuntime& runtime) {\n    actions.Evaluate(runtime.GetInputState());\n    const InputActionState* jump = actions.GetAction(\"Jump\");\n    return jump && jump->Button.Pressed;\n}"
+    }
+  }
+}

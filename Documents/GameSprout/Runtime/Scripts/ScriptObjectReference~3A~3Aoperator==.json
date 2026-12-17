@@ -1,0 +1,47 @@
+{
+  "id": "runtime-819d9d4ec43c64310321",
+  "name": "ScriptObjectReference::operator==",
+  "description": "比较脚本的场景对象引用，保留未赋值与指向场景根之间的区别。",
+  "order": 36,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ScriptObjectReference::operator==",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "bool operator==(const ScriptObjectReference&) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const ScriptObjectReference &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，另一个对象引用，含 Assigned、ObjectFileID 和可选会话 ID。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "赋值标志、对象 FileID、运行场景和运行对象 ID 全部相同时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值计算，无宿主线程要求。共享输入在计算期间须保持不变。",
+      "lifetime": "仅读取传入值，不保存引用，结果由调用方持有。",
+      "usage": "赋值标志、对象 FileID、运行场景和运行对象 ID 全部相同时为 true。\n不会查询场景。Assigned 为真且 FileID 为 0 的场景根与未赋值引用不同。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(\n        const ScriptObjectReference& scriptObjectReference,\n        const ScriptObjectReference& scriptObjectReference1) {\n    return scriptObjectReference == scriptObjectReference1;\n}"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "runtime-30e3e332cbfac16ca542",
+  "name": "EnvironmentSkyPanoramaParameter",
+  "description": "可见天空的 2 比 1 全景图全局资源键，空引用继承场景背景，环境光仍由 SkyEnvironment 提供。",
+  "order": 28,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "GameSproutRuntime::EnvironmentSkyPanoramaParameter",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 132,
+          "condition": "",
+          "declaration": "inline constexpr std::string_view EnvironmentSkyPanoramaParameter=\"Sky.BackgroundPanorama\";",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期常量，读取不需要 Runtime 会话。",
+      "lifetime": "常量随相应定义所在程序或库生效。",
+      "usage": "资源型环境参数使用 ResourceReference 保存。查找参数时区分天空和调色键，闪电事件使用单独的事件类型。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nEnvironmentValue TextureParameter(ResourceReference texture) {\n    return EnvironmentValue{texture};\n}\nconstexpr auto skyKey = EnvironmentSkyPanoramaParameter;\nconstexpr auto gradingKey = EnvironmentColorGradingLutParameter;\nconstexpr auto lightningEvent = EnvironmentLightningEventType;"
+    }
+  }
+}

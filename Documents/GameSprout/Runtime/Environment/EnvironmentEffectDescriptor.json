@@ -1,0 +1,60 @@
+{
+  "id": "runtime-4953c5cceebc8abf322f",
+  "name": "EnvironmentEffectDescriptor",
+  "description": "宿主注册的效果类型及其可覆盖参数。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::EnvironmentEffectDescriptor",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 83,
+          "condition": "",
+          "declaration": "struct EnvironmentEffectDescriptor {\n    std::string Type;\n    EnvironmentEffectStage Stage=EnvironmentEffectStage::SkyOverlay;\n    ResourceReference Material;\n    std::vector<EnvironmentParameterDefinition> Parameters;\n    bool Reflections=true;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Type",
+          "type": "std::string",
+          "value": "",
+          "description": "实例引用时使用的类型键。"
+        },
+        {
+          "name": "Stage",
+          "type": "EnvironmentEffectStage",
+          "value": "EnvironmentEffectStage::SkyOverlay",
+          "description": "效果所处的环境绘制阶段。"
+        },
+        {
+          "name": "Material",
+          "type": "ResourceReference",
+          "value": "",
+          "description": "绘制该效果使用的材质资源。"
+        },
+        {
+          "name": "Parameters",
+          "type": "std::vector<EnvironmentParameterDefinition>",
+          "value": "",
+          "description": "参数默认值、类型与插值规则列表。"
+        },
+        {
+          "name": "Reflections",
+          "type": "bool",
+          "value": "true",
+          "description": "是否允许该效果参与反射视图。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IEnvironmentRuntime::RegisterEnvironmentEffect 使用。注册可由场景效果实例引用的自定义天空叠加效果。\nRuntime 复制并保存描述，直至注销或 Runtime 销毁。资源字段只复制身份。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseRegisterEnvironmentEffect(\n        IEnvironmentRuntime& environment,\n        const EnvironmentEffectDescriptor& environmentEffectDescriptor) {\n    return environment.RegisterEnvironmentEffect(environmentEffectDescriptor);\n}"
+    }
+  }
+}

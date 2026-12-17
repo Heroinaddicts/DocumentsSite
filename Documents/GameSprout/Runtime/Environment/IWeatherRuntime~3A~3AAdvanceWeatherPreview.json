@@ -1,0 +1,75 @@
+{
+  "id": "runtime-1883ba270ac02ad79c42",
+  "name": "IWeatherRuntime::AdvanceWeatherPreview",
+  "description": "仅为编辑预览推进天气时刻、云层、混合过渡及闪电衰减。",
+  "order": 78,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IWeatherRuntime::AdvanceWeatherPreview",
+      "header": "RuntimeWeatherApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeWeatherApi.h",
+      "signatures": [
+        {
+          "line": 139,
+          "condition": "",
+          "declaration": "virtual bool AdvanceWeatherPreview(IScene&,float deltaSeconds) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "IScene &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入本 Runtime 中仍挂接的场景根，调用期间须有效。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入本 Runtime 中仍挂接的场景根，调用期间须有效。"
+                }
+              ]
+            },
+            {
+              "name": "deltaSeconds",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "s",
+              "description": "输入有限非负增量秒数，零不改变状态。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入有限非负增量秒数，零不改变状态。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，正增量按场景配置推进天气与闪电，不推进游戏或环境曲线。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "天气未启用、场景无效、脚本执行已启用、正在执行或构造、时间非法",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "仅宿主线程在脚本执行关闭且 Runtime 空闲时调用，不在构造或回调里推进。",
+      "lifetime": "场景归 Runtime 管理，接口仅在本次调用中借用场景引用。",
+      "usage": "成功返回 true，正增量按场景配置推进天气与闪电，不推进游戏或环境曲线。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeWeatherApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseAdvanceWeatherPreview(IWeatherRuntime& weather, IScene& scene, float deltaSeconds) {\n    return weather.AdvanceWeatherPreview(scene, deltaSeconds);\n}"
+    }
+  }
+}

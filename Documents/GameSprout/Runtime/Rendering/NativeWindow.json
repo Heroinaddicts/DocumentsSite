@@ -1,0 +1,48 @@
+{
+  "id": "runtime-62e6c965e3192f74e415",
+  "name": "NativeWindow",
+  "description": "由宿主提供的窗口身份，Runtime 不接管窗口，原生句柄改变后需重建视口。",
+  "order": 31,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::NativeWindow",
+      "header": "RuntimeRenderApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeRenderApi.h",
+      "signatures": [
+        {
+          "line": 14,
+          "condition": "",
+          "declaration": "struct NativeWindow {\n    NativeWindowSystem System = NativeWindowSystem::Cocoa;\n    std::uintptr_t Handle = 0;\n    std::uintptr_t Display = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "System",
+          "type": "NativeWindowSystem",
+          "value": "NativeWindowSystem::Cocoa",
+          "description": "窗口系统枚举，默认 Cocoa。在其他平台创建原生视口时须显式选择相符的类型。"
+        },
+        {
+          "name": "Handle",
+          "type": "std::uintptr_t",
+          "value": "0",
+          "description": "以 uintptr_t 传递原生窗口或 SDL 窗口身份，默认 0，空句柄会导致视口创建失败。"
+        },
+        {
+          "name": "Display",
+          "type": "std::uintptr_t",
+          "value": "0",
+          "description": "预留的平台显示连接值，默认 0。当前 CreateViewport 只用 System 与 Handle 选择并创建表面。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "在窗口和资源服务都有效时创建视口，释放顺序与创建顺序相反。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeRenderApi.h\"\n#include \"RuntimeResourceApi.h\"\n#include <memory>\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nstd::unique_ptr<IRuntimeViewport> OpenViewport(\n        IGameSproutRuntime& runtime, const NativeWindow& window,\n        IRuntimeResourceProvider& provider, std::string& error) {\n    return std::unique_ptr<IRuntimeViewport>(\n        runtime.CreateViewport(window, &provider, error));\n}"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "runtime-2353a867f6dcb5de7141",
+  "name": "IAnimatorComponent::ResetTrigger",
+  "description": "撤回还未被状态过渡消费的触发脉冲。",
+  "order": 31,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::ResetTrigger",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 46,
+          "condition": "",
+          "declaration": "virtual bool ResetTrigger(const std::string&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const std::string &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入声明类型为 Trigger 的精确参数名。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true 并把参数设为 0，不撤销已经发生的状态切换。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "控制器无法准备、名称不存在或类型不匹配",
+          "effect": "返回 false。先校验声明，不依赖错误文本判断类型。"
+        }
+      ],
+      "threading": "宿主线程调用。可能惰性加载骨架和控制器，资源回调中不可重入。",
+      "lifetime": "按精确参数名和声明类型查找，值只在当前控制器实例有效。重新初始化后按默认值重建。",
+      "usage": "成功返回 true 并把参数设为 0，不撤销已经发生的状态切换。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseResetTrigger(IAnimatorComponent& animator, const std::string& name) {\n    return animator.ResetTrigger(name);\n}"
+    }
+  }
+}

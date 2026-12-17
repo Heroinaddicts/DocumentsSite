@@ -1,0 +1,35 @@
+{
+  "id": "fw-8a89a77f47b3fa29",
+  "name": "KinematicMotion::Stop",
+  "description": "暂存停止命令。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::KinematicMotion::Stop",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 108,
+          "condition": "",
+          "declaration": "void Stop();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "不返回结果。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由 Runtime 在所属线程执行，运动学刚体在 FixedUpdate 中推进。",
+      "lifetime": "每个物体、每个世界各持有一份运动器。解绑或回收时重置，不持有跨回调的刚体指针。",
+      "usage": "下一次权威推进将当前实际位置作为终点，缩短仍在进行的段。可在下一步前用新命令覆盖。",
+      "example": "motion.Stop();\n// ServerScript<KinematicMotionState> 的 FixedUpdate 中，motion 为成员。\nif (!motion.FixedUpdate(*body, State)) return;"
+    }
+  }
+}

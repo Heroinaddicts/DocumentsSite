@@ -1,0 +1,63 @@
+{
+  "id": "runtime-23a63a89f17462b8a4b3",
+  "name": "IGameSproutRuntime::SetScriptExecutionDomain",
+  "description": "为此 Runtime 选择下一次启动时允许执行的脚本和游戏模块，供单机、独立服务端与客户端宿主使用。",
+  "order": 27,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::SetScriptExecutionDomain",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 681,
+          "condition": "",
+          "declaration": "virtual bool SetScriptExecutionDomain(ScriptExecutionDomain, std::string& error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "ScriptExecutionDomain",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 Standalone、Server 或 Client。Runtime 在调用项目工厂前按 AllowsScriptTarget 检查注册目标。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出错误说明，成功时清空，失败时写明拒绝原因。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true 并更新执行域，不启动游戏或删除被排除的作者组件。重新启动时按当前域判断。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "非法枚举、回调或遍历中、构建未结束、脚本或模块仍活动、正在关闭或实现不支持",
+          "effect": "返回 false，原选择不变。先结束会话再切换。"
+        }
+      ],
+      "threading": "由所属宿主线程在 Runtime 空闲、构建范围关闭、脚本和模块均停止时调用。",
+      "lifetime": "选择保存在此 Runtime 内，结束游戏会话不会重置，也不影响同线程的其他 Runtime。",
+      "usage": "脚本或模块尚未启动时设置。若已有执行会话，先结束会话，再选择执行域。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool Configure(IGameSproutRuntime& runtime, std::string& error) {\n    return runtime.SetScriptExecutionDomain(ScriptExecutionDomain::Standalone, error);\n}"
+    }
+  }
+}

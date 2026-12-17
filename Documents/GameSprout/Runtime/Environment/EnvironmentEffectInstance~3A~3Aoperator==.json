@@ -1,0 +1,47 @@
+{
+  "id": "runtime-ff0f7e3a2a3a813987f0",
+  "name": "EnvironmentEffectInstance::operator==",
+  "description": "判断两份环境效果实例的实例标识和所引用的效果类型是否一致。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::EnvironmentEffectInstance::operator==",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 75,
+          "condition": "",
+          "declaration": "bool operator==(const EnvironmentEffectInstance&) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const EnvironmentEffectInstance &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入另一份环境效果实例，与当前值逐项比较。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "所有比较项相同返回 true，任一不同返回 false，不改动环境效果实例。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值运算，输入在读取期间无并发写入即可跨线程使用。",
+      "lifetime": "仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "usage": "所有比较项相同返回 true，任一不同返回 false，不改动环境效果实例。\n区分字符串内容，不查询注册表或材质是否可用。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(\n        const EnvironmentEffectInstance& environmentEffectInstance,\n        const EnvironmentEffectInstance& environmentEffectInstance1) {\n    return environmentEffectInstance == environmentEffectInstance1;\n}"
+    }
+  }
+}

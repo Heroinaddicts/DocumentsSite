@@ -1,0 +1,29 @@
+{
+  "id": "runtime-73de8bf7c7135ccf5214",
+  "name": "IButtonComponent",
+  "description": "接收界面按钮交互及登记点击回调。",
+  "order": 60,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::IButtonComponent",
+      "header": "RuntimeUIApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeUIApi.h",
+      "signatures": [
+        {
+          "line": 78,
+          "condition": "",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE IButtonComponent : public IComponent {\npublic:\n    using fClickCallback = std::function<void()>;\n    virtual bool GetInteractable() const = 0;\n    virtual void SetInteractable(bool interactable) = 0;\n    virtual bool IsPressed() const = 0;\n    virtual std::uint64_t RegisterClick(const fClickCallback& callback) = 0;\n    virtual bool UnregisterClick(std::uint64_t token) = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "对象和组件由 Runtime 管理。移除、停用或销毁后重新查找，不跨生命周期持有指针。",
+      "usage": "保存注册成功返回的句柄。真实界面在挂接时注册、释放前注销，回调目标可能被销毁时应先重新查询。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeUIApi.h\"\n#include <functional>\n\nusing namespace GameSproutRuntime;\n\nvoid Listen(IButtonComponent& button, const IButtonComponent::fClickCallback& click,\n            const std::function<void()>& dispatch) {\n    auto token = button.RegisterClick(click);\n    if (!token) return;\n    try { dispatch(); }  // 此期间保持按钮和回调目标存活\n    catch (...) { button.UnregisterClick(token); throw; }\n    button.UnregisterClick(token);\n}"
+    }
+  }
+}

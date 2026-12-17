@@ -1,0 +1,60 @@
+{
+  "id": "runtime-c3fccdeacbb0ceebbb5f",
+  "name": "InputViewportOrientation",
+  "description": "宿主报告的游戏显示方向。",
+  "order": 64,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::InputViewportOrientation",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 44,
+          "condition": "",
+          "declaration": "enum class InputViewportOrientation : std::uint8_t {\n    Unknown,\n    Landscape,\n    LandscapeFlipped,\n    Portrait,\n    PortraitFlipped\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Unknown",
+          "type": "",
+          "value": "0",
+          "description": "平台未报告方向。"
+        },
+        {
+          "name": "Landscape",
+          "type": "",
+          "value": "1",
+          "description": "横屏展示。"
+        },
+        {
+          "name": "LandscapeFlipped",
+          "type": "",
+          "value": "2",
+          "description": "反向横屏展示。"
+        },
+        {
+          "name": "Portrait",
+          "type": "",
+          "value": "3",
+          "description": "竖屏展示。"
+        },
+        {
+          "name": "PortraitFlipped",
+          "type": "",
+          "value": "4",
+          "description": "反向竖屏展示。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Landscape 枚举值的精确相等。横屏展示。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsLandscape(InputViewportOrientation value) {\n    return value == InputViewportOrientation::Landscape;\n}"
+    }
+  }
+}

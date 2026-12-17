@@ -1,0 +1,35 @@
+{
+  "id": "runtime-99b24c153c121b605a51",
+  "name": "ITransformComponent::GetLocalMatrix",
+  "description": "读取当前从对象局部空间到父空间的变换矩阵。",
+  "order": 81,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ITransformComponent::GetLocalMatrix",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 331,
+          "condition": "",
+          "declaration": "virtual Mat4d GetLocalMatrix() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "Mat4d",
+              "description": "返回 Mat4d，普通 TRS 按平移、旋转、缩放矩阵相乘。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "Transform 归对象所有，读出的变换是当次快照，后续求值不会更新副本。",
+      "usage": "返回 Mat4d，普通 TRS 按平移、旋转、缩放矩阵相乘。\n含零缩放的矩阵可能不可逆，执行反向转换需检查求逆结果。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadLocalMatrix(const ITransformComponent& transform) {\n    return transform.GetLocalMatrix();\n}"
+    }
+  }
+}

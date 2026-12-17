@@ -1,0 +1,63 @@
+{
+  "id": "runtime-de454afd385dbec6a83c",
+  "name": "IGameSproutRuntime::ParkAuthoringScenes",
+  "description": "开始游戏前暂存编辑场景及待初始化队列，让运行会话与原编辑对象隔离。",
+  "order": 109,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::ParkAuthoringScenes",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 781,
+          "condition": "",
+          "declaration": "virtual bool ParkAuthoringScenes(const std::vector<std::uint64_t>&, std::string& error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const std::vector<std::uint64_t> &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入非空且不重复的存活场景实例 ID 列表，保留原场景次序。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出错误说明，失败时读取。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，移出可枚举及可查询范围，若命中游戏 UI 视口则解除该绑定。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "已有暂存、脚本已启用、忙碌、关闭、ID 无效或重复",
+          "effect": "返回 false，按错误纠正后再试。"
+        }
+      ],
+      "threading": "宿主线程在游戏启动前、构建和 Runtime 操作之外调用。",
+      "lifetime": "对象和组件身份仍由 Runtime 保存，直到 RestoreAuthoringScenes 恢复前不得使用其句柄。",
+      "usage": "成功返回 true，移出可枚举及可查询范围，若命中游戏 UI 视口则解除该绑定。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n#include <vector>\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool UseParkAuthoringScenes(\n        IGameSproutRuntime& runtime,\n        const std::vector<std::uint64_t>& values,\n        std::string& error) {\n    return runtime.ParkAuthoringScenes(values, error);\n}"
+    }
+  }
+}

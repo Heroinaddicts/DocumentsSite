@@ -1,0 +1,53 @@
+{
+  "id": "runtime-20b81d1034861bd98454",
+  "name": "IAnimatorComponent::GetLayerName",
+  "description": "按层序号取得控制器定义中的名称，便于把状态监控对应到具体层。",
+  "order": 34,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::GetLayerName",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 49,
+          "condition": "",
+          "declaration": "virtual std::string GetLayerName(std::uint32_t layer) const = 0;",
+          "parameters": [
+            {
+              "name": "layer",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入从 0 开始的层号，必须小于 GetLayerCount()。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入从 0 开始的层号，必须小于 GetLayerCount()。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::string",
+              "description": "返回层名副本，包括同步层自己的名称。查询可能初始化控制器。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "宿主线程调用。可能惰性加载骨架和控制器，资源回调中不可重入。",
+      "lifetime": "返回值是独立副本，不随组件之后的修改而更新。",
+      "usage": "返回层名副本，包括同步层自己的名称。查询可能初始化控制器。\n准备失败或索引越界返回空串，先核对层数及资源状态。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadLayerName(const IAnimatorComponent& animator) {\n    return animator.GetLayerName(0);\n}"
+    }
+  }
+}

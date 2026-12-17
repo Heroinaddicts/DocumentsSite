@@ -1,0 +1,53 @@
+{
+  "id": "runtime-816239680f071c9a4da2",
+  "name": "IImageComponent::SetColor",
+  "description": "调整当前图像的颜色和透明度，乘到纹理采样值上，其他共用同一纹理的图像不受影响。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IImageComponent::SetColor",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 361,
+          "condition": "",
+          "declaration": "virtual void SetColor(Color color) = 0;",
+          "parameters": [
+            {
+              "name": "color",
+              "type": "Color",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入线性 RGBA，各分量须有限。RGB 非负，可大于 1，Alpha 在 0 到 1 之间。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入线性 RGBA，各分量须有限。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。仅在有效颜色变化时保存并通知组件，绘制按钮还会根据交互和按压状态调整亮度。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程调用，与组件变更、布局和销毁串行执行。",
+      "lifetime": "仅在组件有效时调用。组件保存参数值，不保留调用者的存储。",
+      "usage": "无返回值。仅在有效颜色变化时保存并通知组件，绘制按钮还会根据交互和按压状态调整亮度。\n非有限分量、负 RGB 或超范围 Alpha 会被忽略，保留上次颜色。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseSetColor(IImageComponent& image, Color color) {\n    image.SetColor(color);\n}"
+    }
+  }
+}

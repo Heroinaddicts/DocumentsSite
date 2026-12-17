@@ -1,0 +1,72 @@
+{
+  "id": "fw-2bdff34c5219ba1d",
+  "name": "InputDispatchResult",
+  "description": "区分同步执行、提交输入与分发失败。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutFramework::InputDispatchResult",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 51,
+          "condition": "",
+          "declaration": "enum class InputDispatchResult { Invalid, Pending, Denied, InvalidInput, MissingHandler, Executed, Submitted };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Invalid",
+          "type": "InputDispatchResult",
+          "value": "",
+          "description": "目标或调用上下文无效。"
+        },
+        {
+          "name": "Pending",
+          "type": "InputDispatchResult",
+          "value": "",
+          "description": "等待挂接、绑定或发布。"
+        },
+        {
+          "name": "Denied",
+          "type": "InputDispatchResult",
+          "value": "",
+          "description": "没有控制权、目标或来源停用、暂停、释放中，或提交被拒。"
+        },
+        {
+          "name": "InvalidInput",
+          "type": "InputDispatchResult",
+          "value": "",
+          "description": "方向不合规、目标非有限或目标与方向冲突。"
+        },
+        {
+          "name": "MissingHandler",
+          "type": "InputDispatchResult",
+          "value": "",
+          "description": "Local 或 Authority 没有提供非空执行函数。"
+        },
+        {
+          "name": "Executed",
+          "type": "InputDispatchResult",
+          "value": "",
+          "description": "已在本端同步调用函数一次。"
+        },
+        {
+          "name": "Submitted",
+          "type": "InputDispatchResult",
+          "value": "",
+          "description": "已向本人控制的输入通道提交，未执行本地函数。"
+        }
+      ],
+      "errors": [],
+      "threading": "可对本地值进行比较。",
+      "lifetime": "枚举按值传递，不持有任何对象。",
+      "usage": "Executed 和 Submitted 都表示本次意图被接收，只有前者执行本端函数。不要因迟到的确认再次发送按键沿。",
+      "example": "const auto result = Players().DispatchInput(Self(), {{0, 0, 1}, false, true},\n    [](const PlayerInput& input) { /* 在本世界同步处理 input.Wish */ });\nif (result == InputDispatchResult::Pending) return;"
+    }
+  }
+}

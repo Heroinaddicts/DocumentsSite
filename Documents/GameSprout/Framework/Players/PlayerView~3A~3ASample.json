@@ -1,0 +1,63 @@
+{
+  "id": "fw-442664e6bd21791c",
+  "name": "PlayerView::Sample",
+  "description": "取得该玩家最近一份已提交的权威运动样本。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::PlayerView::Sample",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 399,
+          "condition": "",
+          "declaration": "bool Sample(PlayerHandle player, PlayerMotion& out) const;",
+          "parameters": [
+            {
+              "name": "player",
+              "type": "PlayerHandle",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前世界已入席的 PlayerHandle，席位与入席代次必须同时匹配。",
+              "constraints": []
+            },
+            {
+              "name": "out",
+              "type": "PlayerMotion&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收样本副本，仅成功时写入。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功复制到 out 时返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "无服务、玩家未获控或尚无样本",
+          "effect": "返回 false，保留原输出。"
+        }
+      ],
+      "threading": "在当前脚本获派的 Runtime 回调内调用。",
+      "lifetime": "每次进入回调重新取 Players()。只跨帧保存值，并在换世界或重连时重新核对身份。",
+      "usage": "只复制权威样本，不插值或外推。要显示样本之间的位置，读取已绑定对象当前的世界变换。",
+      "example": "auto players = Players();\nconst auto me = players.Local();\nPlayerMotion pose{};\nif (!players.Sample(me, pose)) return;"
+    }
+  }
+}

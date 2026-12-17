@@ -1,0 +1,35 @@
+{
+  "id": "runtime-4d1c1a23b3cda59c5e1f",
+  "name": "ITransformComponent::GetPresentationWorldMatrix",
+  "description": "读取供画面呈现的世界变换，包括刚体祖先的插值影响。",
+  "order": 83,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ITransformComponent::GetPresentationWorldMatrix",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 335,
+          "condition": "",
+          "declaration": "virtual Mat4d GetPresentationWorldMatrix() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "Mat4d",
+              "description": "返回 Mat4d，未提供额外呈现姿态时回到普通世界矩阵。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "Transform 归对象所有，读出的变换是当次快照，后续求值不会更新副本。",
+      "usage": "返回 Mat4d，未提供额外呈现姿态时回到普通世界矩阵。\n与物理步中的位置可能不同，不要用于物理命中判定。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadPresentationWorldMatrix(const ITransformComponent& transform) {\n    return transform.GetPresentationWorldMatrix();\n}"
+    }
+  }
+}

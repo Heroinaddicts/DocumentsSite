@@ -1,0 +1,35 @@
+{
+  "id": "runtime-89d8f43fa9c39c4af5e8",
+  "name": "ILightComponent::GetCullingMask",
+  "description": "检查光源会影响哪些对象层。",
+  "order": 44,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ILightComponent::GetCullingMask",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 287,
+          "condition": "",
+          "declaration": "std::uint32_t GetCullingMask() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint32_t",
+              "description": "返回 32 位受光层掩码，第 n 位对应对象第 n 层。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程访问组件，与场景更新串行。",
+      "lifetime": "组件由节点拥有，返回值为独立副本，组件移除后不可继续调用。",
+      "usage": "返回 32 位受光层掩码，第 n 位对应对象第 n 层。\n零掩码表示没有受光层，结果独立于相机可见层。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadCullingMask(const ILightComponent& light) {\n    return light.GetCullingMask();\n}"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "fw-02f43a9f43e75a65",
+  "name": "MotionUpdate",
+  "description": "说明本次权威运动样本的发布原因。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutFramework::MotionUpdate",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 54,
+          "condition": "",
+          "declaration": "enum class MotionUpdate { None, Initial, Transition, Verification, Terminal };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "None",
+          "type": "MotionUpdate",
+          "value": "",
+          "description": "本步无新权威样本。"
+        },
+        {
+          "name": "Initial",
+          "type": "MotionUpdate",
+          "value": "",
+          "description": "首次建立当前控制关系下的姿态。"
+        },
+        {
+          "name": "Transition",
+          "type": "MotionUpdate",
+          "value": "",
+          "description": "意图、速度或动作等发生切换。"
+        },
+        {
+          "name": "Verification",
+          "type": "MotionUpdate",
+          "value": "",
+          "description": "持续模拟期间进行位置核对。"
+        },
+        {
+          "name": "Terminal",
+          "type": "MotionUpdate",
+          "value": "",
+          "description": "发布停止或目标移动结束等终态。"
+        }
+      ],
+      "errors": [],
+      "threading": "可对本地值进行比较。",
+      "lifetime": "枚举按值传递，不持有任何对象。",
+      "usage": "读取 MovementStep::Update 判断当前步是否处理了新样本，结合 Sample 定位准确的服务器步。",
+      "example": "// 在脚本 FixedUpdate 中，dt 为当前固定步秒数。\nMovementSettings settings{};\nsettings.Speed = 4.f;\nconst auto step = movement.Drive(Players(), Self(), dt, settings);\nif (step.Status == MovementStatus::Invalid) return;\nif (step.Update == MotionUpdate::Initial) offset.Reset();"
+    }
+  }
+}

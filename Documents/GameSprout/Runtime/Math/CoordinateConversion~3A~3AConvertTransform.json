@@ -1,0 +1,47 @@
+{
+  "id": "runtime-c476d360019fe1f56c99",
+  "name": "CoordinateConversion::ConvertTransform",
+  "description": "将节点或骨骼局部变换的输入、输出空间一并换成目标坐标约定。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::CoordinateConversion::ConvertTransform",
+      "header": "Math/CoordinateSystem.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/CoordinateSystem.h",
+      "signatures": [
+        {
+          "line": 107,
+          "condition": "",
+          "declaration": "Mat4 ConvertTransform(const Mat4& value) const;",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const Mat4 &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "value 输入两个源基空间间的列向量变换矩阵，平移用源单位。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Mat4",
+              "description": "返回 Matrix * value * InverseMatrix，保留变换在新基下的作用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可在任意线程并发只读调用，计算期间须避免并发改写参与运算的对象。",
+      "lifetime": "结果按值返回，可独立于参与计算的对象使用。",
+      "usage": "返回 Matrix * value * InverseMatrix，保留变换在新基下的作用。\n不会验证矩阵是否有限或可分解。只转换单个点时用 ConvertPosition，避免把双侧换基错当成单次点映射。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/CoordinateSystem.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseConvertTransform(const CoordinateConversion& coordinateConversion, const Mat4& value) {\n    return coordinateConversion.ConvertTransform(value);\n}"
+    }
+  }
+}

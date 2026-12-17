@@ -1,0 +1,42 @@
+{
+  "id": "runtime-8d80106fd256147ecfdd",
+  "name": "WorldRay",
+  "description": "按米参数化的世界空间查询射线。",
+  "order": 90,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::WorldRay",
+      "header": "Math/WorldMath.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/WorldMath.h",
+      "signatures": [
+        {
+          "line": 52,
+          "condition": "",
+          "declaration": "struct WorldRay {\n    WorldPoint Origin;\n    Vector3d Direction{0,0,-1};\n    constexpr WorldPoint GetPoint(double distance) const;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Origin",
+          "type": "WorldPoint",
+          "value": "",
+          "description": "双精度世界起点。"
+        },
+        {
+          "name": "Direction",
+          "type": "Vector3d",
+          "value": "{0,0,-1}",
+          "description": "双精度单位方向，沿此方向的距离采用米。"
+        }
+      ],
+      "errors": [],
+      "threading": "独立数学值可在任意线程使用，不并发改写同一值。",
+      "lifetime": "由调用方按值保存，计算不依赖运行世界存活。",
+      "usage": "向下查询 30 米。返回 false 时，错误串为空表示正常未命中。要选中可见网格可改用渲染器的 Raycast。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/WorldMath.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool FindFloor(IGameSproutRuntime& runtime, IScene& scene, WorldPoint start,\n               PhysicsRaycastHit& hit, std::string& error) {\n    WorldRay ray{start, {0.0, -1.0, 0.0}};\n    PhysicsQuerySettings filter{};\n    filter.CollisionMask = DefaultRaycastLayers;\n    return runtime.Raycast(&scene, ray, 30.0, hit, filter, error);\n}"
+    }
+  }
+}

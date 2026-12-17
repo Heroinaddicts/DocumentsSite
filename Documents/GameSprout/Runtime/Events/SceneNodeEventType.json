@@ -1,0 +1,132 @@
+{
+  "id": "runtime-f1a925cede6fe7d14548",
+  "name": "SceneNodeEventType",
+  "description": "区分场景对象、组件和场景级设置变化。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::SceneNodeEventType",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 493,
+          "condition": "",
+          "declaration": "enum class SceneNodeEventType {\n    Create,\n    Destroy,\n    Reparent,\n    Rename,\n    ActiveChanged,\n    ComponentAdded,\n    ComponentRemoved,\n    ComponentChanged,\n    OperationFailed,\n    MainCameraChanged,\n    TagChanged,\n    LayerChanged,\n    StaticFlagsChanged,\n    SiblingOrderChanged,\n    EnvironmentLightingChanged,\n    WeatherSettingsChanged,\n    EnvironmentSettingsChanged\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Create",
+          "type": "",
+          "value": "0",
+          "description": "建立新节点。"
+        },
+        {
+          "name": "Destroy",
+          "type": "",
+          "value": "1",
+          "description": "节点已销毁，旧指针不可继续使用。"
+        },
+        {
+          "name": "Reparent",
+          "type": "",
+          "value": "2",
+          "description": "父级发生变更。"
+        },
+        {
+          "name": "Rename",
+          "type": "",
+          "value": "3",
+          "description": "节点名称发生变化。"
+        },
+        {
+          "name": "ActiveChanged",
+          "type": "",
+          "value": "4",
+          "description": "节点激活状态改变。"
+        },
+        {
+          "name": "ComponentAdded",
+          "type": "",
+          "value": "5",
+          "description": "对象附加了组件。"
+        },
+        {
+          "name": "ComponentRemoved",
+          "type": "",
+          "value": "6",
+          "description": "对象移除了某个组件。"
+        },
+        {
+          "name": "ComponentChanged",
+          "type": "",
+          "value": "7",
+          "description": "组件已有属性发生变化。"
+        },
+        {
+          "name": "OperationFailed",
+          "type": "",
+          "value": "8",
+          "description": "请求未完成，读取事件错误信息。"
+        },
+        {
+          "name": "MainCameraChanged",
+          "type": "",
+          "value": "9",
+          "description": "场景默认游戏相机绑定改变。"
+        },
+        {
+          "name": "TagChanged",
+          "type": "",
+          "value": "10",
+          "description": "节点语义标签改变。"
+        },
+        {
+          "name": "LayerChanged",
+          "type": "",
+          "value": "11",
+          "description": "对象所属的层编号改变。"
+        },
+        {
+          "name": "StaticFlagsChanged",
+          "type": "",
+          "value": "12",
+          "description": "预计算用途位改变。"
+        },
+        {
+          "name": "SiblingOrderChanged",
+          "type": "",
+          "value": "13",
+          "description": "父级不变，仅同级节点的排列次序改变。"
+        },
+        {
+          "name": "EnvironmentLightingChanged",
+          "type": "",
+          "value": "14",
+          "description": "场景环境照明参数已调整。"
+        },
+        {
+          "name": "WeatherSettingsChanged",
+          "type": "",
+          "value": "15",
+          "description": "场景天气配置已更新。"
+        },
+        {
+          "name": "EnvironmentSettingsChanged",
+          "type": "",
+          "value": "16",
+          "description": "环境分层或效果设置已改变。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Destroy 枚举值的精确相等。节点已销毁，旧指针不可继续使用。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsDestroy(SceneNodeEventType value) {\n    return value == SceneNodeEventType::Destroy;\n}"
+    }
+  }
+}

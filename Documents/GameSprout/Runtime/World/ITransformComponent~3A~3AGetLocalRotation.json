@@ -1,0 +1,35 @@
+{
+  "id": "runtime-a9ad037fad819fb8dd55",
+  "name": "ITransformComponent::GetLocalRotation",
+  "description": "读取相对父级的当前朝向。",
+  "order": 76,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ITransformComponent::GetLocalRotation",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 325,
+          "condition": "",
+          "declaration": "virtual Quaternion GetLocalRotation() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "Quaternion",
+              "description": "返回四元数，不是欧拉角。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "Transform 归对象所有，读出的变换是当次快照，后续求值不会更新副本。",
+      "usage": "返回四元数，不是欧拉角。\n比较方向应考虑 q 与其相反数表示同一旋转。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadLocalRotation(const ITransformComponent& transform) {\n    return transform.GetLocalRotation();\n}"
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "id": "runtime-06a1ebb95d96086b2bb1",
+  "name": "ScriptFieldInfo",
+  "description": "字段反射元数据，定义可编辑值的形状、默认内容和引用限制。",
+  "order": 43,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::ScriptFieldInfo",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 88,
+          "condition": "",
+          "declaration": "struct ScriptFieldInfo {\n    std::string ID;\n    std::string Name;\n    ScriptValue Default;\n    ScriptResourceKind ResourceKind = ScriptResourceKind::Any;\n    std::string DeclaringType;\n    std::string TypeName;\n    std::string ComponentType;\n    std::int64_t FixedLength = -1;\n    std::vector<ScriptFieldInfo> Children;\n    std::vector<ScriptEnumValue> EnumValues;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "ID",
+          "type": "std::string",
+          "value": "",
+          "description": "用于定位字段的稳定键。"
+        },
+        {
+          "name": "Name",
+          "type": "std::string",
+          "value": "",
+          "description": "源代码中的可读字段名。"
+        },
+        {
+          "name": "Default",
+          "type": "ScriptValue",
+          "value": "",
+          "description": "初始化的字段值及其类型标签。"
+        },
+        {
+          "name": "ResourceKind",
+          "type": "ScriptResourceKind",
+          "value": "ScriptResourceKind::Any",
+          "description": "资源引用字段允许的资源类别。"
+        },
+        {
+          "name": "DeclaringType",
+          "type": "std::string",
+          "value": "",
+          "description": "最初声明该字段的脚本类型。"
+        },
+        {
+          "name": "TypeName",
+          "type": "std::string",
+          "value": "",
+          "description": "原生字段的类型名称。"
+        },
+        {
+          "name": "ComponentType",
+          "type": "std::string",
+          "value": "",
+          "description": "组件引用应匹配的接口类型。"
+        },
+        {
+          "name": "FixedLength",
+          "type": "std::int64_t",
+          "value": "-1",
+          "description": "序列长度约束，−1 表示动态，非负值表示必须精确匹配。"
+        },
+        {
+          "name": "Children",
+          "type": "std::vector<ScriptFieldInfo>",
+          "value": "",
+          "description": "结构内部字段或容器子项的递归描述。"
+        },
+        {
+          "name": "EnumValues",
+          "type": "std::vector<ScriptEnumValue>",
+          "value": "",
+          "description": "枚举字段可选择的具名数值集合。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 ValidateScriptFieldValue 使用。递归检查一个脚本值是否满足声明的种类、枚举和容器形状。\n仅读取传入值，不保存引用，结果由调用方持有。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n#include \"RuntimeScriptFieldValues.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseValidateScriptFieldValue(\n        const ScriptFieldInfo& schema,\n        const ScriptValue& value,\n        std::string& error) {\n    return GameSproutRuntime::ValidateScriptFieldValue(schema, value, error);\n}"
+    }
+  }
+}

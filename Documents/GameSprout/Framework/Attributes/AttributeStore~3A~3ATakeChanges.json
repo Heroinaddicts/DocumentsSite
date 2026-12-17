@@ -1,0 +1,40 @@
+{
+  "id": "fw-4ce93db1f36c2e61",
+  "name": "AttributeStore::TakeChanges",
+  "description": "取出自上次消费以来仍有净变化的字段 ID。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::AttributeStore::TakeChanges",
+      "header": "GameSproutFramework/Attributes.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Attributes.h",
+      "signatures": [
+        {
+          "line": 435,
+          "condition": "",
+          "declaration": "[[nodiscard]] std::vector<std::uint64_t> TakeChanges();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::vector<std::uint64_t>",
+              "description": "有序 ID 列表，没有净变化时为空。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "正在编辑、校验或派发通知",
+          "effect": "抛出 std::logic_error，不消费变更。"
+        }
+      ],
+      "threading": "编辑、注册、通知、注销和析构都在同一世界的所属线程串行完成。",
+      "lifetime": "编辑器和字段代理只供当前事务使用。跨回调保留值副本或订阅句柄。",
+      "usage": "结果按 ID 升序排列。先改后还原不在结果内。成功生成列表后推进基线，含私有和服务器字段，不能直接当作接收方数据包。",
+      "example": "auto ids = store.TakeChanges();\nconst auto empty = store.TakeChanges().empty();"
+    }
+  }
+}

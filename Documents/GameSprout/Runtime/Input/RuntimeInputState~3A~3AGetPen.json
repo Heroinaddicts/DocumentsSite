@@ -1,0 +1,58 @@
+{
+  "id": "runtime-13545f6ee30e425f39d1",
+  "name": "RuntimeInputState::GetPen",
+  "description": "按笔设备身份取得笔尖、压感、位置和倾角的当前快照。",
+  "order": 96,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::RuntimeInputState::GetPen",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 193,
+          "condition": "",
+          "declaration": "const InputPenState* GetPen(InputDeviceId id) const;",
+          "parameters": [
+            {
+              "name": "id",
+              "type": "InputDeviceId",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入该笔设备在当前会话中的非零 ID，精确匹配，0 不作通配。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "0",
+                  "description": "输入该笔设备在当前会话中的非零 ID，精确匹配，0 不作通配。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "const InputPenState*",
+              "description": "找到时返回 InputPenState 的只读指针。读取位置前检查 InRange 和 HasPosition，判断是否落笔另读 Tip。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有对应记录",
+          "effect": "返回 nullptr。离开感应范围后的当帧记录可能仍在，帧结束时移除离开范围的笔。"
+        }
+      ],
+      "threading": "借用 Runtime 输入时在宿主线程读取。对自行复制的快照可做只读查询，不得与同一份数据的修改并发。",
+      "lifetime": "返回指针指向快照中的设备数组元素，调用者不能释放。输入事件、设备增删或下一次宿主帧操作后应凭 ID 重新查询。",
+      "usage": "找到时返回 InputPenState 的只读指针。读取位置前检查 InRange 和 HasPosition，判断是否落笔另读 Tip。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadPen(const RuntimeInputState& runtimeInputState, InputDeviceId id) {\n    return runtimeInputState.GetPen(id);\n}"
+    }
+  }
+}

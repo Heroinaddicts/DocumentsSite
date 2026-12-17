@@ -1,0 +1,60 @@
+{
+  "id": "runtime-3e2ee9a70f8f38ae96ee",
+  "name": "AvatarIKGoal",
+  "description": "四肢反向运动学的末端选择。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::AvatarIKGoal",
+      "header": "RuntimeHumanData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeHumanData.h",
+      "signatures": [
+        {
+          "line": 50,
+          "condition": "",
+          "declaration": "enum class AvatarIKGoal : std::uint8_t {\n    LeftFoot,\n    RightFoot,\n    LeftHand,\n    RightHand,\n    Count\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "LeftFoot",
+          "type": "",
+          "value": "0",
+          "description": "左脚末端约束。"
+        },
+        {
+          "name": "RightFoot",
+          "type": "",
+          "value": "1",
+          "description": "右脚末端约束。"
+        },
+        {
+          "name": "LeftHand",
+          "type": "",
+          "value": "2",
+          "description": "左手末端约束。"
+        },
+        {
+          "name": "RightHand",
+          "type": "",
+          "value": "3",
+          "description": "右手末端约束。"
+        },
+        {
+          "name": "Count",
+          "type": "",
+          "value": "4",
+          "description": "可选 IK 末端的总数。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 RightFoot 枚举值的精确相等。右脚末端约束。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeHumanData.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsRightFoot(AvatarIKGoal value) {\n    return value == AvatarIKGoal::RightFoot;\n}"
+    }
+  }
+}

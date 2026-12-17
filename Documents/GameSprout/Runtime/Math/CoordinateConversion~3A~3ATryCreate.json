@@ -1,0 +1,74 @@
+{
+  "id": "runtime-992167918f05fd5736f8",
+  "name": "CoordinateConversion::TryCreate",
+  "description": "为两个原点重合的正交坐标系建立双向换基矩阵，分离方向换基和长度单位换算。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::CoordinateConversion::TryCreate",
+      "header": "Math/CoordinateSystem.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/CoordinateSystem.h",
+      "signatures": [
+        {
+          "line": 62,
+          "condition": "",
+          "declaration": "static bool TryCreate(const CoordinateSystem& source, const CoordinateSystem& target, CoordinateConversion& output);",
+          "parameters": [
+            {
+              "name": "source",
+              "type": "const CoordinateSystem &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "source 输入源手性、正交上轴和前轴、每单位对应的正米数。",
+              "constraints": []
+            },
+            {
+              "name": "target",
+              "type": "const CoordinateSystem &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "target 输入目标坐标约定，转入引擎世界时用 RuntimeCoordinates，轴向和单位限制同源。",
+              "constraints": []
+            },
+            {
+              "name": "output",
+              "type": "CoordinateConversion &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "output 输出整套转换数据，成功后应整体使用，避免单改某个矩阵。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，写入 Matrix、InverseMatrix、Axes 和源米数除以目标米数得到的 UnitScale。手性不同时 ReversesWinding 为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "无效枚举、轴不正交、单位或正反比例非有限或非正",
+          "effect": "返回 false，输出不变。检查轴定义和 float 比例的表示范围。"
+        }
+      ],
+      "threading": "可在任意线程对稳定输入重入调用。写入同一输出对象时需要外部同步。",
+      "lifetime": "输出由调用方提供并持有，调用结束后不保留输入或输出的引用。",
+      "usage": "明确输入空间与目标空间，再生成换算。使用输出之前检查布尔结果。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/CoordinateSystem.h\"\n\nusing namespace GameSproutRuntime;\n\nbool ToRuntime(const CoordinateSystem& source, CoordinateConversion& change) {\n    return CoordinateConversion::TryCreate(source, RuntimeCoordinates, change);\n}"
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "runtime-4edf03686a32d297c1e3",
+  "name": "RuntimeInputViewportMetrics",
+  "description": "输入坐标映射到游戏渲染画面所需的尺寸和方向。",
+  "order": 65,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::RuntimeInputViewportMetrics",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 45,
+          "condition": "",
+          "declaration": "struct RuntimeInputViewportMetrics {\n    Rect ContentRect;\n    Vector2 RenderSize;\n    Rect SafeArea;\n    float PixelRatio=1.0f;\n    float DisplayDpi=0.0f;\n    InputViewportOrientation Orientation=InputViewportOrientation::Unknown;\n    std::uint64_t Revision=0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "ContentRect",
+          "type": "Rect",
+          "value": "",
+          "description": "宿主逻辑坐标中的游戏内容矩形，排除黑边。"
+        },
+        {
+          "name": "RenderSize",
+          "type": "Vector2",
+          "value": "",
+          "description": "游戏实际渲染目标的物理像素宽高。"
+        },
+        {
+          "name": "SafeArea",
+          "type": "Rect",
+          "value": "",
+          "description": "宿主逻辑坐标中的安全区，平台未知时为空。"
+        },
+        {
+          "name": "PixelRatio",
+          "type": "float",
+          "value": "1.0f",
+          "description": "设备像素密度，坐标换算仍按内容矩形与渲染尺寸。"
+        },
+        {
+          "name": "DisplayDpi",
+          "type": "float",
+          "value": "0.0f",
+          "description": "屏幕物理 DPI，未知时为零。"
+        },
+        {
+          "name": "Orientation",
+          "type": "InputViewportOrientation",
+          "value": "InputViewportOrientation::Unknown",
+          "description": "当前展示方向。"
+        },
+        {
+          "name": "Revision",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "由 Runtime 分配，视口有效参数或关联场景改变时更新。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "通过 RegisterInputViewportListener 注册，回调内复制最新指标，监听者销毁前解除登记。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nstruct SizeWatcher : IRuntimeInputViewportListener {\n    RuntimeInputViewportMetrics latest{};\n    void OnInputViewportChanged(const RuntimeInputViewportMetrics& metrics) override {\n        latest = metrics;\n    }\n};"
+    }
+  }
+}

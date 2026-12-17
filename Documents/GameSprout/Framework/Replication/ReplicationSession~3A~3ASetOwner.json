@@ -1,0 +1,74 @@
+{
+  "id": "fw-945fd57843f1331f",
+  "name": "ReplicationSession::SetOwner",
+  "description": "宿主设置服务端对象的私有属性接收席位。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::SetOwner",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 37,
+          "condition": "",
+          "declaration": "bool SetOwner(std::uint64_t runtimeObject, std::uint64_t peerOrZero, std::string& error);",
+          "parameters": [
+            {
+              "name": "runtimeObject",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前服务端世界中的普通对象实例 ID。",
+              "constraints": []
+            },
+            {
+              "name": "peerOrZero",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "已 AddPeer 的席位，传入 0 撤销。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败时接收具体原因。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "设置成功返回 true。失败返回 false 并填写 error。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "非服务端、对象失效或指定未知席位",
+          "effect": "设置失败。"
+        }
+      ],
+      "threading": "仅宿主在 Runtime 所属线程的模拟外安全点调用，依次处理完整帧。",
+      "lifetime": "每个世界持有一个会话，释放场景和游戏模块前 Reset。传输缓冲由宿主持有，返回后不保留输入跨度。",
+      "usage": "只影响该对象的 Owner 投影，不授予操作控制权。撤权时旧私有基线可能作废，按 Ack 返回值判断下一步。脚本也可在规则事务内通过 SetOwner 作出新决定。",
+      "example": "if (!session.SetOwner(objectID, peer, error)) return;"
+    }
+  }
+}

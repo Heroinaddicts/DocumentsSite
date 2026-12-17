@@ -1,0 +1,69 @@
+{
+  "id": "runtime-c3daa380e4640d9082d1",
+  "name": "IRuntimeResourceProvider::LoadTexture",
+  "description": "读取已处理的纹理像素和采样信息，供创建纹理。",
+  "order": 33,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRuntimeResourceProvider::LoadTexture",
+      "header": "RuntimeResourceApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeResourceApi.h",
+      "signatures": [
+        {
+          "line": 185,
+          "condition": "",
+          "declaration": "virtual bool LoadTexture(const ResourceReference& reference, TextureRenderData& data, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "reference",
+              "type": "const ResourceReference &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，纹理或内嵌贴图子项的 Guid 与 LocalID 组成的已发布资源引用。",
+              "constraints": []
+            },
+            {
+              "name": "data",
+              "type": "TextureRenderData &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出，成功后得到像素缓冲、尺寸、格式、颜色空间、采样器及各 mip 和面的布局。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出，失败时写入诊断文本，按布尔返回值判断是否可使用数据。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true 并填充 TextureRenderData。失败返回 false，调用方应丢弃输出。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在资源提供器所属线程同步调用。编辑器实现使用主线程，不能将服务指针交给工作线程查询。",
+      "lifetime": "资源引用仅在调用期间借用，输出数据由调用方持有。关联资源仍以身份引用，需要时另行加载。",
+      "usage": "成功返回 true 并填充 TextureRenderData。失败返回 false，调用方应丢弃输出。\n资源缺失或类型不符会失败。检查 mip 布局、采样设置与像素字节完整性。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeResourceApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseLoadTexture(\n        IRuntimeResourceProvider& provider,\n        const ResourceReference& reference,\n        TextureRenderData& data,\n        std::string& error) {\n    return provider.LoadTexture(reference, data, error);\n}"
+    }
+  }
+}

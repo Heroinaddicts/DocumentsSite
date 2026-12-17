@@ -1,0 +1,52 @@
+{
+  "id": "runtime-4d94456c0d0284e24efa",
+  "name": "IMeshRendererComponent::SetShadowCastingMode",
+  "description": "选择关闭投射、沿用材质剔除、双面投射或只绘制阴影。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IMeshRendererComponent::SetShadowCastingMode",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 435,
+          "condition": "",
+          "declaration": "virtual bool SetShadowCastingMode(ShadowCastingMode mode) = 0;",
+          "parameters": [
+            {
+              "name": "mode",
+              "type": "ShadowCastingMode",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 Off、On、TwoSided 或 ShadowsOnly 之一。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "有效模式返回 true，仅在模式变化时通知组件更新，接收设置不变。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未知枚举",
+          "effect": "返回 false，旧模式不变。只投影模式不会绘制主相机颜色。"
+        }
+      ],
+      "threading": "由宿主线程修改活动期内的组件，不与渲染或场景销毁并发。",
+      "lifetime": "输入在调用时复制，结果随组件保存至下次修改或组件销毁。",
+      "usage": "有效模式返回 true，仅在模式变化时通知组件更新，接收设置不变。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetShadowCastingMode(IMeshRendererComponent& meshRenderer, ShadowCastingMode mode) {\n    return meshRenderer.SetShadowCastingMode(mode);\n}"
+    }
+  }
+}

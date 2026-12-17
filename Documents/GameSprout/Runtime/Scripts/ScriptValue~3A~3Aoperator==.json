@@ -1,0 +1,52 @@
+{
+  "id": "runtime-9a6375d9785bcdf13f89",
+  "name": "ScriptValue::operator==",
+  "description": "比较两个带种类标记的脚本值，供字段变更和快照差异检测。",
+  "order": 41,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ScriptValue::operator==",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 57,
+          "condition": "",
+          "declaration": "bool operator==(const ScriptValue& value) const;",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const ScriptValue &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，待比较的 ScriptValue，可能包含嵌套结构、序列或字典。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "Kind 相同且该种类对应的数据逐项相等时为 true。浮点分量精确比较，字典按 Entries 的存储顺序比较。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "不同种类或未知种类",
+          "effect": "返回 false，不进行数值转换、近似比较或引用解析。"
+        }
+      ],
+      "threading": "纯值计算，无宿主线程要求。共享输入在计算期间须保持不变。",
+      "lifetime": "仅读取传入值，不保存引用，结果由调用方持有。",
+      "usage": "Kind 相同且该种类对应的数据逐项相等时为 true。浮点分量精确比较，字典按 Entries 的存储顺序比较。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(const ScriptValue& scriptValue, const ScriptValue& value) {\n    return scriptValue == value;\n}"
+    }
+  }
+}

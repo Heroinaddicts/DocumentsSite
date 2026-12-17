@@ -1,0 +1,29 @@
+{
+  "id": "fw-41319b5fff239a90",
+  "name": "AttributeSubscription::~AttributeSubscription",
+  "description": "销毁订阅句柄时自动注销。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::AttributeSubscription::~AttributeSubscription",
+      "header": "GameSproutFramework/Attributes.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Attributes.h",
+      "signatures": [
+        {
+          "line": 52,
+          "condition": "",
+          "declaration": "~AttributeSubscription();",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑、注册、通知、注销和析构都在同一世界的所属线程串行完成。",
+      "lifetime": "订阅句柄归调用方，移动可转交注销权。句柄不延长属性存储的生命周期。",
+      "usage": "句柄离开作用域后，后续编辑不再触发此登记。需要长期观察时将句柄保存在脚本成员中。",
+      "example": "{\n    auto guard = store.Validate<&Vitals::Health>([](float, float next) { return next >= 0; });\n} // 此后的编辑不再执行该校验。"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "runtime-3e1ec6536731119e60f8",
+  "name": "ISkinnedMeshRendererComponent::SetAnimatorObjectID",
+  "description": "让蒙皮网格复用指定角色的 Animator，可供多件装备共享一套骨架。",
+  "order": 53,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ISkinnedMeshRendererComponent::SetAnimatorObjectID",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 78,
+          "condition": "",
+          "declaration": "virtual bool SetAnimatorObjectID(std::uint64_t) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入同场景内已拥有 Animator 的运行对象 ID，0 用于解除引用。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true。变更时更新反向引用并通知组件，不修改骨骼映射或清除自定义矩阵。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "宿主缺失、非零目标不可用、跨场景或没有 Animator ",
+          "effect": "返回 false，原绑定不变。"
+        }
+      ],
+      "threading": "宿主线程修改配置，避开求值及通知派发，以免使当前动画批次失效。",
+      "lifetime": "仅由 Runtime 提供实例标识，不可跨世界复用。借用的组件须在删除前停止访问。",
+      "usage": "成功返回 true。变更时更新反向引用并通知组件，不修改骨骼映射或清除自定义矩阵。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool TrySetAnimatorObjectID(ISkinnedMeshRendererComponent& skinnedMeshRenderer, std::uint64_t id) {\n    return skinnedMeshRenderer.SetAnimatorObjectID(id);\n}"
+    }
+  }
+}

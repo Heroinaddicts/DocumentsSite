@@ -1,0 +1,35 @@
+{
+  "id": "runtime-025450ee58fd5510363f",
+  "name": "ICanvasComponent::GetRenderMode",
+  "description": "区分画布的屏幕空间与世界空间设置，供层级查找和布局分流。",
+  "order": 26,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ICanvasComponent::GetRenderMode",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 390,
+          "condition": "",
+          "declaration": "virtual CanvasRenderMode GetRenderMode() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "CanvasRenderMode",
+              "description": "返回当前 CanvasRenderMode，内置画布默认 ScreenSpace。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程调用，与组件变更、布局和销毁串行执行。",
+      "lifetime": "组件由 Runtime 持有，返回独立值。后续修改不会同步到此前取出的副本。",
+      "usage": "返回当前 CanvasRenderMode，内置画布默认 ScreenSpace。\n没有失败返回。WorldSpace 不进入当前屏幕 UI 的布局和按钮命中列表。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadRenderMode(const ICanvasComponent& canvas) {\n    return canvas.GetRenderMode();\n}"
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "runtime-02365b44962a3b2616d8",
+  "name": "InputSensorState",
+  "description": "运动传感器最近一次采样及其有效性。",
+  "order": 88,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::InputSensorState",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 152,
+          "condition": "",
+          "declaration": "struct InputSensorState {\n    InputDeviceId Id=0;\n    InputSensorKind Kind=InputSensorKind::Unknown;\n    std::string Name;\n    bool Enabled=false;\n    bool HasSample=false;\n    Vector3 Value;\n    std::uint64_t Timestamp=0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Id",
+          "type": "InputDeviceId",
+          "value": "0",
+          "description": "传感器族内的设备标识。"
+        },
+        {
+          "name": "Kind",
+          "type": "InputSensorKind",
+          "value": "InputSensorKind::Unknown",
+          "description": "据此区分线加速度与角速度。"
+        },
+        {
+          "name": "Name",
+          "type": "std::string",
+          "value": "",
+          "description": "宿主提供的传感器名称。"
+        },
+        {
+          "name": "Enabled",
+          "type": "bool",
+          "value": "false",
+          "description": "采样当前是否开启。"
+        },
+        {
+          "name": "HasSample",
+          "type": "bool",
+          "value": "false",
+          "description": "是否已经收到可读取的样本。"
+        },
+        {
+          "name": "Value",
+          "type": "Vector3",
+          "value": "",
+          "description": "设备局部三轴值，加速度 m/s² 或角速度 rad/s。"
+        },
+        {
+          "name": "Timestamp",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "最后一份样本的宿主时间戳。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Name。宿主提供的传感器名称。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadName(const InputSensorState& data) {\n    return data.Name;\n}"
+    }
+  }
+}

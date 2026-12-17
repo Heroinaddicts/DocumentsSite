@@ -1,0 +1,35 @@
+{
+  "id": "fw-8efc93af06948795",
+  "name": "NetworkIdentity::IsNetworked",
+  "description": "判断是否参与联机对象或角色模拟。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::NetworkIdentity::IsNetworked",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 41,
+          "condition": "",
+          "declaration": "bool IsNetworked() const noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "Authority、AutonomousProxy、SimulatedProxy 返回 true，未复制的玩家表现也可能为真。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在当前脚本获派的 Runtime 回调内调用。",
+      "lifetime": "每次进入回调重新取 Players()。只跨帧保存值，并在换世界或重连时重新核对身份。",
+      "usage": "只读取快照中的 Role。若要执行操作请在当前回调中调用 DispatchInput。",
+      "example": "const auto id = Players().Identity(Self());\nconst bool match = id.IsNetworked();"
+    }
+  }
+}

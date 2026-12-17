@@ -1,0 +1,58 @@
+{
+  "id": "runtime-5195e001fc4fca83b453",
+  "name": "IModule::EarlyUpdate",
+  "description": "在每帧较早阶段为组件统一准备输入或会话数据。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "GameSproutRuntime::IModule::EarlyUpdate",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 144,
+          "condition": "",
+          "declaration": "virtual void EarlyUpdate(IGameSproutRuntime * const runtime, float deltaSeconds);",
+          "parameters": [
+            {
+              "name": "runtime",
+              "type": "IGameSproutRuntime *const",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "本轮游戏会话的 Runtime。",
+              "constraints": []
+            },
+            {
+              "name": "deltaSeconds",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "s",
+              "description": "本帧的时间间隔，单位秒。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值，同阶段的组件随后读取准备好的结果。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由 Runtime 在宿主线程调度，禁止自行递归驱动帧。",
+      "lifetime": "游戏模块只在本次游戏会话存活，停止时清除借用指针。",
+      "usage": "将标记放在完整类型声明之后。模块在游戏执行会话中工作，准备阶段先初始化，启动成功后才消费帧通知。退出时释放本模块的会话资源。\n不要依赖尚未执行的 Update 结果。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptModule.h\"\n#include \"RuntimeLogApi.h\"\n\nusing namespace GameSproutRuntime;\n\nclass SessionClock : public IModule {\n    double total = 0.0;\n    unsigned steps = 0;\n    bool running = false;\n    bool Initialize(IGameSproutRuntime*) override { total = 0.0; return true; }\n    bool Launch(IGameSproutRuntime*) override { return !running; }\n    void LaunchFinished(IGameSproutRuntime*) override { running = true; }\n    void EarlyUpdate(IGameSproutRuntime*, float) override { steps = 0; }\n    void FixedUpdate(IGameSproutRuntime*, float dt) override { total += dt; ++steps; }\n    void Update(IGameSproutRuntime* rt, float) override {\n        if (running && steps > 1) rt->Log(RuntimeLogLevel::Debug, \"catch-up\");\n    }\n    void LateUpdate(IGameSproutRuntime*, float) override { steps = 0; }\n    void Release(IGameSproutRuntime*) override { running = false; }\n};\nGAMESPROUT_REGIST_MODULE(SessionClock)"
+    }
+  }
+}

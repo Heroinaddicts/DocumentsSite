@@ -1,0 +1,80 @@
+{
+  "id": "runtime-0af7741de9bf75ffbaf4",
+  "name": "IDetachedObjectRetention::HoldDetachedObject",
+  "description": "保留脱离场景的无父级根节点及其子树，或恢复默认的帧尾回收。适用于跨帧暂存尚未挂接的对象。",
+  "order": 85,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IDetachedObjectRetention::HoldDetachedObject",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 609,
+          "condition": "",
+          "declaration": "virtual bool HoldDetachedObject(IGameObject* object, bool hold, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "object",
+              "type": "IGameObject *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "输入通过 QueryGameObject 按实例 ID 刚取得的借用指针，必须是此 Runtime 中存活、已脱离且无父级的根。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入通过 QueryGameObject 按实例 ID 刚取得的借用指针，必须是此 Runtime 中存活、已脱离且无父级的根。"
+                }
+              ]
+            },
+            {
+              "name": "hold",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 true 保留整棵子树，false 解除保留。重复设置同一状态有效，不按调用次数累加。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出错误说明，成功时清空，失败时写明线程、调用时机或对象状态问题。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true。保留期间脚本暂停更新，场景 FileID 仍被占用但不能在场景中查到该节点。解除保留不会立即销毁，仍脱离的根在下一次可回收的 EndFrame 释放。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "线程或时机不符、对象为空或不可用、有父级、仍属场景、正在挂接或初始化",
+          "effect": "返回 false，不修改保留状态。待结构变更提交后再核对。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程调用，避开回调、遍历及关闭过程。",
+      "lifetime": "对象仍由 Runtime 持有。挂入场景或临时父节点会自动解除保留，销毁 Runtime 也会释放对象。跨帧保存实例 ID，使用前重新查询。",
+      "usage": "成功返回 true。保留期间脚本暂停更新，场景 FileID 仍被占用但不能在场景中查到该节点。解除保留不会立即销毁，仍脱离的根在下一次可回收的 EndFrame 释放。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseHoldDetachedObject(\n        IDetachedObjectRetention& detachedObjectRetention,\n        IGameObject* object,\n        bool hold,\n        std::string& error) {\n    return detachedObjectRetention.HoldDetachedObject(object, hold, error);\n}"
+    }
+  }
+}

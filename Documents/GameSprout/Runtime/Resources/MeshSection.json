@@ -1,0 +1,48 @@
+{
+  "id": "runtime-df295713e5d6a70db7ef",
+  "name": "MeshSection",
+  "description": "一次使用同一材质槽绘制的三角形索引范围。起点和长度都按索引条目计数。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::MeshSection",
+      "header": "RuntimeResourceApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeResourceApi.h",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "struct MeshSection {\n    std::uint32_t FirstIndex = 0;\n    std::uint32_t IndexCount = 0;\n    std::uint32_t MaterialSlot = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "FirstIndex",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "本段第一个索引在索引区内的序号，默认 0，必须是 3 的倍数，换算字节位置时需乘 4 再加 IndexOffset。"
+        },
+        {
+          "name": "IndexCount",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "本段占用的索引条数，必须是 3 的正倍数，与 FirstIndex 之和不能超过全网格索引总数。"
+        },
+        {
+          "name": "MaterialSlot",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "本段选用的材质槽下标，默认 0，预处理允许 0 至 1023，槽内再绑定具体材质资源。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 FirstIndex。本段第一个索引在索引区内的序号，默认 0，必须是 3 的倍数，换算字节位置时需乘 4 再加 IndexOffset。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeResourceApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadFirstIndex(const MeshSection& data) {\n    return data.FirstIndex;\n}"
+    }
+  }
+}

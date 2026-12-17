@@ -1,0 +1,64 @@
+{
+  "id": "runtime-ae942eccd9b80e03aec7",
+  "name": "HumanMath::Indices",
+  "description": "通过 Avatar 映射中的完整路径建立角色到骨架节点的查找表。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::HumanMath::Indices",
+      "header": "HumanoidValidation.h",
+      "source": "GameSprout/GameSproutRuntime/Api/HumanoidValidation.h",
+      "signatures": [
+        {
+          "line": 52,
+          "condition": "",
+          "declaration": "inline std::array<int,static_cast<unsigned>(HumanBone::Count)> Indices(const SkeletonData& skeleton,const HumanoidAvatarData& avatar);",
+          "parameters": [
+            {
+              "name": "skeleton",
+              "type": "const SkeletonData &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入骨架节点与父索引，路径须非空且唯一。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入骨架节点与父索引，路径须非空且唯一。"
+                }
+              ]
+            },
+            {
+              "name": "avatar",
+              "type": "const HumanoidAvatarData &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入已建立路径映射的人形配置，按 Bones 遍历。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::array<int,static_cast<unsigned>(HumanBone::Count)>",
+              "description": "返回按 HumanBone 枚举排列的数组，元素为节点索引。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可并行只读骨架和映射，不得并发更改输入。",
+      "lifetime": "返回值是独立副本，不随组件之后的修改而更新。",
+      "usage": "返回按 HumanBone 枚举排列的数组，元素为节点索引。\n未映射或找不到路径保留 -1，越界角色被忽略。重复项可能覆盖前值，先用 ValidateHumanAvatar 严格校验。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"HumanoidValidation.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseIndices(const SkeletonData& skeleton, const HumanoidAvatarData& avatar) {\n    return HumanMath::Indices(skeleton, avatar);\n}"
+    }
+  }
+}

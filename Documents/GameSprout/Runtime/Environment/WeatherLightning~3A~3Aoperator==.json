@@ -1,0 +1,47 @@
+{
+  "id": "runtime-9f0374eccae2f4d494d9",
+  "name": "WeatherLightning::operator==",
+  "description": "判断两份闪电配置的世界落点、高度、颜色含 alpha、峰值强度、持续时间、半径与形状种子是否一致。",
+  "order": 57,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::WeatherLightning::operator==",
+      "header": "RuntimeWeatherApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeWeatherApi.h",
+      "signatures": [
+        {
+          "line": 46,
+          "condition": "",
+          "declaration": "bool operator==(const WeatherLightning& other) const;",
+          "parameters": [
+            {
+              "name": "other",
+              "type": "const WeatherLightning &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入另一份闪电配置，与当前值逐项比较。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "所有比较项相同返回 true，任一不同返回 false，不改动闪电配置。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值运算，输入在读取期间无并发写入即可跨线程使用。",
+      "lifetime": "仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "usage": "所有比较项相同返回 true，任一不同返回 false，不改动闪电配置。\n只比较闪电参数，不含事件序号或当前闪光衰减。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeWeatherApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(const WeatherLightning& weatherLightning, const WeatherLightning& other) {\n    return weatherLightning == other;\n}"
+    }
+  }
+}

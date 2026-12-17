@@ -1,0 +1,29 @@
+{
+  "id": "fw-911e2d632ac806b0",
+  "name": "Schema<KinematicMotionState>::Name",
+  "description": "内建运动段模式的完整类型名称。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "GameSproutFramework::Schema<KinematicMotionState>::Name",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 39,
+          "condition": "",
+          "declaration": "static constexpr std::string_view Name = \"GameSproutFramework::KinematicMotionState\";",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期确定。",
+      "lifetime": "类型和静态元数据不持有运行时对象。",
+      "usage": "用于生成字段 ID 和模式指纹。双方必须使用一致的名称。",
+      "example": "constexpr auto model = Schema<KinematicMotionState>::Name;"
+    }
+  }
+}

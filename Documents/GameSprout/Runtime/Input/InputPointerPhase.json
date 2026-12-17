@@ -1,0 +1,54 @@
+{
+  "id": "runtime-1451bd9d897e0f39fbbf",
+  "name": "InputPointerPhase",
+  "description": "捕获和释放 UI 指针所需的事件阶段。",
+  "order": 60,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::InputPointerPhase",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 30,
+          "condition": "",
+          "declaration": "enum class InputPointerPhase : std::uint8_t {\n    Down,\n    Move,\n    Up,\n    Cancel\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Down",
+          "type": "",
+          "value": "0",
+          "description": "按下后可尝试捕获。"
+        },
+        {
+          "name": "Move",
+          "type": "",
+          "value": "1",
+          "description": "指针移动，拖拽可使用 Delta。"
+        },
+        {
+          "name": "Up",
+          "type": "",
+          "value": "2",
+          "description": "正常抬起，结束捕获。"
+        },
+        {
+          "name": "Cancel",
+          "type": "",
+          "value": "3",
+          "description": "被中断，释放捕获且不要当作点击提交。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Move 枚举值的精确相等。指针移动，拖拽可使用 Delta。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsMove(InputPointerPhase value) {\n    return value == InputPointerPhase::Move;\n}"
+    }
+  }
+}

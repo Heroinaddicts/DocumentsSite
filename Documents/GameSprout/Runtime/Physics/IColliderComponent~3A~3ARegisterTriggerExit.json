@@ -1,0 +1,52 @@
+{
+  "id": "runtime-296d22aea0bdb2987c07",
+  "name": "IColliderComponent::RegisterTriggerExit",
+  "description": "当触发重叠消失或改为实体接触时接收原触发类型的退出通知，便于移除区域成员。",
+  "order": 64,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IColliderComponent::RegisterTriggerExit",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 124,
+          "condition": "",
+          "declaration": "virtual std::uint64_t RegisterTriggerExit(const fTriggerCallback&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const fTriggerCallback &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入非空回调。回调执行期间借用 TriggerEvent。按 Self、Other 的场景、对象和组件实例 ID 移除原重叠对，对方组件可能已经销毁。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "description": "成功返回本碰撞器内不复用的非零令牌，供 UnregisterTriggerExit 使用。不会立即调用监听器。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "空回调或令牌空间耗尽",
+          "effect": "返回 0。接收侧禁用、移除或场景停止模拟时不能依赖退出通知清理所有记录，结束会话时还需主动清空。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程注册。各场景物理步完成后在该线程派发，派发中新增的回调不加入当前这次通知。",
+      "lifetime": "碰撞器保存回调副本，注销或碰撞器释放时解除，脚本调用中注册的监听还随所属脚本释放。事件引用仅本次回调内有效，延后使用需复制数据。",
+      "usage": "成功返回本碰撞器内不复用的非零令牌，供 UnregisterTriggerExit 使用。不会立即调用监听器。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseRegisterTriggerExit(\n        IColliderComponent& shape,\n        const IColliderComponent::fTriggerCallback& fTriggerCallback) {\n    return shape.RegisterTriggerExit(fTriggerCallback);\n}"
+    }
+  }
+}

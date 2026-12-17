@@ -1,0 +1,35 @@
+{
+  "id": "runtime-56b51ca59e3e30685d77",
+  "name": "IRigidbodyComponent::GetAngularVelocity",
+  "description": "读取组件记录的世界角速度向量，判断自转方向和速率。",
+  "order": 41,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRigidbodyComponent::GetAngularVelocity",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 90,
+          "condition": "",
+          "declaration": "virtual Vector3 GetAngularVelocity() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector3",
+              "description": "按值返回最近一次写入或由后端发布的角速度，单位 rad/s。初始为零，与欧拉角位置无关。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程读取存活组件，不与场景修改或释放并发。",
+      "lifetime": "按值返回，副本独立于组件。需要最新状态时重新读取。",
+      "usage": "按值返回最近一次写入或由后端发布的角速度，单位 rad/s。初始为零，与欧拉角位置无关。\n不会触发物理同步。待执行传送或尚未发布的模拟变化可能尚未反映在返回值中。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadAngularVelocity(const IRigidbodyComponent& body) {\n    return body.GetAngularVelocity();\n}"
+    }
+  }
+}

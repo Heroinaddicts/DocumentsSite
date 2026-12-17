@@ -1,0 +1,35 @@
+{
+  "id": "fw-6024b6cb92e84a50",
+  "name": "CorrectionOffset::Reset",
+  "description": "丢弃未衰减完的偏移和保存的组件身份。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::CorrectionOffset::Reset",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 158,
+          "condition": "",
+          "declaration": "void Reset() noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "后续 Advance 在没有新记录时返回零向量。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程处理输入和固定步。",
+      "lifetime": "每个角色分别保存移动器和表现偏移。解绑或换控时清除历史，不保存玩家视图。",
+      "usage": "模型换绑、角色换控、刚体重建或主动传送时重置。",
+      "example": "offset.Reset();"
+    }
+  }
+}

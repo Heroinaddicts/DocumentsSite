@@ -1,0 +1,48 @@
+{
+  "id": "runtime-5836f891c695032aeb81",
+  "name": "ScriptTarget",
+  "description": "脚本类型或游戏模块的注册目标。可公开声明或继承静态常量 GameSproutScriptTarget 供自动绑定，也可在注册表中指定。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::ScriptTarget",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 109,
+          "condition": "",
+          "declaration": "enum class ScriptTarget : std::uint8_t {\n    Any,\n    Server,\n    Client\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Any",
+          "type": "",
+          "value": "0",
+          "description": "未指定目标时使用的默认值，允许在所有有效执行域构造。"
+        },
+        {
+          "name": "Server",
+          "type": "",
+          "value": "1",
+          "description": "允许在服务端和单机域构造，客户端域不调用该类型的工厂。"
+        },
+        {
+          "name": "Client",
+          "type": "",
+          "value": "2",
+          "description": "允许在客户端和单机域构造，服务端域不调用该类型的工厂。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Server 枚举值的精确相等。允许在服务端和单机域构造，客户端域不调用该类型的工厂。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsServer(ScriptTarget value) {\n    return value == ScriptTarget::Server;\n}"
+    }
+  }
+}

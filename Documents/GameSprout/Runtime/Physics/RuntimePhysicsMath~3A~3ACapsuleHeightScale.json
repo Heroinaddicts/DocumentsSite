@@ -1,0 +1,58 @@
+{
+  "id": "runtime-4ba75abf379c1cbdc6d5",
+  "name": "RuntimePhysicsMath::CapsuleHeightScale",
+  "description": "沿胶囊选定的主轴缩放包括两个半球在内的总高。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::RuntimePhysicsMath::CapsuleHeightScale",
+      "header": "RuntimeColliderMath.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeColliderMath.h",
+      "signatures": [
+        {
+          "line": 25,
+          "condition": "",
+          "declaration": "inline float CapsuleHeightScale(Vector3 scale,PhysicsAxis axis);",
+          "parameters": [
+            {
+              "name": "scale",
+              "type": "Vector3",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入形状局部坐标系的三轴缩放倍率，无量纲，可含镜像负号。",
+              "constraints": []
+            },
+            {
+              "name": "axis",
+              "type": "PhysicsAxis",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入局部纵轴 X、Y 或 Z，应与 CapsuleColliderShape.Axis 一致。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "float",
+              "description": "返回主轴缩放的绝对值。同步时另将缩放后的总高钳制到至少一个缩放后的直径。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值计算，可在任意线程使用，不访问 Runtime 或物理世界。",
+      "lifetime": "输入和结果均按值传递，不持有外部资源。",
+      "usage": "返回主轴缩放的绝对值。同步时另将缩放后的总高钳制到至少一个缩放后的直径。\n不校验零值或有限性。非 X、Y 的枚举值走 Z 分支，调用者应先验证轴是否合法。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeColliderMath.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseCapsuleHeightScale(Vector3 scale, PhysicsAxis axis) {\n    return RuntimePhysicsMath::CapsuleHeightScale(scale, axis);\n}"
+    }
+  }
+}

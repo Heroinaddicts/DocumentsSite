@@ -1,0 +1,47 @@
+{
+  "id": "runtime-b7643dccfe7bb500e107",
+  "name": "IMeshComponent::SetMesh",
+  "description": "更换网格引用并使旧网格局部包围盒失效。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IMeshComponent::SetMesh",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 407,
+          "condition": "",
+          "declaration": "virtual void SetMesh(const ResourceReference& mesh) = 0;",
+          "parameters": [
+            {
+              "name": "mesh",
+              "type": "const ResourceReference &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入目标网格的 Guid 与 LocalID，传空引用解除绑定。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。引用变化时复制身份、清空局部范围并通知组件变更，相同时直接返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由宿主线程修改活动期内的组件，不与渲染或场景销毁并发。",
+      "lifetime": "输入在调用时复制，结果随组件保存至下次修改或组件销毁。",
+      "usage": "无返回值。引用变化时复制身份、清空局部范围并通知组件变更，相同时直接返回。\n不在此处验证资源类型或读取产物，加载失败需在渲染阶段查诊断。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseSetMesh(IMeshComponent& subject, const ResourceReference& mesh) {\n    subject.SetMesh(mesh);\n}"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "runtime-af1589de4dfa70d6bd93",
+  "name": "RuntimeProjectSettings::operator==",
+  "description": "比较两个完整项目设置快照，识别仅抗锯齿或标签分配状态变化的情况。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::RuntimeProjectSettings::operator==",
+      "header": "RuntimeProjectSettings.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeProjectSettings.h",
+      "signatures": [
+        {
+          "line": 33,
+          "condition": "",
+          "declaration": "bool operator==(const RuntimeProjectSettings&) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const RuntimeProjectSettings &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，要与当前设置比较的另一份 RuntimeProjectSettings。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "层名数组、按顺序排列的标签、NextTagID、碰撞矩阵和 AntiAliasing 全部相等时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值计算，无宿主线程要求。共享输入在计算期间须保持不变。",
+      "lifetime": "仅读取传入值，不保存引用，结果由调用方持有。",
+      "usage": "层名数组、按顺序排列的标签、NextTagID、碰撞矩阵和 AntiAliasing 全部相等时为 true。\n不验证配置是否合法。标签顺序或高水位变化也会导致不等。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeProjectSettings.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(\n        const RuntimeProjectSettings& runtimeProjectSettings,\n        const RuntimeProjectSettings& runtimeProjectSettings1) {\n    return runtimeProjectSettings == runtimeProjectSettings1;\n}"
+    }
+  }
+}

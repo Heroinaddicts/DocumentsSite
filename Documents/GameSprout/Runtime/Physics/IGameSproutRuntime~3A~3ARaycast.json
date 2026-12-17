@@ -1,0 +1,123 @@
+{
+  "id": "runtime-9b3e29cb897f6901c5a2",
+  "name": "IGameSproutRuntime::Raycast",
+  "description": "在物理世界投射有限长度的射线，按查询过滤条件寻找碰撞器。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::Raycast",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 720,
+          "condition": "",
+          "declaration": "virtual bool Raycast(IScene*,const WorldRay&,double maxDistance,PhysicsRaycastHit&, const PhysicsQuerySettings&,std::string& error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "IScene *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "输入本 Runtime 中仍存活的目标场景。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const WorldRay &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入双精度世界起点和非零方向，分量须有限，方向内部归一化。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入双精度世界起点和非零方向，分量须有限，方向内部归一化。"
+                }
+              ]
+            },
+            {
+              "name": "maxDistance",
+              "type": "double",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "m",
+              "description": "输入最大距离，单位米，须有限且大于 0，终点不能溢出。",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "最大距离必须为正且有限。"
+                }
+              ]
+            },
+            {
+              "name": "",
+              "type": "PhysicsRaycastHit &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出命中碰撞器身份、世界位置、法线与距离，调用开始时清空。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const PhysicsQuerySettings &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入层掩码、触发器开关和忽略的对象实例 ID，默认排除 Ignore Raycast 层和触发器。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出错误说明，正常未命中时为空。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "同步待处理几何但不推进时间，找到可解析的命中才返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "射线范围内没有匹配的碰撞器",
+          "effect": "返回 false，命中结果清空，error 为空。"
+        },
+        {
+          "when": "场景、射线或最大距离无效，或物理同步失败",
+          "effect": "返回 false，读取 error 后检查对应输入与物理状态。"
+        }
+      ],
+      "threading": "宿主线程调用，可用于游戏回调，不可在构建或关闭期间查询。",
+      "lifetime": "结果按值写入，命中身份仅用于当前 Runtime，后续使用前应确认对象仍存活。",
+      "usage": "向下查询 30 米。返回 false 时，错误串为空表示正常未命中。要选中可见网格可改用渲染器的 Raycast。\nfalse 且错误为空表示没有可用命中，错误非空则检查场景、射线、距离或物理同步。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool FindFloor(IGameSproutRuntime& runtime, IScene& scene, WorldPoint start,\n               PhysicsRaycastHit& hit, std::string& error) {\n    WorldRay ray{start, {0.0, -1.0, 0.0}};\n    PhysicsQuerySettings filter{};\n    filter.CollisionMask = DefaultRaycastLayers;\n    return runtime.Raycast(&scene, ray, 30.0, hit, filter, error);\n}"
+    }
+  }
+}

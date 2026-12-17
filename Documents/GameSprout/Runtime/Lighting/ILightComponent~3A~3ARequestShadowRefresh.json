@@ -1,0 +1,40 @@
+{
+  "id": "runtime-bb86d3d4d7aacf5db74a",
+  "name": "ILightComponent::RequestShadowRefresh",
+  "description": "使各视口下次提交该光源阴影时重建全部级联或聚光阴影块。",
+  "order": 53,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ILightComponent::RequestShadowRefresh",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 301,
+          "condition": "",
+          "declaration": "virtual void RequestShadowRefresh() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。递增刷新版本，已入场景时使画面失效，不改动光源设置。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "不立即执行 GPU 绘制，灯没有参与阴影渲染",
+          "effect": "无法据此得到新阴影。"
+        }
+      ],
+      "threading": "由宿主线程修改活动期内的组件，不与渲染或场景销毁并发。",
+      "lifetime": "请求记录在灯光组件上，同一视口处理前的多次请求合并。",
+      "usage": "无返回值。递增刷新版本，已入场景时使画面失效，不改动光源设置。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseRequestShadowRefresh(ILightComponent& light) {\n    light.RequestShadowRefresh();\n}"
+    }
+  }
+}

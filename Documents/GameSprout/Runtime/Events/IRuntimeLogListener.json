@@ -1,0 +1,29 @@
+{
+  "id": "runtime-59235d7e80f859f09e58",
+  "name": "IRuntimeLogListener",
+  "description": "在 Runtime 所属线程接收借用日志记录的接口。",
+  "order": 37,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::IRuntimeLogListener",
+      "header": "RuntimeLogApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLogApi.h",
+      "signatures": [
+        {
+          "line": 45,
+          "condition": "",
+          "declaration": "class IRuntimeLogListener {\npublic:\n    virtual ~IRuntimeLogListener() = default;\n    virtual void OnRuntimeLog(const RuntimeLogRecord& record) = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "实现由调用方持有。先注销或解绑，在最后一次使用结束之后再释放实现对象和所属代码。",
+      "usage": "将监听者交给 RegisterLogListener，释放前先注销。回调内只保存需要的值，不再次写日志。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLogApi.h\"\n\nusing namespace GameSproutRuntime;\n\nstruct ErrorCount : IRuntimeLogListener {\n    unsigned errors = 0;\n    void OnRuntimeLog(const RuntimeLogRecord& record) override {\n        if (record.Level == RuntimeLogLevel::Error) ++errors;\n    }\n};"
+    }
+  }
+}

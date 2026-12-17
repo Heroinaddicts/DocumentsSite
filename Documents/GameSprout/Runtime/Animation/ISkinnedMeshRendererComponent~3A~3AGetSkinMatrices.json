@@ -1,0 +1,74 @@
+{
+  "id": "runtime-1afd5856cf1cabeaa0df",
+  "name": "ISkinnedMeshRendererComponent::GetSkinMatrices",
+  "description": "按网格骨骼顺序求模型当前姿态的网格局部蒙皮矩阵，优先使用临时覆盖。",
+  "order": 54,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ISkinnedMeshRendererComponent::GetSkinMatrices",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 80,
+          "condition": "",
+          "declaration": "virtual bool GetSkinMatrices(const std::vector<SkinBinding>& bones, std::vector<Mat4>& matrices, std::string& error) const = 0;",
+          "parameters": [
+            {
+              "name": "bones",
+              "type": "const std::vector<SkinBinding> &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入网格骨骼表，每项含完整节点路径和逆绑定矩阵，保持网格原顺序。",
+              "constraints": []
+            },
+            {
+              "name": "matrices",
+              "type": "std::vector<Mat4> &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出 Mat4 数组，进入时清空。每项按网格世界逆矩阵、骨骼世界矩阵、逆绑定矩阵的顺序合成。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出失败原因，调用时先清空。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true 并写入与骨骼数等长的矩阵。若存在同长度自定义覆盖则直接复制。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "对象离场、覆盖数量不符、Animator 或骨骼缺失、变换奇异或矩阵不能有限窄化",
+          "effect": "返回 false，输出清空。"
+        }
+      ],
+      "threading": "仅在所属 Runtime 宿主线程使用。禁止递归推进 Update 或从资源提供者回调重入。",
+      "lifetime": "骨骼表仅在调用时借用，输出数组归调用者，姿势变化后需重新查询。",
+      "usage": "成功返回 true 并写入与骨骼数等长的矩阵。若存在同长度自定义覆盖则直接复制。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n#include <string>\n#include <vector>\n\nusing namespace GameSproutRuntime;\n\nbool ReadSkinMatrices(\n        const ISkinnedMeshRendererComponent& skinnedMeshRenderer,\n        const std::vector<SkinBinding>& bones,\n        std::vector<Mat4>& matrices,\n        std::string& error) {\n    return skinnedMeshRenderer.GetSkinMatrices(bones, matrices, error);\n}"
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "fw-b4e75bfcfc62959e",
+  "name": "NetworkIdentity",
+  "description": "读取角色、复制身份、控制者和属性归属的瞬时快照。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutFramework::NetworkIdentity",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 32,
+          "condition": "",
+          "declaration": "struct NetworkIdentity {\n    NetworkRole Role = NetworkRole::Invalid;\n    std::uint64_t World = 0;\n    std::uint64_t NetworkID = 0;\n    std::uint64_t Generation = 0;\n    PlayerHandle Controller{};\n    std::uint64_t ControlGeneration = 0;\n    std::uint64_t Owner = 0;\n    bool IsNetworked() const noexcept;\n    bool IsAuthority() const noexcept;\n    bool IsLocallyControlled() const noexcept;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Role",
+          "type": "NetworkRole",
+          "value": "NetworkRole::Invalid",
+          "description": "当前查询到的路由身份。"
+        },
+        {
+          "name": "World",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "运行世界标识，本地对象可能为 0。"
+        },
+        {
+          "name": "NetworkID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "复制槽位。未进入复制树的受控体可为 0。"
+        },
+        {
+          "name": "Generation",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "副本代次，防止旧操作命中新实例。"
+        },
+        {
+          "name": "Controller",
+          "type": "PlayerHandle",
+          "value": "{}",
+          "description": "当前控制者，无控制关系时为空。"
+        },
+        {
+          "name": "ControlGeneration",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "该玩家控制授权的代次，撤销再授予会更新。"
+        },
+        {
+          "name": "Owner",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "属性主人席位。未设置、未知或不向当前客户端公开时为 0。"
+        }
+      ],
+      "errors": [],
+      "threading": "在当前脚本获派的 Runtime 回调内调用。",
+      "lifetime": "按值保存，不持有 Runtime 对象。换世界、离席或换控后重新查询。",
+      "usage": "副本按 World、NetworkID、Generation 匹配。未复制的表现根通过 Controller 与 ControlGeneration 绑定。Owner 只决定私有属性接收方。",
+      "example": "const auto id = Players().Identity(Self());\nif (id.IsAuthority() && id.Controller) {\n    const auto input = Players().ConsumeInput(id.Controller, Self());\n}"
+    }
+  }
+}

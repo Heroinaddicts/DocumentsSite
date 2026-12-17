@@ -1,0 +1,138 @@
+{
+  "id": "runtime-9c72b60bc2c1a2fb4e84",
+  "name": "Mat4d::operator()",
+  "description": "按行号、列号取得 Mat4d 中可直接读写的元素。\n读取只读 Mat4d 的一个元素，调用参数按行、列排列。",
+  "order": 96,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::Mat4d::operator()",
+      "header": "Math/WorldMath.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/WorldMath.h",
+      "signatures": [
+        {
+          "line": 72,
+          "condition": "",
+          "declaration": "constexpr double& operator()(std::size_t row, std::size_t column);",
+          "parameters": [
+            {
+              "name": "row",
+              "type": "std::size_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "row 输入从零开始的行号，有效范围为 [0,4)。",
+              "constraints": [
+                {
+                  "operator": "gte",
+                  "value": "0",
+                  "description": "下标从零开始。"
+                },
+                {
+                  "operator": "lt",
+                  "value": "4",
+                  "description": "下标须小于矩阵维数。"
+                }
+              ]
+            },
+            {
+              "name": "column",
+              "type": "std::size_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "column 输入从零开始的列号，有效范围为 [0,4)，同一列的元素连续存储。",
+              "constraints": [
+                {
+                  "operator": "gte",
+                  "value": "0",
+                  "description": "下标从零开始。"
+                },
+                {
+                  "operator": "lt",
+                  "value": "4",
+                  "description": "下标须小于矩阵维数。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "double&",
+              "description": "返回 Data[column * 4 + row] 的 double 引用，写入引用会立即改变原矩阵。"
+            }
+          ]
+        },
+        {
+          "line": 73,
+          "condition": "",
+          "declaration": "constexpr double operator()(std::size_t row, std::size_t column) const;",
+          "parameters": [
+            {
+              "name": "row",
+              "type": "std::size_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "row 输入从零开始的行号，有效范围为 [0,4)。",
+              "constraints": [
+                {
+                  "operator": "gte",
+                  "value": "0",
+                  "description": "下标从零开始。"
+                },
+                {
+                  "operator": "lt",
+                  "value": "4",
+                  "description": "下标须小于矩阵维数。"
+                }
+              ]
+            },
+            {
+              "name": "column",
+              "type": "std::size_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "column 输入从零开始的列号，有效范围为 [0,4)，同一列的元素连续存储。",
+              "constraints": [
+                {
+                  "operator": "gte",
+                  "value": "0",
+                  "description": "下标从零开始。"
+                },
+                {
+                  "operator": "lt",
+                  "value": "4",
+                  "description": "下标须小于矩阵维数。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "double",
+              "description": "按值返回 Data[column * 4 + row] 中的 double，后续修改矩阵不改变此副本。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "重载 1　任意线程可访问稳定矩阵，对同一元素的并发读写或写写需外部同步。\n重载 2　可在任意线程并发只读调用，计算期间须避免并发改写参与运算的对象。",
+      "lifetime": "重载 1　引用指向原矩阵的内嵌数组，矩阵销毁或对象存储失效后不可再用。\n重载 2　结果按值返回，可独立于参与计算的对象使用。",
+      "usage": "下标按行、列传入，从 0 开始。写入重载只对非常量矩阵可用。\n不做边界检查。任一索引超过 3 时可能访问错误元素，越过底层数组则行为未定义。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/WorldMath.h\"\n\nusing namespace GameSproutRuntime;\n\ndouble FirstEntry(const Mat3& basis, Mat4& transform) {\n    transform(0, 0) = basis(0, 0);\n    Mat4d wide(transform);\n    return wide(0, 0);\n}"
+    }
+  }
+}

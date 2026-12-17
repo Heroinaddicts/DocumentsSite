@@ -1,0 +1,47 @@
+{
+  "id": "runtime-b001d0b426827fc01bcf",
+  "name": "Vector3d::Cross",
+  "description": "按当前向量在左的顺序求双精度三维叉积，常用于构造正交轴。",
+  "order": 79,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::Vector3d::Cross",
+      "header": "Math/WorldMath.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/WorldMath.h",
+      "signatures": [
+        {
+          "line": 24,
+          "condition": "",
+          "declaration": "constexpr Vector3d Cross(Vector3d v) const;",
+          "parameters": [
+            {
+              "name": "v",
+              "type": "Vector3d",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "v 输入同一坐标基下的右侧向量，交换左右顺序会反转结果方向。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector3d",
+              "description": "返回按 (Y·z-Z·y, Z·x-X·z, X·y-Y·x) 计算的 Vector3d，小写分量来自右侧。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可在任意线程并发只读调用，计算期间须避免并发改写参与运算的对象。",
+      "lifetime": "结果按值返回，可独立于参与计算的对象使用。",
+      "usage": "返回按 (Y·z-Z·y, Z·x-X·z, X·y-Y·x) 计算的 Vector3d，小写分量来自右侧。\n不归一化或按世界手性额外变号。平行向量会使叉积退化，需要单位轴时检查 TryNormalize。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/WorldMath.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseCross(const Vector3d& vector3d, Vector3d v) {\n    return vector3d.Cross(v);\n}"
+    }
+  }
+}

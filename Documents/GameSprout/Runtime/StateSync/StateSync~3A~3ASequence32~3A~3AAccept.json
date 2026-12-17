@@ -1,0 +1,52 @@
+{
+  "id": "runtime-9c1de1f2c0d4d3d2a898",
+  "name": "StateSync::Sequence32::Accept",
+  "description": "判断输入序号是否比上次接受的序号更新。调用前须先校验发送方和消息内容，成功时立即记录新序号。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::StateSync::Sequence32::Accept",
+      "header": "RuntimeStateSync.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeStateSync.h",
+      "signatures": [
+        {
+          "line": 19,
+          "condition": "",
+          "declaration": "bool Accept(std::uint32_t sequence) noexcept;",
+          "parameters": [
+            {
+              "name": "sequence",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "按值输入本条消息的 32 位无符号序号，允许从 0xFFFFFFFF 回绕到 0。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "首次调用记录任意起始序号并返回 true。此后用当前序号减去上次接受的序号，按 2 的 32 次方取模。差值在闭区间 [1, 0x7FFFFFFF] 内时返回 true 并更新记录，允许跳号。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "重复、较旧或恰好相差半圈（0x80000000）的序号",
+          "effect": "返回 false，保留上次记录。丢弃该条消息后可继续处理下一条。"
+        }
+      ],
+      "threading": "在输入流所属线程串行调用，同一实例不能并发读写。",
+      "lifetime": "实例只保存最近接受的序号和有效标记，记录在下一次接受、Clear 或销毁实例时失效。",
+      "usage": "为每条独立的序号流保存一个比较器。示例验证 32 位自然回绕以及拒绝重复号。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeStateSync.h\"\n\nusing namespace GameSproutRuntime;\n\nbool CheckWrap() {\n    StateSync::Sequence32 order;\n    if (!order.Accept(0xffffffffu) || !order.Accept(0u)) return false;\n    bool duplicate = !order.Accept(0u);\n    order.Clear();\n    return duplicate;\n}"
+    }
+  }
+}

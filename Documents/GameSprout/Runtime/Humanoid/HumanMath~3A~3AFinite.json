@@ -1,0 +1,52 @@
+{
+  "id": "runtime-872fa4a1b11b7269dabd",
+  "name": "HumanMath::Finite",
+  "description": "在传给人形姿态或 IK 求解前检查向量是否含非法浮点数。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::HumanMath::Finite",
+      "header": "HumanoidValidation.h",
+      "source": "GameSprout/GameSproutRuntime/Api/HumanoidValidation.h",
+      "signatures": [
+        {
+          "line": 25,
+          "condition": "",
+          "declaration": "inline bool Finite(Vector3 v);",
+          "parameters": [
+            {
+              "name": "v",
+              "type": "Vector3",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入待检查的三维向量，分量单位由使用方定义。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "仅 X、Y、Z 全部为有限值时返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "任一分量为 NaN 或无穷",
+          "effect": "返回 false。零向量仍然通过，作为方向还需验证长度。"
+        }
+      ],
+      "threading": "纯值计算，可并行调用，不依赖场景或 Runtime。",
+      "lifetime": "参数按值传入，结果按值返回，无共享存储。",
+      "usage": "仅 X、Y、Z 全部为有限值时返回 true。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"HumanoidValidation.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseFinite(Vector3 v) {\n    return HumanMath::Finite(v);\n}"
+    }
+  }
+}

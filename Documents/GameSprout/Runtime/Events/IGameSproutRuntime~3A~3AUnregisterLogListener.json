@@ -1,0 +1,47 @@
+{
+  "id": "runtime-18d79562fa2f56ed1d5e",
+  "name": "IGameSproutRuntime::UnregisterLogListener",
+  "description": "停止将后续日志交给指定接收者。",
+  "order": 29,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::UnregisterLogListener",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 812,
+          "condition": "",
+          "declaration": "virtual void UnregisterLogListener(IRuntimeLogListener*);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "IRuntimeLogListener *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "输入原先登记的日志监听者指针。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值，删除匹配登记，不干扰其他接收者。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "必须在 Runtime 创建线程调用，允许日志回调中自行注销。",
+      "lifetime": "不转移所有权，已在执行的回调退出前应保持对象有效。",
+      "usage": "无返回值，删除匹配登记，不干扰其他接收者。\n错误线程的请求被忽略，未知指针无操作。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseUnregisterLogListener(IGameSproutRuntime& runtime, IRuntimeLogListener* runtimeLogListener) {\n    runtime.UnregisterLogListener(runtimeLogListener);\n}"
+    }
+  }
+}

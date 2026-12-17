@@ -1,0 +1,35 @@
+{
+  "id": "fw-7f3e3cd33de3be82",
+  "name": "ClientScript::OwnerState",
+  "description": "取得授权给当前接收方的私有字段快照。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ClientScript::OwnerState",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 636,
+          "condition": "",
+          "declaration": "[[nodiscard]] auto OwnerState() const noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "auto",
+              "description": "返回 std::optional<typename Schema<T>::OwnerReader> 的值副本，未授权或副本已清除时为空。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由 Runtime 在所属线程同步派发。不要从工作线程或另一个脚本的回调访问当前草稿。",
+      "lifetime": "由 Runtime 创建并释放脚本实例。视图和 Runtime 指针只在当前回调内借用。",
+      "usage": "每次读取都检查可选值。控制目标不自动授予 Owner，失权后停止使用旧副本。单机读取的是公开投影，不生成远端 Owner 快照。",
+      "example": "if (auto mine = OwnerState()) { auto gold = mine->Gold; }"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "runtime-88a4f1dfa29131842c36",
+  "name": "IEnvironmentRuntime::EmitEnvironmentEvent",
+  "description": "发出场景环境事件，内置 GameSprout.Lightning 会立即创建可叠加闪电并排队通知。",
+  "order": 46,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IEnvironmentRuntime::EmitEnvironmentEvent",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 161,
+          "condition": "",
+          "declaration": "virtual bool EmitEnvironmentEvent(IScene&,const EnvironmentEvent&)=0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "IScene &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入本 Runtime 中仍挂接的场景根，调用期间须有效。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入本 Runtime 中仍挂接的场景根，调用期间须有效。"
+                }
+              ]
+            },
+            {
+              "name": "",
+              "type": "const EnvironmentEvent &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入事件，类型非空且不含 NUL，载荷中目标和参数组合唯一。已注册事件只接受空目标与类型匹配的已声明字段，Sequence 由 Runtime 分配。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "接收成功返回 true。普通事件分配序号并在有订阅时排队。闪电省略字段取场景默认配置，可独立于天气开关触发。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "关闭中、无效场景、载荷字段非法、闪电越界或序号耗尽",
+          "effect": "返回 false。未注册的普通事件仅检查通用载荷约束。"
+        }
+      ],
+      "threading": "由 Runtime 所属宿主线程调用，和场景时钟、注册表及事件派发串行。",
+      "lifetime": "入队时复制事件数据并记录场景 ID，派发前场景销毁会跳过通知。",
+      "usage": "接收成功返回 true。普通事件分配序号并在有订阅时排队。闪电省略字段取场景默认配置，可独立于天气开关触发。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseEmitEnvironmentEvent(\n        IEnvironmentRuntime& environment,\n        IScene& scene,\n        const EnvironmentEvent& environmentEvent) {\n    return environment.EmitEnvironmentEvent(scene, environmentEvent);\n}"
+    }
+  }
+}

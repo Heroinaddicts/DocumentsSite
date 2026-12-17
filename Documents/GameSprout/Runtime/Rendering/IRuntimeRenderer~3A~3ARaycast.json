@@ -1,0 +1,91 @@
+{
+  "id": "runtime-ba0b0a50676969e94016",
+  "name": "IRuntimeRenderer::Raycast",
+  "description": "执行双面最近三角形拾取，使用呈现变换、当前蒙皮和已加载的植被数据。",
+  "order": 54,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRuntimeRenderer::Raycast",
+      "header": "RuntimeRenderApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeRenderApi.h",
+      "signatures": [
+        {
+          "line": 224,
+          "condition": "",
+          "declaration": "virtual bool Raycast(IScene* scene, const WorldRay& worldRay, SceneRaycastHit& hit, std::uint32_t cullingMask = ~0u) = 0;",
+          "parameters": [
+            {
+              "name": "scene",
+              "type": "IScene *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "输入本 Runtime 中仍有效的场景根指针，不可为空。",
+              "constraints": []
+            },
+            {
+              "name": "worldRay",
+              "type": "const WorldRay &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入世界射线，起点为有限世界坐标，方向须有限且非零，内部会归一化。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入世界射线，起点为有限世界坐标，方向须有限且非零，内部会归一化。"
+                }
+              ]
+            },
+            {
+              "name": "hit",
+              "type": "SceneRaycastHit &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出命中对象、世界距离和位置、几何法线、三角与段索引，植被另含部件与稳定实例 ID。",
+              "constraints": []
+            },
+            {
+              "name": "cullingMask",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "~0u",
+              "nullable": null,
+              "unit": "",
+              "description": "输入对象层掩码，默认全部层，零表示无可命中层。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "命中返回 true，距离为世界单位。跳过非活动、不可见、仅投影、缺资源或奇异变换的普通网格，不推进动画。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未命中或输入非法",
+          "effect": "返回 false 并清空命中结果。非法射线、无效场景或重入查 GetLastError。"
+        }
+      ],
+      "threading": "宿主线程调用，禁止在 Runtime 或 provider 回调、构造期、Render 或其他渲染查询内重入。",
+      "lifetime": "返回值中只保存标识与几何数据，调用方持有。对象可能随后销毁，使用 ID 前重新查询。",
+      "usage": "在有资源服务的视口内使用世界空间射线。未命中时读取渲染器的 GetLastError 区分无结果和查询错误。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeRenderApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool PickMesh(IRuntimeRenderer& renderer, IScene& scene,\n              const WorldRay& ray, SceneRaycastHit& hit) {\n    return renderer.Raycast(&scene, ray, hit);\n}"
+    }
+  }
+}

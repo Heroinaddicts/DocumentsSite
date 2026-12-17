@@ -1,0 +1,35 @@
+{
+  "id": "runtime-85f538ac5f815bda1c00",
+  "name": "IScriptActivation::IsScriptActivationPending",
+  "description": "检查当前脚本实例是否因激活条件未满足而停在 OnCreate 之前。",
+  "order": 56,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IScriptActivation::IsScriptActivationPending",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 163,
+          "condition": "",
+          "declaration": "virtual bool IsScriptActivationPending() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "组件仍有可借用实例且该实例正在等待显式恢复时返回 true。只读等待标记，不重新检查数据是否就绪。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程、回调和遍历之外查询。",
+      "lifetime": "结果只代表当前实例。恢复请求入队、脚本停用或实例替换后应重新查询。",
+      "usage": "仅在所属世界的安全点对已经装配完毕、激活条件已满足的实例请求放行。\n返回 false 也可能是尚未创建、已停用、失败或已接受恢复请求，不能据此判定 OnInitialized 已完成。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool Activate(IScriptComponent& component, std::string& error) {\n    auto* gate = dynamic_cast<IScriptActivation*>(&component);\n    if (!gate) { error = \"Activation unavailable\"; return false; }\n    return !gate->IsScriptActivationPending() || gate->ResumeScriptActivation(error);\n}"
+    }
+  }
+}

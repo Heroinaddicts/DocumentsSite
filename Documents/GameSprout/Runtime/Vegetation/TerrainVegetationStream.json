@@ -1,0 +1,29 @@
+{
+  "id": "runtime-fe70380b84e3844d69ff",
+  "name": "TerrainVegetationStream",
+  "description": "每个视口独立持有的植被块缓存，避免不同相机相互驱逐绘制和拾取数据。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::TerrainVegetationStream",
+      "header": "RuntimeVegetationStream.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeVegetationStream.h",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "class TerrainVegetationStream {\npublic:\n    bool Empty() const;\n    template<class Lookup> bool HostsChanged(Lookup&& lookup) const;\n    bool NeedsRefresh(const IRuntimeResourceProvider& resources,WorldPoint eye) const;\n    void Begin();\n    static WorldBounds TransformBounds(const TerrainVegetationData& binding,const Mat4d& world);\n    const TerrainVegetationData* Resolve(std::uint64_t id,const TerrainVegetationData& binding, const Mat4d& world,WorldPoint eye,IRuntimeResourceProvider& resources,std::string& error);\n    void End();\n    const TerrainVegetationData* Find(std::uint64_t id,const TerrainVegetationData& binding) const;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由持有实例的线程使用，不能同时读写同一实例。",
+      "lifetime": "状态由持有者管理，跨帧保留同一实例以复用数据，释放时不再使用内部借用地址。",
+      "usage": "在已有提取结果中定位宿主的植被组，可供拾取等读取路径使用。\n内生组借用组件数据，组件变化后失效。外置组借用视口缓存，只保证到下一次提取前有效。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeVegetationStream.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nauto UseFind(\n        const TerrainVegetationStream& stream,\n        std::uint64_t id,\n        const TerrainVegetationData& binding) {\n    return stream.Find(id, binding);\n}"
+    }
+  }
+}

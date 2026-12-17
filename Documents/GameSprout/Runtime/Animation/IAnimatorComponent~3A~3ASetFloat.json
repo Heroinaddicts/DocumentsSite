@@ -1,0 +1,69 @@
+{
+  "id": "runtime-c3d4d17b220ec952eb1b",
+  "name": "IAnimatorComponent::SetFloat",
+  "description": "调整浮点过渡条件或一维混合参数，时长变化时尽量维持当前和目标状态的归一化相位。",
+  "order": 27,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::SetFloat",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 42,
+          "condition": "",
+          "declaration": "virtual bool SetFloat(const std::string&, float) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const std::string &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入声明为 Float 的精确参数名。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入有限浮点值，单位由控制器阈值约定。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入有限浮点值，单位由控制器阈值约定。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "写入并重新计算混合时长成功时返回 true。参数不会保存到控制器资源。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "非有限、初始化失败、名称或类型错误",
+          "effect": "返回 false。改值后若时长解析失败会恢复原参数。"
+        }
+      ],
+      "threading": "宿主线程调用。可能惰性加载骨架和控制器，资源回调中不可重入。",
+      "lifetime": "按精确参数名和声明类型查找，值只在当前控制器实例有效。重新初始化后按默认值重建。",
+      "usage": "示例要求控制器含 Speed 浮点参数、基础层含 Run 状态。任一步失败可读取 GetLastError。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool StartRun(IAnimatorComponent& animator) {\n    if (!animator.SetFloat(\"Speed\", 2.0f)) return false;\n    return animator.Play(\"Run\", 0.0f, 0);\n}"
+    }
+  }
+}

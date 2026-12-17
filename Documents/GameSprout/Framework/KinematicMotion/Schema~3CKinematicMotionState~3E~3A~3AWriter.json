@@ -1,0 +1,29 @@
+{
+  "id": "fw-ccdb3ba97aa3bfe4",
+  "name": "Schema<KinematicMotionState>::Writer",
+  "description": "运动段专用的整段写入代理。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutFramework::Schema<KinematicMotionState>::Writer",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 55,
+          "condition": "",
+          "declaration": "class Writer {\npublic:\n    explicit Writer(Detail::Draft<T>& draft);\n    [[nodiscard]] T Read() const noexcept;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由 Runtime 在所属线程执行，运动学刚体在 FixedUpdate 中推进。",
+      "lifetime": "绑定规则属性草稿，不得把代理保存到回调外。",
+      "usage": "通过 ServerScript<KinematicMotionState>::State 取得。脚本可调用 Read 读取当前值，写入由 KinematicMotion 的权威 FixedUpdate 整段完成。",
+      "example": "const auto segment = State.Read();\nif (segment.Moving()) { auto goal = segment.Target(); }"
+    }
+  }
+}

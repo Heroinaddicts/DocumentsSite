@@ -1,0 +1,63 @@
+{
+  "id": "runtime-4de4d49b10f81f4e3bd7",
+  "name": "IGameSproutRuntime::GetUIRectLocalBounds",
+  "description": "取得屏幕 UI 矩形相对自身枢轴的局部范围。",
+  "order": 39,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::GetUIRectLocalBounds",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 840,
+          "condition": "",
+          "declaration": "virtual bool GetUIRectLocalBounds(std::uint64_t,Rect&) const;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入绑定游戏视口中、属于屏幕 Canvas 的层级激活对象实例 ID。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "Rect &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出矩形左下位置与宽高，单位为 Canvas 单位，X 向右、Y 向上。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "布局可解析且结果有限时写入局部矩形并返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "对象不合格、布局无法建立或坐标非有限",
+          "effect": "返回 false，输出不变。"
+        }
+      ],
+      "threading": "在 Runtime 所属宿主线程调用。",
+      "lifetime": "输出为本次布局的值，视口或 UI 布局变化后重新计算。",
+      "usage": "布局可解析且结果有限时写入局部矩形并返回 true。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool ReadUIRectLocalBounds(const IGameSproutRuntime& runtime, std::uint64_t id, Rect& output) {\n    return runtime.GetUIRectLocalBounds(id, output);\n}"
+    }
+  }
+}

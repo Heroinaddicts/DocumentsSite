@@ -1,0 +1,29 @@
+{
+  "id": "runtime-b5c029b4a20284a5554e",
+  "name": "IImageComponent",
+  "description": "在画布布局矩形内显示贴图的指定 UV 区域，实例颜色乘数不改动共享纹理。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::IImageComponent",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 356,
+          "condition": "",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE IImageComponent : public IComponent {\npublic:\n    virtual ResourceReference GetTexture() const = 0;\n    virtual void SetTexture(const ResourceReference& texture) = 0;\n    virtual Color GetColor() const = 0;\n    virtual void SetColor(Color color) = 0;\n    virtual Rect GetUVRect() const = 0;\n    virtual void SetUVRect(const Rect& rect) = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "对象和组件由 Runtime 管理。移除、停用或销毁后重新查找，不跨生命周期持有指针。",
+      "usage": "读取图像保存的纹理资源身份，供检查或重新绑定同一资源。\n返回的是独立资源身份值，不持有纹理对象，也不会延长其驻留时间。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadTexture(const IImageComponent& image) {\n    return image.GetTexture();\n}"
+    }
+  }
+}

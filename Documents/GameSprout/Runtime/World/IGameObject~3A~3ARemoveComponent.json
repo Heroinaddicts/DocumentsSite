@@ -1,0 +1,35 @@
+{
+  "id": "runtime-20f24f4b86958750bf23",
+  "name": "IGameObject::RemoveComponent",
+  "description": "按模板 C 移除首个匹配组件。",
+  "order": 48,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameObject::RemoveComponent",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 230,
+          "condition": "",
+          "declaration": "template<typename C> bool RemoveComponent();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示请求被接受或已在移除队列中。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属宿主线程，遍历或回调中的结构变更可延迟提交。",
+      "lifetime": "移除后不要继续访问缓存的组件地址。",
+      "usage": "true 表示请求被接受或已在移除队列中。\n不能移除固有 Transform。缺少匹配返回 false。重复类型需精确删除时改用实例号。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool RemoveComponentForBox(IGameObject& owner) {\n    return owner.RemoveComponent<IBoxColliderComponent>();\n}"
+    }
+  }
+}

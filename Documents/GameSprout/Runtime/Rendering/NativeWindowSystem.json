@@ -1,0 +1,60 @@
+{
+  "id": "runtime-d9c8c3f8d4bd9fa8afb6",
+  "name": "NativeWindowSystem",
+  "description": "指定宿主窗口句柄的平台类型，CreateViewport 依据该值选择创建呈现表面的方式。",
+  "order": 30,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::NativeWindowSystem",
+      "header": "RuntimeRenderApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeRenderApi.h",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "enum class NativeWindowSystem : std::uint8_t {\n    Cocoa,\n    Win32,\n    X11,\n    Wayland,\n    SDL\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Cocoa",
+          "type": "",
+          "value": "0",
+          "description": "macOS 原生窗口路径，Handle 传宿主持有的 NSView 指针。"
+        },
+        {
+          "name": "Win32",
+          "type": "",
+          "value": "1",
+          "description": "Windows 原生窗口类型，Handle 传仍然有效的 HWND。"
+        },
+        {
+          "name": "X11",
+          "type": "",
+          "value": "2",
+          "description": "Linux 桌面 X11 窗口类型，Handle 传 X11 Window 的整数标识。"
+        },
+        {
+          "name": "Wayland",
+          "type": "",
+          "value": "3",
+          "description": "预留的 Wayland 窗口类型，当前 CreateViewport 不接受该原生类型，会返回空指针并报告窗口系统不支持。"
+        },
+        {
+          "name": "SDL",
+          "type": "",
+          "value": "4",
+          "description": "使用借用的 SDL_Window 指针，宿主与图形后端必须共用同一份 SDL 库实例。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Win32 枚举值的精确相等。Windows 原生窗口类型，Handle 传仍然有效的 HWND。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeRenderApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsWin32(NativeWindowSystem value) {\n    return value == NativeWindowSystem::Win32;\n}"
+    }
+  }
+}

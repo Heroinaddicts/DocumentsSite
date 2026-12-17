@@ -1,0 +1,48 @@
+{
+  "id": "runtime-e5fa5a6e532679f87ece",
+  "name": "AnimatorIKNotification",
+  "description": "通知游戏为正在求值的动画层设置 IK。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::AnimatorIKNotification",
+      "header": "RuntimeHumanData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeHumanData.h",
+      "signatures": [
+        {
+          "line": 60,
+          "condition": "",
+          "declaration": "struct AnimatorIKNotification {\n    std::uint64_t SceneID=0;\n    std::uint64_t ObjectID=0;\n    std::uint32_t LayerIndex=0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "SceneID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "动画器所在运行场景。"
+        },
+        {
+          "name": "ObjectID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "请求 IK 的对象标识。"
+        },
+        {
+          "name": "LayerIndex",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "启用 IKPass 的层下标。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IRuntimeListener::OnAnimatorIK 使用。接收已评估动画片段发出的事件，适合转发脚步等标记。\n回调参数仅本次可用。复制所需值，释放监听者前先注销。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeHumanData.h\"\n\nusing namespace GameSproutRuntime;\n\nstruct EventCount : IRuntimeListener {\n    unsigned count = 0;\n    void OnSceneNodeEvent(const SceneNodeEvent&) override {}\n    void OnAnimatorIK(const AnimatorIKNotification&) override { ++count; }\n};"
+    }
+  }
+}

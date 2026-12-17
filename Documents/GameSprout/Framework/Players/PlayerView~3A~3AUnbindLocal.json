@@ -1,0 +1,52 @@
+{
+  "id": "fw-ed84da246837b7ad",
+  "name": "PlayerView::UnbindLocal",
+  "description": "解除本世界的本地对象声明。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::PlayerView::UnbindLocal",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 354,
+          "condition": "",
+          "declaration": "bool UnbindLocal(std::uint64_t object) const;",
+          "parameters": [
+            {
+              "name": "object",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本世界普通对象的 Runtime ID，来自 Self() 或 GetInstanceID()，不传网络 ID。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "已移除本地声明时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有对应声明、视图失效或正在重连",
+          "effect": "返回 false，不改变现有绑定。"
+        }
+      ],
+      "threading": "在当前脚本获派的 Runtime 回调内调用。",
+      "lifetime": "每次进入回调重新取 Players()。只跨帧保存值，并在换世界或重连时重新核对身份。",
+      "usage": "解除后停止相应水平驱动，未匹配新身份时退回 Pending。释放回调中仍可尝试清理。",
+      "example": "const bool changed = Players().UnbindLocal(Self());"
+    }
+  }
+}

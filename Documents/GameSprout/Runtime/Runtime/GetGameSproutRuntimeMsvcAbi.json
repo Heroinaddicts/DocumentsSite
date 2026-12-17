@@ -1,0 +1,35 @@
+{
+  "id": "runtime-25d3ee202a98a4f63863",
+  "name": "GetGameSproutRuntimeMsvcAbi",
+  "description": "查询库侧 MSVC 迭代器调试、CRT 链接和 SDK 版本组合标记。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GetGameSproutRuntimeMsvcAbi",
+      "header": "GameSproutRuntimeExport.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeExport.h",
+      "signatures": [
+        {
+          "line": 72,
+          "condition": "defined(_WIN32) && defined(_MSC_VER) && !defined(GAMESPROUT_RUNTIME_STATIC_LINK)",
+          "declaration": "extern \"C\" GAMESPROUT_RUNTIME_API unsigned GAMESPROUT_RUNTIME_CALL GetGameSproutRuntimeMsvcAbi() noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "unsigned",
+              "description": "返回库编译时的 RuntimeMsvcAbi，须与调用方的常量相等。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "加载动态库的宿主线程在创建对象前核对。",
+      "lifetime": "符号依赖库句柄，返回值按值复制。",
+      "usage": "返回库编译时的 RuntimeMsvcAbi，须与调用方的常量相等。\n导出缺失或组合值不符时，Export 返回空指针并报告 IncompatibleMsvcAbi。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"GameSproutRuntimeExport.h\"\n\nusing namespace GameSproutRuntime;\n\n#if defined(_WIN32) && defined(_MSC_VER) && !defined(GAMESPROUT_RUNTIME_STATIC_LINK)\nbool SameBuild() {\n    return RuntimeMsvcAbi == GetGameSproutRuntimeMsvcAbi();\n}\n#endif"
+    }
+  }
+}

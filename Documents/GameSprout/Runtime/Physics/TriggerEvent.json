@@ -1,0 +1,42 @@
+{
+  "id": "runtime-b96ff2f370ed46861709",
+  "name": "TriggerEvent",
+  "description": "两个形状交叠的通知，仅携带双方身份。",
+  "order": 97,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::TriggerEvent",
+      "header": "RuntimePhysicsData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
+      "signatures": [
+        {
+          "line": 83,
+          "condition": "",
+          "declaration": "struct TriggerEvent {\n    ColliderIdentity Self;\n    ColliderIdentity Other;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Self",
+          "type": "ColliderIdentity",
+          "value": "",
+          "description": "订阅触发回调一侧的碰撞体。"
+        },
+        {
+          "name": "Other",
+          "type": "ColliderIdentity",
+          "value": "",
+          "description": "进入或离开该区域的另一碰撞体。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Self。订阅触发回调一侧的碰撞体。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsData.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadSelf(const TriggerEvent& data) {\n    return data.Self;\n}"
+    }
+  }
+}

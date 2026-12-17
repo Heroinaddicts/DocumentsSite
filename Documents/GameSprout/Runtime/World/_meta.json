@@ -1,0 +1,6 @@
+{
+  "id": "runtime-217acab52c80ad6395e5",
+  "name": "World",
+  "description": "场景、对象树、组件、预制体来源和身份映射。",
+  "order": 2
+}

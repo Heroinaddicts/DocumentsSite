@@ -1,0 +1,52 @@
+{
+  "id": "fw-129e9013c6967814",
+  "name": "ClientScript::Retry",
+  "description": "使用原票据请求重发，保留编号、原始负载及目标代次。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ClientScript::Retry",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 399,
+          "condition": "",
+          "declaration": "bool Retry(const PendingRequest& pending);",
+          "parameters": [
+            {
+              "name": "pending",
+              "type": "const PendingRequest&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本实例尚未收到结果的原始请求票据。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示重试已安排或原请求仍在排队，不代表业务接受。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "票据过期、回调结束、实例不符、会话失效或当前无法重试",
+          "effect": "返回 false。不要自动用新请求替代非幂等操作。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程处理。规则与回执由 Runtime 分别派发。",
+      "lifetime": "票据只弱引用待处理记录。复制或丢弃票据不会取消请求，跨实例、换连接或收到结果后不可重试。",
+      "usage": "仅在发起请求的原实例内使用。联机已在发送队列的同一笔不会重复排队，服务端只重放窗口中的同一结果。单机仍在等待时返回 true，无须重新投递。",
+      "example": "if (pending && !Retry(pending)) return;"
+    }
+  }
+}

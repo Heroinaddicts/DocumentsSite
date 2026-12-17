@@ -1,0 +1,36 @@
+{
+  "id": "runtime-9183c615f89ff4c7ea3a",
+  "name": "TerrainVegetationLODStatistics",
+  "description": "按原始、中级、远级归类的主颜色视图植被计数。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::TerrainVegetationLODStatistics",
+      "header": "RuntimeTerrainVegetationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeTerrainVegetationApi.h",
+      "signatures": [
+        {
+          "line": 43,
+          "condition": "",
+          "declaration": "struct TerrainVegetationLODStatistics {\n    std::array<std::uint32_t,3> VisibleInstances{};\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "VisibleInstances",
+          "type": "std::array<std::uint32_t, 3>",
+          "value": "{}",
+          "description": "仅统计具有可简化网格的可见植株，每株计一次。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 VisibleInstances。仅统计具有可简化网格的可见植株，每株计一次。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeTerrainVegetationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadVisibleInstances(const TerrainVegetationLODStatistics& data) {\n    return data.VisibleInstances;\n}"
+    }
+  }
+}

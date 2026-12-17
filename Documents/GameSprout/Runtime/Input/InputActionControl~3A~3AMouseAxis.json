@@ -1,0 +1,47 @@
+{
+  "id": "runtime-e787d265f596c3a04e28",
+  "name": "InputActionControl::MouseAxis",
+  "description": "把鼠标移动或滚轮的单个分量映射给标量动作。",
+  "order": 29,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::InputActionControl::MouseAxis",
+      "header": "RuntimeInputActions.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputActions.h",
+      "signatures": [
+        {
+          "line": 27,
+          "condition": "",
+          "declaration": "static constexpr InputActionControl MouseAxis(InputActionMouseAxis axis);",
+          "parameters": [
+            {
+              "name": "axis",
+              "type": "InputActionMouseAxis",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 DeltaX、DeltaY、WheelX 或 WheelY。位移按逻辑像素，滚轮按步数，向下移动为正 Y，向上滚动为正 WheelY。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "InputActionControl",
+              "description": "返回 MouseAxis 控件描述，求值时使用该游戏帧累计分量。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值构造，可在任意线程或常量求值中调用，无需连接设备。",
+      "lifetime": "返回独立的控件描述，可复制给动作表，不保存输入快照或宿主指针。",
+      "usage": "返回 MouseAxis 控件描述，求值时使用该游戏帧累计分量。\n非法轴枚举在 Bind 时被拒绝，模拟轴也不能作为数字方向组合的输入。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputActions.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseMouseAxis(InputActionMouseAxis axis) {\n    return InputActionControl::MouseAxis(axis);\n}"
+    }
+  }
+}

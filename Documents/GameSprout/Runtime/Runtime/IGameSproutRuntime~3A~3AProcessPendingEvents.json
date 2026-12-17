@@ -1,0 +1,35 @@
+{
+  "id": "runtime-aac765207cfd368385c3",
+  "name": "IGameSproutRuntime::ProcessPendingEvents",
+  "description": "在暂停等场合提交待处理结构并派发积压的动画和节点通知。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::ProcessPendingEvents",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 695,
+          "condition": "",
+          "declaration": "virtual void ProcessPendingEvents();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值，暂停着色器时钟，不调用组件更新、动画求值或物理步，也不派发 PostScript 队列。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由宿主线程在 Runtime 的更新、遍历和回调之外调用。",
+      "lifetime": "通知参数仅在本次回调中有效，处理后应按身份重新查询可能已改变的对象。",
+      "usage": "无返回值，暂停着色器时钟，不调用组件更新、动画求值或物理步，也不派发 PostScript 队列。\nRuntime 正在执行或关闭时直接跳过，不可用于启动待初始化的用户脚本。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseProcessPendingEvents(IGameSproutRuntime& runtime) {\n    runtime.ProcessPendingEvents();\n}"
+    }
+  }
+}

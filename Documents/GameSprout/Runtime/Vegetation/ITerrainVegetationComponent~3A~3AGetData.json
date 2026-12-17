@@ -1,0 +1,35 @@
+{
+  "id": "runtime-84b78d9be371caea17ce",
+  "name": "ITerrainVegetationComponent::GetData",
+  "description": "读取场景植被组件的当前绑定，区分内生批次与外置块。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ITerrainVegetationComponent::GetData",
+      "header": "RuntimeTerrainVegetationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeTerrainVegetationApi.h",
+      "signatures": [
+        {
+          "line": 62,
+          "condition": "",
+          "declaration": "virtual const TerrainVegetationData& GetData() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const TerrainVegetationData&",
+              "description": "返回 TerrainVegetationData 常量引用。外置模式给出 Cell、局部包围盒和加载距离，不发起实例读取。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程调用，避免与场景销毁或脚本热重载并发。",
+      "lifetime": "数据由组件持有。再次 SetData 或移除组件前复制需要的记录，不持有数组元素指针。",
+      "usage": "返回 TerrainVegetationData 常量引用。外置模式给出 Cell、局部包围盒和加载距离，不发起实例读取。\n空组可以合法存在。需要外置块的具体部件和实例时调用 LoadVegetationCell。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeTerrainVegetationApi.h\"\n\nusing namespace GameSproutRuntime;\n\ndecltype(auto) ReadData(const ITerrainVegetationComponent& vegetation) {\n    return vegetation.GetData();\n}"
+    }
+  }
+}

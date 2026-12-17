@@ -1,0 +1,85 @@
+{
+  "id": "fw-f59f7bd460f145b8",
+  "name": "ReplicationSession::Build",
+  "description": "构造发给指定席位的初始基线或对象增量。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::Build",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 45,
+          "condition": "",
+          "declaration": "bool Build(std::uint64_t peer, std::vector<std::uint8_t>& frame, std::string& error);",
+          "parameters": [
+            {
+              "name": "peer",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "从 1 开始的席位编号。",
+              "constraints": [
+                {
+                  "operator": "gte",
+                  "value": "1",
+                  "description": "0 表示无席位。"
+                },
+                {
+                  "operator": "lte",
+                  "value": "MaxPlayers",
+                  "description": "当前上限为 32。"
+                }
+              ]
+            },
+            {
+              "name": "frame",
+              "type": "std::vector<std::uint8_t>&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收本次生成的一帧。调用前的内容会被清空。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败时接收具体原因。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 且 frame 为空表示没有变化，非空时整帧发送。失败返回 false 并填写 error。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "席位未登记、捕获或编码失败、帧超限",
+          "effect": "返回 false，不发送输出。"
+        }
+      ],
+      "threading": "仅宿主在 Runtime 所属线程的模拟外安全点调用，依次处理完整帧。",
+      "lifetime": "每个世界持有一个会话，释放场景和游戏模块前 Reset。传输缓冲由宿主持有，返回后不保留输入跨度。",
+      "usage": "每席最多一帧在途。在确认前重建会重复原始字节，若撤权使旧帧作废则重新建立基线。建议等待 Ack 并用 HasPendingFrame 判断是否仍有在途帧。",
+      "example": "std::vector<std::uint8_t> frame;\nif (!session.Build(peer, frame, error)) return;\nif (!frame.empty()) sendFrame(frame);"
+    }
+  }
+}

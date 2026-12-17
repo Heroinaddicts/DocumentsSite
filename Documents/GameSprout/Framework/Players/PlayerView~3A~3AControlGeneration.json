@@ -1,0 +1,47 @@
+{
+  "id": "fw-507aa44b577dfb21",
+  "name": "PlayerView::ControlGeneration",
+  "description": "读取玩家当前的控制代次。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::PlayerView::ControlGeneration",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 393,
+          "condition": "",
+          "declaration": "std::uint64_t ControlGeneration(PlayerHandle player) const;",
+          "parameters": [
+            {
+              "name": "player",
+              "type": "PlayerHandle",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前世界已入席的 PlayerHandle，席位与入席代次必须同时匹配。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "description": "未知玩家或还没有控制代次时为 0。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在当前脚本获派的 Runtime 回调内调用。",
+      "lifetime": "每次进入回调重新取 Players()。只跨帧保存值，并在换世界或重连时重新核对身份。",
+      "usage": "转交、撤销、再授予或复制目标换代后重置模型与旧输入。撤销后代次可能非零，还须检查 HasControl。",
+      "example": "auto players = Players();\nconst auto me = players.Local();\nconst auto epoch = players.ControlGeneration(me);"
+    }
+  }
+}

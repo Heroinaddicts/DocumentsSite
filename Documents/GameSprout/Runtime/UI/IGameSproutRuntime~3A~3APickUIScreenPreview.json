@@ -1,0 +1,96 @@
+{
+  "id": "runtime-a38606fb276314526de1",
+  "name": "IGameSproutRuntime::PickUIScreenPreview",
+  "description": "在指定对象所属屏幕 Canvas 的预览中按绘制顺序反查最上层矩形。",
+  "order": 35,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::PickUIScreenPreview",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 774,
+          "condition": "",
+          "declaration": "virtual std::uint64_t PickUIScreenPreview(IScene*, std::uint64_t, Vector2, Vector2, Vector2 gameViewportSize = {}) const;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "IScene *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "输入本 Runtime 中仍存活的目标场景。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入定位目标 Canvas 的预览对象实例 ID。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "Vector2",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "px",
+              "description": "输入预览目标宽高，单位为渲染目标像素。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "Vector2",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "px",
+              "description": "输入从预览目标左上角起算的像素坐标。",
+              "constraints": []
+            },
+            {
+              "name": "gameViewportSize",
+              "type": "Vector2",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "{}",
+              "nullable": null,
+              "unit": "px",
+              "description": "输入可选的游戏渲染目标像素尺寸以匹配宽高比，默认零使用 Canvas 参考分辨率。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "description": "返回逆序检查时首个命中元素的对象实例 ID。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "场景或预览根无效、像素在画布外或未命中元素",
+          "effect": "返回 0。"
+        }
+      ],
+      "threading": "在 Runtime 所属宿主线程调用。",
+      "lifetime": "仅返回本次预览中的对象身份，不改变选择或捕获状态。",
+      "usage": "返回逆序检查时首个命中元素的对象实例 ID。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nauto UsePickUIScreenPreview(\n        const IGameSproutRuntime& runtime,\n        IScene* scene,\n        std::uint64_t id,\n        Vector2 point,\n        Vector2 point4) {\n    return runtime.PickUIScreenPreview(scene, id, point, point4);\n}"
+    }
+  }
+}

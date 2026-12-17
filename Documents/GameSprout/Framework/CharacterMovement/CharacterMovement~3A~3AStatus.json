@@ -1,0 +1,35 @@
+{
+  "id": "fw-d030d48d5d99eee2",
+  "name": "CharacterMovement::Status",
+  "description": "读取该移动器上次记录的状态。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::CharacterMovement::Status",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 510,
+          "condition": "",
+          "declaration": "MovementStatus Status() const noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "MovementStatus",
+              "description": "返回 MovementStatus，初始及重置后为 Idle。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程处理输入和固定步。",
+      "lifetime": "每个角色分别保存移动器和表现偏移。解绑或换控时清除历史，不保存玩家视图。",
+      "usage": "Arrived 和 Blocked 可以保留到下一次有效命令。该查询不推进模拟，也不证明服务器已确认。",
+      "example": "if (movement.Status() == MovementStatus::Blocked) movement.Stop(Players(), Self());"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "runtime-20d424b793d09af3f543",
+  "name": "IImageComponent::SetTexture",
+  "description": "替换图像使用的纹理身份，允许清空绑定以显示纯色。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IImageComponent::SetTexture",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 359,
+          "condition": "",
+          "declaration": "virtual void SetTexture(const ResourceReference& texture) = 0;",
+          "parameters": [
+            {
+              "name": "texture",
+              "type": "const ResourceReference &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入纹理的 GUID 与 LocalID 组成的引用，空引用解除纹理绑定。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。引用变化时复制并通知组件变更，不在此调用内验证或上传纹理。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程调用，与组件变更、布局和销毁串行执行。",
+      "lifetime": "只复制资源引用值，不接管源引用或纹理对象的所有权。",
+      "usage": "无返回值。引用变化时复制并通知组件变更，不在此调用内验证或上传纹理。\n相同引用不触发变更。空引用或绘制时无法取得纹理会使用白色贴图，仍乘以图像颜色。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseSetTexture(IImageComponent& image, const ResourceReference& texture) {\n    image.SetTexture(texture);\n}"
+    }
+  }
+}

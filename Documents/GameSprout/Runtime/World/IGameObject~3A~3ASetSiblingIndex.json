@@ -1,0 +1,52 @@
+{
+  "id": "runtime-2c7151051b32abdb94b3",
+  "name": "IGameObject::SetSiblingIndex",
+  "description": "在同一父节点内调整当前对象的层级次序。",
+  "order": 40,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameObject::SetSiblingIndex",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 201,
+          "condition": "",
+          "declaration": "virtual bool SetSiblingIndex(std::size_t index) = 0;",
+          "parameters": [
+            {
+              "name": "index",
+              "type": "std::size_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "从零开始的目标位置，越界时排到最后。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "已在目标位置也返回 true，且不额外通知。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "场景根、待销毁对象或执行期间",
+          "effect": "返回 false，不会排队。"
+        }
+      ],
+      "threading": "宿主线程，禁止在更新、遍历、事件回调中调用。",
+      "lifetime": "不改变父级、对象身份或变换，原下标可能失效。",
+      "usage": "已在目标位置也返回 true，且不额外通知。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetSiblingIndex(IGameObject& node) {\n    return node.SetSiblingIndex(0);\n}"
+    }
+  }
+}

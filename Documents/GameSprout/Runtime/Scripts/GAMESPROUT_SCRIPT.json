@@ -1,0 +1,41 @@
+{
+  "id": "runtime-29de5b38deceb1f6c450",
+  "name": "GAMESPROUT_SCRIPT",
+  "description": "在脚本类定义之后标记候选类型，实际注册表由构建工具生成。",
+  "order": 88,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "GAMESPROUT_SCRIPT",
+      "header": "RuntimeScriptModule.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptModule.h",
+      "signatures": [
+        {
+          "line": 80,
+          "condition": "",
+          "declaration": "#define GAMESPROUT_SCRIPT(Type)",
+          "parameters": [
+            {
+              "name": "Type",
+              "type": "C++ 类型",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "公开的完整类型名，须能由构建工具定位并生成工厂。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期展开，脚本与模块工厂由构建步骤生成。",
+      "lifetime": "标记随类型定义编译，实例按 Runtime 执行会话管理。",
+      "usage": "将类型声明和标记交给 GameLogic 构建工具。由 Runtime 构造脚本并派发生命周期。按固定步推进计时，变量帧可能没有固定步。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptModule.h\"\n#include \"RuntimeLogApi.h\"\n\nusing namespace GameSproutRuntime;\n\nclass Elapsed : public ScriptBehaviour {\n    GAMESPROUT_SERIALIZE_FIELD float rate = 1.0f;\n    float elapsed = 0.0f, displayed = 0.0f;\n    bool ready = false;\n    bool reached = false;\n    void OnCreate(IGameSproutRuntime*) override { elapsed = 0.0f; }\n    void OnInitialized(IGameSproutRuntime*) override { ready = true; }\n    void EarlyUpdate(IGameSproutRuntime*, float) override { displayed = elapsed; }\n    void FixedUpdate(IGameSproutRuntime*, float dt) override { elapsed += dt * rate; }\n    void Update(IGameSproutRuntime*, float) override {\n        reached = ready && displayed < 1.0f && elapsed >= 1.0f;\n    }\n    void LateUpdate(IGameSproutRuntime* runtime, float) override {\n        if (reached) runtime->Log(RuntimeLogLevel::Debug, \"elapsed one second\");\n    }\n    void OnRelease(IGameSproutRuntime*) override { ready = false; }\n};\nGAMESPROUT_SCRIPT(Elapsed)"
+    }
+  }
+}

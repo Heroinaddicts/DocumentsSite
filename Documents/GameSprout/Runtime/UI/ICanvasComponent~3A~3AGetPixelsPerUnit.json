@@ -1,0 +1,35 @@
+{
+  "id": "runtime-62c78d72075e82c5564b",
+  "name": "ICanvasComponent::GetPixelsPerUnit",
+  "description": "查询世界空间画布每米对应的布局单位数。",
+  "order": 30,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ICanvasComponent::GetPixelsPerUnit",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 394,
+          "condition": "",
+          "declaration": "virtual float GetPixelsPerUnit() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "float",
+              "description": "返回画布存储的单位密度，默认为每米 100 个布局单位。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程调用，与组件变更、布局和销毁串行执行。",
+      "lifetime": "组件由 Runtime 持有，返回独立值。后续修改不会同步到此前取出的副本。",
+      "usage": "返回画布存储的单位密度，默认为每米 100 个布局单位。\n没有失败标记。屏幕空间也能读取此值，但屏幕布局由缩放设置决定。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadPixelsPerUnit(const ICanvasComponent& canvas) {\n    return canvas.GetPixelsPerUnit();\n}"
+    }
+  }
+}

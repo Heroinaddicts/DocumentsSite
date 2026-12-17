@@ -1,0 +1,35 @@
+{
+  "id": "runtime-26b358b4465ec772e829",
+  "name": "IRigidbodyComponent::GetGravityFactor",
+  "description": "读取刚体对物理世界重力的倍率，用于区分常规、无重力与反向重力配置。",
+  "order": 23,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRigidbodyComponent::GetGravityFactor",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 41,
+          "condition": "",
+          "declaration": "float GetGravityFactor() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "float",
+              "description": "按值返回无量纲 GravityFactor，默认 1，零表示没有重力贡献，负数表示反向。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程读取存活组件，不与场景修改或释放并发。",
+      "lifetime": "按值返回，副本独立于组件。需要最新状态时重新读取。",
+      "usage": "按值返回无量纲 GravityFactor，默认 1，零表示没有重力贡献，负数表示反向。\n不查询实际加速度。受约束、禁用或运动学刚体即使倍率非零，也可能不出现重力位移。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadGravityFactor(const IRigidbodyComponent& body) {\n    return body.GetGravityFactor();\n}"
+    }
+  }
+}

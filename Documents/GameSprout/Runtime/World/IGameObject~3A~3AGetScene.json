@@ -1,0 +1,40 @@
+{
+  "id": "runtime-ea6d24810dc0caf8ac13",
+  "name": "IGameObject::GetScene",
+  "description": "确认节点是否挂在存活场景中。",
+  "order": 30,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameObject::GetScene",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 178,
+          "condition": "",
+          "declaration": "virtual IScene* GetScene() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "IScene*",
+              "description": "返回所属场景；场景根返回自身。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "尚未挂接的临时对象",
+          "effect": "返回 nullptr，持有地址不能阻止帧尾回收。"
+        }
+      ],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "Runtime 保有对象，返回的指针不延长寿命。结构变更后按身份重新查询。",
+      "usage": "查到对象后还要检查所属场景与层级激活状态。不要跨帧保留查询返回的裸指针。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool InActiveTree(IGameSproutRuntime& runtime, std::uint64_t id) {\n    auto* node = runtime.QueryGameObject(id);\n    return node && node->GetScene() && node->IsActiveInHierarchy();\n}"
+    }
+  }
+}

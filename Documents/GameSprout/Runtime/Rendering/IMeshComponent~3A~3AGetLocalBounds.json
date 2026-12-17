@@ -1,0 +1,40 @@
+{
+  "id": "runtime-e2d4069a7c1b647759b4",
+  "name": "IMeshComponent::GetLocalBounds",
+  "description": "读取渲染器最近为该组件填入的网格局部轴对齐包围盒。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IMeshComponent::GetLocalBounds",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 408,
+          "condition": "",
+          "declaration": "virtual Bounds GetLocalBounds() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "Bounds",
+              "description": "返回局部中心和半尺寸的 Bounds 副本，不触发资源加载。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "新换网格或加载失败",
+          "effect": "可能是空缓存，不能据此推断世界范围。"
+        }
+      ],
+      "threading": "在所属 Runtime 的宿主线程访问组件，与场景更新串行。",
+      "lifetime": "组件由节点拥有，返回值为独立副本，组件移除后不可继续调用。",
+      "usage": "返回局部中心和半尺寸的 Bounds 副本，不触发资源加载。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadLocalBounds(const IMeshComponent& mesh) {\n    return mesh.GetLocalBounds();\n}"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "runtime-7250a85f0b04603b8994",
+  "name": "fCreateGameSproutRuntime",
+  "description": "宿主加载 Runtime 动态库后调用的无异常工厂指针类型。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "alias",
+      "symbol": "fCreateGameSproutRuntime",
+      "header": "GameSproutRuntimeExport.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeExport.h",
+      "signatures": [
+        {
+          "line": 40,
+          "condition": "",
+          "declaration": "typedef GameSproutRuntime::IGameSproutRuntime* (GAMESPROUT_RUNTIME_CALL *fCreateGameSproutRuntime)() noexcept;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "直接链接工厂时先核对 SDK 与库的版本，判空后再配置世界。用独立的作用域持有视口，确保其先于 Runtime 释放。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"GameSproutRuntimeExport.h\"\n#include <memory>\n\nusing namespace GameSproutRuntime;\n\nstd::unique_ptr<IGameSproutRuntime> NewWorld() {\n    fCreateGameSproutRuntime factory = &CreateGameSproutRuntime;\n    return std::unique_ptr<IGameSproutRuntime>(factory());\n}"
+    }
+  }
+}

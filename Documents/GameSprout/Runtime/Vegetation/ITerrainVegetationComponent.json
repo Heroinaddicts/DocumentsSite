@@ -1,0 +1,29 @@
+{
+  "id": "runtime-fd7eae1c01fec463a00d",
+  "name": "ITerrainVegetationComponent",
+  "description": "持有同块同来源的植被数据，GetData 借用到成功替换或移除，SetData 失败保留原组。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::ITerrainVegetationComponent",
+      "header": "RuntimeTerrainVegetationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeTerrainVegetationApi.h",
+      "signatures": [
+        {
+          "line": 59,
+          "condition": "",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE ITerrainVegetationComponent : public IComponent {\npublic:\n    virtual const TerrainVegetationData& GetData() const = 0;\n    virtual bool SetData(const TerrainVegetationData& data, std::string& error) = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "对象和组件由 Runtime 管理。移除、停用或销毁后重新查找，不跨生命周期持有指针。",
+      "usage": "读取场景植被组件的当前绑定，区分内生批次与外置块。\n数据由组件持有。再次 SetData 或移除组件前复制需要的记录，不持有数组元素指针。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeTerrainVegetationApi.h\"\n\nusing namespace GameSproutRuntime;\n\ndecltype(auto) ReadData(const ITerrainVegetationComponent& vegetation) {\n    return vegetation.GetData();\n}"
+    }
+  }
+}

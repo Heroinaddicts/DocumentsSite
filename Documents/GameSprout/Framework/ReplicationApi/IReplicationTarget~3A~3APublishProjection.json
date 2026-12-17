@@ -1,0 +1,58 @@
+{
+  "id": "fw-d0ad7ec9dd9fe04e",
+  "name": "IReplicationTarget::PublishProjection",
+  "description": "发布已经通过整批校验的属性视图。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::IReplicationTarget::PublishProjection",
+      "header": "GameSproutFramework/ReplicationApi.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/ReplicationApi.h",
+      "signatures": [
+        {
+          "line": 42,
+          "condition": "",
+          "declaration": "virtual void PublishProjection(bool owner, std::span<const ReplicationField> fields) const noexcept = 0;",
+          "parameters": [
+            {
+              "name": "owner",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前接收方是否有权访问 Owner 字段，由权威归属决定。",
+              "constraints": []
+            },
+            {
+              "name": "fields",
+              "type": "std::span<const ReplicationField>",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "完整投影，按字段 ID 严格递增，不能只传变化的字段。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "没有返回值。内建目标遇到解码失败会保留原快照，不能代替预先校验。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由复制会话在 Runtime 所属线程同步调用。接口函数不得抛出异常。",
+      "lifetime": "字段缓冲由调用方提供。脚本接口、跨度及底层数据仅在本次调用期间借用。",
+      "usage": "沿用校验时的 owner 和字段。发布过程不得分配内存或调用外部代码。非 Owner 投影会清空原私有视图。",
+      "example": "// 单一目标示例。存在多个目标时要先全部通过检查。\nif (!target.AcceptsProjection(owner, fields)) return;\ntarget.PublishProjection(owner, fields);"
+    }
+  }
+}

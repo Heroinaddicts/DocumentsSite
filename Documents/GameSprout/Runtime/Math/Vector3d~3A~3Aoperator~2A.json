@@ -1,0 +1,47 @@
+{
+  "id": "runtime-6b383d4cdeadd5d2ccfe",
+  "name": "Vector3d::operator*",
+  "description": "对双精度三维向量作等比例缩放，标量写在向量右侧。",
+  "order": 76,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::Vector3d::operator*",
+      "header": "Math/WorldMath.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/WorldMath.h",
+      "signatures": [
+        {
+          "line": 21,
+          "condition": "",
+          "declaration": "constexpr Vector3d operator*(double s) const;",
+          "parameters": [
+            {
+              "name": "s",
+              "type": "double",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "s 输入双精度缩放因子，可为负或零。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector3d",
+              "description": "返回 XYZ 同乘该标量的 Vector3d。若输入为单位方向，乘以距离可得到位移。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可在任意线程并发只读调用，计算期间须避免并发改写参与运算的对象。",
+      "lifetime": "结果按值返回，可独立于参与计算的对象使用。",
+      "usage": "返回 XYZ 同乘该标量的 Vector3d。若输入为单位方向，乘以距离可得到位移。\n不做长度限制。负倍率反向，零倍率将有限向量归零，溢出或非有限结果需自行处理。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/WorldMath.h\"\n\nusing namespace GameSproutRuntime;\n\nauto Apply(const Vector3d& vector3d, double s) {\n    return vector3d * s;\n}"
+    }
+  }
+}

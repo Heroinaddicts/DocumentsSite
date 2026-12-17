@@ -1,0 +1,66 @@
+{
+  "id": "runtime-4f6935e226975e5be663",
+  "name": "ShaderProgramPlatform",
+  "description": "标记程序代码对应的目标环境，尤其用于区分 Apple 源码与不同平台的原生 Metal 库。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::ShaderProgramPlatform",
+      "header": "RuntimeShaderData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeShaderData.h",
+      "signatures": [
+        {
+          "line": 17,
+          "condition": "",
+          "declaration": "enum class ShaderProgramPlatform : std::uint8_t {\n    Vulkan,\n    Direct3D12,\n    Apple,\n    MacOS,\n    IOS,\n    IOSSimulator\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Vulkan",
+          "type": "",
+          "value": "0",
+          "description": "标记面向 Vulkan 的代码变体，通常与 SPIR-V 配套，也是新建代码变体的默认平台。"
+        },
+        {
+          "name": "Direct3D12",
+          "type": "",
+          "value": "1",
+          "description": "标记面向 Direct3D 12 的代码变体，通常与 DXIL 字节码配套。"
+        },
+        {
+          "name": "Apple",
+          "type": "",
+          "value": "2",
+          "description": "通用 Apple 目标，常与 MSL 源码配套。原生 Metallib 要使用具体系统目标标记。"
+        },
+        {
+          "name": "MacOS",
+          "type": "",
+          "value": "3",
+          "description": "标记 macOS 桌面目标，供 macOS 构建筛选原生 Metal 库。"
+        },
+        {
+          "name": "IOS",
+          "type": "",
+          "value": "4",
+          "description": "标记 iOS 真机目标，原生 Metal 库只在对应真机构建中选用。"
+        },
+        {
+          "name": "IOSSimulator",
+          "type": "",
+          "value": "5",
+          "description": "标记 iOS 模拟器目标，原生 Metal 库必须与模拟器构建匹配，不能混用真机库。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Direct3D12 枚举值的精确相等。标记面向 Direct3D 12 的代码变体，通常与 DXIL 字节码配套。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeShaderData.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsDirect3D12(ShaderProgramPlatform value) {\n    return value == ShaderProgramPlatform::Direct3D12;\n}"
+    }
+  }
+}

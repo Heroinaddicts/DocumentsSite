@@ -1,0 +1,29 @@
+{
+  "id": "runtime-69fcbbaaeb33384a7c6e",
+  "name": "IPrefabOriginRuntime",
+  "description": "查询动态预制体实例中原始节点来源的可选接口。可直接调用 IGameSproutRuntime::GetPrefabOrigin 检查支持情况并取值。来源只随本次实例存活，不写入场景。",
+  "order": 86,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::IPrefabOriginRuntime",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 612,
+          "condition": "",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE IPrefabOriginRuntime {\npublic:\n    virtual ~IPrefabOriginRuntime() = default;\n    virtual bool GetPrefabOrigin(const IGameObject*, ResourceReference&, std::uint64_t& rootRuntimeId, std::uint64_t& sourceId) const = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "从所属 Runtime 取得并借用。世界销毁后不可再使用。",
+      "usage": "通过可选的预制体来源扩展，读取动态实例中原始节点创建时的身份，换父不会改变来源。\n扩展指针借自 Runtime。返回的身份值不延长原根寿命，原根可能已销毁，使用时按 ID 重新查询。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool ReadPrefabOrigin(\n        const IPrefabOriginRuntime& prefabOriginRuntime,\n        const IGameObject* node,\n        ResourceReference& resource,\n        std::uint64_t& rootRuntimeId,\n        std::uint64_t& sourceId) {\n    return prefabOriginRuntime.GetPrefabOrigin(node, resource, rootRuntimeId, sourceId);\n}"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "runtime-aeeec52354b03b474c46",
+  "name": "InputJoystickHat",
+  "description": "方向帽状态位，斜向组合两个方向位。",
+  "order": 71,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::InputJoystickHat",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 66,
+          "condition": "",
+          "declaration": "enum class InputJoystickHat : std::uint8_t {\n    Centered=0,\n    Up=1,\n    Right=2,\n    Down=4,\n    Left=8\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Centered",
+          "type": "",
+          "value": "0",
+          "description": "帽开关居中，无方向位。"
+        },
+        {
+          "name": "Up",
+          "type": "",
+          "value": "1",
+          "description": "帽开关上方向位。"
+        },
+        {
+          "name": "Right",
+          "type": "",
+          "value": "2",
+          "description": "帽开关右方向位。"
+        },
+        {
+          "name": "Down",
+          "type": "",
+          "value": "4",
+          "description": "帽开关下方向位。"
+        },
+        {
+          "name": "Left",
+          "type": "",
+          "value": "8",
+          "description": "帽开关左方向位。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Up 枚举值的精确相等。帽开关上方向位。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsUp(InputJoystickHat value) {\n    return value == InputJoystickHat::Up;\n}"
+    }
+  }
+}

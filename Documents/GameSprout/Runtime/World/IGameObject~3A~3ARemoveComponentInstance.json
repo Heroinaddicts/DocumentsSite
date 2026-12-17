@@ -1,0 +1,58 @@
+{
+  "id": "runtime-0cf233207d051df669e0",
+  "name": "IGameObject::RemoveComponentInstance",
+  "description": "按当前对象内的实例号删除指定组件，适用于多个同型 Collider。",
+  "order": 54,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameObject::RemoveComponentInstance",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 241,
+          "condition": "",
+          "declaration": "virtual bool RemoveComponentInstance(std::uint64_t);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "GetComponentInstanceID 返回的非零实例号，并非组件文件 ID。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "GetComponentInstanceID 返回的非零实例号，并非组件文件 ID。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示目标已进入或原本就在移除流程。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "零 ID、不在该对象的实例或固有 Transform ",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "所属宿主线程，遍历或回调中的结构变更可延迟提交。",
+      "lifetime": "请求成功后应放弃借用，延迟提交后不能再解引用。",
+      "usage": "true 表示目标已进入或原本就在移除流程。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool UseRemoveComponentInstance(IGameObject& node, std::uint64_t id) {\n    return node.RemoveComponentInstance(id);\n}"
+    }
+  }
+}

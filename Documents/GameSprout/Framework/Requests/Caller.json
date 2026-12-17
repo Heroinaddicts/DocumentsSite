@@ -1,0 +1,29 @@
+{
+  "id": "fw-74d8b6e9b49f93fd",
+  "name": "Caller",
+  "description": "权威处理器本次收到的调用者身份和控制判定。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutFramework::Caller",
+      "header": "GameSproutFramework/Requests.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Requests.h",
+      "signatures": [
+        {
+          "line": 202,
+          "condition": "",
+          "declaration": "class Caller {\npublic:\n    Caller(PlayerHandle player, bool standalone, bool controlsTarget = false);\n    [[nodiscard]] PlayerHandle Player() const noexcept;\n    [[nodiscard]] bool Standalone() const noexcept;\n    [[nodiscard]] bool ControlsTarget() const noexcept;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程处理。规则与回执由 Runtime 分别派发。",
+      "lifetime": "限当前世界和原请求实例。回调传入的引用不可保留，跨帧仅保存值或票据。",
+      "usage": "通过 Handle 或 HandleControlled 的第一个参数读取。联机按真实已入席连接构造，不能信任请求载荷中声称的玩家身份。单机使用 {1, 1}。",
+      "example": "void OnInitialized(GameSproutRuntime::IGameSproutRuntime*) override {\n    const bool installed = Handle<UseItem>([](const Caller& caller, const UseItem& value) {\n        if (!caller.Player() || value.Item != 7) return Reply::Reject(\"Unavailable\");\n        return Reply::Accept();\n    });\n    if (!installed) return;\n}"
+    }
+  }
+}

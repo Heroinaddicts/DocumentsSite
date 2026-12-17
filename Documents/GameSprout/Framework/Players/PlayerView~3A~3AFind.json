@@ -1,0 +1,58 @@
+{
+  "id": "fw-77d1368dc5840829",
+  "name": "PlayerView::Find",
+  "description": "查找本世界某席位当前的玩家。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::PlayerView::Find",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 385,
+          "condition": "",
+          "declaration": "PlayerHandle Find(std::uint64_t seat) const;",
+          "parameters": [
+            {
+              "name": "seat",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "从 1 开始的席位编号。",
+              "constraints": [
+                {
+                  "operator": "gte",
+                  "value": "1",
+                  "description": "0 表示无席位。"
+                },
+                {
+                  "operator": "lte",
+                  "value": "MaxPlayers",
+                  "description": "当前上限为 32。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "PlayerHandle",
+              "description": "当前 PlayerHandle，席位越界、未入席或服务不可用时为空。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在当前脚本获派的 Runtime 回调内调用。",
+      "lifetime": "每次进入回调重新取 Players()。只跨帧保存值，并在换世界或重连时重新核对身份。",
+      "usage": "跨帧使用保存的句柄前重新查找，避免同席重连沿用旧状态。",
+      "example": "auto first = Players().Find(1);\nif (!first) return;"
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "id": "runtime-a98ddd908d8e0fdf0a17",
+  "name": "ByteBuffer::operator=",
+  "description": "通过先复制再交换替换目标内容，深拷贝源有效字节并释放目标旧数组。\n释放左侧旧数组后接管右侧缓冲区的指针、长度与容量。\n用初始化列表覆盖缓冲区，容量足够时复用旧存储，可链式赋值。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ByteBuffer::operator=",
+      "header": "Memory/ByteBuffer.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Memory/ByteBuffer.h",
+      "signatures": [
+        {
+          "line": 35,
+          "condition": "",
+          "declaration": "ByteBuffer& operator=(const ByteBuffer& other);",
+          "parameters": [
+            {
+              "name": "other",
+              "type": "const ByteBuffer &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "other 输入只读源缓冲区，允许与左侧对象相同。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "ByteBuffer&",
+              "description": "返回 *this。非自赋值时新大小和容量均为源大小，即使旧容量足够也会替换存储。"
+            }
+          ]
+        },
+        {
+          "line": 42,
+          "condition": "",
+          "declaration": "ByteBuffer& operator=(ByteBuffer&& other) noexcept;",
+          "parameters": [
+            {
+              "name": "other",
+              "type": "ByteBuffer &&",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "other 输入输出，可移动的源缓冲区，非自赋值时其存储转给目标。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "ByteBuffer&",
+              "description": "返回 *this。源与目标不同则将源指针置空、大小和容量清零。"
+            }
+          ]
+        },
+        {
+          "line": 53,
+          "condition": "",
+          "declaration": "ByteBuffer& operator=(std::initializer_list<value_type> values);",
+          "parameters": [
+            {
+              "name": "values",
+              "type": "std::initializer_list<value_type>",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "values 输入按顺序排列的 uint8_t 字节列表，每项为 0 到 255，允许空列表。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "ByteBuffer&",
+              "description": "调用 assign(values) 后返回 *this，大小变为列表长度，空列表清空内容但保留容量。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "重载 1　任意线程可用。独占写入目标，复制期间保证源状态和有效字节不被改写。\n重载 2　任意线程可操作，调用期间须独占两个缓冲区，并同步对借出指针的访问。\n重载 3　无内置锁。可在任意线程独占修改，需同步其他对同一缓冲区及借出存储的访问。",
+      "lifetime": "重载 1　返回左侧对象自身的引用，有效期随该对象。替换存储后旧数据指针、引用和迭代器失效。\n重载 2　返回的引用依附于左侧对象。移动后左侧原有的数据指针、引用和迭代器失效。右侧原数组的借用指针随存储转至左侧。\n重载 3　返回的引用依附于左侧对象。只在调用期间读取来源，目标独占副本。重新分配会使旧指针失效，原地覆盖后仅新长度内的内容有效。",
+      "usage": "赋值建立独立副本。需要转移所有权时使用右值重载，覆盖后重新获取底层地址。\n重载 1　自赋值直接返回。复制时数组分配失败会传播 std::bad_alloc，原目标和源均不变。\n重载 2　noexcept，不分配新数组。自移动赋值直接保留原对象内容。\n重载 3　长度超过 max_size() 抛 std::length_error，扩容分配失败抛 std::bad_alloc，失败时旧内容不变。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Memory/ByteBuffer.h\"\n\nusing namespace GameSproutRuntime;\n\nByteBuffer Duplicate(const ByteBuffer& source) {\n    ByteBuffer copy;\n    copy = source;\n    return copy;\n}"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "runtime-a76c76a0c4cde9433efb",
+  "name": "IScriptComponent::IsEnabled",
+  "description": "读取脚本挂载本身的启用开关，供游戏逻辑判断是否允许参与执行。",
+  "order": 63,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IScriptComponent::IsEnabled",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 176,
+          "condition": "",
+          "declaration": "virtual bool IsEnabled() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "返回组件保存的布尔开关，读取本身不启动脚本。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程调用，避免与场景销毁或脚本热重载并发。",
+      "lifetime": "由 Runtime 持有脚本组件。销毁节点或移除组件后不得继续使用组件指针，返回值可复制保存。",
+      "usage": "返回组件保存的布尔开关，读取本身不启动脚本。\ntrue 仍可能因节点未激活、类型缺失、运行失败或执行未开启而没有原生实例。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsEnabled(const IScriptComponent& binding) {\n    return binding.IsEnabled();\n}"
+    }
+  }
+}

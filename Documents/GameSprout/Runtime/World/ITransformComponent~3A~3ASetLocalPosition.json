@@ -1,0 +1,53 @@
+{
+  "id": "runtime-f8bab003454f5045f2c0",
+  "name": "ITransformComponent::SetLocalPosition",
+  "description": "设置父级空间中的局部位置并使变换缓存失效。",
+  "order": 75,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ITransformComponent::SetLocalPosition",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 324,
+          "condition": "",
+          "declaration": "virtual void SetLocalPosition(Vector3d position) = 0;",
+          "parameters": [
+            {
+              "name": "position",
+              "type": "Vector3d",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "m",
+              "description": "双精度三轴位移，单位米；世界坐标须先变到父空间。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "双精度三轴位移，单位米；世界坐标须先变到父空间。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值，接受新值时通知作者变换变化。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "Transform 归对象所有，读出的变换是当次快照，后续求值不会更新副本。",
+      "usage": "新建节点自带变换。局部位置相对父级，用双精度向量表示。\n非有限数或对场景根写入会被忽略，相同值不重复通知。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nIGameObject* AddMarker(IScene& scene) {\n    auto* marker = scene.CreateGameObject(\"Marker\");\n    if (marker) {\n        ITransformComponent* transform = marker->GetTransform();\n        transform->SetLocalPosition({0.0, 1.5, -2.0});\n    }\n    return marker;\n}"
+    }
+  }
+}

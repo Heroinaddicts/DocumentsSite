@@ -1,0 +1,48 @@
+{
+  "id": "runtime-df49e5e4702fdf8992cb",
+  "name": "ShaderUniformSource",
+  "description": "指明一块常量来自逐绘制变换、逐帧状态还是材质属性，决定布局校验和绑定时机。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::ShaderUniformSource",
+      "header": "RuntimeShaderData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeShaderData.h",
+      "signatures": [
+        {
+          "line": 19,
+          "condition": "",
+          "declaration": "enum class ShaderUniformSource : std::uint8_t {\n    Draw,\n    Material,\n    Frame\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Draw",
+          "type": "",
+          "value": "0",
+          "description": "顶点 b0、space1 的 GameSproutDraw。按列主序依次写入 Model、ViewProjection、NormalMatrix 和 ObjectToClip，偏移 0、64、128、192 字节。"
+        },
+        {
+          "name": "Material",
+          "type": "",
+          "value": "1",
+          "description": "按材质属性填充反射成员，保留编译器偏移。缺少同名属性、类型错误或用到非有限浮点值都会导致打包失败。"
+        },
+        {
+          "name": "Frame",
+          "type": "",
+          "value": "2",
+          "description": "每阶段至多一个 64 字节 GameSproutFrame，依次存 Time、CameraPosition、MainLightDirection、MainLightColor 四个 float4。Time 的 xy 为累计和增量秒数，zw 为累计时间的正弦和余弦。使用它绘制时请求连续渲染。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Material 枚举值的精确相等。按材质属性填充反射成员，保留编译器偏移。缺少同名属性、类型错误或用到非有限浮点值都会导致打包失败。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeShaderData.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsMaterial(ShaderUniformSource value) {\n    return value == ShaderUniformSource::Material;\n}"
+    }
+  }
+}

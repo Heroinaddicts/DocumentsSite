@@ -1,0 +1,183 @@
+{
+  "id": "runtime-d5015fa88337f29b13fe",
+  "name": "TryMakeLookAt",
+  "description": "用双精度眼点和目标点构造世界到右手视图的变换，让目标位于视图负 Z 轴。\n从单精度眼点和目标构造视图矩阵，内部先按双精度计算再检查能否写回 float。",
+  "order": 35,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::TryMakeLookAt",
+      "header": "Math/Projection.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/Projection.h",
+      "signatures": [
+        {
+          "line": 61,
+          "condition": "",
+          "declaration": "inline bool TryMakeLookAt(WorldPoint eye, WorldPoint target, Vector3d worldUp, Mat4d& output);",
+          "parameters": [
+            {
+              "name": "eye",
+              "type": "WorldPoint",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "m",
+              "description": "eye 输入绝对世界眼点，单位为米，分量须有限。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "eye 输入绝对世界眼点，单位为米，分量须有限。"
+                }
+              ]
+            },
+            {
+              "name": "target",
+              "type": "WorldPoint",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "m",
+              "description": "target 输入世界观察目标，单位为米，须有限且与眼点不同。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "target 输入世界观察目标，单位为米，须有限且与眼点不同。"
+                }
+              ]
+            },
+            {
+              "name": "worldUp",
+              "type": "Vector3d",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "worldUp 输入世界上方向，无长度要求，须有限、非零且与视线不共线。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "worldUp 输入世界上方向，无长度要求，须有限、非零且与视线不共线。"
+                }
+              ]
+            },
+            {
+              "name": "output",
+              "type": "Mat4d &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "output 输出包含旋转基和眼点平移的 Mat4d 视图矩阵。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true 并写入视图矩阵。右向量由上方向叉乘视线得到，上方向按视线重新正交化。"
+            }
+          ]
+        },
+        {
+          "line": 75,
+          "condition": "",
+          "declaration": "inline bool TryMakeLookAt(Vector3 eye, Vector3 target, Vector3 worldUp, Mat4& output);",
+          "parameters": [
+            {
+              "name": "eye",
+              "type": "Vector3",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "m",
+              "description": "eye 输入有限的单精度眼点，单位为米，与目标使用相同原点。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "eye 输入有限的单精度眼点，单位为米，与目标使用相同原点。"
+                }
+              ]
+            },
+            {
+              "name": "target",
+              "type": "Vector3",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "m",
+              "description": "target 输入同空间的有限观察目标，单位为米，与眼点应在 float 精度下可区分。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "target 输入同空间的有限观察目标，单位为米，与眼点应在 float 精度下可区分。"
+                }
+              ]
+            },
+            {
+              "name": "worldUp",
+              "type": "Vector3",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "worldUp 输入世界上方向，无长度要求，须有限、非零且与视线不共线。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "worldUp 输入世界上方向，无长度要求，须有限、非零且与视线不共线。"
+                }
+              ]
+            },
+            {
+              "name": "output",
+              "type": "Mat4 &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "output 输出负 Z 朝前的单精度世界到视图矩阵。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "双精度视图构造及 TryNarrow 均成功时返回 true 并写入 Mat4。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "重载 1　视线或上方向不可归一化、叉积退化或矩阵非有限",
+          "effect": "返回 false，输出不变。调整目标或上方向后再试。"
+        },
+        {
+          "when": "重载 2　眼点和目标重合、方向退化、输入非有限或结果超出 float 范围",
+          "effect": "返回 false，输出不变。大坐标应直接使用 WorldPoint 重载。"
+        }
+      ],
+      "threading": "可在任意线程对稳定输入重入调用。写入同一输出对象时需要外部同步。",
+      "lifetime": "输出由调用方提供并持有，调用结束后不保留输入或输出的引用。",
+      "usage": "重载 1　成功返回 true 并写入视图矩阵。右向量由上方向叉乘视线得到，上方向按视线重新正交化。\n重载 2　双精度视图构造及 TryNarrow 均成功时返回 true 并写入 Mat4。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/Projection.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseTryMakeLookAt(WorldPoint eye, WorldPoint target, Vector3d worldUp, Mat4d& output) {\n    return GameSproutRuntime::TryMakeLookAt(eye, target, worldUp, output);\n}"
+    }
+  }
+}

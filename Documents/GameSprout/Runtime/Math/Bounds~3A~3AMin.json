@@ -1,0 +1,35 @@
+{
+  "id": "runtime-cc8c1b2c73fac25131d5",
+  "name": "Bounds::Min",
+  "description": "求单精度轴对齐包围盒沿各轴的下界。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::Bounds::Min",
+      "header": "Math/Bounds.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/Bounds.h",
+      "signatures": [
+        {
+          "line": 8,
+          "condition": "",
+          "declaration": "constexpr Vector3 Min() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector3",
+              "description": "返回 Center - Extents 的 Vector3 最小角点，单位与 Center 一致。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可在任意线程并发只读调用，计算期间须避免并发改写参与运算的对象。",
+      "lifetime": "结果按值返回，可独立于参与计算的对象使用。",
+      "usage": "返回 Center - Extents 的 Vector3 最小角点，单位与 Center 一致。\n半尺寸应非负且与中心使用同一单位。负分量可能使下界大于上界，函数不校验或重排。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/Bounds.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseMin(const Bounds& bounds) {\n    return bounds.Min();\n}"
+    }
+  }
+}

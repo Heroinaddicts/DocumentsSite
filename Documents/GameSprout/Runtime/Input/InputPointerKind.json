@@ -1,0 +1,48 @@
+{
+  "id": "runtime-5433ecdf42e376abd441",
+  "name": "InputPointerKind",
+  "description": "UI 指针来源，随设备及触点共同确定身份。",
+  "order": 59,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::InputPointerKind",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 29,
+          "condition": "",
+          "declaration": "enum class InputPointerKind : std::uint8_t {\n    Mouse,\n    Touch,\n    Pen\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Mouse",
+          "type": "",
+          "value": "0",
+          "description": "鼠标主指针。"
+        },
+        {
+          "name": "Touch",
+          "type": "",
+          "value": "1",
+          "description": "触摸屏上的独立手指。"
+        },
+        {
+          "name": "Pen",
+          "type": "",
+          "value": "2",
+          "description": "手写笔笔尖。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Touch 枚举值的精确相等。触摸屏上的独立手指。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsTouch(InputPointerKind value) {\n    return value == InputPointerKind::Touch;\n}"
+    }
+  }
+}

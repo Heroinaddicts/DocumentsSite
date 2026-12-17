@@ -1,0 +1,52 @@
+{
+  "id": "runtime-f8c869867584590c059c",
+  "name": "IScene::SetMainCamera",
+  "description": "指定游戏默认渲染相机，不改变 Scene 窗口的临时观察机位。",
+  "order": 63,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IScene::SetMainCamera",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 290,
+          "condition": "",
+          "declaration": "virtual bool SetMainCamera(ICameraComponent* camera) = 0;",
+          "parameters": [
+            {
+              "name": "camera",
+              "type": "ICameraComponent *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": true,
+              "unit": "",
+              "description": "当前场景的 Camera 组件，nullptr 表示清除。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示已接受本次绑定或清除。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "相机属于其他场景",
+          "effect": "拒绝，失败后重新查询确认当前绑定。"
+        }
+      ],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "相机仍由所属节点维护，此操作不转移所有权。",
+      "usage": "true 表示已接受本次绑定或清除。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetMainCamera(IScene& scene, ICameraComponent* camera) {\n    return scene.SetMainCamera(camera);\n}"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "fw-903d6185f1edc249",
+  "name": "Detail::PlayerBehaviour::Players",
+  "description": "从 ServerScript 或 ClientScript 的当前回调获取玩家视图。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::Detail::PlayerBehaviour::Players",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 203,
+          "condition": "",
+          "declaration": "[[nodiscard]] View Players() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "View",
+              "description": "按值返回弱绑定的 View。视图需要在原回调栈顶使用，跨回调应重新取得。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "栈顶不是原脚本，或回调已结束",
+          "effect": "查询和操作按无效视图处理。"
+        }
+      ],
+      "threading": "由 Runtime 在所属线程同步派发。不要从工作线程或另一个脚本的回调访问当前草稿。",
+      "lifetime": "由 Runtime 创建并释放脚本实例。视图和 Runtime 指针只在当前回调内借用。",
+      "usage": "继承的受保护方法。脚本直接调用 Players()，不要自行构造 Detail 层对象。规则脚本返回 ServerPlayers，表现脚本返回 ClientPlayers。",
+      "example": "const auto id = Players().Identity(Self());"
+    }
+  }
+}

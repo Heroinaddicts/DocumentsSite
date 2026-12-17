@@ -1,0 +1,6 @@
+{
+  "id": "runtime-root",
+  "name": "Runtime",
+  "description": "运行世界、场景组件、原生脚本、资源、物理与渲染的 C++20 公共接口。Runtime ABI 7，脚本模块 ABI 18。",
+  "order": 40
+}

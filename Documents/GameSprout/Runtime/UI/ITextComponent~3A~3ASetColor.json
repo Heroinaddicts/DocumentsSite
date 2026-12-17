@@ -1,0 +1,53 @@
+{
+  "id": "runtime-eb7a7b413a4f494176e2",
+  "name": "ITextComponent::SetColor",
+  "description": "修改文字的线性着色与透明度，保持字体和文本不变。",
+  "order": 57,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ITextComponent::SetColor",
+      "header": "RuntimeUIApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeUIApi.h",
+      "signatures": [
+        {
+          "line": 70,
+          "condition": "",
+          "declaration": "virtual void SetColor(Color color) = 0;",
+          "parameters": [
+            {
+              "name": "color",
+              "type": "Color",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入线性 RGBA，各分量须有限。RGB 非负，可大于 1，Alpha 在 0 到 1 之间。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入线性 RGBA，各分量须有限。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。合法颜色变化时通知组件。透明度设为零后跳过该文本的绘制。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程调用，与组件变更、布局和销毁串行执行。",
+      "lifetime": "仅在组件有效时调用。组件保存参数值，不保留调用者的存储。",
+      "usage": "无返回值。合法颜色变化时通知组件。透明度设为零后跳过该文本的绘制。\n非法颜色被整组忽略，旧颜色保留。设置同色不产生变更通知。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeUIApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseSetColor(ITextComponent& text, Color color) {\n    text.SetColor(color);\n}"
+    }
+  }
+}

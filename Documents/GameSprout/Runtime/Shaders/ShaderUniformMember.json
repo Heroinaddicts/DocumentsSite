@@ -1,0 +1,48 @@
+{
+  "id": "runtime-d9305b68365326c43e7b",
+  "name": "ShaderUniformMember",
+  "description": "材质常量块中一个经编译器反射的标量或向量字段，保留其字节偏移以便精确打包。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::ShaderUniformMember",
+      "header": "RuntimeShaderData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeShaderData.h",
+      "signatures": [
+        {
+          "line": 26,
+          "condition": "",
+          "declaration": "struct ShaderUniformMember {\n    std::string Name;\n    ShaderValueType Type=ShaderValueType::Float;\n    std::uint32_t Offset=0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Name",
+          "type": "std::string",
+          "value": "",
+          "description": "块内唯一的非空成员名。Runtime 依此在材质数值属性中查找同名、同类型的值。"
+        },
+        {
+          "name": "Type",
+          "type": "ShaderValueType",
+          "value": "ShaderValueType::Float",
+          "description": "成员的标量或向量类型，默认 Float。决定写入字节数和取值字段，材质属性类型必须完全匹配。"
+        },
+        {
+          "name": "Offset",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "相对常量块起始位置的字节偏移，默认 0，须按 4 字节对齐。整个成员应位于块内且不得与其他成员重叠。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Name。块内唯一的非空成员名。Runtime 依此在材质数值属性中查找同名、同类型的值。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeShaderData.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadName(const ShaderUniformMember& data) {\n    return data.Name;\n}"
+    }
+  }
+}

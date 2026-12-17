@@ -1,0 +1,52 @@
+{
+  "id": "runtime-4c6df5282b5dff5473e4",
+  "name": "IRuntimeRenderer::Render",
+  "description": "按显式视图向窗口或离屏目标录制并提交一帧，不推进模拟或切换主相机。",
+  "order": 50,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRuntimeRenderer::Render",
+      "header": "RuntimeRenderApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeRenderApi.h",
+      "signatures": [
+        {
+          "line": 214,
+          "condition": "",
+          "declaration": "virtual bool Render(const RenderView& view) = 0;",
+          "parameters": [
+            {
+              "name": "view",
+              "type": "const RenderView &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入视图。绘制 3D 或 UI 需要有效场景，3D 还需同一姿态的世界位置、视图矩阵与镜头设置。线性捕获限离屏 3D。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "提交成功返回 true。目标暂停或窗口暂不可用且取消成功也返回 true，此时统计宽高为零。部分资源失败可跳过对象并保留诊断。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "非法视图、非有限输入、目标获取、命令录制或提交等失败",
+          "effect": "返回 false，立即复制 GetLastError。失败或跳过后无已提交相机可读。"
+        }
+      ],
+      "threading": "宿主线程调用，禁止在 Runtime 或 provider 回调、构造期、Render 或其他渲染查询内重入。",
+      "lifetime": "仅在调用期间借用场景、调试列表与预览输入。宿主须让 Runtime、provider 和窗口活到视口释放。",
+      "usage": "调用方提供场景和相机均已配置的 RenderView。普通读回得到紧密排列的 RGBA8，连续捕获可复用视口，结束后先销毁视口。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeRenderApi.h\"\n#include \"RuntimeResourceApi.h\"\n#include <memory>\n#include <string>\n#include <vector>\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool Capture(IGameSproutRuntime& runtime, IRuntimeResourceProvider& provider,\n             const RenderView& view, std::vector<std::uint8_t>& rgba,\n             std::string& error) {\n    std::unique_ptr<IRuntimeViewport> target(\n        runtime.CreateOffscreenRenderer(640, 360, &provider, error));\n    if (!target) return false;\n    IRuntimeRenderer& renderer = *target;\n    if (!renderer.Render(view)) { error = renderer.GetLastError(); return false; }\n    return target->ReadPixels(rgba, error);\n}"
+    }
+  }
+}

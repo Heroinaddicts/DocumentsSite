@@ -1,0 +1,52 @@
+{
+  "id": "runtime-77fbe5bdef4b112e61c2",
+  "name": "IGameSproutRuntime::CreateScene",
+  "description": "新建空场景并将特殊根节点登记到此 Runtime 的场景列表。",
+  "order": 88,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::CreateScene",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 628,
+          "condition": "",
+          "declaration": "virtual IScene* CreateScene(const std::string& name) = 0;",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "const std::string &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入场景根的显示名，不作为资源路径或唯一标识。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IScene*",
+              "description": "返回带单位 Transform 的场景根，成功时安排创建通知。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "关闭中、实例 ID 耗尽、分配或创建根变换失败",
+          "effect": "返回 nullptr。"
+        }
+      ],
+      "threading": "在 Runtime 所属宿主线程调用。",
+      "lifetime": "场景由 Runtime 持有，用 DestroyScene 释放，无需手动删除。",
+      "usage": "保存场景的借用指针到当前操作结束。释放场景使用同一 Runtime 的 DestroyScene。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nIScene* OpenPreview(IGameSproutRuntime& runtime) {\n    return runtime.CreateScene(\"Preview\");\n}"
+    }
+  }
+}

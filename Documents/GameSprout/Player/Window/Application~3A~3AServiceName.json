@@ -1,0 +1,34 @@
+{
+  "id": "player-e8aa3080e5a8cc12b7d7",
+  "name": "Application::ServiceName",
+  "description": "窗口帧策略服务的注册名 GameSproutHost.Application.1。由宿主注册到对应 Runtime，脚本通常通过 Application::Find 查询并检查返回值。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "GameSproutHost::Application::ServiceName",
+      "header": "GameSproutHost/ClientHostApi.h",
+      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ClientHostApi.h",
+      "signatures": [
+        {
+          "line": 33,
+          "condition": "",
+          "declaration": "static constexpr std::string_view ServiceName = \"GameSproutHost.Application.1\";",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "当前 Runtime 没有注册此服务",
+          "effect": "Application::Find 返回 nullptr，跳过窗口设置。"
+        }
+      ],
+      "threading": "常量可直接读取。服务的注册、查询和注销均在对应 Runtime 所属线程完成。",
+      "lifetime": "名称指向静态字符串。查询结果仅供当前回调借用。",
+      "usage": "注册表按完整名称查找服务。自定义宿主注册时使用此常量，通常由脚本通过 Application::Find 完成查询和类型检查。",
+      "example": "#include <GameSproutHost/ClientHostApi.h>\nGameSproutHost::Application* WindowPolicy(GameSproutRuntime::IRuntimeServiceRegistry& registry) {\n    using GameSproutHost::Application;\n    return dynamic_cast<Application*>(registry.FindRuntimeService(Application::ServiceName));\n}"
+    }
+  }
+}

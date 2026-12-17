@@ -1,0 +1,29 @@
+{
+  "id": "runtime-dc08028ce013e2f0102c",
+  "name": "ByteBuffer",
+  "description": "独占连续字节存储，适合批量拷贝资源载荷，不共享底层分配。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::ByteBuffer",
+      "header": "Memory/ByteBuffer.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Memory/ByteBuffer.h",
+      "signatures": [
+        {
+          "line": 21,
+          "condition": "",
+          "declaration": "class ByteBuffer final {\npublic:\n    using value_type = std::uint8_t;\n    using size_type = std::size_t;\n    using iterator = value_type*;\n    using const_iterator = const value_type*;\n    ByteBuffer() noexcept = default;\n    explicit ByteBuffer(size_type count);\n    ByteBuffer(std::initializer_list<value_type> values);\n    ByteBuffer(const ByteBuffer& other);\n    ByteBuffer(ByteBuffer&& other) noexcept;\n    ByteBuffer& operator=(const ByteBuffer& other);\n    ByteBuffer& operator=(ByteBuffer&& other) noexcept;\n    ByteBuffer& operator=(std::initializer_list<value_type> values);\n    static constexpr size_type max_size() noexcept;\n    size_type size() const noexcept;\n    size_type capacity() const noexcept;\n    bool empty() const noexcept;\n    value_type* data() noexcept;\n    const value_type* data() const noexcept;\n    iterator begin() noexcept;\n    const_iterator begin() const noexcept;\n    const_iterator cbegin() const noexcept;\n    iterator end() noexcept;\n    const_iterator end() const noexcept;\n    const_iterator cend() const noexcept;\n    value_type& operator[](size_type index) noexcept;\n    const value_type& operator[](size_type index) const noexcept;\n    void clear() noexcept;\n    void swap(ByteBuffer& other) noexcept;\n    void reserve(size_type count);\n    void resize(size_type count);\n    void push_back(value_type value);\n    void assign(const value_type* first, const value_type* last);\n    template<std::contiguous_iterator Iterator> requires std::same_as<std::remove_cv_t<std::iter_value_t<Iterator>>, value_type> void assign(Iterator first, Iterator last);\n    void assign(std::initializer_list<value_type> values);\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由持有实例的线程使用，不能同时读写同一实例。",
+      "lifetime": "状态由持有者管理，跨帧保留同一实例以复用数据，释放时不再使用内部借用地址。",
+      "usage": "复制连续字节序列，非空时覆写副本首字节。扩容、交换或释放后重新获取迭代器与地址。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Memory/ByteBuffer.h\"\n#include <vector>\n#include <cstddef>\n\nusing namespace GameSproutRuntime;\n\nByteBuffer CopyBytes(const std::vector<ByteBuffer::value_type>& input) {\n    ByteBuffer copy;\n    copy.assign(input.begin(), input.end());\n    ByteBuffer::size_type size = copy.size();\n    if (size && !copy.empty()) {\n        ByteBuffer::iterator first = copy.begin();\n        ByteBuffer::const_iterator limit = copy.end();\n        if (first != limit && copy.data() == first) copy[0] = 0;\n    }\n    return copy;\n}"
+    }
+  }
+}

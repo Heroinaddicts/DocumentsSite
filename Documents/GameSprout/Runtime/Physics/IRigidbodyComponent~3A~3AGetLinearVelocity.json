@@ -1,0 +1,35 @@
+{
+  "id": "runtime-74fe0ef8aa85a904df54",
+  "name": "IRigidbodyComponent::GetLinearVelocity",
+  "description": "读取刚体组件当前保存的世界线速度，可用于固定步后判断起跳或下落方向。",
+  "order": 39,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRigidbodyComponent::GetLinearVelocity",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 88,
+          "condition": "",
+          "declaration": "virtual Vector3 GetLinearVelocity() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector3",
+              "description": "按值返回 Vector3，单位 m/s。初始为零，可能来自最近的显式写入或后端状态发布。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程读取存活组件，不与场景修改或释放并发。",
+      "lifetime": "按值返回，副本独立于组件。需要最新状态时重新读取。",
+      "usage": "按值返回 Vector3，单位 m/s。初始为零，可能来自最近的显式写入或后端状态发布。\n无失败通道。读取不会同步后端，也不提前叠加尚未执行的力、冲量或传送清速。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadLinearVelocity(const IRigidbodyComponent& body) {\n    return body.GetLinearVelocity();\n}"
+    }
+  }
+}

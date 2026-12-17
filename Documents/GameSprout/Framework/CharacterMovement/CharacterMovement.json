@@ -1,0 +1,34 @@
+{
+  "id": "fw-fc43c3298cb5e964",
+  "name": "CharacterMovement",
+  "description": "按对象身份驱动角色的连续方向或目的地运动。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutFramework::CharacterMovement",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 462,
+          "condition": "",
+          "declaration": "class CharacterMovement {\n    using ID = std::uint64_t;\n    using Point = GameSproutRuntime::WorldPoint;\npublic:\n    void Reset() noexcept;\n    MovementStatus Status() const noexcept;\n    InputDispatchResult Move(const PlayerView&, ID object, PlayerInput input);\n    InputDispatchResult MoveTo(const PlayerView& players, ID object, Point target);\n    InputDispatchResult Stop(const PlayerView& players, ID object);\n    MovementStep FixedUpdate(const PlayerView&, ID object, float seconds, MovementSettings settings = {});\n    MovementStep Drive(const PlayerView&, ID object, float seconds, MovementSettings settings = {});\n    static MovementStep Resolve(PlayerMotion pose, PlayerInput input, float seconds, MovementSettings settings = {});\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未在有效 FixedUpdate 中调用、参数非法或对象不允许模拟",
+          "effect": "返回 Status 为 Invalid 的默认 MovementStep。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程处理输入和固定步。",
+      "lifetime": "每个角色分别保存移动器和表现偏移。解绑或换控时清除历史，不保存玩家视图。",
+      "usage": "作用于水平面。每个角色仅有一个驱动者，选择 Drive 或 FixedUpdate 之一。服务器决定速度和是否接受目的地，客户端受控代理提交意图，旁观代理只推进已发布状态。此类不寻路。",
+      "example": "// CharacterMovement movement 是每个角色独立保存的成员。\nconst auto result = movement.MoveTo(Players(), Self(), {8.0, 0.0, -2.0});\n// 此后的每个固定步执行\n// 在脚本 FixedUpdate 中，dt 为当前固定步秒数。\nMovementSettings settings{};\nsettings.Speed = 4.f;\nconst auto step = movement.Drive(Players(), Self(), dt, settings);\nif (step.Status == MovementStatus::Invalid) return;"
+    }
+  }
+}

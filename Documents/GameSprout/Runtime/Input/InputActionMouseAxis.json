@@ -1,0 +1,54 @@
+{
+  "id": "runtime-d28eddc7fce092b92842",
+  "name": "InputActionMouseAxis",
+  "description": "将鼠标帧增量映射到动作的轴。",
+  "order": 23,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::InputActionMouseAxis",
+      "header": "RuntimeInputActions.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputActions.h",
+      "signatures": [
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "enum class InputActionMouseAxis : std::uint8_t {\n    DeltaX,\n    DeltaY,\n    WheelX,\n    WheelY\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "DeltaX",
+          "type": "",
+          "value": "0",
+          "description": "鼠标向右的逻辑像素增量。"
+        },
+        {
+          "name": "DeltaY",
+          "type": "",
+          "value": "1",
+          "description": "鼠标向下的逻辑像素增量。"
+        },
+        {
+          "name": "WheelX",
+          "type": "",
+          "value": "2",
+          "description": "横向滚轮步数。"
+        },
+        {
+          "name": "WheelY",
+          "type": "",
+          "value": "3",
+          "description": "纵向滚轮步数，向上为正。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 DeltaY 枚举值的精确相等。鼠标向下的逻辑像素增量。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputActions.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsDeltaY(InputActionMouseAxis value) {\n    return value == InputActionMouseAxis::DeltaY;\n}"
+    }
+  }
+}

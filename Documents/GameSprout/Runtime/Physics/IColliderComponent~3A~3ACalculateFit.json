@@ -1,0 +1,63 @@
+{
+  "id": "runtime-39bef52f615ad85644d9",
+  "name": "IColliderComponent::CalculateFit",
+  "description": "用当前对象已准备的 Mesh 局部包围盒估算基本形状和中心，适合显式拟合前预览。忽略子对象和动画蒙皮形变。",
+  "order": 54,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IColliderComponent::CalculateFit",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 109,
+          "condition": "",
+          "declaration": "virtual bool CalculateFit(ColliderFitResult&, std::string& error) const = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "ColliderFitResult &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出 ColliderFitResult。入口重置，成功后先看 HasBounds，再取以局部米为单位的 Center 和对应形状。拟合网格碰撞器时沿用其 Convex，有包围盒时中心取零。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出错误文本，入口清空。失败时读取资源提供方或拟合过程给出的诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "计算完成返回 true。缺少本地 Mesh 组件、引用为空或包围盒三轴半尺寸全零时 HasBounds 为 false。不会写回碰撞器或推进动画。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "所属对象不可用、外部资源缺少提供方、加载失败、包围盒非法或尺寸无法表示",
+          "effect": "返回 false。失败输出可能仅部分填充，保留原配置并修正资源后重试。"
+        }
+      ],
+      "threading": "Runtime 所属线程的同步 CPU 查询，可能调用准备资源提供方，无需初始化渲染器。",
+      "lifetime": "调用者持有两个输出。只在查询期间读取所属对象和准备资源，结果为数值和资源引用副本。",
+      "usage": "计算完成返回 true。缺少本地 Mesh 组件、引用为空或包围盒三轴半尺寸全零时 HasBounds 为 false。不会写回碰撞器或推进动画。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseCalculateFit(\n        const IColliderComponent& shape,\n        ColliderFitResult& output,\n        std::string& error) {\n    return shape.CalculateFit(output, error);\n}"
+    }
+  }
+}

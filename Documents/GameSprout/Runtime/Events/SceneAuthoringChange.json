@@ -1,0 +1,48 @@
+{
+  "id": "runtime-10b1a5cf540a58fded49",
+  "name": "SceneAuthoringChange",
+  "description": "作者数据变更记录，供读取者增量更新快照。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::SceneAuthoringChange",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 271,
+          "condition": "",
+          "declaration": "struct SceneAuthoringChange {\n    std::uint64_t ObjectID=0;\n    SceneNodeEventType Type;\n    std::string ComponentType;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "ObjectID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "受此变更影响的对象身份。"
+        },
+        {
+          "name": "Type",
+          "type": "SceneNodeEventType",
+          "value": "",
+          "description": "指明层级、属性或组件变化的事件种类。"
+        },
+        {
+          "name": "ComponentType",
+          "type": "std::string",
+          "value": "",
+          "description": "组件相关变更使用的稳定类型名。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 ObjectID。受此变更影响的对象身份。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadObjectID(const SceneAuthoringChange& data) {\n    return data.ObjectID;\n}"
+    }
+  }
+}

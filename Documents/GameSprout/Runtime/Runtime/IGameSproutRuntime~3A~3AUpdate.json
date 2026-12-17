@@ -1,0 +1,58 @@
+{
+  "id": "runtime-a91b77839f99d0d46c91",
+  "name": "IGameSproutRuntime::Update",
+  "description": "以零个固定步推进完整变量帧，相当于 AdvanceFrame(deltaSeconds, 0, 0)。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::Update",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 744,
+          "condition": "",
+          "declaration": "virtual void Update(float deltaSeconds) = 0;",
+          "parameters": [
+            {
+              "name": "deltaSeconds",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "s",
+              "description": "输入本帧变量时长，单位秒，须有限且非负。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入本帧变量时长，单位秒，须有限且非负。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。时长为正时先派发帧入口已有的 PostScript 回调，传 0 时保留队列。执行前置、变量更新、动画和后置阶段及通知，不执行物理步。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "时间非法、忙碌、关闭或正在构建",
+          "effect": "跳过。传 0 不启动待执行的新脚本，仅派发事件应改用 ProcessPendingEvents。"
+        }
+      ],
+      "threading": "宿主线程在构建范围外推进，禁止从帧回调重入。",
+      "lifetime": "帧开始时确定本轮组件集合，回调中新增的组件可随后初始化，从下一帧起接收帧回调。",
+      "usage": "无返回值。时长为正时先派发帧入口已有的 PostScript 回调，传 0 时保留队列。执行前置、变量更新、动画和后置阶段及通知，不执行物理步。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseUpdate(IGameSproutRuntime& runtime, float deltaSeconds) {\n    runtime.Update(deltaSeconds);\n}"
+    }
+  }
+}

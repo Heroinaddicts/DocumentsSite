@@ -1,0 +1,63 @@
+{
+  "id": "fw-d379b0d401aa902d",
+  "name": "CorrectionOffset::Advance",
+  "description": "衰减表现偏移并复核当前刚体到表现位置的通路。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::CorrectionOffset::Advance",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 183,
+          "condition": "",
+          "declaration": "[[nodiscard]] Delta Advance(const GameSproutRuntime::IRigidbodyComponent& body, float dt) noexcept;",
+          "parameters": [
+            {
+              "name": "body",
+              "type": "const GameSproutRuntime::IRigidbodyComponent&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前角色已启用的动态刚体，需要支持 IRigidbodySweep。",
+              "constraints": []
+            },
+            {
+              "name": "dt",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "秒",
+              "description": "显示帧的有限非负时长，0 不推进衰减。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Delta",
+              "description": "Delta 即 GameSproutRuntime::Vector3d，Y 为 0，单位米。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "刚体更换、通路不可靠、时间无效或偏移已经耗尽",
+          "effect": "重置并返回零向量。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程处理输入和固定步。",
+      "lifetime": "每个角色分别保存移动器和表现偏移。解绑或换控时清除历史，不保存玩家视图。",
+      "usage": "每显示帧对同一角色只调用一次，模型和相机共用结果。扫掠考虑校正高差和小坡度，最终只返回 XZ 偏移。",
+      "example": "// 每帧仅推进一次，body 为动态刚体引用。\nconst auto shift = offset.Advance(body, deltaSeconds);\nconst auto shown = body.GetGameObject()->GetTransform()->GetWorldMatrix().Translation() + shift;"
+    }
+  }
+}

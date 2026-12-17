@@ -1,0 +1,96 @@
+{
+  "id": "fw-213f7208a3230fda",
+  "name": "KinematicMotionState",
+  "description": "可复制的单段世界空间直线运动。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutFramework::KinematicMotionState",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "struct KinematicMotionState {\n    std::uint64_t Generation = 0;\n    double FromX = 0;\n    double FromY = 0;\n    double FromZ = 0;\n    double ToX = 0;\n    double ToY = 0;\n    double ToZ = 0;\n    std::uint32_t Steps = 0;\n    std::uint32_t Elapsed = 0;\n    bool DrivesObject = false;\n    std::uint64_t Stream = 0;\n    [[nodiscard]] GameSproutRuntime::WorldPoint Start() const;\n    [[nodiscard]] GameSproutRuntime::WorldPoint Target() const;\n    [[nodiscard]] bool Moving() const;\n    [[nodiscard]] GameSproutRuntime::WorldPoint Position() const;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Generation",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "运动段代次，0 表示尚未生成。"
+        },
+        {
+          "name": "FromX",
+          "type": "double",
+          "value": "0",
+          "description": "世界空间起点的 X 坐标。"
+        },
+        {
+          "name": "FromY",
+          "type": "double",
+          "value": "0",
+          "description": "世界空间起点的 Y 坐标。"
+        },
+        {
+          "name": "FromZ",
+          "type": "double",
+          "value": "0",
+          "description": "世界空间起点的 Z 坐标。"
+        },
+        {
+          "name": "ToX",
+          "type": "double",
+          "value": "0",
+          "description": "世界空间终点的 X 坐标。"
+        },
+        {
+          "name": "ToY",
+          "type": "double",
+          "value": "0",
+          "description": "世界空间终点的 Y 坐标。"
+        },
+        {
+          "name": "ToZ",
+          "type": "double",
+          "value": "0",
+          "description": "世界空间终点的 Z 坐标。"
+        },
+        {
+          "name": "Steps",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "本段总步数，零步直接取目标。"
+        },
+        {
+          "name": "Elapsed",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "采样时已推进的固定步数。"
+        },
+        {
+          "name": "DrivesObject",
+          "type": "bool",
+          "value": "false",
+          "description": "生成段的规则脚本与被驱动刚体是否在同一对象。"
+        },
+        {
+          "name": "Stream",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "复制时按接收方填写的流标记，不能用作对象实例 ID。"
+        }
+      ],
+      "errors": [],
+      "threading": "由 Runtime 在所属线程执行，运动学刚体在 FixedUpdate 中推进。",
+      "lifetime": "独立的值副本，不持有刚体或脚本。",
+      "usage": "规则脚本用 State.Read() 查看当前段，表现脚本读 State。Elapsed 标记采样时的进度，远端在固定步继续播放，网络无需逐步重发时钟。",
+      "example": "const auto segment = State.Read();\nconst auto point = segment.Position();"
+    }
+  }
+}

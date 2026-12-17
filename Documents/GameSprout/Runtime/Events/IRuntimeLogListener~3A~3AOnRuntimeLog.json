@@ -1,0 +1,47 @@
+{
+  "id": "runtime-363346c2b3539fa70141",
+  "name": "IRuntimeLogListener::OnRuntimeLog",
+  "description": "接收引擎日志，供宿主转发级别、消息及源位置。",
+  "order": 38,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRuntimeLogListener::OnRuntimeLog",
+      "header": "RuntimeLogApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLogApi.h",
+      "signatures": [
+        {
+          "line": 49,
+          "condition": "",
+          "declaration": "virtual void OnRuntimeLog(const RuntimeLogRecord& record) = 0;",
+          "parameters": [
+            {
+              "name": "record",
+              "type": "const RuntimeLogRecord &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，本次日志的 RuntimeLogRecord，包含 Level、Message、File 和 Line。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。监听者可在派发中注销，新增订阅从以后记录开始生效。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 创建线程同步执行，不要在回调中递归写 Runtime 日志。",
+      "lifetime": "记录引用只在回调中有效，异步转发需复制。宿主销毁监听者前先注销。",
+      "usage": "将监听者交给 RegisterLogListener，释放前先注销。回调内只保存需要的值，不再次写日志。\n派发中的递归日志、非所属线程写入和关闭期间的日志会被跳过。监听者异常由派发器隔离。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLogApi.h\"\n\nusing namespace GameSproutRuntime;\n\nstruct ErrorCount : IRuntimeLogListener {\n    unsigned errors = 0;\n    void OnRuntimeLog(const RuntimeLogRecord& record) override {\n        if (record.Level == RuntimeLogLevel::Error) ++errors;\n    }\n};"
+    }
+  }
+}

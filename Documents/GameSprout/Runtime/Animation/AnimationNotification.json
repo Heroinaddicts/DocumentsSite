@@ -1,0 +1,102 @@
+{
+  "id": "runtime-6779327073d29e861417",
+  "name": "AnimationNotification",
+  "description": "动画求值产生的状态变化或片段事件快照。",
+  "order": 69,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::AnimationNotification",
+      "header": "RuntimeAnimationData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationData.h",
+      "signatures": [
+        {
+          "line": 37,
+          "condition": "",
+          "declaration": "struct AnimationNotification {\n    AnimationNotificationType Type = AnimationNotificationType::ClipEvent;\n    std::uint64_t SceneID = 0;\n    std::uint64_t ObjectID = 0;\n    std::string State;\n    std::uint32_t LayerIndex = 0;\n    std::string LayerName;\n    ResourceReference Clip;\n    std::string Name;\n    std::string Payload;\n    float Time = 0;\n    float Weight = 1;\n    std::uint64_t LoopIndex = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Type",
+          "type": "AnimationNotificationType",
+          "value": "AnimationNotificationType::ClipEvent",
+          "description": "决定哪些状态和片段字段有效。"
+        },
+        {
+          "name": "SceneID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "发生通知的运行场景标识。"
+        },
+        {
+          "name": "ObjectID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "动画器所属游戏对象的运行时标识。"
+        },
+        {
+          "name": "State",
+          "type": "std::string",
+          "value": "",
+          "description": "触发事件的控制器状态名。"
+        },
+        {
+          "name": "LayerIndex",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "动画器中的层下标。"
+        },
+        {
+          "name": "LayerName",
+          "type": "std::string",
+          "value": "",
+          "description": "产生事件的图层名。"
+        },
+        {
+          "name": "Clip",
+          "type": "ResourceReference",
+          "value": "",
+          "description": "触发标记的动画片段资源。"
+        },
+        {
+          "name": "Name",
+          "type": "std::string",
+          "value": "",
+          "description": "标记事件的业务名称。"
+        },
+        {
+          "name": "Payload",
+          "type": "std::string",
+          "value": "",
+          "description": "标记附带的游戏参数文本。"
+        },
+        {
+          "name": "Time",
+          "type": "float",
+          "value": "0",
+          "description": "通知对应的动画时间，单位秒。"
+        },
+        {
+          "name": "Weight",
+          "type": "float",
+          "value": "1",
+          "description": "事件来源在混合时的权重。"
+        },
+        {
+          "name": "LoopIndex",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "区分循环播放中重复出现的同一标记。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IRuntimeListener::OnAnimationEvent 使用。接收动画 IK 求值通知，在本次 IK 阶段提供角色目标。\n回调参数仅本次可用。复制所需值，释放监听者前先注销。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationData.h\"\n\nusing namespace GameSproutRuntime;\n\nstruct EventCount : IRuntimeListener {\n    unsigned count = 0;\n    void OnSceneNodeEvent(const SceneNodeEvent&) override {}\n    void OnAnimationEvent(const AnimationNotification&) override { ++count; }\n};"
+    }
+  }
+}

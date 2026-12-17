@@ -1,0 +1,52 @@
+{
+  "id": "runtime-fbdc26569fc216411400",
+  "name": "IsValidCanvasScaleSettings",
+  "description": "在应用 UI 缩放策略前检查枚举、缩放因子、宽高权重和后备 DPI。",
+  "order": 24,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::IsValidCanvasScaleSettings",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 380,
+          "condition": "",
+          "declaration": "inline bool IsValidCanvasScaleSettings(const CanvasScaleSettings& value);",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const CanvasScaleSettings &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前 Canvas 缩放设置的只读值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "所有条件满足时返回 true，不会修正原设置。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "模式越界、非有限数、缩放或 DPI 非正、宽高匹配值不在零到一之间",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "纯值检查，可在调用方线程执行。",
+      "lifetime": "不保存参数，不访问场景或组件。",
+      "usage": "所有条件满足时返回 true，不会修正原设置。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsValidCanvasScaleSettings(const CanvasScaleSettings& value) {\n    return GameSproutRuntime::IsValidCanvasScaleSettings(value);\n}"
+    }
+  }
+}

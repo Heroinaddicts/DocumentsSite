@@ -1,0 +1,47 @@
+{
+  "id": "runtime-7db9aa9513a912ea2f56",
+  "name": "IFixedStepRuntime::UnregisterFixedStepListener",
+  "description": "立即取消指定监听者尚未收到的固定步通知。",
+  "order": 23,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IFixedStepRuntime::UnregisterFixedStepListener",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 598,
+          "condition": "",
+          "declaration": "virtual void UnregisterFixedStepListener(IFixedStepListener* listener) = 0;",
+          "parameters": [
+            {
+              "name": "listener",
+              "type": "IFixedStepListener *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "输入注册时使用的监听者指针，可传入当前回调的监听者自身。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。在前置通知中注销会跳过该监听者本步余下的通知，在后置通知中也可取消尚未轮到的监听者。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程调用，可在派发期间注销。",
+      "lifetime": "注销不释放监听者，也不中断已经进入的回调。须等回调返回后再销毁实例或卸载代码。",
+      "usage": "在已启动会话的宿主安全点订阅。示例显式推进一个固定步，只记录 Success 为真的完成事件，退出作用域前解除订阅。\n非所属线程、空指针或指针未登记时无操作。错误线程的调用不会解除订阅。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nstruct Steps : IFixedStepListener {\n    std::uint64_t started = 0, completed = 0;\n    void OnBeforeFixedStep(const FixedStepEvent& e) override { started = e.Step; }\n    void OnAfterFixedStep(const FixedStepEvent& e) override {\n        if (e.Success) completed = e.Step;\n    }\n};\nvoid InspectOneStep(IGameSproutRuntime& runtime) {\n    auto* events = dynamic_cast<IFixedStepRuntime*>(&runtime);\n    Steps steps;\n    if (!events || !events->RegisterFixedStepListener(&steps)) return;\n    runtime.FixedUpdate(1.0f / 60.0f);\n    events->UnregisterFixedStepListener(&steps);\n}"
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "id": "runtime-fbc690ce9c54e5a04be4",
+  "name": "InputOutputCommand",
+  "description": "发给宿主的单次反馈请求，仅对应 Type 的参数有效。",
+  "order": 100,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::InputOutputCommand",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 208,
+          "condition": "",
+          "declaration": "struct InputOutputCommand {\n    InputOutputType Type=InputOutputType::Reset;\n    InputDeviceId DeviceId=0;\n    InputCursorMode CursorMode=InputCursorMode::Normal;\n    float X=0;\n    float Y=0;\n    float Width=0;\n    float Height=0;\n    float Low=0;\n    float High=0;\n    std::int32_t Cursor=0;\n    std::uint32_t DurationMs=0;\n    std::uint8_t Red=0;\n    std::uint8_t Green=0;\n    std::uint8_t Blue=0;\n    bool Enabled=false;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Type",
+          "type": "InputOutputType",
+          "value": "InputOutputType::Reset",
+          "description": "决定是否处理窗口、震动、灯光或传感器参数。"
+        },
+        {
+          "name": "DeviceId",
+          "type": "InputDeviceId",
+          "value": "0",
+          "description": "设备类请求的目标设备标识。"
+        },
+        {
+          "name": "CursorMode",
+          "type": "InputCursorMode",
+          "value": "InputCursorMode::Normal",
+          "description": "请求应用的光标模式。"
+        },
+        {
+          "name": "X",
+          "type": "float",
+          "value": "0",
+          "description": "光标或输入法矩形的水平位置。"
+        },
+        {
+          "name": "Y",
+          "type": "float",
+          "value": "0",
+          "description": "光标或输入法矩形的垂直位置。"
+        },
+        {
+          "name": "Width",
+          "type": "float",
+          "value": "0",
+          "description": "输入法候选定位矩形宽度。"
+        },
+        {
+          "name": "Height",
+          "type": "float",
+          "value": "0",
+          "description": "输入法候选定位矩形高度。"
+        },
+        {
+          "name": "Low",
+          "type": "float",
+          "value": "0",
+          "description": "低频震动或左扳机强度。"
+        },
+        {
+          "name": "High",
+          "type": "float",
+          "value": "0",
+          "description": "高频震动或右扳机强度。"
+        },
+        {
+          "name": "Cursor",
+          "type": "std::int32_t",
+          "value": "0",
+          "description": "输入法矩形内光标的水平偏移，单位逻辑像素。"
+        },
+        {
+          "name": "DurationMs",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "震动持续毫秒数。"
+        },
+        {
+          "name": "Red",
+          "type": "std::uint8_t",
+          "value": "0",
+          "description": "指示灯红通道，0 至 255。"
+        },
+        {
+          "name": "Green",
+          "type": "std::uint8_t",
+          "value": "0",
+          "description": "指示灯绿通道，0 至 255。"
+        },
+        {
+          "name": "Blue",
+          "type": "std::uint8_t",
+          "value": "0",
+          "description": "指示灯蓝通道，0 至 255。"
+        },
+        {
+          "name": "Enabled",
+          "type": "bool",
+          "value": "false",
+          "description": "传感器采样请求的开关值。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IGameSproutRuntime::SendInputOutput 使用。校验输入输出请求并按类型路由到窗口或设备处理器。\n命令引用仅在处理器调用期间有效，异步平台操作需自行复制参数。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseSendInputOutput(IGameSproutRuntime& runtime, const InputOutputCommand& inputOutputCommand) {\n    return runtime.SendInputOutput(inputOutputCommand);\n}"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "runtime-fcf736f1143233e27c6d",
+  "name": "Handedness",
+  "description": "坐标系的手性，参与不同资源空间间的换基。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::Handedness",
+      "header": "Math/CoordinateSystem.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/CoordinateSystem.h",
+      "signatures": [
+        {
+          "line": 11,
+          "condition": "",
+          "declaration": "enum class Handedness {\n    RightHanded,\n    LeftHanded\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "RightHanded",
+          "type": "",
+          "value": "0",
+          "description": "按右手系确定三轴排列。"
+        },
+        {
+          "name": "LeftHanded",
+          "type": "",
+          "value": "1",
+          "description": "按左手系确定三轴排列，与 Runtime 世界约定一致。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 LeftHanded 枚举值的精确相等。按左手系确定三轴排列，与 Runtime 世界约定一致。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/CoordinateSystem.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsLeftHanded(Handedness value) {\n    return value == Handedness::LeftHanded;\n}"
+    }
+  }
+}

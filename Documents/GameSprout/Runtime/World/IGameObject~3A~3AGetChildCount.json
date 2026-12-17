@@ -1,0 +1,35 @@
+{
+  "id": "runtime-7972e4eaae9c3330a065",
+  "name": "IGameObject::GetChildCount",
+  "description": "读取当前对象的直接子节点数量。",
+  "order": 33,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameObject::GetChildCount",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 182,
+          "condition": "",
+          "declaration": "virtual std::size_t GetChildCount() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::size_t",
+              "description": "返回非负数量，不包括后代。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "限当前对象存活期间调用，返回的值可复制保存。",
+      "usage": "返回非负数量，不包括后代。\n零代表没有孩子。结构提交后数量可能改变。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadChildCount(const IGameObject& node) {\n    return node.GetChildCount();\n}"
+    }
+  }
+}

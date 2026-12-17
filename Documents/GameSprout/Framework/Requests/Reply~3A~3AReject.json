@@ -1,0 +1,58 @@
+{
+  "id": "fw-f8e488c3cd1ee72d",
+  "name": "Reply::Reject",
+  "description": "构造带原因的拒绝结果。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::Reply::Reject",
+      "header": "GameSproutFramework/Requests.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Requests.h",
+      "signatures": [
+        {
+          "line": 220,
+          "condition": "",
+          "declaration": "static Reply Reject(std::string_view reason);",
+          "parameters": [
+            {
+              "name": "reason",
+              "type": "std::string_view",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "字节",
+              "description": "非空 UTF-8 字符串，不允许内含 NUL。",
+              "constraints": [
+                {
+                  "operator": "lte",
+                  "value": "256",
+                  "description": "拒绝原因最多 256 字节。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Reply",
+              "description": "携带原因副本的拒绝结果。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "原因为空、超长或编码非法",
+          "effect": "仍为拒绝，原因改为 Invalid rejection reason。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程处理。规则与回执由 Runtime 分别派发。",
+      "lifetime": "限当前世界和原请求实例。回调传入的引用不可保留，跨帧仅保存值或票据。",
+      "usage": "从规则处理器返回该值将拒绝整个属性事务。原因可发给调用者，不应包含私有数据。",
+      "example": "return Reply::Reject(\"Out of range\");"
+    }
+  }
+}

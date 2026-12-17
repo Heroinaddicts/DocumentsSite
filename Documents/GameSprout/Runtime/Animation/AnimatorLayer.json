@@ -1,0 +1,108 @@
+{
+  "id": "runtime-ccdd6badb29ea90560d1",
+  "name": "AnimatorLayer",
+  "description": "一层状态机或共享其他层时间的同步图层。",
+  "order": 85,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::AnimatorLayer",
+      "header": "RuntimeAnimationData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationData.h",
+      "signatures": [
+        {
+          "line": 107,
+          "condition": "",
+          "declaration": "struct AnimatorLayer {\n    std::int32_t SyncedLayerIndex = -1;\n    bool SyncedLayerAffectsTiming = false;\n    bool IKPass = false;\n    std::vector<AnimatorMotionOverride> MotionOverrides;\n    std::string Name;\n    AnimatorLayerBlendingMode BlendingMode = AnimatorLayerBlendingMode::Override;\n    float DefaultWeight = 1;\n    ResourceReference Mask;\n    ResourceReference ReferenceClip;\n    float ReferenceTime = 0;\n    std::vector<AnimatorState> States;\n    std::vector<AnimatorTransition> Transitions;\n    std::uint32_t DefaultState = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "SyncedLayerIndex",
+          "type": "std::int32_t",
+          "value": "-1",
+          "description": "被同步的图层下标，−1 表示独立运行。"
+        },
+        {
+          "name": "SyncedLayerAffectsTiming",
+          "type": "bool",
+          "value": "false",
+          "description": "是否参与同步组的时间计算。"
+        },
+        {
+          "name": "IKPass",
+          "type": "bool",
+          "value": "false",
+          "description": "是否启用该层 IK 求值通知。"
+        },
+        {
+          "name": "MotionOverrides",
+          "type": "std::vector<AnimatorMotionOverride>",
+          "value": "",
+          "description": "为同步状态提供的动作替换项。"
+        },
+        {
+          "name": "Name",
+          "type": "std::string",
+          "value": "",
+          "description": "通知和调试时用于识别图层。"
+        },
+        {
+          "name": "BlendingMode",
+          "type": "AnimatorLayerBlendingMode",
+          "value": "AnimatorLayerBlendingMode::Override",
+          "description": "选择覆盖或加法姿态组合。"
+        },
+        {
+          "name": "DefaultWeight",
+          "type": "float",
+          "value": "1",
+          "description": "初始化时该层参与混合的比例。"
+        },
+        {
+          "name": "Mask",
+          "type": "ResourceReference",
+          "value": "",
+          "description": "限制图层作用范围的遮罩资源。"
+        },
+        {
+          "name": "ReferenceClip",
+          "type": "ResourceReference",
+          "value": "",
+          "description": "加法参考片段，空时用骨架静置姿态。"
+        },
+        {
+          "name": "ReferenceTime",
+          "type": "float",
+          "value": "0",
+          "description": "加法参考姿态采样秒数，限制到片段范围且不循环。"
+        },
+        {
+          "name": "States",
+          "type": "std::vector<AnimatorState>",
+          "value": "",
+          "description": "本层定义的可播放状态。"
+        },
+        {
+          "name": "Transitions",
+          "type": "std::vector<AnimatorTransition>",
+          "value": "",
+          "description": "状态切换的条件与淡化配置。"
+        },
+        {
+          "name": "DefaultState",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "启动状态在 States 中的索引。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 SyncedLayerAffectsTiming。是否参与同步组的时间计算。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationData.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadSyncedLayerAffectsTiming(const AnimatorLayer& data) {\n    return data.SyncedLayerAffectsTiming;\n}"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "runtime-27cb4b3cbfdfa4b7302e",
+  "name": "RuntimePointerId::operator==",
+  "description": "判断两个指针事件是否属于同一类设备上的同一触点，供追踪按下、移动、松开与捕获。",
+  "order": 62,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::RuntimePointerId::operator==",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 35,
+          "condition": "",
+          "declaration": "bool operator==(const RuntimePointerId&) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const RuntimePointerId &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入另一份 RuntimePointerId，只读比较 Kind、Device 和 Contact。鼠标使用零设备与零触点，笔按设备区分。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "三个成员全部相等时返回 true。事件位置、时间戳和阶段不参与比较，不修改捕获关系。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "只比较调用方提供的值，可在任意线程执行，比较期间不得并发修改输入。",
+      "lifetime": "比较期间借用两个身份值，不保存引用。设备和触点标识只按当前输入会话解释。",
+      "usage": "三个成员全部相等时返回 true。事件位置、时间戳和阶段不参与比较，不修改捕获关系。\n没有失败标志。相等不表示指针仍处于按下状态，也不能把会话内标识当作持久身份。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool Apply(const RuntimePointerId& runtimePointerId, const RuntimePointerId& runtimePointerId1) {\n    return runtimePointerId == runtimePointerId1;\n}"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "fw-91b3f709b9c19866",
+  "name": "ReplicationField::operator==",
+  "description": "逐成员比较两个投影字段。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationField::operator==",
+      "header": "GameSproutFramework/ReplicationApi.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/ReplicationApi.h",
+      "signatures": [
+        {
+          "line": 18,
+          "condition": "",
+          "declaration": "bool operator==(const ReplicationField&) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const ReplicationField&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待比较的另一个字段。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "ID、Type 和 Bits 全部相同时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由复制会话在 Runtime 所属线程同步调用。接口函数不得抛出异常。",
+      "lifetime": "字段缓冲由调用方提供。脚本接口、跨度及底层数据仅在本次调用期间借用。",
+      "usage": "对完整位模式做精确比较，浮点不使用近似相等。",
+      "example": "const bool same = previous == current;"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "runtime-c3ca7c1d1ce66b86c06e",
+  "name": "IWeatherRuntime::GetWeatherSettings",
+  "description": "读取场景保存的天气配置，用于编辑初始状态。",
+  "order": 70,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IWeatherRuntime::GetWeatherSettings",
+      "header": "RuntimeWeatherApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeWeatherApi.h",
+      "signatures": [
+        {
+          "line": 127,
+          "condition": "",
+          "declaration": "virtual bool GetWeatherSettings(const IScene&,WeatherSettings&) const = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const IScene &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入本 Runtime 中仍挂接的场景根，调用期间须有效。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入本 Runtime 中仍挂接的场景根，调用期间须有效。"
+                }
+              ]
+            },
+            {
+              "name": "",
+              "type": "WeatherSettings &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出 WeatherSettings，含开关、初始时刻、昼夜秒数、天气预设和默认闪电。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功复制设置返回 true，运行中的临时调时或混合进度需另查天气状态。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "场景无效、已脱离或属于其他 Runtime ",
+          "effect": "返回 false，输出保持原值。"
+        }
+      ],
+      "threading": "由 Runtime 所属宿主线程调用，和场景时钟、注册表及事件派发串行。",
+      "lifetime": "输出由调用方持有，内容为调用时的独立副本，不随场景继续变化。",
+      "usage": "成功复制设置返回 true，运行中的临时调时或混合进度需另查天气状态。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeWeatherApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool ReadWeatherSettings(\n        const IWeatherRuntime& weather,\n        const IScene& scene,\n        WeatherSettings& output) {\n    return weather.GetWeatherSettings(scene, output);\n}"
+    }
+  }
+}

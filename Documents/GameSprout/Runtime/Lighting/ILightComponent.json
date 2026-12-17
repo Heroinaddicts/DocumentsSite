@@ -1,0 +1,29 @@
+{
+  "id": "runtime-560e6c613db7e4f63a92",
+  "name": "ILightComponent",
+  "description": "附着到游戏对象的光源组件，整体参数校验失败保留此前设置。",
+  "order": 33,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::ILightComponent",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 271,
+          "condition": "",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE ILightComponent : public IComponent {\npublic:\n    virtual const LightSettings& GetSettings() const = 0;\n    virtual bool SetSettings(const LightSettings& settings) = 0;\n    bool IsEnabled() const;\n    bool SetEnabled(bool enabled);\n    LightType GetLightType() const;\n    bool SetLightType(LightType type);\n    GameSproutRuntime::Color GetColor() const;\n    bool SetColor(GameSproutRuntime::Color color);\n    float GetIntensity() const;\n    bool SetIntensity(float intensity);\n    std::uint32_t GetCullingMask() const;\n    bool SetCullingMask(std::uint32_t mask);\n    float GetRange() const;\n    bool SetRange(float metres);\n    float GetInnerSpotAngleDegrees() const;\n    float GetOuterSpotAngleDegrees() const;\n    bool SetSpotAngles(float innerDegrees,float outerDegrees);\n    const LightShadowSettings& GetShadows() const;\n    bool SetShadows(const LightShadowSettings& shadows);\n    virtual void RequestShadowRefresh() = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "对象和组件由 Runtime 管理。移除、停用或销毁后重新查找，不跨生命周期持有指针。",
+      "usage": "取得整份灯光配置，便于同时编辑锥角、射程和阴影近平面。\n只读引用借自组件，后续设置会改变所见内容，移除前需要快照请按值复制。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\ndecltype(auto) ReadSettings(const ILightComponent& light) {\n    return light.GetSettings();\n}"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "runtime-3d4181ef769eaee14fe0",
+  "name": "IGameObject::GetLayer",
+  "description": "读取对象所在的单个 Layer 槽位。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameObject::GetLayer",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 164,
+          "condition": "",
+          "declaration": "virtual std::uint8_t GetLayer() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint8_t",
+              "description": "返回 0 到 31 的索引，生成位掩码时用 1u 左移此索引。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "限当前对象存活期间调用，返回的值可复制保存。",
+      "usage": "返回 0 到 31 的索引，生成位掩码时用 1u 左移此索引。\n未命名槽位仍合法，此值本身不是掩码。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadLayer(const IGameObject& node) {\n    return node.GetLayer();\n}"
+    }
+  }
+}

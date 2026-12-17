@@ -1,0 +1,47 @@
+{
+  "id": "runtime-d733c5855ea266de95be",
+  "name": "IVegetationLODView::SetVegetationLODEnabled",
+  "description": "为本视口切换植被自动细节简化，用于核对原始网格和自动分档。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IVegetationLODView::SetVegetationLODEnabled",
+      "header": "RuntimeTerrainVegetationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeTerrainVegetationApi.h",
+      "signatures": [
+        {
+          "line": 51,
+          "condition": "",
+          "declaration": "virtual void SetVegetationLODEnabled(bool enabled)=0;",
+          "parameters": [
+            {
+              "name": "enabled",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，true 开启自动 LOD，false 关闭。初始为开启。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。实际改变时使上次准备的绘制列表失效，待下次准备时生效。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在视口所属的宿主线程访问，与渲染提交串行。",
+      "lifetime": "开关只属于提供 IVegetationLODView 的该视口，视口销毁后失效。",
+      "usage": "无返回值。实际改变时使上次准备的绘制列表失效，待下次准备时生效。\n重复设置无操作。不会改写原型部件的显式距离区间，也不为不可简化网格生成档位。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeTerrainVegetationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseSetVegetationLODEnabled(IVegetationLODView& vegetationLODView, bool enabled) {\n    vegetationLODView.SetVegetationLODEnabled(enabled);\n}"
+    }
+  }
+}

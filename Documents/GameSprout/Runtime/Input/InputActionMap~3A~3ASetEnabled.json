@@ -1,0 +1,47 @@
+{
+  "id": "runtime-61892e3b15a2e3c72c5d",
+  "name": "InputActionMap::SetEnabled",
+  "description": "临时暂停或恢复整张动作表的计算，同时隔离两个阶段的按键历史。",
+  "order": 52,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::InputActionMap::SetEnabled",
+      "header": "RuntimeInputActions.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputActions.h",
+      "signatures": [
+        {
+          "line": 127,
+          "condition": "",
+          "declaration": "void SetEnabled(bool enabled);",
+          "parameters": [
+            {
+              "name": "enabled",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 false 停止求值，true 恢复后续求值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。开关发生变化时调用 Reset，清空读数和焦点历史，保留所有绑定。重新启用后须再次求值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由动作表拥有者串行调用。脚本通常在宿主线程配置和求值，表内没有并发写入保护。",
+      "lifetime": "动作与配置归动作表所有，状态由后续求值或重置更新。",
+      "usage": "无返回值。开关发生变化时调用 Reset，清空读数和焦点历史，保留所有绑定。重新启用后须再次求值。\n重复设置当前值不重置状态。切换不会合成按键释放，也不会改变其他动作表或底层输入开关。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputActions.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseSetEnabled(InputActionMap& actions, bool enabled) {\n    actions.SetEnabled(enabled);\n}"
+    }
+  }
+}

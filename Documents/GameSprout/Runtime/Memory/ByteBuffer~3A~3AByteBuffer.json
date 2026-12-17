@@ -1,0 +1,117 @@
+{
+  "id": "runtime-063114fa9bf7a90915d5",
+  "name": "ByteBuffer::ByteBuffer",
+  "description": "构造未分配存储的空字节缓冲区。\n建立指定有效字节数的缓冲区并将所有新字节清零。\n按初始化列表的元素顺序复制字节，花括号中的单个数值也表示一个字节。\n深拷贝源缓冲区的有效前缀，不复制预留的空闲容量。\n移动构造时接管源数组及其预留容量，无需复制有效字节。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ByteBuffer::ByteBuffer",
+      "header": "Memory/ByteBuffer.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Memory/ByteBuffer.h",
+      "signatures": [
+        {
+          "line": 28,
+          "condition": "",
+          "declaration": "ByteBuffer() noexcept = default;",
+          "parameters": [],
+          "returns": []
+        },
+        {
+          "line": 29,
+          "condition": "",
+          "declaration": "explicit ByteBuffer(size_type count);",
+          "parameters": [
+            {
+              "name": "count",
+              "type": "size_type",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "count 输入初始有效字节数，范围为 0 到 max_size()。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "count 输入初始有效字节数，范围为 0 到 max_size()。"
+                }
+              ]
+            }
+          ],
+          "returns": []
+        },
+        {
+          "line": 30,
+          "condition": "",
+          "declaration": "ByteBuffer(std::initializer_list<value_type> values);",
+          "parameters": [
+            {
+              "name": "values",
+              "type": "std::initializer_list<value_type>",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "values 输入按顺序排列的 uint8_t 字节列表，每项为 0 到 255，允许空列表。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        },
+        {
+          "line": 31,
+          "condition": "",
+          "declaration": "ByteBuffer(const ByteBuffer& other);",
+          "parameters": [
+            {
+              "name": "other",
+              "type": "const ByteBuffer &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "other 输入只读源缓冲区，复制期间须保证有效字节可读。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "other 输入只读源缓冲区，复制期间须保证有效字节可读。"
+                }
+              ]
+            }
+          ],
+          "returns": []
+        },
+        {
+          "line": 32,
+          "condition": "",
+          "declaration": "ByteBuffer(ByteBuffer&& other) noexcept;",
+          "parameters": [
+            {
+              "name": "other",
+              "type": "ByteBuffer &&",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "other 输入输出，可被移走的源缓冲区，调用后变为未分配的空对象。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "重载 1　可在任意线程构造独立缓冲区，构造期间保持输入稳定，构造结束后再共享对象。\n重载 2　可在任意线程构造独立缓冲区，构造期间保持输入稳定，构造结束后再共享对象。\n重载 3　可在任意线程构造独立缓冲区，构造期间保持输入稳定，构造结束后再共享对象。\n重载 4　可在任意线程构造独立缓冲区，构造期间保持输入稳定，构造结束后再共享对象。\n重载 5　可在任意线程构造，移动期间独占源缓冲区并同步对其借出存储的访问。",
+      "lifetime": "重载 1　对象自行管理后续申请的数组，销毁空对象不需要调用方释放内存。\n重载 2　新对象独占其数组，析构时释放。data() 仅提供借用访问。\n重载 3　新对象独占字节数组，析构时以 delete[] 释放，复制内容与来源相互独立。\n重载 4　新对象独占字节数组，析构时以 delete[] 释放，复制内容与来源相互独立。\n重载 5　新对象成为原数组的唯一属主，原数据指针仍指向转移后的数组。源对象可以重新填充。",
+      "usage": "复制连续字节序列，非空时覆写副本首字节。扩容、交换或释放后重新获取迭代器与地址。\n重载 1　新对象的 size() 与 capacity() 都为零，data() 为 nullptr，不分配数组。\n重载 2　构造时调用 resize(count)，大小与容量均为 count。count 为零时不分配。\n重载 3　构造含列表全部元素的缓冲区，初始大小和容量均为列表长度。空列表不分配。\n重载 4　新对象的大小和容量都等于 other.size()。即使源已预留容量，空源也产生未分配的空副本。\n重载 5　新对象取得原指针、长度和容量。other.data() 变为 nullptr，大小和容量都清零。\n重载 1　构造为 noexcept。首次写入前应通过 resize、push_back 或 assign 建立有效字节范围。\n重载 2、3　超过 max_size() 抛 std::length_error，数组分配失败会传播 std::bad_alloc。\n重载 4　有效源的长度已受 max_size() 限制。分配新数组失败时传播 std::bad_alloc，源不变。\n重载 5　noexcept，通过与默认空对象交换完成，移动空缓冲区也有效。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Memory/ByteBuffer.h\"\n#include <vector>\n#include <cstddef>\n\nusing namespace GameSproutRuntime;\n\nByteBuffer CopyBytes(const std::vector<ByteBuffer::value_type>& input) {\n    ByteBuffer copy;\n    copy.assign(input.begin(), input.end());\n    ByteBuffer::size_type size = copy.size();\n    if (size && !copy.empty()) {\n        ByteBuffer::iterator first = copy.begin();\n        ByteBuffer::const_iterator limit = copy.end();\n        if (first != limit && copy.data() == first) copy[0] = 0;\n    }\n    return copy;\n}"
+    }
+  }
+}

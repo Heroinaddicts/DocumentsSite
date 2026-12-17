@@ -1,0 +1,35 @@
+{
+  "id": "runtime-9a4e7ac2dae42a2d5f7a",
+  "name": "IGameSproutRuntime::GetMeshCollisionCooker",
+  "description": "取得离线网格碰撞烹制函数与后端产物格式标识。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::GetMeshCollisionCooker",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 795,
+          "condition": "",
+          "declaration": "virtual MeshCollisionCooker GetMeshCollisionCooker() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "MeshCollisionCooker",
+              "description": "按值返回函数指针及格式，调用 Cook 可分别生成三角网格与凸包数据。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在宿主线程获取描述符，烹制函数不依赖实例状态，可在工作线程调用。",
+      "lifetime": "描述符可复制，函数仅在 Runtime 模块仍加载时有效。",
+      "usage": "在宿主安全点调用 GetMeshCollisionCooker 取得入口，确认实现可用且库保持加载后再处理输入。\n烹制输入无法解码或缺少顶点会失败。成功也可能有不支持的形状，使用前分别检查输出是否为空。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeResourceApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool Cook(const IGameSproutRuntime& runtime, const MeshCollisionBakeInput& input,\n          CookedMeshCollisionData& output, std::string& error) {\n    MeshCollisionCooker cooker = runtime.GetMeshCollisionCooker();\n    fCookMeshCollision bake = cooker.Cook;\n    return bake && bake(input, output, error);\n}"
+    }
+  }
+}

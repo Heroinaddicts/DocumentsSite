@@ -1,0 +1,34 @@
+{
+  "id": "fw-7bcfa8bb25b44f81",
+  "name": "Schema",
+  "description": "描述状态类型 T 的字段表与读写视图。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutFramework::Schema",
+      "header": "GameSproutFramework/Schema.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Schema.h",
+      "signatures": [
+        {
+          "line": 23,
+          "condition": "",
+          "declaration": "template<class T> struct Schema;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未生成特化",
+          "effect": "主模板只有声明。ValidSchema<T>() 对缺少必要元数据的类型返回 false。"
+        }
+      ],
+      "threading": "编译期计算与声明扫描不依赖运行世界。",
+      "lifetime": "把状态声明放在独立的 .state.h 中。在规则与表现脚本中包含生成的 GameLogic.attributes.h。",
+      "usage": "脚本工程包含生成头后再实例化 AttributeStore<T>。Writer 绑定草稿，Reader 是普通投影，OwnerReader 增加私有字段。内置 KinematicMotionState 已有特化。",
+      "example": "// 已包含 GameLogic.attributes.h\nstatic_assert(ValidSchema<Vitals>());\nconstexpr auto fields = Schema<Vitals>::Fields;"
+    }
+  }
+}

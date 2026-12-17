@@ -1,0 +1,97 @@
+{
+  "id": "runtime-0a4f8a8314243a597358",
+  "name": "IAnimatorComponent::CrossFade",
+  "description": "从当前控制器状态向目标状态混合。打断已有过渡时可从冻结的混合姿势继续。",
+  "order": 38,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::CrossFade",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 54,
+          "condition": "",
+          "declaration": "virtual bool CrossFade(const std::string&, float seconds, float normalizedTime = 0, std::uint32_t layer = 0) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const std::string &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入源层中的状态名，空串使用其默认状态。",
+              "constraints": []
+            },
+            {
+              "name": "seconds",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "s",
+              "description": "过渡时长，以秒计，有限且非负，0 立即切换，时钟受 Animator 速度影响。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "过渡时长，以秒计，有限且非负，0 立即切换，时钟受 Animator 速度影响。"
+                }
+              ]
+            },
+            {
+              "name": "normalizedTime",
+              "type": "float",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "",
+              "description": "输入非负有限的目标状态归一化起点，0 为开头，1 为一段时长。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入非负有限的目标状态归一化起点，0 为开头，1 为一段时长。"
+                }
+              ]
+            },
+            {
+              "name": "layer",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "",
+              "description": "输入零基层号，默认 0。同步层转到其源层，影响整组。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示过渡已启动或立即切换完成，同步层跟随并启动控制器播放。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "时间、层、状态或采样无效",
+          "effect": "返回 false。查找目标状态前可能已停直接片段，失败后核对播放快照再恢复。"
+        }
+      ],
+      "threading": "宿主线程调用。可能惰性加载骨架和控制器，资源回调中不可重入。",
+      "lifetime": "组件由 Runtime 持有。对象移除、组件销毁或世界切换后须重新查询。",
+      "usage": "true 表示过渡已启动或立即切换完成，同步层跟随并启动控制器播放。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseCrossFade(IAnimatorComponent& animator, const std::string& name, float seconds) {\n    return animator.CrossFade(name, seconds);\n}"
+    }
+  }
+}

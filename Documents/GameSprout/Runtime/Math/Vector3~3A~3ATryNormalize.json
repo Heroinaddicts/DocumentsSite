@@ -1,0 +1,52 @@
+{
+  "id": "runtime-bd459c589355c8b811c6",
+  "name": "Vector3::TryNormalize",
+  "description": "稳定地计算单精度单位方向，先按最大分量绝对值缩放，再求长度。",
+  "order": 63,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::Vector3::TryNormalize",
+      "header": "Math/Vector3.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/Vector3.h",
+      "signatures": [
+        {
+          "line": 21,
+          "condition": "",
+          "declaration": "bool TryNormalize(Vector3& output) const;",
+          "parameters": [
+            {
+              "name": "output",
+              "type": "Vector3 &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "output 输出无量纲 Vector3 单位方向。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "输入有限且非零时返回 true 并写入与输入同向的归一化向量。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "任一分量非有限或全部为零",
+          "effect": "返回 false，输出保持原值。"
+        }
+      ],
+      "threading": "可在任意线程对稳定输入重入调用。写入同一输出对象时需要外部同步。",
+      "lifetime": "输出由调用方提供并持有，调用结束后不保留输入或输出的引用。",
+      "usage": "输入有限且非零时返回 true 并写入与输入同向的归一化向量。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/Vector3.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseTryNormalize(const Vector3& vector3, Vector3& output) {\n    return vector3.TryNormalize(output);\n}"
+    }
+  }
+}

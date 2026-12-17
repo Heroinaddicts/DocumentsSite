@@ -1,0 +1,35 @@
+{
+  "id": "runtime-c69332bb4715a7d1a7c6",
+  "name": "IMeshRendererComponent::GetReceiveShadows",
+  "description": "查询网格是否允许内置 Lit 材质接收阴影。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IMeshRendererComponent::GetReceiveShadows",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 436,
+          "condition": "",
+          "declaration": "virtual bool GetReceiveShadows() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "返回接收开关，默认 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 的宿主线程访问组件，与场景更新串行。",
+      "lifetime": "组件由节点拥有，返回值为独立副本，组件移除后不可继续调用。",
+      "usage": "返回接收开关，默认 true。\n不决定是否投射阴影，也不保证当前视图有可用阴影贴图。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool ReadReceiveShadows(const IMeshRendererComponent& meshRenderer) {\n    return meshRenderer.GetReceiveShadows();\n}"
+    }
+  }
+}

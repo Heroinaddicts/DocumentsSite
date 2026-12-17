@@ -1,0 +1,58 @@
+{
+  "id": "runtime-195e5d6757be7b75928d",
+  "name": "IRigidbodyComponent::SetLinearVelocity",
+  "description": "替换组件缓存中的世界线速度，适合直接指定运动速度，不按力或冲量累加。",
+  "order": 40,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRigidbodyComponent::SetLinearVelocity",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 89,
+          "condition": "",
+          "declaration": "virtual bool SetLinearVelocity(Vector3) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "Vector3",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "m/s",
+              "description": "输入世界速度 Vector3，三轴单位 m/s，所有分量必须有限。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入世界速度 Vector3，三轴单位 m/s，所有分量必须有限。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "合法返回 true，更新线速度并递增速度修订，保留角速度。全冻结时写入零。提交本身不要求启用或动态类型。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "任一分量非有限",
+          "effect": "返回 false，旧缓存不变。禁用时不会立即驱动后端。同一组件因配置或几何改变而重建后端时可能沿用旧速度，需先完成重建，再单独写速度。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程提交，可在脚本固定更新中调用。由后续物理同步处理。",
+      "lifetime": "按值写入组件缓存，后续模拟发布可覆盖该值，会话重置时清零。",
+      "usage": "合法返回 true，更新线速度并递增速度修订，保留角速度。全冻结时写入零。提交本身不要求启用或动态类型。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetLinearVelocity(IRigidbodyComponent& body, Vector3 direction) {\n    return body.SetLinearVelocity(direction);\n}"
+    }
+  }
+}

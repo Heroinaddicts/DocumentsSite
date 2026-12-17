@@ -1,0 +1,58 @@
+{
+  "id": "runtime-f1313dc81d5ccb7d15a2",
+  "name": "TerrainVegetationStream::NeedsRefresh",
+  "description": "判断视点变化或提供器修订变化是否要求重新提取当前视口的外置植被。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::TerrainVegetationStream::NeedsRefresh",
+      "header": "RuntimeVegetationStream.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeVegetationStream.h",
+      "signatures": [
+        {
+          "line": 50,
+          "condition": "",
+          "declaration": "bool NeedsRefresh(const IRuntimeResourceProvider& resources,WorldPoint eye) const;",
+          "parameters": [
+            {
+              "name": "resources",
+              "type": "const IRuntimeResourceProvider &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，当前资源提供器，用来核对块与原型的修订号。",
+              "constraints": []
+            },
+            {
+              "name": "eye",
+              "type": "WorldPoint",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "m",
+              "description": "输入，相机世界坐标，单位米。按视点到宿主世界包围盒的最近距离比较。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "跨越加载边界或范围内的资源修订变化时为 true。加载失败的条目还会检查提供器总修订号。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由当前视口在主线程串行使用，不能与同一缓存的提取或清理并发。",
+      "lifetime": "提供器仅在查询期间使用，返回布尔值，缓存内容不变。",
+      "usage": "跨越加载边界或范围内的资源修订变化时为 true。加载失败的条目还会检查提供器总修订号。\n只检查已有记录，不主动装载块，也不检测未更新的宿主变换。移动宿主另查 HostsChanged。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeVegetationStream.h\"\n#include \"RuntimeResourceApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseNeedsRefresh(\n        const TerrainVegetationStream& stream,\n        const IRuntimeResourceProvider& resources,\n        WorldPoint eye) {\n    return stream.NeedsRefresh(resources, eye);\n}"
+    }
+  }
+}

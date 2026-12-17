@@ -1,0 +1,42 @@
+{
+  "id": "fw-aa971b5fcca48b23",
+  "name": "EditResult",
+  "description": "返回事务结果和提交后的观察者异常标记。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutFramework::EditResult",
+      "header": "GameSproutFramework/Attributes.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Attributes.h",
+      "signatures": [
+        {
+          "line": 24,
+          "condition": "",
+          "declaration": "struct EditResult {\n    EditStatus Status;\n    bool ObserverFailed = false;\n    explicit operator bool() const noexcept;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Status",
+          "type": "EditStatus",
+          "value": "",
+          "description": "本次编辑状态。"
+        },
+        {
+          "name": "ObserverFailed",
+          "type": "bool",
+          "value": "false",
+          "description": "提交后观察者抛出异常或试图修改已封存草稿。"
+        }
+      ],
+      "errors": [],
+      "threading": "编辑、注册、通知、注销和析构都在同一世界的所属线程串行完成。",
+      "lifetime": "编辑器和字段代理只供当前事务使用。跨回调保留值副本或订阅句柄。",
+      "usage": "若已提交但 ObserverFailed 为真，应检查观察逻辑，勿重做本次结算。",
+      "example": "EditResult result = store.Edit([](auto& w) { w.Health = 80.f; });\nif (result.Status == EditStatus::Committed) { auto ids = store.TakeChanges(); }"
+    }
+  }
+}

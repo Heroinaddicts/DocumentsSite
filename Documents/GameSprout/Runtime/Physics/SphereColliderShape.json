@@ -1,0 +1,36 @@
+{
+  "id": "runtime-7c413e921844e79074f8",
+  "name": "SphereColliderShape",
+  "description": "由中心到表面的距离定义碰撞球。",
+  "order": 89,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::SphereColliderShape",
+      "header": "RuntimePhysicsData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
+      "signatures": [
+        {
+          "line": 48,
+          "condition": "",
+          "declaration": "struct SphereColliderShape {\n    float Radius=0.5f;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Radius",
+          "type": "float",
+          "value": "0.5f",
+          "description": "局部球半径，单位米。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 ISphereColliderComponent::SetShape 使用。修改球半径，世界中的球保持圆形，不随非均匀缩放变成椭球。\n组件保存配置值，不保留实参地址。组件由 Runtime 持有，移除后须重新查找。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsData.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetShape(\n        ISphereColliderComponent& sphereCollider,\n        const SphereColliderShape& sphereColliderShape) {\n    return sphereCollider.SetShape(sphereColliderShape);\n}"
+    }
+  }
+}

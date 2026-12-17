@@ -1,0 +1,42 @@
+{
+  "id": "runtime-f864c9d8766febfd6619",
+  "name": "ResourceReference",
+  "description": "仅保存资源身份，不持有源文件、预处理产物或 GPU 对象。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::ResourceReference",
+      "header": "ResourceReference.h",
+      "source": "GameSprout/GameSproutRuntime/Api/ResourceReference.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "struct ResourceReference {\n    std::string Guid;\n    std::uint64_t LocalID = 0;\n    bool operator==(const ResourceReference&) const = default;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Guid",
+          "type": "std::string",
+          "value": "",
+          "description": "资源 GUID 的规范字符串，空字符串表示未绑定。"
+        },
+        {
+          "name": "LocalID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "同一资产内区分主产物和子资源的编号。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "此例仅核对来源。还须检查 LocalID 才能判断是否对应有效的内置网格。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"ResourceReference.h\"\n#include \"RuntimeBuiltinResources.h\"\n\nusing namespace GameSproutRuntime;\n\nbool HasBuiltinGuid(const ResourceReference& reference) {\n    return reference.Guid == BuiltinMeshGuid;\n}"
+    }
+  }
+}

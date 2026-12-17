@@ -1,0 +1,54 @@
+{
+  "id": "runtime-2c8ac251ffc04fd02547",
+  "name": "ShaderProgramFormat",
+  "description": "预处理程序的代码格式枚举。Runtime 将选定格式的字节交给图形设备，不负责把源 HLSL 编译成这些格式。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::ShaderProgramFormat",
+      "header": "RuntimeShaderData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeShaderData.h",
+      "signatures": [
+        {
+          "line": 16,
+          "condition": "",
+          "declaration": "enum class ShaderProgramFormat : std::uint8_t {\n    SPIRV,\n    MSL,\n    DXIL,\n    Metallib\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "SPIRV",
+          "type": "",
+          "value": "0",
+          "description": "供 Vulkan 等支持该格式的设备使用的 SPIR-V 模块，长度须为 4 字节倍数且不少于 20 字节。"
+        },
+        {
+          "name": "MSL",
+          "type": "",
+          "value": "1",
+          "description": "供 Metal 后端使用的着色语言源码，字节数组必须包含最后的 NUL 终止符。"
+        },
+        {
+          "name": "DXIL",
+          "type": "",
+          "value": "2",
+          "description": "Direct3D 12 使用的 DXIL 二进制代码，需要与阶段及入口一致的预编译产物。"
+        },
+        {
+          "name": "Metallib",
+          "type": "",
+          "value": "3",
+          "description": "预编译 Metal 库。Runtime 只保留符合当前 macOS、iOS 真机或 iOS 模拟器目标的库变体。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 MSL 枚举值的精确相等。供 Metal 后端使用的着色语言源码，字节数组必须包含最后的 NUL 终止符。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeShaderData.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsMSL(ShaderProgramFormat value) {\n    return value == ShaderProgramFormat::MSL;\n}"
+    }
+  }
+}

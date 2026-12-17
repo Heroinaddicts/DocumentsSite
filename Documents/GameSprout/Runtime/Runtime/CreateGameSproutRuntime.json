@@ -1,0 +1,40 @@
+{
+  "id": "runtime-6e9c6700c85f429c62f5",
+  "name": "CreateGameSproutRuntime",
+  "description": "从已匹配的 SDK 创建一套独立 Runtime，供宿主管理场景、资源服务与执行循环。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "CreateGameSproutRuntime",
+      "header": "GameSproutRuntimeExport.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeExport.h",
+      "signatures": [
+        {
+          "line": 45,
+          "condition": "",
+          "declaration": "extern \"C\" GAMESPROUT_RUNTIME_API GameSproutRuntime::IGameSproutRuntime* GAMESPROUT_RUNTIME_CALL CreateGameSproutRuntime() noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "GameSproutRuntime::IGameSproutRuntime*",
+              "description": "成功返回新建的 IGameSproutRuntime 指针，尚需宿主设置资源提供器并装载场景。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "构造或分配抛出的异常在工厂内捕获，失败",
+          "effect": "返回 nullptr。先核对动态库 ABI。"
+        }
+      ],
+      "threading": "由准备驱动 Runtime 的宿主线程创建，后续日志等服务依赖此线程。",
+      "lifetime": "所有权交给调用方。销毁 Runtime 前保持借用的服务和游戏模块有效，删除实例后再卸载引擎库。",
+      "usage": "直接链接工厂时先核对 SDK 与库的版本，判空后再配置世界。用独立的作用域持有视口，确保其先于 Runtime 释放。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"GameSproutRuntimeExport.h\"\n#include <memory>\n\nusing namespace GameSproutRuntime;\n\nstd::unique_ptr<IGameSproutRuntime> NewWorld() {\n    fCreateGameSproutRuntime factory = &CreateGameSproutRuntime;\n    return std::unique_ptr<IGameSproutRuntime>(factory());\n}"
+    }
+  }
+}

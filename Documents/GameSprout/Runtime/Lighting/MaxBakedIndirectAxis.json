@@ -1,0 +1,29 @@
+{
+  "id": "runtime-b076e7d66a75684868f1",
+  "name": "MaxBakedIndirectAxis",
+  "description": "间接光采样网格任一坐标轴允许的最大采样数。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "GameSproutRuntime::MaxBakedIndirectAxis",
+      "header": "RuntimeIndirectLightingData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeIndirectLightingData.h",
+      "signatures": [
+        {
+          "line": 31,
+          "condition": "",
+          "declaration": "inline constexpr std::uint32_t MaxBakedIndirectAxis=32;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期常量，读取不需要 Runtime 会话。",
+      "lifetime": "常量随相应定义所在程序或库生效。",
+      "usage": "只检查体数和一条轴的上限。提交时还要验证所有维度以及采样数组长度。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeIndirectLightingData.h\"\n#include <cstdint>\n#include <cstddef>\n\nusing namespace GameSproutRuntime;\n\nbool FitsGrid(std::size_t count, std::uint32_t axisSamples) {\n    return count <= MaxBakedIndirectVolumes && axisSamples <= MaxBakedIndirectAxis;\n}"
+    }
+  }
+}

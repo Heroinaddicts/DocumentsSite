@@ -1,0 +1,66 @@
+{
+  "id": "runtime-86faf8ad461d504307e6",
+  "name": "CameraSettings",
+  "description": "相机投影、可见距离及分层过滤设置。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::CameraSettings",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 443,
+          "condition": "",
+          "declaration": "struct CameraSettings {\n    CameraProjection Projection = CameraProjection::Perspective;\n    float VerticalFovRadians = DegreesToRadians(60.0f);\n    float OrthographicHeight = 10.0f;\n    float NearPlane = 0.1f;\n    float FarPlane = 1000.0f;\n    std::uint32_t CullingMask = 0xFFFFFFFFu;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Projection",
+          "type": "CameraProjection",
+          "value": "CameraProjection::Perspective",
+          "description": "选择透视或正交投影。"
+        },
+        {
+          "name": "VerticalFovRadians",
+          "type": "float",
+          "value": "DegreesToRadians(60.0f)",
+          "description": "透视垂直视场角，单位弧度，默认对应 60 度。"
+        },
+        {
+          "name": "OrthographicHeight",
+          "type": "float",
+          "value": "10.0f",
+          "description": "正交画面覆盖的完整垂直跨度，单位米。"
+        },
+        {
+          "name": "NearPlane",
+          "type": "float",
+          "value": "0.1f",
+          "description": "近裁剪面距相机的米数。"
+        },
+        {
+          "name": "FarPlane",
+          "type": "float",
+          "value": "1000.0f",
+          "description": "远裁剪面距相机的米数。"
+        },
+        {
+          "name": "CullingMask",
+          "type": "std::uint32_t",
+          "value": "0xFFFFFFFFu",
+          "description": "允许进入相机视野的对象层位，初值包含全部 32 层。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "先复制当前相机设置，保持投影模式及剔除掩码，只调整近远平面。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool ChangeRange(ICameraComponent& camera) {\n    CameraSettings settings = camera.GetSettings();\n    settings.NearPlane = 0.1f;\n    settings.FarPlane = 1000.0f;\n    return camera.SetSettings(settings);\n}"
+    }
+  }
+}

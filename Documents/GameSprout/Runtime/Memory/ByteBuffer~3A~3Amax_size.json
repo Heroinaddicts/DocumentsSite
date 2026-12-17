@@ -1,0 +1,35 @@
+{
+  "id": "runtime-6c1d44c01673cd3f1fdb",
+  "name": "ByteBuffer::max_size",
+  "description": "查询由指针差值类型决定的缓冲区理论长度上限。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ByteBuffer::max_size",
+      "header": "Memory/ByteBuffer.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Memory/ByteBuffer.h",
+      "signatures": [
+        {
+          "line": 58,
+          "condition": "",
+          "declaration": "static constexpr size_type max_size() noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "size_type",
+              "description": "返回 std::numeric_limits<std::ptrdiff_t>::max() 转为 size_type 后的字节数，是编译期常量。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "静态常量查询，无共享可变状态，可在任意线程并发调用。",
+      "lifetime": "结果为常量值，不依赖缓冲区实例或其存储。",
+      "usage": "返回 std::numeric_limits<std::ptrdiff_t>::max() 转为 size_type 后的字节数，是编译期常量。\nnoexcept。实际可分配的连续空间可能小于此值，申请数组仍可能失败。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Memory/ByteBuffer.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseMax_size() {\n    return ByteBuffer::max_size();\n}"
+    }
+  }
+}

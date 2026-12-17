@@ -1,0 +1,48 @@
+{
+  "id": "runtime-50c967d53fcca701c44e",
+  "name": "EnvironmentParameterDefinition",
+  "description": "注册环境参数时指定身份、默认类型和插值方法。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::EnvironmentParameterDefinition",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 27,
+          "condition": "",
+          "declaration": "struct EnvironmentParameterDefinition {\n    std::string Id;\n    EnvironmentValue Default=0.f;\n    EnvironmentInterpolation Interpolation=EnvironmentInterpolation::Linear;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Id",
+          "type": "std::string",
+          "value": "",
+          "description": "用于覆盖与曲线寻址的参数键。"
+        },
+        {
+          "name": "Default",
+          "type": "EnvironmentValue",
+          "value": "0.f",
+          "description": "初始值及约束后续覆盖类型的范例。"
+        },
+        {
+          "name": "Interpolation",
+          "type": "EnvironmentInterpolation",
+          "value": "EnvironmentInterpolation::Linear",
+          "description": "环境时间推进时相邻样本的混合方式。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IEnvironmentRuntime::RegisterEnvironmentParameter 使用。增加可被环境层和曲线覆盖的全局参数。\nRuntime 复制并保存描述，直至注销或 Runtime 销毁。资源字段只复制身份。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseRegisterEnvironmentParameter(\n        IEnvironmentRuntime& environment,\n        const EnvironmentParameterDefinition& environmentParameterDefinition) {\n    return environment.RegisterEnvironmentParameter(environmentParameterDefinition);\n}"
+    }
+  }
+}

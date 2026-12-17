@@ -1,0 +1,204 @@
+{
+  "id": "runtime-78ef6b42c5eaeac5d87d",
+  "name": "RuntimeInputEvent",
+  "description": "宿主向 Runtime 递交的一条输入事件，按 Type 解读其余字段。",
+  "order": 77,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::RuntimeInputEvent",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 81,
+          "condition": "",
+          "declaration": "struct RuntimeInputEvent {\n    InputEventType Type=InputEventType::FocusLost;\n    InputKey Key=InputKey::None;\n    InputMouseButton Button=InputMouseButton::Left;\n    float X=0;\n    float Y=0;\n    float WheelX=0;\n    float WheelY=0;\n    InputDeviceId DeviceId=0;\n    InputContactId ContactId=0;\n    std::uint64_t Timestamp=0;\n    std::uint16_t Index=0;\n    std::uint16_t AxisCount=0;\n    std::uint16_t ButtonCount=0;\n    std::uint16_t HatCount=0;\n    std::uint32_t Capabilities=0;\n    float DeltaX=0;\n    float DeltaY=0;\n    float Value=0;\n    float Pressure=0;\n    float TiltX=0;\n    float TiltY=0;\n    float Twist=0;\n    bool HasRelativeDelta=false;\n    bool IsStateSync=false;\n    Vector3 SensorValue;\n    InputSensorKind Sensor=InputSensorKind::Unknown;\n    std::string Text;\n    std::int32_t TextStart=0;\n    std::int32_t TextLength=0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Type",
+          "type": "InputEventType",
+          "value": "InputEventType::FocusLost",
+          "description": "事件类别，默认失焦。"
+        },
+        {
+          "name": "Key",
+          "type": "InputKey",
+          "value": "InputKey::None",
+          "description": "键盘事件对应游戏键位。"
+        },
+        {
+          "name": "Button",
+          "type": "InputMouseButton",
+          "value": "InputMouseButton::Left",
+          "description": "鼠标事件对应按钮。"
+        },
+        {
+          "name": "X",
+          "type": "float",
+          "value": "0",
+          "description": "窗口左上角起算、向右为正的逻辑像素坐标。"
+        },
+        {
+          "name": "Y",
+          "type": "float",
+          "value": "0",
+          "description": "窗口左上角起算、向下为正的逻辑像素坐标。"
+        },
+        {
+          "name": "WheelX",
+          "type": "float",
+          "value": "0",
+          "description": "水平滚轮位移，以常规刻度为单位。"
+        },
+        {
+          "name": "WheelY",
+          "type": "float",
+          "value": "0",
+          "description": "垂直滚轮步数，向上为正。"
+        },
+        {
+          "name": "DeviceId",
+          "type": "InputDeviceId",
+          "value": "0",
+          "description": "在事件所属设备族中查找设备。"
+        },
+        {
+          "name": "ContactId",
+          "type": "InputContactId",
+          "value": "0",
+          "description": "区分同一触摸面上的手指。"
+        },
+        {
+          "name": "Timestamp",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "宿主单调时钟纳秒，无法取得时为零。"
+        },
+        {
+          "name": "Index",
+          "type": "std::uint16_t",
+          "value": "0",
+          "description": "设备上的轴、按钮、触控面或帽开关序号。"
+        },
+        {
+          "name": "AxisCount",
+          "type": "std::uint16_t",
+          "value": "0",
+          "description": "设备发现时可用的轴数。"
+        },
+        {
+          "name": "ButtonCount",
+          "type": "std::uint16_t",
+          "value": "0",
+          "description": "设备发现时按钮数。"
+        },
+        {
+          "name": "HatCount",
+          "type": "std::uint16_t",
+          "value": "0",
+          "description": "设备发现时方向帽数量。"
+        },
+        {
+          "name": "Capabilities",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "设备能力位，笔事件则携带笔按钮掩码。"
+        },
+        {
+          "name": "DeltaX",
+          "type": "float",
+          "value": "0",
+          "description": "相对水平位移。"
+        },
+        {
+          "name": "DeltaY",
+          "type": "float",
+          "value": "0",
+          "description": "相对垂直位移。"
+        },
+        {
+          "name": "Value",
+          "type": "float",
+          "value": "0",
+          "description": "按事件类型解释的模拟输入值。"
+        },
+        {
+          "name": "Pressure",
+          "type": "float",
+          "value": "0",
+          "description": "触点或笔尖压力。"
+        },
+        {
+          "name": "TiltX",
+          "type": "float",
+          "value": "0",
+          "description": "笔沿 X 轴的倾斜量。"
+        },
+        {
+          "name": "TiltY",
+          "type": "float",
+          "value": "0",
+          "description": "笔沿 Y 轴的倾斜量。"
+        },
+        {
+          "name": "Twist",
+          "type": "float",
+          "value": "0",
+          "description": "笔身扭转量。"
+        },
+        {
+          "name": "HasRelativeDelta",
+          "type": "bool",
+          "value": "false",
+          "description": "是否明确提供相对位移。"
+        },
+        {
+          "name": "IsStateSync",
+          "type": "bool",
+          "value": "false",
+          "description": "恢复焦点时同步按住状态，不合成新的按键边沿。"
+        },
+        {
+          "name": "SensorValue",
+          "type": "Vector3",
+          "value": "",
+          "description": "传感器设备局部坐标中的三分量读数。"
+        },
+        {
+          "name": "Sensor",
+          "type": "InputSensorKind",
+          "value": "InputSensorKind::Unknown",
+          "description": "采样的传感器类型。"
+        },
+        {
+          "name": "Text",
+          "type": "std::string",
+          "value": "",
+          "description": "已提交文本、组合串或发现时的设备名，UTF-8。"
+        },
+        {
+          "name": "TextStart",
+          "type": "std::int32_t",
+          "value": "0",
+          "description": "预输入串选区起点，按 Unicode 码点计。"
+        },
+        {
+          "name": "TextLength",
+          "type": "std::int32_t",
+          "value": "0",
+          "description": "预输入串选区长度，按 Unicode 码点计。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IGameSproutRuntime::SubmitInputEvent 使用。把宿主采集的单条输入事件合并进当前游戏输入状态。\n调用后可释放事件本身，边沿及增量留至 CompleteInputFrame，按住状态可跨帧。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseSubmitInputEvent(IGameSproutRuntime& runtime, const RuntimeInputEvent& runtimeInputEvent) {\n    return runtime.SubmitInputEvent(runtimeInputEvent);\n}"
+    }
+  }
+}

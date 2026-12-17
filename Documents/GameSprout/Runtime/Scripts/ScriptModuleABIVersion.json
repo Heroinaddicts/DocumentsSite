@@ -1,0 +1,29 @@
+{
+  "id": "runtime-404d1a7b581f1675e472",
+  "name": "ScriptModuleABIVersion",
+  "description": "当前游戏脚本动态库入口契约版本，须与加载端一致。",
+  "order": 72,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "GameSproutRuntime::ScriptModuleABIVersion",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 223,
+          "condition": "",
+          "declaration": "inline constexpr std::uint32_t ScriptModuleABIVersion = 18;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期常量，读取不需要 Runtime 会话。",
+      "lifetime": "常量随相应定义所在程序或库生效。",
+      "usage": "通过模块入口获得只读登记表，匹配版本后再检查登记数量和类型。模块卸载前释放所有引用模块代码或数据的对象。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n#include \"RuntimeScriptModule.h\"\n\nusing namespace GameSproutRuntime;\n\nconst ScriptModuleAPI* CheckModule(fGetScriptModule entry) {\n    const auto* table = entry ? entry() : nullptr;\n    return table && table->Version == ScriptModuleABIVersion ? table : nullptr;\n}"
+    }
+  }
+}

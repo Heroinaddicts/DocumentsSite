@@ -1,0 +1,52 @@
+{
+  "id": "runtime-819aa090b3979576fafb",
+  "name": "IGameSproutRuntime::RegisterLogListener",
+  "description": "订阅后续 Runtime 日志，供宿主收集消息和源码位置。",
+  "order": 28,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::RegisterLogListener",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 811,
+          "condition": "",
+          "declaration": "virtual bool RegisterLogListener(IRuntimeLogListener*);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "IRuntimeLogListener *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "输入非空且未注册的日志监听者。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，从下一条可分发的日志开始同步接收记录。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "线程不符、重复登记、空指针、正在关闭或序号耗尽",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "必须在创建 Runtime 的线程登记。",
+      "lifetime": "监听者由调用方持有，销毁前必须注销，回调参数只在本次调用期间有效。",
+      "usage": "成功返回 true，从下一条可分发的日志开始同步接收记录。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseRegisterLogListener(IGameSproutRuntime& runtime, IRuntimeLogListener* runtimeLogListener) {\n    return runtime.RegisterLogListener(runtimeLogListener);\n}"
+    }
+  }
+}

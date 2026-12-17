@@ -1,0 +1,35 @@
+{
+  "id": "runtime-3f6ce21a3964c440bee5",
+  "name": "IGameSproutRuntime::GetScriptExecutionDomain",
+  "description": "读取当前 Runtime 为脚本和游戏模块选择的执行域。",
+  "order": 28,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::GetScriptExecutionDomain",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 684,
+          "condition": "",
+          "declaration": "virtual ScriptExecutionDomain GetScriptExecutionDomain() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "ScriptExecutionDomain",
+              "description": "按值返回 ScriptExecutionDomain，默认 Standalone。调用不会启动脚本或改变已登记的目标。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属宿主线程查询。",
+      "lifetime": "选择仅属于此 Runtime，EndExecution 后保留，直到宿主成功设置新值或销毁该 Runtime。",
+      "usage": "按值返回 ScriptExecutionDomain，默认 Standalone。调用不会启动脚本或改变已登记的目标。\n没有单独的失败返回值。未实现域切换的接口默认返回 Standalone，需检查 SetScriptExecutionDomain 的结果。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadScriptExecutionDomain(const IGameSproutRuntime& runtime) {\n    return runtime.GetScriptExecutionDomain();\n}"
+    }
+  }
+}

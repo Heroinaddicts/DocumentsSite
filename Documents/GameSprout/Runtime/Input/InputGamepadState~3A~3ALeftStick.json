@@ -1,0 +1,35 @@
+{
+  "id": "runtime-907de04eee33645946c5",
+  "name": "InputGamepadState::LeftStick",
+  "description": "把标准手柄左摇杆的两根轴组合为移动向量。",
+  "order": 84,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::InputGamepadState::LeftStick",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 131,
+          "condition": "",
+          "declaration": "Vector2 LeftStick() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector2",
+              "description": "返回 (LeftX, LeftY)，向右和向上为正，各分量在 −1 到 1。不改变原始状态。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "借用 Runtime 输入时在宿主线程读取。对自行复制的快照可做只读查询，不得与同一份数据的修改并发。",
+      "lifetime": "结果按值复制，可在源快照更新后保留，但只代表采样时的状态。",
+      "usage": "返回 (LeftX, LeftY)，向右和向上为正，各分量在 −1 到 1。不改变原始状态。\n无失败标记。轴中立时为零，斜向长度可能超过 1，此读取不归一化也不应用死区。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseLeftStick(const InputGamepadState& inputGamepadState) {\n    return inputGamepadState.LeftStick();\n}"
+    }
+  }
+}

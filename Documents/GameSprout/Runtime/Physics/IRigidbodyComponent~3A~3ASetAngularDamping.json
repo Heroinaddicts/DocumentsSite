@@ -1,0 +1,58 @@
+{
+  "id": "runtime-101ffde21b2fe48d8a74",
+  "name": "IRigidbodyComponent::SetAngularDamping",
+  "description": "调整自转角速度随模拟时间的衰减，保留平移阻尼及冻结状态。",
+  "order": 28,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRigidbodyComponent::SetAngularDamping",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 50,
+          "condition": "",
+          "declaration": "bool SetAngularDamping(float damping);",
+          "parameters": [
+            {
+              "name": "damping",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "1/s",
+              "description": "输入 damping，为有限非负角阻尼系数，单位为每秒，零关闭角阻尼，数值按模拟时间步使用。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入 damping，为有限非负角阻尼系数，单位为每秒，零关闭角阻尼，数值按模拟时间步使用。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "合法时返回 true。系数变化才通知组件变更，后续同步将新值交给后端。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "负值或非有限值",
+          "effect": "返回 false 且保留原值。若需禁止旋转，应设置相应旋转冻结位。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程修改组件。变更通知由 Runtime 调度，不在回调中递归推进物理。",
+      "lifetime": "组件保存配置值，不保留实参地址。组件由 Runtime 持有，移除后须重新查找。",
+      "usage": "合法时返回 true。系数变化才通知组件变更，后续同步将新值交给后端。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetAngularDamping(IRigidbodyComponent& body, float damping) {\n    return body.SetAngularDamping(damping);\n}"
+    }
+  }
+}

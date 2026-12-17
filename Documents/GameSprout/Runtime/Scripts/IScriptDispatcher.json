@@ -1,0 +1,29 @@
+{
+  "id": "runtime-408d46b4ab732dc78aa7",
+  "name": "IScriptDispatcher",
+  "description": "在 Runtime 所属线程通过 dynamic_cast 从 IGameSproutRuntime 查询的可选接口。用当前 GetLiveScript() 借用的实例同步调用或排队派发外部回调。两种操作都不会创建、启用脚本或恢复等待激活的实例。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::IScriptDispatcher",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 542,
+          "condition": "",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE IScriptDispatcher {\npublic:\n    virtual ~IScriptDispatcher() = default;\n    virtual bool InvokeScript(const IScript* target, const std::function<void(IScript&)>& invoke, std::string& error) = 0;\n    virtual bool PostScript(const IScript* target, std::function<void(IScript&)> invoke, std::string& error) = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "从所属 Runtime 取得并借用。世界销毁后不可再使用。",
+      "usage": "以同一世界中刚取得的脚本指针为目标。回调可能停用对象，调用后不要沿用借用指针。入队成功仅表示已接收，目标先停止则丢弃回调。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool Notify(IGameSproutRuntime& runtime, IScriptComponent& binding, std::string& error) {\n    auto* dispatcher = dynamic_cast<IScriptDispatcher*>(&runtime);\n    const IScript* live = binding.GetLiveScript();\n    if (!dispatcher || !live) { error = \"Script unavailable\"; return false; }\n    return dispatcher->PostScript(live, [](IScript& script) {\n        if (auto* node = script.GetGameObject()) node->SetActive(false);\n    }, error);\n}"
+    }
+  }
+}

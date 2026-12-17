@@ -1,0 +1,58 @@
+{
+  "id": "runtime-ec28f697c682392aad07",
+  "name": "IPresentationControl::SupportsPresentationMode",
+  "description": "在切换前查询当前窗口表面和图形后端能否采用某种交换链呈现模式。",
+  "order": 34,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IPresentationControl::SupportsPresentationMode",
+      "header": "RuntimeRenderApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeRenderApi.h",
+      "signatures": [
+        {
+          "line": 28,
+          "condition": "",
+          "declaration": "virtual bool SupportsPresentationMode(PresentationMode mode) const = 0;",
+          "parameters": [
+            {
+              "name": "mode",
+              "type": "PresentationMode",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要检查的 PresentationMode，例如 Mailbox。Unavailable 只表示查询状态，不能作为候选模式。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "Unavailable 只表示查询状态，不能作为候选模式。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "支持时返回 true，不会切换模式或呈现画面。结果只适用于本次查询的窗口和后端。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "离屏视口、表面不可用、运行中回调或模式不受支持",
+          "effect": "返回 false。由宿主选择其他模式或保持现状。"
+        }
+      ],
+      "threading": "在窗口线程的帧间调用，避开 Render、Runtime 回调、构建及关闭过程。",
+      "lifetime": "扩展指针随原视口失效。窗口表面或设备重建后重新查询，不能沿用旧能力判断。",
+      "usage": "支持时返回 true，不会切换模式或呈现画面。结果只适用于本次查询的窗口和后端。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeRenderApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseSupportsPresentationMode(\n        const IPresentationControl& presentationControl,\n        PresentationMode mode) {\n    return presentationControl.SupportsPresentationMode(mode);\n}"
+    }
+  }
+}

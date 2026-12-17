@@ -1,0 +1,58 @@
+{
+  "id": "runtime-315b48519da99859ea82",
+  "name": "IEnvironmentRuntime::RegisterEnvironmentParameter",
+  "description": "增加可被环境层和曲线覆盖的全局参数。",
+  "order": 34,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IEnvironmentRuntime::RegisterEnvironmentParameter",
+      "header": "RuntimeEnvironmentApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeEnvironmentApi.h",
+      "signatures": [
+        {
+          "line": 149,
+          "condition": "",
+          "declaration": "virtual bool RegisterEnvironmentParameter(const EnvironmentParameterDefinition&)=0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const EnvironmentParameterDefinition &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入唯一非空且不含 NUL 的标识、合法默认值和插值方式。Angle 仅支持 float，数值须有限，资源须为空或身份完整。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "Angle 仅支持 float，数值须有限，资源须为空或身份完整。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true 并使场景画面失效，后续解析以默认值为起点。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "关闭中、标识重复、默认资源身份无效、非有限值或插值类型不匹配",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "由 Runtime 所属宿主线程调用，和场景时钟、注册表及事件派发串行。",
+      "lifetime": "Runtime 复制并保存描述，直至注销或 Runtime 销毁。资源字段只复制身份。",
+      "usage": "成功返回 true 并使场景画面失效，后续解析以默认值为起点。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeEnvironmentApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseRegisterEnvironmentParameter(\n        IEnvironmentRuntime& environment,\n        const EnvironmentParameterDefinition& environmentParameterDefinition) {\n    return environment.RegisterEnvironmentParameter(environmentParameterDefinition);\n}"
+    }
+  }
+}

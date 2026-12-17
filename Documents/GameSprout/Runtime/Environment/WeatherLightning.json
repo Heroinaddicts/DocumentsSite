@@ -1,0 +1,72 @@
+{
+  "id": "runtime-c49d70f0572076530ed7",
+  "name": "WeatherLightning",
+  "description": "单次落雷的世界位置、外观与瞬时照明参数。",
+  "order": 56,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::WeatherLightning",
+      "header": "RuntimeWeatherApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeWeatherApi.h",
+      "signatures": [
+        {
+          "line": 38,
+          "condition": "",
+          "declaration": "struct WeatherLightning {\n    WorldPoint Position;\n    float Height = 80;\n    Color Tint{.67f,.79f,1,1};\n    float Intensity = 6;\n    float DurationSeconds = .45f;\n    float Radius = 100;\n    std::uint32_t Seed = 0;\n    bool operator==(const WeatherLightning& other) const;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Position",
+          "type": "WorldPoint",
+          "value": "",
+          "description": "落雷末端的双精度世界坐标，单位米。"
+        },
+        {
+          "name": "Height",
+          "type": "float",
+          "value": "80",
+          "description": "从落点向上的闪电长度，单位米。"
+        },
+        {
+          "name": "Tint",
+          "type": "Color",
+          "value": "{.67f,.79f,1,1}",
+          "description": "雷电颜色。"
+        },
+        {
+          "name": "Intensity",
+          "type": "float",
+          "value": "6",
+          "description": "峰值线性辐亮度倍率。"
+        },
+        {
+          "name": "DurationSeconds",
+          "type": "float",
+          "value": ".45f",
+          "description": "一次雷电过程的持续秒数。"
+        },
+        {
+          "name": "Radius",
+          "type": "float",
+          "value": "100",
+          "description": "局部照明所覆盖的半径，单位米。"
+        },
+        {
+          "name": "Seed",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "固定雷电形态的伪随机种子。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IsValidWeatherLightning 使用。检查一次闪电的落点、几何、辐亮度和持续时间预算。\n仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeWeatherApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsValidWeatherLightning(const WeatherLightning& value) {\n    return GameSproutRuntime::IsValidWeatherLightning(value);\n}"
+    }
+  }
+}

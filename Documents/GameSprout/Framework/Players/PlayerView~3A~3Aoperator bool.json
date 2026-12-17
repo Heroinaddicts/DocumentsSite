@@ -1,0 +1,35 @@
+{
+  "id": "fw-c627c0cb94ec0996",
+  "name": "PlayerView::operator bool",
+  "description": "判断当前回调是否能访问玩家服务。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::PlayerView::operator bool",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 336,
+          "condition": "",
+          "declaration": "explicit operator bool() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "能取得当前世界的玩家服务时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在当前脚本获派的 Runtime 回调内调用。",
+      "lifetime": "每次进入回调重新取 Players()。只跨帧保存值，并在换世界或重连时重新核对身份。",
+      "usage": "用于需要名册的操作。单机常为 false，单机输入仍可按 Local 分发。",
+      "example": "auto players = Players();\nif (players) { const auto first = players.Find(1); }"
+    }
+  }
+}

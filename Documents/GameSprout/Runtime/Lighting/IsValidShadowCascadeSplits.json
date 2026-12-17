@@ -1,0 +1,69 @@
+{
+  "id": "runtime-d71b847fb66413f4332c",
+  "name": "IsValidShadowCascadeSplits",
+  "description": "检查平行光级联分割是否匹配级联数量。",
+  "order": 29,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::IsValidShadowCascadeSplits",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 212,
+          "condition": "",
+          "declaration": "inline bool IsValidShadowCascadeSplits(std::uint32_t cascadeCount,const std::array<float,3>& splits);",
+          "parameters": [
+            {
+              "name": "cascadeCount",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入级联数，只能为 1、2 或 4。",
+              "constraints": []
+            },
+            {
+              "name": "splits",
+              "type": "const std::array<float, 3> &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入三个无量纲分割比例，全零表示自动，否则前 N−1 项须在 (0,1) 内严格递增，其余为零。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入三个无量纲分割比例，全零表示自动，否则前 N−1 项须在 (0,1) 内严格递增，其余为零。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "自动或合法手动分割返回 true，不计算实际级联距离。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "级联数非法、比例越界、次序错误、有效项缺失或多余非零项",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "纯值运算，输入在读取期间无并发写入即可跨线程使用。",
+      "lifetime": "仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "usage": "自动或合法手动分割返回 true，不计算实际级联距离。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool UseIsValidShadowCascadeSplits(std::uint32_t cascadeCount, const std::array<float, 3>& splits) {\n    return GameSproutRuntime::IsValidShadowCascadeSplits(cascadeCount, splits);\n}"
+    }
+  }
+}

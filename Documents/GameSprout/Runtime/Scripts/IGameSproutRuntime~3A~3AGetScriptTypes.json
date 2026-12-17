@@ -1,0 +1,40 @@
+{
+  "id": "runtime-a30d34f082b0016cb948",
+  "name": "IGameSproutRuntime::GetScriptTypes",
+  "description": "获取已登记的脚本类型和字段元数据，用于查找可配置字段及默认值。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::GetScriptTypes",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 656,
+          "condition": "",
+          "declaration": "virtual std::vector<ScriptTypeInfo> GetScriptTypes() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::vector<ScriptTypeInfo>",
+              "description": "按类型 ID 顺序返回 ScriptTypeInfo 列表，不触发脚本构造。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有注册类型",
+          "effect": "返回空列表，场景仍可能保有类型缺失的作者组件。"
+        }
+      ],
+      "threading": "在 Runtime 所属宿主线程调用。",
+      "lifetime": "结果为独立副本，类型目录替换后需要重新读取。",
+      "usage": "按类型 ID 顺序返回 ScriptTypeInfo 列表，不触发脚本构造。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadScriptTypes(const IGameSproutRuntime& runtime) {\n    return runtime.GetScriptTypes();\n}"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "runtime-6f095fef6938d06c6a3f",
+  "name": "ITextComponent::SetFontSize",
+  "description": "按画布布局单位修改文本字号，保留文字和字体绑定。",
+  "order": 59,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ITextComponent::SetFontSize",
+      "header": "RuntimeUIApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeUIApi.h",
+      "signatures": [
+        {
+          "line": 73,
+          "condition": "",
+          "declaration": "virtual bool SetFontSize(float size) = 0;",
+          "parameters": [
+            {
+              "name": "size",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入有限字号，严格大于 0 且不超过 MaximumUIFontSize，当前上限为 4096。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入有限字号，严格大于 0 且不超过 MaximumUIFontSize，当前上限为 4096。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "合法值返回 true，实际字号改变时保存并通知组件。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "非有限、非正或超过上限",
+          "effect": "返回 false，旧字号保持不变。"
+        }
+      ],
+      "threading": "在所属 Runtime 的宿主线程调用，与组件变更、布局和销毁串行执行。",
+      "lifetime": "仅在组件有效时调用。组件保存参数值，不保留调用者的存储。",
+      "usage": "合法值返回 true，实际字号改变时保存并通知组件。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeUIApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetFontSize(ITextComponent& text, float size) {\n    return text.SetFontSize(size);\n}"
+    }
+  }
+}

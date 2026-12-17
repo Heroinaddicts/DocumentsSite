@@ -1,0 +1,53 @@
+{
+  "id": "runtime-8d283a4192cee77a91aa",
+  "name": "IsValidWeatherPreset",
+  "description": "在切换或写入天气前检查两层云、星空及光雾倍率。",
+  "order": 62,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::IsValidWeatherPreset",
+      "header": "RuntimeWeatherApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeWeatherApi.h",
+      "signatures": [
+        {
+          "line": 79,
+          "condition": "",
+          "declaration": "inline bool IsValidWeatherPreset(const WeatherPreset& value);",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const WeatherPreset &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入预设。云覆盖率与密度 [0,1]，频率 [0.125,64]，风速每秒 0 至 2 个纹理周期，风向和星空旋转用有限度数。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "云覆盖率与密度 [0,1]，频率 [0.125,64]，风速每秒 0 至 2 个纹理周期，风向和星空旋转用有限度数。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "满足全部限制返回 true，否则返回 false。只检查传入值，不修改数据。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值运算，输入在读取期间无并发写入即可跨线程使用。",
+      "lifetime": "仅读取本次传入的数据，不保留引用或取得资源所有权。",
+      "usage": "满足全部限制返回 true，否则返回 false。只检查传入值，不修改数据。\n星光强度限 [0,16]、密度 [0,1]，云色 RGB [0,8]、alpha [0,1]。雾强、日光与环境倍率限 [0,4]。非有限或越界均失败。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeWeatherApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsValidWeatherPreset(const WeatherPreset& value) {\n    return GameSproutRuntime::IsValidWeatherPreset(value);\n}"
+    }
+  }
+}

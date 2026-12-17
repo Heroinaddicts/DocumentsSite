@@ -1,0 +1,43 @@
+{
+  "id": "runtime-5990394345dfd3273059",
+  "name": "GAMESPROUT_RUNTIME_PUBLIC_TYPE",
+  "description": "标注跨模块共享的接口类型，使独立装载的模块能够按类型比较 RTTI。Clang 优先应用 type_visibility，其他定义 __GNUC__ 的编译器使用 visibility，其余编译器展开为空。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "GAMESPROUT_RUNTIME_PUBLIC_TYPE",
+      "header": "RuntimeTypeVisibility.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeTypeVisibility.h",
+      "signatures": [
+        {
+          "line": 7,
+          "condition": "defined(__clang__)",
+          "declaration": "#define GAMESPROUT_RUNTIME_PUBLIC_TYPE __attribute__((type_visibility(\"default\")))",
+          "parameters": [],
+          "returns": []
+        },
+        {
+          "line": 9,
+          "condition": "!defined(__clang__) && defined(__GNUC__)",
+          "declaration": "#define GAMESPROUT_RUNTIME_PUBLIC_TYPE __attribute__((visibility(\"default\")))",
+          "parameters": [],
+          "returns": []
+        },
+        {
+          "line": 11,
+          "condition": "!defined(__clang__) && !defined(__GNUC__)",
+          "declaration": "#define GAMESPROUT_RUNTIME_PUBLIC_TYPE",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编译接口声明时展开，无线程要求。",
+      "lifetime": "不创建实例，也不决定接口的所有权。使用者必须在实现代码卸载前归还借用或释放自有对象。",
+      "usage": "把标注放在共享头中的 class 或 struct 与类型名之间，宿主与动态库包含同一份定义。它不导出工厂函数，也不解决两端 ABI 或类型定义不一致。示例从服务表查询接口，转换失败时返回空指针。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeTypeVisibility.h\"\n\nusing namespace GameSproutRuntime;\n\nclass GAMESPROUT_RUNTIME_PUBLIC_TYPE ICounter : public IRuntimeService {\npublic:\n    virtual unsigned Count() const = 0;\n};\nICounter* Lookup(IGameSproutRuntime& runtime) {\n    auto* registry = dynamic_cast<IRuntimeServiceRegistry*>(&runtime);\n    return registry ? dynamic_cast<ICounter*>(registry->FindRuntimeService(\"Counter\")) : nullptr;\n}"
+    }
+  }
+}

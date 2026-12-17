@@ -1,0 +1,6 @@
+{
+  "id": "fw-b898a0dac5d4a442",
+  "name": "Schema",
+  "description": "状态声明、字段可见范围、编译期检查与模式指纹。",
+  "order": 1
+}

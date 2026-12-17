@@ -1,0 +1,66 @@
+{
+  "id": "runtime-3d0ce831c7b0ac10f423",
+  "name": "AnimatorPlaybackState",
+  "description": "读取控制器某一层当前状态与过渡进度。",
+  "order": 89,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::AnimatorPlaybackState",
+      "header": "RuntimeAnimationData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationData.h",
+      "signatures": [
+        {
+          "line": 134,
+          "condition": "",
+          "declaration": "struct AnimatorPlaybackState {\n    std::string CurrentState;\n    std::string NextState;\n    float Time = 0;\n    float NormalizedTime = 0;\n    float TransitionWeight = 0;\n    bool Playing = false;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "CurrentState",
+          "type": "std::string",
+          "value": "",
+          "description": "当前占用该层的状态名。"
+        },
+        {
+          "name": "NextState",
+          "type": "std::string",
+          "value": "",
+          "description": "过渡目标状态名。"
+        },
+        {
+          "name": "Time",
+          "type": "float",
+          "value": "0",
+          "description": "同步组共享的逻辑秒数。"
+        },
+        {
+          "name": "NormalizedTime",
+          "type": "float",
+          "value": "0",
+          "description": "同步成员一致的归一化播放相位。"
+        },
+        {
+          "name": "TransitionWeight",
+          "type": "float",
+          "value": "0",
+          "description": "过渡中目标状态的混合贡献。"
+        },
+        {
+          "name": "Playing",
+          "type": "bool",
+          "value": "false",
+          "description": "该层是否正在播放。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 CurrentState。当前占用该层的状态名。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationData.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadCurrentState(const AnimatorPlaybackState& data) {\n    return data.CurrentState;\n}"
+    }
+  }
+}

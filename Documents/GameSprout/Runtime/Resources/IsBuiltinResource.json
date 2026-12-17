@@ -1,0 +1,47 @@
+{
+  "id": "runtime-29883ede8f2140143d86",
+  "name": "IsBuiltinResource",
+  "description": "识别资源引用是否位于 SDK 保留的内置网格命名空间。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::IsBuiltinResource",
+      "header": "RuntimeBuiltinResources.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeBuiltinResources.h",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "inline bool IsBuiltinResource(const ResourceReference& reference);",
+          "parameters": [
+            {
+              "name": "reference",
+              "type": "const ResourceReference &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，待判定的 ResourceReference，仅检查其 Guid。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "Guid 字符串精确匹配 BuiltinMeshGuid 时返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值计算，无宿主线程要求。共享输入在计算期间须保持不变。",
+      "lifetime": "仅读取传入值，不保存引用，结果由调用方持有。",
+      "usage": "Guid 字符串精确匹配 BuiltinMeshGuid 时返回 true。\n即使 LocalID 无效也可能返回 true，确认具体内置网格应再用 GetBuiltinMeshName。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeBuiltinResources.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseIsBuiltinResource(const ResourceReference& reference) {\n    return GameSproutRuntime::IsBuiltinResource(reference);\n}"
+    }
+  }
+}

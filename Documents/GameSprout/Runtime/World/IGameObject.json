@@ -1,0 +1,29 @@
+{
+  "id": "runtime-15446b68fb0f17e08948",
+  "name": "IGameObject",
+  "description": "主线程上的场景节点与组件容器，子级和组件指针由 Runtime 持有。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::IGameObject",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 155,
+          "condition": "",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE IGameObject : IObject {\npublic:\n    virtual ~IGameObject();\n    virtual std::uint64_t GetInstanceID() const = 0;\n    virtual const std::string& GetName() const = 0;\n    virtual void SetName(const std::string& name) = 0;\n    virtual std::uint8_t GetLayer() const = 0;\n    virtual bool SetLayer(std::uint8_t layer) = 0;\n    virtual std::uint64_t GetTagID() const = 0;\n    virtual const std::string& GetTag() const = 0;\n    virtual bool SetTagID(std::uint64_t tagID) = 0;\n    virtual bool SetTag(const std::string& name) = 0;\n    virtual bool CompareTag(const std::string& name) const = 0;\n    virtual StaticFlags GetStaticFlags() const = 0;\n    virtual bool SetStaticFlags(StaticFlags flags) = 0;\n    bool IsStatic() const;\n    virtual IScene* GetScene() const = 0;\n    virtual IGameObject * Parent() const = 0;\n    virtual bool SetParent(IGameObject* parent, bool keepWorldTransform = true) = 0;\n    virtual std::size_t GetChildCount() const = 0;\n    virtual IGameObject* GetChild(std::size_t index) const = 0;\n    virtual IGameObject * FindChild(const std::string & name) const = 0;\n    typedef std::function<void(IGameObject * const child)> fForeachChildCallback;\n    virtual void ForeachChild(const fForeachChildCallback & callback) const = 0;\n    virtual bool AddChild(IGameObject* child, bool keepWorldTransform = true) = 0;\n    virtual bool RemoveChild(IGameObject* child, bool keepWorldTransform = true) = 0;\n    virtual bool SetSiblingIndex(std::size_t index) = 0;\n    virtual void SetActive(bool active) = 0;\n    virtual bool IsActiveSelf() const = 0;\n    virtual bool IsActiveInHierarchy() const = 0;\n    virtual ITransformComponent* GetTransform() const = 0;\n    template<typename C> C* AddComponent();\n    template<typename C> C* GetComponent() const;\n    template<typename C> std::vector<C*> GetComponents() const;\n    template<typename C> bool RemoveComponent();\n    virtual std::size_t GetComponentCount() const = 0;\n    virtual IComponent* GetComponentAt(std::size_t index) const = 0;\n    using fForeachComponentCallback = std::function<void(IComponent* component)>;\n    virtual void ForeachComponent(const fForeachComponentCallback& callback) const = 0;\n    virtual bool SetComponentIndex(IComponent*, std::size_t);\n    virtual bool RemoveComponentInstance(std::uint64_t);\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "对象和组件由 Runtime 管理。移除、停用或销毁后重新查找，不跨生命周期持有指针。",
+      "usage": "新建节点自带变换。局部位置相对父级，用双精度向量表示。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nIGameObject* AddMarker(IScene& scene) {\n    auto* marker = scene.CreateGameObject(\"Marker\");\n    if (marker) {\n        ITransformComponent* transform = marker->GetTransform();\n        transform->SetLocalPosition({0.0, 1.5, -2.0});\n    }\n    return marker;\n}"
+    }
+  }
+}

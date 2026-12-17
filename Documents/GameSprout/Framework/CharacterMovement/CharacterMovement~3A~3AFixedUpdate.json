@@ -1,0 +1,91 @@
+{
+  "id": "fw-e16e6f15952f4133",
+  "name": "CharacterMovement::FixedUpdate",
+  "description": "为自定义运动器消费一次输入并计算本步提议。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::CharacterMovement::FixedUpdate",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 518,
+          "condition": "",
+          "declaration": "MovementStep FixedUpdate(const PlayerView&, ID object, float seconds, MovementSettings settings = {});",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const PlayerView&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前回调的 ServerPlayers 或 ClientPlayers，来自 Players()。",
+              "constraints": []
+            },
+            {
+              "name": "object",
+              "type": "ID",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本世界普通对象的 Runtime ID，来自 Self() 或 GetInstanceID()，不传网络 ID。",
+              "constraints": []
+            },
+            {
+              "name": "seconds",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "秒",
+              "description": "当前固定步秒数，必须有限。",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "传 Runtime 实际派发的固定步长。"
+                }
+              ]
+            },
+            {
+              "name": "settings",
+              "type": "MovementSettings",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "{}",
+              "nullable": null,
+              "unit": "",
+              "description": "水平速度、到达半径、受阻时间、校正参数和本地支撑物。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "MovementStep",
+              "description": "本步的 MovementStep。代理可能已完成位置修正，仍需项目处理本步速度。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未在有效 FixedUpdate 中调用、参数非法或对象不允许模拟",
+          "effect": "返回 Status 为 Invalid 的默认 MovementStep。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程处理输入和固定步。",
+      "lifetime": "每个角色分别保存移动器和表现偏移。解绑或换控时清除历史，不保存玩家视图。",
+      "usage": "仅在脚本 FixedUpdate 中调用。服务器在这里消费受控输入，客户端处理权威样本和位置校正。项目自行应用水平速度与跳跃，服务器再交付 SetMotion。不要重复调用 ConsumeInput 或 Drive。",
+      "example": "const auto step = movement.FixedUpdate(Players(), Self(), dt);\nif (step.Status == MovementStatus::Invalid) return;\n// 自定义运动器使用 step.Velocity 和 step.Input.JumpPressed。"
+    }
+  }
+}

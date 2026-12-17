@@ -1,0 +1,6 @@
+{
+  "id": "player-root",
+  "name": "Player",
+  "description": "窗口帧率与后台运行设置，以及 GameLogic 可选的客户端、服务器宿主接口。",
+  "order": 60
+}

@@ -1,0 +1,47 @@
+{
+  "id": "runtime-abaa3a25ee66519c2c60",
+  "name": "Plane::SignedDistance",
+  "description": "按平面方程计算点位于法线正侧、负侧或平面上的有符号距离。",
+  "order": 31,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::Plane::SignedDistance",
+      "header": "Math/Plane.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/Plane.h",
+      "signatures": [
+        {
+          "line": 9,
+          "condition": "",
+          "declaration": "constexpr float SignedDistance(Vector3 point) const;",
+          "parameters": [
+            {
+              "name": "point",
+              "type": "Vector3",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "point 输入与平面同一空间的点，坐标单位与 Distance 一致。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "float",
+              "description": "返回 Normal.Dot(point) + Distance，正值表示法线一侧，负值表示反侧，零表示点在平面上。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可在任意线程并发只读调用，计算期间须避免并发改写参与运算的对象。",
+      "lifetime": "结果按值返回，可独立于参与计算的对象使用。",
+      "usage": "返回 Normal.Dot(point) + Distance，正值表示法线一侧，负值表示反侧，零表示点在平面上。\n仅当 Normal 为单位向量时结果表示真实距离。函数不校验法线，也不为零附近的浮点误差设置容差。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/Plane.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseSignedDistance(const Plane& plane, Vector3 point) {\n    return plane.SignedDistance(point);\n}"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "fw-c0ee420fb2d52adc",
+  "name": "ServerPlayers::ControlledObject",
+  "description": "查询服务器内玩家实际控制的对象。",
+  "order": 27,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ServerPlayers::ControlledObject",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 420,
+          "condition": "",
+          "declaration": "std::uint64_t ControlledObject(PlayerHandle player) const;",
+          "parameters": [
+            {
+              "name": "player",
+              "type": "PlayerHandle",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前世界已入席的 PlayerHandle，席位与入席代次必须同时匹配。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "description": "有效本地对象 ID，未控制、已销毁或脱树时立即返回 0。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在当前脚本获派的 Runtime 回调内调用。",
+      "lifetime": "每次进入回调重新取 Players()。只跨帧保存值，并在换世界或重连时重新核对身份。",
+      "usage": "仅返回本世界 Runtime ID，不传给客户端。待挂接请求未生效时仍能查到原角色。",
+      "example": "const auto id = Players().ControlledObject(driver);\nif (!id) return;"
+    }
+  }
+}

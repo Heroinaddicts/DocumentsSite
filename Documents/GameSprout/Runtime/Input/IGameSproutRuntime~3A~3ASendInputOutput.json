@@ -1,0 +1,52 @@
+{
+  "id": "runtime-d8eea23c320b4eb6848a",
+  "name": "IGameSproutRuntime::SendInputOutput",
+  "description": "校验输入输出请求并按类型路由到窗口或设备处理器。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::SendInputOutput",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 826,
+          "condition": "",
+          "declaration": "virtual bool SendInputOutput(const InputOutputCommand&);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const InputOutputCommand &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入命令及与其类型匹配的参数。坐标用逻辑像素，振动时长用毫秒，设备命令需有效设备 ID。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "处理器接受返回 true，根据命令同步更新光标、文本或传感器状态，振动强度限制到 [0,1]。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "输入不可用、参数或设备能力不符、缺少处理器、处理器拒绝或直接发送内部 Reset 命令",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "宿主线程同步调用，要求脚本及输入启用、游戏有焦点且未关闭。",
+      "lifetime": "命令引用仅在处理器调用期间有效，异步平台操作需自行复制参数。",
+      "usage": "处理器接受返回 true，根据命令同步更新光标、文本或传感器状态，振动强度限制到 [0,1]。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseSendInputOutput(IGameSproutRuntime& runtime, const InputOutputCommand& inputOutputCommand) {\n    return runtime.SendInputOutput(inputOutputCommand);\n}"
+    }
+  }
+}

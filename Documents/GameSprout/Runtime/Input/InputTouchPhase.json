@@ -1,0 +1,60 @@
+{
+  "id": "runtime-e8c8ebc11afe076fcccd",
+  "name": "InputTouchPhase",
+  "description": "同一接触点的生命周期。",
+  "order": 74,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::InputTouchPhase",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 71,
+          "condition": "",
+          "declaration": "enum class InputTouchPhase : std::uint8_t {\n    Began,\n    Moved,\n    Stationary,\n    Ended,\n    Canceled\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Began",
+          "type": "",
+          "value": "0",
+          "description": "新接触开始。"
+        },
+        {
+          "name": "Moved",
+          "type": "",
+          "value": "1",
+          "description": "触点移动。"
+        },
+        {
+          "name": "Stationary",
+          "type": "",
+          "value": "2",
+          "description": "仍在接触且当前静止。"
+        },
+        {
+          "name": "Ended",
+          "type": "",
+          "value": "3",
+          "description": "触点正常离开。"
+        },
+        {
+          "name": "Canceled",
+          "type": "",
+          "value": "4",
+          "description": "触摸中途被系统取消。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Moved 枚举值的精确相等。触点移动。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsMoved(InputTouchPhase value) {\n    return value == InputTouchPhase::Moved;\n}"
+    }
+  }
+}

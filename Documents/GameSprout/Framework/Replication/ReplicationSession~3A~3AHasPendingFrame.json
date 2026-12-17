@@ -1,0 +1,58 @@
+{
+  "id": "fw-348b0754a3608070",
+  "name": "ReplicationSession::HasPendingFrame",
+  "description": "查询指定席位是否仍有待确认的对象帧。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::HasPendingFrame",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 56,
+          "condition": "",
+          "declaration": "[[nodiscard]] bool HasPendingFrame(std::uint64_t peer) const noexcept;",
+          "parameters": [
+            {
+              "name": "peer",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "从 1 开始的席位编号。",
+              "constraints": [
+                {
+                  "operator": "gte",
+                  "value": "1",
+                  "description": "0 表示无席位。"
+                },
+                {
+                  "operator": "lte",
+                  "value": "MaxPlayers",
+                  "description": "当前上限为 32。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "有在途对象帧返回 true。未知席位、未启动或无待确认数据时为 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "仅宿主在 Runtime 所属线程的模拟外安全点调用，依次处理完整帧。",
+      "lifetime": "每个世界持有一个会话，释放场景和游戏模块前 Reset。传输缓冲由宿主持有，返回后不保留输入跨度。",
+      "usage": "收到合法 Ack 后查询。新帧在途时收到旧确认仍须等待，撤销后没有替代帧时可重新 Build。",
+      "example": "bool initial = false;\nif (!session.Ack(peer, ack, error, initial)) return;\nif (initial && !admitted) admitted = session.AdmitPeer(peer, error);\nconst bool waiting = session.HasPendingFrame(peer);"
+    }
+  }
+}

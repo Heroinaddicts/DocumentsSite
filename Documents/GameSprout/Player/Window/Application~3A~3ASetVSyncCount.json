@@ -1,0 +1,63 @@
+{
+  "id": "player-3210107b9293dd1e41c9",
+  "name": "Application::SetVSyncCount",
+  "description": "选择由交换链垂直同步还是由 Player 的目标帧率调度本窗口的呈现节奏。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutHost::Application::SetVSyncCount",
+      "header": "GameSproutHost/ClientHostApi.h",
+      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ClientHostApi.h",
+      "signatures": [
+        {
+          "line": 42,
+          "condition": "",
+          "declaration": "virtual bool SetVSyncCount(int count) = 0;",
+          "parameters": [
+            {
+              "name": "count",
+              "type": "int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "只接受 1 或 0。1 请求 VSync，0 请求按目标帧率调度，Player 依次尝试 Mailbox、Immediate 和 VSync。Immediate 可能造成撕裂。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "0",
+                  "description": "按目标帧率调度。"
+                },
+                {
+                  "operator": "special",
+                  "value": "1",
+                  "description": "请求垂直同步。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "接受请求返回 true，窗口在帧间尝试采用新策略。成功只表示设置已被接受，实际交换链模式取决于图形后端。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "count 不是 0 或 1，或启动参数含 --vsync",
+          "effect": "返回 false，保持原设置。"
+        }
+      ],
+      "threading": "在对应 Runtime 所属线程的脚本回调内调用。由宿主在帧间操作窗口交换链。",
+      "lifetime": "整数设置由当前宿主保存到下次修改或服务销毁。调用者不持有交换链资源。",
+      "usage": "设为 1 时请求按显示节奏呈现。设为 0 时按目标帧率调度，Player 依次尝试 Mailbox、Immediate、VSync。Immediate 允许撕裂。",
+      "example": "#include <GameSproutHost/ClientHostApi.h>\nbool RequestVSync(GameSproutRuntime::IGameSproutRuntime* runtime) {\n    auto* app = GameSproutHost::Application::Find(runtime);\n    if (!app) return false;\n    return app->SetVSyncCount(1);\n}"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "fw-562006c86853b976",
+  "name": "ReplicationSession::IsPlayerFrame",
+  "description": "识别玩家帧的类型标记。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::IsPlayerFrame",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 68,
+          "condition": "",
+          "declaration": "static bool IsPlayerFrame(std::span<const std::uint8_t> bytes) noexcept;",
+          "parameters": [
+            {
+              "name": "bytes",
+              "type": "std::span<const std::uint8_t>",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "从有序传输链路取出的整帧字节，不附带传输层长度字段。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "标记匹配返回 true。不是该类帧或字节不足时返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "宿主静态判断，不访问会话状态。",
+      "lifetime": "只读输入跨度，调用结束即可释放。",
+      "usage": "在客户端分发可靠链路的整帧时调用。仅判断类型，内容校验和身份检查由 ApplyPlayerFrame 完成。",
+      "example": "if (ReplicationSession::IsPlayerFrame(bytes)) {\n    if (!session.ApplyPlayerFrame(bytes, error)) return;\n}"
+    }
+  }
+}

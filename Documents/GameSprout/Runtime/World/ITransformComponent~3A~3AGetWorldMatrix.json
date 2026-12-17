@@ -1,0 +1,35 @@
+{
+  "id": "runtime-8512bc66da9af5f79587",
+  "name": "ITransformComponent::GetWorldMatrix",
+  "description": "读取游戏逻辑使用的世界矩阵。",
+  "order": 82,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ITransformComponent::GetWorldMatrix",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 332,
+          "condition": "",
+          "declaration": "virtual Mat4d GetWorldMatrix() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "Mat4d",
+              "description": "返回 Mat4d，按父世界矩阵乘本地矩阵组合。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "Transform 归对象所有，读出的变换是当次快照，后续求值不会更新副本。",
+      "usage": "求逆可能因变换奇异而失败。先检查结果再使用输出矩阵，世界位置计算保留双精度。\n不包含显示专用插值，需要跟随渲染外观时用 GetPresentationWorldMatrix。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool WorldToLocal(const ITransformComponent& node, Mat4d& inverse) {\n    return RuntimeMath::TryInverseAffine(node.GetWorldMatrix(), inverse);\n}"
+    }
+  }
+}

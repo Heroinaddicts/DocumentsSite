@@ -1,0 +1,54 @@
+{
+  "id": "runtime-38b67d268462f7cd6ba6",
+  "name": "RuntimeLogLevel",
+  "description": "区分运行日志严重程度和诊断目的。",
+  "order": 35,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::RuntimeLogLevel",
+      "header": "RuntimeLogApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLogApi.h",
+      "signatures": [
+        {
+          "line": 31,
+          "condition": "",
+          "declaration": "enum class RuntimeLogLevel : std::uint8_t {\n    Debug,\n    Trace,\n    Warning,\n    Error\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Debug",
+          "type": "",
+          "value": "0",
+          "description": "用于排查开发期状态的调试信息。"
+        },
+        {
+          "name": "Trace",
+          "type": "",
+          "value": "1",
+          "description": "标记细粒度执行轨迹。"
+        },
+        {
+          "name": "Warning",
+          "type": "",
+          "value": "2",
+          "description": "值得检查但不一定中断工作的警告。"
+        },
+        {
+          "name": "Error",
+          "type": "",
+          "value": "3",
+          "description": "操作失败或运行异常的错误信息。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "在包装函数的默认实参处获取位置，这样日志记录调用处。支持标准库 source_location 时直接使用其别名。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLogApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid Trace(IGameSproutRuntime& runtime,\n           RuntimeSourceLocation origin = RuntimeSourceLocation::current()) {\n    if (origin.file_name() && origin.line())\n        runtime.Log(RuntimeLogLevel::Trace, \"sample\", origin);\n}"
+    }
+  }
+}

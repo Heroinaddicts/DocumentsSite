@@ -1,0 +1,60 @@
+{
+  "id": "runtime-7b4d2b92160691974646",
+  "name": "InputPenButton",
+  "description": "笔设备按键掩码，允许同时按住多个按钮。",
+  "order": 72,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::InputPenButton",
+      "header": "RuntimeInputApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeInputApi.h",
+      "signatures": [
+        {
+          "line": 67,
+          "condition": "",
+          "declaration": "enum class InputPenButton : std::uint32_t {\n    Tip=1,\n    Eraser=2,\n    Barrel1=4,\n    Barrel2=8,\n    Barrel3=16\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Tip",
+          "type": "",
+          "value": "1",
+          "description": "笔尖接触位。"
+        },
+        {
+          "name": "Eraser",
+          "type": "",
+          "value": "2",
+          "description": "橡皮擦端按下位。"
+        },
+        {
+          "name": "Barrel1",
+          "type": "",
+          "value": "4",
+          "description": "笔杆第一按钮位。"
+        },
+        {
+          "name": "Barrel2",
+          "type": "",
+          "value": "8",
+          "description": "笔杆第二按钮位。"
+        },
+        {
+          "name": "Barrel3",
+          "type": "",
+          "value": "16",
+          "description": "笔杆第三按钮位。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 Eraser 枚举值的精确相等。橡皮擦端按下位。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeInputApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsEraser(InputPenButton value) {\n    return value == InputPenButton::Eraser;\n}"
+    }
+  }
+}

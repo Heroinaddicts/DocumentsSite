@@ -1,0 +1,54 @@
+{
+  "id": "runtime-65054d69c3b5619e3e21",
+  "name": "ShadowCastingMode",
+  "description": "控制网格进入阴影与相机绘制的方式。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::ShadowCastingMode",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 413,
+          "condition": "",
+          "declaration": "enum class ShadowCastingMode : std::uint8_t {\n    Off = 0,\n    On = 1,\n    TwoSided = 2,\n    ShadowsOnly = 3\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Off",
+          "type": "",
+          "value": "0",
+          "description": "跳过阴影投射绘制。"
+        },
+        {
+          "name": "On",
+          "type": "",
+          "value": "1",
+          "description": "按材质面剔除方式投射阴影。"
+        },
+        {
+          "name": "TwoSided",
+          "type": "",
+          "value": "2",
+          "description": "阴影绘制中禁用背面剔除。"
+        },
+        {
+          "name": "ShadowsOnly",
+          "type": "",
+          "value": "3",
+          "description": "保留投射阴影，省略相机颜色绘制。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 On 枚举值的精确相等。按材质面剔除方式投射阴影。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsOn(ShadowCastingMode value) {\n    return value == ShadowCastingMode::On;\n}"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "runtime-1bc7129b971a62122982",
+  "name": "PhysicsRaycastHit",
+  "description": "命中物理碰撞体后的查询结果，不含渲染三角面索引。",
+  "order": 99,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::PhysicsRaycastHit",
+      "header": "RuntimePhysicsData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
+      "signatures": [
+        {
+          "line": 94,
+          "condition": "",
+          "declaration": "struct PhysicsRaycastHit {\n    ColliderIdentity Collider;\n    WorldPoint Position;\n    Vector3 Normal;\n    double Distance=0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Collider",
+          "type": "ColliderIdentity",
+          "value": "",
+          "description": "射线命中的场景、对象和碰撞组件身份。"
+        },
+        {
+          "name": "Position",
+          "type": "WorldPoint",
+          "value": "",
+          "description": "双精度世界空间交点，单位米。"
+        },
+        {
+          "name": "Normal",
+          "type": "Vector3",
+          "value": "",
+          "description": "命中表面的世界空间法向。"
+        },
+        {
+          "name": "Distance",
+          "type": "double",
+          "value": "0",
+          "description": "从射线起点沿归一化方向量到交点的双精度米数。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "向下查询 30 米。返回 false 时，错误串为空表示正常未命中。要选中可见网格可改用渲染器的 Raycast。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsData.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool FindFloor(IGameSproutRuntime& runtime, IScene& scene, WorldPoint start,\n               PhysicsRaycastHit& hit, std::string& error) {\n    WorldRay ray{start, {0.0, -1.0, 0.0}};\n    PhysicsQuerySettings filter{};\n    filter.CollisionMask = DefaultRaycastLayers;\n    return runtime.Raycast(&scene, ray, 30.0, hit, filter, error);\n}"
+    }
+  }
+}

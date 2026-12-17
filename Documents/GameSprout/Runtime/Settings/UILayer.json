@@ -1,0 +1,29 @@
+{
+  "id": "runtime-0c625fe62fdd6d7f1130",
+  "name": "UILayer",
+  "description": "项目设置中为用户界面对象预留的层编号 2。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "GameSproutRuntime::UILayer",
+      "header": "RuntimeProjectSettings.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeProjectSettings.h",
+      "signatures": [
+        {
+          "line": 11,
+          "condition": "",
+          "declaration": "inline constexpr std::uint8_t UILayer = 2;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期常量，读取不需要 Runtime 会话。",
+      "lifetime": "常量随相应定义所在程序或库生效。",
+      "usage": "层编号用于移位，多个层的掩码按位合并。掩码与单个层编号不可互换。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeProjectSettings.h\"\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nconstexpr std::uint32_t visible = AllLayers & ~(1u << UILayer);\nconstexpr std::uint32_t defaultObject = 1u << DefaultLayer;\nconstexpr std::uint32_t noRay = 1u << IgnoreRaycastLayer;"
+    }
+  }
+}

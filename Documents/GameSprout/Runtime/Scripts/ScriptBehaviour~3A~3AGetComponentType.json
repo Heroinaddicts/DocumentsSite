@@ -1,0 +1,35 @@
+{
+  "id": "runtime-6413ae407bb1bb1f6634",
+  "name": "ScriptBehaviour::GetComponentType",
+  "description": "取得原生脚本实例的具体 C++ 动态类型，供组件类型匹配。",
+  "order": 82,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ScriptBehaviour::GetComponentType",
+      "header": "RuntimeScriptModule.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptModule.h",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "const std::type_info& GetComponentType() const override;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const std::type_info&",
+              "description": "返回 typeid(*this) 对应的 std::type_info 常量引用，可按类型值比较。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程调用，避免与场景销毁或脚本热重载并发。",
+      "lifetime": "类型信息依赖实现脚本的模块，卸载或重载前结束借用。",
+      "usage": "返回 typeid(*this) 对应的 std::type_info 常量引用，可按类型值比较。\n不提供持久化脚本类型 ID。不能用跨动态库的指针地址代替类型值比较。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptModule.h\"\n\nusing namespace GameSproutRuntime;\n\ndecltype(auto) ReadComponentType(const ScriptBehaviour& script) {\n    return script.GetComponentType();\n}"
+    }
+  }
+}

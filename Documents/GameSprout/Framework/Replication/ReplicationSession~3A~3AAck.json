@@ -1,0 +1,154 @@
+{
+  "id": "fw-45b0463d794728e9",
+  "name": "ReplicationSession::Ack",
+  "description": "服务端处理对象确认，并可区分当前基线的首次有效确认。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::Ack",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 50,
+          "condition": "不需要准入判定时使用。",
+          "declaration": "bool Ack(std::uint64_t peer, std::span<const std::uint8_t> ack, std::string& error);",
+          "parameters": [
+            {
+              "name": "peer",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "从 1 开始的席位编号。",
+              "constraints": [
+                {
+                  "operator": "gte",
+                  "value": "1",
+                  "description": "0 表示无席位。"
+                },
+                {
+                  "operator": "lte",
+                  "value": "MaxPlayers",
+                  "description": "当前上限为 32。"
+                }
+              ]
+            },
+            {
+              "name": "ack",
+              "type": "std::span<const std::uint8_t>",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "客户端对该席位对象帧返回的完整确认字节。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败时接收具体原因。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "确认合法返回 true，不等于可以准入。失败返回 false 并填写 error。"
+            }
+          ]
+        },
+        {
+          "line": 53,
+          "condition": "需要准入判定时使用。",
+          "declaration": "bool Ack(std::uint64_t peer, std::span<const std::uint8_t> ack, std::string& error, bool& confirmedInitial);",
+          "parameters": [
+            {
+              "name": "peer",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "从 1 开始的席位编号。",
+              "constraints": [
+                {
+                  "operator": "gte",
+                  "value": "1",
+                  "description": "0 表示无席位。"
+                },
+                {
+                  "operator": "lte",
+                  "value": "MaxPlayers",
+                  "description": "当前上限为 32。"
+                }
+              ]
+            },
+            {
+              "name": "ack",
+              "type": "std::span<const std::uint8_t>",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "客户端对该席位对象帧返回的完整确认字节。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败时接收具体原因。",
+              "constraints": []
+            },
+            {
+              "name": "confirmedInitial",
+              "type": "bool&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "入口先清为 false，重复或已撤销的确认不会将其置为 true。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "确认合法返回 true。只有当前流的首份有效基线首次确认才设置 confirmedInitial。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未知席位、确认字节无法匹配或复核失败",
+          "effect": "返回 false，不能将连接视为已获准。"
+        }
+      ],
+      "threading": "仅宿主在 Runtime 所属线程的模拟外安全点调用，依次处理完整帧。",
+      "lifetime": "每个世界持有一个会话，释放场景和游戏模块前 Reset。传输缓冲由宿主持有，返回后不保留输入跨度。",
+      "usage": "合法的重复确认和已作废帧的确认也可返回成功。仅在 confirmedInitial 为 true 且连接尚未入席时 AdmitPeer。随后调用 HasPendingFrame，避免旧确认解除对新帧的等待。",
+      "example": "bool initial = false;\nif (!session.Ack(peer, ack, error, initial)) return;\nif (initial && !admitted) admitted = session.AdmitPeer(peer, error);\nconst bool waiting = session.HasPendingFrame(peer);"
+    }
+  }
+}

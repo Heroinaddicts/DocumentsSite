@@ -1,0 +1,52 @@
+{
+  "id": "runtime-96b49c5a7946d7c34547",
+  "name": "ISkinnedMeshRendererComponent::SetReceiveShadows",
+  "description": "改变同网格对象的接收阴影开关。",
+  "order": 59,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::ISkinnedMeshRendererComponent::SetReceiveShadows",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 99,
+          "condition": "",
+          "declaration": "void SetReceiveShadows(bool enabled);",
+          "parameters": [
+            {
+              "name": "enabled",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 true 接收阴影，false 关闭接收。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。将设置转交同对象 MeshRenderer，不改变投影模式。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "缺少 MeshRenderer ",
+          "effect": "不执行也不缓存，待装配后再次设置并读回。"
+        }
+      ],
+      "threading": "宿主线程修改配置，避开求值及通知派发，以免使当前动画批次失效。",
+      "lifetime": "组件由 Runtime 持有。对象移除、组件销毁或世界切换后须重新查询。",
+      "usage": "无返回值。将设置转交同对象 MeshRenderer，不改变投影模式。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nvoid UseSetReceiveShadows(ISkinnedMeshRendererComponent& skinnedMeshRenderer, bool enabled) {\n    skinnedMeshRenderer.SetReceiveShadows(enabled);\n}"
+    }
+  }
+}

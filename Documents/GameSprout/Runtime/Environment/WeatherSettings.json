@@ -1,0 +1,60 @@
+{
+  "id": "runtime-f4917299ca8e806f1492",
+  "name": "WeatherSettings",
+  "description": "场景保存的天气初值和昼夜推进规则。",
+  "order": 58,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::WeatherSettings",
+      "header": "RuntimeWeatherApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeWeatherApi.h",
+      "signatures": [
+        {
+          "line": 54,
+          "condition": "",
+          "declaration": "struct WeatherSettings {\n    bool Enabled = false;\n    float TimeOfDayHours = 12;\n    float DayLengthSeconds = 0;\n    WeatherPreset Preset;\n    WeatherLightning Lightning;\n    bool operator==(const WeatherSettings&) const = default;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Enabled",
+          "type": "bool",
+          "value": "false",
+          "description": "是否启用天气模拟。"
+        },
+        {
+          "name": "TimeOfDayHours",
+          "type": "float",
+          "value": "12",
+          "description": "初始小时数，循环到 [0,24) 区间。"
+        },
+        {
+          "name": "DayLengthSeconds",
+          "type": "float",
+          "value": "0",
+          "description": "模拟一天所需的游戏秒数，0 时固定在指定时刻。"
+        },
+        {
+          "name": "Preset",
+          "type": "WeatherPreset",
+          "value": "",
+          "description": "初始云层、星空与光照调整参数。"
+        },
+        {
+          "name": "Lightning",
+          "type": "WeatherLightning",
+          "value": "",
+          "description": "作者工具发起落雷时的默认描述。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "配合 IWeatherScene::GetAuthoredWeatherSettings 使用。在只有场景扩展接口时读取天气的创作配置，供序列化使用。\n输出由调用方持有，内容为调用时的独立副本，不随场景继续变化。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeWeatherApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadAuthoredWeatherSettings(const IWeatherScene& weatherScene) {\n    return weatherScene.GetAuthoredWeatherSettings();\n}"
+    }
+  }
+}

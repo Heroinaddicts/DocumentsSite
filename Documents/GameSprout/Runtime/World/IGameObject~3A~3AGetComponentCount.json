@@ -1,0 +1,35 @@
+{
+  "id": "runtime-976e7c4d43e92e9e1d45",
+  "name": "IGameObject::GetComponentCount",
+  "description": "取得组件槽位数，供按索引访问。",
+  "order": 49,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameObject::GetComponentCount",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 234,
+          "condition": "",
+          "declaration": "virtual std::size_t GetComponentCount() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::size_t",
+              "description": "数量包含固有 Transform 和各个重复组件。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所属 Runtime 宿主线程，避免跨线程读写节点树。",
+      "lifetime": "限当前对象存活期间调用，返回的值可复制保存。",
+      "usage": "数量包含固有 Transform 和各个重复组件。\n数量无法推断指定类型是否存在，请再查接口。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadComponentCount(const IGameObject& node) {\n    return node.GetComponentCount();\n}"
+    }
+  }
+}

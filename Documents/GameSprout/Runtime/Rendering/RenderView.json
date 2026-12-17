@@ -1,0 +1,168 @@
+{
+  "id": "runtime-279bc43608636d50cdf5",
+  "name": "RenderView",
+  "description": "描述一次视口提交的场景、相机、绘制开关和临时覆盖内容，调用 Render 不会推进游戏时间。",
+  "order": 45,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::RenderView",
+      "header": "RuntimeRenderApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeRenderApi.h",
+      "signatures": [
+        {
+          "line": 84,
+          "condition": "",
+          "declaration": "struct RenderView {\n    IScene* Scene = nullptr;\n    RenderCamera Camera;\n    bool DrawGrid = true;\n    Color ClearColor{0.09f, 0.10f, 0.12f, 1.0f};\n    const DebugDrawList* DebugDraw = nullptr;\n    bool DrawScene = true;\n    bool EnableGPUInstancing = true;\n    bool WaitForSurface = true;\n    bool ReuseShadowsWhileNavigating = false;\n    std::uint64_t TransformPreviewObjectID = 0;\n    bool DrawUI = false;\n    std::uint64_t UIPreviewObjectID = 0;\n    Vector2 UIScreenPreviewLayoutSize;\n    const UIDebugDrawList* UIScreenDebugDraw = nullptr;\n    bool EnableTexturePrefetch = false;\n    bool EnableBakedIndirectLighting = true;\n    bool CaptureLinearColor = false;\n    StaticFlags RequiredStaticFlags = StaticFlags::None;\n    std::uint32_t MaxSpotShadowLights = 4;\n    std::uint32_t MaxSpotShadowResolution = 4096;\n    bool EnablePlanarReflections = true;\n    bool EnableReflectionProbes = true;\n    std::span<const RenderMeshPreview> MeshPreviews;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Scene",
+          "type": "IScene *",
+          "value": "nullptr",
+          "description": "本次借用的场景根，默认空。绘制三维场景或屏幕 UI 时必须属于当前 Runtime 且仍可用。"
+        },
+        {
+          "name": "Camera",
+          "type": "RenderCamera",
+          "value": "",
+          "description": "本次三维绘制的显式相机，不会改写场景主相机。关闭 DrawScene 时不校验其视图和投影。"
+        },
+        {
+          "name": "DrawGrid",
+          "type": "bool",
+          "value": "true",
+          "description": "默认开启三维参考网格，只有 DrawScene 开启时才绘制，可在游戏画面或工具导出时关闭。"
+        },
+        {
+          "name": "ClearColor",
+          "type": "Color",
+          "value": "{0.09f, 0.10f, 0.12f, 1.0f}",
+          "description": "清除颜色目标使用的线性 RGBA，默认 (0.09, 0.10, 0.12, 1)，所有分量须有限。"
+        },
+        {
+          "name": "DebugDraw",
+          "type": "const DebugDrawList *",
+          "value": "nullptr",
+          "description": "可选世界调试列表指针，默认空，仅在本次 Render 借用，需启用 DrawScene，超出顶点上限会失败。"
+        },
+        {
+          "name": "DrawScene",
+          "type": "bool",
+          "value": "true",
+          "description": "默认绘制三维场景。关闭时跳过三维相机、网格、参考网格和世界调试几何，仍可清屏或绘制屏幕 UI。"
+        },
+        {
+          "name": "EnableGPUInstancing",
+          "type": "bool",
+          "value": "true",
+          "description": "默认允许将满足材质、着色器及绘制顺序条件的网格自动合批，关闭可进行逐对象绘制对照。"
+        },
+        {
+          "name": "WaitForSurface",
+          "type": "bool",
+          "value": "true",
+          "description": "窗口视口默认等待取得可呈现帧。关闭后尝试非阻塞获取，暂不可用时可成功跳过，统计宽高为 0。"
+        },
+        {
+          "name": "ReuseShadowsWhileNavigating",
+          "type": "bool",
+          "value": "false",
+          "description": "默认关闭。导航期间开启可在设置匹配时复用已提交的阴影图和采样坐标，旧范围外可能缺阴影，停止交互后应关闭并重绘。"
+        },
+        {
+          "name": "TransformPreviewObjectID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "交互变换中的对象子树根实例 ID，使其投影可与其他阴影分开更新。默认 0，交互结束后恢复为 0。"
+        },
+        {
+          "name": "DrawUI",
+          "type": "bool",
+          "value": "false",
+          "description": "默认关闭。开启后绘制指定场景中的屏幕空间 Canvas，可在无三维相机时单独启用。"
+        },
+        {
+          "name": "UIPreviewObjectID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "预览节点的运行期实例 ID，配合 DrawUI 将所属屏幕画布置于预览框。默认 0 按整个游戏目标布局。"
+        },
+        {
+          "name": "UIScreenPreviewLayoutSize",
+          "type": "Vector2",
+          "value": "",
+          "description": "Canvas 预览采用的游戏目标像素宽高，用于匹配画面比例，默认零值使用画布参考分辨率。"
+        },
+        {
+          "name": "UIScreenDebugDraw",
+          "type": "const UIDebugDrawList *",
+          "value": "nullptr",
+          "description": "可选屏幕调试列表，默认空，Render 期间借用，在 UI 后绘制，坐标使用左上原点的目标像素。"
+        },
+        {
+          "name": "EnableTexturePrefetch",
+          "type": "bool",
+          "value": "false",
+          "description": "默认关闭。开启后可在对象可见之前预读符合条件的三维材质纹理，分帧上传，按需渲染时检查 TexturePrefetchPending。"
+        },
+        {
+          "name": "EnableBakedIndirectLighting",
+          "type": "bool",
+          "value": "true",
+          "description": "默认允许使用已烘焙的间接光，采集新的间接照明数据时可关闭，避免将旧结果再次计入。"
+        },
+        {
+          "name": "CaptureLinearColor",
+          "type": "bool",
+          "value": "false",
+          "description": "默认关闭。开启要求离屏三维视口，按原生尺寸捕获曝光、色调映射和覆盖层之前的线性颜色，忽略项目 SSAA。"
+        },
+        {
+          "name": "RequiredStaticFlags",
+          "type": "StaticFlags",
+          "value": "StaticFlags::None",
+          "description": "参与绘制的网格必须包含指定的全部静态标志，默认 None 不额外过滤，传入未知标志位会导致渲染失败。"
+        },
+        {
+          "name": "MaxSpotShadowLights",
+          "type": "std::uint32_t",
+          "value": "4",
+          "description": "宿主允许投射阴影的聚光灯数量上限，默认 4，与场景预算取较小值，当前最多 4 个，0 关闭该通道。"
+        },
+        {
+          "name": "MaxSpotShadowResolution",
+          "type": "std::uint32_t",
+          "value": "4096",
+          "description": "单个聚光灯阴影图块的边长上限，默认 4096 像素。与场景上限取较小值后向下取二次幂，0 关闭聚光灯阴影。"
+        },
+        {
+          "name": "EnablePlanarReflections",
+          "type": "bool",
+          "value": "true",
+          "description": "默认允许平面反射采集，还需场景启用且存在请求该效果的可见 Lit 材质。"
+        },
+        {
+          "name": "EnableReflectionProbes",
+          "type": "bool",
+          "value": "true",
+          "description": "默认允许采样局部反射探针，导出或烘焙捕获时可关闭以避免把现有探针结果写回采集图。"
+        },
+        {
+          "name": "MeshPreviews",
+          "type": "std::span<const RenderMeshPreview>",
+          "value": "",
+          "description": "本次 Render 期间借用的预览项序列，默认空。每个对象取本帧首个成功绑定的预览，后续不再提供时释放对应预览缓存。"
+        }
+      ],
+      "errors": [],
+      "threading": "在提供或消费此数据的接口允许的线程使用。",
+      "lifetime": "复制结构不会延长其中指针、视图或回调所引用对象的寿命。",
+      "usage": "调用方提供场景和相机均已配置的 RenderView。普通读回得到紧密排列的 RGBA8，连续捕获可复用视口，结束后先销毁视口。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeRenderApi.h\"\n#include \"RuntimeResourceApi.h\"\n#include <memory>\n#include <string>\n#include <vector>\n#include <cstdint>\n\nusing namespace GameSproutRuntime;\n\nbool Capture(IGameSproutRuntime& runtime, IRuntimeResourceProvider& provider,\n             const RenderView& view, std::vector<std::uint8_t>& rgba,\n             std::string& error) {\n    std::unique_ptr<IRuntimeViewport> target(\n        runtime.CreateOffscreenRenderer(640, 360, &provider, error));\n    if (!target) return false;\n    IRuntimeRenderer& renderer = *target;\n    if (!renderer.Render(view)) { error = renderer.GetLastError(); return false; }\n    return target->ReadPixels(rgba, error);\n}"
+    }
+  }
+}

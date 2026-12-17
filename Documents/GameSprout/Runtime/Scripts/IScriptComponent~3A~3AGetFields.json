@@ -1,0 +1,35 @@
+{
+  "id": "runtime-d05cd31a1774f2ad100a",
+  "name": "IScriptComponent::GetFields",
+  "description": "取得组件维护的作者字段基线，供保存文档或与运行值比较。",
+  "order": 66,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IScriptComponent::GetFields",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 182,
+          "condition": "",
+          "declaration": "virtual const std::map<std::string, ScriptValue>& GetFields() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const std::map<std::string, ScriptValue>&",
+              "description": "返回按稳定字段 ID 索引的只读 ScriptValue 映射，不触发原生脚本读取器。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程调用，避免与场景销毁或脚本热重载并发。",
+      "lifetime": "返回组件内部的只读引用，字段更新、脚本重载或组件销毁前应复制所需值。",
+      "usage": "返回按稳定字段 ID 索引的只读 ScriptValue 映射，不触发原生脚本读取器。\n可能为空或含尚未注册类型的暂存值。需要执行中真实值时使用 ReadFields。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n\nusing namespace GameSproutRuntime;\n\ndecltype(auto) ReadFields(const IScriptComponent& binding) {\n    return binding.GetFields();\n}"
+    }
+  }
+}

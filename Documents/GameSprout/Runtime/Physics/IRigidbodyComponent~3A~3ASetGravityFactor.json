@@ -1,0 +1,58 @@
+{
+  "id": "runtime-19a4c70bab4026b20980",
+  "name": "IRigidbodyComponent::SetGravityFactor",
+  "description": "按比例调整此刚体的重力贡献，不改变其他物体或已有线速度。",
+  "order": 24,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IRigidbodyComponent::SetGravityFactor",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 42,
+          "condition": "",
+          "declaration": "bool SetGravityFactor(float factor);",
+          "parameters": [
+            {
+              "name": "factor",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入 factor，有限且无量纲。1 使用完整世界重力，0 关闭本体重力，允许负数。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入 factor，有限且无量纲。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "通过校验返回 true，有变化才保存并通知，物理同步时传给后端作为重力倍率。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "NaN 或无穷值",
+          "effect": "返回 false 并保留原倍率。设置为零不会清除已有下落速度。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程修改组件。变更通知由 Runtime 调度，不在回调中递归推进物理。",
+      "lifetime": "组件保存配置值，不保留实参地址。组件由 Runtime 持有，移除后须重新查找。",
+      "usage": "通过校验返回 true，有变化才保存并通知，物理同步时传给后端作为重力倍率。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetGravityFactor(IRigidbodyComponent& body, float factor) {\n    return body.SetGravityFactor(factor);\n}"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "runtime-72da92651127522af29e",
+  "name": "ScriptTypeRegistration",
+  "description": "加载原生脚本库时提供的元数据、实例工厂和字段桥接。",
+  "order": 46,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::ScriptTypeRegistration",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 109,
+          "condition": "",
+          "declaration": "struct ScriptTypeRegistration {\n    ScriptTypeInfo Info;\n    const std::type_info* CppType = nullptr;\n    ResourceReference Source;\n    IScript* (*Create)(IGameObject*, IGameSproutRuntime*) = nullptr;\n    void (*Destroy)(IScript*) = nullptr;\n    std::vector<ScriptFieldRegistration> Fields;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Info",
+          "type": "ScriptTypeInfo",
+          "value": "",
+          "description": "该注册项向宿主公开的类型说明。"
+        },
+        {
+          "name": "CppType",
+          "type": "const std::type_info *",
+          "value": "nullptr",
+          "description": "从已装载模块借用的 RTTI，按 type_info 值比较，卸载前停止访问。"
+        },
+        {
+          "name": "Source",
+          "type": "ResourceReference",
+          "value": "",
+          "description": "定义脚本的源资产身份。"
+        },
+        {
+          "name": "Create",
+          "type": "IScript *(*)(IGameObject *, IGameSproutRuntime *)",
+          "value": "nullptr",
+          "description": "绑定游戏对象和所属 Runtime 的脚本工厂。"
+        },
+        {
+          "name": "Destroy",
+          "type": "void (*)(IScript *)",
+          "value": "nullptr",
+          "description": "与创建函数配对，在原生库卸载前释放实例。"
+        },
+        {
+          "name": "Fields",
+          "type": "std::vector<ScriptFieldRegistration>",
+          "value": "",
+          "description": "各脚本字段在此动态库中的访问器。"
+        }
+      ],
+      "errors": [],
+      "threading": "在相应调用或登记阶段读取，避免并发改动。",
+      "lifetime": "保持来源字符串和登记信息所依赖的代码、数据有效，复制指针不会延长其指向内容的寿命。",
+      "usage": "配合 IGameSproutRuntime::RegisterScriptType 使用。向现有脚本目录原子增加一种脚本，不移除其他类型。\nRuntime 复制登记信息，工厂、字段回调及 C++ 类型信息所属的代码库在移除登记和释放实例前必须保持加载。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseRegisterScriptType(\n        IGameSproutRuntime& runtime,\n        const ScriptTypeRegistration& scriptTypeRegistration,\n        std::string& error) {\n    return runtime.RegisterScriptType(scriptTypeRegistration, error);\n}"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "runtime-88a422a5001c559b2a99",
+  "name": "AnimatorCondition",
+  "description": "单个参数上的转换判定。",
+  "order": 76,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::AnimatorCondition",
+      "header": "RuntimeAnimationData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationData.h",
+      "signatures": [
+        {
+          "line": 68,
+          "condition": "",
+          "declaration": "struct AnimatorCondition {\n    std::string Parameter;\n    AnimatorCompare Compare = AnimatorCompare::Greater;\n    double Value = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Parameter",
+          "type": "std::string",
+          "value": "",
+          "description": "被读取的控制器变量名。"
+        },
+        {
+          "name": "Compare",
+          "type": "AnimatorCompare",
+          "value": "AnimatorCompare::Greater",
+          "description": "当前条件的比较规则。"
+        },
+        {
+          "name": "Value",
+          "type": "double",
+          "value": "0",
+          "description": "需要数值比较时的目标门限。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Parameter。被读取的控制器变量名。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationData.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadParameter(const AnimatorCondition& data) {\n    return data.Parameter;\n}"
+    }
+  }
+}

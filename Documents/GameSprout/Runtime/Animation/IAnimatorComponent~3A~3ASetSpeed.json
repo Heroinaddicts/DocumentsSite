@@ -1,0 +1,58 @@
+{
+  "id": "runtime-632fd5b8b0493ac5fa66",
+  "name": "IAnimatorComponent::SetSpeed",
+  "description": "缩放控制器状态及过渡时钟的推进速度。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::SetSpeed",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 30,
+          "condition": "",
+          "declaration": "virtual bool SetSpeed(float) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入非负有限时间倍率，1 为正常推进，0 停止时间增长。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入非负有限时间倍率，1 为正常推进，0 停止时间增长。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "合法返回 true，变化时通知组件。直接片段速度由 PlayClip 独立控制。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "负数、NaN 或无穷",
+          "effect": "返回 false，保留旧倍率。倍率 0 不等价于 Pause。"
+        }
+      ],
+      "threading": "宿主线程修改配置，避开求值及通知派发，以免使当前动画批次失效。",
+      "lifetime": "组件由 Runtime 持有。对象移除、组件销毁或世界切换后须重新查询。",
+      "usage": "合法返回 true，变化时通知组件。直接片段速度由 PlayClip 独立控制。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetSpeed(IAnimatorComponent& animator, float value) {\n    return animator.SetSpeed(value);\n}"
+    }
+  }
+}

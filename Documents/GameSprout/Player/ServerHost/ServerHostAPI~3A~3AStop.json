@@ -1,0 +1,63 @@
+{
+  "id": "player-5a44c88676924390ff28",
+  "name": "ServerHostAPI::Stop",
+  "description": "每次进入 Start 后必须调用一次，包括部分失败和空状态。项目释放端点、线程与状态，先于 EndExecution 和卸载执行。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "GameSproutHost::ServerHostAPI::Stop",
+      "header": "GameSproutHost/ServerHostApi.h",
+      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ServerHostApi.h",
+      "signatures": [
+        {
+          "line": 74,
+          "condition": "",
+          "declaration": "void (*Stop)(GameSproutRuntime::IGameSproutRuntime*, void* state) noexcept = nullptr;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "GameSproutRuntime::IGameSproutRuntime*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "本次调用借用的 Runtime。仅可在所属线程访问，返回后不能保存该地址。",
+              "constraints": []
+            },
+            {
+              "name": "state",
+              "type": "void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": true,
+              "unit": "",
+              "description": "Start 写入的项目状态。由项目释放，须兼容初始化失败或空状态。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。返回前完成项目清理，宿主随后可结束执行。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "Start 未产生有效项目状态",
+          "effect": "宿主仍调用一次 Stop。项目只清理已经取得的资源。"
+        }
+      ],
+      "threading": "宿主在 Runtime 所属线程串行调用，避开 Runtime 内部回调。项目应及时返回，不能让异常越过动态库边界。",
+      "lifetime": "Runtime 仅在当前调用借用。项目释放全部自有状态并确保工作线程退出，宿主丢弃旧指针。",
+      "usage": "每次进入 Start 后，宿主都会在 EndExecution 和卸载动态库前调用一次 Stop，包括启动失败或 state 为空的情况。项目关闭监听，终止相关工作并回收资源。取消或失去租约也会进入此路径。错误文本须在进入 Stop 前复制。",
+      "example": "#include <GameSproutHost/ServerHostApi.h>\n\nusing namespace GameSproutHost;\n// entered 在调用 Start 前置为 true。\nvoid Finish(const ServerHostAPI& table, GameSproutRuntime::IGameSproutRuntime& runtime,\n            bool& entered, void*& project) {\n    if (!entered) return;\n    entered = false;\n    table.Stop(&runtime, project);\n    project = nullptr;\n}"
+    }
+  }
+}

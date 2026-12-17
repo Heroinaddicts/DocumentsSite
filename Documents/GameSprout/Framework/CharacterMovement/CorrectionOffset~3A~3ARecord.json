@@ -1,0 +1,85 @@
+{
+  "id": "fw-bc9ff962aa800b1c",
+  "name": "CorrectionOffset::Record",
+  "description": "在每个固定步记录权威校正的反向差值。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::CorrectionOffset::Record",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 165,
+          "condition": "",
+          "declaration": "void Record(GameSproutRuntime::WorldPoint before, const MovementStep& step, float seconds = .15f, double maxDistance = 1.) noexcept;",
+          "parameters": [
+            {
+              "name": "before",
+              "type": "GameSproutRuntime::WorldPoint",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "米",
+              "description": "校正前、物理推进前的世界位置。",
+              "constraints": []
+            },
+            {
+              "name": "step",
+              "type": "const MovementStep&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本步移动器实际返回的结果。",
+              "constraints": []
+            },
+            {
+              "name": "seconds",
+              "type": "float",
+              "direction": "in",
+              "required": false,
+              "defaultValue": ".15f",
+              "nullable": null,
+              "unit": "秒",
+              "description": "本笔偏移衰减时长，有限正数。",
+              "constraints": []
+            },
+            {
+              "name": "maxDistance",
+              "type": "double",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "1.",
+              "nullable": null,
+              "unit": "米",
+              "description": "单次及累计校正的距离上限，有限正数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。没有实际位置修正时通常不新增记录。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "时长或上限无效、已有 64 笔活跃偏移或分配失败",
+          "effect": "清空偏移并直接显示物理位置。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程处理输入和固定步。",
+      "lifetime": "每个角色分别保存移动器和表现偏移。解绑或换控时清除历史，不保存玩家视图。",
+      "usage": "before 必须在移动器处理权威样本之前取得。按每笔剩余时长独立衰减。初始快照、完全受阻且未校正、单笔或累计偏移过大时清空。",
+      "example": "// 固定步，movement 和 offset 为角色成员。\nconst auto before = GetGameObject()->GetTransform()->GetWorldMatrix().Translation();\nconst auto step = movement.Drive(Players(), Self(), dt);\noffset.Record(before, step);"
+    }
+  }
+}

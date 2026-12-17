@@ -1,0 +1,52 @@
+{
+  "id": "runtime-237314290d3adab7e3b5",
+  "name": "IGameSproutRuntime::RestoreAuthoringScenes",
+  "description": "恢复之前暂存的编辑场景及初始化队列，保留原相对顺序。",
+  "order": 110,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::RestoreAuthoringScenes",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 787,
+          "condition": "",
+          "declaration": "virtual bool RestoreAuthoringScenes(std::string& error);",
+          "parameters": [
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出错误说明，失败时读取。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，编辑场景排在剩余游戏场景之前并刷新视觉状态。没有暂存时直接成功。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "有暂存时若脚本仍启用、Runtime 忙碌或关闭、恢复准备失败",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "由宿主线程在停止游戏、关闭构建范围并退出回调后调用。",
+      "lifetime": "恢复后可按原 ID 重新取得借用对象。游戏场景仍由宿主显式清理。",
+      "usage": "成功返回 true，编辑场景排在剩余游戏场景之前并刷新视觉状态。没有暂存时直接成功。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool UseRestoreAuthoringScenes(IGameSproutRuntime& runtime, std::string& error) {\n    return runtime.RestoreAuthoringScenes(error);\n}"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "runtime-52afb23a4890565670ab",
+  "name": "HumanMath::Multiply",
+  "description": "按各轴比例缩放偏移量，也可合成父子缩放。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::HumanMath::Multiply",
+      "header": "HumanoidValidation.h",
+      "source": "GameSprout/GameSproutRuntime/Api/HumanoidValidation.h",
+      "signatures": [
+        {
+          "line": 26,
+          "condition": "",
+          "declaration": "inline Vector3 Multiply(Vector3 a,Vector3 b);",
+          "parameters": [
+            {
+              "name": "a",
+              "type": "Vector3",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入第一个向量，通常为父级无量纲缩放。",
+              "constraints": []
+            },
+            {
+              "name": "b",
+              "type": "Vector3",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入第二个向量，通常为局部位置或子级缩放。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector3",
+              "description": "返回三个对应分量相乘的向量，不做求和。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯值计算，可并行调用，不依赖场景或 Runtime。",
+      "lifetime": "参数按值传入，结果按值返回，无共享存储。",
+      "usage": "返回三个对应分量相乘的向量，不做求和。\n不检查溢出或非有限数。用于参考姿态时另行确认缩放为正且均匀。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"HumanoidValidation.h\"\n\nusing namespace GameSproutRuntime;\n\nauto UseMultiply(Vector3 a, Vector3 b) {\n    return HumanMath::Multiply(a, b);\n}"
+    }
+  }
+}

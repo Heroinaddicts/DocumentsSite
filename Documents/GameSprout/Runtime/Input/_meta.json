@@ -1,0 +1,6 @@
+{
+  "id": "runtime-b8b2b0b6261da53512d5",
+  "name": "Input",
+  "description": "设备输入快照、动作映射、窗口指标和输出请求。",
+  "order": 6
+}

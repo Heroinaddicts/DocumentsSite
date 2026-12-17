@@ -1,0 +1,52 @@
+{
+  "id": "runtime-2168e0d51cddbd9cf1a7",
+  "name": "IGameSproutRuntime::EndExecution",
+  "description": "结束游戏会话，先关闭输入与脚本，再按逆序释放游戏模块并重置物理。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IGameSproutRuntime::EndExecution",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 693,
+          "condition": "",
+          "declaration": "virtual bool EndExecution(std::string& error);",
+          "parameters": [
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出错误说明，失败时读取。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "正常停止返回 true，场景和作者组件仍在，宿主按需销毁游戏场景或恢复编辑场景。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "执行中、关闭或构建未结束",
+          "effect": "返回 false。构建未结束时输入可能已经关闭，先平衡范围再重试。"
+        }
+      ],
+      "threading": "由宿主线程在 Runtime 的更新、遍历和回调之外调用。",
+      "lifetime": "停止脚本执行时丢弃全部待派发的 PostScript 回调。停止后原生脚本实例和游戏模块的借用指针失效。",
+      "usage": "宿主在开始执行后按帧驱动。一次 AdvanceFrame 可以执行零到多个固定步。视口提交完成后调用 EndFrame，停止会话用 EndExecution。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\n// 宿主已装载场景。示例只驱动一帧，失败时也尝试结束会话。\nbool RunFrame(IGameSproutRuntime& runtime, std::string& error) {\n    if (runtime.IsExecuting() || !runtime.BeginExecution(error)) return false;\n    constexpr float dt = 1.0f / 60.0f;\n    runtime.AdvanceFrame(dt, 1, dt, 1.0f);\n    std::string stopError;\n    bool frameOK = runtime.EndFrame(error);\n    bool stopOK = runtime.EndExecution(stopError);\n    if (!stopOK) error += stopError;\n    return frameOK && stopOK;\n}"
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "runtime-162226ef5f6887b7b8ea",
+  "name": "IAnimatorComponent::SetLayerWeight",
+  "description": "修改非基础层的运行时权重，重新合成分层姿势。",
+  "order": 36,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IAnimatorComponent::SetLayerWeight",
+      "header": "RuntimeAnimationApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeAnimationApi.h",
+      "signatures": [
+        {
+          "line": 52,
+          "condition": "",
+          "declaration": "virtual bool SetLayerWeight(std::uint32_t layer, float weight) = 0;",
+          "parameters": [
+            {
+              "name": "layer",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入非零层号，0 固定为权重 1 的基础覆盖层。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入非零层号，0 固定为权重 1 的基础覆盖层。"
+                }
+              ]
+            },
+            {
+              "name": "weight",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入有限权重 0 到 1，与骨骼遮罩和采样覆盖率共同生效。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输入有限权重 0 到 1，与骨骼遮罩和采样覆盖率共同生效。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "相同权重直接返回 true。变化时重算受影响的逻辑时间，清零根增量并返回姿势应用结果。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "宿主线程调用。可能惰性加载骨架和控制器，资源回调中不可重入。",
+      "lifetime": "仅影响该 Animator 实例，控制器重建时重新使用默认权重。",
+      "usage": "相同权重直接返回 true。变化时重算受影响的逻辑时间，清零根增量并返回姿势应用结果。\n索引或数值非法不写入。姿势重算失败也返回 false，此时权重可能已经改变，先读回再决定是否还原。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeAnimationApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool TrySetLayerWeight(IAnimatorComponent& animator, float weight) {\n    return animator.SetLayerWeight(0, weight);\n}"
+    }
+  }
+}

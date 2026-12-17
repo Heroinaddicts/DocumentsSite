@@ -1,0 +1,47 @@
+{
+  "id": "fw-b87c3b236647d3d3",
+  "name": "PlayerHandle::operator==",
+  "description": "按席位与入席代次比较两个句柄。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::PlayerHandle::operator==",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 25,
+          "condition": "",
+          "declaration": "bool operator==(const PlayerHandle&) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const PlayerHandle&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "同一世界内另一个玩家句柄。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "两个成员分别相等时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在当前脚本获派的 Runtime 回调内调用。",
+      "lifetime": "每次进入回调重新取 Players()。只跨帧保存值，并在换世界或重连时重新核对身份。",
+      "usage": "先排除两个都为空的情况。同一玩家换控不一定换席，控制变化另外检查 ControlGeneration。",
+      "example": "if (saved && Players().Find(saved.Seat) == saved) { /* 仍是同一入席者 */ }"
+    }
+  }
+}

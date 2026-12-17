@@ -1,0 +1,95 @@
+{
+  "id": "fw-60132ae227991ed8",
+  "name": "CharacterMovement::Drive",
+  "description": "在固定步驱动已启用的动态刚体。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::CharacterMovement::Drive",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 519,
+          "condition": "",
+          "declaration": "MovementStep Drive(const PlayerView&, ID object, float seconds, MovementSettings settings = {});",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const PlayerView&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前回调的 ServerPlayers 或 ClientPlayers，来自 Players()。",
+              "constraints": []
+            },
+            {
+              "name": "object",
+              "type": "ID",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本世界普通对象的 Runtime ID，来自 Self() 或 GetInstanceID()，不传网络 ID。",
+              "constraints": []
+            },
+            {
+              "name": "seconds",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "秒",
+              "description": "当前固定步秒数，必须有限。",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "传 Runtime 实际派发的固定步长。"
+                }
+              ]
+            },
+            {
+              "name": "settings",
+              "type": "MovementSettings",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "{}",
+              "nullable": null,
+              "unit": "",
+              "description": "水平速度、到达半径、受阻时间、校正参数和本地支撑物。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "MovementStep",
+              "description": "本步的 MovementStep，检查 Status 是否为 Invalid。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未在有效 FixedUpdate 中调用、参数非法或对象不允许模拟",
+          "effect": "返回 Status 为 Invalid 的默认 MovementStep。"
+        },
+        {
+          "when": "无有效动态刚体、驱动登记或速度提交失败",
+          "effect": "返回 Invalid。后续步骤失败不会回滚已经写入的速度。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程处理输入和固定步。",
+      "lifetime": "每个角色分别保存移动器和表现偏移。解绑或换控时清除历史，不保存玩家视图。",
+      "usage": "内含一次 FixedUpdate。保留竖直速度并写水平速度，服务器为受控者提交偏航和动作 0。项目负责跳跃和表现。规则需拦截移动时用自定义 FixedUpdate。",
+      "example": "// 在脚本 FixedUpdate 中，dt 为当前固定步秒数。\nMovementSettings settings{};\nsettings.Speed = 4.f;\nconst auto step = movement.Drive(Players(), Self(), dt, settings);\nif (step.Status == MovementStatus::Invalid) return;"
+    }
+  }
+}

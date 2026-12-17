@@ -1,0 +1,52 @@
+{
+  "id": "runtime-c2195323ec1a3edae564",
+  "name": "IButtonComponent::RegisterClick",
+  "description": "订阅当前按钮的点击。相同指针按下和释放都命中此按钮且保持可交互时，运行帧按令牌顺序调用。",
+  "order": 65,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IButtonComponent::RegisterClick",
+      "header": "RuntimeUIApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeUIApi.h",
+      "signatures": [
+        {
+          "line": 88,
+          "condition": "",
+          "declaration": "virtual std::uint64_t RegisterClick(const fClickCallback& callback) = 0;",
+          "parameters": [
+            {
+              "name": "callback",
+              "type": "const fClickCallback &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入可复制的无参回调。回调内可增删订阅，本轮中新注册的回调从后续点击起生效。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "description": "成功返回此按钮内的非零令牌，用于提前注销。注册不立即执行回调。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "空回调、令牌耗尽或所属对象不可用",
+          "effect": "返回 0。脚本回调抛错会使脚本失败并报告异常。"
+        }
+      ],
+      "threading": "宿主线程注册，游戏帧在 EarlyUpdate 前派发。执行期间可注销自身或尚未执行的回调，不要重入推进游戏帧。",
+      "lifetime": "按钮保存回调副本。脚本执行期间建立的订阅随该脚本实例停止而移除。其他调用者须在捕获对象失效前注销，按钮释放时清空全部订阅。",
+      "usage": "保存注册成功返回的句柄。真实界面在挂接时注册、释放前注销，回调目标可能被销毁时应先重新查询。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeUIApi.h\"\n#include <functional>\n\nusing namespace GameSproutRuntime;\n\nvoid Listen(IButtonComponent& button, const IButtonComponent::fClickCallback& click,\n            const std::function<void()>& dispatch) {\n    auto token = button.RegisterClick(click);\n    if (!token) return;\n    try { dispatch(); }  // 此期间保持按钮和回调目标存活\n    catch (...) { button.UnregisterClick(token); throw; }\n    button.UnregisterClick(token);\n}"
+    }
+  }
+}

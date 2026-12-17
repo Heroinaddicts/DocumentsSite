@@ -1,0 +1,120 @@
+{
+  "id": "runtime-fa8450b7938d37cdac66",
+  "name": "TryMakePerspective",
+  "description": "为视图前方为负 Z 的相机构造反向深度透视投影，近面映为 1，远面映为 0。",
+  "order": 32,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::TryMakePerspective",
+      "header": "Math/Projection.h",
+      "source": "GameSprout/GameSproutRuntime/Api/Math/Projection.h",
+      "signatures": [
+        {
+          "line": 9,
+          "condition": "",
+          "declaration": "inline bool TryMakePerspective(float verticalFovRadians, float aspect, float nearPlane, float farPlane, Mat4& output);",
+          "parameters": [
+            {
+              "name": "verticalFovRadians",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "rad",
+              "description": "verticalFovRadians 输入垂直全视场角，单位为弧度，须在 (0,Pi) 内。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "verticalFovRadians 输入垂直全视场角，单位为弧度，须在 (0,Pi) 内。"
+                }
+              ]
+            },
+            {
+              "name": "aspect",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "aspect 输入实际渲染目标的像素宽除以像素高，必须有限且为正。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "aspect 输入实际渲染目标的像素宽除以像素高，必须有限且为正。"
+                }
+              ]
+            },
+            {
+              "name": "nearPlane",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "m",
+              "description": "nearPlane 输入严格为正且有限的近面距离，单位为米。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "nearPlane 输入严格为正且有限的近面距离，单位为米。"
+                }
+              ]
+            },
+            {
+              "name": "farPlane",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "m",
+              "description": "farPlane 输入远裁剪面沿视轴的距离，单位为米，须有限并大于近面距离。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "farPlane 输入远裁剪面沿视轴的距离，单位为米，须有限并大于近面距离。"
+                }
+              ]
+            },
+            {
+              "name": "output",
+              "type": "Mat4 &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "output 输出从视图空间到规范裁剪空间的单精度投影矩阵。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "返回 true 时写入投影矩阵，其齐次 W 为负的视图 Z。透视除法后可见区 XY 在 [-1,1] 内。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "参数越界、非有限、结果出现非有限值或前三个对角系数非正",
+          "effect": "返回 false，保留输出。检查目标尺寸及近远面比例。"
+        }
+      ],
+      "threading": "可在任意线程对稳定输入重入调用。写入同一输出对象时需要外部同步。",
+      "lifetime": "输出由调用方提供并持有，调用结束后不保留输入或输出的引用。",
+      "usage": "返回 true 时写入投影矩阵，其齐次 W 为负的视图 Z。透视除法后可见区 XY 在 [-1,1] 内。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"Math/Projection.h\"\n\nusing namespace GameSproutRuntime;\n\nbool UseTryMakePerspective(\n        float verticalFovRadians,\n        float aspect,\n        float nearPlane,\n        float farPlane,\n        Mat4& output) {\n    return GameSproutRuntime::TryMakePerspective(verticalFovRadians, aspect, nearPlane, farPlane, output);\n}"
+    }
+  }
+}

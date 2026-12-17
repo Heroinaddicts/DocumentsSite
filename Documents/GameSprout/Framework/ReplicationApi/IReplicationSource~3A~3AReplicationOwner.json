@@ -1,0 +1,47 @@
+{
+  "id": "fw-2b44909f26addf89",
+  "name": "IReplicationSource::ReplicationOwner",
+  "description": "查询最近一次成功提交的归属决定。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::IReplicationSource::ReplicationOwner",
+      "header": "GameSproutFramework/ReplicationApi.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/ReplicationApi.h",
+      "signatures": [
+        {
+          "line": 29,
+          "condition": "",
+          "declaration": "virtual std::uint64_t ReplicationOwner(std::uint64_t& peer) const noexcept = 0;",
+          "parameters": [
+            {
+              "name": "peer",
+              "type": "std::uint64_t&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "令牌非零时读取指定席位，0 表示明确撤销。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "description": "0 表示没有决定。非零令牌在下次提交归属决定前保持稳定。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由复制会话在 Runtime 所属线程同步调用。接口函数不得抛出异常。",
+      "lifetime": "字段缓冲由调用方提供。脚本接口、跨度及底层数据仅在本次调用期间借用。",
+      "usage": "按返回令牌识别新决定。同一席位再次授权也会生成新令牌。不要把令牌当成玩家代次或控制代次。",
+      "example": "std::uint64_t seat = 0;\nconst auto decision = source.ReplicationOwner(seat);\nif (decision && !seat) { /* 已明确撤销 */ }"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "id": "runtime-bd2abdba0b0adca9edea",
+  "name": "Runtime",
+  "description": "运行时工厂、ABI 检查、执行会话和帧调度。",
+  "order": 1
+}

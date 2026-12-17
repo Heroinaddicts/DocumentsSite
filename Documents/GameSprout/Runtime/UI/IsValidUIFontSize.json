@@ -1,0 +1,52 @@
+{
+  "id": "runtime-e367f732b0534960e43c",
+  "name": "IsValidUIFontSize",
+  "description": "在提交字号前检查是否落在文本组件允许的布局单位范围内。",
+  "order": 49,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::IsValidUIFontSize",
+      "header": "RuntimeUIApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeUIApi.h",
+      "signatures": [
+        {
+          "line": 40,
+          "condition": "",
+          "declaration": "inline bool IsValidUIFontSize(float size);",
+          "parameters": [
+            {
+              "name": "size",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "布局单位",
+              "description": "输入待检查的浮点字号，以画布布局单位计。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "有限且严格大于 0 并不超过 MaximumUIFontSize（4096）时返回 true，不更改组件。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "非正数、超过 4096、NaN 或无穷大",
+          "effect": "返回 false。此检查不涉及字体是否可加载。"
+        }
+      ],
+      "threading": "只做本地数值或字节检查，可在任意线程调用。",
+      "lifetime": "只读检查传入值，不持有组件、资源或输入存储。",
+      "usage": "先按 UTF-8 字节数检查文本长度，再校验编码和字号。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeUIApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool CheckLabel(const std::string& name, float size = DefaultUIFontSize) {\n    return name.size() <= MaximumUITextBytes && size <= MaximumUIFontSize &&\n           IsValidUIText(name) && IsValidUIFontSize(size);\n}"
+    }
+  }
+}

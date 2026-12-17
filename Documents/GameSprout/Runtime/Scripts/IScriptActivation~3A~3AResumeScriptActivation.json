@@ -1,0 +1,52 @@
+{
+  "id": "runtime-94e1c8c3554a5049b75e",
+  "name": "IScriptActivation::ResumeScriptActivation",
+  "description": "宿主应用所需数据后，重新检查等待中的脚本并请求继续执行创建和初始化回调。",
+  "order": 57,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IScriptActivation::ResumeScriptActivation",
+      "header": "RuntimeScriptApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeScriptApi.h",
+      "signatures": [
+        {
+          "line": 164,
+          "condition": "",
+          "declaration": "virtual bool ResumeScriptActivation(std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出错误说明。成功时清空，失败时说明调用条件、就绪检查、入队或初始化问题。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "就绪后入队，通常同步提交。在 BeginConstruction 和 EndConstruction 之间返回 true 只表示已入队，须检查最外层 EndConstruction 的结果。同批先执行 OnCreate，再执行 OnInitialized，未激活的层级仍须等到生效。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "线程或时机错误、对象已脱离、不在等待、重复请求或条件未满足",
+          "effect": "返回 false。入队前拒绝不会销毁等待实例。提交后回调失败按初始化失败处理，检查脚本错误，不可假定仍可重复恢复。"
+        }
+      ],
+      "threading": "限 Runtime 所属线程，在回调和遍历之外对仍挂在场景中的组件调用。",
+      "lifetime": "提交时的回调可能移除脚本或销毁对象。保存身份值并在提交后重新解析，不再使用调用前借用的组件或实例指针。",
+      "usage": "仅在所属世界的安全点对已经装配完毕、激活条件已满足的实例请求放行。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeScriptApi.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool Activate(IScriptComponent& component, std::string& error) {\n    auto* gate = dynamic_cast<IScriptActivation*>(&component);\n    if (!gate) { error = \"Activation unavailable\"; return false; }\n    return !gate->IsScriptActivationPending() || gate->ResumeScriptActivation(error);\n}"
+    }
+  }
+}

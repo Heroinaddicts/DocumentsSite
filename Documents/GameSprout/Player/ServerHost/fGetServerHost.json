@@ -1,0 +1,40 @@
+{
+  "id": "player-58f1a57f5988006a8028",
+  "name": "fGetServerHost",
+  "description": "动态查询服务器入口所用的无参不抛异常函数指针，返回在动态库加载期间有效的只读服务器函数表。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "GameSproutHost::fGetServerHost",
+      "header": "GameSproutHost/ServerHostApi.h",
+      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ServerHostApi.h",
+      "signatures": [
+        {
+          "line": 79,
+          "condition": "",
+          "declaration": "using fGetServerHost = const ServerHostAPI* (*)() noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const ServerHostAPI*",
+              "description": "由 GameLogic 持有的只读函数表。宿主先检查非空与 Version，再验证 Start、Tick、Stop 三个函数指针。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "选择项目驱动后找不到入口、返回空表、版本不符或任一回调为空",
+          "effect": "服务器在加载阶段报告 SERVER_HOST_ABI。未进入 Start，无需配对 Stop。"
+        }
+      ],
+      "threading": "宿主在所属线程加载 GameLogic 后同步查询，在进入 Start 前完成校验。",
+      "lifetime": "函数表及回调由 GameLogic 持有，保持只读且有效直至卸载。宿主不得释放，卸载后不得再调用。",
+      "usage": "将按 ServerHostEntryName 在 GameLogic 中解析到的入口地址转为该函数指针类型。只调用已确认存在的入口，检查表后再开始执行会话。托管服务器选择项目驱动时需要该入口。使用 --direct-ipv4 时要求 Framework 复制。",
+      "example": "#include <GameSproutHost/ServerHostApi.h>\n\nconst GameSproutHost::ServerHostAPI* CheckTable(GameSproutHost::fGetServerHost get) {\n    const auto* table = get ? get() : nullptr;\n    if (!table || table->Version != GameSproutHost::ServerHostABIVersion) return nullptr;\n    if (!table->Start || !table->Tick || !table->Stop) return nullptr;\n    return table;\n}"
+    }
+  }
+}

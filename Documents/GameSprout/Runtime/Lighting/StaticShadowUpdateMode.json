@@ -1,0 +1,42 @@
+{
+  "id": "runtime-fdde1cf3a16e8ec7740b",
+  "name": "StaticShadowUpdateMode",
+  "description": "控制失效的静态方向光级联如何重新绘制。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutRuntime::StaticShadowUpdateMode",
+      "header": "RuntimeLightingApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeLightingApi.h",
+      "signatures": [
+        {
+          "line": 166,
+          "condition": "",
+          "declaration": "enum class StaticShadowUpdateMode : std::uint8_t {\n    AutomaticIncremental = 0,\n    FullCascade = 1\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "AutomaticIncremental",
+          "type": "",
+          "value": "0",
+          "description": "尽量复用重叠区域，只补画新增覆盖的纹素。"
+        },
+        {
+          "name": "FullCascade",
+          "type": "",
+          "value": "1",
+          "description": "完整重绘失效级联，仍复用有效级联。"
+        }
+      ],
+      "errors": [],
+      "threading": "按值传递，读取枚举本身无需所属线程。",
+      "lifetime": "枚举值可复制，使用位置的有效范围由接收接口校验。",
+      "usage": "示例检查 FullCascade 枚举值的精确相等。完整重绘失效级联，仍复用有效级联。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeLightingApi.h\"\n\nusing namespace GameSproutRuntime;\n\nbool IsFullCascade(StaticShadowUpdateMode value) {\n    return value == StaticShadowUpdateMode::FullCascade;\n}"
+    }
+  }
+}

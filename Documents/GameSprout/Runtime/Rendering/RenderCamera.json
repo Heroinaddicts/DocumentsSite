@@ -1,0 +1,48 @@
+{
+  "id": "runtime-eadb9752169a3f368264",
+  "name": "RenderCamera",
+  "description": "单次三维绘制使用的显式相机，世界位置和视图矩阵应描述同一机位，渲染器按目标像素宽高计算投影。",
+  "order": 37,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::RenderCamera",
+      "header": "RuntimeRenderApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeRenderApi.h",
+      "signatures": [
+        {
+          "line": 35,
+          "condition": "",
+          "declaration": "struct RenderCamera {\n    Mat4d View;\n    CameraSettings Projection;\n    WorldPoint Position;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "View",
+          "type": "Mat4d",
+          "value": "",
+          "description": "从绝对世界坐标到观察空间的双精度矩阵，所有分量必须有限，不能预先减去渲染原点。"
+        },
+        {
+          "name": "Projection",
+          "type": "CameraSettings",
+          "value": "",
+          "description": "相机投影与层过滤设置，默认透视、垂直视角 60 度，字段以弧度表示。裁剪面以米计，远面须大于近面。"
+        },
+        {
+          "name": "Position",
+          "type": "WorldPoint",
+          "value": "",
+          "description": "双精度绝对世界位置，单位米，用于确定相机附近的渲染坐标原点和视距，非有限值会使三维渲染失败。"
+        }
+      ],
+      "errors": [],
+      "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
+      "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
+      "usage": "示例读取 Position。双精度绝对世界位置，单位米，用于确定相机附近的渲染坐标原点和视距，非有限值会使三维渲染失败。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeRenderApi.h\"\n\nusing namespace GameSproutRuntime;\n\nauto ReadPosition(const RenderCamera& data) {\n    return data.Position;\n}"
+    }
+  }
+}

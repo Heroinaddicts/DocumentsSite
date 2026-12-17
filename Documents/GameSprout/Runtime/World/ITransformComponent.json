@@ -1,0 +1,29 @@
+{
+  "id": "runtime-cc3ea30f34f61f70da01",
+  "name": "ITransformComponent",
+  "description": "通过双精度位置、四元数和缩放描述局部变换，世界矩阵为父世界矩阵乘局部矩阵。",
+  "order": 73,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::ITransformComponent",
+      "header": "GameSproutRuntimeApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h",
+      "signatures": [
+        {
+          "line": 321,
+          "condition": "",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE ITransformComponent : public IComponent {\npublic:\n    virtual Vector3d GetLocalPosition() const = 0;\n    virtual void SetLocalPosition(Vector3d position) = 0;\n    virtual Quaternion GetLocalRotation() const = 0;\n    virtual bool SetLocalRotation(Quaternion rotation) = 0;\n    virtual Vector3 GetLocalScale() const = 0;\n    virtual void SetLocalScale(Vector3 scale) = 0;\n    virtual bool IsAnimationDriven() const;\n    virtual Mat4d GetLocalMatrix() const = 0;\n    virtual Mat4d GetWorldMatrix() const = 0;\n    virtual Mat4d GetPresentationWorldMatrix() const;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Runtime 所属线程使用，操作场景结构与推进帧时遵守相应接口的回调限制。",
+      "lifetime": "对象和组件由 Runtime 管理。移除、停用或销毁后重新查找，不跨生命周期持有指针。",
+      "usage": "新建节点自带变换。局部位置相对父级，用双精度向量表示。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n\nusing namespace GameSproutRuntime;\n\nIGameObject* AddMarker(IScene& scene) {\n    auto* marker = scene.CreateGameObject(\"Marker\");\n    if (marker) {\n        ITransformComponent* transform = marker->GetTransform();\n        transform->SetLocalPosition({0.0, 1.5, -2.0});\n    }\n    return marker;\n}"
+    }
+  }
+}

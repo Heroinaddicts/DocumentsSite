@@ -1,0 +1,58 @@
+{
+  "id": "runtime-3a590709dc9546f375ad",
+  "name": "operator|=",
+  "description": "就地计算静态标志的并集，用于批量编辑已有声明。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GameSproutRuntime::operator|=",
+      "header": "RuntimeStaticFlags.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimeStaticFlags.h",
+      "signatures": [
+        {
+          "line": 32,
+          "condition": "",
+          "declaration": "constexpr StaticFlags& operator|=(StaticFlags& a,StaticFlags b) noexcept;",
+          "parameters": [
+            {
+              "name": "a",
+              "type": "StaticFlags &",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入输出，待更新的左侧 StaticFlags 变量。",
+              "constraints": []
+            },
+            {
+              "name": "b",
+              "type": "StaticFlags",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输入，要加入的静态标志。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "StaticFlags&",
+              "description": "将按位并集写回左值，返回该变量自身的引用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可在任意线程操作独立变量，同一左值的并发写入需外部同步。",
+      "lifetime": "返回引用与左操作数共用存储，不能超过该变量的生命周期。",
+      "usage": "将按位并集写回左值，返回该变量自身的引用。\n不检查未定义位也不触发预计算。外部输入可另用 IsValidStaticFlags 校验。",
+      "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimeStaticFlags.h\"\n\nusing namespace GameSproutRuntime;\n\ndecltype(auto) Apply(StaticFlags& a, StaticFlags b) {\n    return a |= b;\n}"
+    }
+  }
+}
