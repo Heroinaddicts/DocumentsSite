@@ -1,0 +1,29 @@
+{
+  "id": "fd-7e6f0069cd60685a23f4",
+  "name": "ISshSession",
+  "description": "表示由 Foundation 持有的 SSH 会话。",
+  "order": 51,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::ISshSession",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 327,
+          "condition": "",
+          "declaration": "class ISshSession {\npublic:\n    virtual ~ISshSession();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "使用方只借用会话，按事件更新本地状态。断开或提供方关闭后不得继续访问，不能自行删除。",
+      "example": "using Session = Foundation::ISshSession;"
+    }
+  }
+}

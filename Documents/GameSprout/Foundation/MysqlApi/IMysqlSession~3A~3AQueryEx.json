@@ -1,0 +1,58 @@
+{
+  "id": "fd-3a37d04649a0fac552d0",
+  "name": "IMysqlSession::QueryEx",
+  "description": "查询结构化结果集，保留列元数据、SQL NULL 和二进制内容。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IMysqlSession::QueryEx",
+      "header": "IMysqlApi.h",
+      "source": "FoundationApi/IMysqlApi.h",
+      "signatures": [
+        {
+          "line": 88,
+          "condition": "",
+          "declaration": "virtual void QueryEx(const std::string& sql, const fMysqlQueryCallback& fun) = 0;",
+          "parameters": [
+            {
+              "name": "sql",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次会话中待执行的 SQL 文本。",
+              "constraints": []
+            },
+            {
+              "name": "fun",
+              "type": "const fMysqlQueryCallback&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次数据库操作的结果回调。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入 SQL 文本和结果回调，空语句会产生参数错误。正常由 LaterUpdate 交付，关闭期间也可能在调用线程回调。先检查 Success()，再按结果集、行、列逐级读取。结果只借用到回调结束，按需复制。",
+      "example": "db->QueryEx(\"SELECT NULL\", [](const Foundation::MysqlResult& r) {\n    if (!r.Success()) return;\n    for (const auto& set : r._ResultSets)\n        for (const auto& row : set._Rows)\n            if (!row.empty() && row[0]._IsNull) return;\n});"
+    }
+  }
+}

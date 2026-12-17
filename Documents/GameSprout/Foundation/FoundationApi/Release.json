@@ -1,0 +1,35 @@
+{
+  "id": "fd-eebcee22c4b1f5d07bd0",
+  "name": "Release",
+  "description": "按初始化的逆序关闭组件，收尾后台工作。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::FoundationApi::Release",
+      "header": "FoundationApi.h",
+      "source": "FoundationApi/FoundationApi.h",
+      "signatures": [
+        {
+          "line": 40,
+          "condition": "",
+          "declaration": "virtual void Release() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "先停用消费者、撤销任务所有者和定时器，再在宿主线程调用。可能等待工作线程并处理已排入队列的回调，使回调目标保持有效至调用返回。重复调用会直接返回。该方法保留实例内存，最终仍须由宿主调用 ReleaseFoundation。",
+      "example": "// 需要先停服务再回收对象时\napi->Release();\nReleaseFoundation(api);\napi = nullptr;"
+    }
+  }
+}

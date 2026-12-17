@@ -1,0 +1,60 @@
+{
+  "id": "fd-5d2ce3e1157673d2654d",
+  "name": "MysqlResult",
+  "description": "封装连接或语句执行的状态、错误消息与结果集。",
+  "order": 24,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::MysqlResult",
+      "header": "IMysqlApi.h",
+      "source": "FoundationApi/IMysqlApi.h",
+      "signatures": [
+        {
+          "line": 66,
+          "condition": "",
+          "declaration": "struct MysqlResult {\n    int _Code = s_MysqlCodeSuccess;\n    std::string _Error;\n    std::vector<MysqlResultSet> _ResultSets;\n    Int64 _AffectedRows = -1;\n    UInt64 _LastInsertId = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Code",
+          "type": "int",
+          "value": "s_MysqlCodeSuccess",
+          "description": "0 表示成功，-1 表示连接关闭，-2 表示参数无效，其他错误可能来自数据库客户端。"
+        },
+        {
+          "name": "_Error",
+          "type": "std::string",
+          "value": "",
+          "description": "本次连接或查询失败的诊断文本，程序分支可先检查 _Code。"
+        },
+        {
+          "name": "_ResultSets",
+          "type": "std::vector<MysqlResultSet>",
+          "value": "",
+          "description": "按处理顺序保存的各条语句结果，多语句查询应逐项读取。"
+        },
+        {
+          "name": "_AffectedRows",
+          "type": "Int64",
+          "value": "-1",
+          "description": "最近处理的一条结果的影响行数，未取得时为 -1，多条语句不会在此累加。"
+        },
+        {
+          "name": "_LastInsertId",
+          "type": "UInt64",
+          "value": "0",
+          "description": "最近处理的一条结果对应的自增编号，未取得时为 0。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "成功码为零。多语句逐个查看 _ResultSets，顶层 _AffectedRows、_LastInsertId 保存最近处理的语句结果。回调给出 const 引用，跨回调使用需复制。",
+      "example": "if (!result.Success()) { const auto reason = result._Error; }"
+    }
+  }
+}

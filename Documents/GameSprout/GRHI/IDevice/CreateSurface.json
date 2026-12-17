@@ -1,0 +1,58 @@
+{
+  "id": "grhi-69642eaf8c67f412e02b",
+  "name": "CreateSurface",
+  "description": "把宿主已有的原生窗口句柄连接到设备的交换链。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::IDevice::CreateSurface",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 569,
+          "condition": "",
+          "declaration": "virtual ISurface * CreateSurface(GRHIWindowHandle const handle) = 0;",
+          "parameters": [
+            {
+              "name": "handle",
+              "type": "const GRHIWindowHandle",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "有效的宿主原生句柄。窗口须在调用之前创建完成。",
+              "constraints": [
+                {
+                  "operator": "ne",
+                  "value": "0",
+                  "description": "空指针或零窗口编号无效。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "ISurface*",
+              "description": "成功返回采用默认垂直同步的窗口连接。失败返回 nullptr，立即从本设备的 GetLastError 复制原因。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "句柄无效、窗口线程不一致、平台无法包装该窗口、窗口占用或交换链配置失败",
+          "effect": "返回 nullptr。先检查设备错误和窗口的真实原生类型。"
+        }
+      ],
+      "threading": "在宿主窗口的创建线程调用。涉及命令时还须是取得该命令的线程。",
+      "lifetime": "窗口归宿主。先提交所有用到该窗口的命令，再删除 Surface，最后销毁窗口和设备。",
+      "usage": "根据平台传入 HWND、NSView 指针或 X11 窗口 ID，避免传入上层控件地址。已有同库 SDL_Window 时使用 CreateSDLSurface。",
+      "example": "// device 与宿主原生窗口 handle 位于同一主线程。\nstd::unique_ptr<ISurface> output(device->CreateSurface(handle));\nif (!output) {\n    std::string reason = device->GetLastError();\n    return;\n}\nauto format = output->GetColorFormat();\n// 先提交所有已取帧的命令，再让 output 离开作用域。"
+    }
+  }
+}

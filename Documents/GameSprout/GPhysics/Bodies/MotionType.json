@@ -1,0 +1,53 @@
+{
+  "id": "gphysics-motiontype",
+  "name": "MotionType",
+  "description": "选择刚体按静态、动力学或运动学方式参与模拟。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GPhysics::MotionType",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 39,
+          "condition": "",
+          "declaration": "enum class MotionType : uint8_t { Static, Dynamic, Kinematic };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Static",
+          "type": "GPhysics::MotionType",
+          "value": "0",
+          "description": "静态刚体。默认类型，不接受 SetVelocity、AddForce 或 AddTorque。"
+        },
+        {
+          "name": "Dynamic",
+          "type": "GPhysics::MotionType",
+          "value": "1",
+          "description": "动力学刚体。可受力、力矩与重力影响，不能使用 TriangleMesh。"
+        },
+        {
+          "name": "Kinematic",
+          "type": "GPhysics::MotionType",
+          "value": "2",
+          "description": "运动学刚体。可由速度或 SetPose 的运动学目标驱动，不接受施力和力矩。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "Motion 超出枚举范围。",
+          "effect": "PutBody 拒绝该设置并在 error 中报告失败。"
+        }
+      ],
+      "threading": "可在任意线程构造和复制独立值。共享同一对象时，调用方需同步写入。",
+      "lifetime": "按值保存，不借用物理世界或外部存储。",
+      "usage": "在 PutBody 前设置 BodySettings::Motion。实体响应要求至少一侧为 Dynamic。触发接触可发生在运动学与静态刚体之间，静态与静态在粗筛阶段已被排除。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleMotionType() {\n    using namespace GPhysics;\n    World world;\n    std::string error;\n    if (!world.Initialize(error)) return false;\n    BodySettings body;\n    body.Key = 1;\n    body.Motion = MotionType::Kinematic;\n    Shape box;\n    box.Collider = 101;\n    body.Shapes = {box};\n    if (!world.PutBody(body, error)) return false;\n    return world.SetVelocity(body.Key, {1, 0, 0}, {});\n}"
+    }
+  }
+}

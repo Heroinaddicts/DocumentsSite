@@ -1,0 +1,35 @@
+{
+  "id": "fd-a35fbba02439f4edf6bd",
+  "name": "TShareMemoryMap::size (STL)",
+  "description": "读取共享表的记录数。",
+  "order": 48,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::TShareMemoryMap::size",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 222,
+          "condition": "",
+          "declaration": "UInt64 size() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "UInt64",
+              "description": "表中实际存储的键值对数量。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "对应 Size 的小写入口。未绑定或空表均返回零。如需区分加载失败，先检查句柄是否有效。",
+      "example": "const auto count = table.size();"
+    }
+  }
+}

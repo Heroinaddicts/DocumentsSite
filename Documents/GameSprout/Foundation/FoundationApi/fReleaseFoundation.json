@@ -1,0 +1,47 @@
+{
+  "id": "fd-e3333239daff60c4fd29",
+  "name": "fReleaseFoundation",
+  "description": "描述与实例工厂配套的释放函数指针。",
+  "order": 33,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "Foundation::fReleaseFoundation",
+      "header": "FoundationExport.h",
+      "source": "FoundationApi/FoundationExport.h",
+      "signatures": [
+        {
+          "line": 40,
+          "condition": "",
+          "declaration": "using fReleaseFoundation = void (CALL*)(FoundationApi*) noexcept;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "FoundationApi*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要由对应库释放的 Foundation 实例。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "参数为待销毁的 FoundationApi 指针。保留来源库及对应函数至所有实例销毁，同一实例只销毁一次。",
+      "example": "Foundation::fReleaseFoundation release = &ReleaseFoundation;\nrelease(api);\napi = nullptr;"
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "id": "gphysics-world-sweep",
+  "name": "World::Sweep",
+  "description": "以指定刚体当前的实体形状和朝向做平移扫掠，返回最早受阻比例。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GPhysics::World::Sweep",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 173,
+          "condition": "",
+          "declaration": "bool Sweep(uint64_t key, Vector3d displacement, double &safeFraction, std::string &error) const;",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前世界内的刚体 Key，与形状的 Collider 分属不同编号。",
+              "constraints": [
+                {
+                  "operator": "ne",
+                  "value": "0",
+                  "description": "使用 PutBody 成功登记的键。"
+                }
+              ]
+            },
+            {
+              "name": "displacement",
+              "type": "Vector3d",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "m",
+              "description": "世界空间的完整平移向量。长度须在扫掠可表示范围内。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "{0, 0, 0}",
+                  "description": "已有合格实体源形状时成功且比例为 1。"
+                },
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "分量须有限。非零位移在转成单精度后，其长度平方必须为正规有限数。"
+                }
+              ]
+            },
+            {
+              "name": "safeFraction",
+              "type": "double&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "成功时返回 [0, 1] 内的最早阻挡比例。1 表示可走完整段，0 也可能表示起点就受阻。失败时写入零。",
+              "constraints": [
+                {
+                  "operator": "gte",
+                  "value": "0",
+                  "description": "位移起点。"
+                },
+                {
+                  "operator": "lte",
+                  "value": "1",
+                  "description": "位移终点。"
+                }
+              ]
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "调用开始时清空。返回 false 时保存本次失败原因，成功时为空。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "完成查询返回 true，无阻挡时比例为 1。失败返回 false，比例置零并写入 error。区分查询失败与立即受阻必须检查布尔结果。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "世界未初始化、键不存在、没有实体源形状或含实体 TriangleMesh 源。",
+          "effect": "返回 false，比例为 0。需要至少一个非触发凸形，三角网格只能作为目标。"
+        },
+        {
+          "when": "位移非有限或超出数值表示范围，或不能解析有效的命中形状。",
+          "effect": "返回 false，比例为 0，检查 error 和源形状。"
+        }
+      ],
+      "threading": "由 World 所属线程串行调用。查询也要与 Step、刚体增删和世界销毁错开。",
+      "lifetime": "源形状和位姿从现有刚体读取。输出是本次世界状态下的数值，世界改变后需重新查询。",
+      "usage": "保持姿态不变，从当前位置扫过完整位移。忽略自身与双方的触发形状，逐对子形状检查双向层掩码。初始接触沿切线或分离时允许继续，向内推进时可能立即受阻。当前实现也会忽略中途近似相切的接触，判断阈值为单位位移方向在指向目标的单位穿透轴上投影不大于 1e-5。成功后用位移乘 safeFraction 计算可行平移，查询本身不移动刚体。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleWorldSweep() {\n    using namespace GPhysics;\n    World world;\n    std::string error;\n    if (!world.Initialize(error)) return false;\n    BodySettings body;\n    body.Key = 1;\n    body.Motion = MotionType::Dynamic;\n    Shape box;\n    box.Collider = 101;\n    body.Shapes = {box};\n    if (!world.PutBody(body, error)) return false;\n    BodySettings wall;\n    wall.Key = 2;\n    wall.Transform.Position = {2, 0, 0};\n    Shape thin;\n    thin.Collider = 102;\n    thin.HalfExtents = {0.01f, 2, 2};\n    wall.Shapes = {thin};\n    if (!world.PutBody(wall, error)) return false;\n    double fraction = 0;\n    if (!world.Sweep(1, {4, 0, 0}, fraction, error)) return false;\n    BodyState state;\n    return fraction > 0.36 && fraction < 0.39\n        && world.GetBodyState(1, state) && state.Transform.Position.X == 0;\n}"
+    }
+  }
+}

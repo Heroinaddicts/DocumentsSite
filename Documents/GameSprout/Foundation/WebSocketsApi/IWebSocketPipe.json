@@ -1,0 +1,29 @@
+{
+  "id": "fd-761e55e7b555d3374e51",
+  "name": "IWebSocketPipe",
+  "description": "承载 WebSocket 会话收发和连接状态。",
+  "order": 35,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::IWebSocketPipe",
+      "header": "IWebSocketsApi.h",
+      "source": "FoundationApi/IWebSocketsApi.h",
+      "signatures": [
+        {
+          "line": 23,
+          "condition": "",
+          "declaration": "class IWebSocketPipe {\npublic:\n    virtual ~IWebSocketPipe();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "会话绑定期间可借用，断开后失效。已拿到指针也不代表之后的发送一定成功。",
+      "example": "Foundation::IWebSocketPipe* pipe = nullptr;"
+    }
+  }
+}

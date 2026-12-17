@@ -1,0 +1,35 @@
+{
+  "id": "fd-c183e92f830cc686f18b",
+  "name": "Launch",
+  "description": "启动初始化完成的组件，开放后台任务和系统服务。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::FoundationApi::Launch",
+      "header": "FoundationApi.h",
+      "source": "FoundationApi/FoundationApi.h",
+      "signatures": [
+        {
+          "line": 39,
+          "condition": "",
+          "declaration": "virtual bool Launch() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "全部启动阶段成功时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "仅当 Initialize 成功后调用。组件启动失败时会逆序释放已初始化的全部组件并返回 false，此实例不再可用。成功后应由宿主持续驱动 Update。",
+      "example": "if (!api->Launch()) {\n    ReleaseFoundation(api);\n    return;\n}"
+    }
+  }
+}

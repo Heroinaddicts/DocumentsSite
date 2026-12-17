@@ -1,0 +1,38 @@
+{
+  "id": "gphysics-world",
+  "name": "World",
+  "description": "管理相互独立的物理模拟、刚体、接触记录与空间查询。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GPhysics::World",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 149,
+          "condition": "",
+          "declaration": "class World {\n  public:\n    World();\n    ~World();\n    World(const World &) = delete;\n    World &operator=(const World &) = delete;\n    bool Initialize(std::string &error, MeshCookCache *meshCookCache = nullptr);\n    bool PutBody(const BodySettings &, std::string &error);\n    void RemoveBody(uint64_t key);\n    bool ContainsBody(uint64_t key) const;\n    MeshCookStatistics GetMeshCookStatistics() const;\n    bool GetBodyState(uint64_t key, BodyState &) const;\n    bool SetPose(uint64_t key, const WorldPose &, bool kinematic, float deltaSeconds);\n    bool SetVelocity(uint64_t key, Vector3 linear, Vector3 angular);\n    bool AddForce(uint64_t key, Vector3 value, bool impulse);\n    bool AddTorque(uint64_t key, Vector3 value, bool impulse);\n    void SetGravity(Vector3 gravity);\n    bool Step(float deltaSeconds, std::vector<Contact> &events, std::string &error);\n    bool Sweep(uint64_t key, Vector3d displacement, double &safeFraction, std::string &error) const;\n    bool Raycast(WorldPoint origin, Vector3d displacement, uint32_t mask, bool triggers, RayHit &,\n                 const std::vector<uint64_t>& ignoredColliders = {}) const;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "试图复制构造或赋值 World。",
+          "effect": "编译失败。需要独立模拟时创建另一个世界，显式提交相应刚体设置。"
+        },
+        {
+          "when": "尚未初始化就调用创建、步进或查询。",
+          "effect": "操作无法产生有效的模拟结果。先检查 Initialize 的返回值和错误原因。"
+        }
+      ],
+      "threading": "由 World 所属线程串行调用。查询也要与 Step、刚体增删和世界销毁错开。",
+      "lifetime": "世界不可复制。拥有刚体和接触历史。默认独享网格缓存，显式传入的外部缓存由调用方持有至世界销毁。",
+      "usage": "先 Initialize，再用 PutBody 挂接刚体。按时间步调用 Step，检查结果后处理本步事件和 BodyState。Raycast 与 Sweep 都只做查询。离开作用域时自动释放剩余刚体。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleWorld() {\n    using namespace GPhysics;\n    World world;\n    std::string error;\n    if (!world.Initialize(error)) return false;\n    BodySettings body;\n    body.Key = 1;\n    body.Motion = MotionType::Dynamic;\n    Shape box;\n    box.Collider = 101;\n    body.Shapes = {box};\n    if (!world.PutBody(body, error)) return false;\n    std::vector<Contact> events;\n    if (!world.Step(1.0f / 60, events, error)) return false;\n    BodyState state;\n    return world.GetBodyState(body.Key, state);\n}"
+    }
+  }
+}

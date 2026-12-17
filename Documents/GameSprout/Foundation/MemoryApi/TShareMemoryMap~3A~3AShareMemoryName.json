@@ -1,0 +1,35 @@
+{
+  "id": "fd-09df742f5c05e2302b23",
+  "name": "TShareMemoryMap::ShareMemoryName",
+  "description": "读取当前表所在的共享内存段名。",
+  "order": 45,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::TShareMemoryMap::ShareMemoryName",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 210,
+          "condition": "",
+          "declaration": "const std::string& ShareMemoryName() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const std::string&",
+              "description": "共享内存区域名称的只读引用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "返回段名的常量引用。未绑定时返回空字符串引用，段名与表名需配合使用。",
+      "example": "const std::string segmentName = table.ShareMemoryName();"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "fd-b8e59502749d698140b7",
+  "name": "IRedisSession::IsReady",
+  "description": "查看最近已知的 Redis 连接状态。",
+  "order": 23,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IRedisSession::IsReady",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 115,
+          "condition": "",
+          "declaration": "virtual bool IsReady() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "会话已达到可用状态时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "同步读取关闭标记、连接健康标记与套接字状态，不发送 PING。返回 true 仍需检查实际请求结果。",
+      "example": "const bool ready = cache && cache->IsReady();"
+    }
+  }
+}

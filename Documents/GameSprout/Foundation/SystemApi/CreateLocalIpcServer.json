@@ -1,0 +1,58 @@
+{
+  "id": "fd-741b3d977a22610db847",
+  "name": "CreateLocalIpcServer",
+  "description": "在本机创建监听服务，并分配可供客户端连接的端点。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ISystemApi::CreateLocalIpcServer",
+      "header": "ISystemApi.h",
+      "source": "FoundationApi/ISystemApi.h",
+      "signatures": [
+        {
+          "line": 170,
+          "condition": "",
+          "declaration": "virtual ISystemIpcServer* CreateLocalIpcServer(const SystemIpcServerCallbacks& callbacks, SystemError* error = nullptr) = 0;",
+          "parameters": [
+            {
+              "name": "callbacks",
+              "type": "const SystemIpcServerCallbacks&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "处理接入连接、消息、断连和错误的服务端回调。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "SystemError*",
+              "direction": "out",
+              "required": false,
+              "defaultValue": "nullptr",
+              "nullable": true,
+              "unit": "",
+              "description": "供调用方接收错误类别、平台错误码和文字说明的可选输出。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "ISystemIpcServer*",
+              "description": "本机监听服务对象，创建失败返回 nullptr。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入服务端回调和可选错误地址，未启动或监听失败返回 nullptr。成功后复制 GetEndpoint() 的值交给目标客户端。关闭或释放监听服务也会断开已接受的连接。",
+      "example": "Foundation::SystemError error;\nauto* server = sys->CreateLocalIpcServer(callbacks, &error);\nif (!server) return;\nconst auto endpoint = server->GetEndpoint();\n// 使用完毕后调用 server->Release()。"
+    }
+  }
+}

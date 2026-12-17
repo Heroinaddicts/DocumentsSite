@@ -1,0 +1,80 @@
+{
+  "id": "fd-eda50c3d35cd17ce010f",
+  "name": "ITimer::OnEnd",
+  "description": "区分按次数结束和被主动停止的定时器。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITimer::OnEnd",
+      "header": "ITimerApi.h",
+      "source": "FoundationApi/ITimerApi.h",
+      "signatures": [
+        {
+          "line": 21,
+          "condition": "",
+          "declaration": "virtual void OnEnd(const int, const UInt64, bool, const Int64);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "结束的定时器编号。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const UInt64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "该登记项关联的上下文值。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "true 表示达到次数上限，false 表示被停止或同键重开。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const Int64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "ms",
+              "description": "终止时的系统时钟时间戳。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由时间轮在宿主更新线程同步派发。",
+      "lifetime": "通知期间不要释放正在执行回调的接收对象。",
+      "usage": "受保护的扩展点，供派生类实现或使用。\n第三个参数为 true 表示次数耗尽，此时登记已移除，tick 与最后一次 OnTimer 一致。为 false 表示 KillTimer 或同键重开强制结束，在调用栈内同步通知，旧登记可能尚未移除。前两个参数为 id、context，末项为毫秒时间戳。建议把同键重启留到回调返回后。Foundation 整体释放会直接清理剩余登记，不能依赖它补发 OnEnd。",
+      "example": "// ITimer 派生类内\nbool active = false, finished = false;\nvoid OnEnd(int id, UInt64 context, bool natural, Int64) override {\n    if (id != 7 || context != 42) return;\n    active = false;\n    finished = natural;\n}"
+    }
+  }
+}

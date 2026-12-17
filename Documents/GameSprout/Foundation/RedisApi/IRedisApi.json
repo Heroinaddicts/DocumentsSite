@@ -1,0 +1,29 @@
+{
+  "id": "fd-86f3712ccd8929d859ff",
+  "name": "IRedisApi",
+  "description": "创建由 Foundation 托管的 Redis 会话。",
+  "order": 40,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::IRedisApi",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 119,
+          "condition": "",
+          "declaration": "class IRedisApi {\npublic:\n    virtual ~IRedisApi();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "通过已启动实例的 RedisApi() 借用服务。连接完成后按需保留会话指针，结束使用时调用 Close。",
+      "example": "Foundation::IRedisApi* redis = foundation->RedisApi();"
+    }
+  }
+}

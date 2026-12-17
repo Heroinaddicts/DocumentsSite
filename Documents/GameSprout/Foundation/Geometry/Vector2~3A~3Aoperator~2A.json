@@ -1,0 +1,47 @@
+{
+  "id": "fd-8c49cdee5535d321d3d8",
+  "name": "Vector2::operator*",
+  "description": "返回缩放后的向量。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::Vector2::operator*",
+      "header": "Geometry/Vector2.h",
+      "source": "FoundationApi/Geometry/Vector2.h",
+      "signatures": [
+        {
+          "line": 49,
+          "condition": "",
+          "declaration": "Vector2 operator*(const float d) const;",
+          "parameters": [
+            {
+              "name": "d",
+              "type": "const float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "缩放各分量所用的标量。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector2",
+              "description": "按标量缩放后的新向量。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "将每个分量乘以右侧标量。",
+      "example": "using namespace Foundation;\nauto scaled = Vector2{3,4} * 2.0f;"
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "id": "fd-5249245c967084a4b3a6",
+  "name": "fLogEvent",
+  "description": "定义处理日志通知的普通函数指针类型。",
+  "order": 28,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "Foundation::FoundationApi::fLogEvent",
+      "header": "FoundationApi.h",
+      "source": "FoundationApi/FoundationApi.h",
+      "signatures": [
+        {
+          "line": 58,
+          "condition": "",
+          "declaration": "using fLogEvent = void (*)(FoundationApi* const, const int, const char*, const bool, const char*, const int);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "FoundationApi* const",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "发出日志的 Foundation 实例。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "该条日志的级别。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const char*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "日志正文。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "是否请求同步输出到控制台。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const char*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "产生日志的源文件路径。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "产生日志的源文件行号。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "参数依次是实例、级别、原始内容、是否输出控制台、源文件和行号。文本仅在回调期间有效。可使用无捕获 lambda，处理函数要允许在同步写入线程和宿主更新线程被调用。",
+      "example": "Foundation::FoundationApi::fLogEvent listener =\n    [](Foundation::FoundationApi*, int, const char* text, bool, const char*, int) {\n        std::fputs(text, stderr);\n    };"
+    }
+  }
+}

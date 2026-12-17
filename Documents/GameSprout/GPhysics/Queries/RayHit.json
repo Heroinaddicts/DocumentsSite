@@ -1,0 +1,65 @@
+{
+  "id": "gphysics-rayhit",
+  "name": "RayHit",
+  "description": "保存有限射线段中通过筛选且最近的碰撞形状与命中几何。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GPhysics::RayHit",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 124,
+          "condition": "",
+          "declaration": "struct RayHit {\n    uint64_t Collider = 0;\n    double Fraction = 0, Distance = 0;\n    WorldPoint Position;\n    Vector3 Normal;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Collider",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "命中的 Shape::Collider。零表示没有结果，不能当作刚体 Key 使用。"
+        },
+        {
+          "name": "Fraction",
+          "type": "double",
+          "value": "0",
+          "description": "命中距离除以整段长度，范围 [0, 1]，无量纲。"
+        },
+        {
+          "name": "Distance",
+          "type": "double",
+          "value": "0",
+          "description": "从射线起点到命中点的距离，单位为米。"
+        },
+        {
+          "name": "Position",
+          "type": "WorldPoint",
+          "value": "",
+          "description": "世界空间命中点，使用双精度米坐标。"
+        },
+        {
+          "name": "Normal",
+          "type": "Vector3",
+          "value": "",
+          "description": "命中表面的世界空间法线，单精度、无量纲。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "射线输入无效或未命中符合筛选条件的形状。",
+          "effect": "Raycast 返回 false 并把整个结果重置为默认值。"
+        }
+      ],
+      "threading": "由 World 所属线程执行 Raycast，完成后可独立复制结果。",
+      "lifetime": "调用方持有结果值，移动或移除命中刚体不会更新此快照。",
+      "usage": "先判断 World::Raycast 是否成功。Fraction 乘以完整位移长度得到 Distance，起点加上完整位移乘 Fraction 得到对应位置。碰撞体编号可用于后续查询排除指定子形状。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleRayHit() {\n    using namespace GPhysics;\n    World world;\n    std::string error;\n    if (!world.Initialize(error)) return false;\n    BodySettings body;\n    body.Key = 1;\n    body.Motion = MotionType::Dynamic;\n    Shape box;\n    box.Collider = 101;\n    body.Shapes = {box};\n    if (!world.PutBody(body, error)) return false;\n    RayHit hit;\n    if (!world.Raycast({-2, 0, 0}, {4, 0, 0}, 1u, false, hit)) return false;\n    return hit.Collider == 101 && hit.Distance > 1.49 && hit.Distance < 1.51\n        && hit.Fraction > 0.37 && hit.Fraction < 0.38;\n}"
+    }
+  }
+}

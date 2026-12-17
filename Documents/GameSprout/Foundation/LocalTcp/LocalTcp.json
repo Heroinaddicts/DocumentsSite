@@ -1,0 +1,79 @@
+{
+  "id": "fd-777563a317c7901f5c3d",
+  "name": "LocalTcp",
+  "description": "在单个调用线程中推进非阻塞 IPv4 TCP 连接，以有序整帧发送和接收数据。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::LocalTcp",
+      "header": "Foundation/LocalTcp.h",
+      "source": "LocalTcp/include/Foundation/LocalTcp.h",
+      "signatures": [
+        {
+          "line": 24,
+          "condition": "",
+          "declaration": "class LocalTcp final {\npublic:\n    static constexpr std::uint32_t MaxPeers = 32;\n    static constexpr std::size_t MaxFrameBytes = 4 * 1024 * 1024;\n    static constexpr std::size_t MaxQueuedBytes = 8 * 1024 * 1024;\n    static constexpr std::size_t MaxQueuedFrames = 256;\n    static constexpr std::size_t MaxPendingBytes = 8 * 1024 * 1024;\n    static constexpr std::size_t MaxPendingEvents = 512;\n    LocalTcp();\n    ~LocalTcp();\n    LocalTcp(const LocalTcp&) = delete;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "MaxPeers",
+          "type": "const std::uint32_t",
+          "value": "32",
+          "description": "单实例最多同时保留 32 条连接，也是 Listen 的默认上限。"
+        },
+        {
+          "name": "MaxFrameBytes",
+          "type": "const std::size_t",
+          "value": "4 * 1024 * 1024",
+          "description": "单帧有效载荷最多 4 MiB，长度字段另外计算。"
+        },
+        {
+          "name": "MaxQueuedBytes",
+          "type": "const std::size_t",
+          "value": "8 * 1024 * 1024",
+          "description": "每条连接的发送队列最多暂存 8 MiB 载荷。"
+        },
+        {
+          "name": "MaxQueuedFrames",
+          "type": "const std::size_t",
+          "value": "256",
+          "description": "每条连接的发送队列最多保留 256 帧。"
+        },
+        {
+          "name": "MaxPendingBytes",
+          "type": "const std::size_t",
+          "value": "8 * 1024 * 1024",
+          "description": "一个实例的已完成待取帧合计最多 8 MiB 载荷。"
+        },
+        {
+          "name": "MaxPendingEvents",
+          "type": "const std::size_t",
+          "value": "512",
+          "description": "单实例待取队列最多保存 512 个事件，包含连接和断开通知。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "实例已在监听、连接中或已连接",
+          "effect": "返回 false，LastError() 报告 endpoint already active，原端点保持不变。"
+        },
+        {
+          "when": "非阻塞连接稍后失败",
+          "effect": "Pump 将带 Error 的 Disconnected 放入事件队列，可能没有先前的 Connected。"
+        },
+        {
+          "when": "发送队列已满",
+          "effect": "Send 返回 false。保留本帧并在 Pump 推进后按顺序重试。"
+        }
+      ],
+      "threading": "每个实例从构造到析构固定在一个线程。通道不启动后台工作线程，也不会自动回调。",
+      "lifetime": "不可复制。实例拥有连接、队列和半包。析构调用 Close，已经通过 Poll 移出的数据仍归调用方。",
+      "usage": "链接独立静态目标 Foundation::LocalTcp，使用 C++20，无需启动 Foundation 的更新循环。每个实例选择监听或主动连接。每轮调用 Pump 后循环 Poll。默认 Listen 和 Connect 只使用回环地址，显式直连使用 ListenDirect 和 ConnectDirect。明文传输，调用方负责准入与消息语义。",
+      "example": "#include <Foundation/LocalTcp.h>\nbool StartLocalService(Foundation::LocalTcp& server, Foundation::LocalTcp& client) {\n    if (!server.Listen(0, 1)) return false;\n    if (client.Connect(server.Port())) return true;\n    server.Close();\n    return false;\n}\n// 宿主每轮分别推进两端，收到 Connected 后再使用本端 Peer。\nvoid Tick(Foundation::LocalTcp& channel, void (*handle)(const Foundation::LocalTcpEvent&)) {\n    if (!handle) return;\n    channel.Pump();\n    Foundation::LocalTcpEvent event;\n    while (channel.Poll(event)) handle(event);\n}"
+    }
+  }
+}

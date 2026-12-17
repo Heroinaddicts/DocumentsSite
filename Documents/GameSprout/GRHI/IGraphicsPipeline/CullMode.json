@@ -1,0 +1,48 @@
+{
+  "id": "grhi-6dd542bf828d5ac55e15",
+  "name": "CullMode",
+  "description": "选择光栅化时要舍弃的三角形朝向。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GRHI::CullMode",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 192,
+          "condition": "",
+          "declaration": "enum class CullMode : uint8_t {\n    None, // 两个朝向都绘制，图片显示的默认选择。\n    Front, // 丢弃被判定为正面的三角形，只绘制背面。\n    Back   // 丢弃被判定为背面的三角形，只绘制正面。\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "None",
+          "type": "GRHI::CullMode",
+          "value": "0",
+          "description": "保留两个朝向的三角形，默认不剔除。"
+        },
+        {
+          "name": "Front",
+          "type": "GRHI::CullMode",
+          "value": "1",
+          "description": "丢弃按 Winding 判定为正面的三角形。"
+        },
+        {
+          "name": "Back",
+          "type": "GRHI::CullMode",
+          "value": "2",
+          "description": "丢弃背面，仅保留正面三角形。"
+        }
+      ],
+      "errors": [],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "值本身不拥有设备资源。使用时按值复制，修改本地副本不会改变已创建的对象。",
+      "usage": "先确认投影后的顶点环绕顺序，再设置 Winding 和 Cull。双面绘制保留 None。",
+      "example": "// 顶点程序按逆时针产生正面三角形，vs 和 fs 属于 device。\nGraphicsPipelineDesc desc{vs, fs, TextureFormat::RGBA8_UNorm};\ndesc.Winding = FrontFace::CounterClockwise;\ndesc.Cull = CullMode::Back;\nstd::unique_ptr<IGraphicsPipeline> pso(device->CreateGraphicsPipeline(desc));\nif (!pso) return;"
+    }
+  }
+}

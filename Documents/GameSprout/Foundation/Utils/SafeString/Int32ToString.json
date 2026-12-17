@@ -1,0 +1,47 @@
+{
+  "id": "fd-c543b0c5f7f0bce5131e",
+  "name": "Int32ToString",
+  "description": "将 32 位有符号整数格式化为十进制字符串。",
+  "order": 24,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeString::Int32ToString",
+      "header": "SafeString.hpp",
+      "source": "Utils/SafeString.hpp",
+      "signatures": [
+        {
+          "line": 205,
+          "condition": "",
+          "declaration": "__forceinline std::string Int32ToString(const Int32 value);",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const Int32",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待格式化为字符串的数值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::string",
+              "description": "格式化后的字符串。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "返回独立字符串，不加前导零或分组符。负数保留负号。",
+      "example": "auto text = FoundationUtils::SafeString::Int32ToString(-123456);"
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "id": "fd-0c7e28e6fb2387311f46",
+  "name": "LaunchTcpSession",
+  "description": "为未绑定的会话申请主动连接。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::INetApi::LaunchTcpSession",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 384,
+          "condition": "",
+          "declaration": "virtual bool LaunchTcpSession(ITcpSession* session, const std::string& host, const UInt16 port, const int size) = 0;",
+          "parameters": [
+            {
+              "name": "session",
+              "type": "ITcpSession*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "等待绑定的会话对象，由调用方保持有效。",
+              "constraints": []
+            },
+            {
+              "name": "host",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "远端服务器的主机名或地址。",
+              "constraints": []
+            },
+            {
+              "name": "port",
+              "type": "const UInt16",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "远端服务的端口号。",
+              "constraints": []
+            },
+            {
+              "name": "size",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "每条 TCP 连接的接收缓冲区容量。",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "须为正值。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示已受理连接请求，连接结果以会话事件为准。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "由调用方持有服务或会话对象，绑定期间保持有效。",
+      "usage": "session 由调用方持有，size 为接收缓冲区字节数，须为有效正值。启动含同步校验和解析。返回 true 后等 OnConnected，false 时部分失败已同步通知，不要继续等待。",
+      "example": "using LaunchTcpSessionFn = decltype(&Foundation::INetApi::LaunchTcpSession);"
+    }
+  }
+}

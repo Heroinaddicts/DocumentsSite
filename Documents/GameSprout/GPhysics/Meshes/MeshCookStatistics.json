@@ -1,0 +1,59 @@
+{
+  "id": "gphysics-meshcookstatistics",
+  "name": "MeshCookStatistics",
+  "description": "记录原始 Mesh 经由 PutBody 构建时的累计次数、命中和缓存保留量。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GPhysics::MeshCookStatistics",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 131,
+          "condition": "",
+          "declaration": "struct MeshCookStatistics {\n    uint64_t CookCalls=0,CacheHits=0,CachedShapes=0,RetainedBytes=0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "CookCalls",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "实际发起几何构建的累计次数，包含缓存未命中后构建失败的尝试。"
+        },
+        {
+          "name": "CacheHits",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "经几何内容与凸性精确比对后复用已缓存形状的累计次数。"
+        },
+        {
+          "name": "CachedShapes",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "当前缓存持有的不可变几何条目数，与世界中的刚体数无关。"
+        },
+        {
+          "name": "RetainedBytes",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "额外保留的估算字节数，包括比较用顶点和索引、几何及条目开销。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "在初始化之前读取。",
+          "effect": "得到全零快照，无法仅凭零值判断初始化是否成功。"
+        }
+      ],
+      "threading": "在所属线程通过 World::GetMeshCookStatistics 获取，可将独立快照复制到其他线程。",
+      "lifetime": "返回独立值。多个世界借用同一缓存时，读到的是该缓存的合计值。",
+      "usage": "同一缓存内比较前后两次快照的差值。用 PreparedMesh 提交已恢复几何会绕过这条缓存路径，直接调用 CookMeshArtifact 也不会计入。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleMeshCookStatistics() {\n    using namespace GPhysics;\n    MeshGeometry mesh{\n        {{-1, -1, -1}, {1, -1, -1}, {0, -1, 1}, {0, 1, 0}},\n        {0, 1, 2, 0, 3, 1, 1, 3, 2, 2, 3, 0}\n    };\n    MeshCookCache cache;\n    World world;\n    std::string error;\n    if (!world.Initialize(error, &cache)) return false;\n    Shape shape;\n    shape.Type = ShapeType::ConvexHull;\n    shape.Collider = 10;\n    shape.Mesh = &mesh;\n    shape.GeometryRevision = 1;\n    BodySettings body;\n    body.Key = 1;\n    body.Shapes = {shape};\n    if (!world.PutBody(body, error)) return false;\n    if (!world.PutBody(body, error)) return false;\n    const auto stats = world.GetMeshCookStatistics();\n    return stats.CookCalls == 1 && stats.CacheHits == 1;\n}"
+    }
+  }
+}

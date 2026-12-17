@@ -1,0 +1,94 @@
+{
+  "id": "grhi-0c56d798f14c5ddcbefa",
+  "name": "operator|",
+  "description": "合并两个同类用途掩码，保留任一操作数设置的位。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GRHI::operator|",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 61,
+          "condition": "",
+          "declaration": "constexpr TextureUsage operator|(TextureUsage left, TextureUsage right);",
+          "parameters": [
+            {
+              "name": "left",
+              "type": "TextureUsage",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "作为起点的用途位集合。",
+              "constraints": []
+            },
+            {
+              "name": "right",
+              "type": "TextureUsage",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要并入的同类型用途位集合。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "TextureUsage",
+              "description": "与操作数同类型的按位并集。原值保持不变。"
+            }
+          ]
+        },
+        {
+          "line": 98,
+          "condition": "",
+          "declaration": "constexpr BufferUsage operator|(BufferUsage a, BufferUsage b);",
+          "parameters": [
+            {
+              "name": "a",
+              "type": "BufferUsage",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "作为起点的用途位集合。",
+              "constraints": []
+            },
+            {
+              "name": "b",
+              "type": "BufferUsage",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要并入的同类型用途位集合。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "BufferUsage",
+              "description": "与操作数同类型的按位并集。原值保持不变。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可在常量表达式或任意线程求值，无共享状态。",
+      "lifetime": "值本身不拥有设备资源。使用时按值复制，修改本地副本不会改变已创建的对象。",
+      "usage": "纹理和缓冲有各自的重载。运算只合并标志，实际组合能否分配由设备创建接口判断。",
+      "example": "TextureDesc image{32, 32};\nimage.Usage = TextureUsage::Sampled | TextureUsage::ColorTarget;\nBufferDesc stream{128, BufferUsage::Vertex | BufferUsage::Index};"
+    }
+  }
+}

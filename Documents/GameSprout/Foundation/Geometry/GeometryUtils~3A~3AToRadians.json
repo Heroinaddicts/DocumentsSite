@@ -1,0 +1,47 @@
+{
+  "id": "fd-0418c1cf324f86b1aa75",
+  "name": "GeometryUtils::ToRadians",
+  "description": "把角度转换为弧度。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::GeometryUtils::ToRadians",
+      "header": "Geometry/GeometryUtils.h",
+      "source": "FoundationApi/Geometry/GeometryUtils.h",
+      "signatures": [
+        {
+          "line": 11,
+          "condition": "",
+          "declaration": "__forceinline static float ToRadians(float degrees);",
+          "parameters": [
+            {
+              "name": "degrees",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "deg",
+              "description": "待转换的角度值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "float",
+              "description": "输入角度对应的弧度值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "输入以度为单位，不对范围进行归一化。",
+      "example": "using namespace Foundation;\nauto result = GeometryUtils::ToRadians(180.0f);"
+    }
+  }
+}

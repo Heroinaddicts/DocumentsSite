@@ -1,0 +1,35 @@
+{
+  "id": "grhi-d1da1ac5e706301e6ac2",
+  "name": "GetWidth",
+  "description": "取得纹理第 0 级的像素宽度。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::ITexture::GetWidth",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 360,
+          "condition": "",
+          "declaration": "virtual uint32_t GetWidth() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "uint32_t",
+              "description": "返回创建时的 Width，单位为像素，与窗口缩放无关。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "随所属设备串行使用。查询或绑定期间不得并发释放资源。",
+      "lifetime": "资源由调用方 delete。凡被命令引用，均须保持有效至提交或成功取消，并先于设备销毁。查询结果按值返回。",
+      "usage": "计算某级行宽时先校验 mip 索引，再右移基础宽度，最小保留一个像素。",
+      "example": "// texture 为有效纹理，计算最后一级的像素宽度。\nauto level = texture->GetMipLevels() - 1;\nauto width = std::max(1u, texture->GetWidth() >> level);"
+    }
+  }
+}

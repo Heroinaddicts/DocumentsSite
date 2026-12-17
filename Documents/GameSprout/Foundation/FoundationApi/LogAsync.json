@@ -1,0 +1,91 @@
+{
+  "id": "fd-9c11d69dca3438035297",
+  "name": "LogAsync",
+  "description": "复制一条日志到队列，交给后台线程批量写入。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::FoundationApi::LogAsync",
+      "header": "FoundationApi.h",
+      "source": "FoundationApi/FoundationApi.h",
+      "signatures": [
+        {
+          "line": 66,
+          "condition": "",
+          "declaration": "virtual void LogAsync(const int level, const char* content, const bool console, const char* file, const int line) = 0;",
+          "parameters": [
+            {
+              "name": "level",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "内置或自定义的整数日志级别。",
+              "constraints": []
+            },
+            {
+              "name": "content",
+              "type": "const char*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要记录的日志文本。",
+              "constraints": []
+            },
+            {
+              "name": "console",
+              "type": "const bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "是否同时向控制台输出。",
+              "constraints": []
+            },
+            {
+              "name": "file",
+              "type": "const char*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "调用处的源文件路径，通常传 __FILE__。",
+              "constraints": []
+            },
+            {
+              "name": "line",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "调用处的源文件行号，通常传 __LINE__。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入整数级别、文本、控制台开关、文件及行号，文本和文件名为空指针时按空串处理。先成功配置 SetLogInfo。调用没有受理回执，入队不保证已经落盘。监听通知通常由宿主更新派发。",
+      "example": "api->LogAsync(static_cast<int>(Foundation::eLogLevel::Trace),\n              \"Cache ready\", false, __FILE__, __LINE__);"
+    }
+  }
+}

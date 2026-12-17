@@ -1,0 +1,35 @@
+{
+  "id": "grhi-4c86b6000e5e9e58f389",
+  "name": "GetAdapterList",
+  "description": "取得图形入口初始化时缓存的物理适配器列表。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::GRHIApi::GetAdapterList",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 642,
+          "condition": "",
+          "declaration": "virtual const std::vector<AdapterInfo> & GetAdapterList() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const std::vector<AdapterInfo>&",
+              "description": "返回稳定的只读列表引用，不创建运行设备。显式选卡能否使用须以 CreateDevice 的结果为准。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在主线程访问共享入口，创建设备与销毁入口须串行。",
+      "lifetime": "列表和元素引用有效至入口销毁。跨次启动保存 Id 的字符串副本，下次需重新匹配。",
+      "usage": "用 Name 展示，用 Id 匹配显式选择。空列表可能意味着只支持默认选卡，或默认设备可用但没有可枚举的物理 ID。不要直接访问首元素。",
+      "example": "// api 是已初始化的入口，savedId 是上次保存的非空显卡标识。\nfor (const auto& card : api->GetAdapterList()) {\n    if (card.Id != savedId) continue;\n    std::unique_ptr<IDevice> gpu(api->CreateDevice(card.Id));\n    if (!gpu) return;\n    // 使用 gpu。退出本作用域前先清理子对象。\n    break;\n}"
+    }
+  }
+}

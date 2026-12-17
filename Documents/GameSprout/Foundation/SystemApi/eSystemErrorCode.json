@@ -1,0 +1,96 @@
+{
+  "id": "fd-9f20dce60241460a03b8",
+  "name": "eSystemErrorCode",
+  "description": "对参数、服务状态、进程、IPC 和平台操作错误分类。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "Foundation::eSystemErrorCode",
+      "header": "ISystemApi.h",
+      "source": "FoundationApi/ISystemApi.h",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "enum class eSystemErrorCode : int {\n    None,\n    InvalidArgument,\n    SystemUnavailable,\n    ProcessLaunchFailed,\n    ProcessIoFailed,\n    IpcListenFailed,\n    IpcConnectFailed,\n    IpcAuthenticationFailed,\n    IpcMessageTooLarge,\n    IpcClosed,\n    PlatformFailure\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "None",
+          "type": "Foundation::eSystemErrorCode",
+          "value": "0",
+          "description": "本次系统操作未报告错误，进程退出状态另行判断。"
+        },
+        {
+          "name": "InvalidArgument",
+          "type": "Foundation::eSystemErrorCode",
+          "value": "1",
+          "description": "参数缺失或格式不符合要求，例如空的可执行文件名。"
+        },
+        {
+          "name": "SystemUnavailable",
+          "type": "Foundation::eSystemErrorCode",
+          "value": "2",
+          "description": "系统组件尚未就绪或正在关闭，无法接受操作。"
+        },
+        {
+          "name": "ProcessLaunchFailed",
+          "type": "Foundation::eSystemErrorCode",
+          "value": "3",
+          "description": "平台未能创建或启动子进程。"
+        },
+        {
+          "name": "ProcessIoFailed",
+          "type": "Foundation::eSystemErrorCode",
+          "value": "4",
+          "description": "子进程的输入输出管道建立或读写失败。"
+        },
+        {
+          "name": "IpcListenFailed",
+          "type": "Foundation::eSystemErrorCode",
+          "value": "5",
+          "description": "无法为本地 IPC 服务绑定地址或进入监听状态。"
+        },
+        {
+          "name": "IpcConnectFailed",
+          "type": "Foundation::eSystemErrorCode",
+          "value": "6",
+          "description": "客户端无法连接指定的本地 IPC 服务。"
+        },
+        {
+          "name": "IpcAuthenticationFailed",
+          "type": "Foundation::eSystemErrorCode",
+          "value": "7",
+          "description": "连接未通过 IPC 访问令牌校验。"
+        },
+        {
+          "name": "IpcMessageTooLarge",
+          "type": "Foundation::eSystemErrorCode",
+          "value": "8",
+          "description": "单条 IPC 消息超过 16 MiB 上限。"
+        },
+        {
+          "name": "IpcClosed",
+          "type": "Foundation::eSystemErrorCode",
+          "value": "9",
+          "description": "IPC 通道已关闭，不能继续收发。"
+        },
+        {
+          "name": "PlatformFailure",
+          "type": "Foundation::eSystemErrorCode",
+          "value": "10",
+          "description": "未归入上述类别的底层平台错误，可查看平台错误码和诊断信息。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "None 表示无错误。按 _Code 决定处理分支，使用 _PlatformCode 和 _Message 辅助定位，不能依赖文本匹配。",
+      "example": "if (error._Code == Foundation::eSystemErrorCode::IpcClosed) {\n    return; // 此连接不可继续发送\n}"
+    }
+  }
+}

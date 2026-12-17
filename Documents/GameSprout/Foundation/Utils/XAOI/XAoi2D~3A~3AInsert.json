@@ -1,0 +1,80 @@
+{
+  "id": "fd-23a3602fcd8b0dd80096",
+  "name": "XAoi2D::Insert",
+  "description": "登记实体并建立与邻近格子内实体的双向关系。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::XAoi2D::Insert",
+      "header": "XAOI.hpp",
+      "source": "Utils/XAOI.hpp",
+      "signatures": [
+        {
+          "line": 158,
+          "condition": "",
+          "declaration": "template <typename Position>\nbool Insert(UInt64 guid, const Position& pos, int viewRange, const fSingleCallback& onAppear);",
+          "parameters": [
+            {
+              "name": "guid",
+              "type": "UInt64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "空间中唯一标识实体的编号。",
+              "constraints": []
+            },
+            {
+              "name": "pos",
+              "type": "const Position&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "实体在二维空间中的位置。",
+              "constraints": []
+            },
+            {
+              "name": "viewRange",
+              "type": "int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "格",
+              "description": "沿坐标轴向外扩展的视野格数。",
+              "constraints": []
+            },
+            {
+              "name": "onAppear",
+              "type": "const fSingleCallback&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "邻居进入可见范围时的回调。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功登记实体时为 true，编号重复时为 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "guid 须唯一，重复时触发断言并返回 false。pos 使用浮点 x 和 y，viewRange 为沿两轴扩展的格数。逐个回调邻居编号，完成登记后返回 true。",
+      "example": "FoundationUtils::XAoi2D area(1, 8.0f);\nstruct Point { float x, y; };\nstd::vector<UInt64> nearby;\nconst bool ok = area.Insert(7, Point{1, 2}, 1,\n    [&](UInt64 id) { nearby.push_back(id); });"
+    }
+  }
+}

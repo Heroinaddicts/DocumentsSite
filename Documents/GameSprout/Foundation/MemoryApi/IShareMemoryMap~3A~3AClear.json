@@ -1,0 +1,35 @@
+{
+  "id": "fd-b9791a2a4c3cae7f3620",
+  "name": "IShareMemoryMap::Clear",
+  "description": "移除共享表中所有键值对。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IShareMemoryMap::Clear",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 39,
+          "condition": "",
+          "declaration": "virtual void Clear() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "表名和布局保留，原有节点与借用地址失效。调用前应确保其他访问者已停止使用这些数据。",
+      "example": "raw->Clear();"
+    }
+  }
+}

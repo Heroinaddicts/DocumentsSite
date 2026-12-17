@@ -1,0 +1,108 @@
+{
+  "id": "fd-82b1f1dea962e7f544d6",
+  "name": "eSftpTransferError",
+  "description": "区分传输、目录操作、取消与清理结果。",
+  "order": 24,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "Foundation::eSftpTransferError",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "enum class eSftpTransferError : std::uint8_t {\n    None,\n    OpenFailed,\n    WriteFailed,\n    CloseFailed,\n    Cancelled,\n    ConnectionClosed,\n    StatFailed,\n    NotDirectory,\n    ReadFailed,\n    CreateFailed,\n    CleanupFailed,\n    NotFound,\n    PermissionDenied\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "None",
+          "type": "Foundation::eSftpTransferError",
+          "value": "0",
+          "description": "本次 SFTP 操作完成且无传输错误，远端进程的退出码仍需单独检查。"
+        },
+        {
+          "name": "OpenFailed",
+          "type": "Foundation::eSftpTransferError",
+          "value": "1",
+          "description": "无法打开远端文件或目录，未能取得操作句柄。"
+        },
+        {
+          "name": "WriteFailed",
+          "type": "Foundation::eSftpTransferError",
+          "value": "2",
+          "description": "向远端文件写入数据失败，文件可能只包含部分内容。"
+        },
+        {
+          "name": "CloseFailed",
+          "type": "Foundation::eSftpTransferError",
+          "value": "3",
+          "description": "关闭远端句柄时出错，不能据此确认写入已完成。"
+        },
+        {
+          "name": "Cancelled",
+          "type": "Foundation::eSftpTransferError",
+          "value": "4",
+          "description": "操作在完成前被取消，进度可能尚未达到总量。"
+        },
+        {
+          "name": "ConnectionClosed",
+          "type": "Foundation::eSftpTransferError",
+          "value": "5",
+          "description": "底层连接已关闭，当前操作无法继续。"
+        },
+        {
+          "name": "StatFailed",
+          "type": "Foundation::eSftpTransferError",
+          "value": "6",
+          "description": "未能获取路径属性，无法确认目标的类型或状态。"
+        },
+        {
+          "name": "NotDirectory",
+          "type": "Foundation::eSftpTransferError",
+          "value": "7",
+          "description": "要求目录的路径实际指向了其他类型的对象。"
+        },
+        {
+          "name": "ReadFailed",
+          "type": "Foundation::eSftpTransferError",
+          "value": "8",
+          "description": "读取文件内容或枚举目录条目失败。"
+        },
+        {
+          "name": "CreateFailed",
+          "type": "Foundation::eSftpTransferError",
+          "value": "9",
+          "description": "创建目标目录或临时条目失败。"
+        },
+        {
+          "name": "CleanupFailed",
+          "type": "Foundation::eSftpTransferError",
+          "value": "10",
+          "description": "未能确认回滚、提交改名或清理结果，诊断信息中可能列有残留路径。"
+        },
+        {
+          "name": "NotFound",
+          "type": "Foundation::eSftpTransferError",
+          "value": "11",
+          "description": "指定路径不存在，可据此区分目标缺失与属性查询出错。"
+        },
+        {
+          "name": "PermissionDenied",
+          "type": "Foundation::eSftpTransferError",
+          "value": "12",
+          "description": "当前账号没有完成该路径操作所需的权限。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "None 表示无传输错误。CleanupFailed 表示无法确认清理完成，应保留回调中的详情用于核对。",
+      "example": "constexpr auto cancelled = Foundation::eSftpTransferError::Cancelled;"
+    }
+  }
+}

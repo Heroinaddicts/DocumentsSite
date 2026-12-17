@@ -1,0 +1,35 @@
+{
+  "id": "fd-9d5dbd8fdd23fe34e51d",
+  "name": "ISystemProcess::IsRunning",
+  "description": "读取子进程当前的运行状态。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ISystemProcess::IsRunning",
+      "header": "ISystemApi.h",
+      "source": "FoundationApi/ISystemApi.h",
+      "signatures": [
+        {
+          "line": 83,
+          "condition": "",
+          "declaration": "virtual bool IsRunning() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示进程仍在运行。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "返回瞬时状态，进程可能在读取后立即退出。false 时退出回调仍可能在队列中，最终结果请读取 _Exited 提供的信息。",
+      "example": "const bool stillRunning = child->IsRunning();"
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "id": "fd-dd581d9a1466b1aa07e7",
+  "name": "ISftpTemporarySession::PublishTemporary",
+  "description": "建立临时发布与当前会话的关联。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ISftpTemporarySession::PublishTemporary",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 231,
+          "condition": "",
+          "declaration": "virtual bool PublishTemporary( std::string destination, std::vector<SftpPublishFile> files, SftpTemporaryOptions options, const ISftpSession::fSftpUploadComplete& complete, const ISftpSession::fSftpUploadProgress& progress = {}) = 0;",
+          "parameters": [
+            {
+              "name": "destination",
+              "type": "std::string",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "发布文件集的目标目录。",
+              "constraints": []
+            },
+            {
+              "name": "files",
+              "type": "std::vector<SftpPublishFile>",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次提交的文件描述列表。",
+              "constraints": []
+            },
+            {
+              "name": "options",
+              "type": "SftpTemporaryOptions",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "临时发布对应的执行文件与缓存选项。",
+              "constraints": []
+            },
+            {
+              "name": "complete",
+              "type": "const ISftpSession::fSftpUploadComplete&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "操作结束时接收最终状态和结果的回调。",
+              "constraints": []
+            },
+            {
+              "name": "progress",
+              "type": "const ISftpSession::fSftpUploadProgress&",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "{}",
+              "nullable": null,
+              "unit": "",
+              "description": "接收本次操作进度通知的函数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示操作已受理，最终结果由回调报告。false 表示请求被拒绝。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "接收目标、清单、选项和回调。拒绝时返回 false。字节总量可因缓存变化而调整，即使已报告 100% 仍需等完成通知。只有成功完成才建立清理关联。",
+      "example": "using PublishTemporaryFn = decltype(&Foundation::ISftpTemporarySession::PublishTemporary);"
+    }
+  }
+}

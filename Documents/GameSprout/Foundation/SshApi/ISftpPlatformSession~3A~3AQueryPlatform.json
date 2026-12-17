@@ -1,0 +1,47 @@
+{
+  "id": "fd-cc1d3500e5bec1816fa1",
+  "name": "ISftpPlatformSession::QueryPlatform",
+  "description": "异步取得本次连接的平台结果。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ISftpPlatformSession::QueryPlatform",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 153,
+          "condition": "",
+          "declaration": "virtual bool QueryPlatform(const fPlatform& complete) = 0;",
+          "parameters": [
+            {
+              "name": "complete",
+              "type": "const fPlatform&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "操作结束时接收最终状态和结果的回调。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示操作已受理，最终结果由回调报告。false 表示请求被拒绝。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "需传入非空完成函数。拒绝返回 false 且不通知，受理后即使关闭也只完成一次。失败报告 Unknown，结果不得跨连接复用。",
+      "example": "using QueryPlatformFn = decltype(&Foundation::ISftpPlatformSession::QueryPlatform);"
+    }
+  }
+}

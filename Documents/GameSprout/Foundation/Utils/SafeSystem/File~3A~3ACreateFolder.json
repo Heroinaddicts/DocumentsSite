@@ -1,0 +1,47 @@
+{
+  "id": "fd-abf42bec0f6ddf79bcad",
+  "name": "File::CreateFolder",
+  "description": "按需创建目标目录和所有缺失的父目录。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeSystem::File::CreateFolder",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 131,
+          "condition": "",
+          "declaration": "bool CreateFolder(const std::string& path);",
+          "parameters": [
+            {
+              "name": "path",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要访问的文件或目录路径。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "目录创建结果，已有目录的处理见调用说明。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入 UTF-8 目录路径。已有目录或创建成功均返回 true。路径冲突或创建失败返回 false。",
+      "example": "const bool available = FoundationUtils::SafeSystem::File::CreateFolder(outputDir);"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "fd-7628b45a233c40557740",
+  "name": "GetLaunchArg",
+  "description": "按名称读取初始化时解析的命令行选项。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::FoundationApi::GetLaunchArg",
+      "header": "FoundationApi.h",
+      "source": "FoundationApi/FoundationApi.h",
+      "signatures": [
+        {
+          "line": 42,
+          "condition": "",
+          "declaration": "virtual const char * GetLaunchArg(const std::string & name) const = 0;",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "启动选项名称，不含前导短横线。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "const char*",
+              "description": "匹配选项值的借用指针。无值选项返回空串，未提供返回 nullptr。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "结果借用自 Foundation 实例，长期保存前须复制文本。",
+      "usage": "使用不带前导短横线的名称。--mode=test 返回 test，--mode 表示存在但值为空，未提供时返回 nullptr。相同名称取最后一次赋值。指针借用自实例，需要长期保留时复制字符串。",
+      "example": "const char* raw = api->GetLaunchArg(\"mode\");\nconst std::string mode = raw ? raw : \"default\";"
+    }
+  }
+}

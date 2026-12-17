@@ -1,0 +1,34 @@
+{
+  "id": "grhi-efede968136c63b6e3ea",
+  "name": "ISampler",
+  "description": "持有独立于纹理像素的过滤与寻址状态。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GRHI::ISampler",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 377,
+          "condition": "",
+          "declaration": "class ISampler : public IResource {\npublic:\n    virtual ~ISampler();\n    explicit ISampler(const uint64_t guid);\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "与另一设备的纹理配对或在释放后绑定",
+          "effect": "片元槽绑定失败并使当前命令失败。"
+        }
+      ],
+      "threading": "随所属设备串行使用。查询或绑定期间不得并发释放资源。",
+      "lifetime": "资源由调用方 delete。凡被命令引用，均须保持有效至提交或成功取消，并先于设备销毁。",
+      "usage": "通过 CreateSampler 建立对象，在 SetFragmentTextureSampler 中与同设备可采样纹理配对。更换纹理不必重建采样器。",
+      "example": "// pipeline 只需两个片元采样槽。两个纹理可复用同一采样器。\npass->SetPipeline(pipeline);\npass->SetFragmentTextureSampler(0, texture, sampler);\npass->SetFragmentTextureSampler(1, texture2, sampler);\npass->Draw(3);"
+    }
+  }
+}

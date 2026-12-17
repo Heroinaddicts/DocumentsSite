@@ -1,0 +1,35 @@
+{
+  "id": "fd-d1acf7005d34d40f0afc",
+  "name": "FoundationApi::TimerApi",
+  "description": "取得当前实例的定时器调度服务。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::FoundationApi::TimerApi",
+      "header": "FoundationApi.h",
+      "source": "FoundationApi/FoundationApi.h",
+      "signatures": [
+        {
+          "line": 47,
+          "condition": "",
+          "declaration": "virtual ITimerApi* TimerApi() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "ITimerApi*",
+              "description": "借用的 ITimerApi 服务指针，由 Foundation 实例管理。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "借用服务对象，不单独释放，所属 Foundation 释放前停止使用。",
+      "usage": "返回借用的 ITimerApi 指针。按接收对象地址、id、context 标识登记项。请在驱动 Update 的同一线程操作，销毁接收者前停止其所有登记。",
+      "example": "if (auto* timers = api->TimerApi()) {\n    timers->StartTimer(&receiver, 1, 100, 1, 100, 0, __FILE__, __LINE__);\n}"
+    }
+  }
+}

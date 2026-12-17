@@ -1,0 +1,35 @@
+{
+  "id": "fd-20e894333c79070d089a",
+  "name": "MysqlCell::Size",
+  "description": "读取单元格内容的字节数。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::MysqlCell::Size",
+      "header": "IMysqlApi.h",
+      "source": "FoundationApi/IMysqlApi.h",
+      "signatures": [
+        {
+          "line": 54,
+          "condition": "",
+          "declaration": "__forceinline size_t Size() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "size_t",
+              "description": "当前载荷的字节数，可包含嵌入的零字节。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "返回 _Value.size()，不包含字符串终止符。SQL NULL 和空字节串长度均可能为零，请配合 _IsNull 判断。",
+      "example": "const bool emptyText = !cell._IsNull && cell.Size() == 0;"
+    }
+  }
+}

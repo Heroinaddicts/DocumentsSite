@@ -1,0 +1,35 @@
+{
+  "id": "fd-f45c4701d0f2d0e8ff52",
+  "name": "HttpResponse::TransportSucceeded",
+  "description": "判断底层传输是否未报告错误。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::HttpResponse::TransportSucceeded",
+      "header": "IHttpApi.h",
+      "source": "FoundationApi/IHttpApi.h",
+      "signatures": [
+        {
+          "line": 72,
+          "condition": "",
+          "declaration": "bool TransportSucceeded() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "传输没有报告错误时为 true，仍须检查 HTTP 状态码。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "直接检查 _Error.Succeeded()。收到非 2xx 响应也可能返回 true。",
+      "example": "Foundation::HttpResponse response{};\nresponse._StatusCode = 404;\nconst bool delivered = response.TransportSucceeded(); // true"
+    }
+  }
+}

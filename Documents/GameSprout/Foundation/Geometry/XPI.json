@@ -1,0 +1,29 @@
+{
+  "id": "fd-76baa7e7c41c7f3c6765",
+  "name": "XPI",
+  "description": "单精度圆周率。",
+  "order": 57,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "XPI",
+      "header": "Geometry/Geometry.h",
+      "source": "FoundationApi/Geometry/Geometry.h",
+      "signatures": [
+        {
+          "line": 9,
+          "condition": "",
+          "declaration": "#define XPI 3.14159265358979323846f",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "全局宏。半圈为 XPI 弧度，一整圈为 2 × XPI 弧度。",
+      "example": "using namespace Foundation;\nfloat quarterTurn = XPI * 0.5f;"
+    }
+  }
+}

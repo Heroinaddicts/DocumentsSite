@@ -1,0 +1,48 @@
+{
+  "id": "fd-162b14bdce6672fda77c",
+  "name": "eSshHostKeyPolicy",
+  "description": "标识主机身份验证策略。",
+  "order": 46,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "Foundation::eSshHostKeyPolicy",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 262,
+          "condition": "",
+          "declaration": "enum class eSshHostKeyPolicy : std::uint8_t {\n    Strict,\n    AcceptNew,\n    Insecure\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Strict",
+          "type": "Foundation::eSshHostKeyPolicy",
+          "value": "0",
+          "description": "仅信任已登记且匹配的主机密钥，默认策略。"
+        },
+        {
+          "name": "AcceptNew",
+          "type": "Foundation::eSshHostKeyPolicy",
+          "value": "1",
+          "description": "首次连接可登记未知主机密钥，拒绝与已有记录冲突的密钥。"
+        },
+        {
+          "name": "Insecure",
+          "type": "Foundation::eSshHostKeyPolicy",
+          "value": "2",
+          "description": "跳过主机身份校验，无法据此确认对端可信。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "配置默认为 Strict。经验证的 SFTP 扩展要求全程严格核验。",
+      "example": "constexpr auto policy = Foundation::eSshHostKeyPolicy::Strict;"
+    }
+  }
+}

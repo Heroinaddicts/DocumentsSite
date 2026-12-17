@@ -1,0 +1,47 @@
+{
+  "id": "fd-a5a6419c8c0ba619a4a6",
+  "name": "IBuffer::Read",
+  "description": "用回调决定本次消费多少字节。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::IBuffer::Read",
+      "header": "XBuffer.hpp",
+      "source": "Utils/XBuffer.hpp",
+      "signatures": [
+        {
+          "line": 21,
+          "condition": "",
+          "declaration": "virtual bool Read(const fXBuffReadCallback& callback) = 0;",
+          "parameters": [
+            {
+              "name": "callback",
+              "type": "const fXBuffReadCallback&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收连续可读区并返回已消费字节数的函数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "本轮实际消费了有效的正数字节数时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "回调返回值应在零至可用长度之间。XBuffer 仅在有效消费正数字节时返回 true。不要把数据指针带出回调。",
+      "example": "// buffer 是 IBuffer 引用\nconst bool read = buffer.Read([](const void*, int n) { return n; });"
+    }
+  }
+}

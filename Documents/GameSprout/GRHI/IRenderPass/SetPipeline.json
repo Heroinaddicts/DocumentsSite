@@ -1,0 +1,52 @@
+{
+  "id": "grhi-66d803898e7328950bbc",
+  "name": "SetPipeline",
+  "description": "为后续绘制选定图形管线并重置资源绑定状态。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::IRenderPass::SetPipeline",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 425,
+          "condition": "",
+          "declaration": "virtual void SetPipeline(IGraphicsPipeline* pipeline) = 0;",
+          "parameters": [
+            {
+              "name": "pipeline",
+              "type": "IGraphicsPipeline*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "本设备仍有效的图形管线，输出格式必须逐项匹配当前附件。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。之后的绘制按新管线检查所有输入，不会立即执行绘制。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "管线为空、归属错误、已释放或与附件不兼容",
+          "effect": "该调用标记命令失败。先复制设备错误，结束 Pass 后收尾命令。已取窗口帧时必须提交，否则可以取消。"
+        }
+      ],
+      "threading": "在取得命令的线程录制并提交或取消。同一命令不可并发操作。",
+      "lifetime": "Pass 由命令持有，EndRenderPass 后失效。绑定的资源由调用方保留至命令提交或成功取消。",
+      "usage": "先核对颜色和深度附件格式。即使再次传入同一对象，也要重新绑定所有需要的顶点流、索引、采样器、常量和存储缓冲。",
+      "example": "// pipeline 使用一个采样槽，顶点位置由编号生成。\npass->SetPipeline(pipeline);\npass->SetFragmentTextureSampler(0, texture, sampler);\npass->Draw(3);\npass->SetPipeline(pipeline);\n// 即使管线未变也须重新绑定。\npass->SetFragmentTextureSampler(0, texture2, sampler);\npass->Draw(3);"
+    }
+  }
+}

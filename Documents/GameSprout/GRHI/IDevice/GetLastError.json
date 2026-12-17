@@ -1,0 +1,35 @@
+{
+  "id": "grhi-a6294e6470597fcd6e6e",
+  "name": "GetLastError",
+  "description": "查看本设备及子对象最近一次操作的错误原因。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::IDevice::GetLastError",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 612,
+          "condition": "",
+          "declaration": "virtual const std::string& GetLastError() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const std::string&",
+              "description": "返回设备内部错误字符串的常量引用。没有记录错误时为空字符串。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在发生错误的操作线程立即查询，避免与同设备其他操作并发。",
+      "lifetime": "引用只保证有效到下一次相关操作或设备销毁。跨调用保存时复制为 std::string。",
+      "usage": "在创建、取帧、记录、提交或读回失败后立即复制文本。后续正常操作可能清空错误，Get 查询不负责清错。设备创建本身的错误通过 GRHIApi 获取。",
+      "example": "// 故意传入无效的默认尺寸，确认能读取设备诊断。\nstd::unique_ptr<ITexture> image(device->CreateTexture(TextureDesc{}));\nif (!image) {\n    std::string reason = device->GetLastError();\n    // 交给宿主日志后再尝试创建。\n}"
+    }
+  }
+}

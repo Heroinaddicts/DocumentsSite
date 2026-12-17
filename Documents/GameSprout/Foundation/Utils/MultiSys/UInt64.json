@@ -1,0 +1,29 @@
+{
+  "id": "fd-455107e2bccbb072e2a6",
+  "name": "UInt64",
+  "description": "64 位无符号整数别名。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "alias",
+      "symbol": "UInt64",
+      "header": "MultiSys.hpp",
+      "source": "Utils/MultiSys.hpp",
+      "signatures": [
+        {
+          "line": 37,
+          "condition": "",
+          "declaration": "using UInt64 = std::uint64_t;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "由 MultiSys.hpp 在全局作用域定义，对应 std::uint64_t。跨平台读写二进制数据时需另行约定字节序。",
+      "example": "UInt64 value = 1;"
+    }
+  }
+}

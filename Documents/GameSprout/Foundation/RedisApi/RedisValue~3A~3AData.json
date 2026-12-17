@@ -1,0 +1,35 @@
+{
+  "id": "fd-9430a41ab536961c0187",
+  "name": "RedisValue::Data",
+  "description": "借用 Redis 回复值的字符串缓冲区。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::RedisValue::Data",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 49,
+          "condition": "",
+          "declaration": "__forceinline const char* Data() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const char*",
+              "description": "结果对象中数据的借用地址，按 Size() 指定的长度读取。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "返回 _String.data()，整数和集合请按类型读取对应字段。对含零字节的内容按 Size() 复制，原指针不能跨对象修改或回调结束保留。",
+      "example": "std::string bytes(reply._Value.Data(), reply._Value.Size());"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "fd-d88c85c5775eb43562d1",
+  "name": "StringToInt",
+  "description": "把文本开头的十进制整数转换为 int。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeString::StringToInt",
+      "header": "SafeString.hpp",
+      "source": "Utils/SafeString.hpp",
+      "signatures": [
+        {
+          "line": 179,
+          "condition": "",
+          "declaration": "__forceinline int StringToInt(const std::string& str);",
+          "parameters": [
+            {
+              "name": "str",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要解析的文本。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "int",
+              "description": "转换后的 int 数值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "底层调用 atol，允许前导空白和符号，遇到非数字后停止。无数字时返回 0，调用方应先确认数值能用 int 表示。",
+      "example": "int value = FoundationUtils::SafeString::StringToInt(\"24px\"); // 24"
+    }
+  }
+}

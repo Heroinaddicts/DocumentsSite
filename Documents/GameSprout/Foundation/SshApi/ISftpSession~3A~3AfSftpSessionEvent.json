@@ -1,0 +1,47 @@
+{
+  "id": "fd-3277059187c45c0001f9",
+  "name": "ISftpSession::fSftpSessionEvent",
+  "description": "接收 SFTP 会话状态通知。",
+  "order": 29,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "Foundation::ISftpSession::fSftpSessionEvent",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 53,
+          "condition": "",
+          "declaration": "using fSftpSessionEvent = std::function<void(ISftpSession* const)>;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "ISftpSession* const",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "触发当前事件的文件传输会话。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "回调参数是提供方持有的会话。处理断开通知时清空本地关联，不直接销毁对象。",
+      "example": "using Callback = Foundation::ISftpSession::fSftpSessionEvent;"
+    }
+  }
+}

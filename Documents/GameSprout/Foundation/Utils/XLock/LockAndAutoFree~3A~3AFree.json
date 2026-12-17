@@ -1,0 +1,35 @@
+{
+  "id": "fd-a890b0b82b5ce710e4bb",
+  "name": "LockAndAutoFree::Free",
+  "description": "在作用域结束前主动释放守卫持有的锁。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::LockAndAutoFree::Free",
+      "header": "XLock.hpp",
+      "source": "Utils/XLock.hpp",
+      "signatures": [
+        {
+          "line": 37,
+          "condition": "",
+          "declaration": "void Free();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "第一次调用会 Unlock 并清空内部指针，之后再调用或析构都不会重复解锁。此后不能继续假设数据仍由本守卫保护。",
+      "example": "FoundationUtils::LockAndAutoFree guard(&lock, __FILE__, __LINE__);\nconst int snapshot = counter;\nguard.Free();\nstd::printf(\"%d\\n\", snapshot);"
+    }
+  }
+}

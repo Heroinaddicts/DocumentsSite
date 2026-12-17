@@ -1,0 +1,47 @@
+{
+  "id": "fd-54bd377bb262ce880a4b",
+  "name": "T_Hash::operator()",
+  "description": "调用模板参数指定的函数求哈希值。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::SafeTools::T_Hash::operator()",
+      "header": "SafeTools.hpp",
+      "source": "Utils/SafeTools.hpp",
+      "signatures": [
+        {
+          "line": 11,
+          "condition": "",
+          "declaration": "size_t operator()(const T& src) const;",
+          "parameters": [
+            {
+              "name": "src",
+              "type": "const T&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "参与散列或比较的输入对象。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "size_t",
+              "description": "由模板指定的散列函数计算出的散列值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "以常量引用传入一个键，返回值直接取自绑定的函数。用在哈希容器时，应保证判定为相等的键得到相同的哈希值。",
+      "example": "struct Ops {\n    static size_t hash(const int& n) { return static_cast<size_t>(n); }\n};\nFoundationUtils::SafeTools::T_Hash<int, Ops::hash> hashValue;\nauto key = hashValue(42);"
+    }
+  }
+}

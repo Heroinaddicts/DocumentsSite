@@ -1,0 +1,47 @@
+{
+  "id": "fd-b591559391565fb696ab",
+  "name": "ITcpPipe::DetachSession",
+  "description": "在会话销毁时移除管道对它的引用。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITcpPipe::DetachSession",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 56,
+          "condition": "",
+          "declaration": "virtual void DetachSession(ITcpSession* session) = 0;",
+          "parameters": [
+            {
+              "name": "session",
+              "type": "ITcpSession*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前管道中需要解除绑定的原会话。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "只解绑当前匹配的 session，随后关闭这条传输。会话析构时会调用此方法，普通使用方通过会话控制生命周期。",
+      "example": "using DetachSessionFn = decltype(&Foundation::ITcpPipe::DetachSession);"
+    }
+  }
+}

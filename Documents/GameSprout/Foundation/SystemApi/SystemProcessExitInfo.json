@@ -1,0 +1,42 @@
+{
+  "id": "fd-156beb59a8bfe99c84ef",
+  "name": "SystemProcessExitInfo",
+  "description": "提供子进程退出原因和平台退出码。",
+  "order": 24,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::SystemProcessExitInfo",
+      "header": "ISystemApi.h",
+      "source": "FoundationApi/ISystemApi.h",
+      "signatures": [
+        {
+          "line": 64,
+          "condition": "",
+          "declaration": "struct SystemProcessExitInfo final {\n    Int64 _ExitCode = -1;\n    eSystemProcessExitReason _Reason = eSystemProcessExitReason::LaunchFailed;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_ExitCode",
+          "type": "Int64",
+          "value": "-1",
+          "description": "平台返回的进程退出码，初值为 -1，结合结束原因解释。"
+        },
+        {
+          "name": "_Reason",
+          "type": "eSystemProcessExitReason",
+          "value": "eSystemProcessExitReason::LaunchFailed",
+          "description": "区分自行退出、被终止和启动失败，初值为 LaunchFailed。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "在 _Exited 中按值保留信息。默认 _ExitCode 为 −1、_Reason 为 LaunchFailed，先核对退出原因，再根据目标程序约定解释具体数值。",
+      "example": "// saved 为生命周期覆盖回调的成员。\ncallbacks._Exited = [this](const Foundation::SystemProcessExitInfo& value) {\n    saved = value;\n};"
+    }
+  }
+}

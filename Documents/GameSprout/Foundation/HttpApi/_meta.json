@@ -1,0 +1,6 @@
+{
+  "id": "fd-905d138ab8dc69f29dc2",
+  "name": "HttpApi",
+  "description": "HTTP 请求、响应、取消与异步回调。",
+  "order": 6
+}

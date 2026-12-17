@@ -1,0 +1,47 @@
+{
+  "id": "fd-a7dcba5dfb0eb017d6ff",
+  "name": "fRedisMessageCallback",
+  "description": "处理一条频道消息。",
+  "order": 36,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "Foundation::fRedisMessageCallback",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 87,
+          "condition": "",
+          "declaration": "using fRedisMessageCallback = std::function<void(const RedisMessage&)>;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const RedisMessage&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "频道、订阅模式及消息载荷。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "消息通过任务系统转发，订阅停止后仍可能收到已入队数据。接收者先确认自己仍有效，再复制所需字段。",
+      "example": "Foundation::fRedisMessageCallback callback = [](const Foundation::RedisMessage& m) {\n    const auto channelName = m._Channel;\n};"
+    }
+  }
+}

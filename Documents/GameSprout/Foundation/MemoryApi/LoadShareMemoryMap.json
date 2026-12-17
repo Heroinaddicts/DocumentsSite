@@ -1,0 +1,58 @@
+{
+  "id": "fd-1aa68a5e6d5f4763093b",
+  "name": "LoadShareMemoryMap",
+  "description": "按共享段名和表名打开已有共享表。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IMemoryApi::LoadShareMemoryMap",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 350,
+          "condition": "",
+          "declaration": "template<typename K, typename V>\nTShareMemoryMap<K, V> LoadShareMemoryMap(const std::string& shareMemoryName, const std::string& name);",
+          "parameters": [
+            {
+              "name": "shareMemoryName",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待打开或创建的共享内存区域名称。",
+              "constraints": []
+            },
+            {
+              "name": "name",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "共享区域中要访问的键值表名称。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "TShareMemoryMap<K, V>",
+              "description": "现有共享表视图，失败时得到未绑定的视图。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "不会创建缺失的段或表。名称为空、对象不存在或键值大小与模板参数不匹配时，返回转为 bool 为 false 的句柄。使用后显式释放。",
+      "example": "auto table = memory->LoadShareMemoryMap<UInt32, UInt64>(segment, name);\nif (table) memory->ReleaseShareMemoryMap(table);"
+    }
+  }
+}

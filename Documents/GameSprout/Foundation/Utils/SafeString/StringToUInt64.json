@@ -1,0 +1,47 @@
+{
+  "id": "fd-c31deaa507263270bcc9",
+  "name": "StringToUInt64",
+  "description": "把十进制文本解析为 64 位无符号整数。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeString::StringToUInt64",
+      "header": "SafeString.hpp",
+      "source": "Utils/SafeString.hpp",
+      "signatures": [
+        {
+          "line": 160,
+          "condition": "",
+          "declaration": "__forceinline UInt64 StringToUInt64(const std::string& str);",
+          "parameters": [
+            {
+              "name": "str",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要解析的文本。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "UInt64",
+              "description": "转换后的 UInt64 数值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入前检查负号。未解析出数字或遇到多余尾字符时触发断言，继续执行时返回 0。实现未检查 errno，极大数值需另行校验。",
+      "example": "auto number = FoundationUtils::SafeString::StringToUInt64(\"5000000000\");"
+    }
+  }
+}

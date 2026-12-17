@@ -1,0 +1,42 @@
+{
+  "id": "fd-4969dbfa8d5adc837367",
+  "name": "SftpTemporaryOptions",
+  "description": "描述临时发布的清单入口和可选缓存。",
+  "order": 41,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::SftpTemporaryOptions",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 194,
+          "condition": "",
+          "declaration": "struct SftpTemporaryOptions {\n    std::string _Executable;\n    std::string _CachePath;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Executable",
+          "type": "std::string",
+          "value": "",
+          "description": "清单根目录内的非空可执行文件名，不带路径或参数，Windows 要求 .exe 后缀。"
+        },
+        {
+          "name": "_CachePath",
+          "type": "std::string",
+          "value": "",
+          "description": "相对目标父目录的私有缓存文件路径，必须位于目标目录外，仅 Linux 单文件传输可选。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "入口限定为清单根目录下的单个文件名，不能携带参数。可选缓存受平台与清单大小限制。",
+      "example": "using Options = Foundation::SftpTemporaryOptions;"
+    }
+  }
+}

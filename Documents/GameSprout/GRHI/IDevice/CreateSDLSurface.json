@@ -1,0 +1,52 @@
+{
+  "id": "grhi-6adebe184aef7f3219c6",
+  "name": "CreateSDLSurface",
+  "description": "借用宿主已创建的 SDL 窗口建立呈现连接。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::IDevice::CreateSDLSurface",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 618,
+          "condition": "",
+          "declaration": "virtual ISurface* CreateSDLSurface(void*);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "指向有效 SDL_Window 的非空指针，不能传原生平台句柄或控件指针。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "ISurface*",
+              "description": "成功返回窗口连接，失败或实现不支持时返回 nullptr。接口默认实现直接返回 nullptr。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "窗口为空、设备已释放、线程不符或窗口无法绑定交换链",
+          "effect": "创建失败，检查设备错误。宿主继续拥有窗口。"
+        }
+      ],
+      "threading": "在宿主窗口的创建线程调用。涉及命令时还须是取得该命令的线程。",
+      "lifetime": "调用方负责 delete 返回对象。窗口由宿主持有，删除连接不会销毁借用的 SDL_Window。",
+      "usage": "传入同一 SDL 库实例创建的有效 SDL_Window 指针，保持窗口直到连接已销毁。如只有原生平台句柄，使用 CreateSurface。",
+      "example": "// window 是同一 SDL 库创建的 SDL_Window*，宿主持有其所有权。\nstd::unique_ptr<ISurface> output(device->CreateSDLSurface(window));\nif (!output) return;\nauto format = output->GetColorFormat();\n// 归还所有帧并销毁 output 后再由宿主销毁 window。"
+    }
+  }
+}

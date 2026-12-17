@@ -1,0 +1,63 @@
+{
+  "id": "fd-a2f575e22db4871b286f",
+  "name": "Vector3::operator[]",
+  "description": "按下标读取一个浮点分量。",
+  "order": 37,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::Vector3::operator[]",
+      "header": "Geometry/Vector3.h",
+      "source": "FoundationApi/Geometry/Vector3.h",
+      "signatures": [
+        {
+          "line": 89,
+          "condition": "",
+          "declaration": "float operator[](const int index) const;",
+          "parameters": [
+            {
+              "name": "index",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "分量编号，依次对应 x、y、z。",
+              "constraints": [
+                {
+                  "operator": "gte",
+                  "value": "0",
+                  "description": "首个分量的下标。"
+                },
+                {
+                  "operator": "lte",
+                  "value": "2",
+                  "description": "末个分量的下标，越界会导致错误。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "float",
+              "description": "下标对应的分量值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "index 不在 [0, 2] 内",
+          "effect": "可能触发断言或崩溃，调用前必须保证下标有效。"
+        }
+      ],
+      "threading": "",
+      "lifetime": "",
+      "usage": "0、1、2 分别读取 x、y、z。调用前检查范围，越界可能导致崩溃。",
+      "example": "using namespace Foundation;\nVector3 v{1,2,3};\nfloat height = v[1];"
+    }
+  }
+}

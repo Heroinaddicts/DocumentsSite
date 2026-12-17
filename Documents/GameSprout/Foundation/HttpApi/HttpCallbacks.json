@@ -1,0 +1,42 @@
+{
+  "id": "fd-1d0585bd16ab4ce90729",
+  "name": "HttpCallbacks",
+  "description": "提供分段数据与最终响应两类通知。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::HttpCallbacks",
+      "header": "IHttpApi.h",
+      "source": "FoundationApi/IHttpApi.h",
+      "signatures": [
+        {
+          "line": 81,
+          "condition": "",
+          "declaration": "struct HttpCallbacks final {\n    std::function<void(UInt64, const std::vector<UInt8>&)> _DataReceived;\n    std::function<void(const HttpResponse&)> _Completed;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_DataReceived",
+          "type": "std::function<void (UInt64, const std::vector<UInt8>&)>",
+          "value": "",
+          "description": "在 Update 线程传入请求编号和本次收到的字节块，跨回调保留需复制。"
+        },
+        {
+          "name": "_Completed",
+          "type": "std::function<void (const HttpResponse&)>",
+          "value": "",
+          "description": "在 Update 线程通知请求结束，回调期间可读取响应体、状态码和传输错误。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "正常运行时由 Update 派发，关闭组件时也可能处理待执行回调。分段回调不会取消完整正文的收集。引用只在回调内有效，捕获的状态须存活至最后一次通知。",
+      "example": "Foundation::HttpCallbacks callbacks{};\ncallbacks._Completed = [](const Foundation::HttpResponse& response) {\n    const bool success = response.Succeeded();\n    (void)success;\n};"
+    }
+  }
+}

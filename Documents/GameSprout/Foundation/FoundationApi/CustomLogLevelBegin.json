@@ -1,0 +1,29 @@
+{
+  "id": "fd-27eeb7961fb529aed44c",
+  "name": "CustomLogLevelBegin",
+  "description": "标明应用自定义日志级别的起始值。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "Foundation::CustomLogLevelBegin",
+      "header": "FoundationApi.h",
+      "source": "FoundationApi/FoundationApi.h",
+      "signatures": [
+        {
+          "line": 21,
+          "condition": "",
+          "declaration": "inline constexpr int32_t CustomLogLevelBegin = 0x00010000;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "小于 0x00010000 的值由 Foundation 保留，自定义编号从此常量起分配。使用 SetLogTagFunction 提供相应的可读标签。",
+      "example": "constexpr int ImportLog = Foundation::CustomLogLevelBegin;\napi->LogAsync(ImportLog, \"Import started\", false, __FILE__, __LINE__);"
+    }
+  }
+}

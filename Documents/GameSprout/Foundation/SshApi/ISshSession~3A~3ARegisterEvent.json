@@ -1,0 +1,58 @@
+{
+  "id": "fd-dddb86c268628bd89052",
+  "name": "ISshSession::RegisterEvent",
+  "description": "为指定会话事件追加回调。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ISshSession::RegisterEvent",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 342,
+          "condition": "",
+          "declaration": "virtual void RegisterEvent( eSshSessionEvent event, const fSshSessionEvent & callback) = 0;",
+          "parameters": [
+            {
+              "name": "event",
+              "type": "eSshSessionEvent",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要监听的会话事件类型。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "const fSshSessionEvent&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前操作或指定会话事件的处理函数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "空回调或无效事件会被忽略。应在会话所属线程注册并保持捕获对象存活，收到的字节只在回调期间借用。",
+      "example": "using RegisterEventFn = decltype(&Foundation::ISshSession::RegisterEvent);"
+    }
+  }
+}

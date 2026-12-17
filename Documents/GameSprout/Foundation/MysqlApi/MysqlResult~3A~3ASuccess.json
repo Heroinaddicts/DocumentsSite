@@ -1,0 +1,35 @@
+{
+  "id": "fd-9fcf2bdabd1a70ed96ed",
+  "name": "MysqlResult::Success",
+  "description": "判断 MySQL 连接或操作是否返回成功码。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::MysqlResult::Success",
+      "header": "IMysqlApi.h",
+      "source": "FoundationApi/IMysqlApi.h",
+      "signatures": [
+        {
+          "line": 73,
+          "condition": "",
+          "declaration": "__forceinline bool Success() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "操作状态码表示成功时返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "仅检查 _Code 是否等于 s_MysqlCodeSuccess。空结果集、影响零行也可能成功。连接回调还需验证会话指针。",
+      "example": "const bool hasSets = result.Success() && !result._ResultSets.empty();"
+    }
+  }
+}

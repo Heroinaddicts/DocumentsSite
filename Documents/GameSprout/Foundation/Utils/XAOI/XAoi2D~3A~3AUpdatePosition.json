@@ -1,0 +1,80 @@
+{
+  "id": "fd-f1b879135bd7b407c18e",
+  "name": "XAoi2D::UpdatePosition",
+  "description": "实体跨格移动后更新双向可见关系。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::XAoi2D::UpdatePosition",
+      "header": "XAOI.hpp",
+      "source": "Utils/XAOI.hpp",
+      "signatures": [
+        {
+          "line": 212,
+          "condition": "",
+          "declaration": "template <typename Position>\nvoid UpdatePosition(const UInt64 guid, const Position& pos, const fCallback& onAppear, const fCallback& onDisappear);",
+          "parameters": [
+            {
+              "name": "guid",
+              "type": "const UInt64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "空间中唯一标识实体的编号。",
+              "constraints": []
+            },
+            {
+              "name": "pos",
+              "type": "const Position&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "实体在二维空间中的位置。",
+              "constraints": []
+            },
+            {
+              "name": "onAppear",
+              "type": "const fCallback&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "邻居进入可见范围时的回调。",
+              "constraints": []
+            },
+            {
+              "name": "onDisappear",
+              "type": "const fCallback&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "邻居离开可见范围时的回调。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入已登记编号和新的浮点位置。参数顺序为出现、消失，实际先报告消失再报告出现。列表可能为空，同格移动不触发通知。回调所借用的临时数组会被复用。",
+      "example": "// 编号 7 已登记，Point 含 float x、y\nstd::vector<UInt64> entered, left;\narea.UpdatePosition(7, Point{18, 9},\n    [&](const auto& ids) { entered = ids; },\n    [&](const auto& ids) { left = ids; });"
+    }
+  }
+}

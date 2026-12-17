@@ -1,0 +1,103 @@
+{
+  "id": "fd-172117fca13a3c04a0a1",
+  "name": "IShareMemoryMap::Insert",
+  "description": "把固定长度的键和值复制到共享表中。",
+  "order": 31,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IShareMemoryMap::Insert",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 51,
+          "condition": "",
+          "declaration": "virtual bool Insert(const void* key, const UInt64 keySize, const void* value, const UInt64 valueSize, const bool overwrite = false) = 0;",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "要定位的键。",
+              "constraints": [
+                {
+                  "operator": "lengthFrom",
+                  "value": "keySize",
+                  "description": "缓冲区有效长度由 keySize 指定。"
+                }
+              ]
+            },
+            {
+              "name": "keySize",
+              "type": "const UInt64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "一个键占用的字节数，须与建表时的键布局相同。",
+              "constraints": []
+            },
+            {
+              "name": "value",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "与键关联的待写入值。",
+              "constraints": [
+                {
+                  "operator": "lengthFrom",
+                  "value": "valueSize",
+                  "description": "缓冲区有效长度由 valueSize 指定。"
+                }
+              ]
+            },
+            {
+              "name": "valueSize",
+              "type": "const UInt64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "一个值占用的字节数，须与建表时的值布局相同。",
+              "constraints": []
+            },
+            {
+              "name": "overwrite",
+              "type": "const bool",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "false",
+              "nullable": null,
+              "unit": "",
+              "description": "键已存在时是否覆写其值，默认保留原值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功新增或允许覆盖并完成写入时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "指针不能为空且长度须匹配。已存在的键在 overwrite 为 false 时返回 false，设为 true 可替换值。覆盖后旧值地址可能失效。底层内存分配异常可能向外传播。",
+      "example": "const bool added = raw->Insert(&id, sizeof(id), &amount, sizeof(amount));"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "fd-8f0bcd06b3127ef0c4e6",
+  "name": "Vector3::Abs",
+  "description": "对三个分量分别取绝对值。",
+  "order": 36,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::Vector3::Abs",
+      "header": "Geometry/Vector3.h",
+      "source": "FoundationApi/Geometry/Vector3.h",
+      "signatures": [
+        {
+          "line": 85,
+          "condition": "",
+          "declaration": "Vector3 Abs();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector3",
+              "description": "每个分量分别取绝对值得到的新向量。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "通过非 const 对象调用，返回新向量，原有值保持不变。",
+      "example": "using namespace Foundation;\nauto extent = Vector3{-2,1,-3}.Abs();"
+    }
+  }
+}

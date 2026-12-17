@@ -1,0 +1,42 @@
+{
+  "id": "fd-fe2f0b24ea71203de0be",
+  "name": "eTaskExecutionType",
+  "description": "选择并发执行或按键串行执行。",
+  "order": 23,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "Foundation::eTaskExecutionType",
+      "header": "ITaskApi.h",
+      "source": "FoundationApi/ITaskApi.h",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "enum class eTaskExecutionType : int {\n    Concurrent,\n    Serialized\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Concurrent",
+          "type": "Foundation::eTaskExecutionType",
+          "value": "0",
+          "description": "允许任务并行执行，忽略串行键，不保证完成次序。"
+        },
+        {
+          "name": "Serialized",
+          "type": "Foundation::eTaskExecutionType",
+          "value": "1",
+          "description": "同一非零键的任务体按入队顺序在同一工作线程串行运行，规则跨所有者和任务组生效。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "Concurrent 可并行，忽略串行键。Serialized 要求非零键，同一服务运行期间，同键任务体在同一工作线程按入队顺序执行，跨所有者和任务组也有效。不同键仍可能共用线程，完成回调在 Update 线程处理。",
+      "example": "Foundation::TaskSubmitOptions options{\n    owner, Foundation::eTaskExecutionType::Serialized, 17\n};"
+    }
+  }
+}

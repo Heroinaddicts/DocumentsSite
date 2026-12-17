@@ -1,0 +1,58 @@
+{
+  "id": "fd-11825e60c2237c44705a",
+  "name": "XAoi2D::QueryVisual",
+  "description": "查询已登记实体当前可见的邻居。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::XAoi2D::QueryVisual",
+      "header": "XAOI.hpp",
+      "source": "Utils/XAOI.hpp",
+      "signatures": [
+        {
+          "line": 293,
+          "condition": "",
+          "declaration": "void QueryVisual(UInt64 guid, const fQueryVisualCallback& callback) const;",
+          "parameters": [
+            {
+              "name": "guid",
+              "type": "UInt64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "空间中唯一标识实体的编号。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "const fQueryVisualCallback&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收查询到的可见实体编号的函数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "同步向回调提供只读集合，可能为空。编号不存在时触发断言并返回，不调用回调。",
+      "example": "// area 中已登记编号 7\nstd::unordered_set<UInt64> visible;\narea.QueryVisual(7, [&](const auto& ids) { visible = ids; });"
+    }
+  }
+}

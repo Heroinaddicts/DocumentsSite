@@ -1,0 +1,6 @@
+{
+  "id": "grhi-c6240b2696a106ba4087",
+  "name": "IRenderPass",
+  "description": "绑定管线与资源，设置视口，录制普通绘制和索引绘制。",
+  "order": 10
+}

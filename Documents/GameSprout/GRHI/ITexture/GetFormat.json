@@ -1,0 +1,35 @@
+{
+  "id": "grhi-3052cdb0d0ec8225d9d4",
+  "name": "GetFormat",
+  "description": "查询纹理的通道排列、数值精度与颜色编码。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::ITexture::GetFormat",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 364,
+          "condition": "",
+          "declaration": "virtual TextureFormat GetFormat() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "TextureFormat",
+              "description": "返回纹理描述的 TextureFormat，不做像素转换。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "随所属设备串行使用。查询或绑定期间不得并发释放资源。",
+      "lifetime": "资源由调用方 delete。凡被命令引用，均须保持有效至提交或成功取消，并先于设备销毁。查询结果按值返回。",
+      "usage": "离屏绘制用实际目标格式创建管线。读回时据此选择 RGBA8 或 RGBA16F 接口。",
+      "example": "// texture 为有效的二维颜色纹理，device 当前没有未收尾的命令。\nstd::vector<uint8_t> pixels;\nif (texture->GetFormat() == TextureFormat::RGBA16_Float) {\n    if (!device->ReadTextureRGBA16F(texture, pixels)) return;\n} else if (!device->ReadTexture(texture, pixels)) return;"
+    }
+  }
+}

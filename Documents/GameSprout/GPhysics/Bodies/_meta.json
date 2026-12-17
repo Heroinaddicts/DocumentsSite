@@ -1,0 +1,6 @@
+{
+  "id": "gphysics-group-bodies",
+  "name": "Bodies",
+  "description": "刚体运动类型、碰撞形状、创建参数与状态快照。",
+  "order": 4
+}

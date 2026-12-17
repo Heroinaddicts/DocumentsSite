@@ -1,0 +1,34 @@
+{
+  "id": "grhi-4dec7f3e9d7dc5666535",
+  "name": "IRenderPass",
+  "description": "在一组固定附件上记录视口、管线、资源绑定和绘制。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GRHI::IRenderPass",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 411,
+          "condition": "",
+          "declaration": "class IRenderPass {\npublic:\n    IRenderPass() = default;\n    virtual ~IRenderPass();\n    IRenderPass(const IRenderPass&) = delete;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "绑定或绘制参数非法",
+          "effect": "该调用标记命令失败。先复制设备错误，结束 Pass 后收尾命令。已取窗口帧时必须提交，否则可以取消。"
+        }
+      ],
+      "threading": "在取得命令的线程录制并提交或取消。同一命令不可并发操作。",
+      "lifetime": "Pass 由命令持有，EndRenderPass 后失效。绑定的资源由调用方保留至命令提交或成功取消。",
+      "usage": "由 BeginRenderPass 借出。初始视口覆盖目标，先 SetPipeline 后绑定输入，再 Draw 或 DrawIndexed。可在同一段中多次绘制，结束时调用 EndRenderPass。",
+      "example": "// target 是 device 上可写的颜色纹理。\nauto* list = device->AcquireCommandBuffer();\nif (!list) return;\nRenderPassDesc desc{};\ndesc.ColorTarget = target->GetColorTargetView();\ndesc.ClearColor = {0.2f, 0.3f, 0.4f, 1.0f};\nauto* p = list->BeginRenderPass(desc);\nif (!p) {\n    if (!device->Cancel(list)) device->Submit(list);\n    return;\n}\n// pipeline 匹配 target，只使用顶点编号，无外部槽。\np->SetPipeline(pipeline);\np->Draw(3);\nlist->EndRenderPass(p);\nif (!device->Submit(list)) return;"
+    }
+  }
+}

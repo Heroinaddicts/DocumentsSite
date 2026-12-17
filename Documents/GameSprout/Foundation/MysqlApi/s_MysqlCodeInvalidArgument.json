@@ -1,0 +1,29 @@
+{
+  "id": "fd-c84c66afe3630ef8ef9d",
+  "name": "s_MysqlCodeInvalidArgument",
+  "description": "标识 MySQL 参数或连接配置错误。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "Foundation::s_MysqlCodeInvalidArgument",
+      "header": "IMysqlApi.h",
+      "source": "FoundationApi/IMysqlApi.h",
+      "signatures": [
+        {
+          "line": 11,
+          "condition": "",
+          "declaration": "inline constexpr int s_MysqlCodeInvalidArgument = -2;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "该常量为 -2。空 SQL、非法端口、零超时等情况会返回此码，结合 _Error 核查输入。",
+      "example": "const bool invalid = result._Code == Foundation::s_MysqlCodeInvalidArgument;"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "fd-a7f8581c078e6dace2bc",
+  "name": "CreateFoundation",
+  "description": "通过库导出的 C 入口创建独立的 Foundation 实例。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "CreateFoundation",
+      "header": "FoundationExport.h",
+      "source": "FoundationApi/FoundationExport.h",
+      "signatures": [
+        {
+          "line": 117,
+          "condition": "",
+          "declaration": "extern \"C\" API Foundation::FoundationApi* CALL CreateFoundation() noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "Foundation::FoundationApi*",
+              "description": "新建的 Foundation 实例指针，失败时为空。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "无参数。检查返回指针，成功创建后仍需初始化和启动。宿主负责保存实例，并在失败路径或正常退出时调用同一库的 ReleaseFoundation。",
+      "example": "auto* api = CreateFoundation();\nif (!api) return;\nif (api->Initialize(0, nullptr) && api->Launch()) api->Update();\nReleaseFoundation(api);"
+    }
+  }
+}

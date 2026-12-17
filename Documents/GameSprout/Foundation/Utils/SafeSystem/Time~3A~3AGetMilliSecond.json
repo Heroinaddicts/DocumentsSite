@@ -1,0 +1,35 @@
+{
+  "id": "fd-7355d0d913f600925608",
+  "name": "Time::GetMilliSecond",
+  "description": "读取系统日历时钟的毫秒时间戳。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeSystem::Time::GetMilliSecond",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 59,
+          "condition": "",
+          "declaration": "__forceinline UInt64 GetMilliSecond();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "UInt64",
+              "description": "系统时钟自纪元以来的毫秒数。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "返回 system_clock 自纪元起的毫秒值，适合日志和时间格式化，系统校时可能导致跳变。测量耗时可使用 GetMicroSecond 的差值。",
+      "example": "const UInt64 stamp = FoundationUtils::SafeSystem::Time::GetMilliSecond();"
+    }
+  }
+}

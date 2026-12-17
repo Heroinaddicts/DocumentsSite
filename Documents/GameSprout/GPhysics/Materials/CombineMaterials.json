@@ -1,0 +1,63 @@
+{
+  "id": "gphysics-combinematerials",
+  "name": "CombineMaterials",
+  "description": "分别选出接触双方优先级更高的摩擦与恢复规则，返回合成材质。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GPhysics::CombineMaterials",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 48,
+          "condition": "",
+          "declaration": "Material CombineMaterials(const Material &, const Material &);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const Material&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "第一个表面的系数和两种候选规则。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const Material&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "第二个表面的系数和两种候选规则，与第一个表面地位相同。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Material",
+              "description": "返回合成后的两项系数及实际采用的两种规则。两份输入均保持原值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "传入无效系数或枚举值。",
+          "effect": "函数没有校验失败通道。请在调用前按 Material 约束检查输入，不能用结果判断输入是否合法。"
+        }
+      ],
+      "threading": "可在任意线程对稳定的输入调用，不依赖 World。",
+      "lifetime": "调用期间只读借用两份材质，返回的 Material 独立持有各字段。",
+      "usage": "先确保两份材质的系数和模式有效。函数使用与物理接触相同的算法，按较高优先级模式合并，计算结果的上界为 float 可表示的最大值。可在创建世界前预览。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleCombineMaterials() {\n    using namespace GPhysics;\n    Material a{0.5f, 0.25f}, b{0.5f, 0.75f};\n    a.FrictionCombine = CombineMode::Multiply;\n    b.RestitutionCombine = CombineMode::Maximum;\n    Material combined = CombineMaterials(a, b);\n    return combined.Friction == 0.25f && combined.Restitution == 0.75f;\n}"
+    }
+  }
+}

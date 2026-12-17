@@ -1,0 +1,58 @@
+{
+  "id": "fd-30c6be1b416fd3b17d82",
+  "name": "Time::SafeLocaltime",
+  "description": "把系统时间转换为本地时区的日历时间。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeSystem::Time::SafeLocaltime",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 52,
+          "condition": "",
+          "declaration": "bool SafeLocaltime(std::tm& time, std::time_t timestamp);",
+          "parameters": [
+            {
+              "name": "time",
+              "type": "std::tm&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "存储本地时区日历时间的输出对象。",
+              "constraints": []
+            },
+            {
+              "name": "timestamp",
+              "type": "std::time_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要转换为本地日历时间的 std::time_t 值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功转换并写入输出时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "首个参数是调用方持有的 std::tm 输出对象，第二个参数为 std::time_t。按平台使用 localtime_s 或 localtime_r，成功时返回 true，转换失败时不要使用输出。",
+      "example": "std::tm local{};\nif (FoundationUtils::SafeSystem::Time::SafeLocaltime(local, std::time(nullptr))) {\n    const int year = local.tm_year + 1900;\n}"
+    }
+  }
+}

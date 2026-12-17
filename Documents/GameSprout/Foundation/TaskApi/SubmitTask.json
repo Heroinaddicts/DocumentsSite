@@ -1,0 +1,74 @@
+{
+  "id": "fd-9c1659d5b9733ebdaa66",
+  "name": "SubmitTask",
+  "description": "把工作交给后台线程，并指定宿主更新时执行的完成函数。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITaskApi::SubmitTask",
+      "header": "ITaskApi.h",
+      "source": "FoundationApi/ITaskApi.h",
+      "signatures": [
+        {
+          "line": 141,
+          "condition": "",
+          "declaration": "virtual TaskSubmitResult SubmitTask( const TaskSubmitOptions& options, fTask task, fTaskCompleted callback ) = 0;",
+          "parameters": [
+            {
+              "name": "options",
+              "type": "const TaskSubmitOptions&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "指定任务所有者、执行模式以及串行调度键。",
+              "constraints": []
+            },
+            {
+              "name": "task",
+              "type": "fTask",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "在工作线程执行的任务函数。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "fTaskCompleted",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "单项完成通知。可传空函数跳过通知，参数位置仍需填写。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "TaskSubmitResult",
+              "description": "同步受理状态和任务编号。用 Accepted() 判断是否进入执行队列。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "提交状态不是 Accepted",
+          "effect": "本次提交未受理，检查请求、所有者和任务系统状态。"
+        }
+      ],
+      "threading": "工作函数在后台执行，正常完成通知由宿主 Update 线程派发。",
+      "lifetime": "所有者注销后，尚未取出的通知可能不再派发。捕获值快照并独立管理外部对象的生命周期。",
+      "usage": "传入含有效所有者的选项、非空工作函数及可选完成函数。同步检查受理结果，拒绝时立即处理失败，受理后保存编号。工作函数按阶段检查取消，正常结果由 Update 线程派发。不要在交互线程等待结果。",
+      "example": "Foundation::TaskSubmitOptions options{owner};\nauto submitted = tasks->SubmitTask(options,\n    [text](Int64& code, Foundation::ITaskContext& ctx) {\n        if (ctx.IsCancellationRequested()) return false;\n        code = static_cast<Int64>(text.size());\n        return true;\n    },\n    [](const Foundation::TaskCompletion& result, bool ok, const Foundation::ITaskContext&) {\n        if (ok) std::printf(\"%lld bytes\\n\", static_cast<long long>(result._Code));\n    });\nif (submitted.Accepted()) pending = submitted._TaskId;"
+    }
+  }
+}

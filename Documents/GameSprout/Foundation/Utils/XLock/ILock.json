@@ -1,0 +1,29 @@
+{
+  "id": "fd-0bb3dafc6c56ca195d26",
+  "name": "ILock",
+  "description": "提供尝试加锁、等待加锁、配对解锁和强制重置的公共接口。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "FoundationUtils::ILock",
+      "header": "XLock.hpp",
+      "source": "Utils/XLock.hpp",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "class ILock {\npublic:\n    virtual ~ILock();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "持有者负责保证锁对象在使用期间存活。普通临界区可借助 LockAndAutoFree 在作用域结束时配对解锁。是否可重入取决于具体实现。",
+      "example": "void Increment(FoundationUtils::ILock& lock, int& value) {\n    AUTO_LOCK(lock);\n    ++value;\n}"
+    }
+  }
+}

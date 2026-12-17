@@ -1,0 +1,54 @@
+{
+  "id": "fd-702e144b2996abda92ba",
+  "name": "MysqlResultSet",
+  "description": "描述一条语句产生的列、行、影响行数和插入 ID。",
+  "order": 23,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::MysqlResultSet",
+      "header": "IMysqlApi.h",
+      "source": "FoundationApi/IMysqlApi.h",
+      "signatures": [
+        {
+          "line": 59,
+          "condition": "",
+          "declaration": "struct MysqlResultSet {\n    std::vector<MysqlColumnInfo> _Columns;\n    std::vector<std::vector<MysqlCell>> _Rows;\n    Int64 _AffectedRows = -1;\n    UInt64 _LastInsertId = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Columns",
+          "type": "std::vector<MysqlColumnInfo>",
+          "value": "",
+          "description": "本条语句返回的列定义，顺序与各行中的单元格一致。"
+        },
+        {
+          "name": "_Rows",
+          "type": "std::vector<std::vector<MysqlCell>>",
+          "value": "",
+          "description": "按结果顺序保存的行，每行按列下标访问，需单独检查单元格是否为 NULL。"
+        },
+        {
+          "name": "_AffectedRows",
+          "type": "Int64",
+          "value": "-1",
+          "description": "客户端库为本条结果报告的影响行数，-1 表示未取得。"
+        },
+        {
+          "name": "_LastInsertId",
+          "type": "UInt64",
+          "value": "0",
+          "description": "本条结果对应的自增编号，未取得时为 0。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "按 _Columns 和 _Rows 的下标配对。语句可能没有数据行，请检查数组边界。影响行数为 -1 时没有可用计数。",
+      "example": "for (const auto& set : result._ResultSets) {\n    const auto rowCount = set._Rows.size();\n}"
+    }
+  }
+}

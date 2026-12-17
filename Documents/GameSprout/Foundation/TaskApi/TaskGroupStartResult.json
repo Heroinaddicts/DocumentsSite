@@ -1,0 +1,42 @@
+{
+  "id": "fd-0df97587931bf032586e",
+  "name": "TaskGroupStartResult",
+  "description": "保存整组启动状态及按添加顺序分配的任务编号。",
+  "order": 34,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::TaskGroupStartResult",
+      "header": "ITaskApi.h",
+      "source": "FoundationApi/ITaskApi.h",
+      "signatures": [
+        {
+          "line": 99,
+          "condition": "",
+          "declaration": "struct TaskGroupStartResult final {\n    eTaskGroupStartStatus _Status = eTaskGroupStartStatus::InvalidRequest;\n    std::vector<UInt64> _TaskIds;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Status",
+          "type": "eTaskGroupStartStatus",
+          "value": "eTaskGroupStartStatus::InvalidRequest",
+          "description": "整组的启动结果，按组统一接受或拒绝。"
+        },
+        {
+          "name": "_TaskIds",
+          "type": "std::vector<UInt64>",
+          "value": "",
+          "description": "按任务添加顺序列出的任务编号，空组成功启动时也可为空。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "受理后可逐项保存 _TaskIds 以发起取消。编号顺序不保证并发工作完成顺序。拒绝时不会只启动部分任务。",
+      "example": "const Foundation::TaskGroupStartResult result = group->Start(options);\nif (result.Accepted()) {\n    group = nullptr;\n    const auto ids = result._TaskIds;\n}"
+    }
+  }
+}

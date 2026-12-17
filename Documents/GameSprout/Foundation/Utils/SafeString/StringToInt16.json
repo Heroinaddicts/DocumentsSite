@@ -1,0 +1,47 @@
+{
+  "id": "fd-9c028608dc2483594256",
+  "name": "StringToInt16",
+  "description": "把十进制文本解析为 16 位有符号整数。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeString::StringToInt16",
+      "header": "SafeString.hpp",
+      "source": "Utils/SafeString.hpp",
+      "signatures": [
+        {
+          "line": 120,
+          "condition": "",
+          "declaration": "__forceinline Int16 StringToInt16(const std::string& str);",
+          "parameters": [
+            {
+              "name": "str",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要解析的文本。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Int16",
+              "description": "转换后的 Int16 数值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "检查转换值是否在 -32768 到 32767 之间。未解析出数字或遇到多余尾字符或检测到越界时触发断言，继续执行时返回 0。",
+      "example": "auto number = FoundationUtils::SafeString::StringToInt16(\"-42\");"
+    }
+  }
+}

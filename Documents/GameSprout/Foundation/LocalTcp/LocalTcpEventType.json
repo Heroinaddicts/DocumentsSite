@@ -1,0 +1,48 @@
+{
+  "id": "fd-496b60fdd61c81894c00",
+  "name": "LocalTcpEventType",
+  "description": "区分连接建立、完整帧和断开三类待取事件。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "Foundation::LocalTcpEventType",
+      "header": "Foundation/LocalTcp.h",
+      "source": "LocalTcp/include/Foundation/LocalTcp.h",
+      "signatures": [
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "enum class LocalTcpEventType { Connected, Frame, Disconnected };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Connected",
+          "type": "Foundation::LocalTcpEventType",
+          "value": "0",
+          "description": "连接已建立，可用本端 Peer 入队发送。"
+        },
+        {
+          "name": "Frame",
+          "type": "Foundation::LocalTcpEventType",
+          "value": "1",
+          "description": "Data 持有一个完整的有效载荷，可能为空。"
+        },
+        {
+          "name": "Disconnected",
+          "type": "Foundation::LocalTcpEventType",
+          "value": "2",
+          "description": "连接已结束。正常断开时 Error 为空，失败时可读取诊断原因。"
+        }
+      ],
+      "errors": [],
+      "threading": "枚举值可按值复制。事件由所属通道的线程通过 Poll 取出。",
+      "lifetime": "枚举值不持有连接资源，保存它不会延长 Peer 的有效期。",
+      "usage": "仅在 Poll 返回 true 后读取 Type。主动连接可能在建立之前失败，此时首个事件就是 Disconnected。空帧也会产生 Frame，不能只看 Data 是否为空。",
+      "example": "#include <Foundation/LocalTcp.h>\nbool IsFrame(const Foundation::LocalTcpEvent& event) {\n    return event.Type == Foundation::LocalTcpEventType::Frame;\n}"
+    }
+  }
+}

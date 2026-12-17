@@ -1,0 +1,29 @@
+{
+  "id": "fd-c722a459e811cdd4e05d",
+  "name": "Int16",
+  "description": "16 位有符号整数别名。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "alias",
+      "symbol": "Int16",
+      "header": "MultiSys.hpp",
+      "source": "Utils/MultiSys.hpp",
+      "signatures": [
+        {
+          "line": 31,
+          "condition": "",
+          "declaration": "using Int16 = std::int16_t;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "由 MultiSys.hpp 在全局作用域定义，对应 std::int16_t。跨平台读写二进制数据时需另行约定字节序。",
+      "example": "Int16 value = -1;"
+    }
+  }
+}

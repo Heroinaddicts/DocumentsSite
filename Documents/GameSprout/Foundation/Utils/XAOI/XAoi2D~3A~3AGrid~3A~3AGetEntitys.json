@@ -1,0 +1,35 @@
+{
+  "id": "fd-54164ee33108fb08ee54",
+  "name": "XAoi2D::Grid::GetEntitys",
+  "description": "借用网格中实体指针的集合。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::XAoi2D::Grid::GetEntitys",
+      "header": "XAOI.hpp",
+      "source": "Utils/XAOI.hpp",
+      "signatures": [
+        {
+          "line": 84,
+          "condition": "",
+          "declaration": "__forceinline const std::unordered_set<Entity*>& GetEntitys() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const std::unordered_set<Entity*>&",
+              "description": "网格所持有的实体指针集合的只读引用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "返回常量引用，遍历顺序未定义。网格被回收前结束访问，遍历期间不要增删实体。",
+      "example": "// grid 是有效的网格引用\nconst auto count = grid.GetEntitys().size();"
+    }
+  }
+}

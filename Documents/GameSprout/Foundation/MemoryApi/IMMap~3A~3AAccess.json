@@ -1,0 +1,35 @@
+{
+  "id": "fd-2378a45a0313a99a62ad",
+  "name": "IMMap::Access",
+  "description": "查看映射建立时的只读或读写设置。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IMMap::Access",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 22,
+          "condition": "",
+          "declaration": "virtual const eAccess Access() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const eAccess",
+              "description": "创建映射时采用的访问方式。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "返回 eAccess 值。即使 Address() 返回 void*，只读映射也不能写入。",
+      "example": "const bool writable = view->Access() == Foundation::eAccess::ReadWrite;"
+    }
+  }
+}

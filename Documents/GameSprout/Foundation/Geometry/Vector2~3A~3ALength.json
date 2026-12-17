@@ -1,0 +1,35 @@
+{
+  "id": "fd-89cc236236abad377f8a",
+  "name": "Vector2::Length",
+  "description": "返回向量的欧氏长度。",
+  "order": 23,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::Vector2::Length",
+      "header": "Geometry/Vector2.h",
+      "source": "FoundationApi/Geometry/Vector2.h",
+      "signatures": [
+        {
+          "line": 55,
+          "condition": "",
+          "declaration": "__forceinline float Length() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "float",
+              "description": "各分量平方和的平方根。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "对各分量的平方和开平方。返回值与坐标使用相同单位。",
+      "example": "using namespace Foundation;\nfloat length = Vector2{3,4}.Length(); // 5"
+    }
+  }
+}

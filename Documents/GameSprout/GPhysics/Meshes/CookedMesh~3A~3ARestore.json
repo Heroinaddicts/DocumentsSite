@@ -1,0 +1,84 @@
+{
+  "id": "gphysics-cookedmesh-restore",
+  "name": "CookedMesh::Restore",
+  "description": "校验并恢复预处理网格，完整读取成功后更新当前对象。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GPhysics::CookedMesh::Restore",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 70,
+          "condition": "",
+          "declaration": "bool Restore(std::span<const std::uint8_t>, bool convex, std::string &error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "std::span<const std::uint8_t>",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "包含格式头与有效负载的只读连续字节范围。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "必须完整保留原始字节，不能截断或附加其他数据。"
+                }
+              ]
+            },
+            {
+              "name": "convex",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "true 期望凸包，false 期望三角网格。须与生成时一致。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "调用开始时清空。返回 false 时保存本次失败原因，成功时为空。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "返回 true 时替换已持有的几何。返回 false 时原对象状态不变，错误原因写入 error。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "标头无效、格式或字节长度不匹配、内容校验不符。",
+          "effect": "返回 false 并写入 error。检查目标格式和缓存完整性，必要时重新生成。"
+        },
+        {
+          "when": "形状种类不一致、数据结构无效或读取未完整结束。",
+          "effect": "返回 false 并保留旧几何。核对 convex 后再试。"
+        }
+      ],
+      "threading": "由 CookedMesh 所属线程调用，借用该对象的 PutBody 必须与恢复、移动及销毁串行。",
+      "lifetime": "只在调用期间读取字节。成功后对象独立持有几何，调用方可释放输入缓冲区。",
+      "usage": "传入 CookMeshArtifact 的完整字节和相同的 convex。失败后旧几何仍可用，务必判断返回值，避免把旧数据当成本次资源。格式改变时，使用当前构建从原始几何重新生成。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleCookedMeshRestore() {\n    using namespace GPhysics;\n    MeshGeometry mesh{\n        {{-1, -1, -1}, {1, -1, -1}, {0, -1, 1}, {0, 1, 0}},\n        {0, 1, 2, 0, 3, 1, 1, 3, 2, 2, 3, 0}\n    };\n    std::string error;\n    std::vector<std::uint8_t> bytes;\n    if (!CookMeshArtifact(mesh, true, bytes, error)) return false;\n    CookedMesh cooked;\n    if (!cooked.Restore(bytes, true, error)) return false;\n    if (cooked.Restore(bytes, false, error)) return false;\n    return !error.empty() && cooked.SupportsScale({1, 1, 1});\n}"
+    }
+  }
+}

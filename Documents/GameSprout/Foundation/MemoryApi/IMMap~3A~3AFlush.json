@@ -1,0 +1,35 @@
+{
+  "id": "fd-2953e5efcbd355f0e29c",
+  "name": "IMMap::Flush",
+  "description": "请求将可写文件映射的修改同步到文件。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IMMap::Flush",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 26,
+          "condition": "",
+          "declaration": "virtual void Flush() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "只读映射直接返回。可写映射的刷新可能阻塞。调用没有成功标志，不能用返回值确认持久化。",
+      "example": "if (view->Access() == Foundation::eAccess::ReadWrite) view->Flush();"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": "fd-cea6d0d540c1e63486d1",
+  "name": "ISftpPublishSession::Publish",
+  "description": "按清单顺序发布到尚不存在的目录。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ISftpPublishSession::Publish",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 126,
+          "condition": "",
+          "declaration": "virtual bool Publish( std::string destination, std::vector<SftpPublishFile> files, const ISftpSession::fSftpUploadComplete& complete, const ISftpSession::fSftpUploadProgress& progress = {}) = 0;",
+          "parameters": [
+            {
+              "name": "destination",
+              "type": "std::string",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "发布文件集的目标目录。",
+              "constraints": []
+            },
+            {
+              "name": "files",
+              "type": "std::vector<SftpPublishFile>",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次提交的文件描述列表。",
+              "constraints": []
+            },
+            {
+              "name": "complete",
+              "type": "const ISftpSession::fSftpUploadComplete&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "操作结束时接收最终状态和结果的回调。",
+              "constraints": []
+            },
+            {
+              "name": "progress",
+              "type": "const ISftpSession::fSftpUploadProgress&",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "{}",
+              "nullable": null,
+              "unit": "",
+              "description": "接收本次操作进度通知的函数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示操作已受理，最终结果由回调报告。false 表示请求被拒绝。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "父目录须存在，先暂存再提交，不替换既有目录。返回 false 表示拒绝。受理后以完成回调确认结果，已提交重命名时即使关闭也以其实际结果为准。无法确认回滚时保留错误详情。",
+      "example": "using PublishFn = decltype(&Foundation::ISftpPublishSession::Publish);"
+    }
+  }
+}

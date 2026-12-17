@@ -1,0 +1,48 @@
+{
+  "id": "fd-ccfbe1d2c5fe22d7efc6",
+  "name": "ISshSession::eSshSessionEvent",
+  "description": "标识连接、断开或接收事件。",
+  "order": 52,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "Foundation::ISshSession::eSshSessionEvent",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 329,
+          "condition": "",
+          "declaration": "enum class eSshSessionEvent : std::uint8_t {\n    Connected,\n    Disconnected,\n    Receive\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Connected",
+          "type": "Foundation::ISshSession::eSshSessionEvent",
+          "value": "0",
+          "description": "会话通道已建立，可以收发数据。"
+        },
+        {
+          "name": "Disconnected",
+          "type": "Foundation::ISshSession::eSshSessionEvent",
+          "value": "1",
+          "description": "会话已结束，收到通知后停止使用该会话。"
+        },
+        {
+          "name": "Receive",
+          "type": "Foundation::ISshSession::eSshSessionEvent",
+          "value": "2",
+          "description": "收到通道数据，需在回调返回前处理或复制借用的字节。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "只有收到数据时才按回调中的指针和长度读取内容。断开时清空之前借用的引用。",
+      "example": "constexpr auto closed = Foundation::ISshSession::eSshSessionEvent::Disconnected;"
+    }
+  }
+}

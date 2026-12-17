@@ -1,0 +1,6 @@
+{
+  "id": "fd-28208bff6651338caefd",
+  "name": "Utils",
+  "description": "FoundationUtils 中的系统、并发、容器、字符串与算法工具。",
+  "order": 15
+}

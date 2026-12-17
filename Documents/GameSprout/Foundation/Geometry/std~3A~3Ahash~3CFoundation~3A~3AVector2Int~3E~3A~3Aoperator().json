@@ -1,0 +1,47 @@
+{
+  "id": "fd-fe8c63a25214827f0384",
+  "name": "std::hash<Foundation::Vector2Int>::operator()",
+  "description": "为标准无序容器计算二维整数坐标的散列值。",
+  "order": 52,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "std::hash<Foundation::Vector2Int>::operator()",
+      "header": "Geometry/Vector2.h",
+      "source": "FoundationApi/Geometry/Vector2.h",
+      "signatures": [
+        {
+          "line": 125,
+          "condition": "",
+          "declaration": "size_t operator()(const Foundation::Vector2Int& v) const noexcept;",
+          "parameters": [
+            {
+              "name": "v",
+              "type": "const Foundation::Vector2Int&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要计算散列值的二维整数坐标。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "size_t",
+              "description": "组合两个无符号分量得到的散列值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "两个分量分别转成 uint32_t，再按 x 高位、y 低位组合后转成 size_t。",
+      "example": "using namespace Foundation;\nauto hash = std::hash<Vector2Int>{}(Vector2Int{-1,2});"
+    }
+  }
+}

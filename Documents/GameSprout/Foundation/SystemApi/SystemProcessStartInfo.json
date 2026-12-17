@@ -1,0 +1,72 @@
+{
+  "id": "fd-c9f937b0d77040e58cff",
+  "name": "SystemProcessStartInfo",
+  "description": "描述要启动的程序、独立参数、工作目录和生命周期选项。",
+  "order": 23,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::SystemProcessStartInfo",
+      "header": "ISystemApi.h",
+      "source": "FoundationApi/ISystemApi.h",
+      "signatures": [
+        {
+          "line": 48,
+          "condition": "",
+          "declaration": "struct SystemProcessStartInfo final {\n    std::string _Executable;\n    std::vector<std::string> _Arguments;\n    std::vector<SystemProcessEnvironmentVariable> _Environment;\n    std::string _WorkingDirectory;\n    bool _Hidden = true;\n    bool _CaptureOutput = false;\n    bool _TerminateWithOwner = false;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Executable",
+          "type": "std::string",
+          "value": "",
+          "description": "要启动的程序名或路径，不能为空，启动参数另填。"
+        },
+        {
+          "name": "_Arguments",
+          "type": "std::vector<std::string>",
+          "value": "",
+          "description": "按传入顺序排列的独立参数，每个元素对应一个参数。"
+        },
+        {
+          "name": "_Environment",
+          "type": "std::vector<SystemProcessEnvironmentVariable>",
+          "value": "",
+          "description": "对子进程环境的局部覆盖，父进程环境保持原样。"
+        },
+        {
+          "name": "_WorkingDirectory",
+          "type": "std::string",
+          "value": "",
+          "description": "子进程启动时的工作目录，留空时沿用父进程的工作目录。"
+        },
+        {
+          "name": "_Hidden",
+          "type": "bool",
+          "value": "true",
+          "description": "请求隐藏子进程窗口，默认开启，实际效果取决于平台。"
+        },
+        {
+          "name": "_CaptureOutput",
+          "type": "bool",
+          "value": "false",
+          "description": "设为 true 后通过回调分别接收标准输出和标准错误，默认关闭。"
+        },
+        {
+          "name": "_TerminateWithOwner",
+          "type": "bool",
+          "value": "false",
+          "description": "将子进程存活范围限定在宿主生命周期内，默认关闭。开启后仍应先请求正常退出。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "_Executable 指定可执行程序，_Arguments 分项传递。默认隐藏窗口、不捕获输出、不要求随宿主终止。按需打开 _CaptureOutput 和 _TerminateWithOwner。受管进程仍应优先请求正常退出。",
+      "example": "Foundation::SystemProcessStartInfo info;\ninfo._Executable = executablePath;\ninfo._Arguments = {\"--version\"};\ninfo._WorkingDirectory = workDir;\ninfo._CaptureOutput = true;\ninfo._TerminateWithOwner = true;"
+    }
+  }
+}

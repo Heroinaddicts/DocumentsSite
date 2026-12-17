@@ -1,0 +1,35 @@
+{
+  "id": "fd-4ccced2d05e529317505",
+  "name": "IShareMemoryMap::Name",
+  "description": "获取表在共享段内的对象名。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IShareMemoryMap::Name",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 34,
+          "condition": "",
+          "declaration": "virtual const std::string& Name() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const std::string&",
+              "description": "共享键值表名称的只读引用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "与 ShareMemoryName() 一起定位一个表。返回值只在映射对象存活期间借用。",
+      "example": "const std::string tableName = raw->Name();"
+    }
+  }
+}

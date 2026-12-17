@@ -1,0 +1,35 @@
+{
+  "id": "fd-a8e239e8b9d807a36443",
+  "name": "IBuffer::GetDataSize",
+  "description": "取得当前可读字节数。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::IBuffer::GetDataSize",
+      "header": "XBuffer.hpp",
+      "source": "Utils/XBuffer.hpp",
+      "signatures": [
+        {
+          "line": 26,
+          "condition": "",
+          "declaration": "virtual int GetDataSize() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "int",
+              "description": "当前可读的字节总数。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "长度为零表示当前无数据。该值不包含空闲空间，也不会锁定后续读取使用的地址。",
+      "example": "// buffer 是 IBuffer 引用\nconst int available = buffer.GetDataSize();"
+    }
+  }
+}

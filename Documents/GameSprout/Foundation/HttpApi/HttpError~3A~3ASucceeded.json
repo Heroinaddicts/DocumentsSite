@@ -1,0 +1,35 @@
+{
+  "id": "fd-fc3829ea4b932d6025cb",
+  "name": "HttpError::Succeeded",
+  "description": "判断是否未记录传输错误。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::HttpError::Succeeded",
+      "header": "IHttpApi.h",
+      "source": "FoundationApi/IHttpApi.h",
+      "signatures": [
+        {
+          "line": 38,
+          "condition": "",
+          "declaration": "bool Succeeded() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "当前错误码为 None 时返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "仅在 _Code 为 None 时返回 true，不读取 HTTP 状态码。默认构造的对象也符合这个条件。",
+      "example": "Foundation::HttpError error{};\nerror._Code = Foundation::eHttpErrorCode::Timeout;\nconst bool ok = error.Succeeded(); // false"
+    }
+  }
+}

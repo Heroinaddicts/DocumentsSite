@@ -1,0 +1,58 @@
+{
+  "id": "fd-6e6906d6d77f047ed0db",
+  "name": "Disconnect",
+  "description": "断开一个连接，丢弃该连接尚未发完的字节，并排入一次断开事件。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::LocalTcp::Disconnect",
+      "header": "Foundation/LocalTcp.h",
+      "source": "LocalTcp/include/Foundation/LocalTcp.h",
+      "signatures": [
+        {
+          "line": 63,
+          "condition": "",
+          "declaration": "void Disconnect(std::uint32_t peer);",
+          "parameters": [
+            {
+              "name": "peer",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前实例的连接编号。取自本端 Connected 事件。",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "编号为 0 不表示有效连接。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。有效连接失效并排入 Error 为空的 Disconnected，客户端目的端口清零。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "编号不存在或已断开",
+          "effect": "直接忽略，不重复发送断开事件。"
+        }
+      ],
+      "threading": "与此 LocalTcp 实例的构造、Pump、Poll 和析构在同一线程执行。",
+      "lifetime": "调用后旧 Peer 不再可用。已入队的事件由实例持有，直到 Poll 或 Close。",
+      "usage": "服务端继续监听并保留其他连接。客户端断开后可发起新连接。先前已排队的完整帧仍能在断开事件前取出。若要清空全部事件和连接应调用 Close。",
+      "example": "#include <Foundation/LocalTcp.h>\nvoid EndPeer(Foundation::LocalTcp& server, const Foundation::LocalTcpEvent& event) {\n    if (event.Type == Foundation::LocalTcpEventType::Connected)\n        server.Disconnect(event.Peer);\n}"
+    }
+  }
+}

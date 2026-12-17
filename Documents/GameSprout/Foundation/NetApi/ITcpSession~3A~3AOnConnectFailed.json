@@ -1,0 +1,35 @@
+{
+  "id": "fd-44319a6f2e1916ffa3e1",
+  "name": "ITcpSession::OnConnectFailed",
+  "description": "处理成功通知之前的失败或关闭。",
+  "order": 26,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITcpSession::OnConnectFailed",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 289,
+          "condition": "",
+          "declaration": "virtual void OnConnectFailed();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "受保护的扩展点，供派生类实现或使用。\n启动失败时可能在启动调用返回前触发。已受理会话在连接成功前被关闭也走此回调，无需继续等待断开通知。",
+      "example": "// 派生会话中记录本次失败\nbool failed = false;\nvoid OnConnectFailed() override { failed = true; }"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "fd-d3fb3b86191faa7d0034",
+  "name": "eMysqlTlsMode",
+  "description": "选择连接的 TLS 要求和服务端证书校验方式。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "Foundation::eMysqlTlsMode",
+      "header": "IMysqlApi.h",
+      "source": "FoundationApi/IMysqlApi.h",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "enum class eMysqlTlsMode {\n    Preferred = 0,\n    Required,\n    VerifyServerCertificate\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Preferred",
+          "type": "Foundation::eMysqlTlsMode",
+          "value": "0",
+          "description": "优先尝试使用 TLS，连接选项不强制要求加密。"
+        },
+        {
+          "name": "Required",
+          "type": "Foundation::eMysqlTlsMode",
+          "value": "1",
+          "description": "要求启用 TLS，服务端无法提供加密时连接失败。"
+        },
+        {
+          "name": "VerifyServerCertificate",
+          "type": "Foundation::eMysqlTlsMode",
+          "value": "2",
+          "description": "要求加密连接，并由客户端校验服务端证书。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "Preferred 使用客户端协商策略，Required 要求 TLS，VerifyServerCertificate 进一步要求验证服务端证书。可在选项中提供 _TlsCaFile。",
+      "example": "options._TlsMode = Foundation::eMysqlTlsMode::VerifyServerCertificate;"
+    }
+  }
+}

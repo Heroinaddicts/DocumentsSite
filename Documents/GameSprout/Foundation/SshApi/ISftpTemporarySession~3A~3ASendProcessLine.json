@@ -1,0 +1,47 @@
+{
+  "id": "fd-adda1a33eb9830f77e03",
+  "name": "ISftpTemporarySession::SendProcessLine",
+  "description": "把一行文本放入已有进程的输入队列。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ISftpTemporarySession::SendProcessLine",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 246,
+          "condition": "",
+          "declaration": "virtual bool SendProcessLine(std::string line) = 0;",
+          "parameters": [
+            {
+              "name": "line",
+              "type": "std::string",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "单行文本。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "输入成功入队时为 true，队列已满或进程不再接收时为 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "单行不能包含回车或换行，提供方追加换行。输入无效、队列已满或进程不再接收时返回 false。成功只表示入队。",
+      "example": "using SendProcessLineFn = decltype(&Foundation::ISftpTemporarySession::SendProcessLine);"
+    }
+  }
+}

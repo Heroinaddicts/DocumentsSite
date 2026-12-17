@@ -1,0 +1,34 @@
+{
+  "id": "grhi-44d1b04157efaccf5698",
+  "name": "IPresentationControl",
+  "description": "为支持呈现控制的窗口提供可选的模式探测、查询和切换能力。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GRHI::IPresentationControl",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 493,
+          "condition": "",
+          "declaration": "class IPresentationControl {\npublic:\n    virtual ~IPresentationControl() = default;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "当前实现未提供扩展",
+          "effect": "指针形式的 dynamic_cast 返回 nullptr，跳过自定义呈现模式。"
+        }
+      ],
+      "threading": "在宿主窗口的创建线程调用。涉及命令时还须是取得该命令的线程。",
+      "lifetime": "通过 dynamic_cast 从 ISurface 借用，不能单独 delete。窗口连接释放后不再可用，Surface 删除后指针失效。",
+      "usage": "从 ISurface 指针动态转换得到扩展。没有扩展时可继续用基础取帧与提交接口。能力按窗口判断，不能套用另一窗口的查询结果。",
+      "example": "// 动态查询扩展，基础取帧接口不依赖扩展是否存在。\nif (auto* ctrl = dynamic_cast<IPresentationControl*>(surface)) {\n    auto active = ctrl->GetPresentationMode();\n    bool supportsMailbox = ctrl->SupportsPresentationMode(PresentationMode::Mailbox);\n    // 根据 active 和 supportsMailbox 设置宿主的模式选项。\n}"
+    }
+  }
+}

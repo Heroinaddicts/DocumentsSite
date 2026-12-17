@@ -1,0 +1,47 @@
+{
+  "id": "fd-73a060a0190f1aeea910",
+  "name": "Time::MillisecondSleep",
+  "description": "暂停当前调用线程指定的毫秒数。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeSystem::Time::MillisecondSleep",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 53,
+          "condition": "",
+          "declaration": "void MillisecondSleep(int milliseconds);",
+          "parameters": [
+            {
+              "name": "milliseconds",
+              "type": "int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "ms",
+              "description": "当前线程请求暂停的时长。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "只有正值会调用 sleep_for，零或负值立即返回。实际恢复时间受系统调度影响。用于允许阻塞的后台线程，避免在宿主更新或交互回调中调用。",
+      "example": "// 允许等待的后台工作线程\nFoundationUtils::SafeSystem::Time::MillisecondSleep(2);"
+    }
+  }
+}

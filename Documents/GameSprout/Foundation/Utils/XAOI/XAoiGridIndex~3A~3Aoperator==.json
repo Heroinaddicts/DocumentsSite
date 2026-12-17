@@ -1,0 +1,47 @@
+{
+  "id": "fd-e82886cc086dacc27028",
+  "name": "XAoiGridIndex::operator==",
+  "description": "比较两个网格坐标是否一致。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::XAoiGridIndex::operator==",
+      "header": "XAOI.hpp",
+      "source": "Utils/XAOI.hpp",
+      "signatures": [
+        {
+          "line": 18,
+          "condition": "",
+          "declaration": "bool operator==(const XAoiGridIndex& target) const;",
+          "parameters": [
+            {
+              "name": "target",
+              "type": "const XAoiGridIndex&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "参与比较的另一组网格坐标。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "横纵网格编号均相等时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "横坐标和纵坐标都相等才返回 true。比较不包含所属空间的编号。",
+      "example": "using Cell = FoundationUtils::XAoiGridIndex;\nconst bool same = Cell{1, 2} == Cell{1, 3}; // false"
+    }
+  }
+}

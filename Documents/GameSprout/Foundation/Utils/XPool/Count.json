@@ -1,0 +1,35 @@
+{
+  "id": "fd-8440a82847871023480c",
+  "name": "Count",
+  "description": "取得对象池当前的总容量。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::XPool::Count",
+      "header": "XPool.hpp",
+      "source": "Utils/XPool.hpp",
+      "signatures": [
+        {
+          "line": 87,
+          "condition": "",
+          "declaration": "int Count();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "int",
+              "description": "对象池已分配的总槽位数，包含空闲槽位。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "返回已分配块数乘以每块槽位数，包含空闲和已使用的槽位。",
+      "example": "FoundationUtils::XPool<UInt64> pool;\nint capacity = pool.Count();"
+    }
+  }
+}

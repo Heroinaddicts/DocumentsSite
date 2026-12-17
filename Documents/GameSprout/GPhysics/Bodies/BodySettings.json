@@ -1,0 +1,117 @@
+{
+  "id": "gphysics-bodysettings",
+  "name": "BodySettings",
+  "description": "一次性描述刚体的标识、运动参数、初始位姿和整组碰撞形状。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GPhysics::BodySettings",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 98,
+          "condition": "",
+          "declaration": "struct BodySettings {\n    uint64_t Key = 0;\n    MotionType Motion = MotionType::Static;\n    WorldPose Transform;\n    Vector3 LinearVelocity, AngularVelocity;\n    float Mass = 1, GravityFactor = 1, LinearDamping = 0.05f, AngularDamping = 0.05f;\n    uint8_t AllowedDOFs = 0x3f;\n    bool Continuous = false, AllowSleeping = true;\n    std::vector<Shape> Shapes;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Key",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "当前世界内的非零刚体键。用于状态读取、移动、施力、移除和扫掠。"
+        },
+        {
+          "name": "Motion",
+          "type": "MotionType",
+          "value": "MotionType::Static",
+          "description": "运动类型，默认静态。动力学刚体禁止使用非凸三角网格。"
+        },
+        {
+          "name": "Transform",
+          "type": "WorldPose",
+          "value": "",
+          "description": "刚体原点的世界位姿。位置为双精度米坐标，旋转使用单位四元数。"
+        },
+        {
+          "name": "LinearVelocity",
+          "type": "Vector3",
+          "value": "",
+          "description": "有限的初始世界线速度，单位为米每秒。全锁时按零处理。"
+        },
+        {
+          "name": "AngularVelocity",
+          "type": "Vector3",
+          "value": "",
+          "description": "有限的初始世界角速度，单位为弧度每秒。全锁时按零处理。"
+        },
+        {
+          "name": "Mass",
+          "type": "float",
+          "value": "1",
+          "description": "质量，单位为千克。所有类型均要求有限且大于零。"
+        },
+        {
+          "name": "GravityFactor",
+          "type": "float",
+          "value": "1",
+          "description": "有限的重力倍率。设为零可消除世界重力对该动力学刚体的影响。"
+        },
+        {
+          "name": "LinearDamping",
+          "type": "float",
+          "value": "0.05f",
+          "description": "有限的非负线速度阻尼系数，单位为每秒。"
+        },
+        {
+          "name": "AngularDamping",
+          "type": "float",
+          "value": "0.05f",
+          "description": "有限的非负角速度阻尼系数，单位为每秒。"
+        },
+        {
+          "name": "AllowedDOFs",
+          "type": "uint8_t",
+          "value": "0x3f",
+          "description": "低六位从低到高对应平移 XYZ、旋转 XYZ。1 允许运动。0x07 仅允许平移，0 锁定全部运动并保留接触与触发参与。"
+        },
+        {
+          "name": "Continuous",
+          "type": "bool",
+          "value": "false",
+          "description": "为 true 时使用线性扫掠连续碰撞检测，以减少高速平移穿越薄物体的情况。默认离散检测。"
+        },
+        {
+          "name": "AllowSleeping",
+          "type": "bool",
+          "value": "true",
+          "description": "允许满足条件的刚体休眠。全锁时关闭休眠以保留接触参与。"
+        },
+        {
+          "name": "Shapes",
+          "type": "std::vector<Shape>",
+          "value": "",
+          "description": "本体拥有的形状描述数组。每个形状独立提供 Collider 和局部位姿。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "Key 为零、位姿或速度无效、质量非正、阻尼为负、标量非有限、运动类型非法或自由度超出低六位。",
+          "effect": "PutBody 返回 false 并写入 error，已存在的同键刚体不被替换。"
+        },
+        {
+          "when": "任一形状校验或几何构建失败。",
+          "effect": "整组提交失败，按 error 修正后重新提交完整设置。"
+        }
+      ],
+      "threading": "可单独准备设置。在 World 所属线程提交，调用期间不能修改数组或借用的几何。",
+      "lifetime": "拥有 Shapes 数组。网格指针只借用到 PutBody 返回，成功后修改此设置不会自动改变已挂接刚体。",
+      "usage": "填入非零 Key 后交给 World::PutBody。同键再次提交会用这份设置重新建立刚体。只想改变位姿或速度时，使用 SetPose 或 SetVelocity。Shapes 可以为空，此时刚体保留状态但没有可命中的几何。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleBodySettings() {\n    using namespace GPhysics;\n    World world;\n    std::string error;\n    if (!world.Initialize(error)) return false;\n    BodySettings body;\n    body.Key = 1;\n    body.Motion = MotionType::Dynamic;\n    Shape box;\n    box.Collider = 101;\n    body.Shapes = {box};\n    body.Transform.Position = {100000.125, 2, 0};\n    body.Mass = 2;\n    body.AllowedDOFs = 0x07;\n    body.Continuous = true;\n    return world.PutBody(body, error);\n}"
+    }
+  }
+}

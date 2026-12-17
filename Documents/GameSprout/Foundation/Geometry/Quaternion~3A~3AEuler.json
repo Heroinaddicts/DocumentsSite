@@ -1,0 +1,47 @@
+{
+  "id": "fd-194a1a0e2ec96ce8d4e6",
+  "name": "Quaternion::Euler",
+  "description": "把欧拉角转换为四元数。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::Quaternion::Euler",
+      "header": "Geometry/Quaternion.h",
+      "source": "FoundationApi/Geometry/Quaternion.h",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "static Quaternion Euler(const Vector3& v);",
+          "parameters": [
+            {
+              "name": "v",
+              "type": "const Vector3&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "rad",
+              "description": "分别对应滚转、俯仰和偏航的三轴旋转角。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Quaternion",
+              "description": "与输入欧拉角对应的旋转四元数。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "以 Vector3 传入三个旋转角，单位均为弧度。",
+      "example": "using namespace Foundation;\nauto q = Quaternion::Euler({0, XPI * 0.5f, 0});"
+    }
+  }
+}

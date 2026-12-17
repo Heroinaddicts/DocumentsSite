@@ -1,0 +1,35 @@
+{
+  "id": "fd-7c1c792523873e21fb8d",
+  "name": "IWebSocketsServer::Release",
+  "description": "请求释放与服务关联的监听对象。",
+  "order": 31,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IWebSocketsServer::Release",
+      "header": "IWebSocketsApi.h",
+      "source": "FoundationApi/IWebSocketsApi.h",
+      "signatures": [
+        {
+          "line": 187,
+          "condition": "",
+          "declaration": "virtual void Release();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "未绑定时无操作。调用可能同步触发 OnWebSocketRelease，返回后不可继续使用旧的监听指针。",
+      "example": "using ReleaseFn = decltype(&Foundation::IWebSocketsServer::Release);"
+    }
+  }
+}

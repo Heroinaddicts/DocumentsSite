@@ -1,0 +1,47 @@
+{
+  "id": "gphysics-vector3d-equal",
+  "name": "Vector3d::operator==",
+  "description": "逐项比较两个 Vector3d 的有符号位移分量。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GPhysics::Vector3d::operator==",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 27,
+          "condition": "",
+          "declaration": "bool operator==(const Vector3d &) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const Vector3d&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "右侧的 Vector3d 值。只读取其字段，不修改任一操作数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "全部字段按 C++ 相等运算比较均相等才返回 true。浮点比较不使用容差，含 NaN 的对应分量不相等。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可并行只读比较。比较期间不得并发改写任一操作数。",
+      "lifetime": "仅在表达式求值期间借用两侧对象，返回独立的布尔值。",
+      "usage": "长度一致的位移仍可能方向不同。可用默认值检查三个分量是否全为零。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleVector3dEqual() {\n    using namespace GPhysics;\n    Vector3d travel{0, -2, 0};\n    return !(travel == Vector3d{0, 2, 0});\n}"
+    }
+  }
+}

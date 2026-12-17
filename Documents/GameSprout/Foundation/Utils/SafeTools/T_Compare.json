@@ -1,0 +1,29 @@
+{
+  "id": "fd-ea760769defd9f2f18cd",
+  "name": "T_Compare",
+  "description": "把二元比较函数包装成可调用类型。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "FoundationUtils::SafeTools::T_Compare",
+      "header": "SafeTools.hpp",
+      "source": "Utils/SafeTools.hpp",
+      "signatures": [
+        {
+          "line": 17,
+          "condition": "",
+          "declaration": "template <typename T, bool(*fun)(const T& src, const T& dst)>\nstruct T_Compare",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入元素类型和接收两个常量引用并返回 bool 的函数指针。比较含义由该函数决定，按使用场景选择排序关系或相等关系。",
+      "example": "struct Ops {\n    static bool less(const int& a, const int& b) { return a < b; }\n};\nusing Less = FoundationUtils::SafeTools::T_Compare<int, Ops::less>;\nLess lessThan;\nbool before = lessThan(2, 5);"
+    }
+  }
+}

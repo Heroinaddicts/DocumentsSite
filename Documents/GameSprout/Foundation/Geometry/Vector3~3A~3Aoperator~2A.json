@@ -1,0 +1,72 @@
+{
+  "id": "fd-9921777540e5fcc52c65",
+  "name": "Vector3::operator*",
+  "description": "返回缩放后的向量。",
+  "order": 31,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::Vector3::operator*",
+      "header": "Geometry/Vector3.h",
+      "source": "FoundationApi/Geometry/Vector3.h",
+      "signatures": [
+        {
+          "line": 61,
+          "condition": "",
+          "declaration": "__forceinline Vector3 operator*(const Vector3& other) const;",
+          "parameters": [
+            {
+              "name": "other",
+              "type": "const Vector3&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "与当前向量逐分量相乘的另一个向量。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector3",
+              "description": "对应分量相乘后的新向量。"
+            }
+          ]
+        },
+        {
+          "line": 121,
+          "condition": "",
+          "declaration": "__forceinline Vector3 operator * (const float s) const;",
+          "parameters": [
+            {
+              "name": "s",
+              "type": "const float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "缩放各分量所用的标量。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector3",
+              "description": "按标量缩放后的新向量。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "将每个分量乘以右侧标量。传入 Vector3 时对应分量分别相乘，计算点积请用 Dot。",
+      "example": "using namespace Foundation;\nauto scaled = Vector3{3,4,0} * 2.0f;"
+    }
+  }
+}

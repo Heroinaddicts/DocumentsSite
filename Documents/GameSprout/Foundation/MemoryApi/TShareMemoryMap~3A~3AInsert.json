@@ -1,0 +1,69 @@
+{
+  "id": "fd-a8de1e79b0b10344471d",
+  "name": "TShareMemoryMap::Insert",
+  "description": "插入键值副本，也可按需覆盖已有值。",
+  "order": 62,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::TShareMemoryMap::Insert",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 303,
+          "condition": "",
+          "declaration": "bool Insert(const K& key, const V& value, const bool overwrite = false);",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "const K&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要定位的键。",
+              "constraints": []
+            },
+            {
+              "name": "value",
+              "type": "const V&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "与键关联的待写入值。",
+              "constraints": []
+            },
+            {
+              "name": "overwrite",
+              "type": "const bool",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "false",
+              "nullable": null,
+              "unit": "",
+              "description": "键已存在时是否覆写其值，默认保留原值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功新增或允许覆盖并完成写入时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "默认 overwrite 为 false，键已存在时返回 false。设为 true 会替换原值。未绑定时失败。写入后重新获取用于访问该值的迭代器。",
+      "example": "const bool saved = table.Insert(id, amount, true);"
+    }
+  }
+}

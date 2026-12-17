@@ -1,0 +1,35 @@
+{
+  "id": "fd-0b0d0b678ba5d9024cb0",
+  "name": "FoundationApi::SystemApi",
+  "description": "借用子进程、本机进程间通信和文件监视服务。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::FoundationApi::SystemApi",
+      "header": "FoundationApi.h",
+      "source": "FoundationApi/FoundationApi.h",
+      "signatures": [
+        {
+          "line": 46,
+          "condition": "",
+          "declaration": "virtual ISystemApi* SystemApi() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "ISystemApi*",
+              "description": "借用的 ISystemApi 服务指针，由 Foundation 实例管理。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "借用服务对象，不单独释放，所属 Foundation 释放前停止使用。",
+      "usage": "进程与 IPC 操作在 Launch 后调用。服务对象由 Foundation 保管，使用者要分别释放操作返回的句柄。文件监视的注册、更新、关闭留在同一主线程。",
+      "example": "auto* systemApi = api->SystemApi();\nif (!systemApi) return;\nFoundation::SystemError error;\nauto* server = systemApi->CreateLocalIpcServer({}, &error);\nif (server) server->Release();"
+    }
+  }
+}

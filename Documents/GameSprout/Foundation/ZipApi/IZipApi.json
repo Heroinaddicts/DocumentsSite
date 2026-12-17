@@ -1,0 +1,29 @@
+{
+  "id": "fd-0f9d2c5315805e696fe5",
+  "name": "IZipApi",
+  "description": "描述由外部实现提供的解压服务。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::IZipApi",
+      "header": "IZipApi.h",
+      "source": "FoundationApi/IZipApi.h",
+      "signatures": [
+        {
+          "line": 9,
+          "condition": "",
+          "declaration": "class IZipApi {\npublic:\n    virtual ~IZipApi();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "该头文件只定义接口，当前 FoundationApi 未提供获取此服务的成员。调用方需要明确的服务提供者及其生命周期约定。",
+      "example": "#include \"IZipApi.h\"\nvoid Extract(Foundation::IZipApi& zip, const std::string& file,\n             const std::string& folder, const Foundation::fUnzipCallback& done) {\n    zip.Unzip(file, folder, done);\n}"
+    }
+  }
+}

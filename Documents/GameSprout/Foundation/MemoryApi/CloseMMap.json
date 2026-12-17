@@ -1,0 +1,47 @@
+{
+  "id": "fd-f5c5cedfb257cf68047a",
+  "name": "CloseMMap",
+  "description": "刷新可写映射，解除映射并关闭文件。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IMemoryApi::CloseMMap",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 342,
+          "condition": "",
+          "declaration": "virtual void CloseMMap(IMMap* mmap) = 0;",
+          "parameters": [
+            {
+              "name": "mmap",
+              "type": "IMMap*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "CreateMMap 返回的待关闭映射对象。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传 CreateMMap 返回的对象。空指针无操作，非空对象只能关闭一次。关闭前需停止其他访问，关闭后清除保存的指针。",
+      "example": "memory->CloseMMap(view);\nview = nullptr;"
+    }
+  }
+}

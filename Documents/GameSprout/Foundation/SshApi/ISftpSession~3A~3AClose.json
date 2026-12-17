@@ -1,0 +1,35 @@
+{
+  "id": "fd-f80f5f2d9143017fc949",
+  "name": "ISftpSession::Close",
+  "description": "请求结束会话与正在处理的操作。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ISftpSession::Close",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 89,
+          "condition": "",
+          "declaration": "virtual void Close() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "清除阶段观察函数，已受理操作仍需处理终态。临时发布未显式清理时只会尽力回收。断开后停止使用所有借用指针。",
+      "example": "using CloseFn = decltype(&Foundation::ISftpSession::Close);"
+    }
+  }
+}

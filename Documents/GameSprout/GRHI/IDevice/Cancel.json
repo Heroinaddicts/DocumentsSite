@@ -1,0 +1,56 @@
+{
+  "id": "grhi-5eadf87c789ea6b2969c",
+  "name": "Cancel",
+  "description": "丢弃未取得窗口帧且没有活动 Pass 的一次性命令。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::IDevice::Cancel",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 606,
+          "condition": "",
+          "declaration": "virtual bool Cancel(ICommandBuffer* command) = 0;",
+          "parameters": [
+            {
+              "name": "command",
+              "type": "ICommandBuffer*",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "本设备取得、由当前线程录制且尚未消耗的命令。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，丢弃记录并消耗命令。失败返回 false，保留命令。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "有活动 Pass 或取得过窗口帧",
+          "effect": "先结束 Pass。若已有帧，必须提交以归还它。"
+        },
+        {
+          "when": "设备或线程不正确，或底层取消失败",
+          "effect": "读取设备错误。由持有命令的正确线程和设备收尾，不能自行 delete。"
+        }
+      ],
+      "threading": "在取得命令的线程录制并提交或取消。同一命令不可并发操作。",
+      "lifetime": "只有成功取消才结束命令生命周期。失败后仍要保留命令引用的资源。",
+      "usage": "取消前结束全部活动 Pass。已经取得任何窗口帧就改用 Submit。取消失败时命令仍归设备持有，应按失败原因处理后收尾。",
+      "example": "// 新命令还未录制任何工作，取消失败时可以安全提交这条空命令。\nauto* list = device->AcquireCommandBuffer();\nif (!list) return;\nif (!device->Cancel(list)) {\n    std::string reason = device->GetLastError();\n    if (!device->Submit(list)) return;\n}"
+    }
+  }
+}

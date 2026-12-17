@@ -1,0 +1,47 @@
+{
+  "id": "fd-d19973141b527128256b",
+  "name": "XAoi2D::fQueryVisualCallback",
+  "description": "借用单个实体的可见编号集合。",
+  "order": 24,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "FoundationUtils::XAoi2D::fQueryVisualCallback",
+      "header": "XAOI.hpp",
+      "source": "Utils/XAOI.hpp",
+      "signatures": [
+        {
+          "line": 292,
+          "condition": "",
+          "declaration": "using fQueryVisualCallback = std::function<void(const std::unordered_set<UInt64>&)>;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const std::unordered_set<UInt64>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前实体可见的邻居编号集合。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "回调接收无序集合的常量引用。需要跨更新使用时复制所需编号，避免保存引用。",
+      "example": "std::size_t count = 0;\nFoundationUtils::XAoi2D::fQueryVisualCallback read = [&](const auto& ids) { count = ids.size(); };"
+    }
+  }
+}

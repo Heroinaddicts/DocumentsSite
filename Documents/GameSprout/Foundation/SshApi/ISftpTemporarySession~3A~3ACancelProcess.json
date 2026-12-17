@@ -1,0 +1,35 @@
+{
+  "id": "fd-68258647578c7052bcaa",
+  "name": "ISftpTemporarySession::CancelProcess",
+  "description": "请求异步取消已关联的进程。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ISftpTemporarySession::CancelProcess",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 249,
+          "condition": "",
+          "declaration": "virtual bool CancelProcess() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功提出取消请求时为 true，没有可取消操作时为 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "无活动操作、已取消或输入输出已结束时可返回 false。通道关闭不能证明进程已退出，等待退出通知再处理清理。",
+      "example": "using CancelProcessFn = decltype(&Foundation::ISftpTemporarySession::CancelProcess);"
+    }
+  }
+}

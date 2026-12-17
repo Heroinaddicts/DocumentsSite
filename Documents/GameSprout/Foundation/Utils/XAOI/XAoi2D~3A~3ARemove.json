@@ -1,0 +1,58 @@
+{
+  "id": "fd-193f61c43fdb12bd5867",
+  "name": "XAoi2D::Remove",
+  "description": "注销实体并解除与邻居的可见关系。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::XAoi2D::Remove",
+      "header": "XAOI.hpp",
+      "source": "Utils/XAOI.hpp",
+      "signatures": [
+        {
+          "line": 189,
+          "condition": "",
+          "declaration": "void Remove(UInt64 guid, const fSingleCallback& onDisappear);",
+          "parameters": [
+            {
+              "name": "guid",
+              "type": "UInt64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "空间中唯一标识实体的编号。",
+              "constraints": []
+            },
+            {
+              "name": "onDisappear",
+              "type": "const fSingleCallback&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "邻居离开可见范围时的回调。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "要求 guid 已登记。逐一报告原邻居编号，再回收实体及可能变空的网格。缺失编号会触发断言，回调期间不要重入修改。",
+      "example": "// area 中已登记编号 7\nstd::vector<UInt64> departed;\narea.Remove(7, [&](UInt64 id) { departed.push_back(id); });"
+    }
+  }
+}

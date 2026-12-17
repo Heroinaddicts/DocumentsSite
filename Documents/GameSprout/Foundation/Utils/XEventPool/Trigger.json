@@ -1,0 +1,58 @@
+{
+  "id": "fd-69fe0bbc41055d443726",
+  "name": "Trigger",
+  "description": "同步通知目标事件的全部处理函数。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::XEventPool::Trigger",
+      "header": "XEventPool.hpp",
+      "source": "Utils/XEventPool.hpp",
+      "signatures": [
+        {
+          "line": 32,
+          "condition": "",
+          "declaration": "void Trigger(const E id, Args... args);",
+          "parameters": [
+            {
+              "name": "id",
+              "type": "const E",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "用于注册或查找监听函数的事件标识。",
+              "constraints": []
+            },
+            {
+              "name": "args",
+              "type": "Args...",
+              "direction": "in",
+              "required": false,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "按注册时的函数签名传递的事件参数包。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "在调用线程逐一调用，顺序不固定。没有对应编号时无操作。处理函数抛出异常会中断本次遍历。",
+      "example": "FoundationUtils::XEventPool<int, int> events;\nevents.Register(1, +[](int) {}, __FILE__, __LINE__);\nevents.Trigger(1, 42);"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "fd-0ddcf9d1c69c14f707af",
+  "name": "ISftpPlatformSession",
+  "description": "提供经验证会话的平台信息扩展。",
+  "order": 36,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::ISftpPlatformSession",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 143,
+          "condition": "",
+          "declaration": "class ISftpPlatformSession {\npublic:\n    virtual ~ISftpPlatformSession() = default;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "此扩展由会话持有，使用 Update 线程和同一个操作位置。断开后原平台信息失效。",
+      "example": "using PlatformInfo = Foundation::ISftpPlatformSession;"
+    }
+  }
+}

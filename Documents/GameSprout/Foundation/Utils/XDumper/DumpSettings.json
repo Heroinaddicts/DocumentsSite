@@ -1,0 +1,53 @@
+{
+  "id": "fd-49f7093a4694c2cb355a",
+  "name": "DumpSettings",
+  "description": "指定首次初始化崩溃诊断时使用的产物根目录、运行标识和代次。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "FoundationUtils::DumpSettings",
+      "header": "XDumper.hpp",
+      "source": "Utils/XDumper.hpp",
+      "signatures": [
+        {
+          "line": 16,
+          "condition": "",
+          "declaration": "struct DumpSettings final {\n    const char* ArtifactRoot = nullptr;\n    const char* RunId = nullptr;\n    const char* Generation = nullptr;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "ArtifactRoot",
+          "type": "const char*",
+          "value": "nullptr",
+          "description": "UTF-8 根路径，默认为相对目录 Dump。Windows 显式指定并成功转换后，SetDumpFilename 只采用文件名部分。"
+        },
+        {
+          "name": "RunId",
+          "type": "const char*",
+          "value": "nullptr",
+          "description": "标识一次运行的 UTF-8 文本，默认为 unmanaged。斜杠等字符会替换成下划线，不能借此创建下级目录。"
+        },
+        {
+          "name": "Generation",
+          "type": "const char*",
+          "value": "nullptr",
+          "description": "区分同一次运行中不同代次的 UTF-8 文本，默认为 unknown。按字符串处理，不要求是整数。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "实际路径过长或目录无法创建",
+          "effect": "配置没有状态字段。Windows 组合目录超长时可回退到默认目录，POSIX 可能跳过上下文写入。应核查实际目录。"
+        }
+      ],
+      "threading": "配置是普通值对象。调用 GetInstance 读取期间不得并发修改字段或其指向的字符。",
+      "lifetime": "三个指针均借用以空字符结尾的字符串。首次初始化返回后可释放这些字符串。复制配置只复制指针。",
+      "usage": "将三个字段按 ArtifactRoot、RunId、Generation 的顺序传给 XDumper::GetInstance。空指针和空串使用各自的默认值。运行标识与代次会转换为目录片段，代次前加 generation-。非空标识的目录片段带哈希后缀，不能用原始字符串拼出实际目录。 Windows 对默认标识也会附加哈希，POSIX 对缺省标识直接使用默认目录片段。",
+      "example": "#include <XDumper.hpp>\nvoid ConfigureDiagnostics() {\n    const FoundationUtils::DumpSettings settings{\"local dumps\", \"run/id\", \"42\"};\n    FoundationUtils::XDumper::GetInstance(settings);\n}"
+    }
+  }
+}

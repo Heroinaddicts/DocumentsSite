@@ -1,0 +1,29 @@
+{
+  "id": "fd-0184650699657c2aecd6",
+  "name": "Unlimited",
+  "description": "用于持续重复触发的次数常量，值为 −1。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "Foundation::Unlimited",
+      "header": "ITimerApi.h",
+      "source": "FoundationApi/ITimerApi.h",
+      "signatures": [
+        {
+          "line": 40,
+          "condition": "",
+          "declaration": "const int Unlimited = -1;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "作为 StartTimer 的 count 传入。每次触发后继续调度，直到显式停止、同键重新登记或服务关闭。接收对象销毁前须主动停止。",
+      "example": "timers->StartTimer(&receiver, 7, 0, Foundation::Unlimited,\n                   1000, 42, __FILE__, __LINE__);"
+    }
+  }
+}

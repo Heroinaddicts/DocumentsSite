@@ -1,0 +1,58 @@
+{
+  "id": "grhi-452520ee3a68a5f5cb2f",
+  "name": "CreateGraphicsPipeline",
+  "description": "用两个着色阶段、输入布局和输出状态创建可重复使用的绘制管线。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::IDevice::CreateGraphicsPipeline",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 592,
+          "condition": "",
+          "declaration": "virtual IGraphicsPipeline* CreateGraphicsPipeline( const GraphicsPipelineDesc& desc) = 0;",
+          "parameters": [
+            {
+              "name": "desc",
+              "type": "const GraphicsPipelineDesc&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "两个有效程序和固定绘制状态，颜色与深度格式须与将使用的 Pass 相同。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "VertexBindingCount / VertexAttributeCount",
+                  "description": "各最多 16 项。每个输入流须有属性引用，属性不能跨越记录步长。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IGraphicsPipeline*",
+              "description": "成功返回独立的图形管线。失败返回 nullptr，立即从本设备的 GetLastError 复制原因。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "阶段、设备、格式、混合或深度配置不合法，布局冲突、越界或底层创建失败",
+          "effect": "返回 nullptr。核对程序和实际目标格式，并检查输入编号、偏移与步长。"
+        }
+      ],
+      "threading": "在设备所属线程调用，与该设备的资源创建和销毁串行。",
+      "lifetime": "描述和数组在调用期间借用。成功后可以删除两个源程序。资源由调用方 delete。凡被命令引用，均须保持有效至提交或成功取消，并先于设备销毁。",
+      "usage": "检查程序都由该设备创建且阶段正确。无颜色输出时用 Unknown 配合 D32_Float、Opaque 和无颜色输出的片元程序。若程序只依赖顶点编号可使用空布局。",
+      "example": "// device 上的 vs 用顶点编号生成位置，fs 输出一份颜色。\nGraphicsPipelineDesc desc{};\ndesc.VertexShader = vs;\ndesc.FragmentShader = fs;\ndesc.ColorFormat = TextureFormat::RGBA8_UNorm;\nstd::unique_ptr<IGraphicsPipeline> pso(device->CreateGraphicsPipeline(desc));\nif (!pso) {\n    std::string reason = device->GetLastError();\n    return;\n}\n// 如果 vs、fs 仅用于创建这条管线，现在可以释放它们。"
+    }
+  }
+}

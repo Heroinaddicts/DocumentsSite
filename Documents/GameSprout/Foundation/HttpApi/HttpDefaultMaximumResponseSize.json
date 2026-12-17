@@ -1,0 +1,29 @@
+{
+  "id": "fd-132362ac9aeae806d12e",
+  "name": "HttpDefaultMaximumResponseSize",
+  "description": "HTTP 响应正文的默认字节上限。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "Foundation::HttpDefaultMaximumResponseSize",
+      "header": "IHttpApi.h",
+      "source": "FoundationApi/IHttpApi.h",
+      "signatures": [
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "inline constexpr std::size_t HttpDefaultMaximumResponseSize = 16 * 1024 * 1024;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "默认 16 MiB，提交时可按请求调整。设置为 0 会被拒绝，超过上限时传输以 ResponseTooLarge 结束。",
+      "example": "constexpr auto limit = Foundation::HttpDefaultMaximumResponseSize;"
+    }
+  }
+}

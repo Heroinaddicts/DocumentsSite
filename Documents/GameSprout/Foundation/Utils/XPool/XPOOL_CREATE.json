@@ -1,0 +1,82 @@
+{
+  "id": "fd-d37cabedb4832a09dded",
+  "name": "XPOOL_CREATE",
+  "description": "按当前构建配置调用对象池的创建接口。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "XPOOL_CREATE",
+      "header": "XPool.hpp",
+      "source": "Utils/XPool.hpp",
+      "signatures": [
+        {
+          "line": 202,
+          "condition": "defined(_DEBUG)",
+          "declaration": "#define XPOOL_CREATE(pool, ...) pool.CreateObject(__FILE__, __LINE__, ##__VA_ARGS__)",
+          "parameters": [
+            {
+              "name": "pool",
+              "type": "macro",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "执行分配或回收操作的对象池。",
+              "constraints": []
+            },
+            {
+              "name": "...",
+              "type": "macro",
+              "direction": "in",
+              "required": false,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "传给对象构造函数的可变参数。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        },
+        {
+          "line": 205,
+          "condition": "!(defined(_DEBUG))",
+          "declaration": "#define XPOOL_CREATE(pool, ...) pool.CreateObject( __VA_ARGS__ )",
+          "parameters": [
+            {
+              "name": "pool",
+              "type": "macro",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "执行分配或回收操作的对象池。",
+              "constraints": []
+            },
+            {
+              "name": "...",
+              "type": "macro",
+              "direction": "in",
+              "required": false,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "传给对象构造函数的可变参数。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入对象池变量，后面可跟构造参数。调试版自动传递当前源码文件和行号。使用后与 XPOOL_RELEASE 配对。",
+      "example": "FoundationUtils::XPool<UInt64> pool;\nUInt64* p = XPOOL_CREATE(pool, 42);\nXPOOL_RELEASE(pool, p);"
+    }
+  }
+}

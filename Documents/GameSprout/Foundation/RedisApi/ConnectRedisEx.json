@@ -1,0 +1,116 @@
+{
+  "id": "fd-f9603f428c17257c9fde",
+  "name": "ConnectRedisEx",
+  "description": "建立 Redis 会话并返回详细错误结果。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IRedisApi::ConnectRedisEx",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 134,
+          "condition": "",
+          "declaration": "virtual void ConnectRedisEx(const std::string& host, const int port, const std::string& password, fConnectRedisResultCallback callback);",
+          "parameters": [
+            {
+              "name": "host",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "Redis 服务主机名或地址。",
+              "constraints": []
+            },
+            {
+              "name": "port",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "Redis 服务监听端口。",
+              "constraints": []
+            },
+            {
+              "name": "password",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "Redis 连接使用的认证信息。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "fConnectRedisResultCallback",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收 Redis 连接结果的回调，失败时会话指针为空。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        },
+        {
+          "line": 151,
+          "condition": "",
+          "declaration": "virtual void ConnectRedisEx(const RedisConnectOptions& options, fConnectRedisResultCallback callback) = 0;",
+          "parameters": [
+            {
+              "name": "options",
+              "type": "const RedisConnectOptions&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "Redis 连接、认证及其他会话配置。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "fConnectRedisResultCallback",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收 Redis 连接结果的回调，失败时会话指针为空。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "支持选项和独立参数两种重载。检查会话指针与 RedisResult::Success()，失败可读取 _Code、_Error。参数或提交错误可当场回调，其他结果由任务系统交付。结果引用只在回调期间有效。",
+      "example": "redis->ConnectRedisEx(redisOptions, [](Foundation::IRedisSession* s, const Foundation::RedisResult& r) {\n    if (!s || !r.Success()) return;\n    s->Close(); // 仅检查连接\n});"
+    }
+  }
+}

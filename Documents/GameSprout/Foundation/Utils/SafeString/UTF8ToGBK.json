@@ -1,0 +1,47 @@
+{
+  "id": "fd-89d8a357d37a5b15e7ae",
+  "name": "UTF8ToGBK",
+  "description": "把 UTF-8 文本转成 GBK 编码。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeString::UTF8ToGBK",
+      "header": "SafeString.hpp",
+      "source": "Utils/SafeString.hpp",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "std::string UTF8ToGBK(const std::string& src);",
+          "parameters": [
+            {
+              "name": "src",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "原始字符串。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::string",
+              "description": "转换后的 GBK 字节序列。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入 UTF-8 字节串，返回转换后的字节串。转换在平台实现中完成，无法表示的字符可能被替换或跳过。输入非空时检查结果是否为空，避免将失败结果当成有效内容。",
+      "example": "auto gbk = FoundationUtils::SafeString::UTF8ToGBK(\"\\xE4\\xB8\\xAD\");"
+    }
+  }
+}

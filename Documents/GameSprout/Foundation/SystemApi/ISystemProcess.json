@@ -1,0 +1,29 @@
+{
+  "id": "fd-d9e2e0fe1ab4863ee845",
+  "name": "ISystemProcess",
+  "description": "持有一次子进程启动所对应的运行句柄。",
+  "order": 26,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::ISystemProcess",
+      "header": "ISystemApi.h",
+      "source": "FoundationApi/ISystemApi.h",
+      "signatures": [
+        {
+          "line": 78,
+          "condition": "",
+          "declaration": "class ISystemProcess {\npublic:\n    virtual ~ISystemProcess();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "由 StartProcess 返回，使用者负责调用 Release。进程退出、停止请求与句柄释放是不同阶段。结束前已排队的通知仍需有效的接收方。",
+      "example": "Foundation::ISystemProcess* child = sys->StartProcess(start, callbacks, &error);\nif (!child) return;\nconst auto pid = child->GetProcessId();"
+    }
+  }
+}

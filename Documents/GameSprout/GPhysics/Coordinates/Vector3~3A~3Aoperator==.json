@@ -1,0 +1,47 @@
+{
+  "id": "gphysics-vector3-equal",
+  "name": "Vector3::operator==",
+  "description": "逐项比较两个 Vector3 的三个单精度分量。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GPhysics::Vector3::operator==",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "bool operator==(const Vector3 &) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const Vector3&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "右侧的 Vector3 值。只读取其字段，不修改任一操作数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "全部字段按 C++ 相等运算比较均相等才返回 true。浮点比较不使用容差，含 NaN 的对应分量不相等。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可并行只读比较。比较期间不得并发改写任一操作数。",
+      "lifetime": "仅在表达式求值期间借用两侧对象，返回独立的布尔值。",
+      "usage": "可用于检测原始设置是否改变。判断两次模拟速度是否接近时，由调用方选择物理容差。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleVector3Equal() {\n    using namespace GPhysics;\n    Vector3 velocity{1, 0, 0};\n    return velocity == Vector3{1, -0.0f, 0};\n}"
+    }
+  }
+}

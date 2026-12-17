@@ -1,0 +1,35 @@
+{
+  "id": "fd-e56a8ce03256198f9c67",
+  "name": "Vector3::ToV2",
+  "description": "投影到 XZ 平面。",
+  "order": 38,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::Vector3::ToV2",
+      "header": "Geometry/Vector3.h",
+      "source": "FoundationApi/Geometry/Vector3.h",
+      "signatures": [
+        {
+          "line": 102,
+          "condition": "",
+          "declaration": "Vector2 ToV2() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector2",
+              "description": "取三维向量的 (x, z) 作为平面坐标。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "返回 (x, z)，忽略高度 y。使用返回值时需引入完整的 Vector2 定义。",
+      "example": "#include \"Geometry/Vector2.h\"\nusing namespace Foundation;\nauto planar = Vector3{2,5,7}.ToV2(); // (2, 7)"
+    }
+  }
+}

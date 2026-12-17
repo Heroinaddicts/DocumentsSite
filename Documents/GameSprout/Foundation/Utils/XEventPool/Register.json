@@ -1,0 +1,80 @@
+{
+  "id": "fd-fc068057aa97644a4fb0",
+  "name": "Register",
+  "description": "将处理函数登记到指定事件。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::XEventPool::Register",
+      "header": "XEventPool.hpp",
+      "source": "Utils/XEventPool.hpp",
+      "signatures": [
+        {
+          "line": 23,
+          "condition": "",
+          "declaration": "void Register(const E id, const fEvent fun, const char* file, const int line);",
+          "parameters": [
+            {
+              "name": "id",
+              "type": "const E",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "用于注册或查找监听函数的事件标识。",
+              "constraints": []
+            },
+            {
+              "name": "fun",
+              "type": "const fEvent",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "事件到达时执行的监听函数。",
+              "constraints": []
+            },
+            {
+              "name": "file",
+              "type": "const char*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "调用处的源文件路径，通常传 __FILE__。",
+              "constraints": []
+            },
+            {
+              "name": "line",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "调用处的源文件行号，通常传 __LINE__。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入事件编号、有效函数指针、源文件与行号。同一编号下重复注册同一指针只保留一项。触发期间不要修改正在遍历的回调集合。",
+      "example": "FoundationUtils::XEventPool<int, int> events;\nevents.Register(1, +[](int) {}, __FILE__, __LINE__);"
+    }
+  }
+}

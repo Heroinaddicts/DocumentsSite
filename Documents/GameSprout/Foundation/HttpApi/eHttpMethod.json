@@ -1,0 +1,66 @@
+{
+  "id": "fd-67211486bc6915bfdcb8",
+  "name": "eHttpMethod",
+  "description": "指定 HTTP 请求方法。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "Foundation::eHttpMethod",
+      "header": "IHttpApi.h",
+      "source": "FoundationApi/IHttpApi.h",
+      "signatures": [
+        {
+          "line": 14,
+          "condition": "",
+          "declaration": "enum class eHttpMethod : int {\n    Get,\n    Post,\n    Put,\n    Patch,\n    Delete,\n    Head\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Get",
+          "type": "Foundation::eHttpMethod",
+          "value": "0",
+          "description": "请求资源内容，提交时要求请求体为空。"
+        },
+        {
+          "name": "Post",
+          "type": "Foundation::eHttpMethod",
+          "value": "1",
+          "description": "向目标提交由服务端处理的数据，可携带请求体。"
+        },
+        {
+          "name": "Put",
+          "type": "Foundation::eHttpMethod",
+          "value": "2",
+          "description": "提交目标资源的完整表示，通常用于创建或整体替换。"
+        },
+        {
+          "name": "Patch",
+          "type": "Foundation::eHttpMethod",
+          "value": "3",
+          "description": "提交局部变更，变更格式由目标服务约定。"
+        },
+        {
+          "name": "Delete",
+          "type": "Foundation::eHttpMethod",
+          "value": "4",
+          "description": "请求移除目标资源，是否实际删除以服务响应为准。"
+        },
+        {
+          "name": "Head",
+          "type": "Foundation::eHttpMethod",
+          "value": "5",
+          "description": "只请求响应头，提交时要求请求体为空。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "提供 Get、Post、Put、Patch、Delete 和 Head。Get 和 Head 带非空正文时，Submit 会拒绝请求。",
+      "example": "constexpr auto method = Foundation::eHttpMethod::Head;"
+    }
+  }
+}

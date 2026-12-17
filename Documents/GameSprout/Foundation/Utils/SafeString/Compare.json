@@ -1,0 +1,58 @@
+{
+  "id": "fd-42c7ba5e10787872bf1f",
+  "name": "Compare",
+  "description": "比较两个字符串的完整内容。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeString::Compare",
+      "header": "SafeString.hpp",
+      "source": "Utils/SafeString.hpp",
+      "signatures": [
+        {
+          "line": 25,
+          "condition": "",
+          "declaration": "__forceinline bool Compare(const std::string& dest, const std::string& src);",
+          "parameters": [
+            {
+              "name": "dest",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "用于比较的第一个字符串。",
+              "constraints": []
+            },
+            {
+              "name": "src",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "与第一个字符串逐字节比较的文本。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "两段文本长度和各字节均相同时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "对两个 std::string 执行相等比较，长度和全部字节都相同才返回 true，区分大小写。",
+      "example": "bool same = FoundationUtils::SafeString::Compare(\"abc\", \"ABC\"); // false"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "fd-4a0ab2885c6511bf20cf",
+  "name": "fConnectRedisResultCallback",
+  "description": "同时接收 Redis 会话和连接状态。",
+  "order": 38,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "Foundation::fConnectRedisResultCallback",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 91,
+          "condition": "",
+          "declaration": "using fConnectRedisResultCallback = std::function<void(IRedisSession* const, const RedisResult&)>;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "IRedisSession* const",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": true,
+              "unit": "",
+              "description": "创建的 Redis 会话，失败时为空指针。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const RedisResult&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "连接结果和诊断信息。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "检查指针与结果码。需要保留 _Error 时在回调内复制。连接选项无效时可能同步回调。",
+      "example": "Foundation::fConnectRedisResultCallback callback = [](Foundation::IRedisSession* s, const Foundation::RedisResult& r) {\n    if (!s || !r.Success()) return;\n    s->Close(); // 仅检查连接\n};"
+    }
+  }
+}

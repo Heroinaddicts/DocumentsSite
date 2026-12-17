@@ -1,0 +1,35 @@
+{
+  "id": "fd-02de65da080dd82b8e9d",
+  "name": "Vector2::Angle",
+  "description": "返回方向角，单位为度。",
+  "order": 26,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::Vector2::Angle",
+      "header": "Geometry/Vector2.h",
+      "source": "FoundationApi/Geometry/Vector2.h",
+      "signatures": [
+        {
+          "line": 67,
+          "condition": "",
+          "declaration": "__forceinline float Angle() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "float",
+              "description": "相对正 X 轴的方向角，单位为度。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "以正 X 轴为零度，按 atan2(y, x) 计算并将负值加上 360°。使用前排除零向量。",
+      "example": "using namespace Foundation;\nfloat angle = Vector2{0,-1}.Angle(); // 270"
+    }
+  }
+}

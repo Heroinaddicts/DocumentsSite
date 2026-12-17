@@ -1,0 +1,29 @@
+{
+  "id": "fd-8247b0bef4c1dfaad024",
+  "name": "Epsilon",
+  "description": "几何运算使用的浮点容差。",
+  "order": 56,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "Epsilon",
+      "header": "Geometry/Geometry.h",
+      "source": "FoundationApi/Geometry/Geometry.h",
+      "signatures": [
+        {
+          "line": 8,
+          "condition": "",
+          "declaration": "#define Epsilon 1e-6f",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "全局宏，值为 1e-6f。比较标量时可用作绝对误差上限。",
+      "example": "using namespace Foundation;\nbool close = std::abs(1.0f - 0.9999999f) <= Epsilon;"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "fd-0fd60656eaef39c2ff85",
+  "name": "fIntResult",
+  "description": "声明同时接收布尔状态与有符号 64 位整数的回调类型。",
+  "order": 33,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "Foundation::fIntResult",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 84,
+          "condition": "",
+          "declaration": "using fIntResult = std::function<void(bool, int64_t)>;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "整数结果是否有效。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "int64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "操作成功时取得的有符号整数值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "仅在状态为 true 时解释数值。当前 IRedisSession 的整数命令使用 fRedisResult，可从成功回复的 _Value._Integer 取值。",
+      "example": "Foundation::fIntResult callback = [](bool ok, int64_t n) { if (ok) (void)n; };"
+    }
+  }
+}

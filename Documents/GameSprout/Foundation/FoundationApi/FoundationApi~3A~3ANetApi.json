@@ -1,0 +1,35 @@
+{
+  "id": "fd-182fb263610a7078ab4f",
+  "name": "FoundationApi::NetApi",
+  "description": "借用当前实例的 TCP 网络服务。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::FoundationApi::NetApi",
+      "header": "FoundationApi.h",
+      "source": "FoundationApi/FoundationApi.h",
+      "signatures": [
+        {
+          "line": 44,
+          "condition": "",
+          "declaration": "virtual INetApi* NetApi() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "INetApi*",
+              "description": "借用的 INetApi 服务指针，由 Foundation 实例管理。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "借用服务对象，不单独释放，所属 Foundation 释放前停止使用。",
+      "usage": "宿主成功启动后取得 INetApi，创建连接时提供存活的会话对象。连接是否建立应由会话回调确认，调用方不得删除服务指针。",
+      "example": "// peer 为宿主持有的 ITcpSession 派生对象。\nauto* net = api->NetApi();\nbool accepted = net && net->LaunchTcpSession(&peer, host, port, 8192);"
+    }
+  }
+}

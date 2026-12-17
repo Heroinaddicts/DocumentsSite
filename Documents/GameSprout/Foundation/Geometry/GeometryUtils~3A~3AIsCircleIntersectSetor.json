@@ -1,0 +1,114 @@
+{
+  "id": "fd-c8062daf70310c052cb1",
+  "name": "GeometryUtils::IsCircleIntersectSetor",
+  "description": "判断圆和扇形是否相交。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::GeometryUtils::IsCircleIntersectSetor",
+      "header": "Geometry/GeometryUtils.h",
+      "source": "FoundationApi/Geometry/GeometryUtils.h",
+      "signatures": [
+        {
+          "line": 161,
+          "condition": "",
+          "declaration": "__forceinline static bool IsCircleIntersectSetor(const Vector2& circleCenter, float circleRadius, const Vector2& sectorCenter, float sectorRadius, float startAngle, float endAngle);",
+          "parameters": [
+            {
+              "name": "circleCenter",
+              "type": "const Vector2&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "被检测圆的圆心位置。",
+              "constraints": []
+            },
+            {
+              "name": "circleRadius",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "被检测圆的半径。",
+              "constraints": [
+                {
+                  "operator": "gte",
+                  "value": "0",
+                  "description": "半径应为非负数。"
+                }
+              ]
+            },
+            {
+              "name": "sectorCenter",
+              "type": "const Vector2&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "扇形圆心位置。",
+              "constraints": []
+            },
+            {
+              "name": "sectorRadius",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "扇形的半径。",
+              "constraints": [
+                {
+                  "operator": "gte",
+                  "value": "0",
+                  "description": "半径应为非负数。"
+                }
+              ]
+            },
+            {
+              "name": "startAngle",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "deg",
+              "description": "扇形起始边界角度。",
+              "constraints": []
+            },
+            {
+              "name": "endAngle",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "deg",
+              "description": "扇形结束边界角度。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "圆盘与扇形相交时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "先传圆心、半径，再传扇形中心、半径、起止角度。两角都用度。方法名沿用 Setor 拼写。",
+      "example": "using namespace Foundation;\nauto result = GeometryUtils::IsCircleIntersectSetor({1,1}, 1, {0,0}, 3, 0, 90);"
+    }
+  }
+}

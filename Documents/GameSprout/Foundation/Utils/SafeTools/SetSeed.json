@@ -1,0 +1,60 @@
+{
+  "id": "fd-33a710971588cb8ad22c",
+  "name": "SetSeed",
+  "description": "设置 Rand 随后使用的种子。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeTools::SetSeed",
+      "header": "SafeTools.hpp",
+      "source": "Utils/SafeTools.hpp",
+      "signatures": [
+        {
+          "line": 24,
+          "condition": "",
+          "declaration": "inline void SetSeed(const UInt64 seed);",
+          "parameters": [
+            {
+              "name": "seed",
+              "type": "const UInt64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "初始化伪随机状态的整数种子。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        },
+        {
+          "line": 28,
+          "condition": "",
+          "declaration": "inline void SetSeed();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入 UInt64 可直接设置状态。无参版本取当前毫秒时间。若状态为 0，下一次非零范围的 Rand 会从微秒时间重新取种子。调用期间避免其他线程同时修改状态。",
+      "example": "FoundationUtils::SafeTools::SetSeed(42);\nauto index = FoundationUtils::SafeTools::Rand(8);"
+    }
+  }
+}

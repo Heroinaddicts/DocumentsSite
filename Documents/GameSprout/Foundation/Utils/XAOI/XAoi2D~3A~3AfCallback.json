@@ -1,0 +1,47 @@
+{
+  "id": "fd-3af3169cf8fed4200deb",
+  "name": "XAoi2D::fCallback",
+  "description": "接收一批出现或消失的邻居编号。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "FoundationUtils::XAoi2D::fCallback",
+      "header": "XAOI.hpp",
+      "source": "Utils/XAOI.hpp",
+      "signatures": [
+        {
+          "line": 155,
+          "condition": "",
+          "declaration": "using fCallback = std::function<void(const std::vector<UInt64>&)>;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const std::vector<UInt64>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次批量出现或消失的实体编号列表。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "移动跨格时使用，列表可以为空。实现会复用同一临时数组，异步使用前须在回调内复制。",
+      "example": "std::vector<UInt64> snapshot;\nFoundationUtils::XAoi2D::fCallback save = [&](const auto& ids) { snapshot = ids; };"
+    }
+  }
+}

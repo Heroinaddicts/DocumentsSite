@@ -1,0 +1,54 @@
+{
+  "id": "grhi-944461b64cdbe0257fc0",
+  "name": "BufferUsage",
+  "description": "声明缓冲能绑定到哪些图形输入位置。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GRHI::BufferUsage",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 97,
+          "condition": "",
+          "declaration": "enum class BufferUsage : uint8_t { None = 0, Vertex = 1 << 0, Index = 1 << 1, VertexStorage = 1 << 2 };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "None",
+          "type": "GRHI::BufferUsage",
+          "value": "0",
+          "description": "没有用途，创建时会被拒绝。"
+        },
+        {
+          "name": "Vertex",
+          "type": "GRHI::BufferUsage",
+          "value": "1 << 0",
+          "description": "可按管线布局绑定为逐顶点或逐实例输入。"
+        },
+        {
+          "name": "Index",
+          "type": "GRHI::BufferUsage",
+          "value": "1 << 1",
+          "description": "可按 UInt16 或 UInt32 解释为不可变的索引序列。"
+        },
+        {
+          "name": "VertexStorage",
+          "type": "GRHI::BufferUsage",
+          "value": "1 << 2",
+          "description": "允许顶点程序按存储缓冲槽位只读访问。"
+        }
+      ],
+      "errors": [],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "值本身不拥有设备资源。使用时按值复制，修改本地副本不会改变已创建的对象。",
+      "usage": "同一缓冲可组合用途。含 Index 的缓冲在创建后保持内容不变，动态更新时应把可变数据放到独立缓冲。",
+      "example": "// buffer 是已创建的缓冲。\nauto usage = buffer->GetUsage();\nbool mutableUsage = (usage & BufferUsage::Index) == BufferUsage::None;"
+    }
+  }
+}

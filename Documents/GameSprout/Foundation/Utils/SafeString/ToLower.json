@@ -1,0 +1,47 @@
+{
+  "id": "fd-e372ba9ffe818923af6f",
+  "name": "ToLower",
+  "description": "生成按字节转为小写的文本副本。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeString::ToLower",
+      "header": "SafeString.hpp",
+      "source": "Utils/SafeString.hpp",
+      "signatures": [
+        {
+          "line": 170,
+          "condition": "",
+          "declaration": "__forceinline std::string ToLower(const std::string& original);",
+          "parameters": [
+            {
+              "name": "original",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待转换为小写的原始字符串。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::string",
+              "description": "按字节转为小写的字符串副本。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "逐个字节调用 std::tolower，结果受当前 C 语言环境影响。适用于 ASCII 标识符，完整的 Unicode 大小写转换需要另外处理。",
+      "example": "auto name = FoundationUtils::SafeString::ToLower(\"ReadOnly\"); // readonly"
+    }
+  }
+}

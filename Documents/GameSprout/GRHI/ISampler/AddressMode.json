@@ -1,0 +1,48 @@
+{
+  "id": "grhi-39505ad2b811ac35d522",
+  "name": "AddressMode",
+  "description": "控制纹理坐标越过有效范围时每个轴的寻址规则。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GRHI::AddressMode",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 124,
+          "condition": "",
+          "declaration": "enum class AddressMode : uint8_t {\n    ClampToEdge,  // 超出部分使用边缘颜色，适合显示单张图片。\n    Repeat,       // 重复平铺纹理，例如 1.2 对应下一个周期的 0.2。\n    MirroredRepeat // 每个周期交替镜像，减轻平铺接缝。\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "ClampToEdge",
+          "type": "GRHI::AddressMode",
+          "value": "0",
+          "description": "沿该轴取最近边缘的颜色。"
+        },
+        {
+          "name": "Repeat",
+          "type": "GRHI::AddressMode",
+          "value": "1",
+          "description": "按单位周期重复，例如 1.2 对应约 0.2。"
+        },
+        {
+          "name": "MirroredRepeat",
+          "type": "GRHI::AddressMode",
+          "value": "2",
+          "description": "相邻周期交替翻转，形成镜像重复。"
+        }
+      ],
+      "errors": [],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "值本身不拥有设备资源。使用时按值复制，修改本地副本不会改变已创建的对象。",
+      "usage": "U、V、W 可独立设置。平铺时可对 U 使用 Repeat，同时对 V 使用 ClampToEdge 避免上下边界相互采样。",
+      "example": "// 纹理水平方向镜像平铺，垂直方向简单重复。\nSamplerDesc desc{};\ndesc.AddressU = AddressMode::MirroredRepeat;\ndesc.AddressV = AddressMode::Repeat;\nstd::unique_ptr<ISampler> tile(device->CreateSampler(desc));\nif (!tile) return;"
+    }
+  }
+}

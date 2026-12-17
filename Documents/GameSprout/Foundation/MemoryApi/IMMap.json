@@ -1,0 +1,29 @@
+{
+  "id": "fd-62fa631d7852708fec44",
+  "name": "IMMap",
+  "description": "表示由 IMemoryApi 创建的整文件映射。",
+  "order": 67,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::IMMap",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 17,
+          "condition": "",
+          "declaration": "class IMMap {\npublic:\n    virtual ~IMMap();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "映射由调用方负责关闭。文件路径、地址和长度对应打开时的文件，关闭前结束所有借用，关闭后不再使用地址。",
+      "example": "if (auto* view = memory->CreateMMap(file)) {\n    const auto length = view->Length();\n    memory->CloseMMap(view);\n}"
+    }
+  }
+}

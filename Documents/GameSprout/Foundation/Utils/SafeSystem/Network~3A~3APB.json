@@ -1,0 +1,29 @@
+{
+  "id": "fd-e7c84e4917cc2f7cff46",
+  "name": "Network::PB",
+  "description": "按二进制进位表示拍字节容量。",
+  "order": 30,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "FoundationUtils::SafeSystem::Network::PB",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 41,
+          "condition": "",
+          "declaration": "inline constexpr UInt64 PB = 1024 * TB;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "等于 1024 TB，即 2 的 50 次方字节。大规模容量统计使用 UInt64 保存，乘法前核对范围。",
+      "example": "constexpr UInt64 upperBound = 2 * FoundationUtils::SafeSystem::Network::PB;"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "fd-c797937f0e446c8f08ff",
+  "name": "eSftpTransferStage",
+  "description": "标识临时传输的当前阶段。",
+  "order": 38,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "Foundation::eSftpTransferStage",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 156,
+          "condition": "",
+          "declaration": "enum class eSftpTransferStage : std::uint8_t {\n    CacheCheck, // Linux destination, cache inventory and batch digests.\n    Upload,     // Staging, including cache loans and local hash checks (even 0/0).\n    Verify,     // Pre-launch LSTAT and content verification.\n    Launch,     // First pending or accepted exec, before process readiness.\n    Cleanup     // Explicit cleanup or publish rollback, including cache returns.\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "CacheCheck",
+          "type": "Foundation::eSftpTransferStage",
+          "value": "0",
+          "description": "核对 Linux 目标和缓存清单，批量计算文件摘要。"
+        },
+        {
+          "name": "Upload",
+          "type": "Foundation::eSftpTransferStage",
+          "value": "1",
+          "description": "在暂存目录准备文件，含借用缓存和本地摘要校验。全部命中缓存时也会进入此阶段。"
+        },
+        {
+          "name": "Verify",
+          "type": "Foundation::eSftpTransferStage",
+          "value": "2",
+          "description": "启动前检查远端文件属性并核验内容。"
+        },
+        {
+          "name": "Launch",
+          "type": "Foundation::eSftpTransferStage",
+          "value": "3",
+          "description": "首次执行请求已发出或正在等待确认，此时进程可能尚未就绪。"
+        },
+        {
+          "name": "Cleanup",
+          "type": "Foundation::eSftpTransferStage",
+          "value": "4",
+          "description": "执行显式清理或发布回滚，必要时归还缓存文件。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "包含缓存检查、上传、校验、启动和清理。阶段切换只用于报告进展，不能作为完成或成功标记。",
+      "example": "constexpr auto stage = Foundation::eSftpTransferStage::Verify;"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "grhi-e67b48679be46493de67",
+  "name": "VertexBindingDesc",
+  "description": "描述一条顶点或实例输入流的绑定号和记录跨度。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GRHI::VertexBindingDesc",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 221,
+          "condition": "",
+          "declaration": "struct VertexBindingDesc {\n    uint32_t Binding = 0;\n    uint32_t Stride = 0;\n    VertexInputRate Rate = VertexInputRate::Vertex;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Binding",
+          "type": "uint32_t",
+          "value": "0",
+          "description": "输入流编号，范围 0 到 15，在管线内不重复。"
+        },
+        {
+          "name": "Stride",
+          "type": "uint32_t",
+          "value": "0",
+          "description": "相邻记录起点的字节差，必须是 4 的正倍数且不超过 2048。"
+        },
+        {
+          "name": "Rate",
+          "type": "VertexInputRate",
+          "value": "VertexInputRate::Vertex",
+          "description": "记录推进方式，默认按顶点推进。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "绑定号重复、步长不合法或没有属性引用该流",
+          "effect": "CreateGraphicsPipeline 返回 nullptr。"
+        }
+      ],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "描述数组在创建管线时借用。实际缓冲在录制绘制时另行绑定。",
+      "usage": "把每个 Binding 与至少一个属性关联。录制时 SetVertexBuffer 使用同一编号，绑定字节偏移另行指定。",
+      "example": "// 顶点程序读取两块独立缓冲中的位置和纹理坐标。\nVertexBindingDesc streams[]{\n    {0, 12, VertexInputRate::Vertex},\n    {1, 8, VertexInputRate::Vertex}\n};\nVertexAttributeDesc attrs[]{\n    {0, 0, VertexFormat::Float3, 0},\n    {1, 1, VertexFormat::Float2, 0}\n};\nGraphicsPipelineDesc desc{vs, fs, TextureFormat::RGBA8_UNorm};\ndesc.VertexBindings = streams;\ndesc.VertexBindingCount = 2;\ndesc.VertexAttributes = attrs;\ndesc.VertexAttributeCount = 2;\nstd::unique_ptr<IGraphicsPipeline> pso(device->CreateGraphicsPipeline(desc));\nif (!pso) return;"
+    }
+  }
+}

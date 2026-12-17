@@ -1,0 +1,35 @@
+{
+  "id": "fd-6adeb12a1a02f4369588",
+  "name": "IWebSocketSession::RemoteIp",
+  "description": "读取借用的对端地址字符串。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IWebSocketSession::RemoteIp",
+      "header": "IWebSocketsApi.h",
+      "source": "FoundationApi/IWebSocketsApi.h",
+      "signatures": [
+        {
+          "line": 118,
+          "condition": "",
+          "declaration": "__forceinline const char* RemoteIp() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const char*",
+              "description": "会话对端地址文本。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "未绑定返回 nullptr。已绑定时返回管道内部字符串，可能为空。解绑前复制需要保留的文本。",
+      "example": "using RemoteIpFn = decltype(&Foundation::IWebSocketSession::RemoteIp);"
+    }
+  }
+}

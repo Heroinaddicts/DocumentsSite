@@ -1,0 +1,94 @@
+{
+  "id": "grhi-935279f3ea62b22f4f4b",
+  "name": "operator&",
+  "description": "求同类纹理或缓冲用途的交集，检查某项用途是否存在。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GRHI::operator&",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 67,
+          "condition": "",
+          "declaration": "constexpr TextureUsage operator&(TextureUsage left, TextureUsage right);",
+          "parameters": [
+            {
+              "name": "left",
+              "type": "TextureUsage",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要检查的用途集合。",
+              "constraints": []
+            },
+            {
+              "name": "right",
+              "type": "TextureUsage",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "筛选用途的同类型掩码。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "TextureUsage",
+              "description": "两侧同时具备的用途位，没有公共位时为对应的 None。"
+            }
+          ]
+        },
+        {
+          "line": 99,
+          "condition": "",
+          "declaration": "constexpr BufferUsage operator&(BufferUsage a, BufferUsage b);",
+          "parameters": [
+            {
+              "name": "a",
+              "type": "BufferUsage",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要检查的用途集合。",
+              "constraints": []
+            },
+            {
+              "name": "b",
+              "type": "BufferUsage",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "筛选用途的同类型掩码。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "BufferUsage",
+              "description": "两侧同时具备的用途位，没有公共位时为对应的 None。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可在常量表达式或任意线程求值，无共享状态。",
+      "lifetime": "值本身不拥有设备资源。使用时按值复制，修改本地副本不会改变已创建的对象。",
+      "usage": "将结果和对应的 None 比较可判断是否命中任意一位。要求全部标志时将结果与完整请求掩码比较。",
+      "example": "TextureDesc image{};\nbool canSample = (image.Usage & TextureUsage::Sampled) != TextureUsage::None;\nBufferDesc stream{128};\nbool canIndex = (stream.Usage & BufferUsage::Index) != BufferUsage::None;"
+    }
+  }
+}

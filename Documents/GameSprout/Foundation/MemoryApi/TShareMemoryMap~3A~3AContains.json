@@ -1,0 +1,47 @@
+{
+  "id": "fd-b5b1b0430c9f095bc010",
+  "name": "TShareMemoryMap::Contains",
+  "description": "判断键是否存在。",
+  "order": 59,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::TShareMemoryMap::Contains",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 276,
+          "condition": "",
+          "declaration": "bool Contains(const K& key) const;",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "const K&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要定位的键。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "表中存在对应键时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "检查键的完整字节表示。未绑定或没有匹配项时返回 false。需要同时取值可用 TryGetValue。",
+      "example": "const bool found = table.Contains(id);"
+    }
+  }
+}

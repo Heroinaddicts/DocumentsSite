@@ -1,0 +1,47 @@
+{
+  "id": "fd-a6e2a553af6c7bac1010",
+  "name": "SpscQueue::Push",
+  "description": "按值写入环形队列，写入位置仍有数据时扩容。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::SafeQueue::SpscQueue::Push",
+      "header": "SafeQueue.hpp",
+      "source": "Utils/SafeQueue.hpp",
+      "signatures": [
+        {
+          "line": 51,
+          "condition": "",
+          "declaration": "void Push(const T& o) override;",
+          "parameters": [
+            {
+              "name": "o",
+              "type": "const T&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要放入队列的元素。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "供生产方调用。先写入元素再发布可读状态。队满时按 Capacity 增长，并按原读取顺序复制未消费元素。无状态返回，扩容可能分配内存并与读取互斥。",
+      "example": "// queue 为可扩容的 SpscQueue<int>。\nqueue.Push(42);"
+    }
+  }
+}

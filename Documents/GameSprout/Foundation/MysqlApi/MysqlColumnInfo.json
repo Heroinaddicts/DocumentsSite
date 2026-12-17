@@ -1,0 +1,90 @@
+{
+  "id": "fd-b42ebf1e91c6cd51ad70",
+  "name": "MysqlColumnInfo",
+  "description": "描述结果集的一列，包括列名、原始来源、类型和长度。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::MysqlColumnInfo",
+      "header": "IMysqlApi.h",
+      "source": "FoundationApi/IMysqlApi.h",
+      "signatures": [
+        {
+          "line": 33,
+          "condition": "",
+          "declaration": "struct MysqlColumnInfo {\n    std::string _Name;\n    std::string _OrgName;\n    std::string _Table;\n    std::string _OrgTable;\n    std::string _Db;\n    UInt32 _Type = 0;\n    UInt64 _Length = 0;\n    UInt32 _Flags = 0;\n    UInt32 _Decimals = 0;\n    bool _IsNumber = false;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Name",
+          "type": "std::string",
+          "value": "",
+          "description": "结果集中显示的列名，可能是查询指定的别名。"
+        },
+        {
+          "name": "_OrgName",
+          "type": "std::string",
+          "value": "",
+          "description": "原表中的列名，计算表达式等无原列时可能为空。"
+        },
+        {
+          "name": "_Table",
+          "type": "std::string",
+          "value": "",
+          "description": "结果中的来源表名，可能含查询指定的表别名。"
+        },
+        {
+          "name": "_OrgTable",
+          "type": "std::string",
+          "value": "",
+          "description": "来源表的原始名称，无对应表时可能为空。"
+        },
+        {
+          "name": "_Db",
+          "type": "std::string",
+          "value": "",
+          "description": "该列所属数据库的名称，派生列可能为空。"
+        },
+        {
+          "name": "_Type",
+          "type": "UInt32",
+          "value": "0",
+          "description": "客户端库返回的字段类型编号，用于确定如何解释单元格内容。"
+        },
+        {
+          "name": "_Length",
+          "type": "UInt64",
+          "value": "0",
+          "description": "列定义给出的长度信息，读取单元格的实际字节数应使用单元格自身长度。"
+        },
+        {
+          "name": "_Flags",
+          "type": "UInt32",
+          "value": "0",
+          "description": "客户端库返回的字段属性位集，例如主键或非空标记。"
+        },
+        {
+          "name": "_Decimals",
+          "type": "UInt32",
+          "value": "0",
+          "description": "列元数据中的小数位信息，具体含义取决于字段类型。"
+        },
+        {
+          "name": "_IsNumber",
+          "type": "bool",
+          "value": "false",
+          "description": "由客户端库依据字段属性判断该列是否属于数值类型。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "在 _Columns 中按行内列索引取得。_Name 可能为别名，_OrgName 为原始名。_Length 来自列元数据，单元格实际字节数请用 Size()。",
+      "example": "if (!resultSet._Columns.empty()) {\n    const auto name = resultSet._Columns.front()._Name;\n}"
+    }
+  }
+}

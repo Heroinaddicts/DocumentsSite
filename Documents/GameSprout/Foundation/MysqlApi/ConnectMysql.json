@@ -1,0 +1,138 @@
+{
+  "id": "fd-b280920e62bfeea02e5d",
+  "name": "ConnectMysql",
+  "description": "按连接参数异步申请 MySQL 会话，通过回调接收结果。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IMysqlApi::ConnectMysql",
+      "header": "IMysqlApi.h",
+      "source": "FoundationApi/IMysqlApi.h",
+      "signatures": [
+        {
+          "line": 101,
+          "condition": "",
+          "declaration": "virtual void ConnectMysql(const std::string& host, const int port, const std::string& db, const std::string& username, const std::string& password, fConnectMysqlCallback callback);",
+          "parameters": [
+            {
+              "name": "host",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "MySQL 服务器的主机名或地址。",
+              "constraints": []
+            },
+            {
+              "name": "port",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "MySQL 服务端口。",
+              "constraints": []
+            },
+            {
+              "name": "db",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "连接后使用的数据库名称。",
+              "constraints": []
+            },
+            {
+              "name": "username",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "数据库账户名。",
+              "constraints": []
+            },
+            {
+              "name": "password",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "数据库账户的认证信息。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "fConnectMysqlCallback",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "连接结果回调，接收会话或连接失败信息。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        },
+        {
+          "line": 135,
+          "condition": "",
+          "declaration": "virtual void ConnectMysql(const MysqlConnectOptions& options, fConnectMysqlCallback callback) = 0;",
+          "parameters": [
+            {
+              "name": "options",
+              "type": "const MysqlConnectOptions&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "MySQL 连接参数及连接行为配置。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "fConnectMysqlCallback",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "连接结果回调，接收会话或连接失败信息。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "可传 MysqlConnectOptions 或主机、端口、库名、用户名和密码。独立参数重载会开启多语句，选项重载默认关闭。端口超出 1 至 65535、超时设为零、服务未启动或任务未受理时，回调可能在返回前收到空指针。正常完成由 Update 分派，结束时调用 Close。",
+      "example": "// options、onConnected 由宿主提供。\nmysql->ConnectMysql(options, onConnected);"
+    }
+  }
+}

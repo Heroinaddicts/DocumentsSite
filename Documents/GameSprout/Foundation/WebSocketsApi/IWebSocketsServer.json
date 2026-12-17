@@ -1,0 +1,29 @@
+{
+  "id": "fd-d71456ed0f046459dd05",
+  "name": "IWebSocketsServer",
+  "description": "为接入的 WebSocket 连接提供会话。",
+  "order": 38,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::IWebSocketsServer",
+      "header": "IWebSocketsApi.h",
+      "source": "FoundationApi/IWebSocketsApi.h",
+      "signatures": [
+        {
+          "line": 178,
+          "condition": "",
+          "declaration": "class IWebSocketsServer {\npublic:\n    virtual ~IWebSocketsServer();\n    IWebSocketsServer();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "Accepter() 初始返回 nullptr。具体服务需实现会话分配、错误和释放回调。销毁前先完成监听释放，并确认关联会话的生命周期。",
+      "example": "// 位于派生服务中\nbool attached() const { return Accepter() != nullptr; }"
+    }
+  }
+}

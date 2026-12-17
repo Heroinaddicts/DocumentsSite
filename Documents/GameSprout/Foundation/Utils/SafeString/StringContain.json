@@ -1,0 +1,58 @@
+{
+  "id": "fd-fa0eaaea29870b5c72b5",
+  "name": "StringContain",
+  "description": "检查原文中是否包含指定子串。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeString::StringContain",
+      "header": "SafeString.hpp",
+      "source": "Utils/SafeString.hpp",
+      "signatures": [
+        {
+          "line": 29,
+          "condition": "",
+          "declaration": "__forceinline bool StringContain(const std::string& src, const std::string& str);",
+          "parameters": [
+            {
+              "name": "src",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "原始字符串。",
+              "constraints": []
+            },
+            {
+              "name": "str",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要查找的子串。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "原文包含指定子串时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "第一个参数为原文，第二个为目标子串。按字节区分大小写，找到时返回 true。空子串始终匹配。",
+      "example": "bool found = FoundationUtils::SafeString::StringContain(\"a/b/c\", \"/b/\");"
+    }
+  }
+}

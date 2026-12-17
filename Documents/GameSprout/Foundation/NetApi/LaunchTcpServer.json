@@ -1,0 +1,86 @@
+{
+  "id": "fd-9b0f1bdb4a8e0dc52a1c",
+  "name": "LaunchTcpServer",
+  "description": "为未绑定的 TCP 服务申请监听。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::INetApi::LaunchTcpServer",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 385,
+          "condition": "",
+          "declaration": "virtual bool LaunchTcpServer(ITcpServer* server, const std::string& listenIp, const UInt16 listenPort, const int size) = 0;",
+          "parameters": [
+            {
+              "name": "server",
+              "type": "ITcpServer*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "接收连接和错误通知的服务对象。",
+              "constraints": []
+            },
+            {
+              "name": "listenIp",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "用于监听连接的本地地址。",
+              "constraints": []
+            },
+            {
+              "name": "listenPort",
+              "type": "const UInt16",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "用于接受新连接的监听端口。",
+              "constraints": []
+            },
+            {
+              "name": "size",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "每条 TCP 连接的接收缓冲区容量。",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "须为正值。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示监听已绑定，失败返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "由调用方持有服务或会话对象，绑定期间保持有效。",
+      "usage": "在 Update 线程提交服务对象、监听参数及每条连接的接收缓冲字节数。绑定同步执行，失败返回 false，可能同时触发 OnError(nullptr)。成功后保持服务对象有效。",
+      "example": "using LaunchTcpServerFn = decltype(&Foundation::INetApi::LaunchTcpServer);"
+    }
+  }
+}

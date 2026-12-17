@@ -1,0 +1,35 @@
+{
+  "id": "fd-f865343e1fa45ac47da3",
+  "name": "IWebSocketSession::WebSocketPipe",
+  "description": "取得会话当前借用的管道。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IWebSocketSession::WebSocketPipe",
+      "header": "IWebSocketsApi.h",
+      "source": "FoundationApi/IWebSocketsApi.h",
+      "signatures": [
+        {
+          "line": 62,
+          "condition": "",
+          "declaration": "IWebSocketPipe* WebSocketPipe() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "IWebSocketPipe*",
+              "description": "当前绑定的 WebSocket 管道指针。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "未连接或已解绑时返回 nullptr。不会移交所有权，不能跨断开事件缓存返回值。",
+      "example": "// session 为有效的会话引用\nconst bool bound = session.WebSocketPipe() != nullptr;"
+    }
+  }
+}

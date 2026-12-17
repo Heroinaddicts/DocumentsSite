@@ -1,0 +1,6 @@
+{
+  "id": "grhi-9593c0e83e5908b9d4bd",
+  "name": "GRHIApi",
+  "description": "加载图形入口、枚举适配器并创建设备。",
+  "order": 1
+}

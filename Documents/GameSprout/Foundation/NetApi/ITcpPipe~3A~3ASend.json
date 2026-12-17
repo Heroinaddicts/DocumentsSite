@@ -1,0 +1,75 @@
+{
+  "id": "fd-d68f831de349d0f4fa40",
+  "name": "ITcpPipe::Send",
+  "description": "把一段字节交给传输管道。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITcpPipe::Send",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 52,
+          "condition": "",
+          "declaration": "virtual void Send(const void* data, const int size, bool immediately) = 0;",
+          "parameters": [
+            {
+              "name": "data",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待发送的数据首地址。",
+              "constraints": [
+                {
+                  "operator": "lengthFrom",
+                  "value": "size",
+                  "description": "缓冲区有效长度由 size 指定。"
+                }
+              ]
+            },
+            {
+              "name": "size",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "本次操作涉及的有效字节数。",
+              "constraints": []
+            },
+            {
+              "name": "immediately",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "是否请求立即调度发送，不保证数据已抵达对端。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "data 指向 size 字节。普通 TCP 在所属线程复制数据，immediately 为 false 时暂存，下一次立即发送时一并提交。通道实现可能忽略此参数。没有送达回执。",
+      "example": "using SendFn = decltype(&Foundation::ITcpPipe::Send);"
+    }
+  }
+}

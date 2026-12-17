@@ -1,0 +1,47 @@
+{
+  "id": "fd-0e0153a86fbcf40f5000",
+  "name": "fTaskOwnedContextRelease",
+  "description": "定义任务所持有数据的释放操作。",
+  "order": 28,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "Foundation::fTaskOwnedContextRelease",
+      "header": "ITaskApi.h",
+      "source": "FoundationApi/ITaskApi.h",
+      "signatures": [
+        {
+          "line": 53,
+          "condition": "",
+          "declaration": "using fTaskOwnedContextRelease = std::function<void(void*)>;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "任务曾接管、现在需要释放的对象指针。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "把此函数连同非空地址传给 SetOwnedContext。运行时回收任务时调用一次，完成回调受抑制也会回收。释放可能发生在工作线程，避免依赖 UI 或抛异常。",
+      "example": "Foundation::fTaskOwnedContextRelease release = [](void* value) {\n    delete static_cast<std::string*>(value);\n};"
+    }
+  }
+}

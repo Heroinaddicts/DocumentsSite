@@ -1,0 +1,42 @@
+{
+  "id": "fd-089184a709538b5becda",
+  "name": "ISftpSession::eSftpSessionEvent",
+  "description": "表示文件传输会话建立或断开。",
+  "order": 28,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "Foundation::ISftpSession::eSftpSessionEvent",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 48,
+          "condition": "",
+          "declaration": "enum class eSftpSessionEvent : std::uint8_t {\n    Connected,\n    Disconnected\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Connected",
+          "type": "Foundation::ISftpSession::eSftpSessionEvent",
+          "value": "0",
+          "description": "SFTP 子系统已就绪，可在 Update 线程提交操作。"
+        },
+        {
+          "name": "Disconnected",
+          "type": "Foundation::ISftpSession::eSftpSessionEvent",
+          "value": "1",
+          "description": "会话已断开，提供方持有的会话指针在通知结束后不再可用。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "Disconnected 后必须停止使用借用的会话及其扩展接口，之前取得的指针不能跨连接复用。",
+      "example": "constexpr auto closed = Foundation::ISftpSession::eSftpSessionEvent::Disconnected;"
+    }
+  }
+}

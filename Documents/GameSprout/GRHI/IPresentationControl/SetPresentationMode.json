@@ -1,0 +1,66 @@
+{
+  "id": "grhi-8e2ba817565ee97c2c64",
+  "name": "SetPresentationMode",
+  "description": "在窗口没有未提交帧时调整交换链的呈现方式。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::IPresentationControl::SetPresentationMode",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 498,
+          "condition": "",
+          "declaration": "virtual bool SetPresentationMode(PresentationMode mode) = 0;",
+          "parameters": [
+            {
+              "name": "mode",
+              "type": "PresentationMode",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "希望应用的呈现方式。仅 VSync、Mailbox、Immediate 可用。",
+              "constraints": [
+                {
+                  "operator": "ne",
+                  "value": "PresentationMode::Unavailable",
+                  "description": "此值仅用于查询窗口状态。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示已应用目标模式或已处于该模式。false 时立即复制设备错误。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "该窗口仍有未提交帧，即使请求与当前模式相同",
+          "effect": "返回 false。先在原命令线程提交，再切换。"
+        },
+        {
+          "when": "线程、设备或窗口不可用，或模式无效、不受支持",
+          "effect": "返回 false，未执行底层重配。"
+        },
+        {
+          "when": "底层交换链重配失败",
+          "effect": "返回 false，当前模式标记为 Unavailable。核对错误后重新配置或重建窗口连接。"
+        }
+      ],
+      "threading": "在宿主窗口的创建线程调用。涉及命令时还须是取得该命令的线程。",
+      "lifetime": "通过 dynamic_cast 从 ISurface 借用，不能单独 delete。窗口连接释放后不再可用，Surface 删除后指针失效。",
+      "usage": "先提交该窗口的全部已取得帧。空闲时重复设置当前合法模式会直接成功。切换后重新检查颜色格式和下一帧的管线匹配。",
+      "example": "// surface 为已提交全部窗口帧的有效连接，device 为所属设备。\nauto* options = dynamic_cast<IPresentationControl*>(surface);\nif (!options) return;\nauto mode = PresentationMode::Mailbox;\nif (!options->SupportsPresentationMode(mode)) return;\nif (!options->SetPresentationMode(mode)) {\n    std::string reason = device->GetLastError();\n    auto current = options->GetPresentationMode();\n    return;\n}\nauto format = surface->GetColorFormat();\n// 根据 format 和下次取得的窗口帧检查管线。"
+    }
+  }
+}

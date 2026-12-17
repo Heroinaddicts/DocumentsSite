@@ -1,0 +1,58 @@
+{
+  "id": "fd-55ae5942e086a49a6404",
+  "name": "XAoi2D::CreateGrid",
+  "description": "按给定位置创建一个网格。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::XAoi2D::CreateGrid",
+      "header": "XAOI.hpp",
+      "source": "Utils/XAOI.hpp",
+      "signatures": [
+        {
+          "line": 140,
+          "condition": "",
+          "declaration": "__forceinline Grid* CreateGrid(const float x, const float y);",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "const float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "横轴空间位置，除以格子边长再向下取整。",
+              "constraints": []
+            },
+            {
+              "name": "y",
+              "type": "const float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "纵轴空间位置，除以格子边长再向下取整。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Grid*",
+              "description": "新建网格的借用指针，网格已存在时返回 nullptr。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "x、y 为位置坐标。若该格已存在则触发断言并返回 nullptr。返回对象由空间持有，已有格子应通过 QueryGrid 获取。",
+      "example": "FoundationUtils::XAoi2D area(1, 10.0f);\nauto* cell = area.CreateGrid(12.0f, 3.0f);"
+    }
+  }
+}

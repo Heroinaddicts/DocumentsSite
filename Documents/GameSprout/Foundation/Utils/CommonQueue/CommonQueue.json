@@ -1,0 +1,48 @@
+{
+  "id": "fd-f240207de2c85f865d78",
+  "name": "CommonQueue",
+  "description": "按值去重且保持先进先出顺序的普通队列。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "FoundationUtils::CommonQueue",
+      "header": "CommonQueue.hpp",
+      "source": "Utils/CommonQueue.hpp",
+      "signatures": [
+        {
+          "line": 11,
+          "condition": "",
+          "declaration": "template<typename T>\nclass CommonQueue {\npublic:\n    ~CommonQueue();\nprotected:\n    XPool<QueueNode> _NodePool;\n    std::map<T, QueueNode*> _NodeMap;\n    std::queue<QueueNode*> _Queue;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_NodePool",
+          "type": "XPool<QueueNode>",
+          "value": "",
+          "description": "负责分配和回收队列节点的对象池。"
+        },
+        {
+          "name": "_NodeMap",
+          "type": "std::map<T, QueueNode*>",
+          "value": "",
+          "description": "按元素值索引当前有效节点，供判重、查找和逻辑删除使用。"
+        },
+        {
+          "name": "_Queue",
+          "type": "std::queue<QueueNode*>",
+          "value": "",
+          "description": "按入队先后保存节点指针，可能包含尚未被 Pop 回收的失效节点。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "同一值只能有一个有效条目。元素需可按键比较、复制和赋值。当前底层对象池要求节点对齐满足指针成员的要求，在 Windows ARM64 的 Clang 上实例化 CommonQueue<int> 会出现对齐错误，示例使用 UInt64。跨线程操作需由调用方同步。",
+      "example": "FoundationUtils::CommonQueue<UInt64> pending;\npending.Push(7);\nUInt64 next = 0;\nif (pending.Pop(next)) std::printf(\"%llu\\n\", static_cast<unsigned long long>(next));"
+    }
+  }
+}

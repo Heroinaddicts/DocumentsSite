@@ -1,0 +1,107 @@
+{
+  "id": "grhi-d27ffbc27168752d43c0",
+  "name": "Draw",
+  "description": "按连续顶点编号录制非索引绘制，可一次绘制多个实例。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::IRenderPass::Draw",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 443,
+          "condition": "",
+          "declaration": "virtual void Draw(uint32_t vertexCount, uint32_t instanceCount = 1,uint32_t firstVertex = 0, uint32_t firstInstance = 0) = 0;",
+          "parameters": [
+            {
+              "name": "vertexCount",
+              "type": "uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "顶点",
+              "description": "每个实例消耗的顶点数，由拓扑决定形成多少个图元。",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "每次绘制至少读取一项。"
+                },
+                {
+                  "operator": "lte",
+                  "value": "UINT32_MAX - firstVertex",
+                  "description": "起点与数量相加不能溢出。"
+                }
+              ]
+            },
+            {
+              "name": "instanceCount",
+              "type": "uint32_t",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "1",
+              "nullable": null,
+              "unit": "实例",
+              "description": "实例数，默认绘制一个实例。",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "每次绘制至少读取一项。"
+                },
+                {
+                  "operator": "lte",
+                  "value": "UINT32_MAX - firstInstance",
+                  "description": "起点与数量相加不能溢出。"
+                }
+              ]
+            },
+            {
+              "name": "firstVertex",
+              "type": "uint32_t",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "顶点",
+              "description": "起始顶点编号，默认 0，按顶点记录计。",
+              "constraints": []
+            },
+            {
+              "name": "firstInstance",
+              "type": "uint32_t",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "实例",
+              "description": "首个实例编号，影响所有逐实例输入，默认 0。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。快照当前绘制状态，提交命令后才安排执行。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "数量为零、范围溢出、缺管线或输入绑定、资源释放或流容量不足",
+          "effect": "该调用标记命令失败。先复制设备错误，结束 Pass 后收尾命令。已取窗口帧时必须提交，否则可以取消。"
+        }
+      ],
+      "threading": "在取得命令的线程录制并提交或取消。同一命令不可并发操作。",
+      "lifetime": "Pass 由命令持有，EndRenderPass 后失效。绑定的资源由调用方保留至命令提交或成功取消。",
+      "usage": "先设管线并补齐声明的所有资源和流。逐顶点读取从 firstVertex 开始，逐实例读取从 firstInstance 开始，二者互相独立。",
+      "example": "// pass 为活动 Pass，pipeline 仅按顶点编号生成全屏三角形，无额外资源槽。\npass->SetPipeline(pipeline);\npass->Draw(3);"
+    }
+  }
+}

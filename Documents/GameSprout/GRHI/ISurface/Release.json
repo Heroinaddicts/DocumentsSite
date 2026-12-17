@@ -1,0 +1,40 @@
+{
+  "id": "grhi-cc88dd7ef6152350ca1d",
+  "name": "Release",
+  "description": "断开窗口与 GPU 的呈现连接并释放内部绘制资源。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::ISurface::Release",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 517,
+          "condition": "",
+          "declaration": "virtual void Release() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。可重复调用，释放后不能再用该连接取帧或绘制。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "仍有已取得帧时释放",
+          "effect": "违反帧有效期，不能依赖后续提交。须先完成提交再断开连接。"
+        }
+      ],
+      "threading": "在宿主窗口的创建线程调用。涉及命令时还须是取得该命令的线程。",
+      "lifetime": "Release 不删除包装对象，也不接管宿主窗口。调用者负责 delete Surface，再销毁宿主窗口。",
+      "usage": "确保该窗口所有已借出的帧都已随命令提交。需要一并销毁包装对象时可直接通过虚析构删除。",
+      "example": "// device 与宿主原生窗口 handle 位于同一主线程。\nstd::unique_ptr<ISurface> output(device->CreateSurface(handle));\nif (!output) {\n    std::string reason = device->GetLastError();\n    return;\n}\nauto format = output->GetColorFormat();\n// 先提交所有已取帧的命令，再让 output 离开作用域。\noutput->Release();\noutput.reset();"
+    }
+  }
+}

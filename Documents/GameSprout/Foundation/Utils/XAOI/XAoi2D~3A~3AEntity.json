@@ -1,0 +1,48 @@
+{
+  "id": "fd-e6a12a4cd657d4c1072d",
+  "name": "XAoi2D::Entity",
+  "description": "记录实体标识、视野跨度、所在网格和可见集合。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "FoundationUtils::XAoi2D::Entity",
+      "header": "XAOI.hpp",
+      "source": "Utils/XAOI.hpp",
+      "signatures": [
+        {
+          "line": 94,
+          "condition": "",
+          "declaration": "struct Entity {\n    const UInt64 _Guid;\n    int _ViewRange;\n    Grid* _Grid;\n    Entity(const UInt64 guid, const int viewRange, Grid* const grid);\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Guid",
+          "type": "const UInt64",
+          "value": "",
+          "description": "实体在当前 AOI 内的唯一编号，用于查找实体和记录可见关系。"
+        },
+        {
+          "name": "_ViewRange",
+          "type": "int",
+          "value": "",
+          "description": "沿 X、Y 两轴分别向外扩展的格数，0 仅检查所在格，范围为包含边界的正方形。"
+        },
+        {
+          "name": "_Grid",
+          "type": "Grid*",
+          "value": "",
+          "description": "实体当前所在的网格，跨格移动时更新，网格由 AOI 管理。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "构造参数为实体编号、以格子计的跨度及网格指针。直接构造不会自动在空间登记。由空间管理的实体不得自行销毁。",
+      "example": "using Area = FoundationUtils::XAoi2D;\nArea::Grid cell(FoundationUtils::XAoiGridIndex{0, 0});\nArea::Entity item(7, 1, &cell);"
+    }
+  }
+}

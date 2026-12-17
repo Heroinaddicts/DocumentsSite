@@ -1,0 +1,29 @@
+{
+  "id": "fd-48d3d5ce0cc940dc9171",
+  "name": "ISystemIpcServer",
+  "description": "管理本机监听端点及由它接受的连接。",
+  "order": 31,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::ISystemIpcServer",
+      "header": "ISystemApi.h",
+      "source": "FoundationApi/ISystemApi.h",
+      "signatures": [
+        {
+          "line": 127,
+          "condition": "",
+          "declaration": "class ISystemIpcServer {\npublic:\n    virtual ~ISystemIpcServer();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "服务端指针由 CreateLocalIpcServer 返回。端点引用由服务端持有，关闭会一并断开客户端。服务终止后由持有者释放。",
+      "example": "Foundation::ISystemIpcServer* server =\n    sys->CreateLocalIpcServer(callbacks, &error);\nif (!server) return;"
+    }
+  }
+}

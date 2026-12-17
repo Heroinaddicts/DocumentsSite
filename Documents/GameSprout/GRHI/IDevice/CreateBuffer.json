@@ -1,0 +1,80 @@
+{
+  "id": "grhi-80b2085dc0fe269efefd",
+  "name": "CreateBuffer",
+  "description": "按字节容量创建缓冲，可复制初始前缀、补零或推迟非索引缓冲初始化。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::IDevice::CreateBuffer",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 577,
+          "condition": "",
+          "declaration": "virtual IBuffer* CreateBuffer(const BufferDesc& desc, const BufferInitialData* initialData = nullptr) = 0;",
+          "parameters": [
+            {
+              "name": "desc",
+              "type": "const BufferDesc&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "指定容量、用途位和无初始数据时是否清零。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "Size",
+                  "description": "1 到 UINT32_MAX 字节。"
+                }
+              ]
+            },
+            {
+              "name": "initialData",
+              "type": "const BufferInitialData*",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "nullptr",
+              "nullable": true,
+              "unit": "",
+              "description": "从偏移 0 写入的初始字节。给出描述时剩余部分补零。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "DataSize",
+                  "description": "不超过 desc.Size，非零时 Data 必须有效。"
+                },
+                {
+                  "operator": "special",
+                  "value": "nullptr",
+                  "description": "按 InitializeToZero 决定是否清零。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IBuffer*",
+              "description": "成功返回缓冲对象。失败返回 nullptr，立即从本设备的 GetLastError 复制原因。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "容量、用途或源数据无效，含 Index 却请求跳过初始化，或设备分配及上传失败",
+          "effect": "返回 nullptr。索引数据需一次准备好，后续改变时重建缓冲。"
+        }
+      ],
+      "threading": "在设备所属线程调用，与该设备的资源创建和销毁串行。",
+      "lifetime": "描述和初始字节只在本次调用期间借用。资源由调用方 delete。凡被命令引用，均须保持有效至提交或成功取消，并先于设备销毁。",
+      "usage": "含 Index 用途的内容创建后固定。其他缓冲省略初始数据并显式关闭清零时，必须在绘制读到相应范围之前调用 UploadBuffers。",
+      "example": "// 创建不可变的 16 位索引缓冲。\nuint16_t order[]{0, 1, 2};\nBufferDesc desc{sizeof order, BufferUsage::Index};\nBufferInitialData init{order, sizeof order};\nstd::unique_ptr<IBuffer> indexBuffer(device->CreateBuffer(desc, &init));\nif (!indexBuffer) return;"
+    }
+  }
+}

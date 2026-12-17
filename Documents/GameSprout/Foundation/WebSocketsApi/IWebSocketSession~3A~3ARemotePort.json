@@ -1,0 +1,35 @@
+{
+  "id": "fd-8491a107581aaf532414",
+  "name": "IWebSocketSession::RemotePort",
+  "description": "查询当前管道提供的端口。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IWebSocketSession::RemotePort",
+      "header": "IWebSocketsApi.h",
+      "source": "FoundationApi/IWebSocketsApi.h",
+      "signatures": [
+        {
+          "line": 126,
+          "condition": "",
+          "declaration": "__forceinline int RemotePort() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "int",
+              "description": "对端端口号。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "未绑定返回 -1，已绑定时当前实现也可能返回 0。调用方应单独处理端口未知的情况。",
+      "example": "using RemotePortFn = decltype(&Foundation::IWebSocketSession::RemotePort);"
+    }
+  }
+}

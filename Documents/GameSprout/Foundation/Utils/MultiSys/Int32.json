@@ -1,0 +1,29 @@
+{
+  "id": "fd-e9edafa448e1812231b2",
+  "name": "Int32",
+  "description": "32 位有符号整数别名。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "alias",
+      "symbol": "Int32",
+      "header": "MultiSys.hpp",
+      "source": "Utils/MultiSys.hpp",
+      "signatures": [
+        {
+          "line": 32,
+          "condition": "",
+          "declaration": "using Int32 = std::int32_t;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "由 MultiSys.hpp 在全局作用域定义，对应 std::int32_t。跨平台读写二进制数据时需另行约定字节序。",
+      "example": "Int32 value = -1;"
+    }
+  }
+}

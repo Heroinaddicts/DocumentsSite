@@ -1,0 +1,47 @@
+{
+  "id": "fd-9cc25e323b910e4ab950",
+  "name": "File::LoadFileAsString",
+  "description": "以二进制方式一次读取整个文件并返回原始字节串。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeSystem::File::LoadFileAsString",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 99,
+          "condition": "",
+          "declaration": "__forceinline std::string LoadFileAsString(const std::string& path);",
+          "parameters": [
+            {
+              "name": "path",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要访问的文件或目录路径。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::string",
+              "description": "文件内容的原始字节序列。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "输入 UTF-8 路径。打开失败返回空串，空文件也返回空串。不会剥离 UTF-8 BOM 或转换换行符。大文件会占用相应内存，调用线程同步等待读取。",
+      "example": "namespace Files = FoundationUtils::SafeSystem::File;\nif (!Files::FileExists(path)) return;\nconst std::string contents = Files::LoadFileAsString(path);"
+    }
+  }
+}

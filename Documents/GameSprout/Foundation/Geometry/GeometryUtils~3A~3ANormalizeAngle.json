@@ -1,0 +1,47 @@
+{
+  "id": "fd-72ec46a3fd74c50c3e8b",
+  "name": "GeometryUtils::NormalizeAngle",
+  "description": "把角度归一化到一周内。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::GeometryUtils::NormalizeAngle",
+      "header": "Geometry/GeometryUtils.h",
+      "source": "FoundationApi/Geometry/GeometryUtils.h",
+      "signatures": [
+        {
+          "line": 21,
+          "condition": "",
+          "declaration": "__forceinline static float NormalizeAngle(float angle);",
+          "parameters": [
+            {
+              "name": "angle",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "deg",
+              "description": "以度表示的方向角。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "float",
+              "description": "归一化到 [0, 360) 的角度值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "先对 360 取浮点余数，再把负余数加上 360。",
+      "example": "using namespace Foundation;\nauto result = GeometryUtils::NormalizeAngle(-45.0f);"
+    }
+  }
+}

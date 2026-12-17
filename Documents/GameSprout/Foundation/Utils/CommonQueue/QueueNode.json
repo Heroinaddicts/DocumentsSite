@@ -1,0 +1,42 @@
+{
+  "id": "fd-c139a10102dd245ce4a8",
+  "name": "QueueNode",
+  "description": "保存排队元素的值副本及逻辑删除状态。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "FoundationUtils::CommonQueue::QueueNode",
+      "header": "CommonQueue.hpp",
+      "source": "Utils/CommonQueue.hpp",
+      "signatures": [
+        {
+          "line": 69,
+          "condition": "",
+          "declaration": "struct QueueNode {\n    const T _T;\n    bool _Invalid;\n    QueueNode(const T& t);\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_T",
+          "type": "const T",
+          "value": "",
+          "description": "入队时复制的只读元素，同时作为去重索引的键。"
+        },
+        {
+          "name": "_Invalid",
+          "type": "bool",
+          "value": "",
+          "description": "逻辑删除标记，置位后 Pop 跳过该节点并将其交还对象池。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "受保护的扩展点，供派生类实现或使用。\n这是派生类可见的受保护节点类型。构造后 _T 为只读副本，_Invalid 初始为 false。节点由队列内部对象池统一回收，外部调用方只操作队列接口。",
+      "example": "// 在 CommonQueue<UInt64> 的派生类内\nbool HasValue(const QueueNode& node) const {\n    return !node._Invalid;\n}"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "fd-6f6374c57ebd7f2090b0",
+  "name": "ISftpTemporarySession",
+  "description": "跟踪本次连接所拥有的临时发布内容。",
+  "order": 42,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::ISftpTemporarySession",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 206,
+          "condition": "",
+          "declaration": "class ISftpTemporarySession {\npublic:\n    virtual ~ISftpTemporarySession() = default;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "成功的临时发布在所属会话内建立关联。关联期间其他文件传输请求受限，清理结果需由完成通知确认。",
+      "example": "using Temporary = Foundation::ISftpTemporarySession;"
+    }
+  }
+}

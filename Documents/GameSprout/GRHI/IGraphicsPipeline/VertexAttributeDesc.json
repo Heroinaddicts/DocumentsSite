@@ -1,0 +1,59 @@
+{
+  "id": "grhi-9ac939de8c8a732ff4a3",
+  "name": "VertexAttributeDesc",
+  "description": "把一条输入记录中的字节区间映射到顶点程序的输入位置。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GRHI::VertexAttributeDesc",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 226,
+          "condition": "",
+          "declaration": "struct VertexAttributeDesc {\n    uint32_t Location = 0;\n    uint32_t Binding = 0;\n    VertexFormat Format = VertexFormat::Float3;\n    uint32_t Offset = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Location",
+          "type": "uint32_t",
+          "value": "0",
+          "description": "程序输入位置，取 0 到 15，不能重复。"
+        },
+        {
+          "name": "Binding",
+          "type": "uint32_t",
+          "value": "0",
+          "description": "必须引用已声明的输入流编号。"
+        },
+        {
+          "name": "Format",
+          "type": "VertexFormat",
+          "value": "VertexFormat::Float3",
+          "description": "定义元素的类型和长度，默认 Float3。"
+        },
+        {
+          "name": "Offset",
+          "type": "uint32_t",
+          "value": "0",
+          "description": "相对记录起点的字节偏移，按 4 字节对齐，属性末端不得超出步长。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "位置冲突、来源流缺失、格式或区间无效",
+          "effect": "创建管线失败。检查顶点结构的实际偏移和步长。"
+        }
+      ],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "属性数组仅供创建管线时读取，管线随后独立保存布局。",
+      "usage": "Location 是程序端的输入位置，Binding 是数据来源。Offset 只计算在一条记录中的相对位置。",
+      "example": "// device 上的 vs 分别在位置 0、1 读取 float3 和 float2，fs 输出颜色。\nVertexBindingDesc stream{0, 20, VertexInputRate::Vertex};\nVertexAttributeDesc attrs[]{\n    {0, 0, VertexFormat::Float3, 0},\n    {1, 0, VertexFormat::Float2, 12}\n};\nGraphicsPipelineDesc desc{vs, fs, TextureFormat::RGBA8_UNorm};\ndesc.VertexBindings = &stream;\ndesc.VertexBindingCount = 1;\ndesc.VertexAttributes = attrs;\ndesc.VertexAttributeCount = 2;\nstd::unique_ptr<IGraphicsPipeline> pso(device->CreateGraphicsPipeline(desc));\nif (!pso) return;"
+    }
+  }
+}

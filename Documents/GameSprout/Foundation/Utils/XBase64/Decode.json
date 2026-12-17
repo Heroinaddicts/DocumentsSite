@@ -1,0 +1,47 @@
+{
+  "id": "fd-56b3a50a658791eaebc3",
+  "name": "Decode",
+  "description": "把 Base64 文本解码为原始字节串。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::XBase64::Decode",
+      "header": "XBase64.hpp",
+      "source": "Utils/XBase64.hpp",
+      "signatures": [
+        {
+          "line": 67,
+          "condition": "",
+          "declaration": "__forceinline std::string Decode(const std::string& input);",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待解码的 Base64 文本。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::string",
+              "description": "解码得到的原始字节串。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "总长度无法被 4 整除时抛出 std::invalid_argument。遇到等号或字母表外字符会提前停止并可能返回部分结果。若要求严格校验，请先检查输入。输出可以包含零字节。",
+      "example": "auto bytes = FoundationUtils::XBase64::Decode(\"QUI=\"); // AB"
+    }
+  }
+}

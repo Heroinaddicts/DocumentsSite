@@ -1,0 +1,58 @@
+{
+  "id": "grhi-fa10066fcca96790fc74",
+  "name": "ExportGRHIApi",
+  "description": "从指定目录装载图形动态库并取得共享图形入口。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "ExportGRHIApi",
+      "header": "GRHIExport.h",
+      "source": "GRHIApi/GRHIExport.h",
+      "signatures": [
+        {
+          "line": 48,
+          "condition": "!defined(GAMESPROUT_GRHI_STATIC_LINK)",
+          "declaration": "inline GRHI::GRHIApi* ExportGRHIApi(const std::string& path);",
+          "parameters": [
+            {
+              "name": "path",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "库所在的非空目录路径，不传具体库文件名。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "UTF-8",
+                  "description": "Windows 按严格 UTF-8 解码路径。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "GRHI::GRHIApi*",
+              "description": "成功返回已初始化的共享入口，多次成功调用共享同一实例。路径、加载、工厂解析或初始化失败时返回 nullptr。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "空目录、Windows 路径转换失败、库或依赖缺失、工厂不可用或初始化失败",
+          "effect": "返回 nullptr。检查目录、依赖与动态库版本，在取得非空入口前不能访问成员。"
+        }
+      ],
+      "threading": "在主线程访问共享入口，创建设备与销毁入口须串行。",
+      "lifetime": "成功装载的模块驻留至进程退出。多个使用者共享入口。由唯一的负责人在所有设备销毁且其他使用者退出后 delete 一次。",
+      "usage": "包含 GRHIExport.h 且不定义静态链接宏。传目录，由加载器追加 GRHI.dll、libGRHI.dylib 或 libGRHI.so。Windows 将 UTF-8 路径转为绝对宽字符路径，并从库所在目录查找相邻依赖。",
+      "example": "// directory 为图形库目录的 UTF-8 字符串。此处由唯一持有者管理入口，其他使用者已退出。\nstd::unique_ptr<GRHI::GRHIApi> root(ExportGRHIApi(directory));\nif (!root) return;\nstd::unique_ptr<GRHI::IDevice> gpu(root->CreateDevice());\nif (!gpu) {\n    std::string reason = root->GetLastError();\n    return;\n}\n// 子对象先释放，作用域结束时 gpu 先于 root 析构。"
+    }
+  }
+}

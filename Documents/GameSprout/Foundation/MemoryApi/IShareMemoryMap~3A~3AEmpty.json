@@ -1,0 +1,35 @@
+{
+  "id": "fd-4e8bb06e53b6b70e738e",
+  "name": "IShareMemoryMap::Empty",
+  "description": "检查共享表是否没有记录。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IShareMemoryMap::Empty",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 38,
+          "condition": "",
+          "declaration": "virtual bool Empty() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "当前没有可用元素时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "空表返回 true。读后如有其他写入者，之前的结果可能过期。",
+      "example": "const bool empty = raw->Empty();"
+    }
+  }
+}

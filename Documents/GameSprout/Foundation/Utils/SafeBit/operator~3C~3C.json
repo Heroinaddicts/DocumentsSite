@@ -1,0 +1,58 @@
+{
+  "id": "fd-b0b7f7818a1ee3741f4a",
+  "name": "operator<<",
+  "description": "在位向量末尾追加一个布尔值。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeBit::operator<<",
+      "header": "SafeBit.hpp",
+      "source": "Utils/SafeBit.hpp",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "static std::vector<bool>& operator<<(std::vector<bool>& bits, const bool bit);",
+          "parameters": [
+            {
+              "name": "bits",
+              "type": "std::vector<bool>&",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "在末尾追加一位的目标序列。",
+              "constraints": []
+            },
+            {
+              "name": "bit",
+              "type": "const bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要追加到序列末尾的位。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::vector<bool>&",
+              "description": "追加一位后的原位序列引用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "运算符接收可写的 std::vector<bool>，返回原向量的引用以便连续追加。在命名空间外先用 using 引入运算符。",
+      "example": "using FoundationUtils::SafeBit::operator<<;\nstd::vector<bool> bits;\nbits << true << false << true;"
+    }
+  }
+}

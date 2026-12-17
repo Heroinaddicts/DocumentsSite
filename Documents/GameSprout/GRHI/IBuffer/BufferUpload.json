@@ -1,0 +1,65 @@
+{
+  "id": "grhi-bcb9379f96fd924859ff",
+  "name": "BufferUpload",
+  "description": "在一条命令中描述一次按字节区间更新的缓冲上传。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GRHI::BufferUpload",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 108,
+          "condition": "",
+          "declaration": "struct BufferUpload {\n    IBuffer* Buffer = nullptr;\n    size_t Offset = 0;\n    const void* Data = nullptr;\n    size_t Size = 0;\n    bool Cycle = false;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Buffer",
+          "type": "IBuffer*",
+          "value": "nullptr",
+          "description": "与命令同设备且不含 Index 用途的有效缓冲。"
+        },
+        {
+          "name": "Offset",
+          "type": "size_t",
+          "value": "0",
+          "description": "目标首字节相对缓冲起点的偏移，须为 4 的倍数。"
+        },
+        {
+          "name": "Data",
+          "type": "const void*",
+          "value": "nullptr",
+          "description": "至少包含 Size 个可读字节的源地址。"
+        },
+        {
+          "name": "Size",
+          "type": "size_t",
+          "value": "0",
+          "description": "正的字节数，须为 4 的倍数，且不得超过剩余容量。"
+        },
+        {
+          "name": "Cycle",
+          "type": "bool",
+          "value": "false",
+          "description": "默认 false，保留未写入区。true 允许后端在旧数据忙时切换存储，未覆盖字节可能未定义。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "用途、归属、地址、对齐或范围不符合要求",
+          "effect": "UploadBuffers 返回 false。记录错误并收尾该命令，再修正上传范围。"
+        }
+      ],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "录制时复制源字节。目标缓冲须存活到提交或成功取消。",
+      "usage": "在 Pass 外把条目数组交给 UploadBuffers。增量修改保留 Cycle=false。若请求切换存储，只能读取本次已重新填充的范围。",
+      "example": "// buffer 是 device 上至少 24 字节的可更新顶点缓冲。仅替换第二个二维坐标。\nfloat xy[]{0.25f, 0.75f};\nBufferUpload item{buffer, sizeof xy, xy, sizeof xy, false};\nauto* list = device->AcquireCommandBuffer();\nif (!list) return;\nif (!list->UploadBuffers(&item, 1)) {\n    if (!device->Cancel(list)) device->Submit(list);\n    return;\n}\nif (!device->Submit(list)) return;"
+    }
+  }
+}

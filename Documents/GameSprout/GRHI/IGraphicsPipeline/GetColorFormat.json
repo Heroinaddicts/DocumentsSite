@@ -1,0 +1,35 @@
+{
+  "id": "grhi-0738dc94e515db8bd84a",
+  "name": "GetColorFormat",
+  "description": "读取管线要求的颜色目标格式。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::IGraphicsPipeline::GetColorFormat",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 406,
+          "condition": "",
+          "declaration": "virtual TextureFormat GetColorFormat() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "TextureFormat",
+              "description": "返回管线固定的颜色格式，只有深度附件时返回 Unknown。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "随所属设备串行使用。查询或绑定期间不得并发释放资源。",
+      "lifetime": "资源由调用方 delete。凡被命令引用，均须保持有效至提交或成功取消，并先于设备销毁。查询结果按值返回。",
+      "usage": "绑定前与 SurfaceFrame::Format 或颜色纹理格式比较。仍须单独保证管线的深度格式匹配。",
+      "example": "// pipeline 是候选管线，target 是颜色纹理。\nif (pipeline->GetColorFormat() != target->GetFormat()) return;"
+    }
+  }
+}

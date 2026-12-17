@@ -1,0 +1,58 @@
+{
+  "id": "fd-850d284a3d7c1f4f62f7",
+  "name": "Process::LaunchProcess",
+  "description": "以平台提供的基础启动方式运行一个程序。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeSystem::Process::LaunchProcess",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 77,
+          "condition": "",
+          "declaration": "UInt64 LaunchProcess(const std::string& executablePath, const std::string& arguments = \"\");",
+          "parameters": [
+            {
+              "name": "executablePath",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要启动的程序路径。",
+              "constraints": []
+            },
+            {
+              "name": "arguments",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "\"\"",
+              "nullable": null,
+              "unit": "",
+              "description": "传递给新进程的参数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "UInt64",
+              "description": "平台进程标识或句柄，失败返回 InvalidID。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "失败返回 InvalidID。Windows 使用窄字符命令行并返回编码为 UInt64 的进程句柄，调用方负责 CloseHandle。POSIX 返回进程编号，非空 arguments 整串作为一个额外参数传递，父进程需要安排退出回收。多参数或退出回调场景可使用 ISystemApi::StartProcess。",
+      "example": "// 按平台预先包含 Windows.h 或 sys/wait.h。\nnamespace Proc = FoundationUtils::SafeSystem::Process;\nconst UInt64 result = Proc::LaunchProcess(program);\nif (result == Proc::InvalidID) return;\n#if defined(_WIN32)\n::CloseHandle(reinterpret_cast<HANDLE>(static_cast<std::uintptr_t>(result)));\n#else\n// 允许等待的线程上回收该子进程\nint status = 0;\n::waitpid(static_cast<pid_t>(result), &status, 0);\n#endif"
+    }
+  }
+}

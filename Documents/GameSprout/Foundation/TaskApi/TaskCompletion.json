@@ -1,0 +1,42 @@
+{
+  "id": "fd-d6df1f10791a83a898a7",
+  "name": "TaskCompletion",
+  "description": "在完成通知中携带原任务编号和工作函数填写的详细代码。",
+  "order": 27,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::TaskCompletion",
+      "header": "ITaskApi.h",
+      "source": "FoundationApi/ITaskApi.h",
+      "signatures": [
+        {
+          "line": 48,
+          "condition": "",
+          "declaration": "struct TaskCompletion final {\n    UInt64 _TaskId = InvalidTaskId;\n    Int64 _Code = -1;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_TaskId",
+          "type": "UInt64",
+          "value": "InvalidTaskId",
+          "description": "已完成任务的编号，与提交时返回的 _TaskId 对应。"
+        },
+        {
+          "name": "_Code",
+          "type": "Int64",
+          "value": "-1",
+          "description": "任务体填写的 64 位详情码，执行前初始化为 -1。成败由任务体返回的布尔值决定。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "_TaskId 用于匹配提交，_Code 初始为 −1，任务抛出异常时也会重置为 −1。由单独的 succeed 参数判定成败。回调返回前按值复制所需字段。",
+      "example": "// 处于 fTaskCompleted 回调中\nconst Foundation::TaskCompletion snapshot = completion;\nconst bool relevant = snapshot._TaskId == pending;"
+    }
+  }
+}

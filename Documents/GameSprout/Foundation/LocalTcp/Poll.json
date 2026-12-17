@@ -1,0 +1,52 @@
+{
+  "id": "fd-02d8656ab33f4135d86c",
+  "name": "Poll",
+  "description": "按入队顺序移出一个事件，成功时将事件内容交给调用方。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::LocalTcp::Poll",
+      "header": "Foundation/LocalTcp.h",
+      "source": "LocalTcp/include/Foundation/LocalTcp.h",
+      "signatures": [
+        {
+          "line": 56,
+          "condition": "",
+          "declaration": "bool Poll(LocalTcpEvent& event);",
+          "parameters": [
+            {
+              "name": "event",
+              "type": "LocalTcpEvent&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "成功时接收完整事件。原有内容被移动赋值替换。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功移出一个事件返回 true。队列为空返回 false 且不改动 event。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "队列为空",
+          "effect": "不会阻塞或读取套接字，不能把输出对象中的旧值当成新事件。"
+        }
+      ],
+      "threading": "与此 LocalTcp 实例的构造、Pump、Poll 和析构在同一线程执行。",
+      "lifetime": "成功后输出对象拥有 Data 和 Error，可在通道关闭后使用。指向旧内容的地址不可跨下一次成功赋值保存。",
+      "usage": "本方法只取已有事件。先调用 Pump 推进网络，再循环 Poll 直至返回 false。重复使用同一个输出对象前，先保存仍需使用的帧内容。",
+      "example": "#include <Foundation/LocalTcp.h>\nbool TakeNext(Foundation::LocalTcp& channel, Foundation::LocalTcpEvent& next) {\n    channel.Pump();\n    return channel.Poll(next);\n}"
+    }
+  }
+}

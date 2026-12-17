@@ -1,0 +1,6 @@
+{
+  "id": "grhi-f6fd8e3c57c0e1c1d946",
+  "name": "ISurface",
+  "description": "连接宿主窗口、取得帧目标和呈现图像。",
+  "order": 11
+}

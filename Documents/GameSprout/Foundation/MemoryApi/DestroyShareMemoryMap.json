@@ -1,0 +1,58 @@
+{
+  "id": "fd-b4edf05fa60a7dd334c0",
+  "name": "DestroyShareMemoryMap",
+  "description": "销毁共享段中的指定表及表内数据。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IMemoryApi::DestroyShareMemoryMap",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 364,
+          "condition": "",
+          "declaration": "virtual void DestroyShareMemoryMap(const std::string& shareMemoryName, const std::string& mapName) = 0;",
+          "parameters": [
+            {
+              "name": "shareMemoryName",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待打开或创建的共享内存区域名称。",
+              "constraints": []
+            },
+            {
+              "name": "mapName",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要销毁的表在共享区域中的名称。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "先协调所有使用方停止访问并释放各自句柄，再传入段名与表名。不会移除整个共享段。名称为空或打开失败时无错误返回。",
+      "example": "// 仅在所有使用方均已释放该表后调用。\nmemory->DestroyShareMemoryMap(segment, name);"
+    }
+  }
+}

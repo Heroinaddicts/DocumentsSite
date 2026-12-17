@@ -1,0 +1,53 @@
+{
+  "id": "grhi-5530379fd179b13b6fc2",
+  "name": "TextureInitialData",
+  "description": "描述一块按行排列的原始像素内存，适用于创建纹理和局部行上传。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GRHI::TextureInitialData",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 89,
+          "condition": "",
+          "declaration": "struct TextureInitialData {\n    const void* Pixels = nullptr;\n    size_t DataSize = 0;\n    size_t RowPitch = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Pixels",
+          "type": "const void*",
+          "value": "nullptr",
+          "description": "首行起点，须指向与目标格式一致的原始像素，不能直接传压缩图片文件。"
+        },
+        {
+          "name": "DataSize",
+          "type": "size_t",
+          "value": "0",
+          "description": "可读字节总数，至少为 (行数 − 1) × 有效行距 + 单行字节数。"
+        },
+        {
+          "name": "RowPitch",
+          "type": "size_t",
+          "value": "0",
+          "description": "相邻两行起点之间的字节距离。0 表示紧密排列，非零时不得小于单行字节数。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "指针为空、行距不足或可读字节不够",
+          "effect": "创建返回 nullptr 或上传返回 false。按目标宽度和像素字节数重算行距与容量。"
+        }
+      ],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "创建或上传只在调用期间借用像素，返回前复制所需内容。",
+      "usage": "每行从左到右，各行从上到下。源首行直接对应上传区首行。按目标 mip 的完整宽度算行字节，最后一行尾部可不含行填充。",
+      "example": "// device 为当前设备。两行 RGBA8，每行 8 字节，源行间距 12 字节。\nuint8_t pixels[20]{};\nTextureInitialData rows{pixels, sizeof pixels, 12};\nTextureDesc desc{2, 2};\nstd::unique_ptr<ITexture> image(device->CreateTexture(desc, &rows));\nif (!image) return;"
+    }
+  }
+}

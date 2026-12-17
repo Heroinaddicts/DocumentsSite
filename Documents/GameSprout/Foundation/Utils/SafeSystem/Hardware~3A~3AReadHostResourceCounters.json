@@ -1,0 +1,58 @@
+{
+  "id": "fd-f6d378c9f3a6baf0bd61",
+  "name": "Hardware::ReadHostResourceCounters",
+  "description": "采集宿主的处理器、内存及指定路径所在磁盘的统计值。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeSystem::Hardware::ReadHostResourceCounters",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 32,
+          "condition": "",
+          "declaration": "bool ReadHostResourceCounters(const std::string& diskPath, HostResourceCounters& counters);",
+          "parameters": [
+            {
+              "name": "diskPath",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "磁盘采样路径，空字符串跳过磁盘采样。",
+              "constraints": []
+            },
+            {
+              "name": "counters",
+              "type": "HostResourceCounters&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收本次宿主资源采样结果，原值将被清空。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "任一类别的数据采集成功时为 true，需分别检查可用标志。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "先重置输出对象。diskPath 填本机路径，传空字符串跳过磁盘采样。任一类别有效即返回 true，使用单个类别前还需核对相应可用标志。失败的类别不会保留上一次值。",
+      "example": "namespace Host = FoundationUtils::SafeSystem::Hardware;\nHost::HostResourceCounters current;\nif (Host::ReadHostResourceCounters(\".\", current) && current._DiskAvailable) {\n    const UInt64 available = current._DiskAvailableBytes;\n}"
+    }
+  }
+}

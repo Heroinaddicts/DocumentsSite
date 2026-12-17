@@ -1,0 +1,47 @@
+{
+  "id": "fd-715557130705e390ffd7",
+  "name": "Push",
+  "description": "将尚未排队的值追加到队尾。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::CommonQueue::Push",
+      "header": "CommonQueue.hpp",
+      "source": "Utils/CommonQueue.hpp",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "__forceinline bool Push(const T& t);",
+          "parameters": [
+            {
+              "name": "t",
+              "type": "const T&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要入队、查找或移除的元素值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功添加新元素时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "按有序映射的键等价关系查重。已有有效同值条目返回 false，新增成功返回 true。被 Delete 标记的值可以重新入队。",
+      "example": "FoundationUtils::CommonQueue<UInt64> queue;\nconst bool first = queue.Push(7);\nconst bool duplicate = queue.Push(7); // false"
+    }
+  }
+}

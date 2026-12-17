@@ -1,0 +1,41 @@
+{
+  "id": "fd-61e061c14b86f8364bd2",
+  "name": "AUTO_LOCK",
+  "description": "在当前作用域构造自动解锁守卫并记录源文件位置。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "AUTO_LOCK",
+      "header": "XLock.hpp",
+      "source": "Utils/XLock.hpp",
+      "signatures": [
+        {
+          "line": 23,
+          "condition": "",
+          "declaration": "#define AUTO_LOCK(lock) FoundationUtils::LockAndAutoFree FOUNDATION_LOCK_NAME(__LINE__)(&lock, __FILE__, __LINE__)",
+          "parameters": [
+            {
+              "name": "lock",
+              "type": "macro",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "在当前作用域获取并在退出时自动释放的锁。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入锁对象，宏在当前行生成局部变量并取得锁，离开作用域时释放。每个宏调用独占一行，避免同一作用域变量重名。",
+      "example": "FoundationUtils::SpinLock lock;\n{\n    AUTO_LOCK(lock);\n    ++counter;\n}"
+    }
+  }
+}

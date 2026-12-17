@@ -1,0 +1,58 @@
+{
+  "id": "fd-0c2b263799bbb25732a4",
+  "name": "ISftpSession::RegisterEvent",
+  "description": "为文件传输会话追加事件处理函数。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ISftpSession::RegisterEvent",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 76,
+          "condition": "",
+          "declaration": "virtual void RegisterEvent( eSftpSessionEvent event, const fSftpSessionEvent& callback) = 0;",
+          "parameters": [
+            {
+              "name": "event",
+              "type": "eSftpSessionEvent",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要监听的会话事件类型。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "const fSftpSessionEvent&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前操作或指定会话事件的处理函数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "在 Update 线程注册并接收通知。空函数或无效事件被忽略。回调中的会话由提供方持有，断开后不可再用。",
+      "example": "using RegisterEventFn = decltype(&Foundation::ISftpSession::RegisterEvent);"
+    }
+  }
+}

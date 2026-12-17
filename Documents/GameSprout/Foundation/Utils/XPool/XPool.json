@@ -1,0 +1,29 @@
+{
+  "id": "fd-71b4d6486499e03181d8",
+  "name": "XPool",
+  "description": "按块分配可复用的对象槽位。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "FoundationUtils::XPool",
+      "header": "XPool.hpp",
+      "source": "Utils/XPool.hpp",
+      "signatures": [
+        {
+          "line": 9,
+          "condition": "",
+          "declaration": "template <typename T, int ChunkCount = 1, int ChunkSize = 64>\nclass XPool {\npublic:\n    XPool();\n    ~XPool();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "FoundationUtils::XPool 默认预分配 1 块，每块 64 个对象。池的生命周期需覆盖所有已借出的对象。使用同一套头文件中的创建与回收宏。当前实现要求 T 的对齐至少满足块内指针的对齐需求，64 位环境可使用 UInt64。",
+      "example": "FoundationUtils::XPool<UInt64> pool;\nUInt64* p = XPOOL_CREATE(pool, 42);\nXPOOL_RELEASE(pool, p);"
+    }
+  }
+}

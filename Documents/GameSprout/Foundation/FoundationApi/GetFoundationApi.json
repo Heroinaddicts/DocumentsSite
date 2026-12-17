@@ -1,0 +1,52 @@
+{
+  "id": "fd-27768ce022ac01f8b806",
+  "name": "GetFoundationApi",
+  "description": "按给定目录加载平台动态库并创建基础服务实例。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "Foundation::GetFoundationApi",
+      "header": "FoundationExport.h",
+      "source": "FoundationApi/FoundationExport.h",
+      "signatures": [
+        {
+          "line": 42,
+          "condition": "",
+          "declaration": "inline FoundationApi* GetFoundationApi(const std::string& path) noexcept;",
+          "parameters": [
+            {
+              "name": "path",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "动态库所在的目录路径，由加载器补全平台库文件名。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "FoundationApi*",
+              "description": "动态库创建的实例指针，加载或创建失败返回 nullptr。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "路径为空、库加载失败、导出入口缺失或创建失败",
+          "effect": "返回 nullptr。"
+        }
+      ],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入动态库所在目录，函数自动附加 Foundation.dll、libFoundation.dylib 或 libFoundation.so。要求 64 位目标。空路径、加载失败、缺少工厂或释放符号、创建失败时返回 nullptr。成功后库驻留到进程退出。调用方须初始化实例并通过同一库的 ReleaseFoundation 回收。",
+      "example": "// release 为从同一动态库取得的 fReleaseFoundation。\nif (!release) return;\nauto* api = Foundation::GetFoundationApi(libraryDir);\nif (!api) return;\nif (api->Initialize(0, nullptr) && api->Launch()) api->Update();\nrelease(api);"
+    }
+  }
+}

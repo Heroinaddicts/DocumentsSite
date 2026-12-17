@@ -1,0 +1,29 @@
+{
+  "id": "fd-283ae495c6a134aed478",
+  "name": "LockAndAutoFree",
+  "description": "在构造时锁定借用的 ILock，对象析构时自动解锁。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "FoundationUtils::LockAndAutoFree",
+      "header": "XLock.hpp",
+      "source": "Utils/XLock.hpp",
+      "signatures": [
+        {
+          "line": 24,
+          "condition": "",
+          "declaration": "class LockAndAutoFree {\npublic:\n    virtual ~LockAndAutoFree();\n    LockAndAutoFree(ILock* lock, const char* file, const int line);\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入非空锁指针、文件和行号。锁要比守卫活得更久。不要复制守卫或让它跨线程销毁，必要时用 Free 提前释放。",
+      "example": "FoundationUtils::LockAndAutoFree guard(&lock, __FILE__, __LINE__);\n++counter;"
+    }
+  }
+}

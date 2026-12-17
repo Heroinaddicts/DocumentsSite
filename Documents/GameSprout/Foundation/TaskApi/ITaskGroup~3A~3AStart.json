@@ -1,0 +1,52 @@
+{
+  "id": "fd-99e0bbe161c6d8a49c93",
+  "name": "ITaskGroup::Start",
+  "description": "按同一份选项原子提交组内全部任务。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITaskGroup::Start",
+      "header": "ITaskApi.h",
+      "source": "FoundationApi/ITaskApi.h",
+      "signatures": [
+        {
+          "line": 129,
+          "condition": "",
+          "declaration": "virtual TaskGroupStartResult Start(const TaskSubmitOptions& options) = 0;",
+          "parameters": [
+            {
+              "name": "options",
+              "type": "const TaskSubmitOptions&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "指定任务所有者、执行模式以及串行调度键。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "TaskGroupStartResult",
+              "description": "批量受理状态和每项任务编号，受理与执行结果分别报告。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "提交状态不是 Accepted",
+          "effect": "本次提交未受理，检查请求、所有者和任务系统状态。"
+        }
+      ],
+      "threading": "工作函数在后台执行，正常完成通知由宿主 Update 线程派发。",
+      "lifetime": "所有者注销后，尚未取出的通知可能不再派发。捕获值快照并独立管理外部对象的生命周期。",
+      "usage": "并发模式可并行运行，串行模式依添加顺序使用同一非零键。受理成功后不再访问组指针，保留返回编号。尚未成功的提交被拒绝时可修正选项重试。原子性限于入队，实际各项结果需独立判断。空组也可受理并在 Update 阶段通知。",
+      "example": "const auto result = group->Start(options);\nif (!result.Accepted()) return;\ngroup = nullptr;\nconst auto ids = result._TaskIds;"
+    }
+  }
+}

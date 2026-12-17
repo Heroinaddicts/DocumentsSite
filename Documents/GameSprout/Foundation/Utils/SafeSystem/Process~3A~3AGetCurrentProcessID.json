@@ -1,0 +1,35 @@
+{
+  "id": "fd-aebb200fe4f5fcd31562",
+  "name": "Process::GetCurrentProcessID",
+  "description": "取得本进程的操作系统编号。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeSystem::Process::GetCurrentProcessID",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 75,
+          "condition": "",
+          "declaration": "UInt64 GetCurrentProcessID();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "UInt64",
+              "description": "当前进程的系统编号。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "无参数，返回 UInt64。可用于本次运行的日志区分，进程退出后系统可能重用编号。",
+      "example": "const UInt64 pid = FoundationUtils::SafeSystem::Process::GetCurrentProcessID();"
+    }
+  }
+}

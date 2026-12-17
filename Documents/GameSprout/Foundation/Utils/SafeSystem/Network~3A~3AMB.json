@@ -1,0 +1,29 @@
+{
+  "id": "fd-eccbfd8b870272d6327c",
+  "name": "Network::MB",
+  "description": "按二进制进位表示兆字节容量。",
+  "order": 27,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "FoundationUtils::SafeSystem::Network::MB",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 38,
+          "condition": "",
+          "declaration": "inline constexpr UInt64 MB = 1024 * KB;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "等于 1024 KB，即 1,048,576 字节。按实际消息字节数比较大小，传给窄整数接口时注意取值范围。",
+      "example": "constexpr UInt64 limit = 16 * FoundationUtils::SafeSystem::Network::MB;"
+    }
+  }
+}

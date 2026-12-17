@@ -1,0 +1,35 @@
+{
+  "id": "fd-e7ea9daccced1e05f0e3",
+  "name": "IMMap::Length",
+  "description": "读取映射建立时覆盖的文件字节数。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IMMap::Length",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 24,
+          "condition": "",
+          "declaration": "virtual UInt64 Length() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "UInt64",
+              "description": "映射区域长度，单位字节。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "按值返回 UInt64。访问 Address() 前核对读取区间，文件大小变化后应关闭并重新映射。",
+      "example": "const auto bytes = view->Length();"
+    }
+  }
+}

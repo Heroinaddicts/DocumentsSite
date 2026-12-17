@@ -1,0 +1,35 @@
+{
+  "id": "fd-f672f40a8e60cabb421c",
+  "name": "Vector2::ToV3",
+  "description": "将平面坐标放到三维 XZ 平面。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::Vector2::ToV3",
+      "header": "Geometry/Vector2.h",
+      "source": "FoundationApi/Geometry/Vector2.h",
+      "signatures": [
+        {
+          "line": 53,
+          "condition": "",
+          "declaration": "Vector3 ToV3();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector3",
+              "description": "构造在 XZ 平面的 (x, 0, y) 向量。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "返回 (x, 0, y)。使用返回值时需引入完整的 Vector3 定义。",
+      "example": "#include \"Geometry/Vector3.h\"\nusing namespace Foundation;\nauto world = Vector2{2,7}.ToV3(); // (2, 0, 7)"
+    }
+  }
+}

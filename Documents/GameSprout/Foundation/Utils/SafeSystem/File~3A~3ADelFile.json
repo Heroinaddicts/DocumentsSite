@@ -1,0 +1,47 @@
+{
+  "id": "fd-6709090cd7f18a31dc62",
+  "name": "File::DelFile",
+  "description": "移除指定的单个文件系统条目。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeSystem::File::DelFile",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 133,
+          "condition": "",
+          "declaration": "bool DelFile(const std::string& path);",
+          "parameters": [
+            {
+              "name": "path",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要访问的文件或目录路径。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "单个文件系统条目的删除结果。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入已核对的 UTF-8 文件路径。存在性检查未找到目标时直接返回 true，其他情况按 remove 的结果返回。底层也可移除空目录，需要限定文件类型时先调用 FileExists。",
+      "example": "namespace Files = FoundationUtils::SafeSystem::File;\nif (Files::FileExists(temporaryFile)) {\n    const bool removed = Files::DelFile(temporaryFile);\n}"
+    }
+  }
+}

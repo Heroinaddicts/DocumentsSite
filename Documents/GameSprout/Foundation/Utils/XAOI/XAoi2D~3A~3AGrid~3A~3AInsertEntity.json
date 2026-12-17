@@ -1,0 +1,47 @@
+{
+  "id": "fd-1b196148868c43678a8d",
+  "name": "XAoi2D::Grid::InsertEntity",
+  "description": "将实体指针加入当前网格集合。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::XAoi2D::Grid::InsertEntity",
+      "header": "XAOI.hpp",
+      "source": "Utils/XAOI.hpp",
+      "signatures": [
+        {
+          "line": 65,
+          "condition": "",
+          "declaration": "__forceinline void InsertEntity(Entity* const entity);",
+          "parameters": [
+            {
+              "name": "entity",
+              "type": "Entity* const",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "将要加入或移出集合的实体指针。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "要求指针有效且此前未加入。重复插入会触发断言。此操作只修改网格集合，完整空间登记应使用 XAoi2D::Insert。",
+      "example": "// grid 与 entity 是单独构建且相互对应的对象\ngrid.InsertEntity(&entity);"
+    }
+  }
+}

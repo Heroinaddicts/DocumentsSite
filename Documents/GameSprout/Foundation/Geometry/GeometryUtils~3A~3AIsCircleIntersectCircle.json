@@ -1,0 +1,92 @@
+{
+  "id": "fd-98478f4947a586f02fdf",
+  "name": "GeometryUtils::IsCircleIntersectCircle",
+  "description": "判断两个圆是否相交或包含。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::GeometryUtils::IsCircleIntersectCircle",
+      "header": "Geometry/GeometryUtils.h",
+      "source": "FoundationApi/Geometry/GeometryUtils.h",
+      "signatures": [
+        {
+          "line": 321,
+          "condition": "",
+          "declaration": "__forceinline static bool IsCircleIntersectCircle(const Vector2& center1, float radius1, const Vector2& center2, float radius2);",
+          "parameters": [
+            {
+              "name": "center1",
+              "type": "const Vector2&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "第一个圆的圆心。",
+              "constraints": []
+            },
+            {
+              "name": "radius1",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "第一个圆的半径。",
+              "constraints": [
+                {
+                  "operator": "gte",
+                  "value": "0",
+                  "description": "半径应为非负数。"
+                }
+              ]
+            },
+            {
+              "name": "center2",
+              "type": "const Vector2&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "第二个圆的圆心。",
+              "constraints": []
+            },
+            {
+              "name": "radius2",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "第二个圆的半径。",
+              "constraints": [
+                {
+                  "operator": "gte",
+                  "value": "0",
+                  "description": "半径应为非负数。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "两个圆盘相交、相切或包含时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "依次传入两组圆心和非负半径。比较圆心距离平方与半径和的平方，并计入 Epsilon。",
+      "example": "using namespace Foundation;\nauto result = GeometryUtils::IsCircleIntersectCircle({0,0}, 1, {2,0}, 1);"
+    }
+  }
+}

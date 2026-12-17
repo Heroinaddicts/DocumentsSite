@@ -1,0 +1,58 @@
+{
+  "id": "fd-8a7c5d658348cbf49b5e",
+  "name": "IWebSocketsServer::OnMallocWebSocketSession",
+  "description": "为被动接入提供独立会话。",
+  "order": 28,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IWebSocketsServer::OnMallocWebSocketSession",
+      "header": "IWebSocketsApi.h",
+      "source": "FoundationApi/IWebSocketsApi.h",
+      "signatures": [
+        {
+          "line": 183,
+          "condition": "",
+          "declaration": "virtual IWebSocketSession* OnMallocWebSocketSession(const char* remoteIp, const int remotePort) = 0;",
+          "parameters": [
+            {
+              "name": "remoteIp",
+              "type": "const char*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次连接对端的 IP 地址。",
+              "constraints": []
+            },
+            {
+              "name": "remotePort",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次连接的对端端口。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IWebSocketSession*",
+              "description": "为当前连接提供的 WebSocket 会话指针。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "在更新时接收临时地址字符串和端口值，端口可能未知。返回未绑定且会持续存活的会话，返回 nullptr 时关闭此次接入。",
+      "example": "// 派生服务暂时不分配会话\nFoundation::IWebSocketSession* OnMallocWebSocketSession(\n    const char*, int) override { return nullptr; }"
+    }
+  }
+}

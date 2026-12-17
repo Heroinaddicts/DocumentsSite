@@ -1,0 +1,58 @@
+{
+  "id": "fd-4007d9401719dabac015",
+  "name": "fVectorResult",
+  "description": "声明同时接收布尔状态和字符串数组引用的回调类型。",
+  "order": 34,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "Foundation::fVectorResult",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 85,
+          "condition": "",
+          "declaration": "using fVectorResult = std::function<void(bool, const std::vector<std::string>&)>;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "结果列表是否有效。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const std::vector<std::string>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次返回的字符串集合，回调结束前按需复制。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "数组按常量引用传递，需要长期保存时复制。当前会话的集合命令通过 fRedisResult 和 _Children 提供结构化值。",
+      "example": "Foundation::fVectorResult callback = [](bool ok, const auto& items) {\n    if (ok) { const auto count = items.size(); }\n};"
+    }
+  }
+}

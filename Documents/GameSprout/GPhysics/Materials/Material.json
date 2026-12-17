@@ -1,0 +1,59 @@
+{
+  "id": "gphysics-material",
+  "name": "Material",
+  "description": "为单个碰撞形状设置摩擦、反弹及各自的合成方式。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GPhysics::Material",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 42,
+          "condition": "",
+          "declaration": "struct Material {\n    float Friction = 0.6f, Restitution = 0;\n    CombineMode FrictionCombine = CombineMode::Average, RestitutionCombine = CombineMode::Average;\n    bool operator==(const Material &) const = default;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Friction",
+          "type": "float",
+          "value": "0.6f",
+          "description": "有限且不小于零的摩擦系数，可大于 1。"
+        },
+        {
+          "name": "Restitution",
+          "type": "float",
+          "value": "0",
+          "description": "有限的恢复系数，取值范围为 [0, 1]。"
+        },
+        {
+          "name": "FrictionCombine",
+          "type": "CombineMode",
+          "value": "CombineMode::Average",
+          "description": "接触时合成摩擦系数的候选规则。"
+        },
+        {
+          "name": "RestitutionCombine",
+          "type": "CombineMode",
+          "value": "CombineMode::Average",
+          "description": "接触时合成恢复系数的候选规则。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "系数非有限、摩擦为负、恢复系数越界或模式无效。",
+          "effect": "PutBody 返回 false 并写入形状设置错误。修正源材质后重新提交。"
+        }
+      ],
+      "threading": "可在任意线程构造和复制独立值。共享同一对象时，调用方需同步写入。",
+      "lifetime": "按值保存，不借用物理世界或外部存储。",
+      "usage": "写入 Shape::Surface 后再提交刚体。发生接触时按两个实际相遇的子形状合成系数。触发接触没有实体碰撞响应。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleMaterial() {\n    using namespace GPhysics;\n    Material rubber;\n    rubber.Friction = 0.9f;\n    rubber.Restitution = 0.7f;\n    rubber.RestitutionCombine = CombineMode::Maximum;\n    Shape sphere;\n    sphere.Type = ShapeType::Sphere;\n    sphere.Surface = rubber;\n    return sphere.Surface.Restitution == 0.7f;\n}"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "fd-5f4d27bfb1f85b32c15a",
+  "name": "IWebSocketPipe::Close",
+  "description": "标记管道关闭并提交关闭请求。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IWebSocketPipe::Close",
+      "header": "IWebSocketsApi.h",
+      "source": "FoundationApi/IWebSocketsApi.h",
+      "signatures": [
+        {
+          "line": 31,
+          "condition": "",
+          "declaration": "virtual void Close() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "重复调用不会重复提交。调用后停止通过此管道发送，不要提前销毁待接收断开事件的会话。",
+      "example": "using CloseFn = decltype(&Foundation::IWebSocketPipe::Close);"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "fd-545a5412ba983141b7f3",
+  "name": "Vector2",
+  "description": "二维单精度向量。",
+  "order": 65,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::Vector2",
+      "header": "Geometry/Vector2.h",
+      "source": "FoundationApi/Geometry/Vector2.h",
+      "signatures": [
+        {
+          "line": 9,
+          "condition": "",
+          "declaration": "struct Vector2 {\n    __forceinline Vector2(const float x_, const float y_);\n    __forceinline Vector2(const Vector2& v);\n    __forceinline Vector2();\n    __forceinline Vector2(const int def);\n    __forceinline Vector2(const float def);\n    float x;\n    float y;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "x",
+          "type": "float",
+          "value": "",
+          "description": "二维向量沿 X 轴的浮点分量，默认 0，单位取决于所用坐标系。"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "value": "",
+          "description": "二维向量沿 Y 轴的浮点分量，默认 0，正方向由所用坐标系决定。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "默认构造得到零向量。用一个标量可同时初始化所有分量，也可以分别指定 x、y。",
+      "example": "using namespace Foundation;\nVector2 position{3,4};"
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "fd-2f5208c185b4de0914fc",
+  "name": "Vector3::operator-",
+  "description": "计算两个向量的差。",
+  "order": 33,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::Vector3::operator-",
+      "header": "Geometry/Vector3.h",
+      "source": "FoundationApi/Geometry/Vector3.h",
+      "signatures": [
+        {
+          "line": 73,
+          "condition": "",
+          "declaration": "__forceinline Vector3 operator-(const Vector3& b);",
+          "parameters": [
+            {
+              "name": "b",
+              "type": "const Vector3&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "参与运算的第二个向量。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector3",
+              "description": "逐分量计算左侧减右侧所得的向量。"
+            }
+          ]
+        },
+        {
+          "line": 108,
+          "condition": "",
+          "declaration": "__forceinline Vector3 operator-(const Vector3& v) const;",
+          "parameters": [
+            {
+              "name": "v",
+              "type": "const Vector3&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "运算符右侧的向量。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector3",
+              "description": "逐分量计算左侧减右侧所得的向量。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "左操作数减去右操作数。用终点减起点可以得到位移。",
+      "example": "using namespace Foundation;\nauto delta = Vector3{4,5,1} - Vector3{3,4,0};"
+    }
+  }
+}

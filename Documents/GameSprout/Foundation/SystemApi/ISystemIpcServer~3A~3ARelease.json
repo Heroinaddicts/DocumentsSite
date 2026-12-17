@@ -1,0 +1,35 @@
+{
+  "id": "fd-43f5b2d8cb93ed5246ec",
+  "name": "ISystemIpcServer::Release",
+  "description": "回收本机监听服务及其底层资源。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ISystemIpcServer::Release",
+      "header": "ISystemApi.h",
+      "source": "FoundationApi/ISystemApi.h",
+      "signatures": [
+        {
+          "line": 134,
+          "condition": "",
+          "declaration": "virtual void Release() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "可以直接释放仍在监听的服务，已有连接也会关闭。释放后服务端指针及其端点引用均失效，不要重复调用。",
+      "example": "server->Release();\nserver = nullptr;"
+    }
+  }
+}

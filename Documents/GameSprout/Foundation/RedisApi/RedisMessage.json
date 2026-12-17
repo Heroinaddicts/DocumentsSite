@@ -1,0 +1,48 @@
+{
+  "id": "fd-080680a876ba9b0079eb",
+  "name": "RedisMessage",
+  "description": "描述订阅频道收到的一条消息。",
+  "order": 30,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::RedisMessage",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 68,
+          "condition": "",
+          "declaration": "struct RedisMessage {\n    std::string _Channel;\n    std::string _Pattern;\n    std::string _Data;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Channel",
+          "type": "std::string",
+          "value": "",
+          "description": "实际收到消息的频道名。"
+        },
+        {
+          "name": "_Pattern",
+          "type": "std::string",
+          "value": "",
+          "description": "预留的匹配模式字段，当前普通频道订阅收到消息时保持为空。"
+        },
+        {
+          "name": "_Data",
+          "type": "std::string",
+          "value": "",
+          "description": "发布方传入的消息字节，可能含零字节，应按 Size 返回的长度处理。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "读取 _Channel 与 _Data。普通频道订阅仅填充频道和载荷，_Pattern 未设置。跨回调使用时复制消息。",
+      "example": "const Foundation::RedisMessage copy = message;"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "fd-00d2aa9d48615a0c5c28",
+  "name": "iQueue::Count",
+  "description": "查询队列报告的元素数量。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::SafeQueue::iQueue::Count",
+      "header": "SafeQueue.hpp",
+      "source": "Utils/SafeQueue.hpp",
+      "signatures": [
+        {
+          "line": 17,
+          "condition": "",
+          "declaration": "virtual int Count() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "int",
+              "description": "队列报告的元素数量。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "返回 int 数值。生产者和消费者同时运行时数量随时可能变化，适合统计，实际可读性应由 Pull 确认。",
+      "example": "const int count = entries.Count();"
+    }
+  }
+}

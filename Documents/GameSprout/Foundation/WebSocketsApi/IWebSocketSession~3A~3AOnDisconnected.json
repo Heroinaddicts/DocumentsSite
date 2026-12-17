@@ -1,0 +1,35 @@
+{
+  "id": "fd-1585054107df6ff4866b",
+  "name": "IWebSocketSession::OnDisconnected",
+  "description": "处理管道解绑后的断开通知。",
+  "order": 26,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IWebSocketSession::OnDisconnected",
+      "header": "IWebSocketsApi.h",
+      "source": "FoundationApi/IWebSocketsApi.h",
+      "signatures": [
+        {
+          "line": 153,
+          "condition": "",
+          "declaration": "virtual void OnDisconnected();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "受保护的扩展点，供派生类实现或使用。\n此时 WebSocketPipe() 已返回 nullptr。清理本地缓冲区并使所有借用管道引用失效。",
+      "example": "// 派生会话中清空残余数据\nstd::string pending;\nvoid OnDisconnected() override { pending.clear(); }"
+    }
+  }
+}

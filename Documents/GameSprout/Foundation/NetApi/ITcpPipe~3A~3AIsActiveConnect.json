@@ -1,0 +1,35 @@
+{
+  "id": "fd-44e20777d0ebe266dafb",
+  "name": "ITcpPipe::IsActiveConnect",
+  "description": "判断管道是否由本端主动发起。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITcpPipe::IsActiveConnect",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 55,
+          "condition": "",
+          "declaration": "virtual bool IsActiveConnect() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示由本端主动发起连接。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "返回 true 表示主动发起，false 表示被动接入。连接是否就绪由会话事件确定。",
+      "example": "using IsActiveConnectFn = decltype(&Foundation::ITcpPipe::IsActiveConnect);"
+    }
+  }
+}

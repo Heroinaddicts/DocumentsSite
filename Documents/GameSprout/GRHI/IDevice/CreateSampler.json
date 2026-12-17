@@ -1,0 +1,58 @@
+{
+  "id": "grhi-5b38e3d3bb66f219a8cc",
+  "name": "CreateSampler",
+  "description": "创建可在不同纹理和片元槽间复用的采样规则。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::IDevice::CreateSampler",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 583,
+          "condition": "",
+          "declaration": "virtual ISampler* CreateSampler(const SamplerDesc& desc) = 0;",
+          "parameters": [
+            {
+              "name": "desc",
+              "type": "const SamplerDesc&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "过滤与寻址配置。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "MaxAnisotropy",
+                  "description": "必须是 [1, 16] 范围内的有限数，1 表示关闭。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "ISampler*",
+              "description": "成功返回采样器。失败返回 nullptr，立即从本设备的 GetLastError 复制原因。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "枚举非法、各向异性参数越界或底层采样器创建失败",
+          "effect": "返回 nullptr。检查描述并依据设备错误恢复。"
+        }
+      ],
+      "threading": "在设备所属线程调用，与该设备的资源创建和销毁串行。",
+      "lifetime": "调用只借用描述。资源由调用方 delete。凡被命令引用，均须保持有效至提交或成功取消，并先于设备销毁。",
+      "usage": "先指定放缩和 mip 过滤、各轴寻址，再创建对象。用 SetFragmentTextureSampler 同时提供纹理与采样器。",
+      "example": "// device 为当前设备。横向平铺，纵向保持边缘色。\nSamplerDesc desc{};\ndesc.AddressU = AddressMode::Repeat;\ndesc.AddressV = AddressMode::ClampToEdge;\ndesc.MipFilter = FilterMode::Linear;\ndesc.MaxAnisotropy = 4.0f;\nstd::unique_ptr<ISampler> filter(device->CreateSampler(desc));\nif (!filter) return;"
+    }
+  }
+}

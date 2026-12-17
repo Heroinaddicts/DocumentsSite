@@ -1,0 +1,35 @@
+{
+  "id": "fd-67847ed633a193fa577e",
+  "name": "RedisMessage::Data",
+  "description": "借用订阅消息的载荷地址。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::RedisMessage::Data",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 73,
+          "condition": "",
+          "declaration": "__forceinline const char* Data() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const char*",
+              "description": "结果对象中数据的借用地址，按 Size() 指定的长度读取。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "按 Size() 给出的字节数读取，不能假定消息是以零结尾的纯文本。回调结束前复制需要保留的字节。",
+      "example": "std::string payload(message.Data(), message.Size());"
+    }
+  }
+}

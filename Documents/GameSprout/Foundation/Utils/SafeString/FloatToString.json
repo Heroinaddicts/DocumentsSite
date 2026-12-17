@@ -1,0 +1,47 @@
+{
+  "id": "fd-777a7af2c838255a34ea",
+  "name": "FloatToString",
+  "description": "按固定小数格式输出 float。",
+  "order": 27,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeString::FloatToString",
+      "header": "SafeString.hpp",
+      "source": "Utils/SafeString.hpp",
+      "signatures": [
+        {
+          "line": 223,
+          "condition": "",
+          "declaration": "__forceinline std::string FloatToString(const float value);",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待格式化为字符串的数值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::string",
+              "description": "格式化后的字符串。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "使用 %f 的默认精度保留六位小数并舍入。若需指定显示精度，请在调用端自行格式化。",
+      "example": "auto text = FoundationUtils::SafeString::FloatToString(1.5f); // 1.500000"
+    }
+  }
+}

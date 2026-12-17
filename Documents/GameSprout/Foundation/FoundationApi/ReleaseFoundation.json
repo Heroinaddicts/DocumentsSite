@@ -1,0 +1,47 @@
+{
+  "id": "fd-f4623f279d9a1acd46df",
+  "name": "ReleaseFoundation",
+  "description": "关闭基础服务并销毁由库创建的实例。",
+  "order": 23,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "ReleaseFoundation",
+      "header": "FoundationExport.h",
+      "source": "FoundationApi/FoundationExport.h",
+      "signatures": [
+        {
+          "line": 118,
+          "condition": "",
+          "declaration": "extern \"C\" API void CALL ReleaseFoundation(Foundation::FoundationApi* foundation) noexcept;",
+          "parameters": [
+            {
+              "name": "foundation",
+              "type": "Foundation::FoundationApi*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "由对应创建入口返回、等待释放的实例。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "空指针直接返回。有效实例会先执行 Release 再被删除，先前已调用 Release 也可使用本入口销毁。调用后清空实例和借用指针，绝不能重复传入已销毁对象。",
+      "example": "ReleaseFoundation(api);\napi = nullptr;"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "fd-e9df136b8c417e86b353",
+  "name": "IRedisSession::AsyncTTL",
+  "description": "查询键剩余的过期秒数。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IRedisSession::AsyncTTL",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 107,
+          "condition": "",
+          "declaration": "virtual void AsyncTTL(const std::string& key, const fRedisResult& callback) = 0;",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要读取或修改的 Redis 键。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "const fRedisResult&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收本次 Redis 操作状态或命令回复的回调。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "成功时读取 _Value._Integer。非负值表示剩余秒数，-1 表示没有过期时间，-2 表示键不存在。失败时不能把默认整数值当成过期时间。",
+      "example": "cache->AsyncTTL(key, [](const Foundation::RedisResult& r) {\n    if (r.Success()) { const auto seconds = r._Value._Integer; }\n});"
+    }
+  }
+}

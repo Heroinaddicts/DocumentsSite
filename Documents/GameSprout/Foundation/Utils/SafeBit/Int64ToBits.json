@@ -1,0 +1,47 @@
+{
+  "id": "fd-caf5b1d751633ad40496",
+  "name": "Int64ToBits",
+  "description": "按从高到低的顺序展开 64 位整数。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeBit::Int64ToBits",
+      "header": "SafeBit.hpp",
+      "source": "Utils/SafeBit.hpp",
+      "signatures": [
+        {
+          "line": 53,
+          "condition": "",
+          "declaration": "__forceinline std::vector<bool> Int64ToBits(Int64 value);",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "Int64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待分解的整数值，输出按高位在前排列。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::vector<bool>",
+              "description": "高位在前的位向量。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "返回长度固定为 64 的 std::vector<bool>。下标 0 对应最高位，下标 63 对应最低位。可将结果传给 BitsToInt64 还原数值。",
+      "example": "auto bits = FoundationUtils::SafeBit::Int64ToBits(5);\n// 末三位是 true、false、true"
+    }
+  }
+}

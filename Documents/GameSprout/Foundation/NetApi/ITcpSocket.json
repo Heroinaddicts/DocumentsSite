@@ -1,0 +1,36 @@
+{
+  "id": "fd-1ba77dc26c4b9a68e408",
+  "name": "ITcpSocket",
+  "description": "保存当前 TCP 管道的只读绑定。",
+  "order": 39,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::ITcpSocket",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 59,
+          "condition": "",
+          "declaration": "class ITcpSocket : public ISocket {\npublic:\n    virtual ~ITcpSocket();\n    ITcpSocket();\n    ITcpPipe* const& _Pipe;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Pipe",
+          "type": "ITcpPipe* const&",
+          "value": "",
+          "description": "当前绑定的 TCP 管道指针只读引用，未绑定时为空。管道由网络模块管理。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "构造后 _Pipe 为空，指针由传输层更新。会话关闭并解绑后，以前借用的管道不再有效。",
+      "example": "Foundation::ITcpSocket socket;\nconst bool bound = socket._Pipe != nullptr;"
+    }
+  }
+}

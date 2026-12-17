@@ -1,0 +1,47 @@
+{
+  "id": "fd-774f2d0e75436e448cdd",
+  "name": "StringToUInt16",
+  "description": "把十进制文本解析为 16 位无符号整数。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeString::StringToUInt16",
+      "header": "SafeString.hpp",
+      "source": "Utils/SafeString.hpp",
+      "signatures": [
+        {
+          "line": 110,
+          "condition": "",
+          "declaration": "__forceinline UInt16 StringToUInt16(const std::string& str);",
+          "parameters": [
+            {
+              "name": "str",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要解析的文本。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "UInt16",
+              "description": "转换后的 UInt16 数值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入前检查负号。检查转换值是否超过 65535。未解析出数字或遇到多余尾字符或检测到越界时触发断言，继续执行时返回 0。",
+      "example": "auto number = FoundationUtils::SafeString::StringToUInt16(\"1024\");"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "fd-97491dcc04d5dc2adc37",
+  "name": "OUT",
+  "description": "标记由调用方提供的输出参数。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "OUT",
+      "header": "MultiSys.hpp",
+      "source": "Utils/MultiSys.hpp",
+      "signatures": [
+        {
+          "line": 39,
+          "condition": "",
+          "declaration": "#define OUT",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "该宏展开为空。应提供可写的引用或有效指针，并根据函数的返回值读取结果。",
+      "example": "bool readCount(OUT UInt32& count);"
+    }
+  }
+}

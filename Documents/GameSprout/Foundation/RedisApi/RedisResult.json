@@ -1,0 +1,48 @@
+{
+  "id": "fd-ad085e5332475f2f0399",
+  "name": "RedisResult",
+  "description": "携带一次连接、命令或订阅操作的状态、原因及回复。",
+  "order": 29,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::RedisResult",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 58,
+          "condition": "",
+          "declaration": "struct RedisResult {\n    eRedisCode _Code = eRedisCode::Success;\n    std::string _Error;\n    RedisValue _Value;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Code",
+          "type": "eRedisCode",
+          "value": "eRedisCode::Success",
+          "description": "操作状态，Success 表示请求已完成，具体返回内容由 _Value 表示。"
+        },
+        {
+          "name": "_Error",
+          "type": "std::string",
+          "value": "",
+          "description": "客户端操作失败原因或服务端错误回复的诊断文本。"
+        },
+        {
+          "name": "_Value",
+          "type": "RedisValue",
+          "value": "",
+          "description": "本次命令的结构化回复，先判断 _Type 再读取相应字段。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "Success() 成功后按 _Value._Type 解释返回值。若失败，检查 _Code 与 _Error。回调传入的引用只借用到返回为止。",
+      "example": "if (!reply.Success()) { const auto reason = reply._Error; }"
+    }
+  }
+}

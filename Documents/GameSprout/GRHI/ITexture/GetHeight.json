@@ -1,0 +1,35 @@
+{
+  "id": "grhi-31f40e54df11e24b64ae",
+  "name": "GetHeight",
+  "description": "取得纹理第 0 级的像素高度。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::ITexture::GetHeight",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 362,
+          "condition": "",
+          "declaration": "virtual uint32_t GetHeight() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "uint32_t",
+              "description": "返回创建时的 Height，单位为像素。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "随所属设备串行使用。查询或绑定期间不得并发释放资源。",
+      "lifetime": "资源由调用方 delete。凡被命令引用，均须保持有效至提交或成功取消，并先于设备销毁。查询结果按值返回。",
+      "usage": "上传第 0 级连续行时用该值检查行数。立方体返回单个面的高度。",
+      "example": "// texture 为有效二维纹理，选择底部一行。\nauto row = texture->GetHeight() - 1;"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "grhi-b2ff3237a77c3c6af359",
+  "name": "GetDimension",
+  "description": "区分单层二维纹理和六面立方体纹理。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::ITexture::GetDimension",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 373,
+          "condition": "",
+          "declaration": "virtual TextureDimension GetDimension() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "TextureDimension",
+              "description": "返回 TextureDimension，接口默认实现为 Texture2D。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "随所属设备串行使用。查询或绑定期间不得并发释放资源。",
+      "lifetime": "资源由调用方 delete。凡被命令引用，均须保持有效至提交或成功取消，并先于设备销毁。查询结果按值返回。",
+      "usage": "据此确定可上传的层索引范围。同步读回入口只接受 Texture2D。",
+      "example": "// texture 为有效纹理。\nauto faces = texture->GetDimension() == TextureDimension::Cube ? 6u : 1u;"
+    }
+  }
+}

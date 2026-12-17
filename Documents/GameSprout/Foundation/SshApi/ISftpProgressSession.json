@@ -1,0 +1,29 @@
+{
+  "id": "fd-04f4262f9dd8feea9cac",
+  "name": "ISftpProgressSession",
+  "description": "提供临时传输阶段的观察入口。",
+  "order": 39,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::ISftpProgressSession",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 174,
+          "condition": "",
+          "declaration": "class ISftpProgressSession {\npublic:\n    virtual ~ISftpProgressSession() = default;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "观察函数属于会话，在 Update 线程执行，独立于字节进度和完成通知。",
+      "example": "using Progress = Foundation::ISftpProgressSession;"
+    }
+  }
+}

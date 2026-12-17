@@ -1,0 +1,34 @@
+{
+  "id": "gphysics-meshcookcache-destroy-meshcookcache",
+  "name": "MeshCookCache::~MeshCookCache",
+  "description": "在全部借用世界销毁后释放缓存条目和比较用几何。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GPhysics::MeshCookCache::~MeshCookCache",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 140,
+          "condition": "",
+          "declaration": "~MeshCookCache();",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "在借用它的世界之前销毁缓存。",
+          "effect": "世界保留的缓存引用悬空，后续访问不安全。通过作用域顺序避免提前销毁。"
+        }
+      ],
+      "threading": "缓存及借用它的全部 World 在同一所属线程上串行使用。",
+      "lifetime": "缓存销毁时所有借用 World 必须已销毁。之前按值取得的 MeshCookStatistics 仍然有效。",
+      "usage": "可用嵌套作用域或正确的成员声明顺序保证世界先析构。清空刚体列表不会结束世界与缓存的借用关系。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleMeshCookCacheDestroyMeshCookCache() {\n    using namespace GPhysics;\n    MeshCookCache cache;\n    {\n        World world;\n        std::string error;\n        if (!world.Initialize(error, &cache)) return false;\n    }\n    return true;\n}"
+    }
+  }
+}

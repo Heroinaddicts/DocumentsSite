@@ -1,0 +1,35 @@
+{
+  "id": "fd-868627d93be2b96af36d",
+  "name": "File::GetDirectoryOfCurrentExe",
+  "description": "取得宿主可执行程序所在的目录。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeSystem::File::GetDirectoryOfCurrentExe",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 97,
+          "condition": "",
+          "declaration": "const std::string& GetDirectoryOfCurrentExe();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const std::string&",
+              "description": "当前可执行文件所在目录的路径引用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "根据缓存的可执行路径取父目录，返回 UTF-8 字符串的只读引用。该目录独立于当前工作目录，使用前检查空值。",
+      "example": "namespace Files = FoundationUtils::SafeSystem::File;\nconst auto& dir = Files::GetDirectoryOfCurrentExe();\nif (dir.empty()) return;\nconst auto config = Files::PathFromUtf8(dir) / \"config.json\";"
+    }
+  }
+}

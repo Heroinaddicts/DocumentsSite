@@ -1,0 +1,102 @@
+{
+  "id": "fd-1689fe8f660cc06001da",
+  "name": "File::EnumerateDirectory",
+  "description": "把目录下的文件和目录条目追加到现有数组中。",
+  "order": 23,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeSystem::File::EnumerateDirectory",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 151,
+          "condition": "",
+          "declaration": "int EnumerateDirectory(const std::string& directory, const std::string& extension, OUT std::vector<FileInfo>& files, bool recursive = true, const std::set<std::string>& rejectDirectories = {}, const std::set<std::string>& rejectExtensions = {});",
+          "parameters": [
+            {
+              "name": "directory",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "开始枚举的根目录。",
+              "constraints": []
+            },
+            {
+              "name": "extension",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "筛选文件的后缀，不含点，* 表示接受全部。",
+              "constraints": []
+            },
+            {
+              "name": "files",
+              "type": "std::vector<FileInfo>&",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收本次找到的条目，追加到已有数组。",
+              "constraints": []
+            },
+            {
+              "name": "recursive",
+              "type": "bool",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "true",
+              "nullable": null,
+              "unit": "",
+              "description": "是否遍历所有子目录。",
+              "constraints": []
+            },
+            {
+              "name": "rejectDirectories",
+              "type": "const std::set<std::string>&",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "{}",
+              "nullable": null,
+              "unit": "",
+              "description": "按目录名排除的子树集合。",
+              "constraints": []
+            },
+            {
+              "name": "rejectExtensions",
+              "type": "const std::set<std::string>&",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "{}",
+              "nullable": null,
+              "unit": "",
+              "description": "不纳入结果的文件后缀集合。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "int",
+              "description": "本次新增的条目数量，不包含根目录。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "返回本次追加数量，不含根目录本身。默认递归，false 只查直接子项。扩展名不带点，按大小写精确匹配，* 接受全部文件。目录排除集按目录名匹配，匹配后跳过整个子树。文件过滤不会隐藏普通目录条目。无效路径可返回 0，遍历出错时可能只得到部分结果。",
+      "example": "namespace Files = FoundationUtils::SafeSystem::File;\nstd::vector<Files::FileInfo> entries;\nconst int added = Files::EnumerateDirectory(\n    root, \"cpp\", entries, true, {\".git\", \"build\"});\nfor (const auto& entry : entries) {\n    if (!entry._IsDirectory) std::puts(entry._Name.c_str());\n}"
+    }
+  }
+}

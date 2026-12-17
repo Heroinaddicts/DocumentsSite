@@ -1,0 +1,41 @@
+{
+  "id": "grhi-f8492ff0eb6374e8a548",
+  "name": "ColorTargetView",
+  "description": "借用一份离屏颜色附件或当前命令取得的窗口绘制目标。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GRHI::ColorTargetView",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 271,
+          "condition": "",
+          "declaration": "struct ColorTargetView {\n    uint64_t Token = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Token",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "由设备分配的不透明标记。0 表示无颜色附件，不能自行拼装、修改或解引用。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "标记失效或来自其他命令的窗口帧",
+          "effect": "BeginRenderPass 失败。重新取得当前目标的视图。"
+        }
+      ],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "视图没有独立所有权。纹理视图到纹理释放为止，窗口帧视图到本次提交为止。",
+      "usage": "从 GetColorTargetView 或已就绪的 SurfaceFrame 取得。直接交给 RenderPassDesc，窗口帧不能跨命令复用。",
+      "example": "// target 是 device 上可写的颜色纹理。\nColorTargetView output = target->GetColorTargetView();\nif (output.Token == 0) return;\nauto* list = device->AcquireCommandBuffer();\nif (!list) return;\nRenderPassDesc desc{};\ndesc.ColorTarget = output;\ndesc.ClearColor = {0.2f, 0.3f, 0.4f, 1.0f};\nauto* p = list->BeginRenderPass(desc);\nif (!p) {\n    if (!device->Cancel(list)) device->Submit(list);\n    return;\n}\nlist->EndRenderPass(p);\nif (!device->Submit(list)) return;"
+    }
+  }
+}

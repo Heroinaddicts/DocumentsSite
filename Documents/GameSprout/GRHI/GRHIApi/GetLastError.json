@@ -1,0 +1,35 @@
+{
+  "id": "grhi-3ecf21ec97423fea2034",
+  "name": "GetLastError",
+  "description": "读取最近一次创建设备产生的错误信息。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::GRHIApi::GetLastError",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 647,
+          "condition": "",
+          "declaration": "virtual const std::string & GetLastError() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const std::string&",
+              "description": "返回入口所持错误字符串的常量引用。创建设备成功后为空。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在主线程访问共享入口，创建设备与销毁入口须串行。",
+      "lifetime": "引用有效至下一次 CreateDevice 或入口销毁，若需保留请立即复制。",
+      "usage": "只在 CreateDevice 失败后查询该入口。具体设备上的资源、取帧、绘制与提交错误从 IDevice::GetLastError 读取。",
+      "example": "// savedId 是之前选中的标识。必须处理此次创建失败。\nstd::unique_ptr<IDevice> selected(api->CreateDevice(savedId));\nif (!selected) {\n    std::string diagnostic = api->GetLastError();\n    // 先记录 diagnostic，再决定是否改用默认设备。\n    return;\n}"
+    }
+  }
+}

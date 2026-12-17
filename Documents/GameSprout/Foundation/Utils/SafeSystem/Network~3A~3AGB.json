@@ -1,0 +1,29 @@
+{
+  "id": "fd-edb8f2e364eff607d0a8",
+  "name": "Network::GB",
+  "description": "按二进制进位表示吉字节容量。",
+  "order": 28,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "FoundationUtils::SafeSystem::Network::GB",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 39,
+          "condition": "",
+          "declaration": "inline constexpr UInt64 GB = 1024 * MB;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "等于 1024 MB，即 1,073,741,824 字节。适合计算磁盘或内存容量阈值，结果使用 64 位整数保存。",
+      "example": "constexpr UInt64 minimumBytes = 4 * FoundationUtils::SafeSystem::Network::GB;"
+    }
+  }
+}

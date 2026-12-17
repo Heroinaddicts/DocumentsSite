@@ -1,0 +1,29 @@
+{
+  "id": "fd-e8ee8275d4fe2d46a11f",
+  "name": "ISftpSession",
+  "description": "提供单操作的 SFTP 会话。",
+  "order": 27,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::ISftpSession",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 46,
+          "condition": "",
+          "declaration": "class ISftpSession {\npublic:\n    virtual ~ISftpSession();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "由提供方持有，调用方在 Update 线程借用至 Disconnected。文件上传、目录操作和可选发布能力共享一个操作位置，忙时请求被拒绝。",
+      "example": "Foundation::ISftpSession* session = nullptr;"
+    }
+  }
+}

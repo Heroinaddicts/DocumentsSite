@@ -1,0 +1,66 @@
+{
+  "id": "fd-4018513b86841fdcec53",
+  "name": "HttpResponse",
+  "description": "保存请求完成时的传输信息与响应内容。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::HttpResponse",
+      "header": "IHttpApi.h",
+      "source": "FoundationApi/IHttpApi.h",
+      "signatures": [
+        {
+          "line": 64,
+          "condition": "",
+          "declaration": "struct HttpResponse final {\n    UInt64 _RequestId = 0;\n    Int64 _StatusCode = 0;\n    std::vector<HttpHeader> _Headers;\n    std::vector<UInt8> _Body;\n    std::string _FinalUrl;\n    HttpError _Error;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_RequestId",
+          "type": "UInt64",
+          "value": "0",
+          "description": "关联提交结果和分块通知的请求编号，0 为未赋值。"
+        },
+        {
+          "name": "_StatusCode",
+          "type": "Int64",
+          "value": "0",
+          "description": "服务器返回的 HTTP 状态码，0 表示未取得。传输成功且状态码为 200 至 299 才判为请求成功。"
+        },
+        {
+          "name": "_Headers",
+          "type": "std::vector<HttpHeader>",
+          "value": "",
+          "description": "依接收顺序保存的响应头字段，同名字段可能出现多次。"
+        },
+        {
+          "name": "_Body",
+          "type": "std::vector<UInt8>",
+          "value": "",
+          "description": "已累计的响应体字节，传输失败时可能只有部分内容。"
+        },
+        {
+          "name": "_FinalUrl",
+          "type": "std::string",
+          "value": "",
+          "description": "传输库最终访问的地址，跟随重定向后可能不同于原请求地址。"
+        },
+        {
+          "name": "_Error",
+          "type": "HttpError",
+          "value": "",
+          "description": "传输层的错误详情，业务状态需另查 _StatusCode 和响应体。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "通过 _RequestId 关联请求，结合 _Error、_StatusCode 与 _Body 判断结果。失败时可能只收到部分正文。回调结束后如需留存，应先复制所需字段。",
+      "example": "Foundation::HttpResponse response{};\nresponse._StatusCode = 204;\nconst auto bytes = response._Body.size();"
+    }
+  }
+}

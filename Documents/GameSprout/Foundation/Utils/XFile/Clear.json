@@ -1,0 +1,35 @@
+{
+  "id": "fd-d86bb0f34e1b88bcb14f",
+  "name": "Clear",
+  "description": "将当前已打开的文件截断到零字节。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::XFile::Clear",
+      "header": "XFile.hpp",
+      "source": "Utils/XFile.hpp",
+      "signatures": [
+        {
+          "line": 49,
+          "condition": "",
+          "declaration": "__forceinline void Clear();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "此操作会删除文件的全部内容，仅对已确认可以清空的可写文件调用。先用 Save 刷新缓冲。Clear 不自动复位文件位置，也不报告截断结果，后续可关闭后重新打开。",
+      "example": "// file 指向已确认可清空的临时文件\nfile.Save();\nfile.Clear();\nfile.Close();"
+    }
+  }
+}

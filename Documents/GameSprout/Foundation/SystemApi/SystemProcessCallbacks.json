@@ -1,0 +1,48 @@
+{
+  "id": "fd-cc4d33d31bed3dae2092",
+  "name": "SystemProcessCallbacks",
+  "description": "分别处理标准输出、错误输出和最终退出通知。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::SystemProcessCallbacks",
+      "header": "ISystemApi.h",
+      "source": "FoundationApi/ISystemApi.h",
+      "signatures": [
+        {
+          "line": 69,
+          "condition": "",
+          "declaration": "struct SystemProcessCallbacks final {\n    std::function<void(const std::string&)> _OutputReceived;\n    std::function<void(const std::string&)> _ErrorReceived;\n    std::function<void(const SystemProcessExitInfo&)> _Exited;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_OutputReceived",
+          "type": "std::function<void (const std::string&)>",
+          "value": "",
+          "description": "在 Update 线程传递标准输出片段，片段可能跨行，保留时需复制。"
+        },
+        {
+          "name": "_ErrorReceived",
+          "type": "std::function<void (const std::string&)>",
+          "value": "",
+          "description": "在 Update 线程传递标准错误片段，收到内容本身不能判定进程失败。"
+        },
+        {
+          "name": "_Exited",
+          "type": "std::function<void (const SystemProcessExitInfo&)>",
+          "value": "",
+          "description": "在本次进程所有输出通知后报告退出码和结束原因，可在此收尾并释放捕获状态。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "设置 _CaptureOutput 后按数据块交付内容，单块可能只有半行或半个多字节字符。标准输出和错误通知均早于 _Exited。宿主 Update 线程执行回调，捕获对象要存活至最后通知处理完毕。",
+      "example": "// state 的寿命覆盖进程及所有排队通知。\nFoundation::SystemProcessCallbacks callbacks;\ncallbacks._OutputReceived = [&state](const auto& s) { state.output += s; };\ncallbacks._ErrorReceived = [&state](const auto& s) { state.error += s; };\ncallbacks._Exited = [&state](const auto& exit) { state.exitCode = exit._ExitCode; };"
+    }
+  }
+}

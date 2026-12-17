@@ -1,0 +1,40 @@
+{
+  "id": "grhi-24c5b9fbbed21af9c104",
+  "name": "AcquireCommandBuffer",
+  "description": "从设备获取一条可开始录制的一次性命令。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::IDevice::AcquireCommandBuffer",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 598,
+          "condition": "",
+          "declaration": "virtual ICommandBuffer* AcquireCommandBuffer() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "ICommandBuffer*",
+              "description": "返回由设备持有的新命令。失败返回 nullptr，立即从本设备的 GetLastError 复制原因。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "设备已释放或底层无法分配命令",
+          "effect": "返回 nullptr。未取得命令时无需提交或取消。"
+        }
+      ],
+      "threading": "同一条命令在取得它的线程录制、取帧和提交或取消。涉及窗口时须为窗口主线程，设备访问由调用方串行协调。",
+      "lifetime": "命令由设备管理，禁止自行 delete。提交或成功取消即失效，引用的资源须保持有效到此时。",
+      "usage": "成功后可在 Pass 外录制上传或取得窗口帧。各绘制段逐个开始与结束，最终在同一线程提交或取消。",
+      "example": "// target 是 device 上可写的颜色纹理。\nauto* list = device->AcquireCommandBuffer();\nif (!list) {\n    std::string reason = device->GetLastError();\n    return;\n}\nRenderPassDesc desc{};\ndesc.ColorTarget = target->GetColorTargetView();\ndesc.ClearColor = {0.2f, 0.3f, 0.4f, 1.0f};\nauto* p = list->BeginRenderPass(desc);\nif (!p) {\n    if (!device->Cancel(list)) device->Submit(list);\n    return;\n}\nlist->EndRenderPass(p);\nif (!device->Submit(list)) return;"
+    }
+  }
+}

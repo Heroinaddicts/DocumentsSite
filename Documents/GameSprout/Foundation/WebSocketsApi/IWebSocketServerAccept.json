@@ -1,0 +1,29 @@
+{
+  "id": "fd-9de14d18a9435f7437d8",
+  "name": "IWebSocketServerAccept",
+  "description": "代表一个 WebSocket 监听对象。",
+  "order": 37,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::IWebSocketServerAccept",
+      "header": "IWebSocketsApi.h",
+      "source": "FoundationApi/IWebSocketsApi.h",
+      "signatures": [
+        {
+          "line": 172,
+          "condition": "",
+          "declaration": "class IWebSocketServerAccept {\npublic:\n    virtual ~IWebSocketServerAccept();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "通过服务对象借用，生命周期由提供方管理。调用 Release 后不得继续访问。",
+      "example": "Foundation::IWebSocketServerAccept* listener = nullptr;"
+    }
+  }
+}

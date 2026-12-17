@@ -1,0 +1,42 @@
+{
+  "id": "grhi-0616fef6702c82593a7c",
+  "name": "IndexFormat",
+  "description": "决定索引缓冲中每个元素的宽度。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GRHI::IndexFormat",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 227,
+          "condition": "",
+          "declaration": "enum class IndexFormat : uint8_t { UInt16, UInt32 };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "UInt16",
+          "type": "GRHI::IndexFormat",
+          "value": "0",
+          "description": "无符号 16 位，每个索引 2 字节。"
+        },
+        {
+          "name": "UInt32",
+          "type": "GRHI::IndexFormat",
+          "value": "1",
+          "description": "无符号 32 位，每个索引 4 字节，默认格式。"
+        }
+      ],
+      "errors": [],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "值本身不拥有设备资源。使用时按值复制，修改本地副本不会改变已创建的对象。",
+      "usage": "在 SetIndexBuffer 指定格式和按元素宽度对齐的字节偏移。DrawIndexed 的 firstIndex 则按元素计数。",
+      "example": "// pass 已开始，pipeline 声明一个顶点流且无需其他槽位。\n// vertices 至少有三个顶点，indices 含 UInt16 的 0、1、2。\npass->SetPipeline(pipeline);\npass->SetVertexBuffer(0, vertices);\npass->SetIndexBuffer(indices, IndexFormat::UInt16);\npass->DrawIndexed(3);"
+    }
+  }
+}

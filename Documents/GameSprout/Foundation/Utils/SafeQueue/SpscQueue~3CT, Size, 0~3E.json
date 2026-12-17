@@ -1,0 +1,29 @@
+{
+  "id": "fd-b6c16382d0c1a276c591",
+  "name": "SpscQueue<T, Size, 0>",
+  "description": "选择固定容量的单生产者单消费者环形队列。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "FoundationUtils::SafeQueue::SpscQueue<T, Size, 0>",
+      "header": "SafeQueue.hpp",
+      "source": "Utils/SafeQueue.hpp",
+      "signatures": [
+        {
+          "line": 139,
+          "condition": "",
+          "declaration": "template<typename T, int Size> class SpscQueue<T, Size, 0> final",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "Size 必须是正的二次幂，T 必须可平凡复制，平台的 32 位原子操作须始终无锁。只允许一个生产者调用 TryPush 和一个消费者调用 Pull。没有自动扩容、Count 或阻塞等待。",
+      "example": "FoundationUtils::SafeQueue::SpscQueue<unsigned, 4, 0> queue;\nconst bool written = queue.TryPush(7u);\nunsigned value = 0;\nif (written) queue.Pull(value);"
+    }
+  }
+}

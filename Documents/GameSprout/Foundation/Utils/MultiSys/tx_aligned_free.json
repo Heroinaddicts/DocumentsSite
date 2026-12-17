@@ -1,0 +1,36 @@
+{
+  "id": "fd-dd460ccd60d4b02c5456",
+  "name": "tx_aligned_free",
+  "description": "释放对齐分配的内存。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "tx_aligned_free",
+      "header": "MultiSys.hpp",
+      "source": "Utils/MultiSys.hpp",
+      "signatures": [
+        {
+          "line": 61,
+          "condition": "defined(_WIN32)",
+          "declaration": "#define tx_aligned_free _aligned_free",
+          "parameters": [],
+          "returns": []
+        },
+        {
+          "line": 64,
+          "condition": "!(defined(_WIN32))",
+          "declaration": "#define tx_aligned_free std::free",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "配对使用 tx_aligned_malloc 和 tx_aligned_free。Windows 走 _aligned_free，其他平台走 std::free。",
+      "example": "#if defined(_WIN32)\nvoid* p = tx_aligned_malloc(256, 64);\n#else\nvoid* p = tx_aligned_malloc(64, 256);\n#endif\nif (p) tx_aligned_free(p);"
+    }
+  }
+}

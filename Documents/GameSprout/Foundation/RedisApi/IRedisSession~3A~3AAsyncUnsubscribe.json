@@ -1,0 +1,58 @@
+{
+  "id": "fd-61099bfff0651da7185e",
+  "name": "IRedisSession::AsyncUnsubscribe",
+  "description": "停止指定频道的订阅并释放订阅资源。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IRedisSession::AsyncUnsubscribe",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 113,
+          "condition": "",
+          "declaration": "virtual void AsyncUnsubscribe(const std::string& channel, const fRedisResult& callback) = 0;",
+          "parameters": [
+            {
+              "name": "channel",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "发布订阅使用的频道名称。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "const fRedisResult&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收本次 Redis 操作状态或命令回复的回调。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "当前实现会在调用线程等待订阅线程退出并直接回调，频道未找到时返回 InvalidArgument。已经入队的消息仍可能送达，接收者应检查业务状态。",
+      "example": "cache->AsyncUnsubscribe(channel, onReply);"
+    }
+  }
+}

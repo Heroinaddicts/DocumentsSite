@@ -1,0 +1,35 @@
+{
+  "id": "fd-902ea1ca883fe1ba4e9f",
+  "name": "ILock::Unlock",
+  "description": "释放一次由当前线程取得的锁。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::ILock::Unlock",
+      "header": "XLock.hpp",
+      "source": "Utils/XLock.hpp",
+      "signatures": [
+        {
+          "line": 17,
+          "condition": "",
+          "declaration": "virtual void Unlock() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "每次成功的 Lock 或 TryLock 都应配对一次。由作用域对象管理时不要再手动调用，否则可能重复解锁。",
+      "example": "if (!lock.TryLock()) return;\n++counter;\nlock.Unlock();"
+    }
+  }
+}

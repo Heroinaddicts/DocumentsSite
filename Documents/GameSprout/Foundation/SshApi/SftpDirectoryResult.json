@@ -1,0 +1,54 @@
+{
+  "id": "fd-ab7eabf74a346a7e5bba",
+  "name": "SftpDirectoryResult",
+  "description": "保存目录列表或目录检查的结果。",
+  "order": 26,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::SftpDirectoryResult",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 35,
+          "condition": "",
+          "declaration": "struct SftpDirectoryResult {\n    std::vector<std::string> _Directories;\n    bool _Exists = false;\n    bool _Writable = false;\n    std::optional<std::uint64_t> _AvailableBytes;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Directories",
+          "type": "std::vector<std::string>",
+          "value": "",
+          "description": "ListDirectories 返回的直属子目录名称，采用 UTF-8，排除文件、符号链接、. 和 ..。"
+        },
+        {
+          "name": "_Exists",
+          "type": "bool",
+          "value": "false",
+          "description": "已确认目标目录存在。子目录列表为空时可据此判断目录状态。"
+        },
+        {
+          "name": "_Writable",
+          "type": "bool",
+          "value": "false",
+          "description": "CheckDirectory 的临时文件写入探测结果，不能由目录存在与否推断。"
+        },
+        {
+          "name": "_AvailableBytes",
+          "type": "std::optional<std::uint64_t>",
+          "value": "",
+          "description": "目标文件系统的可用字节数。即使可写也可能无值，无值代表容量未知。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "列表只含直接下级目录名。可写标记和可用空间由检查操作填充，可用空间按字节计，缺失时不能推断为零。",
+      "example": "Foundation::SftpDirectoryResult result{};\nconst bool measured = result._AvailableBytes.has_value();"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "fd-2803a74594005c6661c5",
+  "name": "MaxPeers",
+  "description": "单实例最多同时保留 32 条连接，也是 Listen 的默认上限。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "Foundation::LocalTcp::MaxPeers",
+      "header": "Foundation/LocalTcp.h",
+      "source": "LocalTcp/include/Foundation/LocalTcp.h",
+      "signatures": [
+        {
+          "line": 26,
+          "condition": "",
+          "declaration": "static constexpr std::uint32_t MaxPeers = 32;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期常量，读取无需创建通道或同步。",
+      "lifetime": "静态 constexpr 成员，不依赖实例的生命周期。",
+      "usage": "ListenDirect 需要显式指定上限。监听达到指定容量后，多出的接入连接会被关闭。 监听时传入 0 或超过该值，返回 false。",
+      "example": "#include <Foundation/LocalTcp.h>\nstatic_assert(Foundation::LocalTcp::MaxPeers == 32);"
+    }
+  }
+}

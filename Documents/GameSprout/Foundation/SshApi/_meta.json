@@ -1,0 +1,6 @@
+{
+  "id": "fd-7f4ba236a6e18d916ca9",
+  "name": "SshApi",
+  "description": "SSH 和 SFTP 的连接选项、传输事件及会话生命周期。",
+  "order": 10
+}

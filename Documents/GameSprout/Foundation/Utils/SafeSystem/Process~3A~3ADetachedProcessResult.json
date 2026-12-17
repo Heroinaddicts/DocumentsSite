@@ -1,0 +1,42 @@
+{
+  "id": "fd-5fb8303eb3f2d70e37a8",
+  "name": "Process::DetachedProcessResult",
+  "description": "接收独立进程启动后的编号或失败诊断。",
+  "order": 36,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "FoundationUtils::SafeSystem::Process::DetachedProcessResult",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 70,
+          "condition": "",
+          "declaration": "struct DetachedProcessResult final {\n    UInt64 _ProcessId = InvalidID;\n    std::string _Diagnostic;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_ProcessId",
+          "type": "UInt64",
+          "value": "InvalidID",
+          "description": "成功启动的独立进程的系统编号，失败时为 InvalidID，进程退出后编号可能被复用。"
+        },
+        {
+          "name": "_Diagnostic",
+          "type": "std::string",
+          "value": "",
+          "description": "启动失败时记录平台错误或参数问题的诊断文本。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "每次启动前重置。成功时读取 _ProcessId，失败时编号仍为 InvalidID 并在 _Diagnostic 中说明原因。这个值对象不提供等待或回收句柄。",
+      "example": "namespace Proc = FoundationUtils::SafeSystem::Process;\nProc::DetachedProcessResult result;\nif (!Proc::LaunchDetachedProcess(program, {}, workDir, false, result))\n    std::fprintf(stderr, \"%s\\n\", result._Diagnostic.c_str());"
+    }
+  }
+}

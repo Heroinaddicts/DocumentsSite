@@ -1,0 +1,42 @@
+{
+  "id": "fd-f48d72999f9e934cc380",
+  "name": "XAoi2D",
+  "description": "用二维网格维护实体邻近关系。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "FoundationUtils::XAoi2D",
+      "header": "XAOI.hpp",
+      "source": "Utils/XAOI.hpp",
+      "signatures": [
+        {
+          "line": 40,
+          "condition": "",
+          "declaration": "class XAoi2D {\npublic:\n    virtual ~XAoi2D();\n    const UInt64 _AoiID;\n    const float _GridSize;\n    XAoi2D(const UInt64 id, float gridSize);\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_AoiID",
+          "type": "const UInt64",
+          "value": "",
+          "description": "由调用方在构造时指定的区域编号，实例存活期间保持不变。"
+        },
+        {
+          "name": "_GridSize",
+          "type": "const float",
+          "value": "",
+          "description": "正方形网格的边长，应为正数，与输入坐标同单位，用于将位置换算为网格编号。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "构造时提供空间编号和正的格子边长。位置类型建议使用 float 型 x、y，视野跨度按格计算。对象管理网格和实体的寿命。回调同步执行，期间不要修改同一空间。",
+      "example": "FoundationUtils::XAoi2D area(1, 10.0f);\nstruct Point { float x, y; };\nconst bool added = area.Insert(7, Point{2.0f, 4.0f}, 1, [](UInt64) {});"
+    }
+  }
+}

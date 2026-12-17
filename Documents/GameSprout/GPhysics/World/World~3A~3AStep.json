@@ -1,0 +1,84 @@
+{
+  "id": "gphysics-world-step",
+  "name": "World::Step",
+  "description": "推进一次模拟并将本步归并后的接触与触发事件写入调用方数组。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GPhysics::World::Step",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 166,
+          "condition": "",
+          "declaration": "bool Step(float deltaSeconds, std::vector<Contact> &events, std::string &error);",
+          "parameters": [
+            {
+              "name": "deltaSeconds",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "s",
+              "description": "本次模拟的时间增量，须有限。",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "非正时间步会在推进模拟前被拒绝。"
+                }
+              ]
+            },
+            {
+              "name": "events",
+              "type": "std::vector<Contact>&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收本步事件。调用时先清空旧内容，只有返回 true 才按完整结果处理。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "调用开始时清空。返回 false 时保存本次失败原因，成功时为空。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功推进且事件处理未超出容量返回 true。失败返回 false 并写入原因。容量错误可能发生在模拟和接触记录更新之后。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "世界尚未初始化或时间步非有限、为零或为负。",
+          "effect": "返回 false，events 为空，未推进模拟。初始化或修正时间步后再调用。"
+        },
+        {
+          "when": "模拟更新或接触事件暂存超出容量。",
+          "effect": "返回 false，状态可能已推进，events 可能含部分结果。没有自动回滚，应核对状态和负载，避免直接重复同一时间步。"
+        }
+      ],
+      "threading": "由 World 所属线程同步调用。禁止与该世界其他方法并发或重入，接触事件在返回后由调用方读取。",
+      "lifetime": "events 和 error 归调用方所有。事件包含接触点副本。再次传入同一数组会清除旧事件，需要保留时先复制。",
+      "usage": "传入有限正秒数。每次调用都会清空 events 和 error。成功后按 Contact::Phase 处理接触，再读取所需状态。休眠中的持续接触可能不产生 Stay。若因容量超限失败，应视本步事件为不完整，并先核对已推进的世界状态。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleWorldStep() {\n    using namespace GPhysics;\n    World world;\n    std::string error;\n    if (!world.Initialize(error)) return false;\n    BodySettings body;\n    body.Key = 1;\n    body.Motion = MotionType::Dynamic;\n    Shape box;\n    box.Collider = 101;\n    body.Shapes = {box};\n    if (!world.PutBody(body, error)) return false;\n    BodySettings floor;\n    floor.Key = 2;\n    floor.Transform.Position.Y = -0.99;\n    Shape tile;\n    tile.Collider = 102;\n    floor.Shapes = {tile};\n    if (!world.PutBody(floor, error)) return false;\n    std::vector<Contact> events;\n    if (!world.Step(1.0f / 60, events, error)) return false;\n    if (events.empty() || events.front().State != Contact::Phase::Enter)\n        return false;\n    if (world.Step(0, events, error)) return false;\n    return events.empty() && !error.empty();\n}"
+    }
+  }
+}

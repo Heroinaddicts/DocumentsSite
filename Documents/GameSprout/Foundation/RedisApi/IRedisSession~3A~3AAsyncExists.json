@@ -1,0 +1,58 @@
+{
+  "id": "fd-cd9d33841e76b45cc2fc",
+  "name": "IRedisSession::AsyncExists",
+  "description": "查询指定键当前是否存在。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IRedisSession::AsyncExists",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 105,
+          "condition": "",
+          "declaration": "virtual void AsyncExists(const std::string& key, const fRedisResult& callback) = 0;",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要读取或修改的 Redis 键。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "const fRedisResult&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收本次 Redis 操作状态或命令回复的回调。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "请求成功后检查整数回复，1 表示存在，0 表示不存在。查询结果只对应执行时刻，需要条件写入可用 AsyncSetWhenNotExists。",
+      "example": "cache->AsyncExists(key, [](const Foundation::RedisResult& r) {\n    if (r.Success()) { const bool exists = r._Value._Integer == 1; }\n});"
+    }
+  }
+}

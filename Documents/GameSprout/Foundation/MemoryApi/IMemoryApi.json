@@ -1,0 +1,29 @@
+{
+  "id": "fd-4b1e54698605b0f72a58",
+  "name": "IMemoryApi",
+  "description": "管理文件映射与具名共享内存映射表。",
+  "order": 72,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::IMemoryApi",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 337,
+          "condition": "",
+          "declaration": "class IMemoryApi {\npublic:\n    virtual ~IMemoryApi();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "通过 Foundation 实例借用服务。文件映射用 CloseMMap 关闭，共享表用 ReleaseShareMemoryMap 释放本地句柄。调用方负责在释放服务前配对清理。",
+      "example": "Foundation::IMemoryApi* memory = foundation->MemoryApi();"
+    }
+  }
+}

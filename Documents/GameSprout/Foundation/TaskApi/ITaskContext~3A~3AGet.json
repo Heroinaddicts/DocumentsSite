@@ -1,0 +1,35 @@
+{
+  "id": "fd-794753268498a57c0cf5",
+  "name": "ITaskContext::Get",
+  "description": "按约定类型借用任务附带的结果对象。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITaskContext::Get",
+      "header": "ITaskApi.h",
+      "source": "FoundationApi/ITaskApi.h",
+      "signatures": [
+        {
+          "line": 60,
+          "condition": "",
+          "declaration": "template<typename T>\nT* Get() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "T*",
+              "description": "按模板指定类型取得的上下文地址。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "模板参数必须与存入时的实际类型一致，内部是静态指针转换，没有运行时类型检查。未设置时返回 nullptr。需要保留时在回调内复制，不得自行删除。",
+      "example": "if (const auto* text = context.Get<std::string>()) {\n    const std::string snapshot = *text;\n}"
+    }
+  }
+}

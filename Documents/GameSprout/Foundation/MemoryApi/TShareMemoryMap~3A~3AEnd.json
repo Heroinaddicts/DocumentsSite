@@ -1,0 +1,35 @@
+{
+  "id": "fd-bf0bd68ff1b24276c844",
+  "name": "TShareMemoryMap::End",
+  "description": "获取尾后位置的迭代器。",
+  "order": 55,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::TShareMemoryMap::End",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 256,
+          "condition": "",
+          "declaration": "iterator End() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "iterator",
+              "description": "尾后迭代器，不能解引用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "用于检查查找是否失败或遍历是否结束，不能直接解引用。非空表可对尾后位置递减取得最后一项。",
+      "example": "const bool found = table.Find(id) != table.End();"
+    }
+  }
+}

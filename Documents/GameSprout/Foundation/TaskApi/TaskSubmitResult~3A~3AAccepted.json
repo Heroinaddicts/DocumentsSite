@@ -1,0 +1,35 @@
+{
+  "id": "fd-5545afb1202cf68648d2",
+  "name": "TaskSubmitResult::Accepted",
+  "description": "判断单任务是否取得有效的受理凭据。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::TaskSubmitResult::Accepted",
+      "header": "ITaskApi.h",
+      "source": "FoundationApi/ITaskApi.h",
+      "signatures": [
+        {
+          "line": 43,
+          "condition": "",
+          "declaration": "bool Accepted() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示当前提交已被受理。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "仅当 _Status 为 Accepted 且 _TaskId 非零时为 true。任务实际成败由完成通知中的布尔值给出。",
+      "example": "if (!submission.Accepted()) return;\nconst UInt64 taskId = submission._TaskId;"
+    }
+  }
+}

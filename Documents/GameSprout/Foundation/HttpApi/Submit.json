@@ -1,0 +1,63 @@
+{
+  "id": "fd-0d953ef95368759e2e42",
+  "name": "Submit",
+  "description": "校验并排队一次异步 HTTP 请求。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IHttpApi::Submit",
+      "header": "IHttpApi.h",
+      "source": "FoundationApi/IHttpApi.h",
+      "signatures": [
+        {
+          "line": 106,
+          "condition": "",
+          "declaration": "virtual HttpSubmitResult Submit(const HttpRequest& request, const HttpCallbacks& callbacks) = 0;",
+          "parameters": [
+            {
+              "name": "request",
+              "type": "const HttpRequest&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "包含目标地址、请求方法、请求头及正文等信息的请求对象。",
+              "constraints": []
+            },
+            {
+              "name": "callbacks",
+              "type": "const HttpCallbacks&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次请求的进度通知和完成处理函数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "HttpSubmitResult",
+              "description": "HTTP 请求受理状态和请求编号。Accepted() 为 false 时没有后续回调。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "请求未受理",
+          "effect": "Accepted() 为 false，不再回调。"
+        }
+      ],
+      "threading": "由 Update 派发接收数据和完成事件。",
+      "lifetime": "请求和回调按值保存，回调捕获的外部对象仍需由调用方保活。",
+      "usage": "请求与回调按值保存。URL 需使用 HTTP 或 HTTPS，连接和总超时及响应上限须为正。检查 Accepted()，拒绝时无后续回调。成功受理后通过 Update 获取数据与完成通知。",
+      "example": "using SubmitFn = decltype(&Foundation::IHttpApi::Submit);"
+    }
+  }
+}

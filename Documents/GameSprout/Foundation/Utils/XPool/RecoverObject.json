@@ -1,0 +1,94 @@
+{
+  "id": "fd-a5ba25ef642e23202953",
+  "name": "RecoverObject",
+  "description": "析构对象并将槽位交还给原池。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::XPool::RecoverObject",
+      "header": "XPool.hpp",
+      "source": "Utils/XPool.hpp",
+      "signatures": [
+        {
+          "line": 80,
+          "condition": "!(defined(_DEBUG))",
+          "declaration": "void RecoverObject(T * t);",
+          "parameters": [
+            {
+              "name": "t",
+              "type": "T*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "当前池中需要析构并归还的对象。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        },
+        {
+          "line": 78,
+          "condition": "defined(_DEBUG)",
+          "declaration": "void RecoverObject(T * t, const char* file, const int line);",
+          "parameters": [
+            {
+              "name": "t",
+              "type": "T*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "当前池中需要析构并归还的对象。",
+              "constraints": []
+            },
+            {
+              "name": "file",
+              "type": "const char*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "调用处的源文件路径，通常传 __FILE__。",
+              "constraints": []
+            },
+            {
+              "name": "line",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "调用处的源文件行号，通常传 __LINE__。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "只可归还本池创建且仍有效的指针。归还后不要继续访问该对象，也不能再次归还。调试版通过 XPOOL_RELEASE 传入位置信息。",
+      "example": "FoundationUtils::XPool<UInt64> pool;\nUInt64* p = XPOOL_CREATE(pool, 42);\nXPOOL_RELEASE(pool, p);"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "fd-c15c61db14def9a27f9e",
+  "name": "FreeQueryResult",
+  "description": "释放 Query 回调交给调用方的二维字符串行集合。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IMysqlApi::FreeQueryResult",
+      "header": "IMysqlApi.h",
+      "source": "FoundationApi/IMysqlApi.h",
+      "signatures": [
+        {
+          "line": 137,
+          "condition": "",
+          "declaration": "virtual void FreeQueryResult(const std::vector<std::vector<std::string>>* const result) = 0;",
+          "parameters": [
+            {
+              "name": "result",
+              "type": "const std::vector<std::vector<std::string>>* const",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": true,
+              "unit": "",
+              "description": "由 fQueryCallback 交付的原始结果指针，非空时仅释放一次。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "只传 fQueryCallback 收到的指针，不论错误码如何，非空指针均应释放一次。空指针无操作。释放后所有行、列的引用失效。QueryEx 和 Execute 的结果由实现回收。",
+      "example": "// 在 Query 的回调中读完 rows 后释放。\nmysql->FreeQueryResult(rows);"
+    }
+  }
+}

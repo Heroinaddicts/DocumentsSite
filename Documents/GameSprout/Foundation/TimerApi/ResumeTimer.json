@@ -1,0 +1,78 @@
+{
+  "id": "fd-191abd73342f424185c4",
+  "name": "ResumeTimer",
+  "description": "从暂停时剩余的等待位置继续计时。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITimerApi::ResumeTimer",
+      "header": "ITimerApi.h",
+      "source": "FoundationApi/ITimerApi.h",
+      "signatures": [
+        {
+          "line": 36,
+          "condition": "",
+          "declaration": "virtual void ResumeTimer(ITimer* timer, const int id, const UInt64 context = 0) = 0;",
+          "parameters": [
+            {
+              "name": "timer",
+              "type": "ITimer*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "接收定时器事件的对象，地址参与定时器的唯一标识。",
+              "constraints": []
+            },
+            {
+              "name": "id",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "调用方分配的定时器编号，同一对象可以登记多个编号。",
+              "constraints": []
+            },
+            {
+              "name": "context",
+              "type": "const UInt64",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "",
+              "description": "与登记项的上下文精确匹配。省略时只匹配 0。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。成功恢复时会发出 OnResume 通知。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "找不到有效登记项",
+          "effect": "直接返回，状态不变。"
+        },
+        {
+          "when": "尚未暂停",
+          "effect": "调用前应核对状态，调试构建中可能触发断言。"
+        }
+      ],
+      "threading": "在宿主驱动 FoundationApi::Update 的线程上调用。",
+      "lifetime": "接收对象由调用方持有。登记有效期间以及回调返回前须保持对象存活。",
+      "usage": "在 Update 所在线程对已经暂停的项调用，context 默认为 0。时间轮把到期位置向后平移暂停期间经过的格数，并同步通知 OnResume。不存在的项无操作，对未暂停的项调用可能触发调试断言。",
+      "example": "if (paused && timers->IsExistsTimer(&receiver, 7, 42)) {\n    timers->ResumeTimer(&receiver, 7, 42);\n}"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "grhi-821a6e1264bd24092a87",
+  "name": "BufferDesc",
+  "description": "设置单块 GPU 缓冲的容量、用途和缺少初始数据时的填充行为。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GRHI::BufferDesc",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 100,
+          "condition": "",
+          "declaration": "struct BufferDesc {\n    size_t Size = 0;\n    BufferUsage Usage = BufferUsage::Vertex;\n    bool InitializeToZero = true;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Size",
+          "type": "size_t",
+          "value": "0",
+          "description": "容量以字节计，当前后端允许 1 到 UINT32_MAX。"
+        },
+        {
+          "name": "Usage",
+          "type": "BufferUsage",
+          "value": "BufferUsage::Vertex",
+          "description": "默认 Vertex，至少指定一个已知用途位。"
+        },
+        {
+          "name": "InitializeToZero",
+          "type": "bool",
+          "value": "true",
+          "description": "默认 true。设为 false 且不传初始描述时跳过清零。若传入初始描述，未覆盖尾部仍补零。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "含 Index 且关闭清零并省略初始描述",
+          "effect": "创建失败。传入初始数据或保留默认清零。"
+        }
+      ],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "描述由创建调用读取，返回后可重用。",
+      "usage": "默认分配顶点缓冲并补零。无需首帧清零时可对非索引缓冲关闭初始化，在首次读取前显式上传所有将用到的字节。",
+      "example": "// 一个只上传本帧有效区间的顶点流，未写部分不能读取。\nBufferDesc desc{4096, BufferUsage::Vertex, false};\nstd::unique_ptr<IBuffer> stream(device->CreateBuffer(desc));\nif (!stream) return;\nfloat xy[]{-1, -1, 0, 1, 1, -1};\nBufferUpload item{stream.get(), 0, xy, sizeof xy};\nauto* cmd = device->AcquireCommandBuffer();\nif (!cmd) return;\nif (!cmd->UploadBuffers(&item, 1)) {\n    if (!device->Cancel(cmd)) device->Submit(cmd);\n    return;\n}\nif (!device->Submit(cmd)) return;"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "fd-dddb1f3367fab24f5e8b",
+  "name": "RunningThreadCount",
+  "description": "读取本实例当前计入运行状态的线程数量。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::SafeThread::RunningThreadCount",
+      "header": "SafeThread.hpp",
+      "source": "Utils/SafeThread.hpp",
+      "signatures": [
+        {
+          "line": 28,
+          "condition": "",
+          "declaration": "int RunningThreadCount() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "int",
+              "description": "仍计入运行中的工作线程数量。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "返回原子计数的即时值。启动过程中也会更新，计数归零不表示线程对象已回收。重用实例或销毁上下文前仍需 Wait。",
+      "example": "const int running = worker.RunningThreadCount();"
+    }
+  }
+}

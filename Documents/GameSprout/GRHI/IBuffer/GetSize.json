@@ -1,0 +1,35 @@
+{
+  "id": "grhi-53e18803617080aef935",
+  "name": "GetSize",
+  "description": "查询创建缓冲时分配的总字节容量。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::IBuffer::GetSize",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 347,
+          "condition": "",
+          "declaration": "virtual size_t GetSize() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "size_t",
+              "description": "返回 BufferDesc::Size，单位为字节。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "随所属设备串行使用。查询或绑定期间不得并发释放资源。",
+      "lifetime": "资源由调用方 delete。凡被命令引用，均须保持有效至提交或成功取消，并先于设备销毁。查询结果按值返回。",
+      "usage": "用容量减去合法的起始偏移来判断剩余空间。有效数据长度由上传方管理。",
+      "example": "// buffer 是当前可更新缓冲。先检查从第 16 字节起的 8 字节区间。\nsize_t size = buffer->GetSize();\nif (size < 16 || size - 16 < 8) return;"
+    }
+  }
+}

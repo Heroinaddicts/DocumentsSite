@@ -1,0 +1,35 @@
+{
+  "id": "fd-ed6d8193d4f46654fb68",
+  "name": "IMMap::FilePath",
+  "description": "读取创建映射时传入的文件路径。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IMMap::FilePath",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 21,
+          "condition": "",
+          "declaration": "virtual const std::string& FilePath() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const std::string&",
+              "description": "映射文件路径的只读引用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "返回对象内部字符串的常量引用，未自动转换为绝对路径。若要在关闭映射后使用，先复制。",
+      "example": "const std::string path = view->FilePath();"
+    }
+  }
+}

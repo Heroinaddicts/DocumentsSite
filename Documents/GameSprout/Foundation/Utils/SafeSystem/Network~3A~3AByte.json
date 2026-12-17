@@ -1,0 +1,29 @@
+{
+  "id": "fd-56f56230cedd1819a6f7",
+  "name": "Network::Byte",
+  "description": "表示一个字节的基础计量单位。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "FoundationUtils::SafeSystem::Network::Byte",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 36,
+          "condition": "",
+          "declaration": "inline constexpr UInt64 Byte = 1;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "值为 UInt64 类型的 1，用于按字节表达缓冲区长度。与本命名空间的 KB、MB 等组合时均按 1024 进位。",
+      "example": "constexpr UInt64 headerSize = 16 * FoundationUtils::SafeSystem::Network::Byte;"
+    }
+  }
+}

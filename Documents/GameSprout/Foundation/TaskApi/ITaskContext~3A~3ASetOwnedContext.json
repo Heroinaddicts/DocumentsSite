@@ -1,0 +1,63 @@
+{
+  "id": "fd-8fae6981f60fe924fad1",
+  "name": "ITaskContext::SetOwnedContext",
+  "description": "用自定义释放函数向任务移交一份上下文数据。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITaskContext::SetOwnedContext",
+      "header": "ITaskApi.h",
+      "source": "FoundationApi/ITaskApi.h",
+      "signatures": [
+        {
+          "line": 74,
+          "condition": "",
+          "declaration": "virtual bool SetOwnedContext(void* context, fTaskOwnedContextRelease release) = 0;",
+          "parameters": [
+            {
+              "name": "context",
+              "type": "void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "交给任务上下文托管的数据指针。",
+              "constraints": []
+            },
+            {
+              "name": "release",
+              "type": "fTaskOwnedContextRelease",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "任务上下文清理时用于释放所托管对象的函数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功接管对象时为 true，失败时所有权仍属于调用方。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "重复设置或提交空对象",
+          "effect": "返回 false，不接管新对象。"
+        }
+      ],
+      "threading": "",
+      "lifetime": "成功后由任务负责释放对象，失败时仍由调用方管理。",
+      "usage": "传入非空地址与配对的释放函数，每个任务只能成功设置一次。返回 false 时不接管数据。正常完成、取消或完成通知被抑制时均随任务清理，释放函数不能依赖特定线程。",
+      "example": "auto* bytes = new UInt8[256]{};\nif (!context.SetOwnedContext(bytes, [](void* p) {\n        delete[] static_cast<UInt8*>(p);\n    })) {\n    delete[] bytes;\n    return false;\n}\nreturn true;"
+    }
+  }
+}

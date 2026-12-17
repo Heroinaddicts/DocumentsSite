@@ -1,0 +1,58 @@
+{
+  "id": "fd-a462fbac3b33b07999ba",
+  "name": "Time::GetTimeStringByMillisecond",
+  "description": "将指定的系统毫秒时间戳转为本地时间文本。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeSystem::Time::GetTimeStringByMillisecond",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 64,
+          "condition": "",
+          "declaration": "std::string GetTimeStringByMillisecond(Int64 timestamp, const char* format = \"%4d-%02d-%02d %02d:%02d:%02d\");",
+          "parameters": [
+            {
+              "name": "timestamp",
+              "type": "Int64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "ms",
+              "description": "待格式化的系统时钟时间戳。",
+              "constraints": []
+            },
+            {
+              "name": "format",
+              "type": "const char*",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "\"%4d-%02d-%02d %02d:%02d:%02d\"",
+              "nullable": null,
+              "unit": "",
+              "description": "依次格式化年、月、日、时、分、秒的格式串。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::string",
+              "description": "指定毫秒时间戳对应的本地时间文本。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "timestamp 使用系统时钟毫秒数。format 为按年月日时分秒六个整数填写的 printf 格式，不包含毫秒参数。转换失败返回空串，输出最多保留 127 个字节。",
+      "example": "namespace Clock = FoundationUtils::SafeSystem::Time;\nconst auto stamp = static_cast<Int64>(Clock::GetMilliSecond());\nconst std::string label = Clock::GetTimeStringByMillisecond(stamp);"
+    }
+  }
+}

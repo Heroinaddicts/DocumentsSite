@@ -1,0 +1,29 @@
+{
+  "id": "fd-3aac4722420d57b94ee1",
+  "name": "ITcpPipe",
+  "description": "连接 TCP 会话与底层字节传输。",
+  "order": 38,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::ITcpPipe",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 48,
+          "condition": "",
+          "declaration": "class ITcpPipe : public IPipe {\npublic:\n    virtual ~ITcpPipe();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "通过会话借用管道。连接发起方向和连接就绪状态相互独立，未绑定时不应解引用。",
+      "example": "Foundation::ITcpPipe* pipe = nullptr;"
+    }
+  }
+}

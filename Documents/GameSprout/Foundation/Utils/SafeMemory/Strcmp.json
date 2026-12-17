@@ -1,0 +1,58 @@
+{
+  "id": "fd-88848ac09475ddae507c",
+  "name": "Strcmp",
+  "description": "判断两个以零结尾的字符串是否相等。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeMemory::Strcmp",
+      "header": "SafeMemory.hpp",
+      "source": "Utils/SafeMemory.hpp",
+      "signatures": [
+        {
+          "line": 31,
+          "condition": "",
+          "declaration": "__forceinline bool Strcmp(const char* destination, const char* source);",
+          "parameters": [
+            {
+              "name": "destination",
+              "type": "const char*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "以零结尾的第一个字节串。",
+              "constraints": []
+            },
+            {
+              "name": "source",
+              "type": "const char*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "以零结尾的第二个字节串。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "两个以零结尾的字节串完全相等时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "两个指针都必须有效。区分大小写，字节序列直到结束符都相等时返回 true。若需比较大小顺序，可直接使用 std::strcmp。",
+      "example": "bool same = FoundationUtils::SafeMemory::Strcmp(\"file\", \"file\");"
+    }
+  }
+}

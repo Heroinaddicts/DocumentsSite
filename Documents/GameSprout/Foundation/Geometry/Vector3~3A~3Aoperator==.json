@@ -1,0 +1,47 @@
+{
+  "id": "fd-0f1778046c3ccedf8a61",
+  "name": "Vector3::operator==",
+  "description": "对三个浮点分量做精确比较。",
+  "order": 30,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::Vector3::operator==",
+      "header": "Geometry/Vector3.h",
+      "source": "FoundationApi/Geometry/Vector3.h",
+      "signatures": [
+        {
+          "line": 57,
+          "condition": "",
+          "declaration": "__forceinline bool operator==(const Vector3& target) const;",
+          "parameters": [
+            {
+              "name": "target",
+              "type": "const Vector3&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "用于比较或参与运算的目标向量。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "所有对应分量精确相等时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "三个分量完全相等才返回 true。需要容差时可以比较差向量的长度。",
+      "example": "using namespace Foundation;\nbool atOrigin = Vector3{} == Vector3::zero;"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "id": "grhi-e53420a5b6b9749c72c9",
+  "name": "ICommandBuffer",
+  "description": "录制上传和绘制的先后顺序，管理一次性命令与 Pass。",
+  "order": 9
+}

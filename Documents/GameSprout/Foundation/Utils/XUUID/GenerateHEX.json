@@ -1,0 +1,47 @@
+{
+  "id": "fd-c245d8f50b9ba6457de4",
+  "name": "GenerateHEX",
+  "description": "生成指定字符数的随机十六进制文本。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::GenerateHEX",
+      "header": "XUUID.hpp",
+      "source": "Utils/XUUID.hpp",
+      "signatures": [
+        {
+          "line": 8,
+          "condition": "",
+          "declaration": "__forceinline std::string GenerateHEX(const int length);",
+          "parameters": [
+            {
+              "name": "length",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "结果字符串的十六进制字符数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::string",
+              "description": "指定长度的小写十六进制字符串，长度非正时为空。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "length 指输出字符数。每次调用使用 std::random_device 初始化随机数引擎，结果由 0 到 9 和小写 a 到 f 组成。长度为 0 或负数时返回空字符串。",
+      "example": "auto suffix = FoundationUtils::GenerateHEX(8);"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "fd-f54dfcd1e729a21fb55d",
+  "name": "Vector3::operator／",
+  "description": "返回各分量除以标量后的向量。",
+  "order": 42,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::Vector3::operator/",
+      "header": "Geometry/Vector3.h",
+      "source": "FoundationApi/Geometry/Vector3.h",
+      "signatures": [
+        {
+          "line": 125,
+          "condition": "",
+          "declaration": "__forceinline Vector3 operator / (const float s) const;",
+          "parameters": [
+            {
+              "name": "s",
+              "type": "const float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "每个向量分量的除数。",
+              "constraints": [
+                {
+                  "operator": "ne",
+                  "value": "0",
+                  "description": "除数不能为 0。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector3",
+              "description": "各分量除以相同标量得到的新向量。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "除数必须非零。实现先计算倒数再分别相乘。原向量保持不变。",
+      "example": "using namespace Foundation;\nVector3 v{2,4,6};\nauto half = v / 2.0f;"
+    }
+  }
+}

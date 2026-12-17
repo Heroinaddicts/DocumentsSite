@@ -1,0 +1,6 @@
+{
+  "id": "fd-9adde418f23529ccff8f",
+  "name": "TimerApi",
+  "description": "定时器的启动、暂停、恢复与事件回调。",
+  "order": 1
+}

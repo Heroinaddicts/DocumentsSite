@@ -1,0 +1,48 @@
+{
+  "id": "gphysics-vector3",
+  "name": "Vector3",
+  "description": "用三个单精度分量表示局部尺寸、速度、方向或受力。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GPhysics::Vector3",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 11,
+          "condition": "",
+          "declaration": "struct Vector3 {\n    float X = 0, Y = 0, Z = 0;\n    bool operator==(const Vector3 &) const = default;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "X",
+          "type": "float",
+          "value": "0",
+          "description": "X 轴分量。"
+        },
+        {
+          "name": "Y",
+          "type": "float",
+          "value": "0",
+          "description": "Y 轴分量。"
+        },
+        {
+          "name": "Z",
+          "type": "float",
+          "value": "0",
+          "description": "Z 轴分量。"
+        }
+      ],
+      "errors": [],
+      "threading": "可在任意线程构造和复制独立值。共享同一对象时，调用方需同步写入。",
+      "lifetime": "按值保存，不借用物理世界或外部存储。",
+      "usage": "单位由使用位置决定。局部几何使用米，线速度使用米每秒，法线无量纲。世界点和完整查询位移分别使用 WorldPoint 和 Vector3d。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleVector3() {\n    using namespace GPhysics;\n    Vector3 size{2, 1, 3};\n    Shape box;\n    box.HalfExtents = {size.X / 2, size.Y / 2, size.Z / 2};\n    return box.HalfExtents.Y == 0.5f;\n}"
+    }
+  }
+}

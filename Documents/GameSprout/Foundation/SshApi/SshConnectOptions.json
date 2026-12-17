@@ -1,0 +1,48 @@
+{
+  "id": "fd-0d7c52f413b2e97ee555",
+  "name": "SshConnectOptions",
+  "description": "描述一次 SSH 会话的连接参数与总时限。",
+  "order": 49,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::SshConnectOptions",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 296,
+          "condition": "",
+          "declaration": "struct SshConnectOptions {\n    SshEndpointOptions _Target;\n    std::vector<SshEndpointOptions> _JumpHosts;\n    std::uint32_t _TimeoutMilliseconds = 10000;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Target",
+          "type": "SshEndpointOptions",
+          "value": "",
+          "description": "最终完成认证并提供会话或转发通道的 SSH 端点。"
+        },
+        {
+          "name": "_JumpHosts",
+          "type": "std::vector<SshEndpointOptions>",
+          "value": "",
+          "description": "从最靠近客户端到最靠近目标依次排列的中转端点，留空表示直连。"
+        },
+        {
+          "name": "_TimeoutMilliseconds",
+          "type": "std::uint32_t",
+          "value": "10000",
+          "description": "整条连接链共享的正数毫秒时限，默认 10000，包含逐跳认证和最终通道初始化。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "_TimeoutMilliseconds 默认 10000 毫秒，覆盖整个建立过程，各阶段共享时限。",
+      "example": "using Options = Foundation::SshConnectOptions;"
+    }
+  }
+}

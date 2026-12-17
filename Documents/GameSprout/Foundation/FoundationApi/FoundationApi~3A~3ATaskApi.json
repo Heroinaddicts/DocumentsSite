@@ -1,0 +1,35 @@
+{
+  "id": "fd-8fd2a6ccb3047c6166c9",
+  "name": "FoundationApi::TaskApi",
+  "description": "取得本实例的任务调度、取消和完成派发接口。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::FoundationApi::TaskApi",
+      "header": "FoundationApi.h",
+      "source": "FoundationApi/FoundationApi.h",
+      "signatures": [
+        {
+          "line": 52,
+          "condition": "",
+          "declaration": "virtual ITaskApi* TaskApi() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "ITaskApi*",
+              "description": "借用的 ITaskApi 服务指针，由 Foundation 实例管理。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "借用服务对象，不单独释放，所属 Foundation 释放前停止使用。",
+      "usage": "启动后注册调用方的 Owner，将返回标识用于单任务和任务组。完成通知通常由 Update 线程派发。调用方退出前先注销 Owner，不能自行释放 ITaskApi。",
+      "example": "auto* tasks = api->TaskApi();\nif (!tasks) return;\nconst auto owner = tasks->RegisterTaskOwner();\nif (owner == Foundation::InvalidTaskOwnerId) return;\n// 在使用结束时执行 tasks->UnregisterTaskOwner(owner)。"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "fd-e2013cb77d564ca9277c",
+  "name": "FoundationApi::HttpApi",
+  "description": "借用异步 HTTP 请求服务。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::FoundationApi::HttpApi",
+      "header": "FoundationApi.h",
+      "source": "FoundationApi/FoundationApi.h",
+      "signatures": [
+        {
+          "line": 48,
+          "condition": "",
+          "declaration": "virtual IHttpApi* HttpApi() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "IHttpApi*",
+              "description": "借用的 IHttpApi 服务指针，由 Foundation 实例管理。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "借用服务对象，不单独释放，所属 Foundation 释放前停止使用。",
+      "usage": "启动后检查返回指针，使用 Submit 提交请求，记录受理结果中的请求编号用于后续取消。服务由 Foundation 释放。",
+      "example": "auto* http = api->HttpApi();\nif (!http) return;\nconst auto result = http->Submit(request, callbacks);\nif (!result.Accepted()) return;"
+    }
+  }
+}

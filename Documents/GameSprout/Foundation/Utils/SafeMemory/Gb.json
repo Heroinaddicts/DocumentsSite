@@ -1,0 +1,29 @@
+{
+  "id": "fd-a301d579150c694ab541",
+  "name": "Gb",
+  "description": "表示 1 GiB 对应的字节数。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "FoundationUtils::SafeMemory::Gb",
+      "header": "SafeMemory.hpp",
+      "source": "Utils/SafeMemory.hpp",
+      "signatures": [
+        {
+          "line": 14,
+          "condition": "",
+          "declaration": "inline constexpr std::size_t Gb = 1024 * Mb;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "按 1024 个 Mb 计算，值为 1,073,741,824。计算更大的容量时，先确认乘积可用目标平台的 std::size_t 表示。",
+      "example": "constexpr auto capacity = FoundationUtils::SafeMemory::Gb;"
+    }
+  }
+}

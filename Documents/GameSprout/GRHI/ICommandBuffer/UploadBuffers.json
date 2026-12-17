@@ -1,0 +1,80 @@
+{
+  "id": "grhi-0fea14b2c06d8367cfb3",
+  "name": "UploadBuffers",
+  "description": "在绘制段之间按顺序记录一批缓冲区间上传。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::ICommandBuffer::UploadBuffers",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 473,
+          "condition": "",
+          "declaration": "virtual bool UploadBuffers(const BufferUpload* uploads, uint32_t count) = 0;",
+          "parameters": [
+            {
+              "name": "uploads",
+              "type": "const BufferUpload*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": true,
+              "unit": "",
+              "description": "连续上传描述数组。目标必须同设备且不含 Index，Offset 和 Size 均按 4 字节对齐，Size 必须为正。",
+              "constraints": [
+                {
+                  "operator": "lengthFrom",
+                  "value": "count",
+                  "description": "数组须包含对应数量的有效条目。"
+                },
+                {
+                  "operator": "note",
+                  "value": "UINT32_MAX",
+                  "description": "同一命令内累计上传字节不得超过此值。"
+                }
+              ]
+            },
+            {
+              "name": "count",
+              "type": "uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "条",
+              "description": "本批条目数量。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "0",
+                  "description": "有效命令且没有活动 Pass 时，允许空数组并直接成功。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示已记录或合法空批次，false 表示录制失败。成功不代表 GPU 已执行。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "活动 Pass 内调用、条目不合法、区间越界或累积上传量过大",
+          "effect": "整批不记录，命令标记失败。复制错误并收尾，修正后用新命令录制。"
+        }
+      ],
+      "threading": "在取得命令的线程录制并提交或取消。同一命令不可并发操作。",
+      "lifetime": "描述和源字节只在调用期间借用。缓冲须保留到提交或成功取消，不能提前 Release。",
+      "usage": "只在 Pass 外使用。整批通过校验后复制字节，提交时按相对于各 Pass 的录制位置执行。增量写入使用 Cycle=false 保留未写区域。",
+      "example": "// device 的可变顶点缓冲 buffer 至少有 32 字节。\n// 用两段上传更新首尾记录，保留中间 16 字节。\nfloat a[2]{-1, 0}, b[2]{1, 0};\nBufferUpload changes[]{\n    {buffer, 0, a, sizeof a, false},\n    {buffer, 24, b, sizeof b, false}\n};\nauto* list = device->AcquireCommandBuffer();\nif (!list) return;\nif (!list->UploadBuffers(changes, 2)) {\n    std::string reason = device->GetLastError();\n    if (!device->Cancel(list)) device->Submit(list);\n    return;\n}\nif (!device->Submit(list)) return;"
+    }
+  }
+}

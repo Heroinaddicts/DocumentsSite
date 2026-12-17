@@ -1,0 +1,35 @@
+{
+  "id": "fd-c583d6bc976da115f914",
+  "name": "ISshSession::Close",
+  "description": "请求结束当前会话并回收关联资源。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ISshSession::Close",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 349,
+          "condition": "",
+          "declaration": "virtual void Close() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "由提供方负责最终销毁。结束期间可能产生通知，用户应保持回调所需状态有效，结束后不再使用原指针。",
+      "example": "using CloseFn = decltype(&Foundation::ISshSession::Close);"
+    }
+  }
+}

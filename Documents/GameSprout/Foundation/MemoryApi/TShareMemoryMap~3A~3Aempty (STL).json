@@ -1,0 +1,35 @@
+{
+  "id": "fd-6e563afae577fe17e8a6",
+  "name": "TShareMemoryMap::empty (STL)",
+  "description": "判断共享表是否没有可访问的记录。",
+  "order": 50,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::TShareMemoryMap::empty",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 230,
+          "condition": "",
+          "declaration": "bool empty() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "当前没有可用元素时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "对应 Empty 的小写入口。未绑定和空表都会返回 true。若需区分两种状态，请结合句柄的布尔转换。",
+      "example": "const bool validButEmpty = table && table.empty();"
+    }
+  }
+}

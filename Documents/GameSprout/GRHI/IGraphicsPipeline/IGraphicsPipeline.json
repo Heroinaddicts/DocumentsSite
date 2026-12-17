@@ -1,0 +1,34 @@
+{
+  "id": "grhi-c262baf9b683beb09c82",
+  "name": "IGraphicsPipeline",
+  "description": "表示可反复绑定的图形管线，固定程序组合、目标格式和绘制状态。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GRHI::IGraphicsPipeline",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 398,
+          "condition": "",
+          "declaration": "class IGraphicsPipeline : public IResource {\npublic:\n    virtual ~IGraphicsPipeline();\n    explicit IGraphicsPipeline(const uint64_t guid);\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "管线颜色或深度格式与当前 Pass 不同",
+          "effect": "绑定会使命令失败。根据实际附件选择管线后重新录制。"
+        }
+      ],
+      "threading": "随所属设备串行使用。查询或绑定期间不得并发释放资源。",
+      "lifetime": "管线独立于创建时的程序对象。资源由调用方 delete。凡被命令引用，均须保持有效至提交或成功取消，并先于设备销毁。",
+      "usage": "用 CreateGraphicsPipeline 创建。每次 SetPipeline 后都要重新提供本次绘制所需的流、索引和着色资源，即使再次绑定相同管线。",
+      "example": "// device 上的 vs 用顶点编号生成位置，fs 输出一份颜色。\nGraphicsPipelineDesc desc{};\ndesc.VertexShader = vs;\ndesc.FragmentShader = fs;\ndesc.ColorFormat = TextureFormat::RGBA8_UNorm;\nstd::unique_ptr<IGraphicsPipeline> pso(device->CreateGraphicsPipeline(desc));\nif (!pso) return;\nif (pso->GetColorFormat() != desc.ColorFormat) return;"
+    }
+  }
+}

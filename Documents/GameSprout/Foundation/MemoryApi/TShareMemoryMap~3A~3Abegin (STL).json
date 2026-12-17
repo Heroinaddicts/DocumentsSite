@@ -1,0 +1,35 @@
+{
+  "id": "fd-b71466dbfe3d04c41823",
+  "name": "TShareMemoryMap::begin (STL)",
+  "description": "返回指向首条记录的迭代器。",
+  "order": 54,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::TShareMemoryMap::begin",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 252,
+          "condition": "",
+          "declaration": "iterator begin() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "iterator",
+              "description": "指向首个键值对的迭代器，空表时等于 End()。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "对应 Begin 的小写入口。按键字节顺序遍历。未绑定或表为空时等于 End()。解引用前先确认位置有效。",
+      "example": "auto first = table.begin();\nif (first != table.end()) { const auto firstKey = first.Key(); }"
+    }
+  }
+}

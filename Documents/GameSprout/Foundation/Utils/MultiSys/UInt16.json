@@ -1,0 +1,29 @@
+{
+  "id": "fd-106f1bf3b1610da00dbe",
+  "name": "UInt16",
+  "description": "16 位无符号整数别名。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "alias",
+      "symbol": "UInt16",
+      "header": "MultiSys.hpp",
+      "source": "Utils/MultiSys.hpp",
+      "signatures": [
+        {
+          "line": 35,
+          "condition": "",
+          "declaration": "using UInt16 = std::uint16_t;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "由 MultiSys.hpp 在全局作用域定义，对应 std::uint16_t。跨平台读写二进制数据时需另行约定字节序。",
+      "example": "UInt16 value = 1;"
+    }
+  }
+}

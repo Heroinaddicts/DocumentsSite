@@ -1,0 +1,35 @@
+{
+  "id": "fd-81bedc15bc7bf32995f8",
+  "name": "TcpSessionDispatchHandle::operator bool",
+  "description": "判断句柄是否已填入登记表与编号。",
+  "order": 32,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::TcpSessionDispatchHandle::operator bool",
+      "header": "TcpSessionDispatch.h",
+      "source": "FoundationApi/TcpSessionDispatch.h",
+      "signatures": [
+        {
+          "line": 19,
+          "condition": "",
+          "declaration": "explicit operator bool() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "句柄具有登记表和编号时为 true，不代表会话当前仍然有效。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "登记表指针不为空且编号非零时返回 true。该检查无法确认会话是否仍然存活。",
+      "example": "Foundation::TcpSessionDispatchHandle handle{};\nconst bool populated = static_cast<bool>(handle); // false"
+    }
+  }
+}

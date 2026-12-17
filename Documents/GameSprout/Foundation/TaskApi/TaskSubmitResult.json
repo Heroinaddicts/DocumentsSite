@@ -1,0 +1,42 @@
+{
+  "id": "fd-f261caa4096c4c0cc018",
+  "name": "TaskSubmitResult",
+  "description": "记录单任务提交状态和任务编号。",
+  "order": 26,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::TaskSubmitResult",
+      "header": "ITaskApi.h",
+      "source": "FoundationApi/ITaskApi.h",
+      "signatures": [
+        {
+          "line": 39,
+          "condition": "",
+          "declaration": "struct TaskSubmitResult final {\n    eTaskSubmitStatus _Status = eTaskSubmitStatus::InvalidRequest;\n    UInt64 _TaskId = InvalidTaskId;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Status",
+          "type": "eTaskSubmitStatus",
+          "value": "eTaskSubmitStatus::InvalidRequest",
+          "description": "任务提交的即时状态，判断是否入队时应同时核对编号。"
+        },
+        {
+          "name": "_TaskId",
+          "type": "UInt64",
+          "value": "InvalidTaskId",
+          "description": "成功受理后的非零任务编号，用于匹配完成通知，0 表示无效。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "SubmitTask 立即返回此值。先检查 Accepted()，成功后保存 _TaskId 用于取消或核对完成项。失败时读取 _Status 并立即清理本次提交状态。",
+      "example": "const Foundation::TaskSubmitResult submission =\n    tasks->SubmitTask(options, work, completed);\nif (submission.Accepted()) pending = submission._TaskId;"
+    }
+  }
+}

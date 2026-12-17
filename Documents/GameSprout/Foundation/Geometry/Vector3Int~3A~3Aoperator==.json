@@ -1,0 +1,47 @@
+{
+  "id": "fd-5c6958984df62ed0f236",
+  "name": "Vector3Int::operator==",
+  "description": "比较两个整数坐标是否完全相等。",
+  "order": 54,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::Vector3Int::operator==",
+      "header": "Geometry/Vector3.h",
+      "source": "FoundationApi/Geometry/Vector3.h",
+      "signatures": [
+        {
+          "line": 27,
+          "condition": "",
+          "declaration": "bool operator==(const Vector3Int& v) const;",
+          "parameters": [
+            {
+              "name": "v",
+              "type": "const Vector3Int&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "与当前向量逐分量比较的目标向量。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "所有对应分量精确相等时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "只有 x、y、z 分量分别相等时才返回 true。",
+      "example": "using namespace Foundation;\nVector3Int v{3,4,0};\nbool same = v == Vector3Int{3,4,0};"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "id": "fd-72c66cc0d594537c01bd",
+  "name": "fTask",
+  "description": "在工作线程执行并报告任务结果的函数类型。",
+  "order": 30,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "Foundation::fTask",
+      "header": "ITaskApi.h",
+      "source": "FoundationApi/ITaskApi.h",
+      "signatures": [
+        {
+          "line": 79,
+          "condition": "",
+          "declaration": "using fTask = std::function<bool(OUT Int64& code, ITaskContext&)>;",
+          "parameters": [
+            {
+              "name": "code",
+              "type": "Int64&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "工作函数写回的结果码，初值为 -1。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "ITaskContext&",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "可查询取消状态和任务编号、保存托管结果的任务上下文。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示工作函数报告成功，最终结果还受取消状态影响。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "工作函数抛出异常",
+          "effect": "任务系统捕获异常并按失败处理。"
+        }
+      ],
+      "threading": "任务系统的工作线程。",
+      "lifetime": "上下文由任务系统持有，任务函数只在执行期间借用。",
+      "usage": "code 引用初始为 −1，用于传回细节。函数返回 true 声明成功，取消仍可能令最终结果失败。任务体异常会被捕获并按失败处理。捕获值快照，避免直接访问随时可能销毁的调用方对象。",
+      "example": "Foundation::fTask work = [text](Int64& code, Foundation::ITaskContext& ctx) {\n    if (ctx.IsCancellationRequested()) return false;\n    code = static_cast<Int64>(text.size());\n    return true;\n};"
+    }
+  }
+}

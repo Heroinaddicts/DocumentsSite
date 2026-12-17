@@ -1,0 +1,35 @@
+{
+  "id": "fd-a4818d4a5320c5f5c1cd",
+  "name": "FoundationApi::MysqlApi",
+  "description": "取得 MySQL 会话工厂及旧式查询结果释放入口。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::FoundationApi::MysqlApi",
+      "header": "FoundationApi.h",
+      "source": "FoundationApi/FoundationApi.h",
+      "signatures": [
+        {
+          "line": 50,
+          "condition": "",
+          "declaration": "virtual IMysqlApi* MysqlApi() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "IMysqlApi*",
+              "description": "借用的 IMysqlApi 服务指针，由 Foundation 实例管理。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "借用服务对象，不单独释放，所属 Foundation 释放前停止使用。",
+      "usage": "检查返回的 IMysqlApi 指针，按配置发起异步连接，在结果回调中处理成功或失败。消费者负责关闭会话，服务对象由宿主实例管理。",
+      "example": "// options 和 onConnect 已按 MySQL 接口准备。\nif (auto* mysql = api->MysqlApi()) {\n    mysql->ConnectMysqlEx(options, onConnect);\n}"
+    }
+  }
+}

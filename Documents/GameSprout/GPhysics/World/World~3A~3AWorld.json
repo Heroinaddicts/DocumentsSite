@@ -1,0 +1,53 @@
+{
+  "id": "gphysics-world-world",
+  "name": "World::World",
+  "description": "创建尚未初始化的空世界对象，供后续选择缓存并初始化。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GPhysics::World::World",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 151,
+          "condition": "",
+          "declaration": "World();",
+          "parameters": [],
+          "returns": []
+        },
+        {
+          "line": 153,
+          "condition": "",
+          "declaration": "World(const World &) = delete;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const World&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "已删除的拷贝重载所声明的源世界，不能复制其模拟状态。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "试图复制构造或赋值 World。",
+          "effect": "编译失败。需要独立模拟时创建另一个世界，显式提交相应刚体设置。"
+        }
+      ],
+      "threading": "由 World 所属线程串行调用。查询也要与 Step、刚体增删和世界销毁错开。",
+      "lifetime": "由创建者管理对象作用域，析构可处理尚未初始化的世界。",
+      "usage": "默认构造只建立对象。将缓存的选择留到第一次 Initialize，并在添加刚体前确认初始化成功。",
+      "example": "#include \"GPhysics.h\"\n#include <type_traits>\n\nbool ExampleWorldWorld() {\n    using namespace GPhysics;\n    static_assert(!std::is_copy_constructible_v<World>);\n    World world;\n    std::string error;\n    return world.Initialize(error);\n}"
+    }
+  }
+}

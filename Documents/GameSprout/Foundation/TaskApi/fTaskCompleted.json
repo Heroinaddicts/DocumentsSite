@@ -1,0 +1,69 @@
+{
+  "id": "fd-db97950dd0ed68d32dbe",
+  "name": "fTaskCompleted",
+  "description": "在宿主更新阶段处理单个任务的最终结果。",
+  "order": 31,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "Foundation::fTaskCompleted",
+      "header": "ITaskApi.h",
+      "source": "FoundationApi/ITaskApi.h",
+      "signatures": [
+        {
+          "line": 80,
+          "condition": "",
+          "declaration": "using fTaskCompleted = std::function<void( const TaskCompletion&, bool succeed, const ITaskContext& )>;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const TaskCompletion&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前任务的编号和工作函数写回的结果码。",
+              "constraints": []
+            },
+            {
+              "name": "succeed",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "任务最终是否成功。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const ITaskContext&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "借用的只读任务上下文，可在回调中读取任务结果。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "正常完成通知由 Update 线程派发。",
+      "lifetime": "通知中的临时数据仅在本次回调中有效。",
+      "usage": "参数为完成记录、成功标志与只读上下文。用 _TaskId 排除过期结果，成功与否看布尔值。正常通知在 Update 线程派发，所有者注销会抑制尚未取出的回调。不要保存引用。",
+      "example": "Foundation::fTaskCompleted completed = [](\n    const Foundation::TaskCompletion& result, bool ok,\n    const Foundation::ITaskContext& ctx) {\n    if (!ok || result._TaskId != ctx.GetTaskId()) return;\n    if (auto* text = ctx.Get<std::string>()) std::puts(text->c_str());\n};"
+    }
+  }
+}

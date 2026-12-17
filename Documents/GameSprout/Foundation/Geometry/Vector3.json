@@ -1,0 +1,54 @@
+{
+  "id": "fd-e9e548e9aa98d33b79f8",
+  "name": "Vector3",
+  "description": "三维单精度向量。",
+  "order": 69,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::Vector3",
+      "header": "Geometry/Vector3.h",
+      "source": "FoundationApi/Geometry/Vector3.h",
+      "signatures": [
+        {
+          "line": 36,
+          "condition": "",
+          "declaration": "struct Vector3 {\n    static const Vector3 zero;\n    __forceinline Vector3(const float x_, const float y_, const float z_);\n    __forceinline Vector3(const Vector3& v);\n    __forceinline Vector3();\n    __forceinline Vector3(const int def);\n    __forceinline Vector3(const float def);\n    float x;\n    float y;\n    float z;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "zero",
+          "type": "const Vector3",
+          "value": "",
+          "description": "共享的只读零向量，三个分量均为 0。"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "value": "",
+          "description": "三维向量沿 X 轴的浮点分量，默认 0，单位由调用方的坐标系约定。"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "value": "",
+          "description": "三维向量沿 Y 轴的浮点分量，默认 0，与 x 和 z 使用同一坐标系。"
+        },
+        {
+          "name": "z",
+          "type": "float",
+          "value": "",
+          "description": "三维向量沿 Z 轴的浮点分量，默认 0，轴的朝向由所在坐标系决定。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "默认构造得到零向量。用一个标量可同时初始化所有分量，也可以分别指定 x、y、z。",
+      "example": "using namespace Foundation;\nVector3 position{3,4,0};"
+    }
+  }
+}

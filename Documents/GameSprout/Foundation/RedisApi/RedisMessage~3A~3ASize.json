@@ -1,0 +1,35 @@
+{
+  "id": "fd-4d98500b4fe6c0b81607",
+  "name": "RedisMessage::Size",
+  "description": "获取消息载荷的字节数。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::RedisMessage::Size",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 77,
+          "condition": "",
+          "declaration": "__forceinline size_t Size() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "size_t",
+              "description": "当前载荷的字节数，可包含嵌入的零字节。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "按 _Data.size() 返回，不包含频道名或模式。空消息的长度为零。",
+      "example": "const auto length = message.Size();"
+    }
+  }
+}

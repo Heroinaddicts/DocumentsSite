@@ -1,0 +1,29 @@
+{
+  "id": "fd-103dd691962d8ffa8ae7",
+  "name": "Time::Hour",
+  "description": "用毫秒表示一小时。",
+  "order": 33,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "FoundationUtils::SafeSystem::Time::Hour",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 48,
+          "condition": "",
+          "declaration": "Hour = 60 * Minute;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "值为 60 × Minute，即 3,600,000 毫秒。计算较长时间跨度时先转换为 64 位整数。",
+      "example": "constexpr Int64 windowMs = Int64{12} * FoundationUtils::SafeSystem::Time::Hour;"
+    }
+  }
+}

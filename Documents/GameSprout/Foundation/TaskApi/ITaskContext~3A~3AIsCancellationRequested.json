@@ -1,0 +1,35 @@
+{
+  "id": "fd-b14605b9af2072f5c7c8",
+  "name": "ITaskContext::IsCancellationRequested",
+  "description": "查询运行时是否已请求当前任务退出。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITaskContext::IsCancellationRequested",
+      "header": "ITaskApi.h",
+      "source": "FoundationApi/ITaskApi.h",
+      "signatures": [
+        {
+          "line": 72,
+          "condition": "",
+          "declaration": "virtual bool IsCancellationRequested() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示任务应协作退出。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "工作函数在开始耗时阶段或分片边界主动检查。返回 true 时中止后续处理、清理局部资源并返回 false。取消标志不会中断已经进入的阻塞调用。",
+      "example": "if (context.IsCancellationRequested()) {\n    code = -2;\n    return false;\n}"
+    }
+  }
+}

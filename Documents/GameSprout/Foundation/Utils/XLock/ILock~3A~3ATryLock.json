@@ -1,0 +1,35 @@
+{
+  "id": "fd-de5358afeea8303cd529",
+  "name": "ILock::TryLock",
+  "description": "尝试获取锁，返回是否获得访问权。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::ILock::TryLock",
+      "header": "XLock.hpp",
+      "source": "Utils/XLock.hpp",
+      "signatures": [
+        {
+          "line": 14,
+          "condition": "",
+          "declaration": "virtual bool TryLock() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "本次调用已取得锁时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "成功后当前调用方需要配对 Unlock。返回 false 时不要访问受保护数据，也不能替持有者解锁。",
+      "example": "if (lock.TryLock()) {\n    ++counter;\n    lock.Unlock();\n}"
+    }
+  }
+}

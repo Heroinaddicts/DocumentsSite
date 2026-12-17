@@ -1,0 +1,42 @@
+{
+  "id": "fd-c758cecd206824167b25",
+  "name": "BoundingBox",
+  "description": "用两个角点定义轴对齐包围盒。",
+  "order": 55,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::BoundingBox",
+      "header": "Geometry/BoundingBox.h",
+      "source": "FoundationApi/Geometry/BoundingBox.h",
+      "signatures": [
+        {
+          "line": 7,
+          "condition": "",
+          "declaration": "class BoundingBox {\npublic:\n    virtual ~BoundingBox();\n    BoundingBox();\n    BoundingBox(const Vector3& min_, const Vector3& max_);\n    Vector3 min;\n    Vector3 max;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "min",
+          "type": "Vector3",
+          "value": "",
+          "description": "包围盒在三个坐标轴上的下界，Expand 按分量取较小值。"
+        },
+        {
+          "name": "max",
+          "type": "Vector3",
+          "value": "",
+          "description": "包围盒在三个坐标轴上的上界，Expand 按分量取较大值。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "min 和 max 分别保存各轴下界和上界。默认构造时两者均为原点。",
+      "example": "using namespace Foundation;\nBoundingBox box{{-1,-1,-1}, {1,1,1}};"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "fd-219f7eefa31037562ee2",
+  "name": "TShareMemoryMap::PairRef",
+  "description": "以引用形式同时提供只读键和可修改的值。",
+  "order": 70,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::TShareMemoryMap::PairRef",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 61,
+          "condition": "",
+          "declaration": "struct PairRef {\n    const K& first;\n    V& second;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "first",
+          "type": "const K&",
+          "value": "",
+          "description": "共享映射内键的只读引用，条目删除或映射释放后失效。"
+        },
+        {
+          "name": "second",
+          "type": "V&",
+          "value": "",
+          "description": "共享映射内值的可写引用，修改会作用到原条目，条目删除或映射释放后失效。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "first 为 const K&，second 为 V&。这个代理缓存在迭代器内，迭代器移动、赋值或析构时不再借用该代理。需要保留键值时逐个复制。",
+      "example": "if (it != table.End()) {\n    const auto& pair = *it;\n    const auto valueCopy = pair.second;\n}"
+    }
+  }
+}

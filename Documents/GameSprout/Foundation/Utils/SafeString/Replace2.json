@@ -1,0 +1,69 @@
+{
+  "id": "fd-3231c6971bef3c44708f",
+  "name": "Replace2",
+  "description": "在原字符串中替换全部匹配项并返回次数。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeString::Replace2",
+      "header": "SafeString.hpp",
+      "source": "Utils/SafeString.hpp",
+      "signatures": [
+        {
+          "line": 60,
+          "condition": "",
+          "declaration": "__forceinline int Replace2(std::string& target, const std::string& src, const std::string& dst);",
+          "parameters": [
+            {
+              "name": "target",
+              "type": "std::string&",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要执行替换的原文。",
+              "constraints": []
+            },
+            {
+              "name": "src",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "在原文中匹配的查找串。",
+              "constraints": []
+            },
+            {
+              "name": "dst",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "用于替代每个匹配项的内容，可为空。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "int",
+              "description": "本次实际替换的次数。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "第一个参数必须可写。每次替换后跳过新插入的内容。查找串为空或没有匹配时返回 0，替换串可为空。",
+      "example": "std::string path = \"a.b.c\";\nint count = FoundationUtils::SafeString::Replace2(path, \".\", \"/\"); // 2"
+    }
+  }
+}

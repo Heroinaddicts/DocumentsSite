@@ -1,0 +1,40 @@
+{
+  "id": "grhi-1160c272d1f76f94491a",
+  "name": "GetDepthTargetView",
+  "description": "取得第 0 级第 0 层用于深度测试和写入的目标视图。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::ITexture::GetDepthTargetView",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 371,
+          "condition": "",
+          "declaration": "virtual DepthTargetView GetDepthTargetView() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "DepthTargetView",
+              "description": "返回借用的深度视图，不含模板分量。无有效目标时 Token 为 0。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有深度目标用途或纹理已经释放",
+          "effect": "返回空视图。若需要深度，重新分配带相应用途的纹理。"
+        }
+      ],
+      "threading": "随所属设备串行使用。查询或绑定期间不得并发释放资源。",
+      "lifetime": "深度视图不持有纹理，纹理释放即失效。",
+      "usage": "只有带 DepthStencilTarget 用途的 D32_Float 纹理能取得有效视图。与颜色附件合用时还需检查尺寸。",
+      "example": "// depth 是带 DepthStencilTarget 用途的 D32_Float 纹理，list 为新命令。\nRenderPassDesc desc{};\ndesc.DepthTarget = depth->GetDepthTargetView();\ndesc.ClearDepth = 0.0f;\ndesc.DepthStore = StoreOp::Store;\nif (desc.DepthTarget.Token) {\n    if (auto* p = list->BeginRenderPass(desc)) list->EndRenderPass(p);\n}\n// 由命令持有者提交或取消 list。"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "fd-385496368443d4115001",
+  "name": "TShareMemoryMap::iterator",
+  "description": "遍历共享表中键值对的双向迭代器。",
+  "order": 71,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::TShareMemoryMap::iterator",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 66,
+          "condition": "",
+          "declaration": "class iterator {\npublic:\n    iterator();\n    iterator(const iterator& other);\n    ~iterator();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "只借用映射与节点，不能延长其寿命。可复制或用前后缀操作符移动。到达 End() 后不能解引用。",
+      "example": "for (auto pos = table.Begin(); pos != table.End(); ++pos) {\n    const auto copy = pos.Value();\n}"
+    }
+  }
+}

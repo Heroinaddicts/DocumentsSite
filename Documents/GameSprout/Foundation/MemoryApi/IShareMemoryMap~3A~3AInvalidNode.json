@@ -1,0 +1,35 @@
+{
+  "id": "fd-09a371d416583ce1b8de",
+  "name": "IShareMemoryMap::InvalidNode",
+  "description": "获取表示查找失败或遍历结束的节点标记。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IShareMemoryMap::InvalidNode",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 41,
+          "condition": "",
+          "declaration": "virtual UInt64 InvalidNode() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "UInt64",
+              "description": "表示无效节点的哨兵值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "以服务返回的哨兵值检查节点。这个值不表示有效记录，不能当作地址解引用。",
+      "example": "if (node != raw->InvalidNode()) { const void* keyBytes = raw->Key(node); }"
+    }
+  }
+}

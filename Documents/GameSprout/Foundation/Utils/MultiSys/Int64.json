@@ -1,0 +1,29 @@
+{
+  "id": "fd-d9abe2190d6dd055b081",
+  "name": "Int64",
+  "description": "64 位有符号整数别名。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "alias",
+      "symbol": "Int64",
+      "header": "MultiSys.hpp",
+      "source": "Utils/MultiSys.hpp",
+      "signatures": [
+        {
+          "line": 33,
+          "condition": "",
+          "declaration": "using Int64 = std::int64_t;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "由 MultiSys.hpp 在全局作用域定义，对应 std::int64_t。跨平台读写二进制数据时需另行约定字节序。",
+      "example": "Int64 value = -1;"
+    }
+  }
+}

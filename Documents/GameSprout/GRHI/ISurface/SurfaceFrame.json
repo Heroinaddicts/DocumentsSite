@@ -1,0 +1,59 @@
+{
+  "id": "grhi-04611f3de17a0dd7f628",
+  "name": "SurfaceFrame",
+  "description": "描述一次取帧得到的窗口目标、像素尺寸和管线所需格式。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GRHI::SurfaceFrame",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 284,
+          "condition": "",
+          "declaration": "struct SurfaceFrame {\n    ColorTargetView ColorTarget;\n    uint32_t Width = 0;\n    uint32_t Height = 0;\n    TextureFormat Format = TextureFormat::Unknown;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "ColorTarget",
+          "type": "ColorTargetView",
+          "value": "",
+          "description": "仅当前命令可写的窗口颜色视图。"
+        },
+        {
+          "name": "Width",
+          "type": "uint32_t",
+          "value": "0",
+          "description": "本帧目标的物理像素宽度，可能与逻辑宽度不同。"
+        },
+        {
+          "name": "Height",
+          "type": "uint32_t",
+          "value": "0",
+          "description": "本帧目标的物理像素高度。"
+        },
+        {
+          "name": "Format",
+          "type": "TextureFormat",
+          "value": "TextureFormat::Unknown",
+          "description": "本帧颜色附件格式，须匹配绑定的管线。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "取帧返回 Unavailable 或 Failed",
+          "effect": "输出被重置。不要把空标记当作窗口目标使用。"
+        }
+      ],
+      "threading": "在宿主窗口的创建线程调用。涉及命令时还须是取得该命令的线程。",
+      "lifetime": "帧不单独释放。提交后视图失效，Surface 以及其宿主窗口须保持到提交完成。",
+      "usage": "只在返回 Ready 后使用。每次刷新按实际像素宽高设置视口并核对颜色格式，不能缓存上一帧的目标。",
+      "example": "// surface 属于 device，在窗口线程为此次刷新单独取得一条命令。\nauto* list = device->AcquireCommandBuffer();\nif (!list) return;\nSurfaceFrame frame{};\nauto result = surface->AcquireFrame(list, frame);\nif (result != AcquireFrameResult::Ready) {\n    if (result == AcquireFrameResult::Failed) {\n        std::string reason = device->GetLastError();\n        // 在取消前记录 reason。\n    }\n    if (!device->Cancel(list)) device->Submit(list);\n    return;\n}\n// 使用实际帧尺寸和格式选择匹配的管线与视口。\nauto width = frame.Width;\nauto height = frame.Height;\nauto format = frame.Format;\nRenderPassDesc desc{};\ndesc.ColorTarget = frame.ColorTarget;\nauto* p = list->BeginRenderPass(desc);\nif (p) list->EndRenderPass(p);\n// 即便开始 Pass 失败也要归还已取得的窗口帧。\nif (!device->Submit(list)) return;"
+    }
+  }
+}

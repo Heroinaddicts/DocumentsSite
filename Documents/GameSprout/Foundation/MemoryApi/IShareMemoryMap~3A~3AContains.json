@@ -1,0 +1,64 @@
+{
+  "id": "fd-1ab69b9c8e9d222d7135",
+  "name": "IShareMemoryMap::Contains",
+  "description": "判断共享表中是否有指定字节键。",
+  "order": 30,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IShareMemoryMap::Contains",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 50,
+          "condition": "",
+          "declaration": "virtual bool Contains(const void* key, const UInt64 keySize) const = 0;",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "要定位的键。",
+              "constraints": [
+                {
+                  "operator": "lengthFrom",
+                  "value": "keySize",
+                  "description": "缓冲区有效长度由 keySize 指定。"
+                }
+              ]
+            },
+            {
+              "name": "keySize",
+              "type": "const UInt64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "一个键占用的字节数，须与建表时的键布局相同。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "表中存在对应键时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传键地址和准确字节数。键不存在、空指针或大小不符均返回 false。",
+      "example": "const bool found = raw->Contains(&id, sizeof(id));"
+    }
+  }
+}

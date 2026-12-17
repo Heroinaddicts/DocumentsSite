@@ -1,0 +1,35 @@
+{
+  "id": "grhi-f87084d7ba8bb443a21e",
+  "name": "GetMipLevels",
+  "description": "取得纹理分配的 mip 总级数。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::ITexture::GetMipLevels",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 372,
+          "condition": "",
+          "declaration": "virtual uint32_t GetMipLevels() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "uint32_t",
+              "description": "返回包含基础级的级数，接口默认实现返回 1。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "随所属设备串行使用。查询或绑定期间不得并发释放资源。",
+      "lifetime": "资源由调用方 delete。凡被命令引用，均须保持有效至提交或成功取消，并先于设备销毁。查询结果按值返回。",
+      "usage": "合法级别从 0 到返回值减 1。级别已分配不表示内容已上传。",
+      "example": "// texture 为有效纹理。\nif (texture->GetMipLevels() < 2) return;\nauto nextWidth = std::max(1u, texture->GetWidth() >> 1);"
+    }
+  }
+}

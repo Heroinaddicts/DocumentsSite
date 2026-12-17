@@ -1,0 +1,104 @@
+{
+  "id": "fd-76482d5f8c96bb97c5f3",
+  "name": "FoundationAssert",
+  "description": "在启用断言时检查条件并报告调用位置。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "FoundationAssert",
+      "header": "MultiSys.hpp",
+      "source": "Utils/MultiSys.hpp",
+      "signatures": [
+        {
+          "line": 68,
+          "condition": "defined(_DEBUG) || !defined(NDEBUG)",
+          "declaration": "#define FoundationAssert(condition, format, ...) do { if (!(condition)) { __FoundationAssert__(__FILE__, __LINE__, __FUNCTION__, format __VA_OPT__(,) __VA_ARGS__); } } while (false)",
+          "parameters": [
+            {
+              "name": "condition",
+              "type": "macro",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "期望为真的断言条件。",
+              "constraints": []
+            },
+            {
+              "name": "format",
+              "type": "macro",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "检查失败时输出诊断信息的格式串。",
+              "constraints": []
+            },
+            {
+              "name": "...",
+              "type": "macro",
+              "direction": "in",
+              "required": false,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "填充诊断格式串的可选参数。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        },
+        {
+          "line": 70,
+          "condition": "!(defined(_DEBUG) || !defined(NDEBUG))",
+          "declaration": "#define FoundationAssert(condition, format, ...) do { static_cast<void>(sizeof(condition)); } while (false)",
+          "parameters": [
+            {
+              "name": "condition",
+              "type": "macro",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "期望为真的断言条件。",
+              "constraints": []
+            },
+            {
+              "name": "format",
+              "type": "macro",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "检查失败时输出诊断信息的格式串。",
+              "constraints": []
+            },
+            {
+              "name": "...",
+              "type": "macro",
+              "direction": "in",
+              "required": false,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "填充诊断格式串的可选参数。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "定义 _DEBUG 或未定义 NDEBUG 时，条件失败会打印格式化诊断并调用 assert(false)。关闭断言时条件仅参与 sizeof 检查，请避免副作用。",
+      "example": "int count = 3;\nFoundationAssert(count >= 0, \"count = %d\", count);"
+    }
+  }
+}

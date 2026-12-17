@@ -1,0 +1,35 @@
+{
+  "id": "fd-f28e04260565c2f2b82f",
+  "name": "TShareMemoryMap::Name",
+  "description": "读取共享段内的表名。",
+  "order": 46,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::TShareMemoryMap::Name",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 214,
+          "condition": "",
+          "declaration": "const std::string& Name() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const std::string&",
+              "description": "共享键值表名称的只读引用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "已绑定时返回内部名称引用，未绑定时返回空字符串引用。若需跨释放保存，请先按值复制。",
+      "example": "const std::string tableName = table.Name();"
+    }
+  }
+}

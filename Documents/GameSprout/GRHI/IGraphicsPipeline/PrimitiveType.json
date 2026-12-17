@@ -1,0 +1,60 @@
+{
+  "id": "grhi-fc5ccf0537019e9e452e",
+  "name": "PrimitiveType",
+  "description": "决定一组顶点或索引如何连接成独立图元。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GRHI::PrimitiveType",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 183,
+          "condition": "",
+          "declaration": "enum class PrimitiveType : uint8_t {\n    TriangleList,  // 每 3 个顶点组成一个独立三角形；显示图片时使用。\n    TriangleStrip, // 前 3 个顶点组成首个三角形，之后每个顶点连接出一个三角形。\n    LineList,      // 每 2 个顶点组成一条独立线段。\n    LineStrip,     // 相邻顶点依次连接成连续折线。\n    PointList      // 每个顶点作为一个点图元绘制。\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "TriangleList",
+          "type": "GRHI::PrimitiveType",
+          "value": "0",
+          "description": "每三个输入构成一个独立三角形，默认拓扑。"
+        },
+        {
+          "name": "TriangleStrip",
+          "type": "GRHI::PrimitiveType",
+          "value": "1",
+          "description": "前三个输入组成首个三角形，之后每增加一个输入延续一个三角形。"
+        },
+        {
+          "name": "LineList",
+          "type": "GRHI::PrimitiveType",
+          "value": "2",
+          "description": "每两个输入组成一条独立线段。"
+        },
+        {
+          "name": "LineStrip",
+          "type": "GRHI::PrimitiveType",
+          "value": "3",
+          "description": "相邻两个输入组成线段，依次连接成折线。"
+        },
+        {
+          "name": "PointList",
+          "type": "GRHI::PrimitiveType",
+          "value": "4",
+          "description": "每个输入产生一个点。"
+        }
+      ],
+      "errors": [],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "值本身不拥有设备资源。使用时按值复制，修改本地副本不会改变已创建的对象。",
+      "usage": "创建管线时设定拓扑。Draw 和 DrawIndexed 接收的是输入元素数，例如独立三角形的两个图元需要六个输入。",
+      "example": "// 顶点程序从四个顶点编号生成一条三角形带，vs 和 fs 属于 device。\nGraphicsPipelineDesc desc{vs, fs, TextureFormat::RGBA8_UNorm};\ndesc.Primitive = PrimitiveType::TriangleStrip;\nstd::unique_ptr<IGraphicsPipeline> pso(device->CreateGraphicsPipeline(desc));\nif (!pso) return;"
+    }
+  }
+}

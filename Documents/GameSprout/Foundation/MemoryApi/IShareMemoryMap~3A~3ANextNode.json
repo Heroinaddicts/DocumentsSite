@@ -1,0 +1,47 @@
+{
+  "id": "fd-720f4ad7cd5c3b1d49de",
+  "name": "IShareMemoryMap::NextNode",
+  "description": "查找排序中紧随当前键的下一节点。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IShareMemoryMap::NextNode",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 44,
+          "condition": "",
+          "declaration": "virtual UInt64 NextNode(const UInt64 node) const = 0;",
+          "parameters": [
+            {
+              "name": "node",
+              "type": "const UInt64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前表中用作访问起点的节点编号。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "UInt64",
+              "description": "后继节点编号，越过末尾时为无效值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "仅传此表中仍有效的节点或 InvalidNode()。到达末尾或传入哨兵时返回 InvalidNode()。节点被删除后不要用旧句柄继续遍历。",
+      "example": "for (auto n = raw->FirstNode(); n != raw->InvalidNode(); n = raw->NextNode(n)) {\n    const void* bytes = raw->Value(n);\n}"
+    }
+  }
+}

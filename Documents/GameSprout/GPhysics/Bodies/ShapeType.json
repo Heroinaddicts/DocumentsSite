@@ -1,0 +1,65 @@
+{
+  "id": "gphysics-shapetype",
+  "name": "ShapeType",
+  "description": "选择碰撞几何及 PutBody 需要读取的尺寸或网格字段。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GPhysics::ShapeType",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 40,
+          "condition": "",
+          "declaration": "enum class ShapeType : uint8_t { Box, Sphere, Capsule, TriangleMesh, ConvexHull };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Box",
+          "type": "GPhysics::ShapeType",
+          "value": "0",
+          "description": "盒体。HalfExtents 保存沿三个局部轴的半尺寸。"
+        },
+        {
+          "name": "Sphere",
+          "type": "GPhysics::ShapeType",
+          "value": "1",
+          "description": "球体。Radius 为球半径。"
+        },
+        {
+          "name": "Capsule",
+          "type": "GPhysics::ShapeType",
+          "value": "2",
+          "description": "局部 Y 轴胶囊。HalfHeight 仅包含直段半长，另加两端球冠。"
+        },
+        {
+          "name": "TriangleMesh",
+          "type": "GPhysics::ShapeType",
+          "value": "3",
+          "description": "非凸三角网格。仅能用于非触发的静态或运动学形状，可作为扫掠目标。"
+        },
+        {
+          "name": "ConvexHull",
+          "type": "GPhysics::ShapeType",
+          "value": "4",
+          "description": "由索引引用的顶点构成的凸包，可作动力学形状和扫掠源。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "类型超出范围、选择的几何参数无效，或动力学刚体、触发形状使用 TriangleMesh。",
+          "effect": "PutBody 返回 false。修正参数或选择符合需求的凸形。"
+        }
+      ],
+      "threading": "可在任意线程构造和复制独立值。共享同一对象时，调用方需同步写入。",
+      "lifetime": "按值保存，不借用物理世界或外部存储。",
+      "usage": "盒、球和胶囊直接用米制尺寸。TriangleMesh 和 ConvexHull 需要非零 GeometryRevision 以及 Mesh 或 PreparedMesh。需要扫掠的实体源形状必须是凸形。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleShapeType() {\n    using namespace GPhysics;\n    Shape capsule;\n    capsule.Collider = 8;\n    capsule.Type = ShapeType::Capsule;\n    capsule.Radius = 0.125f;\n    capsule.HalfHeight = 0.375f;\n    return 2 * (capsule.Radius + capsule.HalfHeight) == 1.0f;\n}"
+    }
+  }
+}

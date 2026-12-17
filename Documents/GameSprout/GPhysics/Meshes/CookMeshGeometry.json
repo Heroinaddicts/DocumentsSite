@@ -1,0 +1,101 @@
+{
+  "id": "gphysics-cookmeshgeometry",
+  "name": "CookMeshGeometry",
+  "description": "校验三角网格，返回原始几何副本或实际凸包的三角化表面。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GPhysics::CookMeshGeometry",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 55,
+          "condition": "",
+          "declaration": "bool CookMeshGeometry(const MeshGeometry &, bool convex, MeshGeometry &, std::string &error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const MeshGeometry&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "m",
+              "description": "以米为单位的局部顶点和从零开始的三角形索引，调用期间只读。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "顶点数须在 1 到 UINT32_MAX 之间，每个顶点有限，索引按三元组引用有效且不退化的三角形。"
+                }
+              ]
+            },
+            {
+              "name": "convex",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "true 使用索引引用的顶点构建凸包，false 保留三角面几何。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "MeshGeometry&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "m",
+              "description": "接收几何结果。函数先清空此对象，不能和输入指向同一对象。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "输出与输入必须分开存放。"
+                }
+              ]
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "调用开始时清空。返回 false 时保存本次失败原因，成功时为空。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true 并填入可读网格。失败返回 false，几何输出为空，error 提供原因。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "顶点或索引为空、顶点含非有限值、索引数不是 3 的倍数、索引越界，或三点组成的三角形面积为零。",
+          "effect": "返回 false，清空输出并写入 error。"
+        },
+        {
+          "when": "凸包或三角形状无法构建，或者输入与输出引用同一个对象。",
+          "effect": "返回 false。共用对象时输入也已被清空，需要重新准备源数据。"
+        }
+      ],
+      "threading": "可在导入工作线程执行，无需创建 World。输入在调用期间保持不变，每次调用使用独立输出。",
+      "lifetime": "不保留输入引用。输出拥有独立数组，可在输入销毁后继续读取。",
+      "usage": "使用独立的输入和输出对象。凸包路径按顶点索引去重，忽略未引用顶点，以零凸半径构建并将各个面拆成三角形。非凸路径先构建验证，再原样复制输入的顶点与索引。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleCookMeshGeometry() {\n    using namespace GPhysics;\n    MeshGeometry mesh{\n        {{-1, -1, -1}, {1, -1, -1}, {0, -1, 1}, {0, 1, 0}},\n        {0, 1, 2, 0, 3, 1, 1, 3, 2, 2, 3, 0}\n    };\n    std::string error;\n    MeshGeometry hull;\n    if (!CookMeshGeometry(mesh, true, hull, error)) return false;\n    MeshGeometry invalid;\n    return !CookMeshGeometry(invalid, true, hull, error)\n        && hull.Vertices.empty() && hull.Indices.empty() && !error.empty();\n}"
+    }
+  }
+}

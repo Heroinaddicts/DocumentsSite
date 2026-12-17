@@ -1,0 +1,35 @@
+{
+  "id": "fd-f90d73aa6573db1748fb",
+  "name": "TShareMemoryMap::iterator::Key",
+  "description": "借用当前记录的只读键。",
+  "order": 40,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::TShareMemoryMap::iterator::Key",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 132,
+          "condition": "",
+          "declaration": "const K& Key() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const K&",
+              "description": "当前位置的只读键引用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "先检查当前位置有效，键引用指向共享内存，不跨节点删除、表清空或映射释放使用。",
+      "example": "if (it != table.End()) { const auto keyCopy = it.Key(); }"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "fd-cf59c4928a02aa24224e",
+  "name": "Vector3::zero",
+  "description": "只读的三维零向量。",
+  "order": 70,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "Foundation::Vector3::zero",
+      "header": "Geometry/Vector3.h",
+      "source": "FoundationApi/Geometry/Vector3.h",
+      "signatures": [
+        {
+          "line": 37,
+          "condition": "",
+          "declaration": "static const Vector3 zero;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "可直接比较或复制这个静态成员。长度过小的向量归一化后也会得到它。",
+      "example": "using namespace Foundation;\nVector3 offset = Vector3::zero;"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "fd-51a43a53ccf480dee85e",
+  "name": "XFile",
+  "description": "管理一个文件流并提供按行、整文件和二进制读写。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "FoundationUtils::XFile",
+      "header": "XFile.hpp",
+      "source": "Utils/XFile.hpp",
+      "signatures": [
+        {
+          "line": 16,
+          "condition": "",
+          "declaration": "class XFile {\npublic:\n    virtual ~XFile();\n    XFile();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "默认构造后尚未打开文件。先用 Open 选择路径和模式，成功后再读写。析构会关闭尚未关闭的文件。避免复制已打开的对象，以免多个实例关闭同一文件流。",
+      "example": "FoundationUtils::XFile reader;\nif (reader.Open(path, \"rb\")) {\n    auto contents = reader.ReadToString();\n}"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "grhi-15009a0759a14402c246",
+  "name": "LoadOp",
+  "description": "指定 Pass 开始时如何处理颜色或深度附件的旧内容。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GRHI::LoadOp",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 292,
+          "condition": "",
+          "declaration": "enum class LoadOp : uint8_t {\n    Clear, // 用 RenderPassDesc::ClearColor 清空目标，再绘制新内容。\n    // 只用于已经写入有效内容的普通纹理；窗口帧不保证保留之前的内容。\n    Load,\n    DontCare // 不保留也不清空原内容，内容未定义；适合随后完整覆盖目标。\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Clear",
+          "type": "GRHI::LoadOp",
+          "value": "0",
+          "description": "按 ClearColor 或 ClearDepth 初始化附件。"
+        },
+        {
+          "name": "Load",
+          "type": "GRHI::LoadOp",
+          "value": "1",
+          "description": "保留附件中已有的有效结果，使用者负责保证此前写入。"
+        },
+        {
+          "name": "DontCare",
+          "type": "GRHI::LoadOp",
+          "value": "2",
+          "description": "开始时内容未定义，适用于将完全覆盖的区域。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "以 Load 打开窗口帧",
+          "effect": "BeginRenderPass 拒绝。使用 Clear，或能完全覆盖时选择 DontCare。"
+        }
+      ],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "值本身不拥有设备资源。使用时按值复制，修改本地副本不会改变已创建的对象。",
+      "usage": "按附件分别设置。已有结果留给下一个 Pass 时，前一段使用 Store，下一段对普通纹理使用 Load。窗口帧不能使用 Load。",
+      "example": "// target 是刚刚执行过 Store 的离屏颜色纹理，list 在两个 Pass 之间。\nRenderPassDesc desc{};\ndesc.ColorTarget = target->GetColorTargetView();\ndesc.Load = LoadOp::Load;\nif (auto* p = list->BeginRenderPass(desc)) list->EndRenderPass(p);\n// 调用方继续录制，最终按命令状态提交或取消。"
+    }
+  }
+}

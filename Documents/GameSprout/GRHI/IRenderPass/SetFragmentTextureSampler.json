@@ -1,0 +1,80 @@
+{
+  "id": "grhi-11ebb05b2b103c5717c0",
+  "name": "SetFragmentTextureSampler",
+  "description": "把一对纹理与采样器绑定给片元程序。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::IRenderPass::SetFragmentTextureSampler",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 431,
+          "condition": "",
+          "declaration": "virtual void SetFragmentTextureSampler(uint32_t slot, ITexture* texture, ISampler* sampler) = 0;",
+          "parameters": [
+            {
+              "name": "slot",
+              "type": "uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "片元纹理与采样器的从零开始的槽位编号。",
+              "constraints": [
+                {
+                  "operator": "lt",
+                  "value": "SamplerCount",
+                  "description": "不能超出当前程序声明的槽数。"
+                }
+              ]
+            },
+            {
+              "name": "texture",
+              "type": "ITexture*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "同设备的有效可采样纹理，须与当前所有输出分离。",
+              "constraints": []
+            },
+            {
+              "name": "sampler",
+              "type": "ISampler*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "同设备的有效采样器，决定过滤和寻址。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。记录资源引用，不会上传或复制像素。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有有效管线、槽位越界、对象不可用、缺采样用途或发生读写反馈",
+          "effect": "该调用标记命令失败。先复制设备错误，结束 Pass 后收尾命令。已取窗口帧时必须提交，否则可以取消。"
+        }
+      ],
+      "threading": "在取得命令的线程录制并提交或取消。同一命令不可并发操作。",
+      "lifetime": "Pass 由命令持有，EndRenderPass 后失效。绑定的资源由调用方保留至命令提交或成功取消。",
+      "usage": "先 SetPipeline，再从槽 0 开始绑定到 SamplerCount − 1。不能把当前 Pass 正在写入的颜色或深度纹理回接为输入。",
+      "example": "// pipeline 由顶点编号生成三角形，仅需要一个片元采样槽。\n// texture 已初始化并带 Sampled 用途，sampler 为同设备采样器。\npass->SetPipeline(pipeline);\npass->SetFragmentTextureSampler(0, texture, sampler);\npass->Draw(3);"
+    }
+  }
+}

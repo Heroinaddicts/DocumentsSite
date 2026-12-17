@@ -1,0 +1,29 @@
+{
+  "id": "fd-1602460d1de66fa8eec8",
+  "name": "XEventPool",
+  "description": "按事件标识组织同步函数回调。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "FoundationUtils::XEventPool",
+      "header": "XEventPool.hpp",
+      "source": "Utils/XEventPool.hpp",
+      "signatures": [
+        {
+          "line": 9,
+          "condition": "",
+          "declaration": "template<typename E, typename... Args>\nclass XEventPool {\npublic:\n    virtual ~XEventPool();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "模板首参数是可哈希的事件标识，后续参数定义函数入参。回调按函数指针去重，顺序未定义。注册与触发由调用方串行管理。",
+      "example": "FoundationUtils::XEventPool<int, int> events;\nevents.Register(1, +[](int) {}, __FILE__, __LINE__);\nevents.Trigger(1, 42);"
+    }
+  }
+}

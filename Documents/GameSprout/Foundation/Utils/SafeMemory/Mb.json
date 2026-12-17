@@ -1,0 +1,29 @@
+{
+  "id": "fd-66817a4059d96a4c82df",
+  "name": "Mb",
+  "description": "表示 1 MiB 对应的字节数。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "FoundationUtils::SafeMemory::Mb",
+      "header": "SafeMemory.hpp",
+      "source": "Utils/SafeMemory.hpp",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "inline constexpr std::size_t Mb = 1024 * Kb;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "按 1024 个 Kb 计算，值为 1,048,576。与文件长度或分配大小比较时使用字节单位。",
+      "example": "constexpr auto limit = 8 * FoundationUtils::SafeMemory::Mb;"
+    }
+  }
+}

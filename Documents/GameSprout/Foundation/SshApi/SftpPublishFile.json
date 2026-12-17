@@ -1,0 +1,54 @@
+{
+  "id": "fd-1ad24748ff5f428cb778",
+  "name": "SftpPublishFile",
+  "description": "描述文件清单中的单个普通文件。",
+  "order": 33,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::SftpPublishFile",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 106,
+          "condition": "",
+          "declaration": "struct SftpPublishFile {\n    std::string _LocalPath;\n    std::string _RelativePath;\n    std::uint64_t _Size = 0;\n    std::string _Sha256;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_LocalPath",
+          "type": "std::string",
+          "value": "",
+          "description": "本地普通文件的绝对路径，采用 UTF-8。"
+        },
+        {
+          "name": "_RelativePath",
+          "type": "std::string",
+          "value": "",
+          "description": "相对发布目标目录的 UTF-8 路径，用 / 分隔各级目录。"
+        },
+        {
+          "name": "_Size",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "清单中登记的文件字节数，用于核对实际文件长度。"
+        },
+        {
+          "name": "_Sha256",
+          "type": "std::string",
+          "value": "",
+          "description": "文件内容的 SHA-256 摘要，填写 64 位小写十六进制字符串。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "本地路径为绝对路径，目标相对路径使用正斜杠。记录字节数及 64 位小写十六进制 SHA-256 文本。",
+      "example": "Foundation::SftpPublishFile file{};\nconst bool hasDigest = file._Sha256.size() == 64;"
+    }
+  }
+}

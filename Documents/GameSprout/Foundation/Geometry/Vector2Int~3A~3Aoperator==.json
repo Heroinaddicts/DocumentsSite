@@ -1,0 +1,47 @@
+{
+  "id": "fd-ef656c878e1ea2ed006e",
+  "name": "Vector2Int::operator==",
+  "description": "比较两个整数坐标是否完全相等。",
+  "order": 49,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::Vector2Int::operator==",
+      "header": "Geometry/Vector2.h",
+      "source": "FoundationApi/Geometry/Vector2.h",
+      "signatures": [
+        {
+          "line": 102,
+          "condition": "",
+          "declaration": "bool operator==(const Vector2Int& v) const;",
+          "parameters": [
+            {
+              "name": "v",
+              "type": "const Vector2Int&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "与当前向量逐分量比较的目标向量。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "所有对应分量精确相等时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "只有 x、y 分量分别相等时才返回 true。",
+      "example": "using namespace Foundation;\nVector2Int v{3,4};\nbool same = v == Vector2Int{3,4};"
+    }
+  }
+}

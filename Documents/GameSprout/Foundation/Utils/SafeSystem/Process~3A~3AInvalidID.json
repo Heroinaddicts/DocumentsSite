@@ -1,0 +1,29 @@
+{
+  "id": "fd-19c94ad600ba9a4018bf",
+  "name": "Process::InvalidID",
+  "description": "标记无效的进程或线程标识。",
+  "order": 35,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "FoundationUtils::SafeSystem::Process::InvalidID",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 68,
+          "condition": "",
+          "declaration": "inline constexpr UInt64 InvalidID = std::numeric_limits<UInt64>::max();",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "取 UInt64 的最大值。用于检查 LaunchProcess 的失败返回和 DetachedProcessResult 的初始编号，不能假定失败值为 0。",
+      "example": "namespace Proc = FoundationUtils::SafeSystem::Process;\nif (result._ProcessId == Proc::InvalidID) return;"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "fd-256ee259bf138eeb262d",
+  "name": "fGetLogTagByLevel",
+  "description": "定义从整数日志级别到文本标签的映射函数。",
+  "order": 29,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "Foundation::FoundationApi::fGetLogTagByLevel",
+      "header": "FoundationApi.h",
+      "source": "FoundationApi/FoundationApi.h",
+      "signatures": [
+        {
+          "line": 59,
+          "condition": "",
+          "declaration": "using fGetLogTagByLevel = std::string(*)(const int level);",
+          "parameters": [
+            {
+              "name": "level",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "内置或自定义的整数日志级别。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::string",
+              "description": "该日志级别对应的可读标签。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "函数按值返回 std::string。异步日志线程和同步调用方都可能调用它，宜使用无共享可变状态的实现，并覆盖未知编号。",
+      "example": "Foundation::FoundationApi::fGetLogTagByLevel tag = [](int level) {\n    return std::string(level >= Foundation::CustomLogLevelBegin ? \"[App]\" : \"[Base]\");\n};"
+    }
+  }
+}

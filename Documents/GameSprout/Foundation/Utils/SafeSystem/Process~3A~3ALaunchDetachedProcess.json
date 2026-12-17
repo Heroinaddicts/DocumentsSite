@@ -1,0 +1,91 @@
+{
+  "id": "fd-927a911e48b8f8016aaa",
+  "name": "Process::LaunchDetachedProcess",
+  "description": "以独立参数数组及工作目录启动脱离宿主管理的外部程序。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeSystem::Process::LaunchDetachedProcess",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 78,
+          "condition": "",
+          "declaration": "bool LaunchDetachedProcess( const std::string& executablePath, const std::vector<std::string>& arguments, const std::string& workingDirectory, bool createNewConsole, DetachedProcessResult& result);",
+          "parameters": [
+            {
+              "name": "executablePath",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要启动的程序路径。",
+              "constraints": []
+            },
+            {
+              "name": "arguments",
+              "type": "const std::vector<std::string>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "传递给新进程的参数。",
+              "constraints": []
+            },
+            {
+              "name": "workingDirectory",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "新进程的工作目录。",
+              "constraints": []
+            },
+            {
+              "name": "createNewConsole",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "是否请求为新进程创建独立控制台。",
+              "constraints": []
+            },
+            {
+              "name": "result",
+              "type": "DetachedProcessResult&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收启动结果与进程信息。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功启动新进程时为 true，失败时查看 result 的诊断信息。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入程序路径、参数列表、工作目录和是否创建新控制台。空目录继承当前目录。Windows 按参数引用规则构造宽字符命令行，macOS 忽略控制台标志并创建独立会话。当前 Linux 分支返回 false。检查布尔值后读取结果中的进程号或诊断。",
+      "example": "namespace Proc = FoundationUtils::SafeSystem::Process;\nProc::DetachedProcessResult result;\nconst bool started = Proc::LaunchDetachedProcess(\n    program, {\"--input\", \"file with spaces.txt\"}, workDir, false, result);\nif (!started) std::fprintf(stderr, \"%s\\n\", result._Diagnostic.c_str());"
+    }
+  }
+}

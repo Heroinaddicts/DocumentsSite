@@ -1,0 +1,75 @@
+{
+  "id": "fd-e698f00a2580ceee576c",
+  "name": "IWebSocketSession::SendText",
+  "description": "以文本消息形式提交一段内容。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IWebSocketSession::SendText",
+      "header": "IWebSocketsApi.h",
+      "source": "FoundationApi/IWebSocketsApi.h",
+      "signatures": [
+        {
+          "line": 105,
+          "condition": "",
+          "declaration": "__forceinline void SendText(const void* context, const int size, bool immediately = true) const;",
+          "parameters": [
+            {
+              "name": "context",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要发送的数据缓冲区地址。",
+              "constraints": [
+                {
+                  "operator": "lengthFrom",
+                  "value": "size",
+                  "description": "缓冲区有效长度由 size 指定。"
+                }
+              ]
+            },
+            {
+              "name": "size",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "本次操作涉及的有效字节数。",
+              "constraints": []
+            },
+            {
+              "name": "immediately",
+              "type": "bool",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "true",
+              "nullable": null,
+              "unit": "",
+              "description": "是否请求立即调度发送，不保证数据已抵达对端。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "size 按字节计，文本由调用方编码。默认请求立即调度。内置管道复制内容，空数据或未绑定时无操作。",
+      "example": "using SendTextFn = decltype(&Foundation::IWebSocketSession::SendText);"
+    }
+  }
+}

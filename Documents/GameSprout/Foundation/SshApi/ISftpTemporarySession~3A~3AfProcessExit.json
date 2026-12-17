@@ -1,0 +1,80 @@
+{
+  "id": "fd-1988b117e7bc11bd86af",
+  "name": "ISftpTemporarySession::fProcessExit",
+  "description": "区分进程的退出码和传输错误。",
+  "order": 44,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "Foundation::ISftpTemporarySession::fProcessExit",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 209,
+          "condition": "",
+          "declaration": "using fProcessExit = std::function<void( ISftpSession*, eSftpTransferError, int, const std::string&)>;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "ISftpSession*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前进程关联的会话。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "eSftpTransferError",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "终止通知的错误类别。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "进程报告的退出码。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前通知的诊断信息。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "正常关闭时传输错误为 None，退出码仍可非零。传输失败时退出码为 -1，详情引用只在回调中有效。",
+      "example": "using Exit = Foundation::ISftpTemporarySession::fProcessExit;"
+    }
+  }
+}

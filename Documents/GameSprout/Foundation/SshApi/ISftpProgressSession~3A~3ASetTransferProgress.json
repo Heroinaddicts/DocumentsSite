@@ -1,0 +1,47 @@
+{
+  "id": "fd-a25d695fe5811be5ba8d",
+  "name": "ISftpProgressSession::SetTransferProgress",
+  "description": "替换或清除临时传输阶段观察函数。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ISftpProgressSession::SetTransferProgress",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 177,
+          "condition": "",
+          "declaration": "virtual void SetTransferProgress(std::function<void(eSftpTransferStage)> progress) = 0;",
+          "parameters": [
+            {
+              "name": "progress",
+              "type": "std::function<void (eSftpTransferStage)>",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收传输阶段变化的通知函数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入空函数清除。阶段首次报告可同步触发，重复报告需有实际进展且至少间隔 250 毫秒。释放捕获状态前应先清除，关闭或断开时也会清除。",
+      "example": "using SetTransferProgressFn = decltype(&Foundation::ISftpProgressSession::SetTransferProgress);"
+    }
+  }
+}

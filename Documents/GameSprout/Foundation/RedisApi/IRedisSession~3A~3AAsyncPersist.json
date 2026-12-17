@@ -1,0 +1,58 @@
+{
+  "id": "fd-6c05a91cf71b103f6ae9",
+  "name": "IRedisSession::AsyncPersist",
+  "description": "移除一个键的过期时间，保留当前值。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IRedisSession::AsyncPersist",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 108,
+          "condition": "",
+          "declaration": "virtual void AsyncPersist(const std::string& key, const fRedisResult& callback) = 0;",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要读取或修改的 Redis 键。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "const fRedisResult&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收本次 Redis 操作状态或命令回复的回调。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "命令成功后整数回复为 1 表示已移除过期设置。若键不存在或原先没有过期时间，整数回复为 0。",
+      "example": "cache->AsyncPersist(key, onReply);"
+    }
+  }
+}

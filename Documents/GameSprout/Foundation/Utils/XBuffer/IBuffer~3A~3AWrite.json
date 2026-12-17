@@ -1,0 +1,86 @@
+{
+  "id": "fd-1492cbae850e0f86dd0d",
+  "name": "IBuffer::Write",
+  "description": "把一段字节追加到缓冲区。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::IBuffer::Write",
+      "header": "XBuffer.hpp",
+      "source": "Utils/XBuffer.hpp",
+      "signatures": [
+        {
+          "line": 22,
+          "condition": "",
+          "declaration": "virtual void Write(const void* const data, const int len, const char* file, const int line) = 0;",
+          "parameters": [
+            {
+              "name": "data",
+              "type": "const void* const",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待追加的数据首地址。",
+              "constraints": [
+                {
+                  "operator": "lengthFrom",
+                  "value": "len",
+                  "description": "缓冲区有效长度由 len 指定。"
+                }
+              ]
+            },
+            {
+              "name": "len",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "本次要处理的字节数。",
+              "constraints": []
+            },
+            {
+              "name": "file",
+              "type": "const char*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "调用处的源文件路径，通常传 __FILE__。",
+              "constraints": []
+            },
+            {
+              "name": "line",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "调用处的源文件行号，通常传 __LINE__。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "data 应覆盖 len 字节，file 和 line 用于标识调用位置。接口没有成功返回值，具体失败行为由实现决定。",
+      "example": "// buffer 是 IBuffer 引用\nconst char data[] = \"abc\";\nbuffer.Write(data, 3, __FILE__, __LINE__);"
+    }
+  }
+}

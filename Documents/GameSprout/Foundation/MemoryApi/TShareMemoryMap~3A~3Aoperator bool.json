@@ -1,0 +1,35 @@
+{
+  "id": "fd-3bfa9c5929e5428e534f",
+  "name": "TShareMemoryMap::operator bool",
+  "description": "判断句柄是否绑定了共享表。",
+  "order": 44,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::TShareMemoryMap::operator bool",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 206,
+          "condition": "",
+          "declaration": "explicit operator bool() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "视图已绑定有效的底层映射时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "仅检查内部映射指针。空表也可以是有效句柄，检查表内是否有数据请使用 Empty。",
+      "example": "if (table) { const auto count = table.Size(); }"
+    }
+  }
+}

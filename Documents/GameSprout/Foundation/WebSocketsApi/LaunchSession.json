@@ -1,0 +1,113 @@
+{
+  "id": "fd-0974bb9d5d0839e941d5",
+  "name": "LaunchSession",
+  "description": "为调用方的会话申请 WebSocket 连接。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IWebSocketsApi::LaunchSession",
+      "header": "IWebSocketsApi.h",
+      "source": "FoundationApi/IWebSocketsApi.h",
+      "signatures": [
+        {
+          "line": 208,
+          "condition": "",
+          "declaration": "virtual bool LaunchSession(IWebSocketSession* session, const char* host, const int port, const char* ca, const char* cert, const char* privateKey, const char* subproto = \"\") = 0;",
+          "parameters": [
+            {
+              "name": "session",
+              "type": "IWebSocketSession*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "等待绑定的会话对象，由调用方保持有效。",
+              "constraints": []
+            },
+            {
+              "name": "host",
+              "type": "const char*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "远端服务器的主机名或地址。",
+              "constraints": []
+            },
+            {
+              "name": "port",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "远端服务的端口号。",
+              "constraints": []
+            },
+            {
+              "name": "ca",
+              "type": "const char*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "验证服务端证书使用的 CA 配置。",
+              "constraints": []
+            },
+            {
+              "name": "cert",
+              "type": "const char*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前端的证书配置。",
+              "constraints": []
+            },
+            {
+              "name": "privateKey",
+              "type": "const char*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "与本端证书匹配的私钥配置。",
+              "constraints": []
+            },
+            {
+              "name": "subproto",
+              "type": "const char*",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "\"\"",
+              "nullable": null,
+              "unit": "",
+              "description": "协议协商使用的子协议，空字符串采用 Foundation。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示连接请求已受理，仍需等待连接事件。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "由调用方持有服务或会话对象，绑定期间保持有效。",
+      "usage": "需传入有效会话与连接配置，空子协议使用 Foundation。返回 true 时等待连接事件，false 时可能已同步调用失败处理。保持会话有效至终态。",
+      "example": "using LaunchSessionFn = decltype(&Foundation::IWebSocketsApi::LaunchSession);"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "fd-ca2d4c28ac5aed8c5dc7",
+  "name": "fStringResult",
+  "description": "接收 Redis 文本查询状态和临时字符串指针。",
+  "order": 32,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "Foundation::fStringResult",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 83,
+          "condition": "",
+          "declaration": "using fStringResult = std::function<void(bool, const char*)>;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "是否成功读到键值。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const char*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "借用的结果文本，缺失或失败时为空字符串。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "借用的字符串指针仅在回调期间有效。",
+      "usage": "AsyncGet 在键缺失与失败时均返回 false 和空字符串。只能在回调内使用指针，若需长度信息请使用 AsyncGetEx。",
+      "example": "Foundation::fStringResult callback = [](bool ok, const char* s) {\n    if (ok) { std::string copy(s); }\n};"
+    }
+  }
+}

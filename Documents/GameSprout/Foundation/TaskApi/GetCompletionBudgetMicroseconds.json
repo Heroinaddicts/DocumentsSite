@@ -1,0 +1,35 @@
+{
+  "id": "fd-daa439bcf47c0d718195",
+  "name": "GetCompletionBudgetMicroseconds",
+  "description": "读取一轮任务完成派发的时间预算，单位微秒。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITaskApi::GetCompletionBudgetMicroseconds",
+      "header": "ITaskApi.h",
+      "source": "FoundationApi/ITaskApi.h",
+      "signatures": [
+        {
+          "line": 158,
+          "condition": "",
+          "declaration": "virtual UInt64 GetCompletionBudgetMicroseconds() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "UInt64",
+              "description": "当前单轮完成通知时间预算，单位微秒。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "在调用 FoundationApi::Update 的同一线程读取。默认 1000 微秒，在单项回调完成后才检查时间，慢回调可使实际用时超过预算。",
+      "example": "const UInt64 budget = tasks->GetCompletionBudgetMicroseconds();"
+    }
+  }
+}

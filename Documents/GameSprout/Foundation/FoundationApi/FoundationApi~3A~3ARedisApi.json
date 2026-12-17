@@ -1,0 +1,35 @@
+{
+  "id": "fd-144e8c7a81c176ab85ce",
+  "name": "FoundationApi::RedisApi",
+  "description": "借用 Redis 连接服务。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::FoundationApi::RedisApi",
+      "header": "FoundationApi.h",
+      "source": "FoundationApi/FoundationApi.h",
+      "signatures": [
+        {
+          "line": 51,
+          "condition": "",
+          "declaration": "virtual IRedisApi* RedisApi() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "IRedisApi*",
+              "description": "借用的 IRedisApi 服务指针，由 Foundation 实例管理。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "借用服务对象，不单独释放，所属 Foundation 释放前停止使用。",
+      "usage": "通过返回的 IRedisApi 创建会话。连接状态由回调报告，结束时关闭会话，宿主释放后不得再访问服务。",
+      "example": "// options 为 RedisConnectOptions。\nif (auto* redis = api->RedisApi()) {\n    redis->ConnectRedisEx(options, onConnect);\n}"
+    }
+  }
+}

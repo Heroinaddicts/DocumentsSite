@@ -1,0 +1,35 @@
+{
+  "id": "fd-63b1c51a6dac3071279a",
+  "name": "RequestStop",
+  "description": "设置全批工作线程共享的停止请求。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::SafeThread::RequestStop",
+      "header": "SafeThread.hpp",
+      "source": "Utils/SafeThread.hpp",
+      "signatures": [
+        {
+          "line": 24,
+          "condition": "",
+          "declaration": "void RequestStop();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "仅写入停止标记，不打断正在执行的代码或自动唤醒派生类持有的等待条件。工作循环应检查 IsStopRequested。若使用条件变量，在对应互斥锁内更新等待条件并唤醒，再由非工作线程 Wait。",
+      "example": "// 本例的 Run 只做有限计算并主动检查停止标志。\nworker.RequestStop();\nworker.Wait();"
+    }
+  }
+}

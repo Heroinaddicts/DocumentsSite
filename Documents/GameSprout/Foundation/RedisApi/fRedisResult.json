@@ -1,0 +1,47 @@
+{
+  "id": "fd-ff6fe4d95b2c3b003a24",
+  "name": "fRedisResult",
+  "description": "接收 Redis 命令或订阅操作的完整结果。",
+  "order": 35,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "Foundation::fRedisResult",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 86,
+          "condition": "",
+          "declaration": "using fRedisResult = std::function<void(const RedisResult&)>;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const RedisResult&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "命令的执行状态、错误信息与结构化回复。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "普通命令正常由宿主更新线程交付。拒绝提交或取消订阅时可能同步回调。结果引用不可跨回调保存。",
+      "example": "Foundation::fRedisResult callback = [](const Foundation::RedisResult& r) {\n    if (!r.Success()) { const auto reason = r._Error; }\n};"
+    }
+  }
+}

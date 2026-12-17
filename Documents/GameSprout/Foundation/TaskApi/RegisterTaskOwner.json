@@ -1,0 +1,35 @@
+{
+  "id": "fd-63e97c349b9afd82aa08",
+  "name": "RegisterTaskOwner",
+  "description": "为一批完成通知建立可撤销的接收资格。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITaskApi::RegisterTaskOwner",
+      "header": "ITaskApi.h",
+      "source": "FoundationApi/ITaskApi.h",
+      "signatures": [
+        {
+          "line": 137,
+          "condition": "",
+          "declaration": "virtual UInt64 RegisterTaskOwner() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "UInt64",
+              "description": "有效的所有者编号，失败时为 InvalidTaskOwnerId。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "在 Launch 成功后注册。未受理或登记失败时返回 InvalidTaskOwnerId，成功时保存编号并在使用结束前注销。编号不会延长业务对象或捕获指针的生命期。",
+      "example": "const UInt64 owner = tasks->RegisterTaskOwner();\nif (owner == Foundation::InvalidTaskOwnerId) return;\nFoundation::TaskSubmitOptions options{owner};"
+    }
+  }
+}

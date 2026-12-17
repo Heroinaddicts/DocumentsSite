@@ -1,0 +1,47 @@
+{
+  "id": "fd-c0a61129caf589f2d064",
+  "name": "UInt64ToString",
+  "description": "将 64 位无符号整数格式化为十进制字符串。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeString::UInt64ToString",
+      "header": "SafeString.hpp",
+      "source": "Utils/SafeString.hpp",
+      "signatures": [
+        {
+          "line": 211,
+          "condition": "",
+          "declaration": "__forceinline std::string UInt64ToString(const UInt64 value);",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const UInt64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待格式化为字符串的数值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::string",
+              "description": "格式化后的字符串。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "返回独立字符串，不加前导零或分组符。请先确认输入在无符号范围内，避免负值被隐式转换。",
+      "example": "auto text = FoundationUtils::SafeString::UInt64ToString(5000000000ULL);"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "fd-866297e62d6904ff33fa",
+  "name": "AlignedMalloc",
+  "description": "申请指定字节数和对齐方式的内存。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeMemory::AlignedMalloc",
+      "header": "SafeMemory.hpp",
+      "source": "Utils/SafeMemory.hpp",
+      "signatures": [
+        {
+          "line": 35,
+          "condition": "",
+          "declaration": "void* AlignedMalloc(std::size_t size, std::size_t alignment);",
+          "parameters": [
+            {
+              "name": "size",
+              "type": "std::size_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "需要分配的原始存储容量。",
+              "constraints": []
+            },
+            {
+              "name": "alignment",
+              "type": "std::size_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "要求的内存对齐字节数。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "powerOfTwo",
+                  "description": "使用 2 的幂，并满足平台指针对齐要求。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void*",
+              "description": "满足对齐要求的内存首地址，申请失败时可为空。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "先传字节数，再传对齐值。跨平台调用时使用 2 的幂且为指针大小整数倍的对齐值。检查返回指针后再使用，分配失败可能返回 nullptr。函数只申请原始存储，最后用 AlignedFree 释放。",
+      "example": "void* block = FoundationUtils::SafeMemory::AlignedMalloc(4096, 64);\nif (block) {\n    // 在这里使用这块内存\n    FoundationUtils::SafeMemory::AlignedFree(block);\n}"
+    }
+  }
+}

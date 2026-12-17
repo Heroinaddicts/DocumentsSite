@@ -1,0 +1,47 @@
+{
+  "id": "gphysics-localpose",
+  "name": "LocalPose",
+  "description": "描述碰撞形状相对刚体原点的平移和旋转。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GPhysics::LocalPose",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 29,
+          "condition": "",
+          "declaration": "struct LocalPose {\n    Vector3 Position;\n    Quaternion Rotation;\n    bool operator==(const LocalPose &) const = default;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Position",
+          "type": "Vector3",
+          "value": "",
+          "description": "刚体局部坐标系内的单精度偏移，单位为米。"
+        },
+        {
+          "name": "Rotation",
+          "type": "Quaternion",
+          "value": "",
+          "description": "形状相对刚体的单位四元数。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "位置分量非有限，或旋转的模平方与 1 的差的绝对值达到 0.001。",
+          "effect": "提交位姿的操作返回 false。将坐标修正为有限值并归一化四元数后再提交。"
+        }
+      ],
+      "threading": "可在任意线程构造和复制独立值。共享同一对象时，调用方需同步写入。",
+      "lifetime": "按值保存，不借用物理世界或外部存储。",
+      "usage": "通过 Shape::LocalPose 放置复合刚体中的各个子形状。局部位置随刚体一起旋转，尺寸由 Shape 的几何字段提供。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleLocalPose() {\n    using namespace GPhysics;\n    Shape child;\n    child.LocalPose = LocalPose{{0, 0.5f, 0}, {}};\n    return child.LocalPose.Position.Y == 0.5f;\n}"
+    }
+  }
+}

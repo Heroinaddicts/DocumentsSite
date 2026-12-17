@@ -1,0 +1,40 @@
+{
+  "id": "grhi-e8d326328db8fec1cd26",
+  "name": "GetPresentationMode",
+  "description": "读取窗口当前记录的呈现方式，识别无法确认模式的情况。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::IPresentationControl::GetPresentationMode",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 497,
+          "condition": "",
+          "declaration": "virtual PresentationMode GetPresentationMode() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "PresentationMode",
+              "description": "返回当前呈现模式。无效状态返回 PresentationMode::Unavailable。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "线程不符、窗口或设备已释放、底层交换链重配失败",
+          "effect": "返回 Unavailable，不能假定仍在使用上一次模式。"
+        }
+      ],
+      "threading": "在宿主窗口的创建线程调用。涉及命令时还须是取得该命令的线程。",
+      "lifetime": "通过 dynamic_cast 从 ISurface 借用，不能单独 delete。窗口连接释放后不再可用，Surface 删除后指针失效。",
+      "usage": "在切换失败后检查是否仍有可用模式。若为 Unavailable，核对当前线程和窗口状态，再决定重新设置或重建连接。",
+      "example": "auto* options = dynamic_cast<IPresentationControl*>(surface);\nif (!options) return;\nauto mode = options->GetPresentationMode();\nif (mode == PresentationMode::Unavailable) return;"
+    }
+  }
+}

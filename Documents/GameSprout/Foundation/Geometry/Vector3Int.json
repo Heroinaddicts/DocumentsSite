@@ -1,0 +1,48 @@
+{
+  "id": "fd-53f16030a47b2dab77c9",
+  "name": "Vector3Int",
+  "description": "三维整数坐标。",
+  "order": 68,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::Vector3Int",
+      "header": "Geometry/Vector3.h",
+      "source": "FoundationApi/Geometry/Vector3.h",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "struct Vector3Int {\n    Vector3Int(const int x_, const int y_, const int z_);\n    Vector3Int(const Vector3Int& v);\n    Vector3Int();\n    int x;\n    int y;\n    int z;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "x",
+          "type": "int",
+          "value": "",
+          "description": "三维向量的 X 轴整数分量，默认 0，从数组赋值时取第 0 项。"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "value": "",
+          "description": "三维向量的 Y 轴整数分量，默认 0，从数组赋值时取第 1 项。"
+        },
+        {
+          "name": "z",
+          "type": "int",
+          "value": "",
+          "description": "三维向量的 Z 轴整数分量，默认 0，从数组赋值时取第 2 项。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "默认坐标为零，也可以直接传入 x、y、z 或复制已有坐标。",
+      "example": "using namespace Foundation;\nVector3Int cell{3,4,0};"
+    }
+  }
+}

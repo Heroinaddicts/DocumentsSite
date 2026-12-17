@@ -1,0 +1,29 @@
+{
+  "id": "fd-018cd8d5fee614d2b478",
+  "name": "InvalidTaskId",
+  "description": "任务无效编号，值为 0。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "Foundation::InvalidTaskId",
+      "header": "ITaskApi.h",
+      "source": "FoundationApi/ITaskApi.h",
+      "signatures": [
+        {
+          "line": 11,
+          "condition": "",
+          "declaration": "inline constexpr UInt64 InvalidTaskId = 0;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "未受理的结果默认使用此值。待处理槽位可用它表示当前无任务，CancelTask 对该编号返回 false。",
+      "example": "UInt64 pending = Foundation::InvalidTaskId;\nif (result.Accepted()) pending = result._TaskId;"
+    }
+  }
+}

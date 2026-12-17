@@ -1,0 +1,42 @@
+{
+  "id": "fd-18e9ff5ff65523cae606",
+  "name": "XAoiGridIndex",
+  "description": "表示二维网格的整数坐标。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "FoundationUtils::XAoiGridIndex",
+      "header": "XAOI.hpp",
+      "source": "Utils/XAOI.hpp",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "struct XAoiGridIndex {\n    XAoiGridIndex(const int xValue, const int yValue);\n    int x;\n    int y;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "x",
+          "type": "int",
+          "value": "",
+          "description": "横向网格编号，位置除以单格边长后向下取整，允许负值。"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "value": "",
+          "description": "纵向网格编号，位置除以单格边长后向下取整，允许负值。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "构造时提供横、纵两轴的格子编号，可使用负值。编号单位是格子，位置坐标需要先按格子边长换算。",
+      "example": "FoundationUtils::XAoiGridIndex cell{-2, 3};"
+    }
+  }
+}

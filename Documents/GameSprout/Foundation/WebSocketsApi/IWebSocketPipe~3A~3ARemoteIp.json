@@ -1,0 +1,35 @@
+{
+  "id": "fd-9c5d3026110ae35fc2f3",
+  "name": "IWebSocketPipe::RemoteIp",
+  "description": "读取管道保存的对端地址。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IWebSocketPipe::RemoteIp",
+      "header": "IWebSocketsApi.h",
+      "source": "FoundationApi/IWebSocketsApi.h",
+      "signatures": [
+        {
+          "line": 28,
+          "condition": "",
+          "declaration": "virtual const char* RemoteIp() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const char*",
+              "description": "会话对端地址文本。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "返回管道内部字符串，可能为空字符串。需要长期保留时在管道有效期间复制。",
+      "example": "using RemoteIpFn = decltype(&Foundation::IWebSocketPipe::RemoteIp);"
+    }
+  }
+}

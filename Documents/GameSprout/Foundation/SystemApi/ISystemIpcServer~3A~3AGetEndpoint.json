@@ -1,0 +1,35 @@
+{
+  "id": "fd-3a2b299c6f6b551813cd",
+  "name": "ISystemIpcServer::GetEndpoint",
+  "description": "借用服务端实际监听地址及访问令牌。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ISystemIpcServer::GetEndpoint",
+      "header": "ISystemApi.h",
+      "source": "FoundationApi/ISystemApi.h",
+      "signatures": [
+        {
+          "line": 131,
+          "condition": "",
+          "declaration": "virtual const SystemIpcEndpoint& GetEndpoint() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const SystemIpcEndpoint&",
+              "description": "服务端点的只读引用，使用期限受所属服务限制。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "返回 const 引用，生命周期受服务端约束。向客户端传递时可按值复制。关闭后旧值即使字段非空也不代表服务可连接。",
+      "example": "const Foundation::SystemIpcEndpoint endpoint = server->GetEndpoint();"
+    }
+  }
+}

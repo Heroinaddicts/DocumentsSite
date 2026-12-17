@@ -1,0 +1,29 @@
+{
+  "id": "fd-418dd8d1b6c01c3d03bd",
+  "name": "IBuffer",
+  "description": "封装连续字节的写入、读取和清空操作。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "FoundationUtils::IBuffer",
+      "header": "XBuffer.hpp",
+      "source": "Utils/XBuffer.hpp",
+      "signatures": [
+        {
+          "line": 17,
+          "condition": "",
+          "declaration": "class IBuffer {\npublic:\n    virtual ~IBuffer();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "通过回调消费数据，或在独占缓冲区时借用只读地址。缓冲区的所有权与并发约束由具体实现和调用方共同维护。",
+      "example": "FoundationUtils::XBuffer storage(128, 64);\nFoundationUtils::IBuffer& buffer = storage;"
+    }
+  }
+}

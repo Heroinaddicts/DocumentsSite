@@ -1,0 +1,35 @@
+{
+  "id": "fd-6339702d8ab1bb97025a",
+  "name": "ITcpSession::OnConnected",
+  "description": "覆盖此回调处理 TCP 连接就绪。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITcpSession::OnConnected",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 288,
+          "condition": "",
+          "declaration": "virtual void OnConnected();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "受保护的扩展点，供派生类实现或使用。\n在 Update 派发，主动与被动会话都可收到。此时会话已绑定，先前登记的 Connected 回调已经执行。",
+      "example": "// 派生会话中的状态字段与回调\nbool ready = false;\nvoid OnConnected() override { ready = true; }"
+    }
+  }
+}

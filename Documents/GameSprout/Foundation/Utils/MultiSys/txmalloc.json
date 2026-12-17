@@ -1,0 +1,29 @@
+{
+  "id": "fd-d22d9c9c10fa1460f820",
+  "name": "txmalloc",
+  "description": "按字节申请未初始化的内存。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "txmalloc",
+      "header": "MultiSys.hpp",
+      "source": "Utils/MultiSys.hpp",
+      "signatures": [
+        {
+          "line": 54,
+          "condition": "",
+          "declaration": "#define txmalloc std::malloc",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "展开为 std::malloc，失败时返回空指针。不会调用构造函数。用 txfree 释放。",
+      "example": "void* buffer = txmalloc(256);\nif (buffer) txfree(buffer);"
+    }
+  }
+}

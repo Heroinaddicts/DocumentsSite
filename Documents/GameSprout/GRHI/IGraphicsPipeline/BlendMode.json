@@ -1,0 +1,48 @@
+{
+  "id": "grhi-10f346f1e983220043ee",
+  "name": "BlendMode",
+  "description": "规定片元颜色与已有颜色的混合公式以及是否要求预乘。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GRHI::BlendMode",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 205,
+          "condition": "",
+          "declaration": "enum class BlendMode : uint8_t {\n    Opaque, // 关闭混合，直接写入新颜色；即使 Alpha 为 0 也不会自动透明。\n    // 普通透明混合，适用于 RGB 尚未乘 Alpha 的图片。\n    // RGB: src * srcAlpha + dst * (1 - srcAlpha)。\n    // Alpha: srcAlpha + dstAlpha * (1 - srcAlpha)。\n    Alpha,\n    // 预乘透明混合，要求输入 RGB 已乘自身 Alpha。\n    // RGB: src + dst * (1 - srcAlpha)；Alpha 与 Alpha 模式相同。\n    PremultipliedAlpha\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Opaque",
+          "type": "GRHI::BlendMode",
+          "value": "0",
+          "description": "直接写入片元输出，即使 Alpha 为零也覆盖目标。仅深度管线使用此值。"
+        },
+        {
+          "name": "Alpha",
+          "type": "GRHI::BlendMode",
+          "value": "1",
+          "description": "普通颜色混合，输出 RGB 为 S.rgb × a + D.rgb × (1 − a)。"
+        },
+        {
+          "name": "PremultipliedAlpha",
+          "type": "GRHI::BlendMode",
+          "value": "2",
+          "description": "输入 RGB 已预乘，输出 RGB 为 S.rgb + D.rgb × (1 − a)。"
+        }
+      ],
+      "errors": [],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "值本身不拥有设备资源。使用时按值复制，修改本地副本不会改变已创建的对象。",
+      "usage": "设源颜色为 S、目标颜色为 D、源透明度通道为 a。两种透明模式的输出 Alpha 都是 a + D.a × (1 − a)。若目标需参与混合，先清屏或加载有效内容。",
+      "example": "// 片元程序已将 RGB 乘以自身 Alpha，vs 和 fs 属于 device。\nGraphicsPipelineDesc desc{vs, fs, TextureFormat::RGBA8_UNorm};\ndesc.Blend = BlendMode::PremultipliedAlpha;\nstd::unique_ptr<IGraphicsPipeline> pso(device->CreateGraphicsPipeline(desc));\nif (!pso) return;"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "fd-1ef209067d8780753035",
+  "name": "Hardware::NumberOfCpuCores",
+  "description": "估计本机可并行执行的硬件线程数。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeSystem::Hardware::NumberOfCpuCores",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 31,
+          "condition": "",
+          "declaration": "int NumberOfCpuCores();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "int",
+              "description": "硬件线程数量的估计值，无法确定时返回 1。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "读取标准库的硬件并发提示，无法确定时返回 1。适合作为并行度初值，不能据此假定物理核心数量或当前可用 CPU 配额。",
+      "example": "const int concurrency = FoundationUtils::SafeSystem::Hardware::NumberOfCpuCores();"
+    }
+  }
+}

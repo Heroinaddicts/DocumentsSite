@@ -1,0 +1,54 @@
+{
+  "id": "fd-bb822d7e0bc7930f655b",
+  "name": "LocalTcpEvent",
+  "description": "承载一次连接状态变化或一帧数据，包含本地连接编号和诊断信息。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::LocalTcpEvent",
+      "header": "Foundation/LocalTcp.h",
+      "source": "LocalTcp/include/Foundation/LocalTcp.h",
+      "signatures": [
+        {
+          "line": 14,
+          "condition": "",
+          "declaration": "struct LocalTcpEvent {\n    LocalTcpEventType Type{};\n    std::uint32_t Peer = 0;\n    std::vector<std::uint8_t> Data;\n    std::string Error;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Type",
+          "type": "LocalTcpEventType",
+          "value": "{}",
+          "description": "事件类别。默认构造的值不能作为连接成功的依据。"
+        },
+        {
+          "name": "Peer",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "本实例内的非零连接编号。客户端与服务端各自分配，不应比较两端的编号。"
+        },
+        {
+          "name": "Data",
+          "type": "std::vector<std::uint8_t>",
+          "value": "",
+          "description": "Frame 事件拥有的有效载荷，不含 4 字节长度字段。"
+        },
+        {
+          "name": "Error",
+          "type": "std::string",
+          "value": "",
+          "description": "断开时的可读原因。正常关闭或主动 Disconnect 时为空。"
+        }
+      ],
+      "errors": [],
+      "threading": "在通道所属线程接收事件。向其他线程移交事件后由调用方同步访问。",
+      "lifetime": "事件按值拥有数据与错误信息，不持有通道或套接字。再次成功 Poll 到同一对象时会覆盖旧内容。",
+      "usage": "由 Poll 输出。先分辨 Type，再读取对应成员。延后处理时可以将整个事件或 Data 移出。空的 Data 可能是合法空帧，空的 Error 也可能是正常关闭。",
+      "example": "#include <Foundation/LocalTcp.h>\nstd::vector<Foundation::LocalTcpEvent> Drain(Foundation::LocalTcp& channel) {\n    std::vector<Foundation::LocalTcpEvent> events;\n    Foundation::LocalTcpEvent event;\n    while (channel.Poll(event)) events.push_back(event);\n    return events;\n}"
+    }
+  }
+}

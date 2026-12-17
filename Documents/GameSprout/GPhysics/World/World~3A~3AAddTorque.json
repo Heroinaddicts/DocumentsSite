@@ -1,0 +1,80 @@
+{
+  "id": "gphysics-world-addtorque",
+  "name": "World::AddTorque",
+  "description": "向动力学刚体施加世界空间力矩或一次角冲量。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GPhysics::World::AddTorque",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 164,
+          "condition": "",
+          "declaration": "bool AddTorque(uint64_t key, Vector3 value, bool impulse);",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前世界内的刚体 Key，与形状的 Collider 分属不同编号。",
+              "constraints": [
+                {
+                  "operator": "ne",
+                  "value": "0",
+                  "description": "使用 PutBody 成功登记的键。"
+                }
+              ]
+            },
+            {
+              "name": "value",
+              "type": "Vector3",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "N·m 或 N·m·s",
+              "description": "绕世界三轴的力矩或角冲量，所有分量必须有限。",
+              "constraints": []
+            },
+            {
+              "name": "impulse",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "false 表示力矩，true 表示立即施加的角冲量。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "请求有效返回 true。全锁和零向量均按成功的空操作处理。失败返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "世界未初始化、键不存在、刚体不属于 Dynamic 或向量分量非有限。",
+          "effect": "返回 false，不改变力矩或角冲量。"
+        }
+      ],
+      "threading": "由 World 所属线程串行调用。查询也要与 Step、刚体增删和世界销毁错开。",
+      "lifetime": "向量按值传入。力矩参与下一次积分，角冲量只施加一次。",
+      "usage": "用 impulse=false 在下一次积分中施加力矩。持续转动驱动需逐步施加。用 true 提交角冲量，角速度的实际变化受转动惯量和转动自由度影响。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleWorldAddTorque() {\n    using namespace GPhysics;\n    World world;\n    std::string error;\n    if (!world.Initialize(error)) return false;\n    BodySettings body;\n    body.Key = 1;\n    body.Motion = MotionType::Dynamic;\n    Shape box;\n    box.Collider = 101;\n    body.Shapes = {box};\n    if (!world.PutBody(body, error)) return false;\n    if (!world.AddTorque(1, {0, 1, 0}, true)) return false;\n    BodyState state;\n    return world.GetBodyState(1, state) && state.AngularVelocity.Y > 0;\n}"
+    }
+  }
+}

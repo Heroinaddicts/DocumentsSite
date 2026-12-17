@@ -1,0 +1,117 @@
+{
+  "id": "grhi-600d0db8e33defd8e9c1",
+  "name": "UploadTextureRows",
+  "description": "更新颜色纹理第 0 级第 0 层的一段连续完整行。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::IDevice::UploadTextureRows",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 614,
+          "condition": "",
+          "declaration": "virtual bool UploadTextureRows(ITexture*, uint32_t firstRow, uint32_t rowCount, const TextureInitialData&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "ITexture*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "当前设备的有效颜色纹理，不支持 D32_Float。",
+              "constraints": []
+            },
+            {
+              "name": "firstRow",
+              "type": "uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "行",
+              "description": "从目标级顶部起算的第一行编号，起点为 0。",
+              "constraints": [
+                {
+                  "operator": "lt",
+                  "value": "目标级高度",
+                  "description": "起始行必须位于目标内。"
+                }
+              ]
+            },
+            {
+              "name": "rowCount",
+              "type": "uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "行",
+              "description": "从 firstRow 开始连续上传的完整行数。",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "不可空传。"
+                },
+                {
+                  "operator": "lte",
+                  "value": "目标级高度 - firstRow",
+                  "description": "尾行不能越过目标。"
+                }
+              ]
+            },
+            {
+              "name": "",
+              "type": "const TextureInitialData&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "源首行对应目标的 firstRow，像素顺序和格式必须一致。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "RowPitch",
+                  "description": "0 表示紧密存储，否则至少容纳一级中的完整一行。"
+                },
+                {
+                  "operator": "note",
+                  "value": "DataSize",
+                  "description": "至少为 (rowCount − 1) × 有效行距 + 单行字节数。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示已复制源数据并提交上传，GPU 可能仍在处理。失败返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "线程、设备、目标或子资源不正确，行区间越界，源字节不足或紧密排列后的传输量超过 UINT32_MAX",
+          "effect": "返回 false，核对目标尺寸和设备错误后再上传。"
+        },
+        {
+          "when": "底层传输分配、映射或提交失败",
+          "effect": "返回 false，不能把本次更新视为有效内容。"
+        }
+      ],
+      "threading": "在设备所属线程调用，与该设备的资源创建和销毁串行。",
+      "lifetime": "源像素由调用方持有，返回前完成 CPU 复制。上传不接管纹理，后续引用纹理的命令仍要按常规收尾。",
+      "usage": "按纹理基础宽度计算源行字节数。只上传指定行，不自动更新 mip。其他层或级使用 UploadTextureSubresourceRows。",
+      "example": "// texture 为 device 上宽 4 像素、高至少 3 像素的 RGBA8 纹理。\nuint8_t rows[2 * 4 * 4]{};\nTextureInitialData data{rows, sizeof rows};\nif (!device->UploadTextureRows(texture, 1, 2, data)) return;"
+    }
+  }
+}

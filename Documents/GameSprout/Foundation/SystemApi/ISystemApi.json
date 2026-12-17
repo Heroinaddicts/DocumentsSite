@@ -1,0 +1,29 @@
+{
+  "id": "fd-3839eb3747d4db4cf251",
+  "name": "ISystemApi",
+  "description": "访问子进程、本机 IPC 与文件系统监视服务。",
+  "order": 36,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::ISystemApi",
+      "header": "ISystemApi.h",
+      "source": "FoundationApi/ISystemApi.h",
+      "signatures": [
+        {
+          "line": 163,
+          "condition": "",
+          "declaration": "class ISystemApi {\npublic:\n    virtual ~ISystemApi();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "从成功启动的 Foundation 实例借用。正常进程和 IPC 通知由宿主 Update 派发，关闭组件时也可能清理已入队通知。文件监视与宿主更新使用同一主线程。实例结束前先停用消费者并释放操作句柄。",
+      "example": "Foundation::ISystemApi* sys = api->SystemApi();\nif (!sys) return;"
+    }
+  }
+}

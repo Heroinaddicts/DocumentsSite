@@ -1,0 +1,6 @@
+{
+  "id": "gphysics-group-coordinates",
+  "name": "Coordinates",
+  "description": "局部向量、世界坐标、旋转与位姿。",
+  "order": 1
+}

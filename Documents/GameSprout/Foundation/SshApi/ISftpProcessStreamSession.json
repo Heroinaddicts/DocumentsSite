@@ -1,0 +1,29 @@
+{
+  "id": "fd-02beddf2bdfb54f2ac00",
+  "name": "ISftpProcessStreamSession",
+  "description": "表示临时会话的可选字节流能力。",
+  "order": 40,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::ISftpProcessStreamSession",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 188,
+          "condition": "",
+          "declaration": "class ISftpProcessStreamSession {\npublic:\n    virtual ~ISftpProcessStreamSession() = default;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "借用期限与所属会话一致。字节块完成通知和进程终态通知分别处理。",
+      "example": "using Stream = Foundation::ISftpProcessStreamSession;"
+    }
+  }
+}

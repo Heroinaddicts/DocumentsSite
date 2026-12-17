@@ -1,0 +1,29 @@
+{
+  "id": "fd-ca02ab83e7c5a33e8cf6",
+  "name": "Network::KB",
+  "description": "按二进制进位表示千字节容量。",
+  "order": 26,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "FoundationUtils::SafeSystem::Network::KB",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 37,
+          "condition": "",
+          "declaration": "inline constexpr UInt64 KB = 1024;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "常量值为 1024。用于指定以字节计的缓存大小，例如 8 倍 KB 对应 8192 字节。",
+      "example": "constexpr UInt64 bufferBytes = 8 * FoundationUtils::SafeSystem::Network::KB;"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "fd-9c3329d23eb77c466b08",
+  "name": "eRedisCode",
+  "description": "区分成功、关闭、命令错误、回复错误和参数错误。",
+  "order": 26,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "Foundation::eRedisCode",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "enum class eRedisCode : int {\n    Success = 0,\n    Closed = -1,\n    CommandError = -2,\n    ReplyError = -3,\n    InvalidArgument = -4\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Success",
+          "type": "Foundation::eRedisCode",
+          "value": "0",
+          "description": "操作成功，查询键不存在时仍可能成功并返回 Nil。"
+        },
+        {
+          "name": "Closed",
+          "type": "Foundation::eRedisCode",
+          "value": "-1",
+          "description": "会话已关闭或不再接受操作。"
+        },
+        {
+          "name": "CommandError",
+          "type": "Foundation::eRedisCode",
+          "value": "-2",
+          "description": "客户端建立连接、发送命令或读取回复失败。"
+        },
+        {
+          "name": "ReplyError",
+          "type": "Foundation::eRedisCode",
+          "value": "-3",
+          "description": "已收到服务端返回的错误回复，详情可从 _Error 获取。"
+        },
+        {
+          "name": "InvalidArgument",
+          "type": "Foundation::eRedisCode",
+          "value": "-4",
+          "description": "请求参数不合法，例如命令为空或订阅标识无效。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "只有 Success 表示成功。CommandError 表示连接或命令执行阶段失败，ReplyError 表示服务器返回错误。结合 _Error 读取原因。",
+      "example": "const bool invalid = reply._Code == Foundation::eRedisCode::InvalidArgument;"
+    }
+  }
+}

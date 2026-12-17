@@ -1,0 +1,63 @@
+{
+  "id": "grhi-56f6a4444e874e96bbf0",
+  "name": "TryAcquireFrame",
+  "description": "尝试取得可写窗口画面，允许后端在队列繁忙时跳过。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::ISurface::TryAcquireFrame",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 542,
+          "condition": "",
+          "declaration": "virtual AcquireFrameResult TryAcquireFrame( ICommandBuffer* command, SurfaceFrame& frame);",
+          "parameters": [
+            {
+              "name": "command",
+              "type": "ICommandBuffer*",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "由本窗口所属设备取得的有效命令，当前无活动 Pass 且未失败。",
+              "constraints": []
+            },
+            {
+              "name": "frame",
+              "type": "SurfaceFrame&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出本次目标、像素尺寸及格式。只有 Ready 时有效。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "AcquireFrameResult",
+              "description": "Ready 表示已取得画面，Unavailable 表示本次无画面可用，Failed 表示操作失败。后两种结果都会清空 frame。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "窗口或命令无效、线程不符、重复取得同一窗口、存在活动 Pass 或底层取帧失败",
+          "effect": "返回 Failed。先复制设备错误，再根据命令是否已有其他窗口帧决定提交或取消。"
+        }
+      ],
+      "threading": "在宿主窗口的创建线程调用。涉及命令时还须是取得该命令的线程。",
+      "lifetime": "frame 只借用窗口目标，禁止自行释放。只有取得它的命令可以写入，提交时随命令归还。窗口连接必须保留至提交。",
+      "usage": "当前 SDL 路径使用尝试取帧。接口默认实现转调 AcquireFrame，不能假定所有实现都无等待。同一命令中每个窗口至多取得一个有效帧。不可在活动 Pass 内调用。若任何窗口已返回 Ready，后续即便录制出错也必须提交。",
+      "example": "// surface 属于 device，在窗口线程为此次刷新单独取得一条命令。\nauto* list = device->AcquireCommandBuffer();\nif (!list) return;\nSurfaceFrame frame{};\nauto result = surface->TryAcquireFrame(list, frame);\nif (result != AcquireFrameResult::Ready) {\n    if (result == AcquireFrameResult::Failed) {\n        std::string reason = device->GetLastError();\n        // 在取消前记录 reason。\n    }\n    if (!device->Cancel(list)) device->Submit(list);\n    return;\n}\nRenderPassDesc desc{};\ndesc.ColorTarget = frame.ColorTarget;\nauto* p = list->BeginRenderPass(desc);\nif (p) list->EndRenderPass(p);\n// 即便开始 Pass 失败也要归还已取得的窗口帧。\nif (!device->Submit(list)) return;"
+    }
+  }
+}

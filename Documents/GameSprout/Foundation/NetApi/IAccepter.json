@@ -1,0 +1,29 @@
+{
+  "id": "fd-bee28b5273a05cacbe7e",
+  "name": "IAccepter",
+  "description": "表示已绑定到 TCP 服务的监听对象。",
+  "order": 35,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::IAccepter",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 25,
+          "condition": "",
+          "declaration": "class IAccepter {\npublic:\n    virtual ~IAccepter();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "由 Foundation 管理。所属服务解绑后不能继续使用之前取得的指针。",
+      "example": "Foundation::IAccepter* listener = nullptr;"
+    }
+  }
+}

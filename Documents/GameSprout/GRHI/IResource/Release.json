@@ -1,0 +1,40 @@
+{
+  "id": "grhi-786a7021b1024f85f138",
+  "name": "Release",
+  "description": "释放底层 GPU 资源并使已有绑定和视图失效。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::IResource::Release",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 335,
+          "condition": "",
+          "declaration": "virtual void Release() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "没有返回值。释放底层对象，重复释放不会重新取得资源。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "在引用它的命令提交前提前释放",
+          "effect": "该命令的资源校验可能失败。提交或取消后方可释放，不能靠旧 ID 恢复绑定。"
+        }
+      ],
+      "threading": "随所属设备串行使用。查询或绑定期间不得并发释放资源。",
+      "lifetime": "Release 保留包装对象，之后仍由调用方 delete。设备须比包装对象存活更久。",
+      "usage": "先处理所有引用该资源的命令。若只需销毁对象，可直接 delete，由析构负责释放底层资源。",
+      "example": "// device 当前没有引用此缓冲的命令。\nstd::unique_ptr<IBuffer> local(device->CreateBuffer(BufferDesc{64}));\nif (!local) return;\nIResource* resource = local.get();\nconst auto id = resource->_Guid;\nresource->Release();\n// local 离开作用域时删除包装对象。"
+    }
+  }
+}

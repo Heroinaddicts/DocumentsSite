@@ -1,0 +1,58 @@
+{
+  "id": "fd-2e16d53262a96ed025e3",
+  "name": "IRedisSession::AsyncGetEx",
+  "description": "读取键值并区分缺少键、空字符串及命令失败。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IRedisSession::AsyncGetEx",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 103,
+          "condition": "",
+          "declaration": "virtual void AsyncGetEx(const std::string& key, const fRedisResult& callback) = 0;",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要读取值的 Redis 键名。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "const fRedisResult&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收本次 Redis 操作状态或命令回复的回调。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "先检查 Success()。成功且 _Value.IsNil() 表示键不存在。字符串值按 Data() 和 Size() 复制，可保留中间的零字节。结果引用只在回调内有效。",
+      "example": "cache->AsyncGetEx(key, [](const Foundation::RedisResult& r) {\n    if (!r.Success() || r._Value.IsNil()) return;\n    std::string bytes(r._Value.Data(), r._Value.Size());\n});"
+    }
+  }
+}

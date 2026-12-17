@@ -1,0 +1,86 @@
+{
+  "id": "fd-f3647f3964b8ef3fd2f2",
+  "name": "IWebSocketPipe::SendMessage",
+  "description": "按指定消息类型提交独立内容。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IWebSocketPipe::SendMessage",
+      "header": "IWebSocketsApi.h",
+      "source": "FoundationApi/IWebSocketsApi.h",
+      "signatures": [
+        {
+          "line": 34,
+          "condition": "",
+          "declaration": "virtual void SendMessage( const void* data, const int size, const eWebSocketMessageType type, const bool immediately);",
+          "parameters": [
+            {
+              "name": "data",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待发送的数据首地址。",
+              "constraints": [
+                {
+                  "operator": "lengthFrom",
+                  "value": "size",
+                  "description": "缓冲区有效长度由 size 指定。"
+                }
+              ]
+            },
+            {
+              "name": "size",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "本次操作涉及的有效字节数。",
+              "constraints": []
+            },
+            {
+              "name": "type",
+              "type": "const eWebSocketMessageType",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本条 WebSocket 消息的类型，区分文本与二进制。",
+              "constraints": []
+            },
+            {
+              "name": "immediately",
+              "type": "const bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "是否请求立即调度发送，不保证数据已抵达对端。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "内置实现复制非空数据并保留消息边界，必要时分片传输。immediately 控制是否立即请求写入。基类默认实现忽略类型并转交 Send，替代实现应说明类型支持情况。",
+      "example": "using SendMessageFn = decltype(&Foundation::IWebSocketPipe::SendMessage);"
+    }
+  }
+}

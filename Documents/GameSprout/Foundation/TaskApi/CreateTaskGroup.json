@@ -1,0 +1,35 @@
+{
+  "id": "fd-afe345df3375de6a4500",
+  "name": "CreateTaskGroup",
+  "description": "创建由任务系统负责回收的一次性任务组。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITaskApi::CreateTaskGroup",
+      "header": "ITaskApi.h",
+      "source": "FoundationApi/ITaskApi.h",
+      "signatures": [
+        {
+          "line": 152,
+          "condition": "",
+          "declaration": "virtual ITaskGroup* CreateTaskGroup();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "ITaskGroup*",
+              "description": "一次性任务组指针，无法创建时为 nullptr。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "未启动、无法分配或实现不支持任务组时返回 nullptr。先检查指针再添加任务。不能手动 delete，启动受理后也不能再访问。",
+      "example": "auto* group = tasks->CreateTaskGroup();\nif (!group) return;\nif (!group->AddTask(work, {})) return;"
+    }
+  }
+}

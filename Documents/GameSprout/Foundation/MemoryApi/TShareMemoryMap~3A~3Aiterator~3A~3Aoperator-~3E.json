@@ -1,0 +1,35 @@
+{
+  "id": "fd-90f7d5f05e0ef79b1067",
+  "name": "TShareMemoryMap::iterator::operator->",
+  "description": "通过箭头语法访问当前节点的 first 与 second。",
+  "order": 39,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::TShareMemoryMap::iterator::operator->",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 128,
+          "condition": "",
+          "declaration": "PairRef* operator->() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "PairRef*",
+              "description": "指向当前键值对代理的指针。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "先检查迭代器没有到达 End()。返回的 PairRef 指针仅在当前迭代器位置有效，不能长期保存。",
+      "example": "if (it != table.End()) { const auto keyCopy = it->first; }"
+    }
+  }
+}

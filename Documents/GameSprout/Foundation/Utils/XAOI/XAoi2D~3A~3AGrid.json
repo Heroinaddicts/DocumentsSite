@@ -1,0 +1,42 @@
+{
+  "id": "fd-1604d490cfb58013ac9c",
+  "name": "XAoi2D::Grid",
+  "description": "表示一个网格及其登记的实体集合。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "FoundationUtils::XAoi2D::Grid",
+      "header": "XAOI.hpp",
+      "source": "Utils/XAOI.hpp",
+      "signatures": [
+        {
+          "line": 61,
+          "condition": "",
+          "declaration": "struct Grid {\n    const UInt64 _Index;\n    const XAoiGridIndex _Index2d;\n    Grid(const XAoiGridIndex& index);\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Index",
+          "type": "const UInt64",
+          "value": "",
+          "description": "合并后的 64 位网格键，高 32 位取自 x，低 32 位取自 y。"
+        },
+        {
+          "name": "_Index2d",
+          "type": "const XAoiGridIndex",
+          "value": "",
+          "description": "该网格的只读二维整数坐标，用于计算周围的网格范围。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "包含二维编号与压缩索引，存放实体指针。通过空间取得的格子可能在最后一个实体移出时被回收。",
+      "example": "using Area = FoundationUtils::XAoi2D;\nArea::Grid cell(FoundationUtils::XAoiGridIndex{0, 0});"
+    }
+  }
+}

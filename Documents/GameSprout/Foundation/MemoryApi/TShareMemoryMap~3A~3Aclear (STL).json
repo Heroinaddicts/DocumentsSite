@@ -1,0 +1,35 @@
+{
+  "id": "fd-241d17e9cf5a075eec94",
+  "name": "TShareMemoryMap::clear (STL)",
+  "description": "移除表中全部记录，保留表对象。",
+  "order": 52,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::TShareMemoryMap::clear",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 240,
+          "condition": "",
+          "declaration": "void clear();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "对应 Clear 的小写入口。未绑定时无操作。清空会使现有键值引用和迭代器失效，调用前应停止其他读写。",
+      "example": "table.clear();"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "fd-6fbc1521e606154045fd",
+  "name": "ISshSession::fSshSessionEvent",
+  "description": "描述会话事件处理函数。",
+  "order": 53,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "Foundation::ISshSession::fSshSessionEvent",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 335,
+          "condition": "",
+          "declaration": "using fSshSessionEvent = std::function<void( ISshSession * const, const void * const, std::uint32_t)>;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "ISshSession* const",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "事件来源会话。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const void* const",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次借用的数据首地址。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "本次通知中可读的字节总数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "参数为会话、借用数据与字节长度。仅在本次通知期间处理有效数据，不能保留原始指针。",
+      "example": "using Callback = Foundation::ISshSession::fSshSessionEvent;"
+    }
+  }
+}

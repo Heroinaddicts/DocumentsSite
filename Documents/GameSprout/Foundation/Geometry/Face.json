@@ -1,0 +1,48 @@
+{
+  "id": "fd-e9e05ff1b76df2303ede",
+  "name": "Face",
+  "description": "保存一个面的三个无符号索引。",
+  "order": 67,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::Face",
+      "header": "Geometry/Vector3.h",
+      "source": "FoundationApi/Geometry/Vector3.h",
+      "signatures": [
+        {
+          "line": 7,
+          "condition": "",
+          "declaration": "struct Face {\n    unsigned int _U;\n    unsigned int _V;\n    unsigned int _W;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_U",
+          "type": "unsigned int",
+          "value": "",
+          "description": "三角面第一个顶点的无符号索引，索引基准由配套顶点表决定。"
+        },
+        {
+          "name": "_V",
+          "type": "unsigned int",
+          "value": "",
+          "description": "三角面第二个顶点的无符号索引，与前后两个索引共同确定顶点顺序。"
+        },
+        {
+          "name": "_W",
+          "type": "unsigned int",
+          "value": "",
+          "description": "三角面第三个顶点的无符号索引，交换任意两个不同顶点会反转绕序。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "按所需顶点顺序填写 _U、_V、_W。使用前由调用方检查索引范围。",
+      "example": "using namespace Foundation;\nFace face{0, 1, 2};"
+    }
+  }
+}

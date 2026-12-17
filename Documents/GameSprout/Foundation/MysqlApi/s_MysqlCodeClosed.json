@@ -1,0 +1,29 @@
+{
+  "id": "fd-60fd125b9c048c561ccf",
+  "name": "s_MysqlCodeClosed",
+  "description": "标识 MySQL 组件、会话或任务系统不可用。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "Foundation::s_MysqlCodeClosed",
+      "header": "IMysqlApi.h",
+      "source": "FoundationApi/IMysqlApi.h",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "inline constexpr int s_MysqlCodeClosed = -1;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "该常量为 -1。收到此码时检查组件生命周期和错误描述，已关闭的会话不能继续使用。",
+      "example": "const bool closed = result._Code == Foundation::s_MysqlCodeClosed;"
+    }
+  }
+}

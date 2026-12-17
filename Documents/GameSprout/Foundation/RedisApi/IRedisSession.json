@@ -1,0 +1,29 @@
+{
+  "id": "fd-486ff87922656d876beb",
+  "name": "IRedisSession",
+  "description": "执行异步键值操作、脚本和频道订阅。",
+  "order": 39,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::IRedisSession",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 93,
+          "condition": "",
+          "declaration": "class IRedisSession {\npublic:\n    virtual ~IRedisSession();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "普通命令按会话串行调度，正常回调由 Foundation 更新线程派发。会话关闭或提交被拒时可能同步回调。回调中的数据只在本次调用期间借用。关闭会话前先停止发起新请求。",
+      "example": "if (cache && cache->IsReady()) cache->AsyncGetEx(key, onReply);"
+    }
+  }
+}

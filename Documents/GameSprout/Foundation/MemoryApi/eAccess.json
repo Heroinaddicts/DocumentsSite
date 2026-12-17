@@ -1,0 +1,42 @@
+{
+  "id": "fd-45721d43ce80729fc0ba",
+  "name": "eAccess",
+  "description": "选择文件映射的访问方式。",
+  "order": 66,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "Foundation::eAccess",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "enum class eAccess {\n    ReadOnly,\n    ReadWrite\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "ReadOnly",
+          "type": "Foundation::eAccess",
+          "value": "0",
+          "description": "以只读权限访问共享内存，不得通过映射修改数据。"
+        },
+        {
+          "name": "ReadWrite",
+          "type": "Foundation::eAccess",
+          "value": "1",
+          "description": "映射允许读写，共享访问时仍需协调并发修改。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "ReadOnly 只读且为默认选项。ReadWrite 要求文件可读写，修改可通过 Flush 请求写回。",
+      "example": "const auto access = Foundation::eAccess::ReadOnly;"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "fd-855321e324d4cc77231d",
+  "name": "IMysqlSession::IsReady",
+  "description": "读取 MySQL 会话最近已知的连接状态。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IMysqlSession::IsReady",
+      "header": "IMysqlApi.h",
+      "source": "FoundationApi/IMysqlApi.h",
+      "signatures": [
+        {
+          "line": 94,
+          "condition": "",
+          "declaration": "virtual bool IsReady() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "会话已达到可用状态时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "同步读取关闭标记与健康标记，不主动发起网络探测。连接丢失时工作线程会标记为不可用。返回 true 仍须检查下一条语句的实际执行结果。",
+      "example": "const bool ready = db && db->IsReady();"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "fd-f289c6ad8df76e929718",
+  "name": "IShareMemoryMap::FirstNode",
+  "description": "取得按键字节排序的首个节点。",
+  "order": 23,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IShareMemoryMap::FirstNode",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 42,
+          "condition": "",
+          "declaration": "virtual UInt64 FirstNode() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "UInt64",
+              "description": "首个有效节点编号，空表时返回无效值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "空表返回 InvalidNode()。键的字节字典序与整数的数值顺序可能不同。",
+      "example": "const auto first = raw->FirstNode();"
+    }
+  }
+}

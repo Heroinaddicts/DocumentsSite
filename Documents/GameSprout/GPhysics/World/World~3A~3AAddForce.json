@@ -1,0 +1,80 @@
+{
+  "id": "gphysics-world-addforce",
+  "name": "World::AddForce",
+  "description": "向动力学刚体质心施加世界空间力，或直接施加线冲量。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GPhysics::World::AddForce",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 163,
+          "condition": "",
+          "declaration": "bool AddForce(uint64_t key, Vector3 value, bool impulse);",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前世界内的刚体 Key，与形状的 Collider 分属不同编号。",
+              "constraints": [
+                {
+                  "operator": "ne",
+                  "value": "0",
+                  "description": "使用 PutBody 成功登记的键。"
+                }
+              ]
+            },
+            {
+              "name": "value",
+              "type": "Vector3",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "N 或 N·s",
+              "description": "沿世界 X、Y、Z 轴的力或线冲量，所有分量必须有限。",
+              "constraints": []
+            },
+            {
+              "name": "impulse",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "false 表示力，true 表示线冲量，后者立即作用于速度。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "有效的动力学请求返回 true。全锁或输入为零向量时也返回 true，速度不因该请求改变。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "世界未初始化、键不存在、运动类型不是 Dynamic 或向量分量非有限。",
+          "effect": "返回 false，不施加力或冲量。"
+        }
+      ],
+      "threading": "由 World 所属线程串行调用。查询也要与 Step、刚体增删和世界销毁错开。",
+      "lifetime": "向量按值传入。常规力用于下一步积分，冲量一次生效，不在后续步骤自动重复。",
+      "usage": "impulse=false 时提交影响下一次积分的力，持续受力需在每步重新提交。impulse=true 时施加一次线冲量，无需再乘时间步。此接口不指定作用点。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleWorldAddForce() {\n    using namespace GPhysics;\n    World world;\n    std::string error;\n    if (!world.Initialize(error)) return false;\n    BodySettings body;\n    body.Key = 1;\n    body.Motion = MotionType::Dynamic;\n    Shape box;\n    box.Collider = 101;\n    body.Shapes = {box};\n    if (!world.PutBody(body, error)) return false;\n    if (!world.AddForce(1, {2, 0, 0}, true)) return false;\n    BodyState state;\n    return world.GetBodyState(1, state) && state.LinearVelocity.X > 0;\n}"
+    }
+  }
+}

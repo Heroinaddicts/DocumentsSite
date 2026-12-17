@@ -1,0 +1,64 @@
+{
+  "id": "fd-c88dc55f95b807a995eb",
+  "name": "IWebSocketSession::OnReceive",
+  "description": "报告已处理的接收字节数。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IWebSocketSession::OnReceive",
+      "header": "IWebSocketsApi.h",
+      "source": "FoundationApi/IWebSocketsApi.h",
+      "signatures": [
+        {
+          "line": 74,
+          "condition": "",
+          "declaration": "virtual int OnReceive(const void* const content, const int size) = 0;",
+          "parameters": [
+            {
+              "name": "content",
+              "type": "const void* const",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次接收的连续可读数据，仅在回调期间有效。",
+              "constraints": [
+                {
+                  "operator": "lengthFrom",
+                  "value": "size",
+                  "description": "缓冲区有效长度由 size 指定。"
+                }
+              ]
+            },
+            {
+              "name": "size",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "本次操作涉及的有效字节数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "int",
+              "description": "本次消费的字节数，范围为 0 到 size。返回 0 保留当前数据。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "只在回调期间借用 content 缓冲区，需保留的数据请复制。",
+      "usage": "在更新时读取缓冲数据，content 只在本次回调期间有效。返回 0 到 size 之间的消费字节数。不要假定回调边界对应一条完整 WebSocket 消息。",
+      "example": "// 派生会话逐对处理字节，留下末尾单字节\nint OnReceive(const void*, int size) override {\n    return size - size % 2;\n}"
+    }
+  }
+}

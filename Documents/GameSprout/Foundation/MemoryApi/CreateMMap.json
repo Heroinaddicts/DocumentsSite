@@ -1,0 +1,58 @@
+{
+  "id": "fd-28202806ed045cc27fa5",
+  "name": "CreateMMap",
+  "description": "打开已有的非空文件并映射整个文件。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IMemoryApi::CreateMMap",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 341,
+          "condition": "",
+          "declaration": "virtual IMMap* CreateMMap(const std::string& file, const eAccess a = eAccess::ReadOnly) = 0;",
+          "parameters": [
+            {
+              "name": "file",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "用于建立内存映射的文件路径。",
+              "constraints": []
+            },
+            {
+              "name": "a",
+              "type": "const eAccess",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "eAccess::ReadOnly",
+              "nullable": null,
+              "unit": "",
+              "description": "文件的映射访问方式，默认只读。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IMMap*",
+              "description": "成功时返回映射对象，文件无法打开或建立映射失败时返回 nullptr。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入文件路径和访问方式，默认只读。文件不存在、长度为零、权限不足或映射失败时返回 nullptr。成功后用 CloseMMap 释放，不直接删除对象。",
+      "example": "if (auto* view = memory->CreateMMap(file, Foundation::eAccess::ReadOnly)) {\n    const auto size = view->Length();\n    memory->CloseMMap(view);\n}"
+    }
+  }
+}

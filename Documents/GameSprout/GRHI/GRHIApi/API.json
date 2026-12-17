@@ -1,0 +1,48 @@
+{
+  "id": "grhi-14b753f73ffed3b72033",
+  "name": "API",
+  "description": "为动态库工厂声明设置平台导出、导入或默认可见性。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "API",
+      "header": "GRHIExport.h",
+      "source": "GRHIApi/GRHIExport.h",
+      "signatures": [
+        {
+          "line": 34,
+          "condition": "!defined(GAMESPROUT_GRHI_STATIC_LINK) && defined(_WIN32) && defined(EXPORTS)",
+          "declaration": "#define API __declspec(dllexport)",
+          "parameters": [],
+          "returns": []
+        },
+        {
+          "line": 36,
+          "condition": "!defined(GAMESPROUT_GRHI_STATIC_LINK) && defined(_WIN32) && !defined(EXPORTS)",
+          "declaration": "#define API __declspec(dllimport)",
+          "parameters": [],
+          "returns": []
+        },
+        {
+          "line": 40,
+          "condition": "!defined(GAMESPROUT_GRHI_STATIC_LINK) && !defined(_WIN32)",
+          "declaration": "#define API __attribute__((visibility(\"default\")))",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "动态库未正确导出约定工厂符号",
+          "effect": "加载器不能解析工厂，ExportGRHIApi 返回 nullptr。"
+        }
+      ],
+      "threading": "仅作用于预处理和编译，不涉及运行时线程。",
+      "lifetime": "宏从定义处对后续源码生效，直至取消定义或翻译单元结束。",
+      "usage": "动态链接的 Windows 构建按 EXPORTS 区分导出与导入，其他受支持平台使用默认符号可见性。静态链接分支不定义此宏。",
+      "example": "// 动态库工厂的声明形式。应用通过 ExportGRHIApi 取得入口。\nextern \"C\" API GRHI::GRHIApi* CALL CreateFoundation() noexcept;"
+    }
+  }
+}

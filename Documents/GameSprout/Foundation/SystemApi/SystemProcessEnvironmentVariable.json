@@ -1,0 +1,42 @@
+{
+  "id": "fd-a98161d895b79e6a9ad9",
+  "name": "SystemProcessEnvironmentVariable",
+  "description": "为子进程设置单个环境变量。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::SystemProcessEnvironmentVariable",
+      "header": "ISystemApi.h",
+      "source": "FoundationApi/ISystemApi.h",
+      "signatures": [
+        {
+          "line": 43,
+          "condition": "",
+          "declaration": "struct SystemProcessEnvironmentVariable final {\n    std::string _Name;\n    std::string _Value;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Name",
+          "type": "std::string",
+          "value": "",
+          "description": "子进程环境变量名，使用非空 UTF-8 字符串且不含等号。"
+        },
+        {
+          "name": "_Value",
+          "type": "std::string",
+          "value": "",
+          "description": "仅对子进程生效的 UTF-8 变量值，同名变量会覆盖继承值。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "向启动配置的 _Environment 追加名称和值。名称不能为空或含等号，两者都须是有效 UTF-8 字符串。只覆盖子进程环境，不改动宿主。非法配置使启动失败。",
+      "example": "Foundation::SystemProcessEnvironmentVariable setting{\"OUTPUT_MODE\", \"text\"};\ninfo._Environment.push_back(setting);"
+    }
+  }
+}

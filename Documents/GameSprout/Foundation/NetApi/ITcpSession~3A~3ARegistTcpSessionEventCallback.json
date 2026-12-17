@@ -1,0 +1,58 @@
+{
+  "id": "fd-cb0e1276b00f6e6ec541",
+  "name": "ITcpSession::RegistTcpSessionEventCallback",
+  "description": "为一种连接事件追加回调。",
+  "order": 24,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITcpSession::RegistTcpSessionEventCallback",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 280,
+          "condition": "",
+          "declaration": "template<typename T>\nvoid RegistTcpSessionEventCallback(const eTcpSessionEvent ev, std::function<void(T* const)> fun);",
+          "parameters": [
+            {
+              "name": "ev",
+              "type": "const eTcpSessionEvent",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "会话事件的枚举值。",
+              "constraints": []
+            },
+            {
+              "name": "fun",
+              "type": "std::function<void (T* const)>",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "匹配事件发生时调用的会话回调。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "模板参数 T 必须匹配实际会话类型。注册在 Update 线程完成，传入有效函数。回调先于对应虚函数执行，捕获对象需在回调期间有效。",
+      "example": "// session 是调用方持有的会话引用\nusing Session = Foundation::ITcpSession;\nsession.RegistTcpSessionEventCallback<Session>(\n    Foundation::eTcpSessionEvent::Disconnected,\n    [](Session*) { /* 更新本地状态 */ });"
+    }
+  }
+}

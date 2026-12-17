@@ -1,0 +1,47 @@
+{
+  "id": "fd-a9aef2c5d43cafddf525",
+  "name": "StringToBool",
+  "description": "按小写字面量读取布尔值。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeString::StringToBool",
+      "header": "SafeString.hpp",
+      "source": "Utils/SafeString.hpp",
+      "signatures": [
+        {
+          "line": 195,
+          "condition": "",
+          "declaration": "__forceinline bool StringToBool(const std::string& str);",
+          "parameters": [
+            {
+              "name": "str",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要解析的文本。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "仅完整小写文本 true 转换为真，其他内容均为假。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "只有输入完整等于 \"true\" 才返回 true。大小写不同、有额外空格、输入 \"1\" 或任何其他内容都返回 false。",
+      "example": "bool enabled = FoundationUtils::SafeString::StringToBool(\"true\");"
+    }
+  }
+}

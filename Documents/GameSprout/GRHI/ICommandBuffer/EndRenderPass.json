@@ -1,0 +1,52 @@
+{
+  "id": "grhi-68de4324747b2a131b93",
+  "name": "EndRenderPass",
+  "description": "结束当前活动绘制段，允许继续上传、开启下一段或提交。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::ICommandBuffer::EndRenderPass",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 470,
+          "condition": "",
+          "declaration": "virtual void EndRenderPass(IRenderPass* pass) = 0;",
+          "parameters": [
+            {
+              "name": "pass",
+              "type": "IRenderPass*",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "该命令当前活动的 Pass，成功结束后不得复用。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。结束记录并归还 Pass，不单独执行提交或窗口呈现。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "传入其他命令的 Pass、重复结束或线程不符",
+          "effect": "命令被标记为失败。正确结束仍活动的 Pass 后按是否拥有窗口帧收尾。"
+        }
+      ],
+      "threading": "在取得命令的线程录制并提交或取消。同一命令不可并发操作。",
+      "lifetime": "Pass 由命令持有，EndRenderPass 后失效。绑定的资源由调用方保留至命令提交或成功取消。",
+      "usage": "传回该命令最近一次成功开始且尚未结束的 Pass。结果是否保存由创建该段时的 Store 和 DepthStore 决定。",
+      "example": "// target 是 device 上可写的颜色纹理。\nauto* list = device->AcquireCommandBuffer();\nif (!list) return;\nRenderPassDesc desc{};\ndesc.ColorTarget = target->GetColorTargetView();\ndesc.ClearColor = {0.2f, 0.3f, 0.4f, 1.0f};\nauto* p = list->BeginRenderPass(desc);\nif (!p) {\n    if (!device->Cancel(list)) device->Submit(list);\n    return;\n}\nlist->EndRenderPass(p);\n// 同一条命令可继续写同一张已保存的离屏纹理。\ndesc.Load = LoadOp::Load;\nif (auto* next = list->BeginRenderPass(desc)) list->EndRenderPass(next);\nif (!device->Submit(list)) return;"
+    }
+  }
+}

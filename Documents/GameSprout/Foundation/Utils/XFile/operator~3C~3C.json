@@ -1,0 +1,47 @@
+{
+  "id": "fd-088cbc36bf7287a43fe3",
+  "name": "operator<<",
+  "description": "把字符串写入文件并返回文件对象自身。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::XFile::operator<<",
+      "header": "XFile.hpp",
+      "source": "Utils/XFile.hpp",
+      "signatures": [
+        {
+          "line": 40,
+          "condition": "",
+          "declaration": "XFile& operator << (const std::string& content);",
+          "parameters": [
+            {
+              "name": "content",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要追加到当前文件的文本。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "XFile&",
+              "description": "写入后的文件对象引用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "文件需已按可写模式打开。按字符串实际长度写入，不自动追加换行。可连续写入多个字符串，返回的引用不表示写入成功。",
+      "example": "file << std::string(\"ready\") << std::string(\"\\n\");"
+    }
+  }
+}

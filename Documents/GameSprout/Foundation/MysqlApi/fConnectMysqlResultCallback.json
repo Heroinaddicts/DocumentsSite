@@ -1,0 +1,58 @@
+{
+  "id": "fd-4f89e9236e37d6181a2d",
+  "name": "fConnectMysqlResultCallback",
+  "description": "同时接收 MySQL 会话与连接状态。",
+  "order": 28,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "Foundation::fConnectMysqlResultCallback",
+      "header": "IMysqlApi.h",
+      "source": "FoundationApi/IMysqlApi.h",
+      "signatures": [
+        {
+          "line": 81,
+          "condition": "",
+          "declaration": "using fConnectMysqlResultCallback = std::function<void(IMysqlSession*, const MysqlResult&)>;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "IMysqlSession*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": true,
+              "unit": "",
+              "description": "建立的 MySQL 会话，连接失败时为空指针。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const MysqlResult&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次连接的状态码和错误详情。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传给 ConnectMysqlEx，检查指针和结果码。错误消息只借用到本次回调返回，错误码可能来自本地校验或驱动。",
+      "example": "Foundation::fConnectMysqlResultCallback callback = [](Foundation::IMysqlSession* s, const Foundation::MysqlResult& r) {\n    if (!s || !r.Success()) return;\n    s->Close(); // 仅检查连接\n};"
+    }
+  }
+}

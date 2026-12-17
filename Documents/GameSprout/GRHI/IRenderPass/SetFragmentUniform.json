@@ -1,0 +1,102 @@
+{
+  "id": "grhi-e2c75e06821c72feaafa",
+  "name": "SetFragmentUniform",
+  "description": "为片元阶段的一个常量槽复制本次绘制所需的数据。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::IRenderPass::SetFragmentUniform",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 437,
+          "condition": "",
+          "declaration": "virtual void SetFragmentUniform(uint32_t slot, const void* data, size_t size) = 0;",
+          "parameters": [
+            {
+              "name": "slot",
+              "type": "uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "片元常量的从零开始的槽位编号。",
+              "constraints": [
+                {
+                  "operator": "lt",
+                  "value": "片元阶段的 UniformBufferCount",
+                  "description": "不能超出当前程序声明的槽数。"
+                }
+              ]
+            },
+            {
+              "name": "data",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "与程序常量块布局一致的源数据，须能读取 size 字节。",
+              "constraints": [
+                {
+                  "operator": "lengthFrom",
+                  "value": "size",
+                  "description": "按实际字节长度复制。"
+                }
+              ]
+            },
+            {
+              "name": "size",
+              "type": "size_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "常量块总字节数，须为 16 的倍数。",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "不接受空块。"
+                },
+                {
+                  "operator": "lte",
+                  "value": "16384",
+                  "description": "单槽最多 16 KiB。"
+                },
+                {
+                  "operator": "note",
+                  "value": "16",
+                  "description": "包含布局填充并按 16 字节对齐长度。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。为片元阶段更新该槽，下一次切换管线后需重新绑定。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "管线或数据为空、槽位不在声明范围内、字节数越界或未对齐",
+          "effect": "该调用标记命令失败。先复制设备错误，结束 Pass 后收尾命令。已取窗口帧时必须提交，否则可以取消。"
+        }
+      ],
+      "threading": "在取得命令的线程录制并提交或取消。同一命令不可并发操作。",
+      "lifetime": "调用返回前保存数据副本，源内存随即可以重用。录制结果由命令持有。",
+      "usage": "先选择管线，再按片元程序的 std140 布局准备字节，包含字段间和尾部填充。两个阶段即使槽号相同也要各自设置。",
+      "example": "// pipeline 仅在片元阶段需要槽 0 的一个 vec4，位置由顶点编号生成。\nfloat tint[4]{1, 0.5f, 0, 1};\npass->SetPipeline(pipeline);\npass->SetFragmentUniform(0, tint, sizeof tint);\npass->Draw(3);"
+    }
+  }
+}

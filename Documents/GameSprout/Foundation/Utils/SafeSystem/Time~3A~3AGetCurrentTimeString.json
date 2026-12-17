@@ -1,0 +1,47 @@
+{
+  "id": "fd-4e7e751473fcb8b51d31",
+  "name": "Time::GetCurrentTimeString",
+  "description": "按本地时区格式化当前日期和时间。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeSystem::Time::GetCurrentTimeString",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 63,
+          "condition": "",
+          "declaration": "std::string GetCurrentTimeString(const char* format = \"%4d-%02d-%02d %02d:%02d:%02d\");",
+          "parameters": [
+            {
+              "name": "format",
+              "type": "const char*",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "\"%4d-%02d-%02d %02d:%02d:%02d\"",
+              "nullable": null,
+              "unit": "",
+              "description": "依次格式化年、月、日、时、分、秒的格式串。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::string",
+              "description": "当前本地时间的格式化文本。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "默认输出年、月、日、时、分、秒。可传入可信的 printf 风格格式串，按六个整数依次替换。输出缓冲为 128 字节，避免过长格式。时间转换失败时返回空串。",
+      "example": "const auto now = FoundationUtils::SafeSystem::Time::GetCurrentTimeString(\n    \"%04d-%02d-%02d %02d:%02d:%02d\");"
+    }
+  }
+}

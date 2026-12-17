@@ -1,0 +1,42 @@
+{
+  "id": "grhi-f2c5cfb921c63be26d8f",
+  "name": "ShaderStage",
+  "description": "标记一份 GPU 程序执行的图形阶段。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GRHI::ShaderStage",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 142,
+          "condition": "",
+          "declaration": "enum class ShaderStage : uint8_t {\n    Vertex,  // 计算顶点的裁剪空间位置，以及传给片元阶段的 UV 等数据。\n    Fragment // 计算片元的输出颜色，例如按 UV 读取图片颜色。\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Vertex",
+          "type": "GRHI::ShaderStage",
+          "value": "0",
+          "description": "输出裁剪空间位置和插值数据。可读取顶点存储缓冲，采样器数须为 0。"
+        },
+        {
+          "name": "Fragment",
+          "type": "GRHI::ShaderStage",
+          "value": "1",
+          "description": "计算片元输出或丢弃片元。可采样纹理，顶点存储缓冲数须为 0。"
+        }
+      ],
+      "errors": [],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "值本身不拥有设备资源。使用时按值复制，修改本地副本不会改变已创建的对象。",
+      "usage": "按编译时的阶段创建程序，再分别填入管线的 VertexShader 和 FragmentShader。两个阶段各自从槽位 0 绑定常量。",
+      "example": "// 两份程序已经创建，在组装前核对对应阶段。\nif (vs->GetStage() == ShaderStage::Vertex &&\n    fs->GetStage() == ShaderStage::Fragment) {\n    GraphicsPipelineDesc desc{vs, fs, TextureFormat::RGBA8_UNorm};\n    std::unique_ptr<IGraphicsPipeline> pso(device->CreateGraphicsPipeline(desc));\n    if (!pso) return;\n}"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "fd-b7d3e97e18c667309167",
+  "name": "IPipe::Resume",
+  "description": "请求继续处理接收数据。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IPipe::Resume",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 36,
+          "condition": "",
+          "declaration": "virtual void Resume() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "在所属线程使用。普通 TCP 实现为空操作，支持暂停的管道恢复时可能立即继续处理积压数据。",
+      "example": "using ResumeFn = decltype(&Foundation::IPipe::Resume);"
+    }
+  }
+}

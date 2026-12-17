@@ -1,0 +1,35 @@
+{
+  "id": "fd-5e1839790d48b430f647",
+  "name": "SpinLock::ForceUnlock",
+  "description": "清零自旋锁的重入计数并释放占用标志。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::SpinLock::ForceUnlock",
+      "header": "XLock.hpp",
+      "source": "Utils/XLock.hpp",
+      "signatures": [
+        {
+          "line": 89,
+          "condition": "",
+          "declaration": "void ForceUnlock() override;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "该操作会直接重置持有者，不等待临界区结束。必须先保证不存在并发访问、未退出的临界区或仍会执行 Unlock 的守卫。正常路径使用配对 Unlock。",
+      "example": "// 仅用于已停止全部访问者的独占清理阶段。\nlock.ForceUnlock();"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "fd-6382fc12f598086fbd9e",
+  "name": "IShareMemoryMap::Key",
+  "description": "借用有效节点的只读键字节。",
+  "order": 27,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IShareMemoryMap::Key",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 46,
+          "condition": "",
+          "declaration": "virtual const void* Key(const UInt64 node) const = 0;",
+          "parameters": [
+            {
+              "name": "node",
+              "type": "const UInt64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前表中用作访问起点的节点编号。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "const void*",
+              "description": "当前节点的只读键地址。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "只接受当前映射中仍有效的节点，InvalidNode() 返回空指针。键长由 KeySize() 给出。删除节点、清空表或释放映射后不可继续使用。",
+      "example": "const void* bytes = raw->Key(node);"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": "fd-141429ed108866bcfa6d",
+  "name": "ISftpPlatformSession::fPlatform",
+  "description": "接收平台查询的结果。",
+  "order": 37,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "Foundation::ISftpPlatformSession::fPlatform",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 145,
+          "condition": "",
+          "declaration": "using fPlatform = std::function<void( ISftpSession*, eSftpTransferError, eSftpPlatform, const std::string&)>;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "ISftpSession*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "平台查询关联的会话。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "eSftpTransferError",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "查询错误类别。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "eSftpPlatform",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "识别到的平台枚举。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "回调期间有效的诊断详情。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "依次提供会话、错误、平台枚举和临时详情引用。失败时平台为 Unknown。",
+      "example": "using Result = Foundation::ISftpPlatformSession::fPlatform;"
+    }
+  }
+}

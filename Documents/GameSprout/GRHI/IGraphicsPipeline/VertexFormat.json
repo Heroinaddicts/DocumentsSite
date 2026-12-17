@@ -1,0 +1,66 @@
+{
+  "id": "grhi-b0ba65c7db1da5e0b84f",
+  "name": "VertexFormat",
+  "description": "给出每个输入属性的分量类型、数量和占用字节。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GRHI::VertexFormat",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 217,
+          "condition": "",
+          "declaration": "enum class VertexFormat : uint8_t { Float2, Float3, Float4, UInt32x4, UInt32, UInt8x4 };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Float2",
+          "type": "GRHI::VertexFormat",
+          "value": "0",
+          "description": "两个 32 位浮点分量，共 8 字节。"
+        },
+        {
+          "name": "Float3",
+          "type": "GRHI::VertexFormat",
+          "value": "1",
+          "description": "三个 32 位浮点分量，共 12 字节。"
+        },
+        {
+          "name": "Float4",
+          "type": "GRHI::VertexFormat",
+          "value": "2",
+          "description": "四个 32 位浮点分量，共 16 字节。"
+        },
+        {
+          "name": "UInt32x4",
+          "type": "GRHI::VertexFormat",
+          "value": "3",
+          "description": "四个无符号 32 位整数，共 16 字节，保留整数语义。"
+        },
+        {
+          "name": "UInt32",
+          "type": "GRHI::VertexFormat",
+          "value": "4",
+          "description": "单个无符号 32 位整数，共 4 字节。"
+        },
+        {
+          "name": "UInt8x4",
+          "type": "GRHI::VertexFormat",
+          "value": "5",
+          "description": "四个无符号 8 位整数，共 4 字节，传递整数值，不作归一化。"
+        }
+      ],
+      "errors": [],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "值本身不拥有设备资源。使用时按值复制，修改本地副本不会改变已创建的对象。",
+      "usage": "属性的整数或浮点语义须与顶点程序匹配。用格式所占字节检查 Offset 加属性大小是否仍在一条记录内。",
+      "example": "// 顶点程序在位置 0 读取 float3，位置 1 读取四个原始字节整数。\nVertexBindingDesc stream{0, 16};\nVertexAttributeDesc attrs[]{\n    {0, 0, VertexFormat::Float3, 0},\n    {1, 0, VertexFormat::UInt8x4, 12}\n};\nGraphicsPipelineDesc desc{vs, fs, TextureFormat::RGBA8_UNorm};\ndesc.VertexBindings = &stream;\ndesc.VertexBindingCount = 1;\ndesc.VertexAttributes = attrs;\ndesc.VertexAttributeCount = 2;\nstd::unique_ptr<IGraphicsPipeline> pso(device->CreateGraphicsPipeline(desc));\nif (!pso) return;"
+    }
+  }
+}

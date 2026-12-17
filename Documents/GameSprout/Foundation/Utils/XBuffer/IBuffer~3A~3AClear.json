@@ -1,0 +1,35 @@
+{
+  "id": "fd-ad8fe41f8b130ad301bf",
+  "name": "IBuffer::Clear",
+  "description": "丢弃缓冲区内所有未消费数据。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::IBuffer::Clear",
+      "header": "XBuffer.hpp",
+      "source": "Utils/XBuffer.hpp",
+      "signatures": [
+        {
+          "line": 23,
+          "condition": "",
+          "declaration": "virtual void Clear() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "在当前读写和异步借用结束后操作。清空后重新取得可读长度和数据地址。",
+      "example": "// buffer 已由当前调用方独占\nbuffer.Clear();"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "fd-131499b409ecaae2b1d2",
+  "name": "CALL",
+  "description": "统一动态库 C 入口的调用约定。",
+  "order": 30,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "CALL",
+      "header": "FoundationExport.h",
+      "source": "FoundationApi/FoundationExport.h",
+      "signatures": [
+        {
+          "line": 25,
+          "condition": "defined(_WIN32)",
+          "declaration": "#define CALL __cdecl",
+          "parameters": [],
+          "returns": []
+        },
+        {
+          "line": 32,
+          "condition": "!(defined(_WIN32))",
+          "declaration": "#define CALL",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "Windows 上展开为 __cdecl，其他支持的平台为空。手写配套函数指针声明时与导出入口保持一致，通常可直接使用 fCreateFoundation。",
+      "example": "using Factory = Foundation::FoundationApi* (CALL*)() noexcept;\nFactory factory = &CreateFoundation;"
+    }
+  }
+}

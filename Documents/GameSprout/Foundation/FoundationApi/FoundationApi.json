@@ -1,0 +1,29 @@
+{
+  "id": "fd-bb263e97bbaad948eae5",
+  "name": "FoundationApi",
+  "description": "宿主持有的基础服务总入口，统一管理各组件的初始化、运行、更新与释放。",
+  "order": 27,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::FoundationApi",
+      "header": "FoundationApi.h",
+      "source": "FoundationApi/FoundationApi.h",
+      "signatures": [
+        {
+          "line": 34,
+          "condition": "",
+          "declaration": "class FoundationApi {\npublic:\n    virtual ~FoundationApi();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "通过 CreateFoundation 或 GetFoundationApi 获取实例。依次检查 Initialize 和 Launch，启动成功后由固定线程周期调用 Update。其他模块借用服务指针，宿主最终用匹配的 ReleaseFoundation 回收实例。",
+      "example": "// 已链接 Foundation，宿主负责调用。\nFoundation::FoundationApi* api = CreateFoundation();\nif (!api) return;\nif (api->Initialize(argc, argv) && api->Launch()) {\n    api->Update(); // 示例仅推进一轮\n}\nReleaseFoundation(api);"
+    }
+  }
+}

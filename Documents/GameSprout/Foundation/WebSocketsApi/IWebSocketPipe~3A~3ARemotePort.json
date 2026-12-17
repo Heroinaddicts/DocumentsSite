@@ -1,0 +1,35 @@
+{
+  "id": "fd-4413854fd57bc83cb6d3",
+  "name": "IWebSocketPipe::RemotePort",
+  "description": "查询管道记录的对端端口。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IWebSocketPipe::RemotePort",
+      "header": "IWebSocketsApi.h",
+      "source": "FoundationApi/IWebSocketsApi.h",
+      "signatures": [
+        {
+          "line": 29,
+          "condition": "",
+          "declaration": "virtual int RemotePort() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "int",
+              "description": "对端端口号。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "当前实现的端口字段初始为 0，不能假定总能取得有效端口。",
+      "example": "using RemotePortFn = decltype(&Foundation::IWebSocketPipe::RemotePort);"
+    }
+  }
+}

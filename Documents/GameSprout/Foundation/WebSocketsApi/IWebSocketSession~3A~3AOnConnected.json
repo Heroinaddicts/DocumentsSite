@@ -1,0 +1,35 @@
+{
+  "id": "fd-ee2bc9abcaa182dc8410",
+  "name": "IWebSocketSession::OnConnected",
+  "description": "通知会话已绑定管道。",
+  "order": 24,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IWebSocketSession::OnConnected",
+      "header": "IWebSocketsApi.h",
+      "source": "FoundationApi/IWebSocketsApi.h",
+      "signatures": [
+        {
+          "line": 151,
+          "condition": "",
+          "declaration": "virtual void OnConnected();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "受保护的扩展点，供派生类实现或使用。\n主动和被动连接均会在更新中触发。可在派生类中覆盖，初始化本轮会话状态。",
+      "example": "// 派生会话中记录状态\nbool ready = false;\nvoid OnConnected() override { ready = true; }"
+    }
+  }
+}

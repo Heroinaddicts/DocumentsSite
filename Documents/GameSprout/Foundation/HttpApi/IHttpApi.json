@@ -1,0 +1,29 @@
+{
+  "id": "fd-0ec1e457666dd07b2085",
+  "name": "IHttpApi",
+  "description": "负责异步 HTTP 请求的提交与取消。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::IHttpApi",
+      "header": "IHttpApi.h",
+      "source": "FoundationApi/IHttpApi.h",
+      "signatures": [
+        {
+          "line": 102,
+          "condition": "",
+          "declaration": "class IHttpApi {\npublic:\n    virtual ~IHttpApi();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "后台传输与回调派发分离。保持 Foundation 更新，使用请求编号关联调用和结果。",
+      "example": "Foundation::IHttpApi* http = nullptr;"
+    }
+  }
+}

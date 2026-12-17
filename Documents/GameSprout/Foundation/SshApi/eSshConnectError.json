@@ -1,0 +1,102 @@
+{
+  "id": "fd-281dab7c23049cc78fe4",
+  "name": "eSshConnectError",
+  "description": "表示 SSH 或 SFTP 建立阶段的结果。",
+  "order": 47,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "Foundation::eSshConnectError",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 268,
+          "condition": "",
+          "declaration": "enum class eSshConnectError : std::uint8_t {\n    None,\n    InvalidOptions,\n    TcpConnectFailed,\n    HandshakeFailed,\n    HostKeyRejected,\n    AuthenticationFailed,\n    TunnelFailed,\n    ChannelFailed,\n    Cancelled,\n    InternalError,\n    Timeout,\n    HostKeyUnknown\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "None",
+          "type": "Foundation::eSshConnectError",
+          "value": "0",
+          "description": "已完成本次连接请求所需的初始化。"
+        },
+        {
+          "name": "InvalidOptions",
+          "type": "Foundation::eSshConnectError",
+          "value": "1",
+          "description": "主机、端口、认证配置或超时等参数未通过校验。"
+        },
+        {
+          "name": "TcpConnectFailed",
+          "type": "Foundation::eSshConnectError",
+          "value": "2",
+          "description": "未能与首个端点建立 TCP 连接。"
+        },
+        {
+          "name": "HandshakeFailed",
+          "type": "Foundation::eSshConnectError",
+          "value": "3",
+          "description": "已连接到对端，但 SSH 协议协商未完成。"
+        },
+        {
+          "name": "HostKeyRejected",
+          "type": "Foundation::eSshConnectError",
+          "value": "4",
+          "description": "主机密钥校验不通过，例如与已登记记录冲突。"
+        },
+        {
+          "name": "AuthenticationFailed",
+          "type": "Foundation::eSshConnectError",
+          "value": "5",
+          "description": "端点未接受所选的用户认证方式或凭据。"
+        },
+        {
+          "name": "TunnelFailed",
+          "type": "Foundation::eSshConnectError",
+          "value": "6",
+          "description": "无法建立所需的 TCP 转发通道。"
+        },
+        {
+          "name": "ChannelFailed",
+          "type": "Foundation::eSshConnectError",
+          "value": "7",
+          "description": "无法打开或初始化请求的会话通道。"
+        },
+        {
+          "name": "Cancelled",
+          "type": "Foundation::eSshConnectError",
+          "value": "8",
+          "description": "连接流程在完成前收到取消请求。"
+        },
+        {
+          "name": "InternalError",
+          "type": "Foundation::eSshConnectError",
+          "value": "9",
+          "description": "连接组件内部初始化或处理失败。"
+        },
+        {
+          "name": "Timeout",
+          "type": "Foundation::eSshConnectError",
+          "value": "10",
+          "description": "连接链在统一时限内未完成初始化。"
+        },
+        {
+          "name": "HostKeyUnknown",
+          "type": "Foundation::eSshConnectError",
+          "value": "11",
+          "description": "验证流程遇到尚未登记的主机密钥，消息含端点序号和待核对的指纹。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "区分参数无效、超时、取消和其他失败类别。建立失败时会话为空。文件操作错误由 eSftpTransferError 单独表示。",
+      "example": "constexpr auto timedOut = Foundation::eSshConnectError::Timeout;"
+    }
+  }
+}

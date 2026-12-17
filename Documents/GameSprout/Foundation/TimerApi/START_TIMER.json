@@ -1,0 +1,145 @@
+{
+  "id": "fd-046ebd5fd29962afc7a1",
+  "name": "START_TIMER",
+  "description": "在启动定时器时自动附上调用处的源文件和行号。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "START_TIMER",
+      "header": "ITimerApi.h",
+      "source": "FoundationApi/ITimerApi.h",
+      "signatures": [
+        {
+          "line": 31,
+          "condition": "",
+          "declaration": "#define START_TIMER(foundation, timer, id, delay, count, interval, context) foundation->TimerApi()->StartTimer(timer, id, delay, count, interval, (UInt64)context, __FILE__, __LINE__)",
+          "parameters": [
+            {
+              "name": "foundation",
+              "type": "macro",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "持有相关服务的 Foundation 实例。",
+              "constraints": []
+            },
+            {
+              "name": "timer",
+              "type": "macro",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "接收定时器事件的对象，地址参与定时器的唯一标识。",
+              "constraints": []
+            },
+            {
+              "name": "id",
+              "type": "macro",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "调用方分配的定时器编号，同一对象可以登记多个编号。",
+              "constraints": []
+            },
+            {
+              "name": "delay",
+              "type": "macro",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "ms",
+              "description": "首次到期前的等待时间，非正值进入当前时间格。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "0",
+                  "description": "等待 Update 推进，调用处不会同步触发。"
+                },
+                {
+                  "operator": "note",
+                  "value": "2 ms",
+                  "description": "正值按 2 毫秒一格向下取整。"
+                }
+              ]
+            },
+            {
+              "name": "count",
+              "type": "macro",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "次",
+              "description": "计划触发 OnTimer 的次数。正数每次递减，耗尽时触发 OnEnd。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "1",
+                  "description": "只触发一次。"
+                },
+                {
+                  "operator": "special",
+                  "value": "-1",
+                  "description": "Foundation::Unlimited，持续触发，直到主动停止。"
+                },
+                {
+                  "operator": "special",
+                  "value": "0",
+                  "description": "当前实现仍会触发一次，单次调用建议明确传 1。"
+                }
+              ]
+            },
+            {
+              "name": "interval",
+              "type": "macro",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "ms",
+              "description": "相邻两次到期之间的等待时间。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "2 ms",
+                  "description": "小于 2 毫秒的间隔按 2 毫秒调度。"
+                }
+              ]
+            },
+            {
+              "name": "context",
+              "type": "macro",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "按值保存的上下文，与 timer、id 共同标识登记项，回调时原样传回。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "Foundation 实例或 TimerApi() 为空",
+          "effect": "宏直接解引用，请在调用前检查。"
+        }
+      ],
+      "threading": "在宿主驱动 FoundationApi::Update 的线程上调用。",
+      "lifetime": "接收对象由调用方持有。登记有效期间以及回调返回前须保持对象存活。",
+      "usage": "依次传入有效的 FoundationApi 指针、ITimer 指针、id、延时毫秒数、次数、间隔毫秒数和上下文。宏把 context 转为 UInt64 并调用 StartTimer，不检查服务指针。优先用稳定数值标识作为上下文。",
+      "example": "START_TIMER(api, &receiver, 7, 200, 3, 1000, 42);"
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "gphysics-cookedmesh-cookedmesh",
+  "name": "CookedMesh::CookedMesh",
+  "description": "构造空几何持有对象，或无异常地接管已有对象的几何。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GPhysics::CookedMesh::CookedMesh",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 64,
+          "condition": "",
+          "declaration": "CookedMesh() = default;",
+          "parameters": [],
+          "returns": []
+        },
+        {
+          "line": 66,
+          "condition": "",
+          "declaration": "CookedMesh(const CookedMesh &) = delete;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const CookedMesh&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "被禁止复制的源对象。此重载声明为 delete，无法调用。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        },
+        {
+          "line": 68,
+          "condition": "",
+          "declaration": "CookedMesh(CookedMesh &&) noexcept;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "CookedMesh&&",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "将移交所持几何的源对象。移动后源对象为空，仍可再次 Restore。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "尝试复制构造或复制赋值。",
+          "effect": "编译失败。用 std::move 转移所有权，或在 PutBody 调用期间只读借用原对象。"
+        }
+      ],
+      "threading": "由 CookedMesh 所属线程调用，借用该对象的 PutBody 必须与恢复、移动及销毁串行。",
+      "lifetime": "默认对象为空。移动后几何由新对象持有，源对象可以析构或重新恢复。",
+      "usage": "默认构造后先调用 Restore。移动构造接管已有状态，无需再次解码。指向原对象的 Shape::PreparedMesh 要改为指向新对象。",
+      "example": "#include \"GPhysics.h\"\n#include <utility>\n\nbool ExampleCookedMeshCookedMesh() {\n    using namespace GPhysics;\n    MeshGeometry mesh{\n        {{-1, -1, -1}, {1, -1, -1}, {0, -1, 1}, {0, 1, 0}},\n        {0, 1, 2, 0, 3, 1, 1, 3, 2, 2, 3, 0}\n    };\n    std::string error;\n    std::vector<std::uint8_t> bytes;\n    if (!CookMeshArtifact(mesh, true, bytes, error)) return false;\n    CookedMesh cooked;\n    if (!cooked.Restore(bytes, true, error)) return false;\n    CookedMesh destination(std::move(cooked));\n    return destination.SupportsScale({1, 1, 1})\n        && !cooked.SupportsScale({1, 1, 1});\n}"
+    }
+  }
+}

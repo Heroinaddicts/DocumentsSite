@@ -1,0 +1,69 @@
+{
+  "id": "fd-fc08f8c0658cda7dfdb6",
+  "name": "Vector2::CalcPosition",
+  "description": "由起点、方向角和距离求目标点。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::Vector2::CalcPosition",
+      "header": "Geometry/Vector2.h",
+      "source": "FoundationApi/Geometry/Vector2.h",
+      "signatures": [
+        {
+          "line": 16,
+          "condition": "",
+          "declaration": "__forceinline static Vector2 CalcPosition(const Vector2& origin, const float angle, const float distance);",
+          "parameters": [
+            {
+              "name": "origin",
+              "type": "const Vector2&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "位移开始前的坐标。",
+              "constraints": []
+            },
+            {
+              "name": "angle",
+              "type": "const float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "deg",
+              "description": "以度表示的方向角。",
+              "constraints": []
+            },
+            {
+              "name": "distance",
+              "type": "const float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "沿指定方向移动的距离。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector2",
+              "description": "沿指定方向移动给定距离后的二维位置。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "角度以度为单位，0° 指向正 X 轴，90° 指向正 Y 轴。",
+      "example": "using namespace Foundation;\nauto next = Vector2::CalcPosition({1,2}, 90, 3);"
+    }
+  }
+}

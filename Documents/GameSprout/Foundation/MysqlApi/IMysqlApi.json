@@ -1,0 +1,29 @@
+{
+  "id": "fd-597f52cc030156decc09",
+  "name": "IMysqlApi",
+  "description": "建立 MySQL 会话并释放 Query 返回的行集合。",
+  "order": 30,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::IMysqlApi",
+      "header": "IMysqlApi.h",
+      "source": "FoundationApi/IMysqlApi.h",
+      "signatures": [
+        {
+          "line": 98,
+          "condition": "",
+          "declaration": "class IMysqlApi {\npublic:\n    virtual ~IMysqlApi();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "Foundation 启动后通过 MysqlApi() 取得服务。网络连接交给任务系统，正常完成由宿主 Update 分派。调用方先关闭会话，再释放 Foundation 实例。",
+      "example": "Foundation::IMysqlApi* mysql = foundation->MysqlApi();"
+    }
+  }
+}

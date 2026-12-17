@@ -1,0 +1,35 @@
+{
+  "id": "fd-72061f53fe3c6ea80511",
+  "name": "Wait",
+  "description": "等待已启动的线程全部结束并清除本批线程记录。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::SafeThread::Wait",
+      "header": "SafeThread.hpp",
+      "source": "Utils/SafeThread.hpp",
+      "signatures": [
+        {
+          "line": 27,
+          "condition": "",
+          "declaration": "void Wait();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "必须从不属于本实例的线程调用。Wait 本身不发出停止请求。长期循环应先请求停止并唤醒阻塞线程，等待时不要持有工作线程退出所需的锁。返回后才能回收借用的上下文。",
+      "example": "worker.RequestStop();\n// 若有等待条件，在此完成通知。\nworker.Wait();"
+    }
+  }
+}

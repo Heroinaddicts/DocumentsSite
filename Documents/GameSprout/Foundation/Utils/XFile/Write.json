@@ -1,0 +1,64 @@
+{
+  "id": "fd-876087baade439591cfd",
+  "name": "Write",
+  "description": "将指定数量的字节写入已打开的文件。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::XFile::Write",
+      "header": "XFile.hpp",
+      "source": "Utils/XFile.hpp",
+      "signatures": [
+        {
+          "line": 45,
+          "condition": "",
+          "declaration": "__forceinline void Write(const unsigned char* const data, const int len);",
+          "parameters": [
+            {
+              "name": "data",
+              "type": "const unsigned char* const",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要写入文件的源数据地址。",
+              "constraints": [
+                {
+                  "operator": "lengthFrom",
+                  "value": "len",
+                  "description": "缓冲区有效长度由 len 指定。"
+                }
+              ]
+            },
+            {
+              "name": "len",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "待写入文件的字节数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入有效的字节数组和非负长度，长度不能超过数组可读范围。保存原始字节时使用二进制模式。该方法未返回 fwrite 的结果。",
+      "example": "const unsigned char bytes[] = {0x00, 0x01, 0x02};\nfile.Write(bytes, sizeof(bytes));"
+    }
+  }
+}

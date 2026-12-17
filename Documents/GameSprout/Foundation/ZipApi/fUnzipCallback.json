@@ -1,0 +1,47 @@
+{
+  "id": "fd-cf67ab4f712897a55d1b",
+  "name": "fUnzipCallback",
+  "description": "定义解压结果通知函数。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "Foundation::fUnzipCallback",
+      "header": "IZipApi.h",
+      "source": "FoundationApi/IZipApi.h",
+      "signatures": [
+        {
+          "line": 7,
+          "condition": "",
+          "declaration": "using fUnzipCallback = std::function<void(bool success)>;",
+          "parameters": [
+            {
+              "name": "success",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次解压是否成功。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "接收布尔值表示解压是否成功。当前仅有接口声明，回调时机、线程和失败后目标目录状态由实际实现约定。",
+      "example": "Foundation::fUnzipCallback done = [](bool ok) {\n    std::puts(ok ? \"Extracted\" : \"Extraction failed\");\n};"
+    }
+  }
+}

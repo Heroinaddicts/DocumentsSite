@@ -1,0 +1,34 @@
+{
+  "id": "grhi-0f9292eb33bb8f5d90e4",
+  "name": "IShader",
+  "description": "表示设备已接受的单个着色阶段程序。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GRHI::IShader",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 386,
+          "condition": "",
+          "declaration": "class IShader : public IResource {\npublic:\n    virtual ~IShader();\n    explicit IShader(const uint64_t guid);\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "程序阶段放反或程序属于其他设备",
+          "effect": "管线创建返回 nullptr。分别核对归属和 GetStage。"
+        }
+      ],
+      "threading": "随所属设备串行使用。查询或绑定期间不得并发释放资源。",
+      "lifetime": "调用方管理程序，创建管线期间必须保持有效。可在成功后删除程序，且须先于设备销毁。",
+      "usage": "用 ShaderDesc 选择兼容版本。将顶点和片元程序一起传给 CreateGraphicsPipeline，管线创建成功后不再依赖原程序包装对象。",
+      "example": "// device 支持 DXIL，dxil 为无外部资源的顶点程序。fs 是已有的片元程序。\nShaderCode code{ShaderCodeFormat::DXIL, dxil.data(), dxil.size()};\nShaderDesc desc{ShaderStage::Vertex, &code, 1};\nstd::unique_ptr<IShader> vertex(device->CreateShader(desc));\nif (!vertex) return;\nGraphicsPipelineDesc layout{vertex.get(), fs, TextureFormat::RGBA8_UNorm};\nstd::unique_ptr<IGraphicsPipeline> pso(device->CreateGraphicsPipeline(layout));\nif (!pso) return;\nvertex.reset();  // 已建好的管线可以继续使用。"
+    }
+  }
+}

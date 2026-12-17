@@ -1,0 +1,35 @@
+{
+  "id": "fd-accd0f6871cb25de8507",
+  "name": "SystemError::Succeeded",
+  "description": "检查错误记录中是否没有错误。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::SystemError::Succeeded",
+      "header": "ISystemApi.h",
+      "source": "FoundationApi/ISystemApi.h",
+      "signatures": [
+        {
+          "line": 32,
+          "condition": "",
+          "declaration": "bool Succeeded() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "当前错误码为 None 时返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "仅比较 _Code 与 eSystemErrorCode::None，默认构造的记录也会返回 true。判断操作结果时还要检查该次调用的返回值。",
+      "example": "const bool noError = error.Succeeded();"
+    }
+  }
+}

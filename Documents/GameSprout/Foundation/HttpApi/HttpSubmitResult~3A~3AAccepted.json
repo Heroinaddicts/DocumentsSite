@@ -1,0 +1,35 @@
+{
+  "id": "fd-998635b8d1ff7e7c751b",
+  "name": "HttpSubmitResult::Accepted",
+  "description": "确认请求已分配有效编号。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::HttpSubmitResult::Accepted",
+      "header": "IHttpApi.h",
+      "source": "FoundationApi/IHttpApi.h",
+      "signatures": [
+        {
+          "line": 97,
+          "condition": "",
+          "declaration": "bool Accepted() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示当前提交已被受理。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "要求 _Status 为 Accepted 且 _RequestId 非零。true 只表示受理，最终结果见完成回调。",
+      "example": "Foundation::HttpSubmitResult result{};\nconst bool queued = result.Accepted(); // false"
+    }
+  }
+}

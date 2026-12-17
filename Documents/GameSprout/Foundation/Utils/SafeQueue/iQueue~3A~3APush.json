@@ -1,0 +1,47 @@
+{
+  "id": "fd-3a1721aa8a3b5000aa6a",
+  "name": "iQueue::Push",
+  "description": "向具体队列写入一个值。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::SafeQueue::iQueue::Push",
+      "header": "SafeQueue.hpp",
+      "source": "Utils/SafeQueue.hpp",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "virtual void Push(const T&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const T&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要追加到队尾的元素。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "参数为元素常量引用，没有布尔受理结果。传指针时队列只保存指针值，指向对象的所有权需由生产者和消费者另行约定。",
+      "example": "// entries 是 iQueue<int> 引用\nentries.Push(7);"
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "fd-506209efb621b21b3e1d",
+  "name": "XAoi2DCalcGridIndex",
+  "description": "把两轴网格坐标合成 64 位索引。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::XAoi2DCalcGridIndex",
+      "header": "XAOI.hpp",
+      "source": "Utils/XAOI.hpp",
+      "signatures": [
+        {
+          "line": 26,
+          "condition": "",
+          "declaration": "__forceinline static UInt64 XAoi2DCalcGridIndex(const int x, const int y);",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "横轴网格编号。",
+              "constraints": []
+            },
+            {
+              "name": "y",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "纵轴网格编号。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "UInt64",
+              "description": "x 位于高 32 位、y 位于低 32 位的复合网格编号。"
+            }
+          ]
+        },
+        {
+          "line": 30,
+          "condition": "",
+          "declaration": "__forceinline static UInt64 XAoi2DCalcGridIndex(const float x, const float y);",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "const float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "横轴格坐标，合并索引前向下取整。",
+              "constraints": []
+            },
+            {
+              "name": "y",
+              "type": "const float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "纵轴格坐标，合并索引前向下取整。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "UInt64",
+              "description": "x 位于高 32 位、y 位于低 32 位的复合网格编号。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "整数重载把 x 放入高 32 位、y 放入低 32 位。浮点重载先分别向下取整，不会自动除以格子边长。输入应能在取整后用 int 表示。",
+      "example": "const auto a = FoundationUtils::XAoi2DCalcGridIndex(-0.2f, 3.9f);\nconst auto b = FoundationUtils::XAoi2DCalcGridIndex(-1, 3);\nconst bool same = a == b; // true"
+    }
+  }
+}

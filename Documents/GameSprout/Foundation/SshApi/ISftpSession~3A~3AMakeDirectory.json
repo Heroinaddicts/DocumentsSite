@@ -1,0 +1,58 @@
+{
+  "id": "fd-8deab409248048a7ea1e",
+  "name": "ISftpSession::MakeDirectory",
+  "description": "仅创建路径的最后一级目录。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ISftpSession::MakeDirectory",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 98,
+          "condition": "",
+          "declaration": "virtual bool MakeDirectory( std::string path, const fSftpDirectoryComplete& callback) = 0;",
+          "parameters": [
+            {
+              "name": "path",
+              "type": "std::string",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次目录操作的远端路径。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "const fSftpDirectoryComplete&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前操作或指定会话事件的处理函数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示操作已受理，最终结果由回调报告。false 表示请求被拒绝。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入 UTF-8 路径和完成函数，不会递归创建上级。与上传共享操作位置，返回 false 时无回调，已受理时检查最终错误类别。",
+      "example": "using MakeDirectoryFn = decltype(&Foundation::ISftpSession::MakeDirectory);"
+    }
+  }
+}

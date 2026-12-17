@@ -1,0 +1,29 @@
+{
+  "id": "fd-5a2e804ffc7593e09158",
+  "name": "ISftpVerifiedApi",
+  "description": "提供严格核验的 SFTP 会话入口。",
+  "order": 57,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::ISftpVerifiedApi",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 384,
+          "condition": "",
+          "declaration": "class ISftpVerifiedApi {\npublic:\n    virtual ~ISftpVerifiedApi() = default;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "该能力属于可选扩展，使用前应确认提供方支持。核验失败时不得把会话标记为可用。",
+      "example": "using Api = Foundation::ISftpVerifiedApi;"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "fd-52671f9eb0de1b4051f0",
+  "name": "IWebSocketSession::RegisterWebSocketSessionEventCallback",
+  "description": "为指定 WebSocket 事件追加处理函数。",
+  "order": 23,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IWebSocketSession::RegisterWebSocketSessionEventCallback",
+      "header": "IWebSocketsApi.h",
+      "source": "FoundationApi/IWebSocketsApi.h",
+      "signatures": [
+        {
+          "line": 143,
+          "condition": "",
+          "declaration": "template<typename T>\nvoid RegisterWebSocketSessionEventCallback(const eWebSocketSessionEvent ev, std::function<void(T* const)> function);",
+          "parameters": [
+            {
+              "name": "ev",
+              "type": "const eWebSocketSessionEvent",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "会话事件的枚举值。",
+              "constraints": []
+            },
+            {
+              "name": "function",
+              "type": "std::function<void (T* const)>",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "匹配事件发生时调用的会话回调。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "T 须与实际会话类型匹配。使用有效函数并保证捕获对象的生命周期。每次事件先通知注册函数，再调用虚函数。",
+      "example": "using Session = Foundation::IWebSocketSession;\n// session 是调用方持有的会话引用\nsession.RegisterWebSocketSessionEventCallback<Session>(\n    Foundation::eWebSocketSessionEvent::Connected,\n    [](Session*) { /* 更新本地状态 */ });"
+    }
+  }
+}

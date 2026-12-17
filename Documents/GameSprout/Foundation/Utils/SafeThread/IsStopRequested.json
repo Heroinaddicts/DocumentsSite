@@ -1,0 +1,35 @@
+{
+  "id": "fd-7b71edf591f233f49aa5",
+  "name": "IsStopRequested",
+  "description": "供派生线程检查是否应退出当前任务循环。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::SafeThread::IsStopRequested",
+      "header": "SafeThread.hpp",
+      "source": "Utils/SafeThread.hpp",
+      "signatures": [
+        {
+          "line": 33,
+          "condition": "",
+          "declaration": "bool IsStopRequested() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "已收到停止请求时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "受保护的扩展点，供派生类实现或使用。\n读取原子停止标志，初始为 true，新一批有效启动会清除它。收到请求后主动停止后续工作并返回。阻塞等待还需由宿主额外唤醒。",
+      "example": "// 在派生类 Run 的分片循环中\nif (IsStopRequested()) return;"
+    }
+  }
+}

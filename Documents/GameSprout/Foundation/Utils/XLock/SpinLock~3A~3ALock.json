@@ -1,0 +1,58 @@
+{
+  "id": "fd-bfe37a4890229bd5b035",
+  "name": "SpinLock::Lock",
+  "description": "忙等至取得锁，或为同一线程增加一次重入。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::SpinLock::Lock",
+      "header": "XLock.hpp",
+      "source": "Utils/XLock.hpp",
+      "signatures": [
+        {
+          "line": 67,
+          "condition": "",
+          "declaration": "void Lock(const char* file, const int line) override;",
+          "parameters": [
+            {
+              "name": "file",
+              "type": "const char*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "调用处的源文件路径，通常传 __FILE__。",
+              "constraints": []
+            },
+            {
+              "name": "line",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "调用处的源文件行号，通常传 __LINE__。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "参数用于调试构建记录加锁文件及行号。返回后必须在当前线程对应解锁一次。持锁期间避免执行长任务。",
+      "example": "lock.Lock(__FILE__, __LINE__);\n++counter;\nlock.Unlock();"
+    }
+  }
+}

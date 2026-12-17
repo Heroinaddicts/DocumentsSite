@@ -1,0 +1,35 @@
+{
+  "id": "fd-957bd2d4e51b43e234ed",
+  "name": "Save",
+  "description": "将文件流中待写出的内容刷新到底层文件。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::XFile::Save",
+      "header": "XFile.hpp",
+      "source": "Utils/XFile.hpp",
+      "signatures": [
+        {
+          "line": 94,
+          "condition": "",
+          "declaration": "__forceinline void Save();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "对已打开的输出流调用 fflush，保持文件打开。未打开时无操作。该接口不返回刷新结果，也不保证数据已经持久化到物理介质。",
+      "example": "file << std::string(\"ready\\n\");\nfile.Save();"
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "id": "fd-de7608698eb53176eac5",
+  "name": "Memmove",
+  "description": "复制可能重叠的内存区域。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeMemory::Memmove",
+      "header": "SafeMemory.hpp",
+      "source": "Utils/SafeMemory.hpp",
+      "signatures": [
+        {
+          "line": 26,
+          "condition": "",
+          "declaration": "__forceinline void Memmove(void* destination, const std::size_t destinationSize, const void* source, const std::size_t size);",
+          "parameters": [
+            {
+              "name": "destination",
+              "type": "void*",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "可供写入的目标内存起始地址。",
+              "constraints": [
+                {
+                  "operator": "lengthFrom",
+                  "value": "destinationSize",
+                  "description": "缓冲区有效长度由 destinationSize 指定。"
+                }
+              ]
+            },
+            {
+              "name": "destinationSize",
+              "type": "const std::size_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "目标起始地址之后的可用字节数。",
+              "constraints": []
+            },
+            {
+              "name": "source",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待复制的源内存起始地址。",
+              "constraints": [
+                {
+                  "operator": "lengthFrom",
+                  "value": "size",
+                  "description": "缓冲区有效长度由 size 指定。"
+                }
+              ]
+            },
+            {
+              "name": "size",
+              "type": "const std::size_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "本次要处理的字节数。",
+              "constraints": [
+                {
+                  "operator": "lte",
+                  "value": "destinationSize",
+                  "description": "处理长度不应超过可用容量。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "size > destinationSize",
+          "effect": "触发断言，继续执行时最多写入目标容量。"
+        }
+      ],
+      "threading": "",
+      "lifetime": "",
+      "usage": "第二个参数是从目标地址算起的剩余容量，最后一个参数是复制字节数。保证源数据可读。超出目标容量时触发断言，继续执行时只复制容得下的部分。",
+      "example": "char buf[8] = \"abc\";\nFoundationUtils::SafeMemory::Memmove(buf + 1, sizeof(buf) - 1, buf, 4);\n// buf 现在是 \"aabc\""
+    }
+  }
+}

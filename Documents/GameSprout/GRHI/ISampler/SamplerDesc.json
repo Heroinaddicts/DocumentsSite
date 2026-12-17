@@ -1,0 +1,77 @@
+{
+  "id": "grhi-f75f0579fd4b9d9e2e8b",
+  "name": "SamplerDesc",
+  "description": "把放缩过滤、各轴寻址、mip 过滤与各向异性上限组合成采样状态。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GRHI::SamplerDesc",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 131,
+          "condition": "",
+          "declaration": "struct SamplerDesc {\n    FilterMode MinFilter = FilterMode::Linear;\n    FilterMode MagFilter = FilterMode::Linear;\n    AddressMode AddressU = AddressMode::ClampToEdge;\n    AddressMode AddressV = AddressMode::ClampToEdge;\n    FilterMode MipFilter = FilterMode::Nearest;\n    float MaxAnisotropy = 1.0f;\n    AddressMode AddressW = AddressMode::ClampToEdge;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "MinFilter",
+          "type": "FilterMode",
+          "value": "FilterMode::Linear",
+          "description": "缩小时的像素过滤，默认 Linear。"
+        },
+        {
+          "name": "MagFilter",
+          "type": "FilterMode",
+          "value": "FilterMode::Linear",
+          "description": "放大时的像素过滤，默认 Linear。"
+        },
+        {
+          "name": "AddressU",
+          "type": "AddressMode",
+          "value": "AddressMode::ClampToEdge",
+          "description": "U 轴越界处理，默认 ClampToEdge。"
+        },
+        {
+          "name": "AddressV",
+          "type": "AddressMode",
+          "value": "AddressMode::ClampToEdge",
+          "description": "V 轴越界处理，默认 ClampToEdge。"
+        },
+        {
+          "name": "MipFilter",
+          "type": "FilterMode",
+          "value": "FilterMode::Nearest",
+          "description": "mip 层间的过滤，默认 Nearest。"
+        },
+        {
+          "name": "MaxAnisotropy",
+          "type": "float",
+          "value": "1.0f",
+          "description": "取值为 [1, 16] 内的有限数。1 关闭各向异性过滤。"
+        },
+        {
+          "name": "AddressW",
+          "type": "AddressMode",
+          "value": "AddressMode::ClampToEdge",
+          "description": "W 轴越界处理，默认 ClampToEdge。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "过滤或寻址枚举非法，或各向异性上限越界",
+          "effect": "CreateSampler 返回 nullptr。修正描述后重建。"
+        }
+      ],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "创建时借用描述，之后由采样器持有固定状态。",
+      "usage": "用 CreateSampler 创建独立对象。一个采样器可以与不同纹理配对，同一纹理也可在不同槽位上选用不同采样器。",
+      "example": "// device 为当前设备。横向平铺，纵向保持边缘色。\nSamplerDesc desc{};\ndesc.AddressU = AddressMode::Repeat;\ndesc.AddressV = AddressMode::ClampToEdge;\ndesc.MipFilter = FilterMode::Linear;\nstd::unique_ptr<ISampler> filter(device->CreateSampler(desc));\nif (!filter) return;"
+    }
+  }
+}

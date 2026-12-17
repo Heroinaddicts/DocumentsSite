@@ -1,0 +1,44 @@
+{
+  "id": "fd-275bb86b2cf77316e225",
+  "name": "Pump",
+  "description": "在当前线程推进接受、连接确认、发送和接收，把状态变化及完整帧放入待取队列。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::LocalTcp::Pump",
+      "header": "Foundation/LocalTcp.h",
+      "source": "LocalTcp/include/Foundation/LocalTcp.h",
+      "signatures": [
+        {
+          "line": 55,
+          "condition": "",
+          "declaration": "void Pump();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。不会调用业务回调。可通过 Poll 取出本轮及之前尚未处理的事件。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "连接确认、收发失败，或对端在帧中途关闭",
+          "effect": "断开对应连接，将原因放在 Disconnected 的 Error 中。"
+        },
+        {
+          "when": "接受连接或设置已接受套接字失败",
+          "effect": "通过 LastError() 报告。未取得有效 Peer 的连接不会产生业务帧。"
+        }
+      ],
+      "threading": "与此 LocalTcp 实例的构造、Pump、Poll 和析构在同一线程执行。",
+      "lifetime": "未完成的帧和未取出的事件保存在实例内，后续 Pump 继续处理。Close 丢弃全部积压内容。",
+      "usage": "每次宿主更新时调用，然后循环 Poll。每个连接的发送和接收方向各有 256 KiB 和 64 次操作的单轮预算，大帧可能跨多轮。达到接收预算时先取出积压事件。即使暂停读取，其他待发送数据仍可推进。",
+      "example": "#include <Foundation/LocalTcp.h>\nstd::size_t CountFramesThisTick(Foundation::LocalTcp& channel) {\n    channel.Pump();\n    Foundation::LocalTcpEvent event;\n    std::size_t frames = 0;\n    while (channel.Poll(event)) {\n        if (event.Type == Foundation::LocalTcpEventType::Frame) ++frames;\n    }\n    return frames;\n}"
+    }
+  }
+}

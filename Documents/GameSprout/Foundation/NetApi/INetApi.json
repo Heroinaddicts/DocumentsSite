@@ -1,0 +1,29 @@
+{
+  "id": "fd-f5113bfa8f05794035a2",
+  "name": "INetApi",
+  "description": "提供 TCP 会话和监听的启动入口。",
+  "order": 42,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::INetApi",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 371,
+          "condition": "",
+          "declaration": "class INetApi {\npublic:\n    virtual ~INetApi();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "在负责初始化 Foundation 和驱动 Update 的线程调用。启动校验同步执行，连接事件在更新中派发。",
+      "example": "Foundation::INetApi* net = nullptr;"
+    }
+  }
+}

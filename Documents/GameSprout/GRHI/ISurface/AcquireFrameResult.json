@@ -1,0 +1,48 @@
+{
+  "id": "grhi-5c3afe8fc5bfd38dc832",
+  "name": "AcquireFrameResult",
+  "description": "区分取帧成功、暂时跳过与真正的呈现错误。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GRHI::AcquireFrameResult",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 277,
+          "condition": "",
+          "declaration": "enum class AcquireFrameResult : uint8_t {\n    Ready,       // 已取得有效画面，可以记录绘制，之后必须提交命令。\n    Unavailable, // 暂时没有可画的画面，例如最小化；可跳过本次刷新。\n    Failed       // 获取失败，检查所属 Device::GetLastError。\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Ready",
+          "type": "GRHI::AcquireFrameResult",
+          "value": "0",
+          "description": "输出包含可写的窗口目标，使用后随命令提交。"
+        },
+        {
+          "name": "Unavailable",
+          "type": "GRHI::AcquireFrameResult",
+          "value": "1",
+          "description": "当前未取得画面，例如窗口最小化或尝试取帧时队列繁忙。可跳过本次刷新。"
+        },
+        {
+          "name": "Failed",
+          "type": "GRHI::AcquireFrameResult",
+          "value": "2",
+          "description": "取帧失败，先复制所属设备的错误再收尾命令。"
+        }
+      ],
+      "errors": [],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "返回值可以保存，帧目标只在取得该帧的命令提交前有效。",
+      "usage": "根据返回值决定是否使用输出目标。即使多个窗口中仅有一个成功取得帧，这条命令也必须提交。",
+      "example": "// 在窗口线程上单独处理当前 surface，无其他已取得的帧。\nauto* cmd = device->AcquireCommandBuffer();\nif (!cmd) return;\nSurfaceFrame frame{};\nswitch (surface->TryAcquireFrame(cmd, frame)) {\ncase AcquireFrameResult::Ready: {\n    RenderPassDesc desc{};\n    desc.ColorTarget = frame.ColorTarget;\n    if (auto* p = cmd->BeginRenderPass(desc)) cmd->EndRenderPass(p);\n    if (!device->Submit(cmd)) return;\n    break;\n}\ncase AcquireFrameResult::Failed: {\n    std::string reason = device->GetLastError();\n    if (!device->Cancel(cmd)) device->Submit(cmd);\n    return;\n}\ncase AcquireFrameResult::Unavailable:\n    if (!device->Cancel(cmd)) device->Submit(cmd);\n    return;\n}"
+    }
+  }
+}

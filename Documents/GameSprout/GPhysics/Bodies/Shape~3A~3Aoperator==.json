@@ -1,0 +1,47 @@
+{
+  "id": "gphysics-shape-equal",
+  "name": "Shape::operator==",
+  "description": "逐项比较两个 Shape 的全部字段。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GPhysics::Shape::operator==",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 96,
+          "condition": "",
+          "declaration": "bool operator==(const Shape &) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const Shape&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "右侧的 Shape 值。只读取其字段，不修改任一操作数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "全部字段按 C++ 相等运算比较均相等才返回 true。浮点比较不使用容差，含 NaN 的对应分量不相等。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可并行只读比较。比较期间不得并发改写任一操作数。",
+      "lifetime": "仅在表达式求值期间借用两侧对象，返回独立的布尔值。",
+      "usage": "比较会涉及所有尺寸、版本、过滤、材质以及两处网格指针。指针按地址比较，不读取网格内容。即使当前几何类型没有用到某个字段，该字段的变化仍会影响结果。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleShapeEqual() {\n    using namespace GPhysics;\n    Shape box;\n    box.Collider = 1;\n    Shape copy = box;\n    copy.Radius = 2;\n    return !(copy == box);\n}"
+    }
+  }
+}

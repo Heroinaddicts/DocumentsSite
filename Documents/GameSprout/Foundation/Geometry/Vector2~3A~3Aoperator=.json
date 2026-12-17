@@ -1,0 +1,78 @@
+{
+  "id": "fd-842d0c9b4488ef993c63",
+  "name": "Vector2::operator=",
+  "description": "按分量复制坐标。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::Vector2::operator=",
+      "header": "Geometry/Vector2.h",
+      "source": "FoundationApi/Geometry/Vector2.h",
+      "signatures": [
+        {
+          "line": 23,
+          "condition": "",
+          "declaration": "Vector2& operator=(const float* v);",
+          "parameters": [
+            {
+              "name": "v",
+              "type": "const float*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "提供连续的 2 个分量，按坐标顺序复制。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "2",
+                  "description": "数组至少包含 2 个可读元素。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector2&",
+              "description": "完成分量复制后的向量引用。"
+            }
+          ]
+        },
+        {
+          "line": 29,
+          "condition": "",
+          "declaration": "Vector2& operator=(const Vector2& target);",
+          "parameters": [
+            {
+              "name": "target",
+              "type": "const Vector2&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "用于比较或参与运算的目标向量。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector2&",
+              "description": "完成分量复制后的向量引用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入至少含 2 个连续 float 的有效地址。复制后不保留原指针。也可以直接传入另一个 Vector2。",
+      "example": "using namespace Foundation;\nfloat values[] = {3,4};\nVector2 v;\nv = values;"
+    }
+  }
+}

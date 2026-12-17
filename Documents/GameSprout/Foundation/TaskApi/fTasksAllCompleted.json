@@ -1,0 +1,69 @@
+{
+  "id": "fd-6c9948e986c7417d898c",
+  "name": "fTasksAllCompleted",
+  "description": "在组内任务完成后接收成功和失败数量。",
+  "order": 32,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "Foundation::fTasksAllCompleted",
+      "header": "ITaskApi.h",
+      "source": "FoundationApi/ITaskApi.h",
+      "signatures": [
+        {
+          "line": 85,
+          "condition": "",
+          "declaration": "using fTasksAllCompleted = std::function<void( bool succeed, int succeedCount, int failedCount )>;",
+          "parameters": [
+            {
+              "name": "succeed",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "所有工作项是否均成功完成。",
+              "constraints": []
+            },
+            {
+              "name": "succeedCount",
+              "type": "int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "组内成功完成的任务数。",
+              "constraints": []
+            },
+            {
+              "name": "failedCount",
+              "type": "int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "组内失败的任务数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "正常完成通知由 Update 线程派发。",
+      "lifetime": "通知中的临时数据仅在本次回调中有效。",
+      "usage": "参数依次为是否全部成功、成功数、失败数。最后一个单项回调结束后执行汇总，空组正常交付 true、0、0。所有者失效导致单项被抑制时，组汇总也可能不再交付。",
+      "example": "Foundation::fTasksAllCompleted summary = [](bool ok, int done, int failed) {\n    std::printf(\"%s %d/%d\\n\", ok ? \"OK\" : \"Failed\", done, done + failed);\n};"
+    }
+  }
+}

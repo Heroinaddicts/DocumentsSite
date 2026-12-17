@@ -1,0 +1,75 @@
+{
+  "id": "fd-d26952914db632566f3a",
+  "name": "IWebSocketPipe::Send",
+  "description": "将字节写入二进制发送缓冲区。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IWebSocketPipe::Send",
+      "header": "IWebSocketsApi.h",
+      "source": "FoundationApi/IWebSocketsApi.h",
+      "signatures": [
+        {
+          "line": 27,
+          "condition": "",
+          "declaration": "virtual void Send(const void* data, const int size, bool immediately) = 0;",
+          "parameters": [
+            {
+              "name": "data",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待发送的数据首地址。",
+              "constraints": [
+                {
+                  "operator": "lengthFrom",
+                  "value": "size",
+                  "description": "缓冲区有效长度由 size 指定。"
+                }
+              ]
+            },
+            {
+              "name": "size",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "本次操作涉及的有效字节数。",
+              "constraints": []
+            },
+            {
+              "name": "immediately",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "是否请求立即调度发送，不保证数据已抵达对端。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "data 至少覆盖 size 字节。空指针、非正长度或管道关闭时无操作。immediately 为 true 时请求调度发送，缓冲写入不保证每次调用对应一条独立消息。",
+      "example": "using SendFn = decltype(&Foundation::IWebSocketPipe::Send);"
+    }
+  }
+}

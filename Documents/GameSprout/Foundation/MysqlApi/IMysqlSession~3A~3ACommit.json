@@ -1,0 +1,47 @@
+{
+  "id": "fd-e5405484ad39fdbd2691",
+  "name": "IMysqlSession::Commit",
+  "description": "在当前连接上排队提交事务。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IMysqlSession::Commit",
+      "header": "IMysqlApi.h",
+      "source": "FoundationApi/IMysqlApi.h",
+      "signatures": [
+        {
+          "line": 91,
+          "condition": "",
+          "declaration": "virtual void Commit(const fMysqlQueryCallback& fun) = 0;",
+          "parameters": [
+            {
+              "name": "fun",
+              "type": "const fMysqlQueryCallback&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次数据库操作的结果回调。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "在事务内操作全部成功后调用，回调收到 COMMIT 的执行结果。断线时需按业务核对实际提交状态，不可仅凭方法返回就认定写入成功。",
+      "example": "// 已确认当前事务中的操作成功。\ndb->Commit(onResult);"
+    }
+  }
+}

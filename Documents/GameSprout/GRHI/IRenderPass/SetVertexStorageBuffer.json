@@ -1,0 +1,69 @@
+{
+  "id": "grhi-3e361e25752dedc2b071",
+  "name": "SetVertexStorageBuffer",
+  "description": "为顶点阶段绑定一块只读存储缓冲。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::IRenderPass::SetVertexStorageBuffer",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 447,
+          "condition": "",
+          "declaration": "virtual void SetVertexStorageBuffer(uint32_t slot, IBuffer* buffer) = 0;",
+          "parameters": [
+            {
+              "name": "slot",
+              "type": "uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "顶点存储缓冲的从零开始的槽位编号。",
+              "constraints": [
+                {
+                  "operator": "lt",
+                  "value": "VertexStorageBufferCount",
+                  "description": "不能超出当前程序声明的槽数。"
+                }
+              ]
+            },
+            {
+              "name": "buffer",
+              "type": "IBuffer*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "同设备有效缓冲，须带 VertexStorage 用途并已初始化读取范围。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。绑定整块缓冲供后续绘制读取。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "管线未设置、槽号超界、缺少 VertexStorage 用途或缓冲无效",
+          "effect": "该调用标记命令失败。先复制设备错误，结束 Pass 后收尾命令。已取窗口帧时必须提交，否则可以取消。"
+        }
+      ],
+      "threading": "在取得命令的线程录制并提交或取消。同一命令不可并发操作。",
+      "lifetime": "Pass 由命令持有，EndRenderPass 后失效。绑定的资源由调用方保留至命令提交或成功取消。",
+      "usage": "按 VertexStorageBufferCount 从槽 0 逐个绑定。此入口绑定整块缓冲，程序自行计算访问位置，应用需保证读取不超过容量。",
+      "example": "// pipeline 只需一块顶点存储缓冲，从其读取三个顶点的位置。\npass->SetPipeline(pipeline);\npass->SetVertexStorageBuffer(0, buffer);\npass->Draw(3);"
+    }
+  }
+}

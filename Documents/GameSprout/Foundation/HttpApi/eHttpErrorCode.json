@@ -1,0 +1,72 @@
+{
+  "id": "fd-f1c2737fd5261d3e5696",
+  "name": "eHttpErrorCode",
+  "description": "描述 HTTP 传输层错误。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "Foundation::eHttpErrorCode",
+      "header": "IHttpApi.h",
+      "source": "FoundationApi/IHttpApi.h",
+      "signatures": [
+        {
+          "line": 23,
+          "condition": "",
+          "declaration": "enum class eHttpErrorCode : int {\n    None,\n    InvalidRequest,\n    SystemUnavailable,\n    Cancelled,\n    Timeout,\n    TransportFailure,\n    ResponseTooLarge\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "None",
+          "type": "Foundation::eHttpErrorCode",
+          "value": "0",
+          "description": "未报告传输错误，HTTP 状态码仍可能是 4xx 或 5xx。"
+        },
+        {
+          "name": "InvalidRequest",
+          "type": "Foundation::eHttpErrorCode",
+          "value": "1",
+          "description": "地址、请求头、超时或请求体等未通过参数校验。"
+        },
+        {
+          "name": "SystemUnavailable",
+          "type": "Foundation::eHttpErrorCode",
+          "value": "2",
+          "description": "HTTP 组件不可用，无法处理请求。"
+        },
+        {
+          "name": "Cancelled",
+          "type": "Foundation::eHttpErrorCode",
+          "value": "3",
+          "description": "请求在完成前被取消，可能已收到部分响应。"
+        },
+        {
+          "name": "Timeout",
+          "type": "Foundation::eHttpErrorCode",
+          "value": "4",
+          "description": "连接、请求总时长或低速传输达到设定时限。"
+        },
+        {
+          "name": "TransportFailure",
+          "type": "Foundation::eHttpErrorCode",
+          "value": "5",
+          "description": "网络、协议或底层传输库报告失败，可查看平台错误码。"
+        },
+        {
+          "name": "ResponseTooLarge",
+          "type": "Foundation::eHttpErrorCode",
+          "value": "6",
+          "description": "响应体超出配置上限或无法继续缓冲，已有数据可能不完整。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "可区分取消、超时、响应过大等原因。即使值为 None，仍须检查 HTTP 状态码。",
+      "example": "constexpr auto cancelled = Foundation::eHttpErrorCode::Cancelled;"
+    }
+  }
+}

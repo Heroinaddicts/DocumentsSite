@@ -1,0 +1,29 @@
+{
+  "id": "fd-9829e7dc3338baf45bd8",
+  "name": "XBuffer",
+  "description": "支持紧凑搬移和按步长增长的字节缓冲区。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "FoundationUtils::XBuffer",
+      "header": "XBuffer.hpp",
+      "source": "Utils/XBuffer.hpp",
+      "signatures": [
+        {
+          "line": 29,
+          "condition": "",
+          "declaration": "class XBuffer : public IBuffer {\npublic:\n    virtual ~XBuffer();\n    XBuffer(const int size, const int capacity);\n    XBuffer(const XBuffer&) = delete;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "构造参数依次为初始字节数与增长步长，步长最小为 1。固定单个消费者，直接取址和推进读位置须独占。销毁前结束所有读写与异步借用。",
+      "example": "FoundationUtils::XBuffer buffer(1024, 512);\nconst int initial = buffer.GetDataSize(); // 0"
+    }
+  }
+}

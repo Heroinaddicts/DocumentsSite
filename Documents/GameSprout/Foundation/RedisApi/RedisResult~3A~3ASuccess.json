@@ -1,0 +1,35 @@
+{
+  "id": "fd-141a8244c145b144862c",
+  "name": "RedisResult::Success",
+  "description": "判断操作是否返回成功码。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::RedisResult::Success",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 63,
+          "condition": "",
+          "declaration": "__forceinline bool Success() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "操作状态码表示成功时返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "仅检查 _Code 是否为 eRedisCode::Success。键不存在也可能请求成功，请另查回复类型和值。",
+      "example": "if (reply.Success()) { const auto type = reply._Value._Type; }"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "fd-014e7b94980a1462fb66",
+  "name": "RedisValue::Size",
+  "description": "获得回复值字符串字段的字节长度。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::RedisValue::Size",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 53,
+          "condition": "",
+          "declaration": "__forceinline size_t Size() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "size_t",
+              "description": "当前载荷的字节数，可包含嵌入的零字节。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "返回 _String 的长度。读取集合元素数量应使用 _Children.size()。",
+      "example": "const auto bytes = reply._Value.Size();"
+    }
+  }
+}

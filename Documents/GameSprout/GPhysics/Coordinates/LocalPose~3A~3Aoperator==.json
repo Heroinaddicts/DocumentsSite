@@ -1,0 +1,47 @@
+{
+  "id": "gphysics-localpose-equal",
+  "name": "LocalPose::operator==",
+  "description": "逐项比较两个 LocalPose 的局部偏移与旋转。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GPhysics::LocalPose::operator==",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 32,
+          "condition": "",
+          "declaration": "bool operator==(const LocalPose &) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const LocalPose&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "右侧的 LocalPose 值。只读取其字段，不修改任一操作数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "全部字段按 C++ 相等运算比较均相等才返回 true。浮点比较不使用容差，含 NaN 的对应分量不相等。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可并行只读比较。比较期间不得并发改写任一操作数。",
+      "lifetime": "仅在表达式求值期间借用两侧对象，返回独立的布尔值。",
+      "usage": "只比较形状相对刚体的设置。两个相同的局部位姿可以随所属刚体处于不同世界位置。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleLocalPoseEqual() {\n    using namespace GPhysics;\n    LocalPose child{{0, 1, 0}, {}};\n    Shape box;\n    box.LocalPose = child;\n    return box.LocalPose == child;\n}"
+    }
+  }
+}

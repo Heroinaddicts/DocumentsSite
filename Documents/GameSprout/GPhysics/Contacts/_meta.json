@@ -1,0 +1,6 @@
+{
+  "id": "gphysics-group-contacts",
+  "name": "Contacts",
+  "description": "按碰撞体编号归并的接触与触发事件。",
+  "order": 6
+}

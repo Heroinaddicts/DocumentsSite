@@ -1,0 +1,29 @@
+{
+  "id": "fd-ed0ccf002107d3bb4118",
+  "name": "s_Seed",
+  "description": "保存 SafeTools 生成伪随机数时的可变状态。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "FoundationUtils::SafeTools::s_Seed",
+      "header": "SafeTools.hpp",
+      "source": "Utils/SafeTools.hpp",
+      "signatures": [
+        {
+          "line": 23,
+          "condition": "",
+          "declaration": "static UInt64 s_Seed = 0;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "头文件中的静态变量，初值为 0。建议通过 SetSeed 和 Rand 操作。每个翻译单元都有自己的静态变量，不能依赖它作为跨文件的全局状态，并发访问需要外部同步。",
+      "example": "auto state = FoundationUtils::SafeTools::s_Seed;"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "fd-30e2695c48b26d67b0a6",
+  "name": "Quaternion::EulerAngles",
+  "description": "将旋转转换为欧拉角向量。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::Quaternion::EulerAngles",
+      "header": "Geometry/Quaternion.h",
+      "source": "FoundationApi/Geometry/Quaternion.h",
+      "signatures": [
+        {
+          "line": 16,
+          "condition": "",
+          "declaration": "Vector3 EulerAngles() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector3",
+              "description": "绕三个轴的欧拉角向量，单位为弧度。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "对单位四元数调用，返回各轴的弧度值。同一旋转可以对应多组欧拉角。",
+      "example": "using namespace Foundation;\nQuaternion q;\nVector3 radians = q.EulerAngles();"
+    }
+  }
+}

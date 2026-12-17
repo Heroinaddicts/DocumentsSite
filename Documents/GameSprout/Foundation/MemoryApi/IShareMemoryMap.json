@@ -1,0 +1,29 @@
+{
+  "id": "fd-519d4aaecb0dee736955",
+  "name": "IShareMemoryMap",
+  "description": "提供以字节处理键值、以节点句柄遍历的共享表接口。",
+  "order": 68,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::IShareMemoryMap",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 29,
+          "condition": "",
+          "declaration": "class IShareMemoryMap {\npublic:\n    virtual ~IShareMemoryMap();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "用于内存服务和模板封装之间的操作。键以字节字典序比较。请传递与建表约定一致的字节数，调用方负责并发协调。一般业务使用 TShareMemoryMap。",
+      "example": "// raw 为内存服务提供的有效 IShareMemoryMap*。\nconst auto count = raw->Size();"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "fd-496cf5bdac88d889f4de",
+  "name": "FileSystemWatcherEvent",
+  "description": "描述发生变更的对象、动作和 UTF-8 绝对路径。",
+  "order": 34,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::FileSystemWatcherEvent",
+      "header": "ISystemApi.h",
+      "source": "FoundationApi/ISystemApi.h",
+      "signatures": [
+        {
+          "line": 149,
+          "condition": "",
+          "declaration": "struct FileSystemWatcherEvent {\n    eWatcherType Type = eWatcherType::File;\n    eFileSystemAction Action = eFileSystemAction::Modify;\n    std::string Path;\n    std::string OldPath;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Type",
+          "type": "eWatcherType",
+          "value": "eWatcherType::File",
+          "description": "发生变化的条目类别，可区分目录与普通文件。"
+        },
+        {
+          "name": "Action",
+          "type": "eFileSystemAction",
+          "value": "eFileSystemAction::Modify",
+          "description": "本次变化的种类，决定如何解释路径以及订阅是否继续。"
+        },
+        {
+          "name": "Path",
+          "type": "std::string",
+          "value": "",
+          "description": "条目的 UTF-8 绝对路径，改名时为新路径，删除时保留删除前的路径。"
+        },
+        {
+          "name": "OldPath",
+          "type": "std::string",
+          "value": "",
+          "description": "改名前的绝对路径。文件仅扩展名大小写改变时，Modify 通知也会填入此字段。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "Path 是当前路径，删除时保留被删路径。OldPath 用于重命名和仅扩展名大小写变化的修改。回调参数为借用引用，需要延后处理时复制事件。",
+      "example": "const Foundation::FileSystemWatcherEvent snapshot = event;"
+    }
+  }
+}

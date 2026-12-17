@@ -1,0 +1,63 @@
+{
+  "id": "grhi-dca778627df88f1bf206",
+  "name": "Draw",
+  "description": "将一张纹理等比例居中绘到窗口，清除留白并提交呈现。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::ISurface::Draw",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 528,
+          "condition": "",
+          "declaration": "virtual bool Draw(ITexture* texture, const Color& clearColor = Color{}) = 0;",
+          "parameters": [
+            {
+              "name": "texture",
+              "type": "ITexture*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "有效的同设备纹理，用途必须包括 Sampled。",
+              "constraints": []
+            },
+            {
+              "name": "clearColor",
+              "type": "const Color&",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "Color{}",
+              "nullable": null,
+              "unit": "",
+              "description": "窗口留白区域使用的线性清屏色，分量须为有限值，默认不透明黑色。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "提交成功或窗口暂时不可绘制且正常跳过时返回 true。失败时返回 false，并在所属设备记录错误。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "输入非法、内置程序或管线无法创建、取帧或提交失败",
+          "effect": "返回 false。检查设备错误与程序格式支持，必要时改用明确的窗口帧录制。"
+        }
+      ],
+      "threading": "在宿主窗口的创建线程调用。涉及命令时还须是取得该命令的线程。",
+      "lifetime": "调用期间借用纹理。内部复用的绘制对象随 Surface 释放，调用者无需处理内部命令。",
+      "usage": "由宿主安排调用频率，内部处理取帧、管线、绘制和提交。使用已初始化的二维可采样颜色纹理。当前内置程序在 Windows 使用 DXIL，其他平台使用 MSL，若设备只接受 SPIR-V，需自行用兼容程序录制窗口 Pass。",
+      "example": "// texture 为与 surface 同设备的二维颜色纹理，已填入像素并允许采样。\nif (!surface->Draw(texture, Color{0, 0, 0, 1})) {\n    std::string reason = device->GetLastError();\n    return;\n}"
+    }
+  }
+}

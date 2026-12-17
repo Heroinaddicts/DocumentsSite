@@ -1,0 +1,80 @@
+{
+  "id": "fd-88490a15765a14bebf7b",
+  "name": "IRedisSession::AsyncCAS",
+  "description": "比较当前值，匹配后原子替换。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IRedisSession::AsyncCAS",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 101,
+          "condition": "",
+          "declaration": "virtual void AsyncCAS(const std::string& key, const std::string& compare, const std::string& value, const fBoolResult& callback) = 0;",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要读取或修改的 Redis 键。",
+              "constraints": []
+            },
+            {
+              "name": "compare",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "执行条件替换前，要求当前值与此值一致。",
+              "constraints": []
+            },
+            {
+              "name": "value",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要写入的新值。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "const fBoolResult&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收本次 Redis 操作状态或命令回复的回调。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "把 key、预期字节串 compare 与新值 value 交给同一段脚本。仅比较匹配并写入才回调 true。键不存在、值不相等或命令失败都为 false。",
+      "example": "cache->AsyncCAS(key, previous, value, onWritten);"
+    }
+  }
+}

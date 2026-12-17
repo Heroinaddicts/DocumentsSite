@@ -1,0 +1,71 @@
+{
+  "id": "grhi-0c640608aaa261f9aadd",
+  "name": "Viewport",
+  "description": "把裁剪后的标准化位置映射到目标的像素矩形及深度区间。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GRHI::Viewport",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 259,
+          "condition": "",
+          "declaration": "struct Viewport {\n    float X = 0.0f;\n    float Y = 0.0f;\n    float Width = 0.0f;\n    float Height = 0.0f;\n    float MinDepth = 0.0f;\n    float MaxDepth = 1.0f;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "X",
+          "type": "float",
+          "value": "0.0f",
+          "description": "矩形左边沿的像素位置。"
+        },
+        {
+          "name": "Y",
+          "type": "float",
+          "value": "0.0f",
+          "description": "矩形上边沿的像素位置。"
+        },
+        {
+          "name": "Width",
+          "type": "float",
+          "value": "0.0f",
+          "description": "像素宽度，必须大于 0。"
+        },
+        {
+          "name": "Height",
+          "type": "float",
+          "value": "0.0f",
+          "description": "像素高度，必须大于 0。"
+        },
+        {
+          "name": "MinDepth",
+          "type": "float",
+          "value": "0.0f",
+          "description": "深度下限，默认 0，不能低于 0 或大于上限。"
+        },
+        {
+          "name": "MaxDepth",
+          "type": "float",
+          "value": "1.0f",
+          "description": "深度上限，默认 1，不能超过 1。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "使用零尺寸默认值、非有限数或颠倒深度区间",
+          "effect": "SetViewport 将命令标记为失败。反向深度也应保持 MinDepth ≤ MaxDepth。"
+        }
+      ],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "记录时复制，设置后影响该 Pass 后续的绘制。",
+      "usage": "Pass 开始默认覆盖整个目标。要缩小绘制区域，在 Draw 前设置相对目标左上角的像素坐标，窗口应使用 SurfaceFrame 的实际尺寸。",
+      "example": "// pass 正在写入 target。按像素尺寸建立覆盖目标上半部分的视口。\nViewport top{};\ntop.Width = static_cast<float>(target->GetWidth());\ntop.Height = static_cast<float>(target->GetHeight()) * 0.5f;\npass->SetViewport(top);"
+    }
+  }
+}

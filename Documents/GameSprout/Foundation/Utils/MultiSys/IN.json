@@ -1,0 +1,29 @@
+{
+  "id": "fd-f49cf2a24b3aaad6d903",
+  "name": "IN",
+  "description": "标记函数接收的输入参数。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "IN",
+      "header": "MultiSys.hpp",
+      "source": "Utils/MultiSys.hpp",
+      "signatures": [
+        {
+          "line": 40,
+          "condition": "",
+          "declaration": "#define IN",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "该宏展开为空，参数是否允许修改仍取决于参数类型。",
+      "example": "void inspect(IN const Int32& value);"
+    }
+  }
+}

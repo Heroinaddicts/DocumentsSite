@@ -1,0 +1,123 @@
+{
+  "id": "gphysics-world-raycast",
+  "name": "World::Raycast",
+  "description": "沿有限世界空间线段查找满足层、触发和排除条件的最近碰撞子形状。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GPhysics::World::Raycast",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 178,
+          "condition": "",
+          "declaration": "bool Raycast(WorldPoint origin, Vector3d displacement, uint32_t mask, bool triggers, RayHit &, const std::vector<uint64_t>& ignoredColliders = {}) const;",
+          "parameters": [
+            {
+              "name": "origin",
+              "type": "WorldPoint",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "m",
+              "description": "世界空间起点，双精度且所有坐标有限。",
+              "constraints": []
+            },
+            {
+              "name": "displacement",
+              "type": "Vector3d",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "m",
+              "description": "从起点到终点的完整双精度位移，方向和长度共同决定查询范围。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "起点加位移必须有限，位移长度必须有限且大于零。"
+                }
+              ]
+            },
+            {
+              "name": "mask",
+              "type": "uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "允许命中的目标层位集。层号 n 对应 1u << n。",
+              "constraints": [
+                {
+                  "operator": "ne",
+                  "value": "0",
+                  "description": "零掩码无法命中任何形状。"
+                }
+              ]
+            },
+            {
+              "name": "triggers",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "true 允许触发形状和实体形状，false 排除触发形状。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "RayHit&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收最近有效命中，失败或未命中时整体重置。",
+              "constraints": []
+            },
+            {
+              "name": "ignoredColliders",
+              "type": "const std::vector<uint64_t>&",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "{}",
+              "nullable": null,
+              "unit": "",
+              "description": "本次需要跳过的 Collider 列表。省略或传空列表表示不排除任何编号。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "找到有效命中返回 true。无命中、输入无效或世界未初始化均返回 false，hit 复位，接口不另行返回错误字符串。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未初始化、掩码为零、起点或终点非有限，或位移长度非有限或为零。",
+          "effect": "返回 false，清空 hit。先检查输入和初始化状态。"
+        },
+        {
+          "when": "整条线段未命中，或所有候选均被排除。",
+          "effect": "返回 false，清空 hit。检查层号对应的位、触发开关和具体 Collider 列表。"
+        }
+      ],
+      "threading": "由 World 所属线程串行调用。查询也要与 Step、刚体增删和世界销毁错开。",
+      "lifetime": "只在本次调用中读取排除列表。hit 为调用方拥有的值快照，查询不改变世界。",
+      "usage": "传入起点和终点减起点的完整位移。mask 的第 n 位允许命中 Layer 为 n 的形状，目标自身的 Mask 不参与射线筛选。ignoredColliders 使用具体碰撞体编号，同一刚体的其他形状仍可命中。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleWorldRaycast() {\n    using namespace GPhysics;\n    World world;\n    std::string error;\n    if (!world.Initialize(error)) return false;\n    Shape nearBox, farBox;\n    nearBox.Collider = 10;\n    farBox.Collider = 11;\n    farBox.LocalPose.Position.X = 2;\n    BodySettings body;\n    body.Key = 1;\n    body.Shapes = {nearBox, farBox};\n    if (!world.PutBody(body, error)) return false;\n    RayHit hit;\n    if (!world.Raycast({-2, 0, 0}, {6, 0, 0}, 1u, false, hit, {10}))\n        return false;\n    if (hit.Collider != 11) return false;\n    return !world.Raycast({-2, 0, 0}, {6, 0, 0}, 1u, false, hit, {10, 11})\n        && hit.Collider == 0 && hit.Distance == 0;\n}"
+    }
+  }
+}

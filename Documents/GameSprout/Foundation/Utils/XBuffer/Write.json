@@ -1,0 +1,86 @@
+{
+  "id": "fd-e31ddce3f004f4e0a5f9",
+  "name": "Write",
+  "description": "追加字节并用断言检查写入结果。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::XBuffer::Write",
+      "header": "XBuffer.hpp",
+      "source": "Utils/XBuffer.hpp",
+      "signatures": [
+        {
+          "line": 67,
+          "condition": "",
+          "declaration": "void Write(const void* data, int len, const char* file, int line) override;",
+          "parameters": [
+            {
+              "name": "data",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待追加的数据首地址。",
+              "constraints": [
+                {
+                  "operator": "lengthFrom",
+                  "value": "len",
+                  "description": "缓冲区有效长度由 len 指定。"
+                }
+              ]
+            },
+            {
+              "name": "len",
+              "type": "int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "本次要处理的字节数。",
+              "constraints": []
+            },
+            {
+              "name": "file",
+              "type": "const char*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "调用处的源文件路径，通常传 __FILE__。",
+              "constraints": []
+            },
+            {
+              "name": "line",
+              "type": "int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "调用处的源文件行号，通常传 __LINE__。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "按 len 复制数据，传入调用文件与行号。空间不足会先尝试整理或增长。写入失败会触发断言，需要处理失败时使用 TryWrite。",
+      "example": "FoundationUtils::XBuffer buffer(16, 16);\nbuffer.Write(\"abc\", 3, __FILE__, __LINE__);"
+    }
+  }
+}

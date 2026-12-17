@@ -1,0 +1,6 @@
+{
+  "id": "fd-12977ffe49977e744c19",
+  "name": "LocalTcp",
+  "description": "独立的非阻塞 IPv4 整帧通道。链接 Foundation::LocalTcp，由调用线程主动推进和取出事件。",
+  "order": 16
+}

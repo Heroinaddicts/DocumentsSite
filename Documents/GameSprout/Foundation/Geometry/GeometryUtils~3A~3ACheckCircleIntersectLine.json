@@ -1,0 +1,86 @@
+{
+  "id": "fd-549f6b7693a72f50499b",
+  "name": "GeometryUtils::CheckCircleIntersectLine",
+  "description": "判断圆与有限线段是否相交。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::GeometryUtils::CheckCircleIntersectLine",
+      "header": "Geometry/GeometryUtils.h",
+      "source": "FoundationApi/Geometry/GeometryUtils.h",
+      "signatures": [
+        {
+          "line": 28,
+          "condition": "",
+          "declaration": "__forceinline static bool CheckCircleIntersectLine(const Vector2& circleCenter, float radius, const Vector2& lineStart, const Vector2& lineEnd);",
+          "parameters": [
+            {
+              "name": "circleCenter",
+              "type": "const Vector2&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "被检测圆的圆心位置。",
+              "constraints": []
+            },
+            {
+              "name": "radius",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "参与几何计算的半径。",
+              "constraints": [
+                {
+                  "operator": "gte",
+                  "value": "0",
+                  "description": "半径应为非负数。"
+                }
+              ]
+            },
+            {
+              "name": "lineStart",
+              "type": "const Vector2&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "有限线段的起点。",
+              "constraints": []
+            },
+            {
+              "name": "lineEnd",
+              "type": "const Vector2&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "有限线段的终点。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "线段与圆盘相交或相切时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入圆心、半径和两个端点。比较圆心到线段最近点的距离，极短线段按起点判定。",
+      "example": "using namespace Foundation;\nauto result = GeometryUtils::CheckCircleIntersectLine({0,0}, 1, {-2,0}, {2,0});"
+    }
+  }
+}

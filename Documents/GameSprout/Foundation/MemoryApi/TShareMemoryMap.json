@@ -1,0 +1,29 @@
+{
+  "id": "fd-125cc87b4a6a167facf0",
+  "name": "TShareMemoryMap",
+  "description": "为共享内存表提供强类型的键值访问与迭代。",
+  "order": 69,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::TShareMemoryMap",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 56,
+          "condition": "",
+          "declaration": "template<typename K, typename V>\nclass TShareMemoryMap {\npublic:\n    TShareMemoryMap();\n    ~TShareMemoryMap();\n    TShareMemoryMap(const TShareMemoryMap& other) = delete;\n    TShareMemoryMap(TShareMemoryMap&& other) noexcept;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "K 和 V 必须可平凡复制。建议使用布局明确且不含进程地址的类型。句柄只能移动，析构不会自动释放映射，使用完毕应显式调用 ReleaseShareMemoryMap。并发读写由调用方协调。",
+      "example": "auto table = memory->LoadShareMemoryMap<UInt32, UInt64>(segment, name);\nif (table) {\n    UInt64 copy = 0;\n    const bool found = table.TryGetValue(id, copy);\n    memory->ReleaseShareMemoryMap(table);\n}"
+    }
+  }
+}

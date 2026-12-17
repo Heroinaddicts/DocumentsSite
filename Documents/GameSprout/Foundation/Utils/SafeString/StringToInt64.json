@@ -1,0 +1,47 @@
+{
+  "id": "fd-0beb05f9a767f570563b",
+  "name": "StringToInt64",
+  "description": "把十进制文本解析为 64 位有符号整数。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeString::StringToInt64",
+      "header": "SafeString.hpp",
+      "source": "Utils/SafeString.hpp",
+      "signatures": [
+        {
+          "line": 150,
+          "condition": "",
+          "declaration": "__forceinline Int64 StringToInt64(const std::string& str);",
+          "parameters": [
+            {
+              "name": "str",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要解析的文本。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Int64",
+              "description": "转换后的 Int64 数值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "未解析出数字或遇到多余尾字符时触发断言，继续执行时返回 0。实现未检查 errno，极大数值需另行校验。",
+      "example": "auto number = FoundationUtils::SafeString::StringToInt64(\"-5000000000\");"
+    }
+  }
+}

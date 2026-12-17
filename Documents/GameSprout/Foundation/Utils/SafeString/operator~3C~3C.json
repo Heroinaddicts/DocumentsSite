@@ -1,0 +1,238 @@
+{
+  "id": "fd-9514dd502e31316bed4a",
+  "name": "operator<<",
+  "description": "把文本或数字追加到 std::string。",
+  "order": 29,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "operator<<",
+      "header": "SafeString.hpp",
+      "source": "Utils/SafeString.hpp",
+      "signatures": [
+        {
+          "line": 236,
+          "condition": "",
+          "declaration": "static std::string& operator<<(std::string& src, const std::string& append);",
+          "parameters": [
+            {
+              "name": "src",
+              "type": "std::string&",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收追加内容的左侧字符串。",
+              "constraints": []
+            },
+            {
+              "name": "append",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要追加到字符串末尾的文本或数值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::string&",
+              "description": "完成追加后的原字符串引用，可继续追加。"
+            }
+          ]
+        },
+        {
+          "line": 241,
+          "condition": "",
+          "declaration": "static std::string& operator<<(std::string& src, const UInt32 append);",
+          "parameters": [
+            {
+              "name": "src",
+              "type": "std::string&",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收追加内容的左侧字符串。",
+              "constraints": []
+            },
+            {
+              "name": "append",
+              "type": "const UInt32",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要追加到字符串末尾的文本或数值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::string&",
+              "description": "完成追加后的原字符串引用，可继续追加。"
+            }
+          ]
+        },
+        {
+          "line": 246,
+          "condition": "",
+          "declaration": "static std::string& operator<<(std::string& src, const Int32 append);",
+          "parameters": [
+            {
+              "name": "src",
+              "type": "std::string&",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收追加内容的左侧字符串。",
+              "constraints": []
+            },
+            {
+              "name": "append",
+              "type": "const Int32",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要追加到字符串末尾的文本或数值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::string&",
+              "description": "完成追加后的原字符串引用，可继续追加。"
+            }
+          ]
+        },
+        {
+          "line": 251,
+          "condition": "",
+          "declaration": "static std::string& operator<<(std::string& src, const Int64 append);",
+          "parameters": [
+            {
+              "name": "src",
+              "type": "std::string&",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收追加内容的左侧字符串。",
+              "constraints": []
+            },
+            {
+              "name": "append",
+              "type": "const Int64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要追加到字符串末尾的文本或数值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::string&",
+              "description": "完成追加后的原字符串引用，可继续追加。"
+            }
+          ]
+        },
+        {
+          "line": 256,
+          "condition": "",
+          "declaration": "static std::string& operator<<(std::string& src, const UInt64 append);",
+          "parameters": [
+            {
+              "name": "src",
+              "type": "std::string&",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收追加内容的左侧字符串。",
+              "constraints": []
+            },
+            {
+              "name": "append",
+              "type": "const UInt64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要追加到字符串末尾的文本或数值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::string&",
+              "description": "完成追加后的原字符串引用，可继续追加。"
+            }
+          ]
+        },
+        {
+          "line": 261,
+          "condition": "",
+          "declaration": "static std::string& operator<<(std::string& src, const float append);",
+          "parameters": [
+            {
+              "name": "src",
+              "type": "std::string&",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收追加内容的左侧字符串。",
+              "constraints": []
+            },
+            {
+              "name": "append",
+              "type": "const float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要追加到字符串末尾的文本或数值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::string&",
+              "description": "完成追加后的原字符串引用，可继续追加。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "这组全局重载会修改左侧字符串并返回其引用，支持连续追加。整数和 float 先用 SafeString 转换为文本。",
+      "example": "std::string line;\nline << std::string(\"count=\") << UInt32{42};"
+    }
+  }
+}

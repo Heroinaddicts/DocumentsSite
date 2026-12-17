@@ -1,0 +1,118 @@
+{
+  "id": "fd-07bcd8d7e9469bb381fe",
+  "name": "ListenDirect",
+  "description": "绑定给定的本机 IPv4 地址。仅显式传入 \"0.0.0.0\" 时监听所有本地 IPv4 接口。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::LocalTcp::ListenDirect",
+      "header": "Foundation/LocalTcp.h",
+      "source": "LocalTcp/include/Foundation/LocalTcp.h",
+      "signatures": [
+        {
+          "line": 48,
+          "condition": "",
+          "declaration": "bool ListenDirect(std::string_view numericIpv4, std::uint16_t port, std::uint32_t maxPeers);",
+          "parameters": [
+            {
+              "name": "numericIpv4",
+              "type": "std::string_view",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本机数值 IPv4 地址，仅在调用中读取。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "0.0.0.0",
+                  "description": "绑定 INADDR_ANY，可能接受来自其他主机的连接。"
+                },
+                {
+                  "operator": "note",
+                  "value": "127.0.0.1",
+                  "description": "只绑定该地址。需要同时限制来源为 127.0.0.1 时使用 Listen。"
+                }
+              ]
+            },
+            {
+              "name": "port",
+              "type": "std::uint16_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本地监听端口，使用主机字节序。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "0",
+                  "description": "交给操作系统分配，成功后通过 Port() 读取实际值。"
+                }
+              ]
+            },
+            {
+              "name": "maxPeers",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "个连接",
+              "description": "允许同时接入的连接数。超过上限的新连接会被关闭。",
+              "constraints": [
+                {
+                  "operator": "gte",
+                  "value": "1",
+                  "description": "至少允许一个连接。"
+                },
+                {
+                  "operator": "lte",
+                  "value": "32",
+                  "description": "最大值为 LocalTcp::MaxPeers。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示监听已建立，false 表示启动失败。失败时检查 LastError()。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "地址格式错误或首段为 0 且并非 0.0.0.0",
+          "effect": "返回 false，未创建监听。"
+        },
+        {
+          "when": "maxPeers 为 0 或大于 32",
+          "effect": "返回 false，拒绝启动监听。"
+        },
+        {
+          "when": "实例已在监听、连接中或已连接",
+          "effect": "返回 false，LastError() 报告 endpoint already active，原端点保持不变。"
+        },
+        {
+          "when": "指定地址未配置在本机或端口已被占用",
+          "effect": "绑定失败时返回 false 并关闭本次新建的套接字。读取 LastError() 获取操作名和系统错误码。"
+        },
+        {
+          "when": "Linux 设置 SO_REUSEADDR 失败，或原端口仍受旧连接限制",
+          "effect": "返回 false。旧监听没有设置复用选项时，可能需要等待 TIME_WAIT 结束。检查 LastError()，不会自动换地址或端口。"
+        }
+      ],
+      "threading": "与此 LocalTcp 实例的构造、Pump、Poll 和析构在同一线程执行。",
+      "lifetime": "实例持有监听套接字，直至 Close 或析构。地址仅在调用期间读取。监听期间持续调用 Pump 和 Poll。",
+      "usage": "只接受四段点分十进制 IPv4 字面量。拒绝域名、IPv6、空白、前导零、内嵌空字符、首段大于等于 224 和末段为 255 的地址。首段为 0 的地址只允许完整字面量 0.0.0.0。指定地址绑定失败不会切换到通配地址。Linux 在 bind 前为每次 ListenDirect 设置 SO_REUSEADDR，包括显式的 127.0.0.1 和 0.0.0.0。前后两次均启用时，服务端主动关闭后可在旧连接处于 TIME_WAIT 期间用同一地址或另一种直连地址重绑原端口。未启用 SO_REUSEPORT，不能共享仍在监听的相同端点。只需本机通信时用 Listen，直连为明文，通道不提供认证。",
+      "example": "#include <Foundation/LocalTcp.h>\nbool StartWildcard(Foundation::LocalTcp& server, Foundation::LocalTcp& localClient) {\n    if (!server.ListenDirect(\"0.0.0.0\", 0, 2)) return false;\n    if (localClient.ConnectDirect(\"127.0.0.1\", server.Port())) return true;\n    server.Close();\n    return false;\n}"
+    }
+  }
+}

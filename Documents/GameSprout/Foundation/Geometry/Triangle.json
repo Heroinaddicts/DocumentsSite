@@ -1,0 +1,48 @@
+{
+  "id": "fd-6fbd3dfc985e298c95b6",
+  "name": "Triangle",
+  "description": "用三个三维顶点描述三角形。",
+  "order": 64,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::Triangle",
+      "header": "Geometry/Triangle.h",
+      "source": "FoundationApi/Geometry/Triangle.h",
+      "signatures": [
+        {
+          "line": 7,
+          "condition": "",
+          "declaration": "struct Triangle {\n    Vector3 v1;\n    Vector3 v2;\n    Vector3 v3;\n    Triangle();\n    Triangle(const Vector3& v1_, const Vector3& v2_, const Vector3& v3_);\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "v1",
+          "type": "Vector3",
+          "value": "",
+          "description": "三角形第一个顶点的三维位置，可作为构造两条边向量的起点。"
+        },
+        {
+          "name": "v2",
+          "type": "Vector3",
+          "value": "",
+          "description": "第二个顶点的三维位置，与 v1 的差给出从 v1 指向 v2 的边向量。"
+        },
+        {
+          "name": "v3",
+          "type": "Vector3",
+          "value": "",
+          "description": "第三个顶点的三维位置，三个顶点的排列决定三角形绕序。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "构造时依次传入 v1、v2、v3，各顶点按值保存。",
+      "example": "using namespace Foundation;\nTriangle tri{{0,0,0}, {1,0,0}, {0,1,0}};"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "fd-899e1bf82c803aa8a8b4",
+  "name": "SystemIpcEndpoint::IsValid",
+  "description": "检查端点是否同时包含地址和访问令牌。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::SystemIpcEndpoint::IsValid",
+      "header": "ISystemApi.h",
+      "source": "FoundationApi/ISystemApi.h",
+      "signatures": [
+        {
+          "line": 93,
+          "condition": "",
+          "declaration": "bool IsValid() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示端点信息满足有效性检查。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "只判断两项非空，不验证地址格式、监听状态或连接是否成功。真正的连接结果由 ConnectLocalIpc 返回。",
+      "example": "if (!endpoint.IsValid()) return;"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "id": "grhi-e9e5f764fd23137343ee",
+  "name": "IPresentationControl",
+  "description": "查询呈现能力并在窗口空闲时切换模式。",
+  "order": 12
+}

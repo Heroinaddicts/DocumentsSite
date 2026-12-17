@@ -1,0 +1,48 @@
+{
+  "id": "fd-9f2a8c124abf0c2119fd",
+  "name": "HttpError",
+  "description": "记录传输结果及底层错误信息。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::HttpError",
+      "header": "IHttpApi.h",
+      "source": "FoundationApi/IHttpApi.h",
+      "signatures": [
+        {
+          "line": 33,
+          "condition": "",
+          "declaration": "struct HttpError final {\n    eHttpErrorCode _Code = eHttpErrorCode::None;\n    Int64 _PlatformCode = 0;\n    std::string _Message;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Code",
+          "type": "eHttpErrorCode",
+          "value": "eHttpErrorCode::None",
+          "description": "请求处理或传输的错误类别，None 表示这一层未报错。"
+        },
+        {
+          "name": "_PlatformCode",
+          "type": "Int64",
+          "value": "0",
+          "description": "底层传输库返回的错误编号，默认 0，与 HTTP 状态码分开记录。"
+        },
+        {
+          "name": "_Message",
+          "type": "std::string",
+          "value": "",
+          "description": "补充网络或请求处理失败原因的诊断文本。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "用 _Code 判断错误类别，_PlatformCode 和 _Message 可辅助定位。缺省值表示未记录传输错误。",
+      "example": "Foundation::HttpError error{};\nconst auto code = error._Code;"
+    }
+  }
+}

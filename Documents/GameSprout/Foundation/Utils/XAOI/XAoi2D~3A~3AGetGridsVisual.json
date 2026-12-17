@@ -1,0 +1,69 @@
+{
+  "id": "fd-95655649d18b3e0e1df6",
+  "name": "XAoi2D::GetGridsVisual",
+  "description": "按位置与半径收集一片方形网格中的实体。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::XAoi2D::GetGridsVisual",
+      "header": "XAOI.hpp",
+      "source": "Utils/XAOI.hpp",
+      "signatures": [
+        {
+          "line": 305,
+          "condition": "",
+          "declaration": "template <typename Position>\nvoid GetGridsVisual(const Position& pos, const float radius, const fQueryGridVisualCallback& callback);",
+          "parameters": [
+            {
+              "name": "pos",
+              "type": "const Position&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "实体在二维空间中的位置。",
+              "constraints": []
+            },
+            {
+              "name": "radius",
+              "type": "const float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "查询区域半径。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "const fQueryGridVisualCallback&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收查询到的可见实体编号的函数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "当前沿每轴向两侧各扩展 2 × ceil(radius / 格子边长) 个格子。半径为零时仍检查中心格。结果未按圆形距离过滤，回调返回后临时列表可被复用。",
+      "example": "// area 为已有空间，Point 含 float x、y\nstd::vector<UInt64> candidates;\narea.GetGridsVisual(Point{8, 9}, 4.0f,\n    [&](const auto& ids) { candidates = ids; });"
+    }
+  }
+}

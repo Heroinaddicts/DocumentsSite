@@ -1,0 +1,47 @@
+{
+  "id": "fd-56aa79bbcb7487f24452",
+  "name": "Vector3::Normalized",
+  "description": "返回方向相同的单位向量。",
+  "order": 29,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::Vector3::Normalized",
+      "header": "Geometry/Vector3.h",
+      "source": "FoundationApi/Geometry/Vector3.h",
+      "signatures": [
+        {
+          "line": 49,
+          "condition": "",
+          "declaration": "__forceinline Vector3 Normalized(float epilon = Epsilon) const;",
+          "parameters": [
+            {
+              "name": "epilon",
+              "type": "float",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "Epsilon",
+              "nullable": null,
+              "unit": "",
+              "description": "长度判断的浮点容差，小于或等于此值时返回零向量。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector3",
+              "description": "单位方向向量，低于归一化阈值时返回零向量。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "当长度大于 epilon 时才执行归一化，否则返回 Vector3::zero。容差默认采用 Epsilon。",
+      "example": "using namespace Foundation;\nauto direction = Vector3{3,4,0}.Normalized();"
+    }
+  }
+}

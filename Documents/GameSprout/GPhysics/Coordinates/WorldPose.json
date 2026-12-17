@@ -1,0 +1,47 @@
+{
+  "id": "gphysics-worldpose",
+  "name": "WorldPose",
+  "description": "用双精度位置与单精度四元数描述刚体在世界中的位姿。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GPhysics::WorldPose",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 34,
+          "condition": "",
+          "declaration": "struct WorldPose {\n    WorldPoint Position;\n    Quaternion Rotation;\n    bool operator==(const WorldPose &) const = default;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Position",
+          "type": "WorldPoint",
+          "value": "",
+          "description": "刚体原点在世界中的位置，单位为米，保留双精度。"
+        },
+        {
+          "name": "Rotation",
+          "type": "Quaternion",
+          "value": "",
+          "description": "刚体相对世界坐标系的单位四元数。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "位置分量非有限，或旋转的模平方与 1 的差的绝对值达到 0.001。",
+          "effect": "提交位姿的操作返回 false。将坐标修正为有限值并归一化四元数后再提交。"
+        }
+      ],
+      "threading": "可在任意线程构造和复制独立值。共享同一对象时，调用方需同步写入。",
+      "lifetime": "按值保存，不借用物理世界或外部存储。",
+      "usage": "在 BodySettings::Transform 设置初始位姿，运行中用 World::SetPose 更新，再从 BodyState::Transform 读取刚体原点的实际位姿。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleWorldPose() {\n    using namespace GPhysics;\n    WorldPose pose{{100000.125, 2, 0}, {}};\n    BodySettings body;\n    body.Transform = pose;\n    return body.Transform.Position.X == 100000.125;\n}"
+    }
+  }
+}

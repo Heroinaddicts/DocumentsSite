@@ -1,0 +1,52 @@
+{
+  "id": "gphysics-meshcookcache-assign",
+  "name": "MeshCookCache::operator=",
+  "description": "禁止通过赋值覆盖缓存及其被世界借用的内部状态。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GPhysics::MeshCookCache::operator=",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 142,
+          "condition": "",
+          "declaration": "MeshCookCache &operator=(const MeshCookCache &) = delete;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const MeshCookCache&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "被禁止复制的缓存。复制重载声明为 delete，不能用它共享条目。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "MeshCookCache&",
+              "description": "声明中的引用返回类型只用于已删除的重载，没有可执行的赋值操作。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "对两个 MeshCookCache 对象执行赋值。",
+          "effect": "编译器拒绝调用已删除的赋值运算符。"
+        }
+      ],
+      "threading": "编译期限制，所有线程均不可调用。",
+      "lifetime": "调用方拥有缓存。先创建缓存再创建借用它的 World，最后一个借用世界销毁后才可销毁缓存。",
+      "usage": "以独立变量构造目标缓存，并在新世界首次 Initialize 时传入。准备共享时直接使用同一对象的地址。",
+      "example": "#include \"GPhysics.h\"\n#include <type_traits>\n\nbool ExampleMeshCookCacheAssign() {\n    using namespace GPhysics;\n    static_assert(!std::is_copy_assignable_v<MeshCookCache>);\n    static_assert(!std::is_move_assignable_v<MeshCookCache>);\n    MeshCookCache cache;\n    World world;\n    std::string error;\n    return world.Initialize(error, &cache);\n}"
+    }
+  }
+}

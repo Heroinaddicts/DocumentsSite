@@ -1,0 +1,90 @@
+{
+  "id": "fd-d47ce99edf80c75104f7",
+  "name": "SshEndpointOptions",
+  "description": "保存单个端点的连接配置。",
+  "order": 48,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::SshEndpointOptions",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 283,
+          "condition": "",
+          "declaration": "struct SshEndpointOptions {\n    std::string _Host;\n    std::uint16_t _Port = 22;\n    std::string _UserName;\n    eSshAuthType _AuthType = eSshAuthType::Password;\n    std::string _Password;\n    std::string _PublicKeyPath;\n    std::string _PrivateKeyPath;\n    std::string _PrivateKeyPassphrase;\n    eSshHostKeyPolicy _HostKeyPolicy = eSshHostKeyPolicy::Strict;\n    std::string _KnownHostsPath;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Host",
+          "type": "std::string",
+          "value": "",
+          "description": "当前 SSH 端点的主机名或地址，不能为空。"
+        },
+        {
+          "name": "_Port",
+          "type": "std::uint16_t",
+          "value": "22",
+          "description": "SSH 监听端口，范围 1 至 65535，默认 22。"
+        },
+        {
+          "name": "_UserName",
+          "type": "std::string",
+          "value": "",
+          "description": "该端点的登录用户名，不能为空。"
+        },
+        {
+          "name": "_AuthType",
+          "type": "eSshAuthType",
+          "value": "eSshAuthType::Password",
+          "description": "选择口令或公钥认证，默认使用口令。"
+        },
+        {
+          "name": "_Password",
+          "type": "std::string",
+          "value": "",
+          "description": "口令认证时使用的登录口令，避免写入日志。"
+        },
+        {
+          "name": "_PublicKeyPath",
+          "type": "std::string",
+          "value": "",
+          "description": "公钥认证所用的本地公钥文件路径，可选。"
+        },
+        {
+          "name": "_PrivateKeyPath",
+          "type": "std::string",
+          "value": "",
+          "description": "公钥认证所需的本地私钥文件路径。"
+        },
+        {
+          "name": "_PrivateKeyPassphrase",
+          "type": "std::string",
+          "value": "",
+          "description": "用于解锁受口令保护的私钥，可与登录口令不同。"
+        },
+        {
+          "name": "_HostKeyPolicy",
+          "type": "eSshHostKeyPolicy",
+          "value": "eSshHostKeyPolicy::Strict",
+          "description": "该端点的主机身份校验策略，默认严格匹配已知主机。"
+        },
+        {
+          "name": "_KnownHostsPath",
+          "type": "std::string",
+          "value": "",
+          "description": "保存可信主机密钥的本地文件路径，Strict 和 AcceptNew 模式需要提供。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "该结构含敏感配置，诊断信息应仅保留必要的结果类别，不要输出配置内容。",
+      "example": "using Options = Foundation::SshEndpointOptions;"
+    }
+  }
+}

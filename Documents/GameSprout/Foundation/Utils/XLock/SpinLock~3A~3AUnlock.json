@@ -1,0 +1,35 @@
+{
+  "id": "fd-689b2fdfd6eba31f5313",
+  "name": "SpinLock::Unlock",
+  "description": "减少当前线程的持锁层数，归零时允许其他线程进入。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::SpinLock::Unlock",
+      "header": "XLock.hpp",
+      "source": "Utils/XLock.hpp",
+      "signatures": [
+        {
+          "line": 80,
+          "condition": "",
+          "declaration": "void Unlock() override;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "仅由成功获得锁的线程调用。每次释放一层，错误线程调用或多次释放会破坏持有状态，调试构建会检查线程身份。",
+      "example": "lock.Lock(__FILE__, __LINE__);\nif (lock.TryLock()) lock.Unlock();\nlock.Unlock();"
+    }
+  }
+}

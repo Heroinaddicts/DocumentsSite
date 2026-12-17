@@ -1,0 +1,47 @@
+{
+  "id": "fd-d9e0de6c38a76f656df8",
+  "name": "BoolToString",
+  "description": "把布尔值写成小写文本。",
+  "order": 28,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeString::BoolToString",
+      "header": "SafeString.hpp",
+      "source": "Utils/SafeString.hpp",
+      "signatures": [
+        {
+          "line": 229,
+          "condition": "",
+          "declaration": "__forceinline std::string BoolToString(const bool res);",
+          "parameters": [
+            {
+              "name": "res",
+              "type": "const bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要格式化为 true 或 false 的布尔值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::string",
+              "description": "格式化后的字符串。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "true 返回 \"true\"，false 返回 \"false\"。返回值可直接传入 StringToBool。",
+      "example": "auto text = FoundationUtils::SafeString::BoolToString(false); // false"
+    }
+  }
+}

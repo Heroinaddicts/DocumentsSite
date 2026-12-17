@@ -1,0 +1,64 @@
+{
+  "id": "fd-ed57eab369ec2e718c2d",
+  "name": "Initialize",
+  "description": "解析启动参数并按顺序初始化组件。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::FoundationApi::Initialize",
+      "header": "FoundationApi.h",
+      "source": "FoundationApi/FoundationApi.h",
+      "signatures": [
+        {
+          "line": 38,
+          "condition": "",
+          "declaration": "virtual bool Initialize(int argc, char **args) = 0;",
+          "parameters": [
+            {
+              "name": "argc",
+              "type": "int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "命令行参数个数，与 args 中的有效元素数量对应。",
+              "constraints": []
+            },
+            {
+              "name": "args",
+              "type": "char**",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "宿主传入的命令行参数数组，通常对应 main 的 argv。",
+              "constraints": [
+                {
+                  "operator": "lengthFrom",
+                  "value": "argc",
+                  "description": "有效参数个数取自 argc。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "初始化成功时为 true，失败时不应继续 Launch。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "新实例只执行一次。传入 argc、argv，若无参数可传 0、nullptr。组件初始化失败会逆序释放此前成功的组件并返回 false，此时销毁实例后重新创建。状态不符也返回 false。成功后还需 Launch。",
+      "example": "// api 是宿主刚创建的实例。\nif (!api->Initialize(argc, argv)) {\n    ReleaseFoundation(api);\n    return;\n}"
+    }
+  }
+}

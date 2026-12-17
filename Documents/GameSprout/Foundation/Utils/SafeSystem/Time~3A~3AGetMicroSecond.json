@@ -1,0 +1,35 @@
+{
+  "id": "fd-87e7ddc80df9763dcee6",
+  "name": "Time::GetMicroSecond",
+  "description": "读取单调时钟的微秒计数以量度耗时。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeSystem::Time::GetMicroSecond",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 55,
+          "condition": "",
+          "declaration": "__forceinline UInt64 GetMicroSecond();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "UInt64",
+              "description": "单调时钟计数，单位微秒。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "返回 steady_clock 相对自身起点的无符号微秒数。使用同一时钟的两次读数做差，不能直接与系统毫秒时间戳换算或混用。",
+      "example": "namespace Clock = FoundationUtils::SafeSystem::Time;\nconst UInt64 begin = Clock::GetMicroSecond();\nwork();\nconst UInt64 elapsedUs = Clock::GetMicroSecond() - begin;"
+    }
+  }
+}

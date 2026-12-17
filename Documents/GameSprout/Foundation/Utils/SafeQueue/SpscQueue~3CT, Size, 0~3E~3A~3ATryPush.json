@@ -1,0 +1,64 @@
+{
+  "id": "fd-2c3c9f79a89f684146cb",
+  "name": "SpscQueue<T, Size, 0>::TryPush",
+  "description": "在固定环形队列还有可用空间时尝试写入，并可为后续控制消息预留槽位。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::SafeQueue::SpscQueue<T, Size, 0>::TryPush",
+      "header": "SafeQueue.hpp",
+      "source": "Utils/SafeQueue.hpp",
+      "signatures": [
+        {
+          "line": 144,
+          "condition": "",
+          "declaration": "bool TryPush(const T& value, uint32_t reserve = 0) noexcept;",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const T&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要放入队列的元素。",
+              "constraints": []
+            },
+            {
+              "name": "reserve",
+              "type": "uint32_t",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "",
+              "description": "本次尝试写入后希望保留的空闲槽位数。",
+              "constraints": [
+                {
+                  "operator": "lt",
+                  "value": "Size",
+                  "description": "预留量达到队列容量时无法写入。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "写入成功时为 true，空间不足以写入并保留指定槽位时为 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "只在生产者线程调用。当前已用槽数达到 Size − reserve，或 reserve 不小于 Size 时返回 false，不覆盖旧数据。reserve 默认为 0。预留仅影响本次受理，所有成功记录仍按入队顺序读取。",
+      "example": "FoundationUtils::SafeQueue::SpscQueue<unsigned, 4, 0> queue;\nfor (unsigned i = 0; i < 3; ++i) queue.TryPush(i, 1);\nconst bool regular = queue.TryPush(3u, 1); // false\nconst bool control = queue.TryPush(4u);    // true"
+    }
+  }
+}

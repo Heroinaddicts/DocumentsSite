@@ -1,0 +1,91 @@
+{
+  "id": "fd-34287c77dc8b5995ad46",
+  "name": "ISystemIpcConnection::Send",
+  "description": "复制并排队发送一条本机 IPC 消息。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ISystemIpcConnection::Send",
+      "header": "ISystemApi.h",
+      "source": "FoundationApi/ISystemApi.h",
+      "signatures": [
+        {
+          "line": 120,
+          "condition": "",
+          "declaration": "virtual bool Send(const void* data, std::size_t size, SystemError* error = nullptr) = 0;",
+          "parameters": [
+            {
+              "name": "data",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本条 IPC 消息的首字节地址。",
+              "constraints": [
+                {
+                  "operator": "lengthFrom",
+                  "value": "size",
+                  "description": "缓冲区有效长度由 size 指定。"
+                },
+                {
+                  "operator": "note",
+                  "value": "size > 0",
+                  "description": "非空消息必须提供有效数据地址。"
+                }
+              ]
+            },
+            {
+              "name": "size",
+              "type": "std::size_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "要从 data 复制的消息字节数。",
+              "constraints": [
+                {
+                  "operator": "lte",
+                  "value": "16777216",
+                  "description": "单条本机 IPC 消息至多 16 MiB。"
+                }
+              ]
+            },
+            {
+              "name": "error",
+              "type": "SystemError*",
+              "direction": "out",
+              "required": false,
+              "defaultValue": "nullptr",
+              "nullable": true,
+              "unit": "",
+              "description": "供调用方接收错误类别、平台错误码和文字说明的可选输出。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 仅表示消息已进入发送队列，失败时可从 error 获取诊断。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "连接关闭、消息超长、地址无效或入队失败",
+          "effect": "返回 false，可从 error 读取原因。"
+        }
+      ],
+      "threading": "",
+      "lifetime": "发送前复制消息，调用返回后可复用输入缓冲。",
+      "usage": "size 按字节计，正长度需要非空地址，最大为 16 MiB。true 仅表示成功入队，返回后可复用输入缓冲。关闭、超长、无效指针或排队失败返回 false，可通过 error 了解原因。",
+      "example": "const UInt8 data[] = {1, 2, 3};\nFoundation::SystemError error;\nif (!connection->Send(data, sizeof(data), &error))\n    std::fprintf(stderr, \"%s\\n\", error._Message.c_str());"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "fd-ecd5f9f9c69fde9a11dc",
+  "name": "Unzip",
+  "description": "请求把压缩文件解包到指定目录。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IZipApi::Unzip",
+      "header": "IZipApi.h",
+      "source": "FoundationApi/IZipApi.h",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "virtual void Unzip( const std::string& file, const std::string& folder, const fUnzipCallback& callback) = 0;",
+          "parameters": [
+            {
+              "name": "file",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要解压的压缩包路径。",
+              "constraints": []
+            },
+            {
+              "name": "folder",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "解压输出的目标目录。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "const fUnzipCallback&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "解压结束时接收结果的回调。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入源文件路径、目标目录和结果函数。方法无返回值，成功与否由回调的布尔参数表达。当前仓库未提供对应实现，覆盖策略、回调线程、参数保存期限和清理行为需要向具体提供者确认。",
+      "example": "// zip 为外部提供的 IZipApi 引用，done 的寿命覆盖本次操作。\nzip.Unzip(archivePath, outputDirectory, done);"
+    }
+  }
+}

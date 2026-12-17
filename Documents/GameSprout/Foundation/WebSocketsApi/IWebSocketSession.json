@@ -1,0 +1,29 @@
+{
+  "id": "fd-c208050cd68fa41c26f2",
+  "name": "IWebSocketSession",
+  "description": "提供 WebSocket 连接回调、字节消费和消息发送。",
+  "order": 36,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::IWebSocketSession",
+      "header": "IWebSocketsApi.h",
+      "source": "FoundationApi/IWebSocketsApi.h",
+      "signatures": [
+        {
+          "line": 44,
+          "condition": "",
+          "declaration": "class IWebSocketSession {\npublic:\n    virtual ~IWebSocketSession();\n    IWebSocketSession();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "构造时各类事件回调列表为空。派生类实现 OnReceive，由调用方保持会话有效，连接中或异步事件尚未处理时不要提前销毁。析构负责释放事件回调列表。",
+      "example": "// 派生会话仅统计字节\nstruct Counter : Foundation::IWebSocketSession {\n    std::uint64_t bytes = 0;\n    int OnReceive(const void*, int n) override {\n        bytes += n;\n        return n;\n    }\n};"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "fd-298200477981e859a55d",
+  "name": "AlignedFree",
+  "description": "释放由 AlignedMalloc 分配的内存。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeMemory::AlignedFree",
+      "header": "SafeMemory.hpp",
+      "source": "Utils/SafeMemory.hpp",
+      "signatures": [
+        {
+          "line": 36,
+          "condition": "",
+          "declaration": "void AlignedFree(void* memory);",
+          "parameters": [
+            {
+              "name": "memory",
+              "type": "void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "此前由 AlignedMalloc 返回的原始地址。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入原始分配地址，不能传偏移指针。若在内存中构造了对象，需先结束对象生命周期。每次分配只释放一次。",
+      "example": "void* block = FoundationUtils::SafeMemory::AlignedMalloc(128, 16);\nif (block) {\n    FoundationUtils::SafeMemory::AlignedFree(block);\n    block = nullptr;\n}"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "fd-8c273c43c26e13e55dbe",
+  "name": "Vector2Int::operator-",
+  "description": "计算两个向量的差。",
+  "order": 46,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::Vector2Int::operator-",
+      "header": "Geometry/Vector2.h",
+      "source": "FoundationApi/Geometry/Vector2.h",
+      "signatures": [
+        {
+          "line": 90,
+          "condition": "",
+          "declaration": "Vector2Int operator-(const Vector2Int& v) const;",
+          "parameters": [
+            {
+              "name": "v",
+              "type": "const Vector2Int&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "运算符右侧的向量。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector2Int",
+              "description": "逐分量计算左侧减右侧所得的向量。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "左操作数减去右操作数。用终点减起点可以得到位移。",
+      "example": "using namespace Foundation;\nauto delta = Vector2Int{4,5} - Vector2Int{3,4};"
+    }
+  }
+}

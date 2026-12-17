@@ -1,0 +1,42 @@
+{
+  "id": "fd-092924d9f960b9f80c0a",
+  "name": "Line3",
+  "description": "以起点和终点表示三维线段。",
+  "order": 62,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::Line3",
+      "header": "Geometry/Line.h",
+      "source": "FoundationApi/Geometry/Line.h",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "class Line3 {\npublic:\n    virtual ~Line3();\n    Vector3 _Start;\n    Vector3 _End;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Start",
+          "type": "Vector3",
+          "value": "",
+          "description": "三维起点，计算 V() 时作为位移的参考位置。"
+        },
+        {
+          "name": "_End",
+          "type": "Vector3",
+          "value": "",
+          "description": "三维终点，减去起点得到包含线段长度信息的位移向量。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "用 _Start 和 _End 指定端点，用 V() 取得有方向的位移。",
+      "example": "using namespace Foundation;\nLine3 line;\nline._Start = {3,4,0};\nline._End = {4,5,1};"
+    }
+  }
+}

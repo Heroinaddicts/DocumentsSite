@@ -1,0 +1,42 @@
+{
+  "id": "fd-59a48e20a9f2068a5466",
+  "name": "eDataState",
+  "description": "标识队列槽位是否已经发布数据。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "FoundationUtils::SafeQueue::eDataState",
+      "header": "SafeQueue.hpp",
+      "source": "Utils/SafeQueue.hpp",
+      "signatures": [
+        {
+          "line": 24,
+          "condition": "",
+          "declaration": "enum eDataState {\n    NoData = 0,\n    HasData = 1\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "NoData",
+          "type": "FoundationUtils::SafeQueue::eDataState",
+          "value": "0",
+          "description": "槽位尚无已发布的数据，写入方可以使用。"
+        },
+        {
+          "name": "HasData",
+          "type": "FoundationUtils::SafeQueue::eDataState",
+          "value": "1",
+          "description": "写入方已完成数据发布，读取方可以取走该槽位的元素。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "NoData 为 0，HasData 为 1。槽位状态供队列实现使用，业务消费元素时调用 Pull，避免自行改写槽位标志。",
+      "example": "const auto ready = FoundationUtils::SafeQueue::HasData;"
+    }
+  }
+}

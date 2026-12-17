@@ -1,0 +1,35 @@
+{
+  "id": "fd-66bd321afefc6c75ffd8",
+  "name": "IShareMemoryMap::KeySize",
+  "description": "读取建表时指定的单个键的字节数。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IShareMemoryMap::KeySize",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 35,
+          "condition": "",
+          "declaration": "virtual UInt64 KeySize() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "UInt64",
+              "description": "单个键的字节数。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "FindNode、Contains、Insert、Erase 的 keySize 均需与此值完全一致。相同长度不保证相同数据布局。",
+      "example": "const bool sizeMatches = raw->KeySize() == sizeof(id);"
+    }
+  }
+}

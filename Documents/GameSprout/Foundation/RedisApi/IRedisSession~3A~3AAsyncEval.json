@@ -1,0 +1,80 @@
+{
+  "id": "fd-bc4a9f710be218756791",
+  "name": "IRedisSession::AsyncEval",
+  "description": "异步执行传入的 Redis 脚本。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IRedisSession::AsyncEval",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 109,
+          "condition": "",
+          "declaration": "virtual void AsyncEval(const std::string& script, const std::vector<std::string>& keys, const std::vector<std::string>& args, const fRedisResult& callback) = 0;",
+          "parameters": [
+            {
+              "name": "script",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "交给 EVAL 的脚本文本。",
+              "constraints": []
+            },
+            {
+              "name": "keys",
+              "type": "const std::vector<std::string>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "按原序传入脚本 KEYS 的键集合。",
+              "constraints": []
+            },
+            {
+              "name": "args",
+              "type": "const std::vector<std::string>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "按原序传入脚本 ARGV 的其余参数。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "const fRedisResult&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收本次 Redis 操作状态或命令回复的回调。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "分别传 script、键列表 keys、参数列表 args 和回调。调用方无需手动添加键数。检查 _Code，再根据脚本返回类型读取 _Value。示例仅回传参数。",
+      "example": "cache->AsyncEval(\"return ARGV[1]\", {}, {\"sample\"}, onReply);"
+    }
+  }
+}

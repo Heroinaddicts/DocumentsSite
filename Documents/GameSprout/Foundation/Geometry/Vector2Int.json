@@ -1,0 +1,42 @@
+{
+  "id": "fd-cdf8d7e081b4f6a85c43",
+  "name": "Vector2Int",
+  "description": "二维整数坐标。",
+  "order": 66,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::Vector2Int",
+      "header": "Geometry/Vector2.h",
+      "source": "FoundationApi/Geometry/Vector2.h",
+      "signatures": [
+        {
+          "line": 85,
+          "condition": "",
+          "declaration": "struct Vector2Int {\n    Vector2Int(const int x_, const int y_);\n    Vector2Int(const Vector2Int& v);\n    Vector2Int();\n    int x;\n    int y;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "x",
+          "type": "int",
+          "value": "",
+          "description": "二维整数坐标的第一分量，对应 X 轴，可表示负坐标。"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "value": "",
+          "description": "二维整数坐标的第二分量，对应 Y 轴，可表示负坐标。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "默认坐标为零，也可以直接传入 x、y 或复制已有坐标。",
+      "example": "using namespace Foundation;\nVector2Int cell{3,4};"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "fd-92be11c038b2c60d24dc",
+  "name": "ReadOut",
+  "description": "在独占访问时跳过已消费字节。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::XBuffer::ReadOut",
+      "header": "XBuffer.hpp",
+      "source": "Utils/XBuffer.hpp",
+      "signatures": [
+        {
+          "line": 111,
+          "condition": "",
+          "declaration": "void ReadOut(int len);",
+          "parameters": [
+            {
+              "name": "len",
+              "type": "int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "本次要处理的字节数。",
+              "constraints": [
+                {
+                  "operator": "gte",
+                  "value": "0",
+                  "description": "不能为负数。"
+                },
+                {
+                  "operator": "lte",
+                  "value": "GetDataSize()",
+                  "description": "不能超过当前剩余可读长度。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "len 必须介于 0 与当前可读长度之间，越界触发断言。该方法直接推进读位置，不会通过 Read 回调。",
+      "example": "// 当前线程独占 buffer\nif (buffer.GetDataSize() >= 4) buffer.ReadOut(4);"
+    }
+  }
+}

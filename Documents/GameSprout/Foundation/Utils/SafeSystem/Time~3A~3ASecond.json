@@ -1,0 +1,29 @@
+{
+  "id": "fd-f372b17f1b1fa8f91d15",
+  "name": "Time::Second",
+  "description": "用毫秒表示一秒。",
+  "order": 31,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "FoundationUtils::SafeSystem::Time::Second",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 46,
+          "condition": "",
+          "declaration": "Second = 1000;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "值为 1000，可用于按毫秒接收时间间隔的接口。不要与 GetMicroSecond 返回的微秒值直接相加。",
+      "example": "constexpr int delayMs = 2 * FoundationUtils::SafeSystem::Time::Second;"
+    }
+  }
+}

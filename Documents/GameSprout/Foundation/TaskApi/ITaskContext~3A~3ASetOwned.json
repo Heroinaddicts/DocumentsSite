@@ -1,0 +1,52 @@
+{
+  "id": "fd-b186e1506d899fce53d1",
+  "name": "ITaskContext::SetOwned",
+  "description": "向任务移交一个用普通 new 创建的对象。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITaskContext::SetOwned",
+      "header": "ITaskApi.h",
+      "source": "FoundationApi/ITaskApi.h",
+      "signatures": [
+        {
+          "line": 65,
+          "condition": "",
+          "declaration": "template<typename T>\nbool SetOwned(T* const context);",
+          "parameters": [
+            {
+              "name": "context",
+              "type": "T* const",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "交给任务上下文托管的数据指针。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功接管对象时为 true，失败时仍由调用方释放。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "重复设置或提交空对象",
+          "effect": "返回 false，不接管新对象。"
+        }
+      ],
+      "threading": "",
+      "lifetime": "成功后由任务负责释放对象，失败时仍由调用方管理。",
+      "usage": "成功返回 true 并由任务使用对应类型的 delete 回收。空指针或已经设置过结果时返回 false，失败时调用方仍负责释放。数组或自定义分配方式使用 SetOwnedContext。",
+      "example": "// 工作函数内\nauto* result = new std::string(\"ready\");\nif (!context.SetOwned(result)) {\n    delete result;\n    return false;\n}\nreturn true;"
+    }
+  }
+}

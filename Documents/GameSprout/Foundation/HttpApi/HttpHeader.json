@@ -1,0 +1,42 @@
+{
+  "id": "fd-c225d0d359f16255df87",
+  "name": "HttpHeader",
+  "description": "描述一个 HTTP 头字段。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::HttpHeader",
+      "header": "IHttpApi.h",
+      "source": "FoundationApi/IHttpApi.h",
+      "signatures": [
+        {
+          "line": 43,
+          "condition": "",
+          "declaration": "struct HttpHeader final {\n    std::string _Name;\n    std::string _Value;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Name",
+          "type": "std::string",
+          "value": "",
+          "description": "非空头字段名，不能含冒号、回车或换行。"
+        },
+        {
+          "name": "_Value",
+          "type": "std::string",
+          "value": "",
+          "description": "对应的头字段值，可为空，不能含回车或换行。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "名称不可为空或含冒号，名称和值均不得含回车或换行。请求与响应使用同一字段结构。",
+      "example": "Foundation::HttpHeader header{\"Accept\", \"application/json\"};"
+    }
+  }
+}

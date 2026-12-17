@@ -1,0 +1,6 @@
+{
+  "id": "fd-1e36f079d3744cf8b7ef",
+  "name": "WebSocketsApi",
+  "description": "WebSocket 消息、会话与服务端生命周期。",
+  "order": 7
+}

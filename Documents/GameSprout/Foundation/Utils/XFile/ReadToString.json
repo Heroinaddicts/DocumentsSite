@@ -1,0 +1,35 @@
+{
+  "id": "fd-2cddfdbaf1fba10159f5",
+  "name": "ReadToString",
+  "description": "从文件开头读取全部内容并返回字符串。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::XFile::ReadToString",
+      "header": "XFile.hpp",
+      "source": "Utils/XFile.hpp",
+      "signatures": [
+        {
+          "line": 60,
+          "condition": "",
+          "declaration": "__forceinline std::string ReadToString();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::string",
+              "description": "整个文件的文本内容。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "使用支持定位的可读文件，按文件长度分配临时存储，再将实际读到的字节复制到字符串。未打开时触发断言。空文件和未读到数据都可能得到空串，调用后不会恢复原位置。",
+      "example": "std::string contents = file.ReadToString();"
+    }
+  }
+}

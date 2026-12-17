@@ -1,0 +1,96 @@
+{
+  "id": "fd-14510d3d48fdac696d4f",
+  "name": "KillTimer",
+  "description": "停止指定登记项，包括尚未首次触发或已经暂停的项。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITimerApi::KillTimer",
+      "header": "ITimerApi.h",
+      "source": "FoundationApi/ITimerApi.h",
+      "signatures": [
+        {
+          "line": 34,
+          "condition": "",
+          "declaration": "virtual void KillTimer(ITimer* timer, const int id, const UInt64 context, const char* file, const int line) = 0;",
+          "parameters": [
+            {
+              "name": "timer",
+              "type": "ITimer*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "接收定时器事件的对象，地址参与定时器的唯一标识。",
+              "constraints": []
+            },
+            {
+              "name": "id",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "调用方分配的定时器编号，同一对象可以登记多个编号。",
+              "constraints": []
+            },
+            {
+              "name": "context",
+              "type": "const UInt64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "按值保存的上下文，与 timer、id 共同标识登记项，回调时原样传回。",
+              "constraints": []
+            },
+            {
+              "name": "file",
+              "type": "const char*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "记录登记或停止位置的文件名，传入 __FILE__。",
+              "constraints": []
+            },
+            {
+              "name": "line",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "记录调用位置的行号，传入 __LINE__。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。未命中时不做操作，命中后同步发出结束通知。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "找不到对应登记项或该项已经失效",
+          "effect": "直接返回，不派发新的结束通知。"
+        }
+      ],
+      "threading": "在宿主驱动 FoundationApi::Update 的线程上调用。",
+      "lifetime": "接收对象由调用方持有。登记有效期间以及回调返回前须保持对象存活。",
+      "usage": "在 Update 所在线程传入启动时相同的 timer、id、context，文件和行号记录调用位置。未找到或已失效时直接返回。有效项会同步收到 OnEnd(id, context, false, tick)，即使尚未收到 OnStart。若在 OnTimer 内停止自身，结束通知会嵌套执行，返回后不要立即销毁仍在回调中的对象。",
+      "example": "// 关闭接收者前，在其所有回调之外逐项停止。\ntimers->KillTimer(&receiver, 7, 42, __FILE__, __LINE__);"
+    }
+  }
+}

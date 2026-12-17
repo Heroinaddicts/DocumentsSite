@@ -1,0 +1,108 @@
+{
+  "id": "fd-73f8032369d1fcc0d2f9",
+  "name": "GeometryUtils::IsCircleIntersectRectangle",
+  "description": "判断圆与旋转矩形是否相交。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::GeometryUtils::IsCircleIntersectRectangle",
+      "header": "Geometry/GeometryUtils.h",
+      "source": "FoundationApi/Geometry/GeometryUtils.h",
+      "signatures": [
+        {
+          "line": 126,
+          "condition": "",
+          "declaration": "__forceinline static bool IsCircleIntersectRectangle( const Vector2& circleCenter, float radius, const Vector2& rectCenter, float width, float height, float rotation);",
+          "parameters": [
+            {
+              "name": "circleCenter",
+              "type": "const Vector2&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "被检测圆的圆心位置。",
+              "constraints": []
+            },
+            {
+              "name": "radius",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "参与几何计算的半径。",
+              "constraints": [
+                {
+                  "operator": "gte",
+                  "value": "0",
+                  "description": "半径应为非负数。"
+                }
+              ]
+            },
+            {
+              "name": "rectCenter",
+              "type": "const Vector2&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "矩形中心点。",
+              "constraints": []
+            },
+            {
+              "name": "width",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "矩形完整宽度。",
+              "constraints": []
+            },
+            {
+              "name": "height",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "矩形完整高度。",
+              "constraints": []
+            },
+            {
+              "name": "rotation",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "rad",
+              "description": "矩形绕自身中心旋转的弧度数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "圆盘与旋转矩形相交时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "圆心和半径之后传矩形中心、完整宽高以及旋转弧度。以局部坐标中的最近点判断。",
+      "example": "using namespace Foundation;\nauto result = GeometryUtils::IsCircleIntersectRectangle({2,1}, 1, {0,0}, 4, 2, 0.0f);"
+    }
+  }
+}

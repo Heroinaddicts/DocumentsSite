@@ -1,0 +1,47 @@
+{
+  "id": "fd-7d865b9b4be51658315e",
+  "name": "Vector3::operator*=",
+  "description": "原地缩放三维向量。",
+  "order": 41,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::Vector3::operator*=",
+      "header": "Geometry/Vector3.h",
+      "source": "FoundationApi/Geometry/Vector3.h",
+      "signatures": [
+        {
+          "line": 116,
+          "condition": "",
+          "declaration": "__forceinline Vector3& operator *= (const float s);",
+          "parameters": [
+            {
+              "name": "s",
+              "type": "const float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "缩放各分量所用的标量。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector3&",
+              "description": "原地缩放后的向量引用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "每个分量都乘以同一个标量。返回当前对象的引用。",
+      "example": "using namespace Foundation;\nVector3 v{2,4,6};\nv *= 2.0f;"
+    }
+  }
+}

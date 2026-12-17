@@ -1,0 +1,60 @@
+{
+  "id": "grhi-a44a64989ee209485804",
+  "name": "Submit",
+  "description": "校验并提交一次性命令，同时归还已取得的窗口帧并安排呈现。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::IDevice::Submit",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 602,
+          "condition": "",
+          "declaration": "virtual bool Submit(ICommandBuffer* command) = 0;",
+          "parameters": [
+            {
+              "name": "command",
+              "type": "ICommandBuffer*",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "本设备取得、由当前线程录制且尚未消耗的命令。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true。合法归属且线程正确的命令无论提交成功与否都被消耗，失败返回 false 后读取设备错误。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "命令未登记在本设备或线程不符",
+          "effect": "校验入口直接拒绝，返回 false。仍有效的命令交由原设备和取得线程收尾。"
+        },
+        {
+          "when": "存在活动 Pass、录制错误或提交校验失败",
+          "effect": "返回 false 并回收命令。校验不通过的绘制不编码，已取窗口帧仍须归还。"
+        },
+        {
+          "when": "底层编码或原生提交失败",
+          "effect": "返回 false 并回收命令。不可依赖回滚，先前已编码的操作可能已随窗口帧提交。"
+        }
+      ],
+      "threading": "在取得命令的线程录制并提交或取消。同一命令不可并发操作。",
+      "lifetime": "正确交回的命令、所借 Pass 及帧目标随提交失效，不能再取消、删除或重复提交。",
+      "usage": "提交前结束活动 Pass，保留所有资源和窗口连接。成功只表示已提交，GPU 可能还在执行。若要同步查看离屏结果，在全部命令收尾后使用读回接口。",
+      "example": "// target 是 device 上的 RGBA8 离屏目标，设备没有其他未提交命令。\nauto* cmd = device->AcquireCommandBuffer();\nif (!cmd) return;\nRenderPassDesc desc{};\ndesc.ColorTarget = target->GetColorTargetView();\ndesc.ClearColor = Color{1, 0, 0, 1};\nif (auto* p = cmd->BeginRenderPass(desc)) cmd->EndRenderPass(p);\nif (!device->Submit(cmd)) {\n    std::string reason = device->GetLastError();\n    return;  // 该命令已消耗。\n}\n// 只有确实需要 CPU 像素时才执行同步读回。\nstd::vector<uint8_t> pixels;\nif (!device->ReadTexture(target, pixels)) return;"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "fd-ecb3dc7c6e2fc823a7eb",
+  "name": "Update",
+  "description": "推进一个服务周期，并在调用线程交付各类通知。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::FoundationApi::Update",
+      "header": "FoundationApi.h",
+      "source": "FoundationApi/FoundationApi.h",
+      "signatures": [
+        {
+          "line": 55,
+          "condition": "",
+          "declaration": "virtual void Update() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "启动后在固定宿主线程调用，完整执行所有组件的 EarlyUpdate、Update、LaterUpdate 三阶段。未启动或同轮重入时直接返回。回调宜短小，停更会推迟计时、任务完成、文件监视与进程通知。",
+      "example": "// 每次宿主主循环迭代执行一次。\napi->Update();"
+    }
+  }
+}

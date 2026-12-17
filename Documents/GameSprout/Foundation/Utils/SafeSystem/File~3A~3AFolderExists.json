@@ -1,0 +1,47 @@
+{
+  "id": "fd-3b847f78e037567b5fec",
+  "name": "File::FolderExists",
+  "description": "检查指定路径是否为目录。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeSystem::File::FolderExists",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 130,
+          "condition": "",
+          "declaration": "bool FolderExists(const std::string& path);",
+          "parameters": [
+            {
+              "name": "path",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要访问的文件或目录路径。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "指定路径为目录时返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "输入 UTF-8 路径。普通文件、路径不存在或无法查询状态时返回 false。结果不保证目录可写或可枚举。",
+      "example": "if (!FoundationUtils::SafeSystem::File::FolderExists(path)) return;"
+    }
+  }
+}

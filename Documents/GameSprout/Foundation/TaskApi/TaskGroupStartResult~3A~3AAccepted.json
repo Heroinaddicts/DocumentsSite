@@ -1,0 +1,35 @@
+{
+  "id": "fd-03fae393a8eb289e6923",
+  "name": "TaskGroupStartResult::Accepted",
+  "description": "判断任务组是否已经整体受理。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::TaskGroupStartResult::Accepted",
+      "header": "ITaskApi.h",
+      "source": "FoundationApi/ITaskApi.h",
+      "signatures": [
+        {
+          "line": 103,
+          "condition": "",
+          "declaration": "bool Accepted() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示当前提交已被受理。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "只检查 _Status 是否为 Accepted。空组也可以受理成功，不能用编号列表是否为空代替。成功后管理权已移交。",
+      "example": "if (!result.Accepted()) return;\ngroup = nullptr;"
+    }
+  }
+}

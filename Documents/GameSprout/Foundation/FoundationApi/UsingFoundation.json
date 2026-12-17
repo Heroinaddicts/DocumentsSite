@@ -1,0 +1,29 @@
+{
+  "id": "fd-80208bff10e443f21a50",
+  "name": "UsingFoundation",
+  "description": "在当前作用域引入 Foundation 命名空间。",
+  "order": 24,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "UsingFoundation",
+      "header": "FoundationApi.h",
+      "source": "FoundationApi/FoundationApi.h",
+      "signatures": [
+        {
+          "line": 18,
+          "condition": "",
+          "declaration": "#define UsingFoundation using namespace Foundation",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "展开为 using namespace Foundation，调用处应加分号。建议仅在实现文件的局部作用域使用，公共头文件使用完整限定名。",
+      "example": "void Advance(Foundation::FoundationApi& api) {\n    UsingFoundation;\n    ITimerApi* timers = api.TimerApi();\n    if (timers) api.Update();\n}"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "fd-99f9d4866d8d2f6c781e",
+  "name": "IMysqlSession",
+  "description": "在同一连接上排队处理查询、执行语句和事务操作。",
+  "order": 29,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::IMysqlSession",
+      "header": "IMysqlApi.h",
+      "source": "FoundationApi/IMysqlApi.h",
+      "signatures": [
+        {
+          "line": 83,
+          "condition": "",
+          "declaration": "class IMysqlSession {\npublic:\n    virtual ~IMysqlSession();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "会话由连接回调提供，宿主持有期间保持 Update。正常的查询结果在 LaterUpdate 分派。关闭前停止提交，调用 Close 后立即放弃会话指针，由组件回收。",
+      "example": "if (db && db->IsReady()) db->QueryEx(\"SELECT 1\", onResult);"
+    }
+  }
+}

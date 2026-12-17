@@ -1,0 +1,47 @@
+{
+  "id": "fd-4f20eeec42cf419a7c16",
+  "name": "TShareMemoryMap::iterator::operator==",
+  "description": "判断两个迭代器是否指向同一映射及相同节点。",
+  "order": 34,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::TShareMemoryMap::iterator::operator==",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 86,
+          "condition": "",
+          "declaration": "bool operator==(const iterator& other) const;",
+          "parameters": [
+            {
+              "name": "other",
+              "type": "const iterator&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "参与本次操作的另一个同类型对象。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "两个迭代器指向同一映射及节点时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "同时比较底层表指针与节点标识。请使用同一表对象的 End() 检查尾后位置。",
+      "example": "const bool atEnd = it == table.End();"
+    }
+  }
+}

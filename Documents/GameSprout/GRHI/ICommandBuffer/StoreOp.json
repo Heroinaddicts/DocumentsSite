@@ -1,0 +1,42 @@
+{
+  "id": "grhi-f09e093ef385e518881e",
+  "name": "StoreOp",
+  "description": "指定结束 Pass 后是否保留附件结果。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GRHI::StoreOp",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 300,
+          "condition": "",
+          "declaration": "enum class StoreOp : uint8_t {\n    Store,   // 保存结果，后续需要呈现或采样时使用。\n    DontCare // 无需保留结果，不能依赖之后读取或呈现这些像素。\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Store",
+          "type": "GRHI::StoreOp",
+          "value": "0",
+          "description": "保留绘制结果。还需提交命令才能安排实际执行。"
+        },
+        {
+          "name": "DontCare",
+          "type": "GRHI::StoreOp",
+          "value": "1",
+          "description": "允许后端舍弃内容，之后不能依赖读出的值。"
+        }
+      ],
+      "errors": [],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "值本身不拥有设备资源。使用时按值复制，修改本地副本不会改变已创建的对象。",
+      "usage": "窗口呈现、后续采样、再次加载或读回的附件都使用 Store。深度结果默认丢弃，后续要使用时显式改为 Store。",
+      "example": "// depth 是 device 上的 D32 深度附件。首段保存清屏结果，第二段加载并在结束时舍弃。\nRenderPassDesc desc{};\ndesc.DepthTarget = depth->GetDepthTargetView();\nif (!desc.DepthTarget.Token) return;\ndesc.DepthStore = StoreOp::Store;\nauto* cmd = device->AcquireCommandBuffer();\nif (!cmd) return;\nif (auto* a = cmd->BeginRenderPass(desc)) {\n    cmd->EndRenderPass(a);\n    desc.DepthLoad = LoadOp::Load;\n    desc.DepthStore = StoreOp::DontCare;\n    if (auto* b = cmd->BeginRenderPass(desc)) cmd->EndRenderPass(b);\n}\nif (!device->Submit(cmd)) return;"
+    }
+  }
+}

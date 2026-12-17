@@ -1,0 +1,47 @@
+{
+  "id": "fd-1c1941ea2a5cd701fa3c",
+  "name": "Pop",
+  "description": "取出队首有效值并移除该条目。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::CommonQueue::Pop",
+      "header": "CommonQueue.hpp",
+      "source": "Utils/CommonQueue.hpp",
+      "signatures": [
+        {
+          "line": 26,
+          "condition": "",
+          "declaration": "__forceinline bool Pop(OUT T& t);",
+          "parameters": [
+            {
+              "name": "t",
+              "type": "T&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收队首的有效元素。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功取出元素时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "自动跳过并回收已逻辑删除的节点。成功把值复制给输出并返回 true。没有有效条目时返回 false，保留原输出值。",
+      "example": "UInt64 next = 0;\nwhile (queue.Pop(next)) {\n    std::printf(\"%llu\\n\", static_cast<unsigned long long>(next));\n}"
+    }
+  }
+}

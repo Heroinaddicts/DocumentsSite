@@ -1,0 +1,123 @@
+{
+  "id": "gphysics-shape",
+  "name": "Shape",
+  "description": "描述刚体上的一个碰撞子形状，包括几何、相对位姿、过滤和表面属性。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GPhysics::Shape",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 79,
+          "condition": "",
+          "declaration": "struct Shape {\n    uint64_t Collider = 0;\n    ShapeType Type = ShapeType::Box;\n    GPhysics::LocalPose LocalPose;\n    Vector3 HalfExtents{0.5f, 0.5f, 0.5f};\n    float Radius = 0.5f, HalfHeight = 0.5f;\n    const MeshGeometry *Mesh = nullptr;\n    const CookedMesh *PreparedMesh = nullptr;\n    Vector3 MeshScale{1, 1, 1};\n    uint64_t GeometryRevision = 0;\n    bool Trigger = false;\n    uint32_t Layer = 0, Mask = 0xffffffffu;\n    Material Surface;\n    bool operator==(const Shape &) const = default;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Collider",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "碰撞体编号，必须非零且同一刚体内不得重复。射线命中和接触事件均返回此编号。"
+        },
+        {
+          "name": "Type",
+          "type": "ShapeType",
+          "value": "ShapeType::Box",
+          "description": "选择几何类型。默认是盒体。"
+        },
+        {
+          "name": "LocalPose",
+          "type": "GPhysics::LocalPose",
+          "value": "",
+          "description": "相对刚体的有限局部偏移和单位旋转。复合形状的每一项都独立设置。"
+        },
+        {
+          "name": "HalfExtents",
+          "type": "Vector3",
+          "value": "{0.5f, 0.5f, 0.5f}",
+          "description": "盒体沿局部 X、Y、Z 的半尺寸，单位为米，三个分量都应有限且大于零。"
+        },
+        {
+          "name": "Radius",
+          "type": "float",
+          "value": "0.5f",
+          "description": "球体或胶囊的半径，单位为米，必须有限且大于零。"
+        },
+        {
+          "name": "HalfHeight",
+          "type": "float",
+          "value": "0.5f",
+          "description": "胶囊直段半长，单位为米，必须有限且非负。总高为 2 × (HalfHeight + Radius)，取零时按球处理。"
+        },
+        {
+          "name": "Mesh",
+          "type": "const MeshGeometry*",
+          "value": "nullptr",
+          "description": "原始索引几何的借用指针。未指定 PreparedMesh 时，网格形状从这里构建。"
+        },
+        {
+          "name": "PreparedMesh",
+          "type": "const CookedMesh*",
+          "value": "nullptr",
+          "description": "已恢复网格的借用指针。非空时优先使用，种类与缩放必须匹配，失败不会回退到 Mesh。"
+        },
+        {
+          "name": "MeshScale",
+          "type": "Vector3",
+          "value": "{1, 1, 1}",
+          "description": "仅对 PreparedMesh 生效的局部逐轴缩放。使用 CookedMesh::SupportsScale 预检。"
+        },
+        {
+          "name": "GeometryRevision",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "网格形状必须提供的非零版本标识。几何改变时由持有者单调更新。缓存另行核对实际内容。"
+        },
+        {
+          "name": "Trigger",
+          "type": "bool",
+          "value": "false",
+          "description": "为 true 时报告触发事件且无实体碰撞响应。Sweep 排除触发形状。"
+        },
+        {
+          "name": "Layer",
+          "type": "uint32_t",
+          "value": "0",
+          "description": "所属层的序号，取值 0 到 31。对应的掩码位为 1u << Layer。"
+        },
+        {
+          "name": "Mask",
+          "type": "uint32_t",
+          "value": "0xffffffffu",
+          "description": "允许接触的对方层位集。默认放行所有层，零会阻止该形状的双向碰撞匹配。"
+        },
+        {
+          "name": "Surface",
+          "type": "Material",
+          "value": "",
+          "description": "该子形状的摩擦、恢复系数及混合方式。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "Collider 为零或在同一刚体中重复、Layer 超出 31、尺寸、位姿或表面参数非法。",
+          "effect": "PutBody 返回 false，error 说明形状或尺寸校验失败。"
+        },
+        {
+          "when": "网格缺少几何或版本，预处理几何的种类或缩放不匹配。",
+          "effect": "PutBody 返回 false。校正版本、缩放或重新准备匹配种类的几何。"
+        }
+      ],
+      "threading": "可独立准备值数据。在所属线程调用 PutBody，期间保持所借网格和形状数组稳定。",
+      "lifetime": "复制 Shape 只复制两个网格指针。指向的对象由调用方持有到 PutBody 返回。世界单独保留所需几何，再次提交前需保证指针仍有效。",
+      "usage": "为每个子形状分配稳定的非零 Collider。调用方应在同一世界内保持其唯一，便于接触归并与射线排除。两个形状参与接触或扫掠时，双方的 Mask 都必须包含对方 Layer 对应的位。Raycast 只检查查询掩码与目标 Layer。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleShape() {\n    using namespace GPhysics;\n    World world;\n    std::string error;\n    if (!world.Initialize(error)) return false;\n    BodySettings body;\n    body.Key = 1;\n    Shape capsule;\n    capsule.Collider = 101;\n    capsule.Type = ShapeType::Capsule;\n    capsule.Radius = 0.125f;\n    capsule.HalfHeight = 0.375f;\n    capsule.Layer = 2;\n    capsule.Mask = 1u << 3;\n    body.Shapes = {capsule};\n    return world.PutBody(body, error);\n}"
+    }
+  }
+}

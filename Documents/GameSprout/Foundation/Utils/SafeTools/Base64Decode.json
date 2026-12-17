@@ -1,0 +1,47 @@
+{
+  "id": "fd-8687c10ef756311816a8",
+  "name": "Base64Decode",
+  "description": "按 SafeTools 当前的四字符分组规则还原字节串。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeTools::Base64Decode",
+      "header": "SafeTools.hpp",
+      "source": "Utils/SafeTools.hpp",
+      "signatures": [
+        {
+          "line": 45,
+          "condition": "",
+          "declaration": "std::string Base64Decode(const std::string& src);",
+          "parameters": [
+            {
+              "name": "src",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待解码的 Base64 文本。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::string",
+              "description": "当前分组算法解码的字节序列。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "实现未严格校验字符和填充，末组可能缺少字节。例如 QUJD 只返回 AB。需要完整还原标准 Base64 时使用 XBase64::Decode，并预先校验输入。",
+      "example": "auto bytes = FoundationUtils::SafeTools::Base64Decode(\"QUJD\"); // 当前结果为 AB"
+    }
+  }
+}

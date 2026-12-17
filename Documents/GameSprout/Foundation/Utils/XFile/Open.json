@@ -1,0 +1,58 @@
+{
+  "id": "fd-21ccbe5d11d40b03e391",
+  "name": "Open",
+  "description": "按指定模式打开文件并返回成功状态。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::XFile::Open",
+      "header": "XFile.hpp",
+      "source": "Utils/XFile.hpp",
+      "signatures": [
+        {
+          "line": 25,
+          "condition": "",
+          "declaration": "__forceinline bool Open(const std::string& path, const std::string& model = \"a+\");",
+          "parameters": [
+            {
+              "name": "path",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要打开的文件路径。",
+              "constraints": []
+            },
+            {
+              "name": "model",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "\"a+\"",
+              "nullable": null,
+              "unit": "",
+              "description": "传递给文件打开函数的访问模式，默认读和追加。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功获得文件句柄时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入文件路径和 fopen 模式。默认 a+ 支持读取和追加，文件不存在时可创建。只读二进制可传 rb。再次打开前先关闭原文件。失败时触发断言，继续执行时返回 false。",
+      "example": "FoundationUtils::XFile input;\nif (input.Open(path, \"rb\")) {\n    auto bytes = input.ReadToString();\n}"
+    }
+  }
+}

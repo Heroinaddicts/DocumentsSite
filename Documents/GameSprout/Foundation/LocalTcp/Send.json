@@ -1,0 +1,88 @@
+{
+  "id": "fd-9792505c64649af8c3db",
+  "name": "Send",
+  "description": "复制一帧数据到指定连接的发送队列，按入队顺序发送。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::LocalTcp::Send",
+      "header": "Foundation/LocalTcp.h",
+      "source": "LocalTcp/include/Foundation/LocalTcp.h",
+      "signatures": [
+        {
+          "line": 61,
+          "condition": "",
+          "declaration": "bool Send(std::uint32_t peer, std::span<const std::uint8_t> data);",
+          "parameters": [
+            {
+              "name": "peer",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前实例的连接编号。取自本端 Connected 事件。",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "编号为 0 不表示有效连接。"
+                }
+              ]
+            },
+            {
+              "name": "data",
+              "type": "std::span<const std::uint8_t>",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "连续的有效载荷字节，不含长度字段。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "0",
+                  "description": "长度为零也发送一个完整空帧。"
+                },
+                {
+                  "operator": "lte",
+                  "value": "4194304",
+                  "description": "按 data.size() 检查。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示整帧复制入队。false 表示本帧未入队，可立即读取 LastError()。成功入队不保证对端已收到。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "编号无效或连接仍在建立",
+          "effect": "返回 false，错误为 peer is not connected。"
+        },
+        {
+          "when": "单帧超过 4 MiB",
+          "effect": "返回 false，错误为 frame too large。"
+        },
+        {
+          "when": "排队将超过 256 帧或 8 MiB",
+          "effect": "返回 false，错误为 send queue full。已有帧仍在队列中。"
+        }
+      ],
+      "threading": "与此 LocalTcp 实例的构造、Pump、Poll 和析构在同一线程执行。",
+      "lifetime": "仅在调用期间读取 data。入队成功后可释放或修改源缓冲区。断开或 Close 会丢弃未发完的数据。",
+      "usage": "继续调用 Pump 发送。通道在有效载荷前添加 4 字节大端长度。排队上限按每个连接的有效载荷字节数和帧数分别计算，部分写出的帧在完成前仍整帧占用额度。队列满时保留本帧，待 Pump 推进后再按序重试。",
+      "example": "#include <Foundation/LocalTcp.h>\nbool SendSample(Foundation::LocalTcp& channel, std::uint32_t peer) {\n    const std::uint8_t payload[] = {7, 0, 9};\n    return channel.Send(peer, payload);\n}"
+    }
+  }
+}

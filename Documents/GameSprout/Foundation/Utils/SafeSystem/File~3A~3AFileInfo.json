@@ -1,0 +1,54 @@
+{
+  "id": "fd-0f0035daee6cb4ba374b",
+  "name": "File::FileInfo",
+  "description": "描述一次目录枚举返回的文件或目录。",
+  "order": 37,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "FoundationUtils::SafeSystem::File::FileInfo",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 135,
+          "condition": "",
+          "declaration": "struct FileInfo {\n    const bool _IsDirectory;\n    const std::string _ParentDirectory;\n    const std::string _Name;\n    const std::string _Externsion;\n    FileInfo(const bool isDirectory, const std::string & dir, const std::string & name, const std::string & externsion);\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_IsDirectory",
+          "type": "const bool",
+          "value": "",
+          "description": "标明条目是否为目录，决定名称与扩展名的拆分方式。"
+        },
+        {
+          "name": "_ParentDirectory",
+          "type": "const std::string",
+          "value": "",
+          "description": "该条目所在的父目录路径，采用 UTF-8。"
+        },
+        {
+          "name": "_Name",
+          "type": "const std::string",
+          "value": "",
+          "description": "文件去除最后一段扩展名后的名称，目录则保留完整名称。"
+        },
+        {
+          "name": "_Externsion",
+          "type": "const std::string",
+          "value": "",
+          "description": "文件最后一段扩展名，去掉前导点，目录和无扩展名文件返回空串。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "_IsDirectory 区分目录。_ParentDirectory 存放父目录路径。文件的 _Name 去掉最后一个后缀，_Externsion 按实际字段拼写，值不带点。目录保留完整名称，扩展名为空。",
+      "example": "// entry 为枚举返回的 FileInfo 引用。\nconst auto filename = entry._Externsion.empty()\n    ? entry._Name : entry._Name + \".\" + entry._Externsion;"
+    }
+  }
+}

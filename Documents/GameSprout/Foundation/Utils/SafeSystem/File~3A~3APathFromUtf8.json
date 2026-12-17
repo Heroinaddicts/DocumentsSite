@@ -1,0 +1,47 @@
+{
+  "id": "fd-eeea877b1af3d8e80e04",
+  "name": "File::PathFromUtf8",
+  "description": "把 UTF-8 路径文本转换成平台使用的文件系统路径对象。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeSystem::File::PathFromUtf8",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 89,
+          "condition": "",
+          "declaration": "__forceinline std::filesystem::path PathFromUtf8(const std::string& value);",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "以 UTF-8 表示的路径文本。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::filesystem::path",
+              "description": "按当前平台路径约定构造的文件系统路径。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "按原始字节长度构造 std::u8string，再生成 std::filesystem::path。该步骤不访问文件系统，也不检查目标是否存在。",
+      "example": "const auto path = FoundationUtils::SafeSystem::File::PathFromUtf8(utf8Path);\nstd::ifstream input(path, std::ios::binary);"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "fd-dc635d2a318a6a5dd365",
+  "name": "IRedisSession::Close",
+  "description": "关闭 Redis 会话及其订阅。",
+  "order": 24,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IRedisSession::Close",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 116,
+          "condition": "",
+          "declaration": "virtual void Close() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "先标记关闭并中断连接。无待完成操作时实例可立即销毁，否则延后回收。已提交操作或消息仍可能回调，调用方应立即丢弃会话指针并让接收者自行校验生命周期。",
+      "example": "if (cache) { cache->Close(); cache = nullptr; }"
+    }
+  }
+}

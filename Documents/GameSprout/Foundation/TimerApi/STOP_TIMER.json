@@ -1,0 +1,79 @@
+{
+  "id": "fd-f7b1eed824f979824f76",
+  "name": "STOP_TIMER",
+  "description": "在停止定时器时自动记录调用位置。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "STOP_TIMER",
+      "header": "ITimerApi.h",
+      "source": "FoundationApi/ITimerApi.h",
+      "signatures": [
+        {
+          "line": 32,
+          "condition": "",
+          "declaration": "#define STOP_TIMER(foundation, timer, id, context) foundation->TimerApi()->KillTimer(timer, id, (UInt64)context, __FILE__, __LINE__);",
+          "parameters": [
+            {
+              "name": "foundation",
+              "type": "macro",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "持有相关服务的 Foundation 实例。",
+              "constraints": []
+            },
+            {
+              "name": "timer",
+              "type": "macro",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "接收定时器事件的对象，地址参与定时器的唯一标识。",
+              "constraints": []
+            },
+            {
+              "name": "id",
+              "type": "macro",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "调用方分配的定时器编号，同一对象可以登记多个编号。",
+              "constraints": []
+            },
+            {
+              "name": "context",
+              "type": "macro",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "按值保存的上下文，与 timer、id 共同标识登记项，回调时原样传回。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "找不到对应登记项或该项已经失效",
+          "effect": "直接返回，不派发新的结束通知。"
+        }
+      ],
+      "threading": "在宿主驱动 FoundationApi::Update 的线程上调用。",
+      "lifetime": "接收对象由调用方持有。登记有效期间以及回调返回前须保持对象存活。",
+      "usage": "依次传入 FoundationApi 指针和启动时使用的接收指针、id、context。宏转调 KillTimer，可能同步触发 OnEnd。宏定义末尾已有分号，放进条件分支时使用花括号。",
+      "example": "if (api && api->TimerApi()) {\n    STOP_TIMER(api, &receiver, 7, 42);\n}"
+    }
+  }
+}

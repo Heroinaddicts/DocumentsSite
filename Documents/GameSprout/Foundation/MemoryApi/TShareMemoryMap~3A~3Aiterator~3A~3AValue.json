@@ -1,0 +1,35 @@
+{
+  "id": "fd-ef09ec5002988fa0fddd",
+  "name": "TShareMemoryMap::iterator::Value",
+  "description": "借用当前记录的可写值。",
+  "order": 41,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::TShareMemoryMap::iterator::Value",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 136,
+          "condition": "",
+          "declaration": "V& Value() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "V&",
+              "description": "当前位置的可写值引用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "先检查当前位置有效。修改直接作用于共享数据，需自行协调读写。覆盖、删除、清空或释放后不再使用旧引用。",
+      "example": "if (it != table.End()) { const auto copy = it.Value(); }"
+    }
+  }
+}

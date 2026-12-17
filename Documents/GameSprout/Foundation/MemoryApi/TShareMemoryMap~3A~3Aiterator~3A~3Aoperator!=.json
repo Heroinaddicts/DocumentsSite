@@ -1,0 +1,47 @@
+{
+  "id": "fd-4903f13c1d736e0ee894",
+  "name": "TShareMemoryMap::iterator::operator!=",
+  "description": "判断迭代器位置或所属映射是否不同。",
+  "order": 35,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::TShareMemoryMap::iterator::operator!=",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 90,
+          "condition": "",
+          "declaration": "bool operator!=(const iterator& other) const;",
+          "parameters": [
+            {
+              "name": "other",
+              "type": "const iterator&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "参与本次操作的另一个同类型对象。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "两个迭代器不相等时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "为相等比较的逻辑取反。遍历时与同一表的 End() 比较。",
+      "example": "if (it != table.End()) { const auto idCopy = it.Key(); }"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "gphysics-quaternion-equal",
+  "name": "Quaternion::operator==",
+  "description": "逐项比较两个 Quaternion 的四个分量。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GPhysics::Quaternion::operator==",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 17,
+          "condition": "",
+          "declaration": "bool operator==(const Quaternion &) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const Quaternion&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "右侧的 Quaternion 值。只读取其字段，不修改任一操作数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "全部字段按 C++ 相等运算比较均相等才返回 true。浮点比较不使用容差，含 NaN 的对应分量不相等。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可并行只读比较。比较期间不得并发改写任一操作数。",
+      "lifetime": "仅在表达式求值期间借用两侧对象，返回独立的布尔值。",
+      "usage": "q 和 −q 可以表达同一个空间旋转，但分量比较会把二者区分开。比较方向时应另行判断旋转差。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleQuaternionEqual() {\n    using namespace GPhysics;\n    Quaternion q{};\n    Quaternion opposite{0, 0, 0, -1};\n    return !(q == opposite);\n}"
+    }
+  }
+}

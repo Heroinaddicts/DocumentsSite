@@ -1,0 +1,47 @@
+{
+  "id": "fd-59e67c8676bbab33250f",
+  "name": "Cancel",
+  "description": "对仍在处理的请求设置取消标记。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IHttpApi::Cancel",
+      "header": "IHttpApi.h",
+      "source": "FoundationApi/IHttpApi.h",
+      "signatures": [
+        {
+          "line": 107,
+          "condition": "",
+          "declaration": "virtual bool Cancel(UInt64 requestId) = 0;",
+          "parameters": [
+            {
+              "name": "requestId",
+              "type": "UInt64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "成功提交时返回的 HTTP 请求编号。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "已对可跟踪的请求设置取消标记时返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入受理时取得的非零请求编号。找不到请求时返回 false。true 表示已请求取消，已排队的数据回调仍可触发，最终状态以完成回调为准。",
+      "example": "using CancelFn = decltype(&Foundation::IHttpApi::Cancel);"
+    }
+  }
+}

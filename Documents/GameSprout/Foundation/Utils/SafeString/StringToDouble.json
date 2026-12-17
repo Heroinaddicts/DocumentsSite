@@ -1,0 +1,47 @@
+{
+  "id": "fd-27da047436c19e78f9f5",
+  "name": "StringToDouble",
+  "description": "把数字文本转换为双精度浮点数。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeString::StringToDouble",
+      "header": "SafeString.hpp",
+      "source": "Utils/SafeString.hpp",
+      "signatures": [
+        {
+          "line": 187,
+          "condition": "",
+          "declaration": "__forceinline double StringToDouble(const std::string& str);",
+          "parameters": [
+            {
+              "name": "str",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要解析的文本。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "double",
+              "description": "转换后的 double 数值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "调用 std::stod 解析起始数字，允许尾随字符。没有有效数字时抛出 std::invalid_argument，数值超出范围时可能抛出 std::out_of_range。",
+      "example": "double scale = FoundationUtils::SafeString::StringToDouble(\"1.25e2\"); // 125"
+    }
+  }
+}

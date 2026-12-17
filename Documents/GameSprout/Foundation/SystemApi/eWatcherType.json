@@ -1,0 +1,42 @@
+{
+  "id": "fd-a0ae4d30cccac4e565bd",
+  "name": "eWatcherType",
+  "description": "区分文件监视事件指向文件还是目录。",
+  "order": 32,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "Foundation::eWatcherType",
+      "header": "ISystemApi.h",
+      "source": "FoundationApi/ISystemApi.h",
+      "signatures": [
+        {
+          "line": 137,
+          "condition": "",
+          "declaration": "enum class eWatcherType : uint8_t {\n    File = 0,\n    Directory = 1\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "File",
+          "type": "Foundation::eWatcherType",
+          "value": "0",
+          "description": "本次变化涉及文件，回调会分开提供文件名与末尾扩展名。"
+        },
+        {
+          "name": "Directory",
+          "type": "Foundation::eWatcherType",
+          "value": "1",
+          "description": "本次变化涉及目录，回调保留完整目录名，扩展名为空。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "读取 FileSystemWatcherEvent::Type。目录事件回调的 name 保留完整目录名，extension 为空。",
+      "example": "const bool directory = event.Type == Foundation::eWatcherType::Directory;"
+    }
+  }
+}

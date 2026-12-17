@@ -1,0 +1,63 @@
+{
+  "id": "fd-002c4909d18443d2a1e2",
+  "name": "TShareMemoryMap::TryGetValue",
+  "description": "查找键并将值复制到输出变量。",
+  "order": 61,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::TShareMemoryMap::TryGetValue",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 284,
+          "condition": "",
+          "declaration": "bool TryGetValue(const K& key, V& value) const;",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "const K&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要定位的键。",
+              "constraints": []
+            },
+            {
+              "name": "value",
+              "type": "V&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "查找成功时接收值的副本，查找失败时保持原值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功复制时为 true，失败返回 false 并保留 value 原值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "视图未绑定、键不存在或无法取得值地址",
+          "effect": "返回 false，不改变 value。"
+        }
+      ],
+      "threading": "",
+      "lifetime": "",
+      "usage": "成功返回 true 并写入 value。句柄未绑定、键缺失或取不到值地址时返回 false，输出保持原值。",
+      "example": "UInt64 copy = 0;\nconst bool found = table.TryGetValue(id, copy);"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "grhi-6d61ed953277bc278e24",
+  "name": "GetColorFormat",
+  "description": "查询窗口当前交换链的颜色输出格式。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::ISurface::GetColorFormat",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 521,
+          "condition": "",
+          "declaration": "virtual TextureFormat GetColorFormat() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "TextureFormat",
+              "description": "返回当前窗口目标格式。未就绪或窗口已释放时为 Unknown。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "无法取得可识别的窗口格式",
+          "effect": "不要把 Unknown 当作窗口颜色目标来创建管线。等待窗口可用后再查询。"
+        }
+      ],
+      "threading": "在宿主窗口的创建线程调用。涉及命令时还须是取得该命令的线程。",
+      "lifetime": "返回的是当时的值。连接或交换链改变后旧值不能保证继续适用。",
+      "usage": "先确认格式就绪，再据此准备管线。改变呈现参数后重新检查，绘制时仍以实际 SurfaceFrame::Format 为准。",
+      "example": "// pipeline 是已缓存的窗口管线，surface 为有效连接。\nauto format = surface->GetColorFormat();\nif (format == TextureFormat::Unknown || pipeline->GetColorFormat() != format) return;"
+    }
+  }
+}

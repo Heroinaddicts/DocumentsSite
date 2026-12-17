@@ -1,0 +1,34 @@
+{
+  "id": "grhi-dbcf286d4dafbb1764ee",
+  "name": "IDevice",
+  "description": "管理同一适配器上的图形资源、窗口连接、命令和数据传输。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GRHI::IDevice",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 549,
+          "condition": "",
+          "declaration": "class IDevice {\npublic:\n    IDevice() = default;\n    virtual ~IDevice();\n    IDevice(const IDevice&) = delete;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "创建子对象或提交失败",
+          "effect": "立即查询该设备的 GetLastError。若连设备也未创建，查询所属 GRHIApi 的错误。"
+        }
+      ],
+      "threading": "在设备创建线程管理资源与窗口。每条命令在取得它的线程录制和收尾，不并发修改同一设备的状态。",
+      "lifetime": "由调用方管理设备。先结束并提交或取消全部命令，再销毁窗口连接与设备资源，最后删除设备。",
+      "usage": "通过 GRHIApi::CreateDevice 创建。资源只在所属设备上使用。提交后 GPU 仍可继续执行，按需同步读取图像，最后按依赖逆序销毁对象。",
+      "example": "// api 由宿主持有。局部资源在设备之前析构。\nstd::unique_ptr<IDevice> gpu(api->CreateDevice());\nif (!gpu) return;\nstd::unique_ptr<IBuffer> stream(gpu->CreateBuffer(BufferDesc{256}));\nif (!stream) {\n    std::string reason = gpu->GetLastError();\n    return;\n}"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "fd-40b66ced4fb590e3a6a1",
+  "name": "SystemError",
+  "description": "携带一次系统调用的错误类别、平台码和诊断信息。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::SystemError",
+      "header": "ISystemApi.h",
+      "source": "FoundationApi/ISystemApi.h",
+      "signatures": [
+        {
+          "line": 27,
+          "condition": "",
+          "declaration": "struct SystemError final {\n    eSystemErrorCode _Code = eSystemErrorCode::None;\n    Int64 _PlatformCode = 0;\n    std::string _Message;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Code",
+          "type": "eSystemErrorCode",
+          "value": "eSystemErrorCode::None",
+          "description": "跨平台错误类别，None 表示无错误。"
+        },
+        {
+          "name": "_PlatformCode",
+          "type": "Int64",
+          "value": "0",
+          "description": "底层系统返回的错误编号，未提供时默认为 0。"
+        },
+        {
+          "name": "_Message",
+          "type": "std::string",
+          "value": "",
+          "description": "供排查问题使用的诊断文本，程序分支优先判断 _Code。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "需要错误详情时传入可写对象地址，调用返回后结合指针或布尔结果检查。_PlatformCode 可能为 0，若需跨越下一次调用保留诊断应先复制。",
+      "example": "Foundation::SystemError error;\nauto* server = sys->CreateLocalIpcServer({}, &error);\nif (!server) std::fprintf(stderr, \"%s\\n\", error._Message.c_str());"
+    }
+  }
+}

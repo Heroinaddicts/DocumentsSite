@@ -1,0 +1,97 @@
+{
+  "id": "fd-0a29e5a74989b4e6dd45",
+  "name": "Memset",
+  "description": "把目标区域的前若干字节填成同一个值。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeMemory::Memset",
+      "header": "SafeMemory.hpp",
+      "source": "Utils/SafeMemory.hpp",
+      "signatures": [
+        {
+          "line": 16,
+          "condition": "",
+          "declaration": "__forceinline void Memset(void* destination, const std::size_t destinationSize, const int value, const std::size_t size);",
+          "parameters": [
+            {
+              "name": "destination",
+              "type": "void*",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "可供写入的目标内存起始地址。",
+              "constraints": [
+                {
+                  "operator": "lengthFrom",
+                  "value": "destinationSize",
+                  "description": "缓冲区有效长度由 destinationSize 指定。"
+                }
+              ]
+            },
+            {
+              "name": "destinationSize",
+              "type": "const std::size_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "目标起始地址之后的可用字节数。",
+              "constraints": []
+            },
+            {
+              "name": "value",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "填充值，仅取低 8 位。",
+              "constraints": []
+            },
+            {
+              "name": "size",
+              "type": "const std::size_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "本次要处理的字节数。",
+              "constraints": [
+                {
+                  "operator": "lte",
+                  "value": "destinationSize",
+                  "description": "处理长度不应超过可用容量。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "size > destinationSize",
+          "effect": "触发断言，继续执行时最多写入目标容量。"
+        }
+      ],
+      "threading": "",
+      "lifetime": "",
+      "usage": "依次传入起始地址、目标容量、填充值和填充长度。两种长度均按字节计，填充值仅取低 8 位。长度超过容量时触发断言，继续执行时最多写入容量大小。",
+      "example": "unsigned char bytes[8]{};\nFoundationUtils::SafeMemory::Memset(bytes, sizeof(bytes), 0xff, 4);"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "fd-74a97189d79006edfd63",
+  "name": "Start",
+  "description": "一次启动若干个共享同一上下文指针的工作线程。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::SafeThread::Start",
+      "header": "SafeThread.hpp",
+      "source": "Utils/SafeThread.hpp",
+      "signatures": [
+        {
+          "line": 23,
+          "condition": "",
+          "declaration": "bool Start(const int threadCount = 1, void* const context = nullptr);",
+          "parameters": [
+            {
+              "name": "threadCount",
+              "type": "const int",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "1",
+              "nullable": null,
+              "unit": "",
+              "description": "本批次要启动的线程数。",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "须为正值。"
+                }
+              ]
+            },
+            {
+              "name": "context",
+              "type": "void* const",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "nullptr",
+              "nullable": true,
+              "unit": "",
+              "description": "同批线程共享的用户上下文，借用至 Wait 返回。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "整批线程成功启动时为 true，已有未回收线程或启动失败时为 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "线程数无效、上一批未回收或创建失败",
+          "effect": "返回 false，本批不进入正常执行。"
+        }
+      ],
+      "threading": "",
+      "lifetime": "同批线程借用 context，直到 Wait 返回。",
+      "usage": "threadCount 默认为 1，必须大于 0。context 只借用至 Wait 返回。上批未回收、分配或创建失败时返回 false。新批部分创建失败会回收已创建线程，派生 Run 不会收到该批上下文。成功也要在下次启动前执行 Wait。",
+      "example": "// worker 的 Run 处理一次有限工作，state 存活到 Wait 返回。\nif (!worker.Start(2, &state)) return;\nworker.Wait();"
+    }
+  }
+}

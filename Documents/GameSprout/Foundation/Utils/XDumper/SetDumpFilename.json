@@ -1,0 +1,67 @@
+{
+  "id": "fd-8bcbd341b1f30056291b",
+  "name": "SetDumpFilename",
+  "description": "设置后续 Windows 转储的候选文件路径，或在 POSIX 上准备指定路径的父目录。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::XDumper::SetDumpFilename",
+      "header": "XDumper.hpp",
+      "source": "Utils/XDumper.hpp",
+      "signatures": [
+        {
+          "line": 30,
+          "condition": "",
+          "declaration": "void SetDumpFilename(const char* dumpName);",
+          "parameters": [
+            {
+              "name": "dumpName",
+              "type": "const char*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": true,
+              "unit": "",
+              "description": "以空字符结尾的 UTF-8 路径或文件名。使用含文件名的路径，避免以分隔符结尾。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "nullptr 或空串",
+                  "description": "忽略本次调用。"
+                },
+                {
+                  "operator": "note",
+                  "value": "32768",
+                  "description": "缓冲容量含终止符。Windows 按转换后的宽字符计，POSIX 按字节计。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "不返回状态。此调用准备目录和候选名称，不会立即生成转储。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "输入为空、Windows 名称转换失败或 POSIX 输入达到 32768 字节",
+          "effect": "直接返回，保留先前名称。"
+        },
+        {
+          "when": "拼接后路径过长或无法创建目录",
+          "effect": "接口不报告路径拼接或建目录错误。不能依赖候选文件最终存在。"
+        }
+      ],
+      "threading": "在启动阶段串行设置。文件名保存在共享缓冲区中，不要与其他设置操作或异常处理并发。",
+      "lifetime": "仅在调用期间借用 dumpName。名称复制到内部缓冲区，后续调用可以替换。",
+      "usage": "Windows 首次初始化时若已指定有效的产物根目录，会去掉输入中的目录部分，把文件放在该次运行和代次的目录内。否则输入路径直接替换原路径，单独的文件名相对于工作目录。发生异常时采用新建文件方式，重名会尝试追加后缀。POSIX 不会改写系统 core 命名策略，也不会把已有诊断上下文搬到新目录。",
+      "example": "#include <XDumper.hpp>\nvoid SetCrashFile() {\n    auto& dumper = FoundationUtils::XDumper::GetInstance({\"dumps\", \"demo\", \"1\"});\n    dumper.SetDumpFilename(\"capture.dmp\");\n}"
+    }
+  }
+}

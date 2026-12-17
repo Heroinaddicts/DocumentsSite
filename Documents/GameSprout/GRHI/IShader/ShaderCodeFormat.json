@@ -1,0 +1,66 @@
+{
+  "id": "grhi-2c39212b8132e383de0c",
+  "name": "ShaderCodeFormat",
+  "description": "标识 ShaderCode 所携带的目标代码格式。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GRHI::ShaderCodeFormat",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 148,
+          "condition": "",
+          "declaration": "enum class ShaderCodeFormat : uint8_t {\n    Unknown, // 未指定有效代码格式，不能用于创建 Shader。\n    SPIRV,   // Vulkan 使用的 SPIR-V 二进制代码。\n    DXBC,    // DirectX 字节码；能否使用取决于实际 SDL 设备支持。\n    DXIL,    // DirectX 中间语言二进制代码，供兼容的 Direct3D 12 设备使用。\n    MSL,     // Metal Shading Language 文本，由 Metal 编译器编译。\n    Metallib // Apple 工具链生成的 Metal Shader 库二进制。\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Unknown",
+          "type": "GRHI::ShaderCodeFormat",
+          "value": "0",
+          "description": "缺少可用格式，不能被选作程序代码。"
+        },
+        {
+          "name": "SPIRV",
+          "type": "GRHI::ShaderCodeFormat",
+          "value": "1",
+          "description": "Vulkan 使用的 SPIR-V 二进制。"
+        },
+        {
+          "name": "DXBC",
+          "type": "GRHI::ShaderCodeFormat",
+          "value": "2",
+          "description": "DirectX 字节码，取决于实际设备报告的支持情况。"
+        },
+        {
+          "name": "DXIL",
+          "type": "GRHI::ShaderCodeFormat",
+          "value": "3",
+          "description": "兼容 Direct3D 12 设备可用的 DXIL 二进制。"
+        },
+        {
+          "name": "MSL",
+          "type": "GRHI::ShaderCodeFormat",
+          "value": "4",
+          "description": "Metal 源文本，字节数必须包含末尾的空字符。"
+        },
+        {
+          "name": "Metallib",
+          "type": "GRHI::ShaderCodeFormat",
+          "value": "5",
+          "description": "Metal 工具链生成的二进制库。"
+        }
+      ],
+      "errors": [],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "值本身不拥有设备资源。使用时按值复制，修改本地副本不会改变已创建的对象。",
+      "usage": "将同一阶段的不同平台产物按优先级排列。设备跳过不支持的格式，选中兼容项后直接尝试创建。",
+      "example": "// device 上分别准备了同一顶点程序的 SPIR-V 和 DXIL 字节数组。\nShaderCode variants[]{\n    {ShaderCodeFormat::SPIRV, spirv.data(), spirv.size(), \"main\"},\n    {ShaderCodeFormat::DXIL, dxil.data(), dxil.size(), \"main\"}\n};\nShaderDesc desc{ShaderStage::Vertex, variants, 2};\nstd::unique_ptr<IShader> shader(device->CreateShader(desc));\nif (!shader) return;"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "fd-455c9f122dadf69fc7b7",
+  "name": "Time::Minute",
+  "description": "用毫秒表示一分钟。",
+  "order": 32,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "FoundationUtils::SafeSystem::Time::Minute",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 47,
+          "condition": "",
+          "declaration": "Minute = 60 * Second;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "值为 60 × Second，即 60,000 毫秒。用于构造采用毫秒单位的周期。",
+      "example": "constexpr int periodMs = 5 * FoundationUtils::SafeSystem::Time::Minute;"
+    }
+  }
+}

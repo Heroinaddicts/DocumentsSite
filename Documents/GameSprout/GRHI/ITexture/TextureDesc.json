@@ -1,0 +1,71 @@
+{
+  "id": "grhi-928cda2bd986fe6163b5",
+  "name": "TextureDesc",
+  "description": "指定单采样纹理的尺寸、编码、可用操作和 mip 链长度。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GRHI::TextureDesc",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 78,
+          "condition": "",
+          "declaration": "struct TextureDesc {\n    uint32_t Width = 0;\n    uint32_t Height = 0;\n    TextureFormat Format = TextureFormat::RGBA8_UNorm;\n    TextureUsage Usage = TextureUsage::Sampled;\n    uint32_t MipLevels = 1;\n    TextureDimension Dimension = TextureDimension::Texture2D;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Width",
+          "type": "uint32_t",
+          "value": "0",
+          "description": "第 0 级的像素宽度，必须大于 0。"
+        },
+        {
+          "name": "Height",
+          "type": "uint32_t",
+          "value": "0",
+          "description": "第 0 级的像素高度，必须大于 0。立方体要求与宽度相同。"
+        },
+        {
+          "name": "Format",
+          "type": "TextureFormat",
+          "value": "TextureFormat::RGBA8_UNorm",
+          "description": "默认 RGBA8_UNorm，决定上传字节解释方式和附件格式。"
+        },
+        {
+          "name": "Usage",
+          "type": "TextureUsage",
+          "value": "TextureUsage::Sampled",
+          "description": "默认 Sampled，需绘制时另加对应目标用途。"
+        },
+        {
+          "name": "MipLevels",
+          "type": "uint32_t",
+          "value": "1",
+          "description": "默认 1。取值从 1 到最大边长的二进制位数，包含第 0 级。"
+        },
+        {
+          "name": "Dimension",
+          "type": "TextureDimension",
+          "value": "TextureDimension::Texture2D",
+          "description": "默认 Texture2D。Cube 按六个等尺寸的正方形面分配。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "尺寸、级数、用途或格式非法",
+          "effect": "创建返回 nullptr。检查设备错误，修正描述后重新创建。"
+        }
+      ],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "描述只在创建调用中读取，修改描述不会重设纹理。",
+      "usage": "先填写正的像素尺寸。CreateTexture 不自动生成 mip，未写入的内容未定义。深度纹理使用 D32_Float 和 DepthStencilTarget，初值通过 Pass 清除。",
+      "example": "// device 为当前设备。先创建可写且可采样的离屏纹理。\nTextureDesc desc{512, 256};\ndesc.Format = TextureFormat::RGBA16_Float;\ndesc.Usage = TextureUsage::ColorTarget | TextureUsage::Sampled;\nstd::unique_ptr<ITexture> target(device->CreateTexture(desc));\nif (!target) return;\nauto view = target->GetColorTargetView();\nif (!view.Token) return;\n// 把 view 交给 Pass。提交后才能销毁 target。"
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "id": "grhi-4abb3055cfb9cc0767ab",
+  "name": "GraphicsPipelineDesc",
+  "description": "将着色程序、输出格式、图元、混合、深度及输入布局固定为一组管线状态。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GRHI::GraphicsPipelineDesc",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 231,
+          "condition": "",
+          "declaration": "struct GraphicsPipelineDesc {\n    IShader* VertexShader = nullptr;\n    IShader* FragmentShader = nullptr;\n    TextureFormat ColorFormat = TextureFormat::Unknown;\n    PrimitiveType Primitive = PrimitiveType::TriangleList;\n    CullMode Cull = CullMode::None;\n    FrontFace Winding = FrontFace::CounterClockwise;\n    BlendMode Blend = BlendMode::Opaque;\n    const VertexBindingDesc* VertexBindings = nullptr;\n    size_t VertexBindingCount = 0;\n    const VertexAttributeDesc* VertexAttributes = nullptr;\n    size_t VertexAttributeCount = 0;\n    TextureFormat DepthFormat = TextureFormat::Unknown;\n    bool DepthTest = false;\n    bool DepthWrite = false;\n    CompareOp DepthCompare = CompareOp::LessEqual;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "VertexShader",
+          "type": "IShader*",
+          "value": "nullptr",
+          "description": "设备创建的有效顶点程序。"
+        },
+        {
+          "name": "FragmentShader",
+          "type": "IShader*",
+          "value": "nullptr",
+          "description": "同设备的有效片元程序，仅深度管线也需要提供。"
+        },
+        {
+          "name": "ColorFormat",
+          "type": "TextureFormat",
+          "value": "TextureFormat::Unknown",
+          "description": "颜色附件实际格式。Unknown 表示无颜色附件，不能以 D32_Float 作为颜色格式。"
+        },
+        {
+          "name": "Primitive",
+          "type": "PrimitiveType",
+          "value": "PrimitiveType::TriangleList",
+          "description": "图元组装方式，默认 TriangleList。"
+        },
+        {
+          "name": "Cull",
+          "type": "CullMode",
+          "value": "CullMode::None",
+          "description": "指定舍弃的朝向，默认 None。"
+        },
+        {
+          "name": "Winding",
+          "type": "FrontFace",
+          "value": "FrontFace::CounterClockwise",
+          "description": "定义正面，默认 CounterClockwise。"
+        },
+        {
+          "name": "Blend",
+          "type": "BlendMode",
+          "value": "BlendMode::Opaque",
+          "description": "颜色混合方式，默认 Opaque。"
+        },
+        {
+          "name": "VertexBindings",
+          "type": "const VertexBindingDesc*",
+          "value": "nullptr",
+          "description": "输入流数组，每个绑定至少有一个属性引用。"
+        },
+        {
+          "name": "VertexBindingCount",
+          "type": "size_t",
+          "value": "0",
+          "description": "输入流条目数，范围 0 到 16，非零时必须提供数组。"
+        },
+        {
+          "name": "VertexAttributes",
+          "type": "const VertexAttributeDesc*",
+          "value": "nullptr",
+          "description": "顶点属性数组，各输入位置唯一。"
+        },
+        {
+          "name": "VertexAttributeCount",
+          "type": "size_t",
+          "value": "0",
+          "description": "属性条目数，范围 0 到 16，非零时必须提供数组。"
+        },
+        {
+          "name": "DepthFormat",
+          "type": "TextureFormat",
+          "value": "TextureFormat::Unknown",
+          "description": "无深度时为 Unknown，有深度时为 D32_Float。"
+        },
+        {
+          "name": "DepthTest",
+          "type": "bool",
+          "value": "false",
+          "description": "默认关闭。开启深度比较须提供深度格式。"
+        },
+        {
+          "name": "DepthWrite",
+          "type": "bool",
+          "value": "false",
+          "description": "默认关闭。允许写深度时须提供深度格式。"
+        },
+        {
+          "name": "DepthCompare",
+          "type": "CompareOp",
+          "value": "CompareOp::LessEqual",
+          "description": "深度测试的比较方式，默认 LessEqual。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "程序阶段或归属错误、附件组合不合法、布局越界或格式不受支持",
+          "effect": "CreateGraphicsPipeline 返回 nullptr，从设备复制错误后修正描述。"
+        }
+      ],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "创建时借用程序和两组数组，成功后的管线独立于这两份程序，调用方可删除程序对象。",
+      "usage": "颜色和深度格式都必须与目标一致。仅深度绘制用 Unknown 颜色、D32_Float 深度、Opaque 混合及无颜色输出的片元程序。由顶点编号生成位置时可省略整个输入布局。",
+      "example": "// device 上的 vs 分别在位置 0、1 读取 float3 和 float2，fs 输出颜色。\nVertexBindingDesc stream{0, 20, VertexInputRate::Vertex};\nVertexAttributeDesc attrs[]{\n    {0, 0, VertexFormat::Float3, 0},\n    {1, 0, VertexFormat::Float2, 12}\n};\nGraphicsPipelineDesc desc{vs, fs, TextureFormat::RGBA8_UNorm};\ndesc.DepthFormat = TextureFormat::D32_Float;\ndesc.DepthTest = true;\ndesc.DepthWrite = true;\ndesc.VertexBindings = &stream;\ndesc.VertexBindingCount = 1;\ndesc.VertexAttributes = attrs;\ndesc.VertexAttributeCount = 2;\nstd::unique_ptr<IGraphicsPipeline> pso(device->CreateGraphicsPipeline(desc));\nif (!pso) return;"
+    }
+  }
+}

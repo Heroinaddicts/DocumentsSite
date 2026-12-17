@@ -1,0 +1,35 @@
+{
+  "id": "fd-a9c13015b46f53e789fe",
+  "name": "ISystemIpcServer::Close",
+  "description": "停止接受新连接并关闭已接入的连接。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ISystemIpcServer::Close",
+      "header": "ISystemApi.h",
+      "source": "FoundationApi/ISystemApi.h",
+      "signatures": [
+        {
+          "line": 132,
+          "condition": "",
+          "declaration": "virtual void Close() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "关闭可能等待监听和读写线程结束。后续 Update 仍可能交付已排队通知。仍持有服务对象时应再调用 Release。",
+      "example": "server->Close();\nserver->Release();\nserver = nullptr;"
+    }
+  }
+}

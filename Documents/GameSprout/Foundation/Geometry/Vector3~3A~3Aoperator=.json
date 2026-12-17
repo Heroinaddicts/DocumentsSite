@@ -1,0 +1,53 @@
+{
+  "id": "fd-0fc7a5e6a74a0d5ee5b0",
+  "name": "Vector3::operator=",
+  "description": "按分量复制坐标。",
+  "order": 32,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::Vector3::operator=",
+      "header": "Geometry/Vector3.h",
+      "source": "FoundationApi/Geometry/Vector3.h",
+      "signatures": [
+        {
+          "line": 65,
+          "condition": "",
+          "declaration": "__forceinline Vector3& operator=(const float* v);",
+          "parameters": [
+            {
+              "name": "v",
+              "type": "const float*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "提供连续的 3 个分量，按坐标顺序复制。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "3",
+                  "description": "数组至少包含 3 个可读元素。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector3&",
+              "description": "完成分量复制后的向量引用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入至少含 3 个连续 float 的有效地址。复制后不保留原指针。",
+      "example": "using namespace Foundation;\nfloat values[] = {3,4,0};\nVector3 v;\nv = values;"
+    }
+  }
+}

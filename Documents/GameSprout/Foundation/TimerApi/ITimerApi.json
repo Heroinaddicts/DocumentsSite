@@ -1,0 +1,29 @@
+{
+  "id": "fd-57395aa7683f8d6fc22d",
+  "name": "ITimerApi",
+  "description": "按接收对象、整数编号和上下文值管理定时任务。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::ITimerApi",
+      "header": "ITimerApi.h",
+      "source": "FoundationApi/ITimerApi.h",
+      "signatures": [
+        {
+          "line": 27,
+          "condition": "",
+          "declaration": "class ITimerApi {\npublic:\n    virtual ~ITimerApi();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "从 FoundationApi::TimerApi() 借用，服务由宿主拥有。将登记、查询、暂停、恢复与停止放在驱动 Update 的同一线程。到期处理依赖宿主持续更新，暂停和强制结束通知则发生在直接调用期间。",
+      "example": "Foundation::ITimerApi* timers = api->TimerApi();\nif (timers) {\n    timers->StartTimer(&receiver, 7, 50, 1, 50, 42, __FILE__, __LINE__);\n}"
+    }
+  }
+}

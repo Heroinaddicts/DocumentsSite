@@ -1,0 +1,77 @@
+{
+  "id": "grhi-9e4b5227f15d37e1a92f",
+  "name": "ShaderCode",
+  "description": "把一个着色程序版本的代码、入口名及资源槽数放在一起。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GRHI::ShaderCode",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 158,
+          "condition": "",
+          "declaration": "struct ShaderCode {\n    ShaderCodeFormat Format = ShaderCodeFormat::Unknown;\n    const void* Data = nullptr;\n    size_t DataSize = 0;\n    const char* EntryPoint = \"main\";\n    uint32_t SamplerCount = 0;\n    uint32_t UniformBufferCount = 0;\n    uint32_t VertexStorageBufferCount = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Format",
+          "type": "ShaderCodeFormat",
+          "value": "ShaderCodeFormat::Unknown",
+          "description": "该版本的代码格式，由实际设备判断是否支持。"
+        },
+        {
+          "name": "Data",
+          "type": "const void*",
+          "value": "nullptr",
+          "description": "非空的原始代码地址。使用二进制格式时保留全部字节。"
+        },
+        {
+          "name": "DataSize",
+          "type": "size_t",
+          "value": "0",
+          "description": "正的代码字节数。MSL 须计入最后的空字符。"
+        },
+        {
+          "name": "EntryPoint",
+          "type": "const char*",
+          "value": "\"main\"",
+          "description": "以空字符结尾的非空函数名，默认 main，应与产物一致。"
+        },
+        {
+          "name": "SamplerCount",
+          "type": "uint32_t",
+          "value": "0",
+          "description": "片元阶段纹理和采样器的配对槽数，最多 16。顶点阶段须为 0。"
+        },
+        {
+          "name": "UniformBufferCount",
+          "type": "uint32_t",
+          "value": "0",
+          "description": "当前阶段的常量缓冲槽数，最多 4。"
+        },
+        {
+          "name": "VertexStorageBufferCount",
+          "type": "uint32_t",
+          "value": "0",
+          "description": "顶点阶段的只读存储槽数，最多 8。片元阶段须为 0。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "首个兼容版本的元数据非法、入口为空或代码创建失败",
+          "effect": "CreateShader 返回 nullptr，不再试后续同格式版本。"
+        }
+      ],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "代码和入口名只在 CreateShader 调用中借用。程序创建成功后可释放源数组。",
+      "usage": "声明数量须匹配实际编译布局，槽位从 0 连续编号。片元采样器、顶点存储和两个阶段的常量分开计数。",
+      "example": "// spirv 是片元程序的 SPIR-V 字节数组，入口 main，使用一对采样器和一个常量槽。\nShaderCode code{ShaderCodeFormat::SPIRV, spirv.data(), spirv.size()};\ncode.SamplerCount = 1;\ncode.UniformBufferCount = 1;\nShaderDesc desc{ShaderStage::Fragment, &code, 1};\nstd::unique_ptr<IShader> shader(device->CreateShader(desc));\nif (!shader) return;"
+    }
+  }
+}

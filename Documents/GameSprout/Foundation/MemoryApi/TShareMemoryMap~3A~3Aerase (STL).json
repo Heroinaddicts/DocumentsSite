@@ -1,0 +1,47 @@
+{
+  "id": "fd-d47f2d793a1409472aee",
+  "name": "TShareMemoryMap::erase (STL)",
+  "description": "移除指定键和对应的值。",
+  "order": 65,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::TShareMemoryMap::erase",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 315,
+          "condition": "",
+          "declaration": "bool erase(const K& key);",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "const K&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要定位的键。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功移除指定键时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "对应 Erase 的小写入口。找到并成功删除时返回 true。未绑定或键不存在时返回 false。删除后该项的引用和迭代器不再有效。",
+      "example": "const bool removed = table.erase(id);"
+    }
+  }
+}

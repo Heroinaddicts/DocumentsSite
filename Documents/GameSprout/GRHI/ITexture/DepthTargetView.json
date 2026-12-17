@@ -1,0 +1,41 @@
+{
+  "id": "grhi-1ab5181330d5e0281463",
+  "name": "DepthTargetView",
+  "description": "引用一个 D32_Float 深度目标供 Pass 读写。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GRHI::DepthTargetView",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 274,
+          "condition": "",
+          "declaration": "struct DepthTargetView {\n    uint64_t Token = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Token",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "深度附件的设备标记。0 表示省略该附件，不能用资源 _Guid 替代。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "标记无效、格式错误或目标大小不匹配",
+          "effect": "BeginRenderPass 返回 nullptr 并标记录制失败。"
+        }
+      ],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "不持有纹理，纹理释放即失效。命令结束前须保留纹理。",
+      "usage": "通过带 DepthStencilTarget 用途的纹理获取。和颜色目标同时使用时，两者像素尺寸必须相同。",
+      "example": "// 从设备取得深度附件的非拥有型视图。\nTextureDesc desc{512, 512, TextureFormat::D32_Float, TextureUsage::DepthStencilTarget};\nstd::unique_ptr<ITexture> image(device->CreateTexture(desc));\nif (!image) return;\nDepthTargetView view = image->GetDepthTargetView();\nif (!view.Token) return;\n// 使用该视图的所有命令须在 image 析构前收尾。"
+    }
+  }
+}

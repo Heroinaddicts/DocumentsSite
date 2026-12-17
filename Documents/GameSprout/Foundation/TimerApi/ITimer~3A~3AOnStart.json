@@ -1,0 +1,69 @@
+{
+  "id": "fd-12717ea452a7c0d24564",
+  "name": "ITimer::OnStart",
+  "description": "首次到期时，在第一次 OnTimer 之前通知接收者。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITimer::OnStart",
+      "header": "ITimerApi.h",
+      "source": "FoundationApi/ITimerApi.h",
+      "signatures": [
+        {
+          "line": 19,
+          "condition": "",
+          "declaration": "virtual void OnStart(const int, const UInt64, const Int64);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "登记时的定时器编号。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const UInt64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "登记时按值传入的上下文。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const Int64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "ms",
+              "description": "首次派发时的系统时钟时间戳。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由时间轮在宿主更新线程同步派发。",
+      "lifetime": "通知期间不要释放正在执行回调的接收对象。",
+      "usage": "受保护的扩展点，供派生类实现或使用。\n参数依次为登记的 id、context 和本次派发的系统时间戳 tick，单位毫秒。由宿主 Update 线程调用一次，与紧随其后的 OnTimer 共用 tick。启动调用本身不会触发 OnStart。若首次到期前被停止则不会收到本通知。避免在此停止同一项，当前实现会检查该项仍有效。",
+      "example": "// ITimer 派生类内\nInt64 startedAt = 0;\nvoid OnStart(int id, UInt64 context, Int64 tick) override {\n    if (id == 7 && context == 42) startedAt = tick;\n}"
+    }
+  }
+}

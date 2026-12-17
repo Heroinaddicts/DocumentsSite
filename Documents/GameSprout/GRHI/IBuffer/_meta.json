@@ -1,0 +1,6 @@
+{
+  "id": "grhi-957f2616d1f868fe45a3",
+  "name": "IBuffer",
+  "description": "顶点、索引与存储缓冲的初始化和更新范围。",
+  "order": 5
+}

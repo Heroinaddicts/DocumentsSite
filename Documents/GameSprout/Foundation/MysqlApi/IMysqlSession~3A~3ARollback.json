@@ -1,0 +1,47 @@
+{
+  "id": "fd-eddf22664fa65264be33",
+  "name": "IMysqlSession::Rollback",
+  "description": "请求撤销当前会话中尚未提交的事务。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IMysqlSession::Rollback",
+      "header": "IMysqlApi.h",
+      "source": "FoundationApi/IMysqlApi.h",
+      "signatures": [
+        {
+          "line": 92,
+          "condition": "",
+          "declaration": "virtual void Rollback(const fMysqlQueryCallback& fun) = 0;",
+          "parameters": [
+            {
+              "name": "fun",
+              "type": "const fMysqlQueryCallback&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次数据库操作的结果回调。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "在原会话排队发送 ROLLBACK。回调中检查 Success() 和 _Error，失去连接时不能由新的会话代为回滚。",
+      "example": "// 在开启该事务的同一会话处理失败。\ndb->Rollback(onResult);"
+    }
+  }
+}

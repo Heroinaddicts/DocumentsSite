@@ -1,0 +1,91 @@
+{
+  "id": "fd-01183645c566abd37c53",
+  "name": "ITcpSession::DispatchReceive",
+  "description": "使用派发句柄调用会话的接收处理函数。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITcpSession::DispatchReceive",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 180,
+          "condition": "",
+          "declaration": "static bool DispatchReceive( TcpSessionDispatchHandle dispatchHandle, const void* const content, const int size, OUT int& consumed );",
+          "parameters": [
+            {
+              "name": "dispatchHandle",
+              "type": "TcpSessionDispatchHandle",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "用于定位仍存活的目标会话的派发句柄。",
+              "constraints": []
+            },
+            {
+              "name": "content",
+              "type": "const void* const",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次接收的连续可读数据，仅在回调期间有效。",
+              "constraints": [
+                {
+                  "operator": "lengthFrom",
+                  "value": "size",
+                  "description": "缓冲区有效长度由 size 指定。"
+                }
+              ]
+            },
+            {
+              "name": "size",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "本次操作涉及的有效字节数。",
+              "constraints": []
+            },
+            {
+              "name": "consumed",
+              "type": "int&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "接收处理回调实际报告的已消费字节数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "会话仍有效并已调用 OnReceive 时为 true，消费长度另写入 consumed。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "派发句柄已失效",
+          "effect": "返回 false，consumed 为 0。"
+        }
+      ],
+      "threading": "",
+      "lifetime": "",
+      "usage": "先将 consumed 置零。会话失效时返回 false，否则同步调用 OnReceive，把回调返回值写入 consumed。调用方负责维护缓冲区并校验消费范围。",
+      "example": "using DispatchReceiveFn = decltype(&Foundation::ITcpSession::DispatchReceive);"
+    }
+  }
+}

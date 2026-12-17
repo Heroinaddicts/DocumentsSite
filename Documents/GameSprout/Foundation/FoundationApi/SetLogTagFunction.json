@@ -1,0 +1,47 @@
+{
+  "id": "fd-11e9cb7c262ff7817e3a",
+  "name": "SetLogTagFunction",
+  "description": "设置格式化日志时使用的级别标签函数。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::FoundationApi::SetLogTagFunction",
+      "header": "FoundationApi.h",
+      "source": "FoundationApi/FoundationApi.h",
+      "signatures": [
+        {
+          "line": 63,
+          "condition": "",
+          "declaration": "virtual void SetLogTagFunction(const fGetLogTagByLevel function) = 0;",
+          "parameters": [
+            {
+              "name": "function",
+              "type": "const fGetLogTagByLevel",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "根据整数日志等级生成显示标签的函数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "在 Initialize 成功之后、SetLogInfo 之前配置一次。传入返回 std::string 的普通函数或无捕获 lambda。未配置时使用 [Unknown]。启动写入后不要并发替换。",
+      "example": "api->SetLogTagFunction([](int level) -> std::string {\n    return level == static_cast<int>(Foundation::eLogLevel::Error)\n        ? \"[Error]\" : \"[Log]\";\n});"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "fd-cf3fd2460cc9b38c3ada",
+  "name": "CharToBits",
+  "description": "按从高到低的顺序展开 8 位整数。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeBit::CharToBits",
+      "header": "SafeBit.hpp",
+      "source": "Utils/SafeBit.hpp",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "__forceinline std::vector<bool> CharToBits(Int8 c);",
+          "parameters": [
+            {
+              "name": "c",
+              "type": "Int8",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待分解为 8 个二进制位的整数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::vector<bool>",
+              "description": "高位在前的位向量。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "返回长度固定为 8 的 std::vector<bool>。下标 0 对应最高位，下标 7 对应最低位。可将结果传给 BitsToInt8 还原数值。",
+      "example": "auto bits = FoundationUtils::SafeBit::CharToBits(5);\n// 末三位是 true、false、true"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "fd-2e9ad2cb35301ffb1305",
+  "name": "_isBase64",
+  "description": "判断单个字符是否属于 Base64 字母表。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::XBase64::_isBase64",
+      "header": "XBase64.hpp",
+      "source": "Utils/XBase64.hpp",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "__forceinline bool _isBase64(char c);",
+          "parameters": [
+            {
+              "name": "c",
+              "type": "char",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待判断是否属于 Base64 字符集的字节。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "字符属于 Base64 字符集时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "对英文字母、数字、加号和斜线返回 true。等号、空白和其他字符返回 false。校验完整编码时需另行检查填充位置和长度。",
+      "example": "bool valid = FoundationUtils::XBase64::_isBase64('+'); // true"
+    }
+  }
+}

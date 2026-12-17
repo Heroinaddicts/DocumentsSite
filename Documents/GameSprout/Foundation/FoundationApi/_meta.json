@@ -1,0 +1,6 @@
+{
+  "id": "fd-0c467828292e8d8282dd",
+  "name": "FoundationApi",
+  "description": "创建实例、启动和更新服务、日志配置及服务访问入口。",
+  "order": 11
+}

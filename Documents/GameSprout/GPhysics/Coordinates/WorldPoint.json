@@ -1,0 +1,48 @@
+{
+  "id": "gphysics-worldpoint",
+  "name": "WorldPoint",
+  "description": "以双精度米坐标保存世界空间中的一点。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GPhysics::WorldPoint",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 21,
+          "condition": "",
+          "declaration": "struct WorldPoint {\n    double X = 0, Y = 0, Z = 0;\n    bool operator==(const WorldPoint &) const = default;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "X",
+          "type": "double",
+          "value": "0",
+          "description": "世界 X 坐标，单位为米。"
+        },
+        {
+          "name": "Y",
+          "type": "double",
+          "value": "0",
+          "description": "世界 Y 坐标，单位为米。"
+        },
+        {
+          "name": "Z",
+          "type": "double",
+          "value": "0",
+          "description": "世界 Z 坐标，单位为米。"
+        }
+      ],
+      "errors": [],
+      "threading": "可在任意线程构造和复制独立值。共享同一对象时，调用方需同步写入。",
+      "lifetime": "按值保存，不借用物理世界或外部存储。",
+      "usage": "用于刚体位置、接触点、射线起点与命中位置。求两点之差时保留双精度，再将结果写入 Vector3d，避免大坐标处丢失小位移。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleWorldPoint() {\n    using namespace GPhysics;\n    WorldPoint a{100000.0, 0, 0};\n    WorldPoint b{100000.001, 0, 0};\n    Vector3d delta{b.X - a.X, b.Y - a.Y, b.Z - a.Z};\n    return delta.X > 0.00099 && delta.X < 0.00101;\n}"
+    }
+  }
+}

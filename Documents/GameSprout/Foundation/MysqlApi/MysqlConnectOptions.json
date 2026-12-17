@@ -1,0 +1,96 @@
+{
+  "id": "fd-e1e95a902954e0f1689d",
+  "name": "MysqlConnectOptions",
+  "description": "配置 MySQL 目标、三类超时、TLS 与多语句选项。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::MysqlConnectOptions",
+      "header": "IMysqlApi.h",
+      "source": "FoundationApi/IMysqlApi.h",
+      "signatures": [
+        {
+          "line": 19,
+          "condition": "",
+          "declaration": "struct MysqlConnectOptions {\n    std::string _Host;\n    UInt16 _Port = 3306;\n    std::string _Database;\n    std::string _Username;\n    std::string _Password;\n    UInt32 _ConnectTimeoutMilliseconds = 10000;\n    UInt32 _ReadTimeoutMilliseconds = 30000;\n    UInt32 _WriteTimeoutMilliseconds = 30000;\n    bool _AllowMultiStatements = false;\n    eMysqlTlsMode _TlsMode = eMysqlTlsMode::Preferred;\n    std::string _TlsCaFile;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Host",
+          "type": "std::string",
+          "value": "",
+          "description": "数据库服务所在的主机名或地址，交给客户端库解析。"
+        },
+        {
+          "name": "_Port",
+          "type": "UInt16",
+          "value": "3306",
+          "description": "数据库服务端口，范围 1 至 65535，默认 3306。"
+        },
+        {
+          "name": "_Database",
+          "type": "std::string",
+          "value": "",
+          "description": "连接成功后使用的默认数据库，留空时不预选数据库。"
+        },
+        {
+          "name": "_Username",
+          "type": "std::string",
+          "value": "",
+          "description": "用于建立数据库会话的账户名。"
+        },
+        {
+          "name": "_Password",
+          "type": "std::string",
+          "value": "",
+          "description": "该账户的连接口令，避免写入日志或错误详情。"
+        },
+        {
+          "name": "_ConnectTimeoutMilliseconds",
+          "type": "UInt32",
+          "value": "10000",
+          "description": "建立连接的正数毫秒时限，默认 10000，传给客户端库前向上取整至秒。"
+        },
+        {
+          "name": "_ReadTimeoutMilliseconds",
+          "type": "UInt32",
+          "value": "30000",
+          "description": "从服务端读取数据的正数毫秒时限，默认 30000，向上取整至秒。"
+        },
+        {
+          "name": "_WriteTimeoutMilliseconds",
+          "type": "UInt32",
+          "value": "30000",
+          "description": "向服务端写入数据的正数毫秒时限，默认 30000，向上取整至秒。"
+        },
+        {
+          "name": "_AllowMultiStatements",
+          "type": "bool",
+          "value": "false",
+          "description": "是否允许一次请求执行多条 SQL。选项对象默认关闭，按独立参数连接的重载会开启。"
+        },
+        {
+          "name": "_TlsMode",
+          "type": "eMysqlTlsMode",
+          "value": "eMysqlTlsMode::Preferred",
+          "description": "连接的加密和证书验证要求，默认 Preferred。"
+        },
+        {
+          "name": "_TlsCaFile",
+          "type": "std::string",
+          "value": "",
+          "description": "用于验证服务端证书的 CA 文件路径，非空时才传给客户端库。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "端口默认 3306。连接超时默认 10000 毫秒，读写各 30000 毫秒，均需大于零，传给驱动时向上取整至秒。库名为空表示不指定默认库。_AllowMultiStatements 默认为 false。",
+      "example": "Foundation::MysqlConnectOptions opts;\nopts._ConnectTimeoutMilliseconds = 5000;\nopts._AllowMultiStatements = false;"
+    }
+  }
+}

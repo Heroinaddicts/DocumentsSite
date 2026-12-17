@@ -1,0 +1,6 @@
+{
+  "id": "gphysics-root",
+  "name": "GPhysics",
+  "description": "GPhysics 公共 C++ 接口，涵盖物理世界、碰撞形状、网格处理、刚体控制、接触与空间查询。",
+  "order": 20
+}

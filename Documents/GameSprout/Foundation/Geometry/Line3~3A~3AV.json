@@ -1,0 +1,35 @@
+{
+  "id": "fd-22c2cb51b769f71eca46",
+  "name": "Line3::V",
+  "description": "计算从起点到终点的位移向量。",
+  "order": 45,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::Line3::V",
+      "header": "Geometry/Line.h",
+      "source": "FoundationApi/Geometry/Line.h",
+      "signatures": [
+        {
+          "line": 27,
+          "condition": "",
+          "declaration": "__forceinline Vector3 V() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector3",
+              "description": "线段的终点减去起点所得的位移向量。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "返回 _End 减去 _Start 的结果。调用 Length() 可以取得线段长度。",
+      "example": "using namespace Foundation;\nLine3 line;\nline._End = {3,4,0};\nauto delta = line.V();"
+    }
+  }
+}

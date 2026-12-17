@@ -1,0 +1,35 @@
+{
+  "id": "fd-b2ff5c9af046002ab7bb",
+  "name": "TShareMemoryMap::Size",
+  "description": "读取共享表的记录数。",
+  "order": 47,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::TShareMemoryMap::Size",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 218,
+          "condition": "",
+          "declaration": "UInt64 Size() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "UInt64",
+              "description": "表中实际存储的键值对数量。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "未绑定或空表均返回零。如需区分加载失败，先检查句柄是否有效。",
+      "example": "const auto count = table.Size();"
+    }
+  }
+}

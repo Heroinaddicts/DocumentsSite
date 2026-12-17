@@ -1,0 +1,29 @@
+{
+  "id": "fd-f979f30aa7090f5f45ec",
+  "name": "ITaskContext",
+  "description": "为一次任务执行提供任务编号、取消标记和受管结果槽位。",
+  "order": 29,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::ITaskContext",
+      "header": "ITaskApi.h",
+      "source": "FoundationApi/ITaskApi.h",
+      "signatures": [
+        {
+          "line": 55,
+          "condition": "",
+          "declaration": "class ITaskContext {\npublic:\n    virtual ~ITaskContext();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "工作函数获得可写引用，完成函数借用只读引用。可以传递一份由任务拥有的数据，不得在回调结束后继续使用上下文或其内部地址。",
+      "example": "Foundation::fTask work = [](Int64& code, Foundation::ITaskContext& context) {\n    if (context.IsCancellationRequested()) return false;\n    code = 0;\n    return true;\n};"
+    }
+  }
+}

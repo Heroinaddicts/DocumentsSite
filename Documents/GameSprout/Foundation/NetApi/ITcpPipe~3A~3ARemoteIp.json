@@ -1,0 +1,35 @@
+{
+  "id": "fd-8c47957ec2824e165905",
+  "name": "ITcpPipe::RemoteIp",
+  "description": "取得管道记录的对端地址文本。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITcpPipe::RemoteIp",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 53,
+          "condition": "",
+          "declaration": "virtual std::string RemoteIp() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::string",
+              "description": "会话对端地址文本。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "按值返回字符串。普通 TCP 在连接就绪前可能为空，其他管道实现可能返回名称。",
+      "example": "using RemoteIpFn = decltype(&Foundation::ITcpPipe::RemoteIp);"
+    }
+  }
+}

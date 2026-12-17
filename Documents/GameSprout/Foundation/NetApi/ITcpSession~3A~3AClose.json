@@ -1,0 +1,35 @@
+{
+  "id": "fd-21b3b48028276ba7e3ee",
+  "name": "ITcpSession::Close",
+  "description": "停止本地 TCP 会话收发。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITcpSession::Close",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 250,
+          "condition": "",
+          "declaration": "__forceinline void Close() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "在 Update 线程调用。普通 TCP 立即停止后续发送与新接收回调，允许丢弃待发数据。终态随更新通知。无管道或重复关闭时无操作。",
+      "example": "using CloseFn = decltype(&Foundation::ITcpSession::Close);"
+    }
+  }
+}

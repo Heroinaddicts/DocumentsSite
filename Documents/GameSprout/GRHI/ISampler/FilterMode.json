@@ -1,0 +1,42 @@
+{
+  "id": "grhi-36329c1ac81eb2b317e1",
+  "name": "FilterMode",
+  "description": "决定采样时取最近样本还是在相邻样本之间插值。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GRHI::FilterMode",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 118,
+          "condition": "",
+          "declaration": "enum class FilterMode : uint8_t {\n    Nearest, // 使用最近的像素，边缘清晰，常用于像素风图片。\n    Linear   // 对邻近像素插值，放大或缩小时过渡更平滑。\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Nearest",
+          "type": "GRHI::FilterMode",
+          "value": "0",
+          "description": "取最近的像素或级别，保留清晰边缘。"
+        },
+        {
+          "name": "Linear",
+          "type": "GRHI::FilterMode",
+          "value": "1",
+          "description": "对相邻像素或相邻 mip 的结果进行线性插值。"
+        }
+      ],
+      "errors": [],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "值本身不拥有设备资源。使用时按值复制，修改本地副本不会改变已创建的对象。",
+      "usage": "分别设置缩小、放大和 mip 级之间的过滤。多级过滤需要提前准备会被读取的所有 mip。",
+      "example": "// device 为当前设备。对清晰像素边缘使用最近邻采样。\nSamplerDesc desc{};\ndesc.AddressU = AddressMode::Repeat;\ndesc.AddressV = AddressMode::ClampToEdge;\ndesc.MipFilter = FilterMode::Linear;\nstd::unique_ptr<ISampler> filter(device->CreateSampler(desc));\nif (!filter) return;"
+    }
+  }
+}

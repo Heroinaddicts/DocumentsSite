@@ -1,0 +1,52 @@
+{
+  "id": "gphysics-world-assign",
+  "name": "World::operator=",
+  "description": "在编译期阻止把一个世界的内部状态赋给另一个世界。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GPhysics::World::operator=",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 154,
+          "condition": "",
+          "declaration": "World &operator=(const World &) = delete;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const World&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "已删除的拷贝重载所声明的源世界，不能复制其模拟状态。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "World&",
+              "description": "返回引用的赋值重载已删除，无法取得运行时结果。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "试图复制构造或赋值 World。",
+          "effect": "编译失败。需要独立模拟时创建另一个世界，显式提交相应刚体设置。"
+        }
+      ],
+      "threading": "编译期限制，所有线程均不可调用。",
+      "lifetime": "不会转移任何所有权。每个 World 的创建者分别管理自己的对象。",
+      "usage": "需要共享预处理开销时，可在初始化时传入相同 MeshCookCache。各世界的刚体、状态和接触记录仍各自独立。",
+      "example": "#include \"GPhysics.h\"\n#include <type_traits>\n\nbool ExampleWorldAssign() {\n    using namespace GPhysics;\n    static_assert(!std::is_copy_assignable_v<World>);\n    static_assert(!std::is_move_assignable_v<World>);\n    World first, second;\n    std::string error;\n    if (!first.Initialize(error)) return false;\n    return second.Initialize(error);\n}"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "gphysics-combinemode",
+  "name": "CombineMode",
+  "description": "指定两个表面的摩擦或恢复系数如何合成。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GPhysics::CombineMode",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 41,
+          "condition": "",
+          "declaration": "enum class CombineMode : uint8_t { Average, Minimum, Multiply, Maximum };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Average",
+          "type": "GPhysics::CombineMode",
+          "value": "0",
+          "description": "取算术平均值，默认且优先级最低。"
+        },
+        {
+          "name": "Minimum",
+          "type": "GPhysics::CombineMode",
+          "value": "1",
+          "description": "取两侧系数中较小的一个。"
+        },
+        {
+          "name": "Multiply",
+          "type": "GPhysics::CombineMode",
+          "value": "2",
+          "description": "取两侧系数的乘积，优先于 Minimum。"
+        },
+        {
+          "name": "Maximum",
+          "type": "GPhysics::CombineMode",
+          "value": "3",
+          "description": "取两侧系数中较大的一个，优先级最高。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "传给 PutBody 的材质含枚举范围以外的模式。",
+          "effect": "碰撞形状校验失败，PutBody 返回 false。"
+        }
+      ],
+      "threading": "可在任意线程构造和复制独立值。共享同一对象时，调用方需同步写入。",
+      "lifetime": "按值保存，不借用物理世界或外部存储。",
+      "usage": "两侧模式冲突时，按 Maximum、Multiply、Minimum、Average 从高到低选择。同一对材质可以为摩擦与恢复选用不同的规则。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleCombineMode() {\n    using namespace GPhysics;\n    Material a, b;\n    a.Friction = 0.25f;\n    b.Friction = 0.5f;\n    a.FrictionCombine = CombineMode::Minimum;\n    b.FrictionCombine = CombineMode::Multiply;\n    return CombineMaterials(a, b).Friction == 0.125f;\n}"
+    }
+  }
+}

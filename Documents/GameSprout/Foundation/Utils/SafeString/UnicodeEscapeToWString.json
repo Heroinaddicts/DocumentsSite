@@ -1,0 +1,47 @@
+{
+  "id": "fd-0416b9ce6f6629c9a7f3",
+  "name": "UnicodeEscapeToWString",
+  "description": "展开文本中的 Unicode 十六进制转义。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeString::UnicodeEscapeToWString",
+      "header": "SafeString.hpp",
+      "source": "Utils/SafeString.hpp",
+      "signatures": [
+        {
+          "line": 22,
+          "condition": "",
+          "declaration": "std::wstring UnicodeEscapeToWString(const std::string& input);",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要解析 Unicode 转义的文本。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::wstring",
+              "description": "已展开转义序列的宽字符串。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "每个反斜杠和 u 后接四位十六进制数时生成一个宽字符。普通字符按字节扩宽，代理对不会合并。请预先验证转义格式并避免混入未转义的多字节文本。",
+      "example": "auto text = FoundationUtils::SafeString::UnicodeEscapeToWString(R\"(\\u4E2D\\u6587)\");"
+    }
+  }
+}

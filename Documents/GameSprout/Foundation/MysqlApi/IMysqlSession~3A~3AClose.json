@@ -1,0 +1,35 @@
+{
+  "id": "fd-114ba50438fa66f0af51",
+  "name": "IMysqlSession::Close",
+  "description": "停止接收新请求，等待会话工作线程退出并关闭连接。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IMysqlSession::Close",
+      "header": "IMysqlApi.h",
+      "source": "FoundationApi/IMysqlApi.h",
+      "signatures": [
+        {
+          "line": 95,
+          "condition": "",
+          "declaration": "virtual void Close() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "关闭可能阻塞，并在调用线程派发积压结果。仍在排队的操作可能收到会话已关闭错误。请先让业务停止提交并确保回调接收者仍有效，返回后丢弃指针，交由组件回收。",
+      "example": "if (db) { db->Close(); db = nullptr; }"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "grhi-1797b8a5651844b8f76d",
+  "name": "PresentationMode",
+  "description": "描述窗口画面排队与屏幕刷新之间的关系。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GRHI::PresentationMode",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 484,
+          "condition": "",
+          "declaration": "enum class PresentationMode : uint8_t {\n    VSync,        // 每个新窗口的默认值，按垂直同步呈现。\n    Mailbox,      // 随刷新呈现最近的画面，允许替换尚未显示的帧。\n    Immediate,    // 立即呈现，画面可能撕裂。\n    Unavailable = 255 // 查询时窗口不可用，不能用于设置。\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "VSync",
+          "type": "GRHI::PresentationMode",
+          "value": "0",
+          "description": "跟随垂直同步呈现，新窗口的默认模式。"
+        },
+        {
+          "name": "Mailbox",
+          "type": "GRHI::PresentationMode",
+          "value": "1",
+          "description": "随刷新显示最新画面，允许替换尚未显示的旧帧。"
+        },
+        {
+          "name": "Immediate",
+          "type": "GRHI::PresentationMode",
+          "value": "2",
+          "description": "立即呈现，可能发生画面撕裂。"
+        },
+        {
+          "name": "Unavailable",
+          "type": "GRHI::PresentationMode",
+          "value": "255",
+          "description": "值为 255，表示查询时无法提供当前模式，不能作为目标模式。"
+        }
+      ],
+      "errors": [],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "值本身不拥有设备资源。使用时按值复制，修改本地副本不会改变已创建的对象。",
+      "usage": "从窗口查询可选的 IPresentationControl，先检测支持情况，再于没有未归还窗口帧时切换。",
+      "example": "// 根据当前窗口的能力，在同步呈现模式中选择。\nauto* ctrl = dynamic_cast<IPresentationControl*>(surface);\nif (!ctrl) return;\nauto preferred = ctrl->SupportsPresentationMode(PresentationMode::Mailbox)\n    ? PresentationMode::Mailbox : PresentationMode::VSync;\n// 确认此窗口所有帧都已归还后再切换。\nif (!ctrl->SetPresentationMode(preferred)) return;"
+    }
+  }
+}

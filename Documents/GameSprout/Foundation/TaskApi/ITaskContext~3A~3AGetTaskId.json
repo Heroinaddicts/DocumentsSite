@@ -1,0 +1,35 @@
+{
+  "id": "fd-31bd27cb1d005e4c7167",
+  "name": "ITaskContext::GetTaskId",
+  "description": "读取当前工作项的任务编号。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITaskContext::GetTaskId",
+      "header": "ITaskApi.h",
+      "source": "FoundationApi/ITaskApi.h",
+      "signatures": [
+        {
+          "line": 71,
+          "condition": "",
+          "declaration": "virtual UInt64 GetTaskId() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "UInt64",
+              "description": "分配给当前任务的唯一编号。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "该编号与单任务或任务组受理结果中的对应编号相同。工作线程记录诊断时可直接读取，无需访问宿主状态。",
+      "example": "const UInt64 id = context.GetTaskId();"
+    }
+  }
+}

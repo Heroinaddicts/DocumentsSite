@@ -1,0 +1,170 @@
+{
+  "id": "fd-bdfaad9a3ad4c9437b44",
+  "name": "StartTimer",
+  "description": "登记延时或周期任务，同键再次启动会先结束旧任务。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITimerApi::StartTimer",
+      "header": "ITimerApi.h",
+      "source": "FoundationApi/ITimerApi.h",
+      "signatures": [
+        {
+          "line": 33,
+          "condition": "",
+          "declaration": "virtual void StartTimer(ITimer* timer, const int id, const int delay, const int count, const int interval, const UInt64 context, const char* const file, const int line) = 0;",
+          "parameters": [
+            {
+              "name": "timer",
+              "type": "ITimer*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "接收定时器事件的对象，地址参与定时器的唯一标识。",
+              "constraints": []
+            },
+            {
+              "name": "id",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "调用方分配的定时器编号，同一对象可以登记多个编号。",
+              "constraints": []
+            },
+            {
+              "name": "delay",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "ms",
+              "description": "首次到期前的等待时间，非正值进入当前时间格。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "0",
+                  "description": "等待 Update 推进，调用处不会同步触发。"
+                },
+                {
+                  "operator": "note",
+                  "value": "2 ms",
+                  "description": "正值按 2 毫秒一格向下取整。"
+                }
+              ]
+            },
+            {
+              "name": "count",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "次",
+              "description": "计划触发 OnTimer 的次数。正数每次递减，耗尽时触发 OnEnd。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "1",
+                  "description": "只触发一次。"
+                },
+                {
+                  "operator": "special",
+                  "value": "-1",
+                  "description": "Foundation::Unlimited，持续触发，直到主动停止。"
+                },
+                {
+                  "operator": "special",
+                  "value": "0",
+                  "description": "当前实现仍会触发一次，单次调用建议明确传 1。"
+                }
+              ]
+            },
+            {
+              "name": "interval",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "ms",
+              "description": "相邻两次到期之间的等待时间。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "2 ms",
+                  "description": "小于 2 毫秒的间隔按 2 毫秒调度。"
+                }
+              ]
+            },
+            {
+              "name": "context",
+              "type": "const UInt64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "按值保存的上下文，与 timer、id 共同标识登记项，回调时原样传回。",
+              "constraints": []
+            },
+            {
+              "name": "file",
+              "type": "const char* const",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "记录登记或停止位置的文件名，传入 __FILE__。",
+              "constraints": []
+            },
+            {
+              "name": "line",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "记录调用位置的行号，传入 __LINE__。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。可用 IsExistsTimer(timer, id, context) 检查登记结果。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "timer == nullptr",
+          "effect": "直接返回，不登记新定时器。"
+        },
+        {
+          "when": "时间轮尚未就绪",
+          "effect": "直接返回，不创建登记项。"
+        },
+        {
+          "when": "定时器分配失败",
+          "effect": "新登记不生效。若有同键旧项，此时旧项已结束。"
+        }
+      ],
+      "threading": "在宿主驱动 FoundationApi::Update 的线程上调用。",
+      "lifetime": "接收对象由调用方持有。登记有效期间以及回调返回前须保持对象存活。",
+      "usage": "以 (timer, id, context) 为键登记。重复登记会同步结束旧项，再安排首次到期。宿主需持续调用 Update，首次到期先通知 OnStart，再调用 OnTimer。",
+      "example": "// receiver 是宿主持有的 ITimer 派生对象。\nauto* timers = api->TimerApi();\ntimers->StartTimer(&receiver, 7, 200, 3, 1000, 42, __FILE__, __LINE__);\nconst bool registered = timers->IsExistsTimer(&receiver, 7, 42);\n// 后续由宿主循环驱动 api->Update()。"
+    }
+  }
+}

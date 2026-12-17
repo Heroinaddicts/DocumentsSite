@@ -1,0 +1,35 @@
+{
+  "id": "fd-72cf99a6587fff1406f3",
+  "name": "IShareMemoryMap::Size",
+  "description": "返回当前共享表的键值对数量。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IShareMemoryMap::Size",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 37,
+          "condition": "",
+          "declaration": "virtual UInt64 Size() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "UInt64",
+              "description": "表中实际存储的键值对数量。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "数量按记录而非字节计。需要将数量与遍历结果对应时，应由访问方保证期间没有并发增删。",
+      "example": "const UInt64 count = raw->Size();"
+    }
+  }
+}

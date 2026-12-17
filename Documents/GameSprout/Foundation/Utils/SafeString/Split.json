@@ -1,0 +1,69 @@
+{
+  "id": "fd-366dde8eea092c2c2959",
+  "name": "Split",
+  "description": "用一组分隔符拆分字符串并追加非空段。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeString::Split",
+      "header": "SafeString.hpp",
+      "source": "Utils/SafeString.hpp",
+      "signatures": [
+        {
+          "line": 79,
+          "condition": "",
+          "declaration": "__forceinline int Split(const std::string& src, const std::string& commas, std::vector<std::string>& res);",
+          "parameters": [
+            {
+              "name": "src",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "原始字符串。",
+              "constraints": []
+            },
+            {
+              "name": "commas",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "分隔符集合，其中任意一个字节均可分隔文本。",
+              "constraints": []
+            },
+            {
+              "name": "res",
+              "type": "std::vector<std::string>&",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "用于追加非空分段的字符串数组。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "int",
+              "description": "追加后的结果数组总长度，包括调用前已有元素。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "第二个参数中的每个字节都能单独分隔文本，相邻分隔符之间不产生空项。结果追加到 res，返回追加后 res 的总元素数，包含调用前已有的项。",
+      "example": "std::vector<std::string> parts;\nint total = FoundationUtils::SafeString::Split(\"a/b,,c\", \"/,\", parts); // 3"
+    }
+  }
+}

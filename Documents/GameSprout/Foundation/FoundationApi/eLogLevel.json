@@ -1,0 +1,66 @@
+{
+  "id": "fd-ae212e7abd5f5e17be06",
+  "name": "eLogLevel",
+  "description": "提供内部与业务两组调试、跟踪和错误级别。",
+  "order": 26,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "Foundation::eLogLevel",
+      "header": "FoundationApi.h",
+      "source": "FoundationApi/FoundationApi.h",
+      "signatures": [
+        {
+          "line": 24,
+          "condition": "",
+          "declaration": "enum class eLogLevel : int32_t {\n    FoundationDebug,\n    FoundationTrace,\n    FoundationError,\n\n    Debug,\n    Trace,\n    Error,\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "FoundationDebug",
+          "type": "Foundation::eLogLevel",
+          "value": "0",
+          "description": "Foundation 内部调试信息，用于排查组件状态。"
+        },
+        {
+          "name": "FoundationTrace",
+          "type": "Foundation::eLogLevel",
+          "value": "1",
+          "description": "Foundation 内部执行轨迹，用于追踪调用过程。"
+        },
+        {
+          "name": "FoundationError",
+          "type": "Foundation::eLogLevel",
+          "value": "2",
+          "description": "Foundation 内部异常或操作失败的诊断信息。"
+        },
+        {
+          "name": "Debug",
+          "type": "Foundation::eLogLevel",
+          "value": "3",
+          "description": "调用方记录的调试信息，用于检查变量或运行状态。"
+        },
+        {
+          "name": "Trace",
+          "type": "Foundation::eLogLevel",
+          "value": "4",
+          "description": "调用方记录的执行轨迹，用于还原操作顺序。"
+        },
+        {
+          "name": "Error",
+          "type": "Foundation::eLogLevel",
+          "value": "5",
+          "description": "调用方记录的异常或失败信息，用于定位问题。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "业务代码一般选择 Debug、Trace、Error。FoundationDebug、FoundationTrace、FoundationError 供基础服务使用。强类型枚举传给日志接口时需显式转换为 int。",
+      "example": "const int level = static_cast<int>(Foundation::eLogLevel::Trace);\napi->LogAsync(level, \"Ready\", false, __FILE__, __LINE__);"
+    }
+  }
+}

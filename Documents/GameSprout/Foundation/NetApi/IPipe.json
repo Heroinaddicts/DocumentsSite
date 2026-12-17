@@ -1,0 +1,29 @@
+{
+  "id": "fd-a61341fb55689b072068",
+  "name": "IPipe",
+  "description": "为传输管道定义接收控制与关闭操作。",
+  "order": 36,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::IPipe",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 31,
+          "condition": "",
+          "declaration": "class IPipe {\npublic:\n    virtual ~IPipe();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "管道由提供方管理，调用方只在绑定有效期内借用。不同实现的暂停行为有差异。",
+      "example": "Foundation::IPipe* pipe = nullptr;"
+    }
+  }
+}

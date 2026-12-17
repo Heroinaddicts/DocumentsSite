@@ -1,0 +1,29 @@
+{
+  "id": "fd-13d0b9359a412a41ec06",
+  "name": "SpscQueue",
+  "description": "为单生产者和单消费者提供按写入顺序取出的可扩容队列。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "FoundationUtils::SafeQueue::SpscQueue",
+      "header": "SafeQueue.hpp",
+      "source": "Utils/SafeQueue.hpp",
+      "signatures": [
+        {
+          "line": 37,
+          "condition": "",
+          "declaration": "template<typename T, int Size = 256, int Capacity = 256>\nclass SpscQueue : public iQueue<T> {\npublic:\n    SpscQueue();\n    ~SpscQueue();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "模板参数是元素类型、初始槽数和扩容步长，后两项默认均为 256。使用正的初始容量和扩容步长，元素需可默认构造并复制赋值。增长时需要分配并搬移数据，销毁前先停用生产和消费双方。步长为 0 时进入固定容量特化。",
+      "example": "FoundationUtils::SafeQueue::SpscQueue<int, 32, 16> queue;\nqueue.Push(42);\nint value = 0;\nconst bool received = queue.Pull(value);"
+    }
+  }
+}

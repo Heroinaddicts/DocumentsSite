@@ -1,0 +1,48 @@
+{
+  "id": "fd-d9dcfbbf23594767b6d9",
+  "name": "TaskSubmitOptions",
+  "description": "为单任务或整组任务指定回调所有者和执行策略。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::TaskSubmitOptions",
+      "header": "ITaskApi.h",
+      "source": "FoundationApi/ITaskApi.h",
+      "signatures": [
+        {
+          "line": 27,
+          "condition": "",
+          "declaration": "struct TaskSubmitOptions final {\n    UInt64 _OwnerId = InvalidTaskOwnerId;\n    eTaskExecutionType _ExecutionType = eTaskExecutionType::Concurrent;\n    UInt64 _SerialKey = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_OwnerId",
+          "type": "UInt64",
+          "value": "InvalidTaskOwnerId",
+          "description": "控制完成回调有效期的已注册所有者编号，0 留给 Foundation 内部，默认 InvalidTaskOwnerId。"
+        },
+        {
+          "name": "_ExecutionType",
+          "type": "eTaskExecutionType",
+          "value": "eTaskExecutionType::Concurrent",
+          "description": "决定任务是否受同键顺序约束，默认允许并行。"
+        },
+        {
+          "name": "_SerialKey",
+          "type": "UInt64",
+          "value": "0",
+          "description": "串行模式要求非零，同键绑定工作线程直至任务系统释放。并行模式忽略此值。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "_OwnerId 填有效登记值。默认 Concurrent，选择 Serialized 时还要指定非零 _SerialKey。所有者只约束完成回调的有效期，后台任务使用的数据仍需自行保活。",
+      "example": "Foundation::TaskSubmitOptions options;\noptions._OwnerId = owner;\noptions._ExecutionType = Foundation::eTaskExecutionType::Serialized;\noptions._SerialKey = 17;"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "fd-84a20d5719ca486f13a4",
+  "name": "StringToFloat",
+  "description": "读取字符串开头的单精度浮点数。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeString::StringToFloat",
+      "header": "SafeString.hpp",
+      "source": "Utils/SafeString.hpp",
+      "signatures": [
+        {
+          "line": 183,
+          "condition": "",
+          "declaration": "__forceinline float StringToFloat(const std::string& str);",
+          "parameters": [
+            {
+              "name": "str",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要解析的文本。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "float",
+              "description": "转换后的 float 数值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "使用 atof 解析有效数字前缀，再转换为 float。无法解析时返回 0，尾部文字不会触发错误。",
+      "example": "float scale = FoundationUtils::SafeString::StringToFloat(\"1.25\");"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "fd-56f4d8177bd3915fa986",
+  "name": "RegisterLogEvent",
+  "description": "追加一个日志事件监听函数。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::FoundationApi::RegisterLogEvent",
+      "header": "FoundationApi.h",
+      "source": "FoundationApi/FoundationApi.h",
+      "signatures": [
+        {
+          "line": 61,
+          "condition": "",
+          "declaration": "virtual void RegisterLogEvent(const fLogEvent callback) = 0;",
+          "parameters": [
+            {
+              "name": "callback",
+              "type": "const fLogEvent",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收日志事件的函数指针。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "空指针会被忽略，重复登记会重复触发。配置后同步日志在调用线程通知，异步日志通常在 LaterUpdate 通知，释放时还可能派发剩余项。没有独立注销入口，函数及访问的状态要保持有效直到服务释放。",
+      "example": "api->RegisterLogEvent(\n    [](Foundation::FoundationApi*, int level, const char* text, bool, const char*, int) {\n        if (level == static_cast<int>(Foundation::eLogLevel::Error))\n            std::fprintf(stderr, \"%s\\n\", text);\n    });"
+    }
+  }
+}

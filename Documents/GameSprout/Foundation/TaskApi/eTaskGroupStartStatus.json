@@ -1,0 +1,60 @@
+{
+  "id": "fd-fe69826e3206574b67dc",
+  "name": "eTaskGroupStartStatus",
+  "description": "指示整组任务启动是否获准。",
+  "order": 33,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "Foundation::eTaskGroupStartStatus",
+      "header": "ITaskApi.h",
+      "source": "FoundationApi/ITaskApi.h",
+      "signatures": [
+        {
+          "line": 91,
+          "condition": "",
+          "declaration": "enum class eTaskGroupStartStatus : int {\n    Accepted,\n    AlreadyStarted,\n    InvalidRequest,\n    OwnerUnavailable,\n    TaskSystemUnavailable\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Accepted",
+          "type": "Foundation::eTaskGroupStartStatus",
+          "value": "0",
+          "description": "整组任务已受理，组对象由运行时接管，调用方不得再访问原指针。"
+        },
+        {
+          "name": "AlreadyStarted",
+          "type": "Foundation::eTaskGroupStartStatus",
+          "value": "1",
+          "description": "该组已成功启动过，不能再次启动。"
+        },
+        {
+          "name": "InvalidRequest",
+          "type": "Foundation::eTaskGroupStartStatus",
+          "value": "2",
+          "description": "启动参数不合法，例如选择串行执行却使用零键。"
+        },
+        {
+          "name": "OwnerUnavailable",
+          "type": "Foundation::eTaskGroupStartStatus",
+          "value": "3",
+          "description": "回调所有者未注册或已失效，整组未受理。"
+        },
+        {
+          "name": "TaskSystemUnavailable",
+          "type": "Foundation::eTaskGroupStartStatus",
+          "value": "4",
+          "description": "任务系统不可用或无法为整个组完成调度，整组未受理。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "Accepted 表示整组受理。InvalidRequest、OwnerUnavailable、TaskSystemUnavailable 分别表示选项不合法、所有者不可用或系统无法入队。AlreadyStarted 表示重复启动，成功移交后不得再调用原组对象。",
+      "example": "if (result._Status == Foundation::eTaskGroupStartStatus::InvalidRequest) {\n    return; // 核对串行键等选项\n}"
+    }
+  }
+}

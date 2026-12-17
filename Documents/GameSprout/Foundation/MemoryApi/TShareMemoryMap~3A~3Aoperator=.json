@@ -1,0 +1,47 @@
+{
+  "id": "fd-55aebc98cff67dce8216",
+  "name": "TShareMemoryMap::operator=",
+  "description": "将共享表句柄从另一个对象移入当前对象。",
+  "order": 43,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::TShareMemoryMap::operator=",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 197,
+          "condition": "",
+          "declaration": "TShareMemoryMap& operator=(TShareMemoryMap&& other) noexcept;",
+          "parameters": [
+            {
+              "name": "other",
+              "type": "TShareMemoryMap<K, V>&&",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "将绑定关系转移给当前视图的源对象。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "TShareMemoryMap<K, V>&",
+              "description": "接管映射后的当前视图引用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "仅支持移动赋值。先显式释放目标原有映射，赋值不会自动回收旧句柄。移动后源句柄为空。",
+      "example": "memory->ReleaseShareMemoryMap(target);\ntarget = std::move(table);"
+    }
+  }
+}

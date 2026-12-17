@@ -1,0 +1,58 @@
+{
+  "id": "fd-463f6e5d0d3512cd9467",
+  "name": "IMysqlSession::Query",
+  "description": "异步执行 SQL，将行数据作为二维字符串集合交给回调。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IMysqlSession::Query",
+      "header": "IMysqlApi.h",
+      "source": "FoundationApi/IMysqlApi.h",
+      "signatures": [
+        {
+          "line": 87,
+          "condition": "",
+          "declaration": "virtual void Query(const std::string& sql, const fQueryCallback& fun) = 0;",
+          "parameters": [
+            {
+              "name": "sql",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次会话中待执行的 SQL 文本。",
+              "constraints": []
+            },
+            {
+              "name": "fun",
+              "type": "const fQueryCallback&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收查询状态码及普通行集合指针的回调。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "会话按队列处理 SQL，正常结果在 LaterUpdate 交付。已关闭时可能同步返回错误码和空指针。先查 code，收到的非空行集合由调用方用 FreeQueryResult 释放一次。多结果集的行会合并，SQL NULL 表示为文本 \"nullptr\"。需要区分空值或保留结果集边界时用 QueryEx。",
+      "example": "db->Query(\"SELECT 1\", [mysql](int code, const auto* rows) {\n    if (code == 0 && rows && !rows->empty()) {\n        const auto first = rows->front();\n    }\n    mysql->FreeQueryResult(rows);\n});"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "gphysics-cookedmesh",
+  "name": "CookedMesh",
+  "description": "独占一个可移动的几何持有对象，供多次 PutBody 复用已恢复的不可变形状。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GPhysics::CookedMesh",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 62,
+          "condition": "",
+          "declaration": "class CookedMesh final {\n  public:\n    CookedMesh() = default;\n    ~CookedMesh();\n    CookedMesh(const CookedMesh &) = delete;\n    CookedMesh &operator=(const CookedMesh &) = delete;\n    CookedMesh(CookedMesh &&) noexcept;\n    CookedMesh &operator=(CookedMesh &&) noexcept;\n    bool Restore(std::span<const std::uint8_t>, bool convex, std::string &error);\n    bool SupportsScale(Vector3) const;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "尝试复制构造或复制赋值。",
+          "effect": "编译失败。用 std::move 转移所有权，或在 PutBody 调用期间只读借用原对象。"
+        },
+        {
+          "when": "对象为空、几何种类与 Type 不符或不支持指定缩放。",
+          "effect": "PutBody 返回 false。检查 Restore 和 SupportsScale，再重新提交。"
+        }
+      ],
+      "threading": "由 CookedMesh 所属线程调用，借用该对象的 PutBody 必须与恢复、移动及销毁串行。",
+      "lifetime": "对象不可复制，可移动。调用方保有此对象直到 PutBody 返回，成功创建的刚体会单独持有所需几何。",
+      "usage": "先对二进制数据调用 Restore，按形状类型复用同一份几何。用 SupportsScale 检查缩放，再设置 Shape::PreparedMesh、Type 和非零 GeometryRevision。修改或重新恢复后，已有刚体仍使用原先取得的几何。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleCookedMesh() {\n    using namespace GPhysics;\n    MeshGeometry mesh{\n        {{-1, -1, -1}, {1, -1, -1}, {0, -1, 1}, {0, 1, 0}},\n        {0, 1, 2, 0, 3, 1, 1, 3, 2, 2, 3, 0}\n    };\n    std::string error;\n    std::vector<std::uint8_t> bytes;\n    if (!CookMeshArtifact(mesh, true, bytes, error)) return false;\n    CookedMesh cooked;\n    if (!cooked.Restore(bytes, true, error)) return false;\n    World world;\n    if (!world.Initialize(error)) return false;\n    Shape leaf;\n    leaf.Collider = 10;\n    leaf.Type = ShapeType::ConvexHull;\n    leaf.GeometryRevision = 1;\n    leaf.PreparedMesh = &cooked;\n    BodySettings body;\n    body.Key = 1;\n    body.Shapes = {leaf};\n    return world.PutBody(body, error);\n}"
+    }
+  }
+}

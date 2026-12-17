@@ -1,0 +1,48 @@
+{
+  "id": "fd-6fac2408481076f53154",
+  "name": "eHttpSubmitStatus",
+  "description": "区分请求受理、参数无效与系统不可用。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "Foundation::eHttpSubmitStatus",
+      "header": "IHttpApi.h",
+      "source": "FoundationApi/IHttpApi.h",
+      "signatures": [
+        {
+          "line": 87,
+          "condition": "",
+          "declaration": "enum class eHttpSubmitStatus : int {\n    Accepted,\n    InvalidRequest,\n    SystemUnavailable\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Accepted",
+          "type": "Foundation::eHttpSubmitStatus",
+          "value": "0",
+          "description": "已加入异步处理队列，可凭请求编号关联后续通知。"
+        },
+        {
+          "name": "InvalidRequest",
+          "type": "Foundation::eHttpSubmitStatus",
+          "value": "1",
+          "description": "请求参数不合规，未进入处理队列。"
+        },
+        {
+          "name": "SystemUnavailable",
+          "type": "Foundation::eHttpSubmitStatus",
+          "value": "2",
+          "description": "组件已停止接收请求或工作线程不可用。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "状态在 Submit 返回时即可检查。未受理的请求不会排入完成回调。",
+      "example": "constexpr auto rejected = Foundation::eHttpSubmitStatus::InvalidRequest;"
+    }
+  }
+}

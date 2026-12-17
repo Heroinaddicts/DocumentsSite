@@ -1,0 +1,58 @@
+{
+  "id": "fd-6bf69c2e3f19f3094948",
+  "name": "ISshSession::ResizeTerminal",
+  "description": "请求更新终端显示尺寸。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ISshSession::ResizeTerminal",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 348,
+          "condition": "",
+          "declaration": "virtual bool ResizeTerminal(std::uint32_t columns, std::uint32_t rows) = 0;",
+          "parameters": [
+            {
+              "name": "columns",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "终端的列数。",
+              "constraints": []
+            },
+            {
+              "name": "rows",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "终端的行数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "尺寸调整请求受理时为 true，无效参数或未就绪时为 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "列数和行数必须为正。会话尚未就绪或参数无效时返回 false。请求与通道收发串行处理，不等待对端确认。",
+      "example": "using ResizeTerminalFn = decltype(&Foundation::ISshSession::ResizeTerminal);"
+    }
+  }
+}

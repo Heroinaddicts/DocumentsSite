@@ -1,0 +1,47 @@
+{
+  "id": "fd-1179dfb0652afe21ae9f",
+  "name": "ITcpServer::OnError",
+  "description": "处理监听启动或新连接分配错误。",
+  "order": 29,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITcpServer::OnError",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 355,
+          "condition": "",
+          "declaration": "virtual void OnError(ITcpSession* session) = 0;",
+          "parameters": [
+            {
+              "name": "session",
+              "type": "ITcpSession*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": true,
+              "unit": "",
+              "description": "发生错误时关联的会话，监听启动失败时可能为空。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "session 可以为空，启动失败时可能同步调用。实现时先判断指针有效性，不能假定每次失败都有对应会话。",
+      "example": "// 派生服务仅统计错误\nunsigned errors = 0;\nvoid OnError(Foundation::ITcpSession*) override { ++errors; }"
+    }
+  }
+}

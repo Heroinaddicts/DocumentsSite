@@ -1,0 +1,72 @@
+{
+  "id": "grhi-757c0848a4a7766b2f00",
+  "name": "TextureFormat",
+  "description": "约定纹理的通道顺序、每像素字节数和颜色转换规则。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GRHI::TextureFormat",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 42,
+          "condition": "",
+          "declaration": "enum class TextureFormat : uint8_t {\n    Unknown,          // 未知或未就绪；不能用它创建纹理或管线。\n    RGBA8_UNorm,      // 每像素 4 字节，依次为 R、G、B、A，各通道 8 位，线性编码。\n    RGBA8_UNorm_sRGB, // RGBA 排列，RGB 使用 sRGB 编码，适合通常的彩色图片。\n    BGRA8_UNorm,      // 每像素 4 字节，依次为 B、G、R、A，各通道 8 位，线性编码。\n    BGRA8_UNorm_sRGB, // BGRA 排列，RGB 使用 sRGB 编码，也可能用于窗口画面。\n    D32_Float,       // 单通道 32 位浮点深度，可作深度目标并由后续 Pass 采样。\n    RGBA16_Float     // 每像素 8 字节，四个线性 IEEE 754 半精度浮点通道。\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Unknown",
+          "type": "GRHI::TextureFormat",
+          "value": "0",
+          "description": "无颜色目标或格式尚未就绪。纹理创建拒绝此值，仅深度管线用它表示无颜色附件。"
+        },
+        {
+          "name": "RGBA8_UNorm",
+          "type": "GRHI::TextureFormat",
+          "value": "1",
+          "description": "四个 8 位无符号归一化分量，内存顺序为 RGBA，线性编码。"
+        },
+        {
+          "name": "RGBA8_UNorm_sRGB",
+          "type": "GRHI::TextureFormat",
+          "value": "2",
+          "description": "RGBA 共 4 字节，RGB 使用 sRGB 编码。"
+        },
+        {
+          "name": "BGRA8_UNorm",
+          "type": "GRHI::TextureFormat",
+          "value": "3",
+          "description": "BGRA 共 4 字节，线性编码。"
+        },
+        {
+          "name": "BGRA8_UNorm_sRGB",
+          "type": "GRHI::TextureFormat",
+          "value": "4",
+          "description": "BGRA 共 4 字节，RGB 使用 sRGB 编码，可用于匹配交换链。"
+        },
+        {
+          "name": "D32_Float",
+          "type": "GRHI::TextureFormat",
+          "value": "5",
+          "description": "单个 32 位浮点深度值，不含模板位。可作为深度目标，附加 Sampled 后可供后续 Pass 读取。"
+        },
+        {
+          "name": "RGBA16_Float",
+          "type": "GRHI::TextureFormat",
+          "value": "6",
+          "description": "每像素 8 字节，四个线性半精度浮点分量。同步读回使用 ReadTextureRGBA16F。"
+        }
+      ],
+      "errors": [],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "值本身不拥有设备资源。使用时按值复制，修改本地副本不会改变已创建的对象。",
+      "usage": "普通图片按真实字节顺序选择 RGBA 或 BGRA。sRGB 目标把线性 RGB 编码后保存，采样时解码，Alpha 不参与转换。颜色输出格式须和 Pass 一致。",
+      "example": "// device 上的 vs 用顶点编号生成位置，fs 输出一份颜色。\nGraphicsPipelineDesc desc{};\ndesc.VertexShader = vs;\ndesc.FragmentShader = fs;\ndesc.ColorFormat = TextureFormat::RGBA8_UNorm;\nstd::unique_ptr<IGraphicsPipeline> pso(device->CreateGraphicsPipeline(desc));\nif (!pso) return;"
+    }
+  }
+}

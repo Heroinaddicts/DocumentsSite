@@ -1,0 +1,35 @@
+{
+  "id": "fd-efeb8b143b379a0b9d86",
+  "name": "SpinLock::TryLock",
+  "description": "尝试取得自旋锁，不等待其他线程退出。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::SpinLock::TryLock",
+      "header": "XLock.hpp",
+      "source": "Utils/XLock.hpp",
+      "signatures": [
+        {
+          "line": 53,
+          "condition": "",
+          "declaration": "bool TryLock() override;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "本次调用已取得锁时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "若当前线程已持有则增加重入层数并返回 true。其他线程占用时返回 false。每次返回 true 均需当前线程配对解锁。",
+      "example": "if (!lock.TryLock()) return;\n++counter;\nlock.Unlock();"
+    }
+  }
+}

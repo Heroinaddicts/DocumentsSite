@@ -1,0 +1,69 @@
+{
+  "id": "fd-7af36d3a5eb739ca9230",
+  "name": "OpenOrCreateShareMemoryMap",
+  "description": "打开或创建共享内存段中的具名键值表。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IMemoryApi::OpenOrCreateShareMemoryMap",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 345,
+          "condition": "",
+          "declaration": "template<typename K, typename V>\nTShareMemoryMap<K, V> OpenOrCreateShareMemoryMap(const std::string& shareMemoryName, const UInt64 shareMemorySize, const std::string& name);",
+          "parameters": [
+            {
+              "name": "shareMemoryName",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待打开或创建的共享内存区域名称。",
+              "constraints": []
+            },
+            {
+              "name": "shareMemorySize",
+              "type": "const UInt64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "为共享内存区域申请的容量。",
+              "constraints": []
+            },
+            {
+              "name": "name",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "共享区域中要访问的键值表名称。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "TShareMemoryMap<K, V>",
+              "description": "可用的类型化共享表视图，失败时得到未绑定的视图。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "段名和表名均不能为空，段大小按字节指定且大于零。已有表会检查格式标识和键值长度，失败返回空句柄。K、V 必须可平凡复制，使用各方还需约定相同布局并自行同步访问。",
+      "example": "auto table = memory->OpenOrCreateShareMemoryMap<UInt32, UInt64>(segment, 1u << 20, name);\nif (table) memory->ReleaseShareMemoryMap(table);"
+    }
+  }
+}

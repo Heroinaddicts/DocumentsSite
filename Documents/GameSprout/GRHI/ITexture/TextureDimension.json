@@ -1,0 +1,42 @@
+{
+  "id": "grhi-f56d3948686d1c897f93",
+  "name": "TextureDimension",
+  "description": "决定纹理的面数与子资源上传时层索引的含义。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GRHI::TextureDimension",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 72,
+          "condition": "",
+          "declaration": "enum class TextureDimension : uint8_t {\n    Texture2D, // 单层二维纹理。\n    Cube       // 六个正方形面，层索引依次为 +X、-X、+Y、-Y、+Z、-Z。\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Texture2D",
+          "type": "GRHI::TextureDimension",
+          "value": "0",
+          "description": "二维单层纹理，arrayLayer 只能为 0。"
+        },
+        {
+          "name": "Cube",
+          "type": "GRHI::TextureDimension",
+          "value": "1",
+          "description": "六面立方体，层 0 到 5 依次为 +X、−X、+Y、−Y、+Z、−Z。"
+        }
+      ],
+      "errors": [],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "值本身不拥有设备资源。使用时按值复制，修改本地副本不会改变已创建的对象。",
+      "usage": "立方体纹理使用正方形面。初始数据只覆盖基础级的首面，其余面与 mip 须分别准备。",
+      "example": "// device 为当前设备。初始化立方体第 1 级的 +Y 面。\nTextureDesc desc{8, 8};\ndesc.Dimension = TextureDimension::Cube;\ndesc.MipLevels = 2;\nstd::unique_ptr<ITexture> cube(device->CreateTexture(desc));\nif (!cube) return;\nif (cube->GetDimension() != TextureDimension::Cube) return;\nuint8_t face[4 * 4 * 4]{};\nTextureInitialData data{face, sizeof face};\nif (!device->UploadTextureSubresourceRows(cube.get(), 1, 2, 0, 4, data)) return;\n// 采样前还要填满所需的其他面和级别。"
+    }
+  }
+}

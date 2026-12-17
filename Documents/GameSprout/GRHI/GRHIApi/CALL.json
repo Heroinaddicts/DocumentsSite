@@ -1,0 +1,41 @@
+{
+  "id": "grhi-213d3e46f04d3da5d2a4",
+  "name": "CALL",
+  "description": "统一动态库工厂函数及其函数指针的调用约定。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "CALL",
+      "header": "GRHIExport.h",
+      "source": "GRHIApi/GRHIExport.h",
+      "signatures": [
+        {
+          "line": 32,
+          "condition": "!defined(GAMESPROUT_GRHI_STATIC_LINK) && defined(_WIN32)",
+          "declaration": "#define CALL __cdecl",
+          "parameters": [],
+          "returns": []
+        },
+        {
+          "line": 39,
+          "condition": "!defined(GAMESPROUT_GRHI_STATIC_LINK) && !defined(_WIN32)",
+          "declaration": "#define CALL",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "动态库与调用方约定不一致",
+          "effect": "通过错误函数指针调用会破坏 ABI。普通调用方应直接使用 ExportGRHIApi。"
+        }
+      ],
+      "threading": "仅作用于预处理和编译，不涉及运行时线程。",
+      "lifetime": "宏从定义处对后续源码生效，直至取消定义或翻译单元结束。",
+      "usage": "动态链接时由 GRHIExport.h 定义，Windows 展开为 __cdecl，其他受支持平台为空。导出端与解析出的函数指针类型要保持一致。",
+      "example": "// 动态加载器所用的无异常工厂函数指针类型。\nusing Factory = GRHI::GRHIApi* (CALL*)() noexcept;\nstatic_assert(std::is_pointer_v<Factory>);"
+    }
+  }
+}

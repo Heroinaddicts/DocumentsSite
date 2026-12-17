@@ -1,0 +1,48 @@
+{
+  "id": "gphysics-vector3d",
+  "name": "Vector3d",
+  "description": "以双精度表示世界空间里带长度的位移。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GPhysics::Vector3d",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 25,
+          "condition": "",
+          "declaration": "struct Vector3d {\n    double X = 0, Y = 0, Z = 0;\n    bool operator==(const Vector3d &) const = default;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "X",
+          "type": "double",
+          "value": "0",
+          "description": "沿世界 X 轴的有符号位移，单位为米。"
+        },
+        {
+          "name": "Y",
+          "type": "double",
+          "value": "0",
+          "description": "沿世界 Y 轴的有符号位移，单位为米。"
+        },
+        {
+          "name": "Z",
+          "type": "double",
+          "value": "0",
+          "description": "沿世界 Z 轴的有符号位移，单位为米。"
+        }
+      ],
+      "errors": [],
+      "threading": "可在任意线程构造和复制独立值。共享同一对象时，调用方需同步写入。",
+      "lifetime": "按值保存，不借用物理世界或外部存储。",
+      "usage": "向 Raycast 或 Sweep 传入终点减起点的完整位移。归一化会将搜索长度改为一米。零位移射线失败，使用合格刚体做零位移扫掠则成功并返回比例 1。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleVector3d() {\n    using namespace GPhysics;\n    WorldPoint begin{5, 2, 0}, end{8, 6, 0};\n    Vector3d travel{end.X - begin.X, end.Y - begin.Y, end.Z - begin.Z};\n    return travel == Vector3d{3, 4, 0};\n}"
+    }
+  }
+}

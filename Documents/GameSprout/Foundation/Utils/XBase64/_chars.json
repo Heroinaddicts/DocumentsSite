@@ -1,0 +1,29 @@
+{
+  "id": "fd-3fe9c41b296d1a05cb91",
+  "name": "_chars",
+  "description": "保存 Base64 编码使用的 64 个字符。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "FoundationUtils::XBase64::_chars",
+      "header": "XBase64.hpp",
+      "source": "Utils/XBase64.hpp",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "static const char* _chars = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\" \"abcdefghijklmnopqrstuvwxyz\" \"0123456789+/\";",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "下标 0 到 63 依次对应大写字母、小写字母、数字、加号和斜线。填充字符等号单独处理。业务代码可直接使用 Encode 和 Decode。",
+      "example": "char first = FoundationUtils::XBase64::_chars[0]; // A"
+    }
+  }
+}

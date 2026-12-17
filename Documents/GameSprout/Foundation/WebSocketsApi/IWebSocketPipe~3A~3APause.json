@@ -1,0 +1,35 @@
+{
+  "id": "fd-f92a1e52df6ef7244819",
+  "name": "IWebSocketPipe::Pause",
+  "description": "暂停向会话派发接收数据。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IWebSocketPipe::Pause",
+      "header": "IWebSocketsApi.h",
+      "source": "FoundationApi/IWebSocketsApi.h",
+      "signatures": [
+        {
+          "line": 32,
+          "condition": "",
+          "declaration": "virtual void Pause() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "暂停期间接收事件不会调用 OnReceive。该操作不清空已缓冲内容，也不提供远端停止发送的保证。",
+      "example": "using PauseFn = decltype(&Foundation::IWebSocketPipe::Pause);"
+    }
+  }
+}

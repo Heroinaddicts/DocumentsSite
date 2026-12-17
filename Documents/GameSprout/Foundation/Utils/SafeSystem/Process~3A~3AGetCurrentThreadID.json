@@ -1,0 +1,35 @@
+{
+  "id": "fd-b7d357695b9e3a988df4",
+  "name": "Process::GetCurrentThreadID",
+  "description": "取得执行当前调用的平台线程编号。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeSystem::Process::GetCurrentThreadID",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 76,
+          "condition": "",
+          "declaration": "UInt64 GetCurrentThreadID();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "UInt64",
+              "description": "调用线程的系统编号。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "返回 UInt64 标识。macOS 平台查询失败返回 InvalidID。用于比对当前执行线程或辅助日志诊断，不能当作永久标识或线程对象。",
+      "example": "namespace Proc = FoundationUtils::SafeSystem::Process;\nconst auto tid = Proc::GetCurrentThreadID();\nif (tid == Proc::InvalidID) return;"
+    }
+  }
+}

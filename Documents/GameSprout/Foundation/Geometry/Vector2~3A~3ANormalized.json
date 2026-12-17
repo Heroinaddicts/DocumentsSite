@@ -1,0 +1,35 @@
+{
+  "id": "fd-97d387f1a3d3f29a7568",
+  "name": "Vector2::Normalized",
+  "description": "返回方向相同的单位向量。",
+  "order": 27,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::Vector2::Normalized",
+      "header": "Geometry/Vector2.h",
+      "source": "FoundationApi/Geometry/Vector2.h",
+      "signatures": [
+        {
+          "line": 73,
+          "condition": "",
+          "declaration": "__forceinline Vector2 Normalized() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector2",
+              "description": "单位方向向量，低于归一化阈值时返回零向量。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "当长度平方小于 1e-8f 时返回零向量。",
+      "example": "using namespace Foundation;\nauto direction = Vector2{3,4}.Normalized();"
+    }
+  }
+}

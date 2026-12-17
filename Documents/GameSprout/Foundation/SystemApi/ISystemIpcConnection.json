@@ -1,0 +1,29 @@
+{
+  "id": "fd-f0741c1ef4583e1d6bb7",
+  "name": "ISystemIpcConnection",
+  "description": "收发有边界的本机二进制消息。",
+  "order": 30,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::ISystemIpcConnection",
+      "header": "ISystemApi.h",
+      "source": "FoundationApi/ISystemApi.h",
+      "signatures": [
+        {
+          "line": 114,
+          "condition": "",
+          "declaration": "class ISystemIpcConnection {\npublic:\n    virtual ~ISystemIpcConnection();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "客户端通过 ConnectLocalIpc 获取，服务端通过回调识别对应连接。发送时复制字节，接收时按消息派发。Close 关闭传输，Release 使句柄失效。",
+      "example": "if (connection && connection->IsConnected()) {\n    const UInt8 data[] = {1, 2, 3};\n    const bool queued = connection->Send(data, sizeof(data));\n}"
+    }
+  }
+}

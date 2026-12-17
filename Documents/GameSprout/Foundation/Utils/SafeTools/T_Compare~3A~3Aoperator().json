@@ -1,0 +1,58 @@
+{
+  "id": "fd-5b4b008dfedffcb4b8bd",
+  "name": "T_Compare::operator()",
+  "description": "按给定顺序比较两个值并返回布尔结果。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::SafeTools::T_Compare::operator()",
+      "header": "SafeTools.hpp",
+      "source": "Utils/SafeTools.hpp",
+      "signatures": [
+        {
+          "line": 18,
+          "condition": "",
+          "declaration": "bool operator()(const T& src, const T& dst) const;",
+          "parameters": [
+            {
+              "name": "src",
+              "type": "const T&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "参与散列或比较的输入对象。",
+              "constraints": []
+            },
+            {
+              "name": "dst",
+              "type": "const T&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "用于比较的第二个对象。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "由指定比较函数对两个参数计算出的布尔值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "两个参数按原顺序传给绑定的函数，不会交换或复制。示例绑定小于比较，返回 true 表示第一个数小于第二个数。",
+      "example": "struct Ops {\n    static bool less(const int& a, const int& b) { return a < b; }\n};\nFoundationUtils::SafeTools::T_Compare<int, Ops::less> lessThan;\nbool before = lessThan(2, 5); // true"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "fd-e6ec97dc815611d6b0ba",
+  "name": "fQueryCallback",
+  "description": "接收普通查询的状态码和行集合指针。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "Foundation::fQueryCallback",
+      "header": "IMysqlApi.h",
+      "source": "FoundationApi/IMysqlApi.h",
+      "signatures": [
+        {
+          "line": 78,
+          "condition": "",
+          "declaration": "using fQueryCallback = std::function<void(int code, const std::vector<std::vector<std::string>>* result)>;",
+          "parameters": [
+            {
+              "name": "code",
+              "type": "int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "SQL 查询结果码，0 表示成功。",
+              "constraints": []
+            },
+            {
+              "name": "result",
+              "type": "const std::vector<std::vector<std::string>>*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": true,
+              "unit": "",
+              "description": "查询返回的行集合指针。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "非空行集合应由接收方调用 FreeQueryResult 释放一次，包括错误回调。",
+      "usage": "非空集合的所有权交给正常返回的回调。即使 code 非零，也要用对应的 IMysqlApi::FreeQueryResult 释放非空集合。",
+      "example": "Foundation::fQueryCallback callback = [mysql](int code, const auto* rows) {\n    const bool ok = code == 0;\n    mysql->FreeQueryResult(rows);\n};"
+    }
+  }
+}

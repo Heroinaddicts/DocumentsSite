@@ -1,0 +1,29 @@
+{
+  "id": "fd-58a7dc932ff3eb538d37",
+  "name": "ISocket",
+  "description": "为套接字对象提供统一的析构入口。",
+  "order": 34,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::ISocket",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "class ISocket {\npublic:\n    virtual ~ISocket();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "基类没有收发方法。以具体会话的生命周期约定为准，持有接口指针不会延长会话寿命。",
+      "example": "Foundation::ISocket* socket = nullptr;"
+    }
+  }
+}

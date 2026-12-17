@@ -1,0 +1,72 @@
+{
+  "id": "fd-da7ff7f5d136f9848a39",
+  "name": "BoundingBox::Expand",
+  "description": "扩展包围盒以包含一个点或另一个包围盒。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::BoundingBox::Expand",
+      "header": "Geometry/BoundingBox.h",
+      "source": "FoundationApi/Geometry/BoundingBox.h",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "__forceinline void Expand(const Vector3& point);",
+          "parameters": [
+            {
+              "name": "point",
+              "type": "const Vector3&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待判定或纳入包围盒的空间坐标。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        },
+        {
+          "line": 23,
+          "condition": "",
+          "declaration": "__forceinline void Expand(const BoundingBox& other);",
+          "parameters": [
+            {
+              "name": "other",
+              "type": "const BoundingBox&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待合并的另一个包围盒。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "按各轴更新 min 和 max。若不希望包含原点，请用首个点初始化两个边界。",
+      "example": "using namespace Foundation;\nVector3 start{2,2,2};\nBoundingBox box{start, start};\nbox.Expand(Vector3{3,4,5});"
+    }
+  }
+}

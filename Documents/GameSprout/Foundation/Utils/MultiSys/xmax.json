@@ -1,0 +1,52 @@
+{
+  "id": "fd-7ebba6dfbfc339eb55e7",
+  "name": "xmax",
+  "description": "取两个值中较大的一个。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "xmax",
+      "header": "MultiSys.hpp",
+      "source": "Utils/MultiSys.hpp",
+      "signatures": [
+        {
+          "line": 74,
+          "condition": "",
+          "declaration": "#define xmax(x, y) ((x) > (y) ? (x) : (y))",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "macro",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "参与比较的第一个表达式。",
+              "constraints": []
+            },
+            {
+              "name": "y",
+              "type": "macro",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "参与比较的第二个表达式。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "宏会再次求值选中的表达式。传入已计算好的值，避免自增和带副作用的调用。",
+      "example": "int result = xmax(3, 7);"
+    }
+  }
+}

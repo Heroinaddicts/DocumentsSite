@@ -1,0 +1,35 @@
+{
+  "id": "fd-03daf67ff1177e71c723",
+  "name": "ISystemIpcConnection::IsConnected",
+  "description": "读取当前连接标志。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ISystemIpcConnection::IsConnected",
+      "header": "ISystemApi.h",
+      "source": "FoundationApi/ISystemApi.h",
+      "signatures": [
+        {
+          "line": 118,
+          "condition": "",
+          "declaration": "virtual bool IsConnected() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示连接当前可用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "只表示查询瞬间的状态。即使此时为 true，下一次发送也可能因连接关闭而失败，应检查 Send 返回值。",
+      "example": "if (!connection->IsConnected()) return;"
+    }
+  }
+}

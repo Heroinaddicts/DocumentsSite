@@ -1,0 +1,47 @@
+{
+  "id": "fd-403d0e1d35c5fccd376b",
+  "name": "XAoi2DGetIndex2D",
+  "description": "将 64 位索引拆回二维网格编号。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::XAoi2DGetIndex2D",
+      "header": "XAOI.hpp",
+      "source": "Utils/XAOI.hpp",
+      "signatures": [
+        {
+          "line": 34,
+          "condition": "",
+          "declaration": "__forceinline static XAoiGridIndex XAoi2DGetIndex2D(const UInt64 index);",
+          "parameters": [
+            {
+              "name": "index",
+              "type": "const UInt64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "编码两个网格坐标的 64 位复合索引。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "XAoiGridIndex",
+              "description": "从复合索引还原的横纵网格坐标。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "按高、低 32 位分别恢复 x 和 y。结果表示格子编号，不包含格子边长或格内偏移。",
+      "example": "const auto key = FoundationUtils::XAoi2DCalcGridIndex(-2, 5);\nconst auto cell = FoundationUtils::XAoi2DGetIndex2D(key); // x 为 -2，y 为 5"
+    }
+  }
+}

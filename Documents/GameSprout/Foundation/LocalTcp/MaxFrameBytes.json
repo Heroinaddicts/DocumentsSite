@@ -1,0 +1,29 @@
+{
+  "id": "fd-70912b9bf24a7542c687",
+  "name": "MaxFrameBytes",
+  "description": "单帧有效载荷最多 4 MiB，长度字段另外计算。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "Foundation::LocalTcp::MaxFrameBytes",
+      "header": "Foundation/LocalTcp.h",
+      "source": "LocalTcp/include/Foundation/LocalTcp.h",
+      "signatures": [
+        {
+          "line": 27,
+          "condition": "",
+          "declaration": "static constexpr std::size_t MaxFrameBytes = 4 * 1024 * 1024;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期常量，读取无需创建通道或同步。",
+      "lifetime": "静态 constexpr 成员，不依赖实例的生命周期。",
+      "usage": "发送前比较载荷字节数，接收端读取大端长度后先核对上限再分配。 超限发送返回 false，收到超限帧头会断开该连接。",
+      "example": "#include <Foundation/LocalTcp.h>\nstatic_assert(Foundation::LocalTcp::MaxFrameBytes == 4194304);"
+    }
+  }
+}

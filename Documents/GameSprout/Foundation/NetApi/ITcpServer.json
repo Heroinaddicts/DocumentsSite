@@ -1,0 +1,36 @@
+{
+  "id": "fd-2214539da14bd905b3f8",
+  "name": "ITcpServer",
+  "description": "为每条新接入的 TCP 连接提供会话。",
+  "order": 41,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::ITcpServer",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 340,
+          "condition": "",
+          "declaration": "class ITcpServer {\npublic:\n    ITcpServer();\n    virtual ~ITcpServer();\n    IAccepter* const& _Accepter;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Accepter",
+          "type": "IAccepter* const&",
+          "value": "",
+          "description": "当前监听器指针的只读引用，未开始监听时为空。通过服务器的 Release 停止监听。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "服务对象由调用方管理。监听与已接入的会话分别管理生命周期，服务对象销毁时自动请求释放监听。 初始 _Accepter 为空，派生类型实现会话分配、错误和释放回调。构造阶段不会开始监听。",
+      "example": "// 位于服务派生类中\nbool attached() const { return _Accepter != nullptr; }"
+    }
+  }
+}

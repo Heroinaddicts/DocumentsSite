@@ -1,0 +1,35 @@
+{
+  "id": "fd-c14c0fcdfd4af5f65768",
+  "name": "Clear",
+  "description": "重置缓冲区的读写位置。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::XBuffer::Clear",
+      "header": "XBuffer.hpp",
+      "source": "Utils/XBuffer.hpp",
+      "signatures": [
+        {
+          "line": 118,
+          "condition": "",
+          "declaration": "void Clear() override;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "未消费数据全部失效，已分配的存储仍可复用。不要在 Read 回调中调用，先结束其他对原始地址的借用。",
+      "example": "// 当前线程独占 buffer\nbuffer.Clear();\nconst bool empty = buffer.GetDataSize() == 0;"
+    }
+  }
+}

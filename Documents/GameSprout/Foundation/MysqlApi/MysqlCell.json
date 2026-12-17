@@ -1,0 +1,42 @@
+{
+  "id": "fd-603cce4f5c12268f7086",
+  "name": "MysqlCell",
+  "description": "保存一个 SQL 单元格的空值标记和字节内容。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::MysqlCell",
+      "header": "IMysqlApi.h",
+      "source": "FoundationApi/IMysqlApi.h",
+      "signatures": [
+        {
+          "line": 46,
+          "condition": "",
+          "declaration": "struct MysqlCell {\n    bool _IsNull = true;\n    std::string _Value;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_IsNull",
+          "type": "bool",
+          "value": "true",
+          "description": "为 true 表示 SQL NULL，可与长度为零的非空字符串区分。"
+        },
+        {
+          "name": "_Value",
+          "type": "std::string",
+          "value": "",
+          "description": "非 NULL 单元格的原始字节，可能内含零字节，应按实际长度读取。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "先检查 _IsNull。非空值的 _Value 可含零字节，以 Size() 为准。需要脱离回调长期保存时复制整个对象或字节串。",
+      "example": "if (!cell._IsNull) {\n    std::string copy(cell.Data(), cell.Size());\n}"
+    }
+  }
+}

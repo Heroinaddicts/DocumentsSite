@@ -1,0 +1,29 @@
+{
+  "id": "fd-02f117cb7afa9ea18b42",
+  "name": "SystemIpcMaximumMessageSize",
+  "description": "单条本机 IPC 消息允许的最大字节数，等于 16 MiB。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "Foundation::SystemIpcMaximumMessageSize",
+      "header": "ISystemApi.h",
+      "source": "FoundationApi/ISystemApi.h",
+      "signatures": [
+        {
+          "line": 11,
+          "condition": "",
+          "declaration": "inline constexpr std::size_t SystemIpcMaximumMessageSize = 16 * 1024 * 1024;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "发送前按实际字节长度检查。超过上限会被拒绝，大数据需由双方约定分块及重组方式。",
+      "example": "if (bytes.size() > Foundation::SystemIpcMaximumMessageSize) return;\nconst bool queued = connection->Send(bytes.data(), bytes.size());"
+    }
+  }
+}

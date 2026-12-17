@@ -1,0 +1,107 @@
+{
+  "id": "gphysics-world-setpose",
+  "name": "World::SetPose",
+  "description": "立即设置世界位姿，或令可运动的刚体在指定时长内向目标位姿运动。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GPhysics::World::SetPose",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 161,
+          "condition": "",
+          "declaration": "bool SetPose(uint64_t key, const WorldPose &, bool kinematic, float deltaSeconds);",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前世界内的刚体 Key，与形状的 Collider 分属不同编号。",
+              "constraints": [
+                {
+                  "operator": "ne",
+                  "value": "0",
+                  "description": "使用 PutBody 成功登记的键。"
+                }
+              ]
+            },
+            {
+              "name": "",
+              "type": "const WorldPose&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "目标世界位姿。位置单位为米，旋转使用单位四元数。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "位置必须有限，旋转的模平方有限且与 1 的绝对偏差小于 0.001。"
+                }
+              ]
+            },
+            {
+              "name": "kinematic",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "是否申请运动学移动。该开关不改变刚体 Motion。静态刚体应使用 false。",
+              "constraints": []
+            },
+            {
+              "name": "deltaSeconds",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "s",
+              "description": "移动到目标的时长。运动学路径应传入有限正数。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "deltaSeconds <= 0",
+                  "description": "直接设置位姿，不按时长计算运动速度。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "目标已提交或位姿已直接写入时返回 true。运动学路径需在推进模拟后读取实际位姿。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "世界未初始化、键不存在或目标位姿无效。",
+          "effect": "返回 false，不更新位姿。"
+        },
+        {
+          "when": "传入非有限时长或给静态刚体请求运动学移动。",
+          "effect": "接口没有为此提供完整的失败检查。调用方应先验证时长和实际运动类型。"
+        }
+      ],
+      "threading": "由 World 所属线程串行调用。查询也要与 Step、刚体增删和世界销毁错开。",
+      "lifetime": "调用中只读借用目标值，不保存引用。刚体由世界持有。",
+      "usage": "对运动学刚体，用 kinematic=true 和有限正时长设置运动目标，再以对应时长 Step。该分支会设置追踪目标所需的速度，下一步需按需要更新或清零。kinematic=false、时长非正或全锁时直接设置位姿并请求激活，不会自动清零原速度。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleWorldSetPose() {\n    using namespace GPhysics;\n    World world;\n    std::string error;\n    if (!world.Initialize(error)) return false;\n    BodySettings body;\n    body.Key = 1;\n    body.Motion = MotionType::Kinematic;\n    Shape box;\n    box.Collider = 101;\n    body.Shapes = {box};\n    if (!world.PutBody(body, error)) return false;\n    WorldPose target{{1, 0, 0}, {}};\n    const float dt = 0.1f;\n    if (!world.SetPose(1, target, true, dt)) return false;\n    std::vector<Contact> events;\n    if (!world.Step(dt, events, error)) return false;\n    BodyState state;\n    return world.GetBodyState(1, state) && state.Transform.Position.X > 0.99;\n}"
+    }
+  }
+}

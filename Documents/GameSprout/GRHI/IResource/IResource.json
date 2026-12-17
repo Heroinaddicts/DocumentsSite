@@ -1,0 +1,41 @@
+{
+  "id": "grhi-6ca29a1e74a490ece4e1",
+  "name": "IResource",
+  "description": "为缓冲、纹理、采样器、着色程序和管线统一设备内标识与释放约定。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GRHI::IResource",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 321,
+          "condition": "",
+          "declaration": "class IResource {\npublic:\n    virtual ~IResource();\n    explicit IResource(const uint64_t guid);\n    IResource(const IResource&) = delete;\n    const uint64_t _Guid;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Guid",
+          "type": "const uint64_t",
+          "value": "",
+          "description": "同一设备生存期内非零且不重复的只读标识，不能跨设备比较身份或保存为持久资产标识。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "绑定来自其他设备或已经释放的资源",
+          "effect": "绘制或创建校验失败。改用当前设备创建并仍存活的对象。"
+        }
+      ],
+      "threading": "随所属设备串行使用。查询或绑定期间不得并发释放资源。",
+      "lifetime": "资源由调用方 delete。凡被命令引用，均须保持有效至提交或成功取消，并先于设备销毁。",
+      "usage": "从设备工厂取得具体资源。对象不能复制，使用虚析构可经由基类指针删除。若手动调用 Release，包装对象仍要删除。",
+      "example": "// 不同资源可通过同一基类指针管理。此处尚未发出使用它们的命令。\nstd::unique_ptr<IResource> x(device->CreateBuffer(BufferDesc{128}));\nstd::unique_ptr<IResource> y(device->CreateSampler(SamplerDesc{}));\nif (!x || !y) return;\nbool distinct = x->_Guid != y->_Guid;"
+    }
+  }
+}

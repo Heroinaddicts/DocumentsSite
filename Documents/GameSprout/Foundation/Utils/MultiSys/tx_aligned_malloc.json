@@ -1,0 +1,36 @@
+{
+  "id": "fd-9e806a71eb5cd2d71b99",
+  "name": "tx_aligned_malloc",
+  "description": "按指定对齐方式申请内存。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "tx_aligned_malloc",
+      "header": "MultiSys.hpp",
+      "source": "Utils/MultiSys.hpp",
+      "signatures": [
+        {
+          "line": 60,
+          "condition": "defined(_WIN32)",
+          "declaration": "#define tx_aligned_malloc _aligned_malloc",
+          "parameters": [],
+          "returns": []
+        },
+        {
+          "line": 63,
+          "condition": "!(defined(_WIN32))",
+          "declaration": "#define tx_aligned_malloc std::aligned_alloc",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "Windows 先传字节数再传对齐值，其他平台的 std::aligned_alloc 先传对齐值再传字节数。字节数取对齐值的整数倍。",
+      "example": "#if defined(_WIN32)\nvoid* p = tx_aligned_malloc(256, 64);\n#else\nvoid* p = tx_aligned_malloc(64, 256);\n#endif\nif (p) tx_aligned_free(p);"
+    }
+  }
+}

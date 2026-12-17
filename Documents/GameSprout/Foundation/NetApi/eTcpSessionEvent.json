@@ -1,0 +1,54 @@
+{
+  "id": "fd-f88eb40b7d2f9efe27c9",
+  "name": "eTcpSessionEvent",
+  "description": "标识 TCP 会话连接成功、断开或连接失败。",
+  "order": 37,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "Foundation::eTcpSessionEvent",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 40,
+          "condition": "",
+          "declaration": "enum class eTcpSessionEvent : int {\n    Connected = 0,\n    Disconnected = 1,\n    Connectfaild = 2,\n\n    __COUNT__\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Connected",
+          "type": "Foundation::eTcpSessionEvent",
+          "value": "0",
+          "description": "TCP 连接已建立，触发 OnConnected。"
+        },
+        {
+          "name": "Disconnected",
+          "type": "Foundation::eTcpSessionEvent",
+          "value": "1",
+          "description": "已建立的连接断开，触发 OnDisconnected。"
+        },
+        {
+          "name": "Connectfaild",
+          "type": "Foundation::eTcpSessionEvent",
+          "value": "2",
+          "description": "主动连接未能建立，枚举名沿用源码中的 Connectfaild。"
+        },
+        {
+          "name": "__COUNT__",
+          "type": "Foundation::eTcpSessionEvent",
+          "value": "3",
+          "description": "事件个数的边界值，不能作为事件派发。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "连接失败枚举名按头文件拼写为 Connectfaild。已连接会话的终态为 Disconnected，未通知连接成功时为 Connectfaild。",
+      "example": "constexpr auto failed = Foundation::eTcpSessionEvent::Connectfaild;"
+    }
+  }
+}

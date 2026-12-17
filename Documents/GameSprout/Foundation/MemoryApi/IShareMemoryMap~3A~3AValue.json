@@ -1,0 +1,47 @@
+{
+  "id": "fd-66218865ff414a48b5d9",
+  "name": "IShareMemoryMap::Value",
+  "description": "借用有效节点的可写值字节。",
+  "order": 28,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IShareMemoryMap::Value",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 47,
+          "condition": "",
+          "declaration": "virtual void* Value(const UInt64 node) const = 0;",
+          "parameters": [
+            {
+              "name": "node",
+              "type": "const UInt64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前表中用作访问起点的节点编号。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void*",
+              "description": "当前节点的值地址。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "字节数为 ValueSize()。InvalidNode() 返回空指针。修改应由访问方协调，覆盖、删除、清空或释放后重新取得地址。",
+      "example": "const void* bytes = raw->Value(node);\nif (bytes && raw->ValueSize() == sizeof(amount)) std::memcpy(&amount, bytes, sizeof(amount));"
+    }
+  }
+}

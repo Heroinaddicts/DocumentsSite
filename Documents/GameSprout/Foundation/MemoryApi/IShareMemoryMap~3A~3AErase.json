@@ -1,0 +1,64 @@
+{
+  "id": "fd-299d72f20bbf4a3c19c8",
+  "name": "IShareMemoryMap::Erase",
+  "description": "按键字节移除一条共享记录。",
+  "order": 32,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IShareMemoryMap::Erase",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 52,
+          "condition": "",
+          "declaration": "virtual bool Erase(const void* key, const UInt64 keySize) = 0;",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "要定位的键。",
+              "constraints": [
+                {
+                  "operator": "lengthFrom",
+                  "value": "keySize",
+                  "description": "缓冲区有效长度由 keySize 指定。"
+                }
+              ]
+            },
+            {
+              "name": "keySize",
+              "type": "const UInt64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "一个键占用的字节数，须与建表时的键布局相同。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功移除指定键时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "删除成功时返回 true。空键、键长错误或键不存在时返回 false。被删节点及其键值借用失效。",
+      "example": "const bool erased = raw->Erase(&id, sizeof(id));"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "id": "grhi-c320855195969c2ccc61",
+  "name": "IGraphicsPipeline",
+  "description": "管线状态、顶点布局、索引、深度比较和颜色混合。",
+  "order": 8
+}

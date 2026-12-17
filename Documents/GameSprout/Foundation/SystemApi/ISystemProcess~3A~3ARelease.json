@@ -1,0 +1,35 @@
+{
+  "id": "fd-e56bad6c6e10878d7ccf",
+  "name": "ISystemProcess::Release",
+  "description": "回收进程句柄与内部监视资源。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ISystemProcess::Release",
+      "header": "ISystemApi.h",
+      "source": "FoundationApi/ISystemApi.h",
+      "signatures": [
+        {
+          "line": 86,
+          "condition": "",
+          "declaration": "virtual void Release() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "若子进程还在运行会先尝试终止，并等待内部线程收尾，调用可能阻塞。宜在退出后执行，返回后指针失效。已排队回调的捕获对象仍需保活。",
+      "example": "// 已处理退出结果\nchild->Release();\nchild = nullptr;"
+    }
+  }
+}

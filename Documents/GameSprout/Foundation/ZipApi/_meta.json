@@ -1,0 +1,6 @@
+{
+  "id": "fd-f9e70e36f1c521f8919e",
+  "name": "ZipApi",
+  "description": "独立的解压接口声明。当前 FoundationApi 没有提供 ZipApi() 获取入口。",
+  "order": 12
+}

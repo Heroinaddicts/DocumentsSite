@@ -1,0 +1,116 @@
+{
+  "id": "fd-028fb8ce24ea463b9a44",
+  "name": "ConnectRedis",
+  "description": "按选项或独立参数异步建立 Redis 会话。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IRedisApi::ConnectRedis",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 122,
+          "condition": "",
+          "declaration": "virtual void ConnectRedis(const std::string& host, const int port, const std::string& password, fConnectRedisCallback callback);",
+          "parameters": [
+            {
+              "name": "host",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "Redis 服务主机名或地址。",
+              "constraints": []
+            },
+            {
+              "name": "port",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "Redis 服务监听端口。",
+              "constraints": []
+            },
+            {
+              "name": "password",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "Redis 连接使用的认证信息。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "fConnectRedisCallback",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收 Redis 连接结果的回调，失败时会话指针为空。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        },
+        {
+          "line": 150,
+          "condition": "",
+          "declaration": "virtual void ConnectRedis(const RedisConnectOptions& options, fConnectRedisCallback callback) = 0;",
+          "parameters": [
+            {
+              "name": "options",
+              "type": "const RedisConnectOptions&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "Redis 连接、认证及其他会话配置。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "fConnectRedisCallback",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收 Redis 连接结果的回调，失败时会话指针为空。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传 RedisConnectOptions 或主机、端口、密码和完成回调。独立端口范围为 1 至 65535。主机为空、端口或超时为零、服务未启动或提交失败时可能同步回调空指针。正常由 Update 派发。使用完毕调用 Close。",
+      "example": "// redisOptions 与 onRedisConnected 由调用方准备。\nredis->ConnectRedis(redisOptions, onRedisConnected);"
+    }
+  }
+}

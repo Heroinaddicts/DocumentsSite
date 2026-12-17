@@ -1,0 +1,91 @@
+{
+  "id": "fd-33cfe60cc03795572659",
+  "name": "ISftpSession::fSftpDirectoryComplete",
+  "description": "接收目录操作结果。",
+  "order": 32,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "Foundation::ISftpSession::fSftpDirectoryComplete",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 64,
+          "condition": "",
+          "declaration": "using fSftpDirectoryComplete = std::function<void( ISftpSession* const, bool, eSftpTransferError, const SftpDirectoryResult&, const std::string&)>;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "ISftpSession* const",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "目录操作所属会话。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "操作是否成功。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "eSftpTransferError",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "目录操作的错误类别。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const SftpDirectoryResult&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次列目录或目录检查的结果。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "回调期间有效的诊断详情。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "参数含会话、成功标记、错误类别、目录结果和详情。最后两项只在回调期间可用。",
+      "example": "using Done = Foundation::ISftpSession::fSftpDirectoryComplete;"
+    }
+  }
+}

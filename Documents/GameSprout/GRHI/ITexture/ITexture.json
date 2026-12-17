@@ -1,0 +1,34 @@
+{
+  "id": "grhi-192454de5eaeb13c1c44",
+  "name": "ITexture",
+  "description": "表示具有固定尺寸和格式、可含多级或六个面的 GPU 纹理。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GRHI::ITexture",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 352,
+          "condition": "",
+          "declaration": "class ITexture : public IResource {\npublic:\n    virtual ~ITexture();\n    explicit ITexture(const uint64_t guid);\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "请求未声明用途的目标视图",
+          "effect": "返回 Token 为 0 的视图。已创建纹理不能追加用途。"
+        }
+      ],
+      "threading": "随所属设备串行使用。查询或绑定期间不得并发释放资源。",
+      "lifetime": "资源由调用方 delete。凡被命令引用，均须保持有效至提交或成功取消，并先于设备销毁。",
+      "usage": "通过 CreateTexture 创建，按用途取目标视图或绑定采样。所有要读取的面和级都须先初始化，同一 Pass 内禁止一边写入一边采样。",
+      "example": "// device 为当前设备。初始化立方体第 1 级的 +Y 面。\nTextureDesc desc{8, 8};\ndesc.Dimension = TextureDimension::Cube;\ndesc.MipLevels = 2;\nstd::unique_ptr<ITexture> cube(device->CreateTexture(desc));\nif (!cube) return;\nuint8_t face[4 * 4 * 4]{};\nTextureInitialData data{face, sizeof face};\nif (!device->UploadTextureSubresourceRows(cube.get(), 1, 2, 0, 4, data)) return;\n// 采样前还要填满所需的其他面和级别。"
+    }
+  }
+}

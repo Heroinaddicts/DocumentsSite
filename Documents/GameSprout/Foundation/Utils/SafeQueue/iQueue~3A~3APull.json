@@ -1,0 +1,52 @@
+{
+  "id": "fd-d2a070392d683f8b9110",
+  "name": "iQueue::Pull",
+  "description": "尝试取出一个元素到调用方提供的对象。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::SafeQueue::iQueue::Pull",
+      "header": "SafeQueue.hpp",
+      "source": "Utils/SafeQueue.hpp",
+      "signatures": [
+        {
+          "line": 16,
+          "condition": "",
+          "declaration": "virtual bool Pull(OUT T&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "T&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收取出的队首元素。读取失败时保持原值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功读取时为 true，若无元素可读则返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有可读元素",
+          "effect": "返回 false，保持输出不变。"
+        }
+      ],
+      "threading": "由消费者调用。",
+      "lifetime": "",
+      "usage": "取得数据时返回 true。返回 false 时不得把输出当成本次新元素处理。直接检查 Pull 结果可以避免依赖较早的 Empty 判断。",
+      "example": "int value = 0;\nif (entries.Pull(value)) std::printf(\"%d\\n\", value);"
+    }
+  }
+}

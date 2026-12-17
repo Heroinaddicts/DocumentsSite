@@ -1,0 +1,35 @@
+{
+  "id": "fd-e632bcba8b34d1d2ef29",
+  "name": "ITcpSession::OnDisconnected",
+  "description": "处理已连接会话的断开终态。",
+  "order": 27,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITcpSession::OnDisconnected",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 290,
+          "condition": "",
+          "declaration": "virtual void OnDisconnected();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "受保护的扩展点，供派生类实现或使用。\n普通 TCP 派发前已解除管道绑定。清理相关状态时使用之前保存的值，避免依赖旧管道。销毁会话或关闭 Foundation 后不应等待该回调。",
+      "example": "// 派生会话中清空接收状态\nstd::string pending;\nvoid OnDisconnected() override { pending.clear(); }"
+    }
+  }
+}

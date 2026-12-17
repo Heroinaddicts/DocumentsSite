@@ -1,0 +1,80 @@
+{
+  "id": "gphysics-world-setvelocity",
+  "name": "World::SetVelocity",
+  "description": "同时覆盖非静态刚体的世界线速度与角速度，并请求激活。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GPhysics::World::SetVelocity",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 162,
+          "condition": "",
+          "declaration": "bool SetVelocity(uint64_t key, Vector3 linear, Vector3 angular);",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前世界内的刚体 Key，与形状的 Collider 分属不同编号。",
+              "constraints": [
+                {
+                  "operator": "ne",
+                  "value": "0",
+                  "description": "使用 PutBody 成功登记的键。"
+                }
+              ]
+            },
+            {
+              "name": "linear",
+              "type": "Vector3",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "m/s",
+              "description": "沿世界三轴的线速度，分量均须有限。",
+              "constraints": []
+            },
+            {
+              "name": "angular",
+              "type": "Vector3",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "rad/s",
+              "description": "绕世界三轴的角速度，分量均须有限。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功设置并请求激活返回 true。全锁时实际写入零速度，失败时返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "世界未初始化、键不存在、刚体是静态类型或任一速度分量非有限。",
+          "effect": "返回 false，不写入速度。检查刚体类型和全部六个分量。"
+        }
+      ],
+      "threading": "由 World 所属线程串行调用。查询也要与 Step、刚体增删和世界销毁错开。",
+      "lifetime": "按值接收两组速度。调用返回后状态由世界维护，Step 可以继续改变速度。",
+      "usage": "始终提供两组速度。只修改其中一组时，可先读 BodyState 保留另一组。全锁刚体接受有效请求但把两组速度都设为零。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleWorldSetVelocity() {\n    using namespace GPhysics;\n    World world;\n    std::string error;\n    if (!world.Initialize(error)) return false;\n    BodySettings body;\n    body.Key = 1;\n    body.Motion = MotionType::Dynamic;\n    Shape box;\n    box.Collider = 101;\n    body.Shapes = {box};\n    if (!world.PutBody(body, error)) return false;\n    if (!world.SetVelocity(1, {2, 0, 0}, {0, 1, 0})) return false;\n    BodyState state;\n    return world.GetBodyState(1, state)\n        && state.LinearVelocity.X == 2 && state.AngularVelocity.Y == 1;\n}"
+    }
+  }
+}

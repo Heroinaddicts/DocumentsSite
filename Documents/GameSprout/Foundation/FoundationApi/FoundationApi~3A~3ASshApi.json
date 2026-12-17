@@ -1,0 +1,35 @@
+{
+  "id": "fd-ad19e6f919272185c5d2",
+  "name": "FoundationApi::SshApi",
+  "description": "取得 SSH 和 SFTP 会话服务入口。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::FoundationApi::SshApi",
+      "header": "FoundationApi.h",
+      "source": "FoundationApi/FoundationApi.h",
+      "signatures": [
+        {
+          "line": 45,
+          "condition": "",
+          "declaration": "virtual ISshApi* SshApi() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "ISshApi*",
+              "description": "借用的 ISshApi 服务指针，由 Foundation 实例管理。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "借用服务对象，不单独释放，所属 Foundation 释放前停止使用。",
+      "usage": "返回由当前实例持有的 ISshApi 指针。先检查服务是否可用，再按具体接口管理会话和回调的生命周期，停止服务前关闭已建立的会话。",
+      "example": "Foundation::ISshApi* ssh = api->SshApi();\nif (!ssh) return;"
+    }
+  }
+}

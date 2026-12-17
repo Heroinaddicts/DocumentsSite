@@ -1,0 +1,47 @@
+{
+  "id": "fd-6c8025bd935c72ce9af2",
+  "name": "Vector3::Dot",
+  "description": "返回两个向量的点积。",
+  "order": 35,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::Vector3::Dot",
+      "header": "Geometry/Vector3.h",
+      "source": "FoundationApi/Geometry/Vector3.h",
+      "signatures": [
+        {
+          "line": 81,
+          "condition": "",
+          "declaration": "__forceinline float Dot(const Vector3& b);",
+          "parameters": [
+            {
+              "name": "b",
+              "type": "const Vector3&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "参与运算的第二个向量。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "float",
+              "description": "对应分量的乘积之和。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "分别相乘后求和。若两个输入都是单位向量，结果为夹角的余弦值。",
+      "example": "using namespace Foundation;\nVector3 a{3,4,0};\nfloat dot = a.Dot({4,5,1});"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "fd-7e41b306f498b5308bb2",
+  "name": "IWebSocketSession::Resume",
+  "description": "恢复接收回调。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IWebSocketSession::Resume",
+      "header": "IWebSocketsApi.h",
+      "source": "FoundationApi/IWebSocketsApi.h",
+      "signatures": [
+        {
+          "line": 116,
+          "condition": "",
+          "declaration": "__forceinline void Resume();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "已暂停时通知管道重新检查接收缓冲区。无管道、已关闭或未暂停时无操作。",
+      "example": "using ResumeFn = decltype(&Foundation::IWebSocketSession::Resume);"
+    }
+  }
+}

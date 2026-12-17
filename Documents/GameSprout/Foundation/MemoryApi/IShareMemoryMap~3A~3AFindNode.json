@@ -1,0 +1,64 @@
+{
+  "id": "fd-9717d72397504b57a4d7",
+  "name": "IShareMemoryMap::FindNode",
+  "description": "以键对象的原始字节查找记录。",
+  "order": 29,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IShareMemoryMap::FindNode",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 49,
+          "condition": "",
+          "declaration": "virtual UInt64 FindNode(const void* key, const UInt64 keySize) const = 0;",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "要定位的键。",
+              "constraints": [
+                {
+                  "operator": "lengthFrom",
+                  "value": "keySize",
+                  "description": "缓冲区有效长度由 keySize 指定。"
+                }
+              ]
+            },
+            {
+              "name": "keySize",
+              "type": "const UInt64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "一个键占用的字节数，须与建表时的键布局相同。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "UInt64",
+              "description": "匹配键的节点编号，未找到时返回无效值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "空键、长度错误或没有匹配记录时返回 InvalidNode()。键按内容逐字节比较，结构体填充字节也参与比较。",
+      "example": "const auto n = raw->FindNode(&id, sizeof(id));"
+    }
+  }
+}

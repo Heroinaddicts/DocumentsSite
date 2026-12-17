@@ -1,0 +1,47 @@
+{
+  "id": "fd-dc094003cc7ad8d941aa",
+  "name": "fEvent",
+  "description": "指定事件处理函数指针的类型。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "FoundationUtils::XEventPool::fEvent",
+      "header": "XEventPool.hpp",
+      "source": "Utils/XEventPool.hpp",
+      "signatures": [
+        {
+          "line": 22,
+          "condition": "",
+          "declaration": "typedef void(*fEvent)(Args...);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "Args...",
+              "direction": "in",
+              "required": false,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "事件注册时约定的参数包，触发时按顺序传递。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "函数无返回值，参数列表由事件池模板参数决定。可用普通函数或无捕获 lambda，不能传入空函数指针。",
+      "example": "using Pool = FoundationUtils::XEventPool<int, int>;\nPool::fEvent handler = +[](int value) { (void)value; };"
+    }
+  }
+}

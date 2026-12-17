@@ -1,0 +1,47 @@
+{
+  "id": "fd-5e4c5bcf1fe94159c9d8",
+  "name": "StringToUInt32",
+  "description": "把十进制文本解析为 32 位无符号整数。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeString::StringToUInt32",
+      "header": "SafeString.hpp",
+      "source": "Utils/SafeString.hpp",
+      "signatures": [
+        {
+          "line": 140,
+          "condition": "",
+          "declaration": "__forceinline UInt32 StringToUInt32(const std::string& str);",
+          "parameters": [
+            {
+              "name": "str",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要解析的文本。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "UInt32",
+              "description": "转换后的 UInt32 数值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入前检查负号。按 UINT_MAX 检查转换值。未解析出数字或遇到多余尾字符或检测到越界时触发断言，继续执行时返回 0。实现未检查 errno，极大数值需另行校验。",
+      "example": "auto number = FoundationUtils::SafeString::StringToUInt32(\"100000\");"
+    }
+  }
+}

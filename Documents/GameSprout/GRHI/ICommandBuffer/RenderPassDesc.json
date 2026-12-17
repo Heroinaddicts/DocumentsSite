@@ -1,0 +1,83 @@
+{
+  "id": "grhi-11c241fedacb2a53e59d",
+  "name": "RenderPassDesc",
+  "description": "指定一次绘制所使用的颜色和深度附件及各自的加载、存储、清除规则。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GRHI::RenderPassDesc",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 306,
+          "condition": "",
+          "declaration": "struct RenderPassDesc {\n    ColorTargetView ColorTarget;\n    LoadOp Load = LoadOp::Clear;\n    StoreOp Store = StoreOp::Store;\n    Color ClearColor;\n    DepthTargetView DepthTarget;\n    LoadOp DepthLoad = LoadOp::Clear;\n    StoreOp DepthStore = StoreOp::DontCare;\n    float ClearDepth = 1.0f;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "ColorTarget",
+          "type": "ColorTargetView",
+          "value": "",
+          "description": "有效的离屏或本命令窗口颜色视图，Token 为 0 时省略。"
+        },
+        {
+          "name": "Load",
+          "type": "LoadOp",
+          "value": "LoadOp::Clear",
+          "description": "颜色开始行为，默认 Clear，窗口目标不能用 Load。"
+        },
+        {
+          "name": "Store",
+          "type": "StoreOp",
+          "value": "StoreOp::Store",
+          "description": "颜色结束行为，默认 Store。"
+        },
+        {
+          "name": "ClearColor",
+          "type": "Color",
+          "value": "",
+          "description": "清除时使用的线性 RGBA，使用颜色目标时各分量均须为有限数。"
+        },
+        {
+          "name": "DepthTarget",
+          "type": "DepthTargetView",
+          "value": "",
+          "description": "D32_Float 目标视图，Token 为 0 时省略。"
+        },
+        {
+          "name": "DepthLoad",
+          "type": "LoadOp",
+          "value": "LoadOp::Clear",
+          "description": "深度开始行为，默认 Clear。"
+        },
+        {
+          "name": "DepthStore",
+          "type": "StoreOp",
+          "value": "StoreOp::DontCare",
+          "description": "深度结束行为，默认 DontCare，后续再用深度值须设为 Store。"
+        },
+        {
+          "name": "ClearDepth",
+          "type": "float",
+          "value": "1.0f",
+          "description": "用于清除深度的有限数，范围 [0, 1]，默认 1。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "没有目标、尺寸不一致、视图失效或清除参数非法",
+          "effect": "开始 Pass 失败。收尾当前命令，再用正确的附件和参数重新录制。"
+        }
+      ],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "BeginRenderPass 复制描述。附件本身由调用方维持到命令提交或成功取消。",
+      "usage": "至少选择一个有效目标。双附件必须同尺寸。颜色默认清除并保存，深度默认清除后丢弃。窗口颜色应保存供提交时呈现。",
+      "example": "// target 和 depth 是 device 上尺寸相同的颜色和 D32 深度目标。\nRenderPassDesc desc{};\ndesc.ColorTarget = target->GetColorTargetView();\ndesc.DepthTarget = depth->GetDepthTargetView();\nif (!desc.ColorTarget.Token || !desc.DepthTarget.Token) return;\ndesc.ClearColor = Color{0.2f, 0.3f, 0.4f, 1.0f};\ndesc.ClearDepth = 1.0f;\ndesc.DepthStore = StoreOp::Store;\nauto* cmd = device->AcquireCommandBuffer();\nif (!cmd) return;\nif (auto* p = cmd->BeginRenderPass(desc)) cmd->EndRenderPass(p);\nif (!device->Submit(cmd)) return;"
+    }
+  }
+}

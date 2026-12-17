@@ -1,0 +1,29 @@
+{
+  "id": "fd-ea40b6d34c3f1955a55e",
+  "name": "txdel",
+  "description": "使用 C++ delete 表达式销毁对象。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "txdel",
+      "header": "MultiSys.hpp",
+      "source": "Utils/MultiSys.hpp",
+      "signatures": [
+        {
+          "line": 57,
+          "condition": "",
+          "declaration": "#define txdel delete",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "用于 txnew 分配的单对象。数组用 txdel[]，不要混用 txfree。",
+      "example": "auto* count = txnew Int32(1);\ntxdel count;"
+    }
+  }
+}

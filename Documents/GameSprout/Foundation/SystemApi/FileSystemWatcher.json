@@ -1,0 +1,74 @@
+{
+  "id": "fd-52de1f51bf31c242a7ad",
+  "name": "FileSystemWatcher",
+  "description": "监视一个现有文件或一个目录的直接子项。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ISystemApi::FileSystemWatcher",
+      "header": "ISystemApi.h",
+      "source": "FoundationApi/ISystemApi.h",
+      "signatures": [
+        {
+          "line": 183,
+          "condition": "",
+          "declaration": "virtual bool FileSystemWatcher(const std::string & path, void * const context, const fOnWatcherCallback callback) = 0;",
+          "parameters": [
+            {
+              "name": "path",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待监视的文件系统路径。",
+              "constraints": []
+            },
+            {
+              "name": "context",
+              "type": "void* const",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": true,
+              "unit": "",
+              "description": "注册监视器时传入的用户数据指针，由调用方保管。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "const fOnWatcherCallback",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "收到文件或目录变化时调用的处理函数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "监视器注册成功为 true，失败为 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "同步注册失败",
+          "effect": "返回 false，没有后续通知。"
+        }
+      ],
+      "threading": "注册、Update 和 Release 在同一主线程执行。",
+      "lifetime": "监视器借用 context，订阅结束前保持有效。",
+      "usage": "在主线程传入可访问路径、可空上下文及有效回调。同步注册失败返回 false。注册、Update、Release 必须同线程。目录本身被改名、删除或替换会静默终止订阅，要观察它应监视其父目录。文件可跟随同目录内配对的改名，删除通知后订阅结束。没有单独注销入口，除已终止的文件订阅外应保留上下文至服务释放。",
+      "example": "bool watching = sys->FileSystemWatcher(path, nullptr,\n    [](const Foundation::FileSystemWatcherEvent& event,\n       const std::string&, const std::string&, void*) {\n        std::puts(event.Path.c_str());\n    });\nif (!watching) return;"
+    }
+  }
+}

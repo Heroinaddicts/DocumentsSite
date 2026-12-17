@@ -1,0 +1,35 @@
+{
+  "id": "fd-0e9d8a5ff7ce8f1fe761",
+  "name": "TShareMemoryMap::iterator::Node",
+  "description": "读取迭代器当前携带的节点标识。",
+  "order": 42,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::TShareMemoryMap::iterator::Node",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 140,
+          "condition": "",
+          "declaration": "UInt64 Node() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "UInt64",
+              "description": "当前迭代位置的节点编号。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "返回底层映射的节点号。End() 对应无效标记，此值不适合作为持久化业务标识。",
+      "example": "if (it != table.End()) { const UInt64 current = it.Node(); }"
+    }
+  }
+}

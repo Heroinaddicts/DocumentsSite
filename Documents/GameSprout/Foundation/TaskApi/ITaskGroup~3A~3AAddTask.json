@@ -1,0 +1,58 @@
+{
+  "id": "fd-d18eef390730dd8f3a07",
+  "name": "ITaskGroup::AddTask",
+  "description": "向尚未启动的任务组追加工作函数和可选的单项完成函数。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITaskGroup::AddTask",
+      "header": "ITaskApi.h",
+      "source": "FoundationApi/ITaskApi.h",
+      "signatures": [
+        {
+          "line": 118,
+          "condition": "",
+          "declaration": "virtual bool AddTask(fTask task, fTaskCompleted callback) = 0;",
+          "parameters": [
+            {
+              "name": "task",
+              "type": "fTask",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "在工作线程执行的任务函数。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "fTaskCompleted",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "单项完成通知。可传空函数跳过通知，参数位置仍需填写。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "追加成功返回 true，失败时不增加任务。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "必须提供非空工作函数，可用 {} 省略单项回调。添加成功返回 true。无效任务、组不可编辑或保存失败返回 false。任一必需项失败时不要提交残缺的组。",
+      "example": "if (!group->AddTask([](Int64& code, Foundation::ITaskContext& ctx) {\n        if (ctx.IsCancellationRequested()) return false;\n        code = 0;\n        return true;\n    }, {})) return;"
+    }
+  }
+}

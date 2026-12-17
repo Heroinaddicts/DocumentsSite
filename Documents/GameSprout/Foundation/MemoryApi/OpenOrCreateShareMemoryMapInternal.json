@@ -1,0 +1,91 @@
+{
+  "id": "fd-711648dd2ebb0afb40ff",
+  "name": "OpenOrCreateShareMemoryMapInternal",
+  "description": "为内存服务实现提供按原始字节长度打开或创建共享表的扩展点。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IMemoryApi::OpenOrCreateShareMemoryMapInternal",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 367,
+          "condition": "",
+          "declaration": "virtual IShareMemoryMap* OpenOrCreateShareMemoryMapInternal(const std::string& shareMemoryName, const UInt64 shareMemorySize, const std::string& name, const UInt64 keySize, const UInt64 valueSize) = 0;",
+          "parameters": [
+            {
+              "name": "shareMemoryName",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待打开或创建的共享内存区域名称。",
+              "constraints": []
+            },
+            {
+              "name": "shareMemorySize",
+              "type": "const UInt64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "为共享内存区域申请的容量。",
+              "constraints": []
+            },
+            {
+              "name": "name",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "共享区域中要访问的键值表名称。",
+              "constraints": []
+            },
+            {
+              "name": "keySize",
+              "type": "const UInt64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "一个键占用的字节数，须与建表时的键布局相同。",
+              "constraints": []
+            },
+            {
+              "name": "valueSize",
+              "type": "const UInt64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "一个值占用的字节数，须与建表时的值布局相同。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IShareMemoryMap*",
+              "description": "新建或已打开的共享表接口指针，失败返回 nullptr。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "受保护的扩展点，供派生类实现或使用。\n受保护方法，由公开模板传入段名、段大小、表名及键值字节数。实现成功返回原始表指针，失败返回 nullptr。使用方通过模板调用。",
+      "example": "auto table = memory->OpenOrCreateShareMemoryMap<UInt32, UInt64>(segment, 1u << 20, name);\nmemory->ReleaseShareMemoryMap(table);"
+    }
+  }
+}

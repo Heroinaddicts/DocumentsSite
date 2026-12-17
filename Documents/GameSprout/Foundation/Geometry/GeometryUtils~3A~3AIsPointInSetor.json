@@ -1,0 +1,97 @@
+{
+  "id": "fd-a423daf281f06e4bd370",
+  "name": "GeometryUtils::IsPointInSetor",
+  "description": "按扇形的半径和两条边界判断点的位置。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::GeometryUtils::IsPointInSetor",
+      "header": "Geometry/GeometryUtils.h",
+      "source": "FoundationApi/Geometry/GeometryUtils.h",
+      "signatures": [
+        {
+          "line": 72,
+          "condition": "",
+          "declaration": "__forceinline static bool IsPointInSetor(const Vector2& point, const Vector2& ceneter, const float radius, const float startAngle, const float endAngle);",
+          "parameters": [
+            {
+              "name": "point",
+              "type": "const Vector2&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待判定或纳入包围盒的空间坐标。",
+              "constraints": []
+            },
+            {
+              "name": "ceneter",
+              "type": "const Vector2&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "扇形圆心，参数名沿用头文件拼写。",
+              "constraints": []
+            },
+            {
+              "name": "radius",
+              "type": "const float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "参与几何计算的半径。",
+              "constraints": [
+                {
+                  "operator": "gte",
+                  "value": "0",
+                  "description": "半径应为非负数。"
+                }
+              ]
+            },
+            {
+              "name": "startAngle",
+              "type": "const float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "deg",
+              "description": "扇形起始边界角度。",
+              "constraints": []
+            },
+            {
+              "name": "endAngle",
+              "type": "const float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "deg",
+              "description": "扇形结束边界角度。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "点通过半径和两条边界判定时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "依次传入点、圆心、半径和起止角度。源码使用 sin(角) × Δy − cos(角) × Δx 检查两侧，角度约定请按该公式核对。方法名沿用 Setor 拼写。",
+      "example": "using namespace Foundation;\nauto result = GeometryUtils::IsPointInSetor({-1,-1}, {0,0}, 3, 0, 90);"
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "fd-d6eaa43bbc45fd2e66f1",
+  "name": "IRedisSession::AsyncExpire",
+  "description": "为一个键设置以秒为单位的过期时间。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IRedisSession::AsyncExpire",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 106,
+          "condition": "",
+          "declaration": "virtual void AsyncExpire(const std::string& key, const Int64 seconds, const fRedisResult& callback) = 0;",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要读取或修改的 Redis 键。",
+              "constraints": []
+            },
+            {
+              "name": "seconds",
+              "type": "const Int64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "s",
+              "description": "需要设置的过期时间，以秒计。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "seconds <= 0",
+                  "description": "非正值可能使键立即删除。"
+                }
+              ]
+            },
+            {
+              "name": "callback",
+              "type": "const fRedisResult&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收本次 Redis 操作状态或命令回复的回调。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "seconds 直接传入 EXPIRE，非正值可能使键立即删除。先检查 Success()，整数回复为 1 才表示已应用，键不存在时为 0。",
+      "example": "cache->AsyncExpire(key, 60, onReply);"
+    }
+  }
+}

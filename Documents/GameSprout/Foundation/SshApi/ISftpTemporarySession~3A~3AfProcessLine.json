@@ -1,0 +1,58 @@
+{
+  "id": "fd-e3cb9e1f28e9e2c0d2a4",
+  "name": "ISftpTemporarySession::fProcessLine",
+  "description": "接收一行临时进程输出。",
+  "order": 43,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "Foundation::ISftpTemporarySession::fProcessLine",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 208,
+          "condition": "",
+          "declaration": "using fProcessLine = std::function<void(ISftpSession*, const std::string&)>;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "ISftpSession*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前进程关联的会话。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次收到的一行输出。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "UTF-8 文本不含末尾换行，只在回调内借用。保存到结构化结果前应复制需要的文本。",
+      "example": "using Line = Foundation::ISftpTemporarySession::fProcessLine;"
+    }
+  }
+}

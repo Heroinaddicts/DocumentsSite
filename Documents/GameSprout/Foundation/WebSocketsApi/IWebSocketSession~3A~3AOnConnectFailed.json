@@ -1,0 +1,35 @@
+{
+  "id": "fd-011437d7b8f790efa001",
+  "name": "IWebSocketSession::OnConnectFailed",
+  "description": "处理 WebSocket 建立失败。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IWebSocketSession::OnConnectFailed",
+      "header": "IWebSocketsApi.h",
+      "source": "FoundationApi/IWebSocketsApi.h",
+      "signatures": [
+        {
+          "line": 152,
+          "condition": "",
+          "declaration": "virtual void OnConnectFailed();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "受保护的扩展点，供派生类实现或使用。\n启动过程中部分失败会同步触发，异步失败随更新派发。入口参数校验失败可能仅返回 false。",
+      "example": "// 派生会话中记录失败\nbool failed = false;\nvoid OnConnectFailed() override { failed = true; }"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "grhi-479ca7b782128dd93649",
+  "name": "Color",
+  "description": "提供线性空间的浮点清屏颜色。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GRHI::Color",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 251,
+          "condition": "",
+          "declaration": "struct Color {\n    float R = 0.0f;\n    float G = 0.0f;\n    float B = 0.0f;\n    float A = 1.0f;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "R",
+          "type": "float",
+          "value": "0.0f",
+          "description": "红色分量，默认 0。"
+        },
+        {
+          "name": "G",
+          "type": "float",
+          "value": "0.0f",
+          "description": "绿色分量，默认 0。"
+        },
+        {
+          "name": "B",
+          "type": "float",
+          "value": "0.0f",
+          "description": "蓝色分量，默认 0。"
+        },
+        {
+          "name": "A",
+          "type": "float",
+          "value": "1.0f",
+          "description": "不透明度，0 表示透明，默认值 1 表示不透明。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "任一分量为非有限数",
+          "effect": "带颜色附件的 BeginRenderPass 拒绝该描述，窗口 Draw 也会失败。"
+        }
+      ],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "值本身不拥有设备资源。使用时按值复制，修改本地副本不会改变已创建的对象。",
+      "usage": "按 RGBA 顺序填写有限值，常用范围 [0, 1]。对 sRGB 颜色目标也提供线性值，颜色编码由目标格式处理。",
+      "example": "// 使用线性深灰色填充窗口中纹理两侧的留白。\nColor background{0.05f, 0.05f, 0.05f, 1.0f};\nif (!surface->Draw(texture, background)) {\n    std::string reason = device->GetLastError();\n    return;\n}"
+    }
+  }
+}

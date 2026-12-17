@@ -1,0 +1,40 @@
+{
+  "id": "grhi-d3404ea48f3f7c7bd136",
+  "name": "CreateGRHI",
+  "description": "在静态链接构建中直接取得共享的 GRHI 入口。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GRHI::CreateGRHI",
+      "header": "GRHIExport.h",
+      "source": "GRHIApi/GRHIExport.h",
+      "signatures": [
+        {
+          "line": 8,
+          "condition": "defined(GAMESPROUT_GRHI_STATIC_LINK)",
+          "declaration": "GRHIApi* CreateGRHI() noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "GRHIApi*",
+              "description": "成功返回初始化的共享入口。入口不可用或工厂内部出现异常时返回 nullptr，不向外抛出异常。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "图形子系统无法初始化或工厂内部失败",
+          "effect": "检查空指针后终止本次设备创建。构建宏与链接目标必须一致。"
+        }
+      ],
+      "threading": "在主线程访问共享入口，创建设备与销毁入口须串行。",
+      "lifetime": "多个使用者共享入口。由唯一的负责人在所有设备销毁且其他使用者退出后 delete 一次。",
+      "usage": "编译时定义 GAMESPROUT_GRHI_STATIC_LINK 并链接对应静态实现，包含 GRHIExport.h。无需指定动态库目录。",
+      "example": "// 使用静态链接构建。此处由唯一持有者管理入口，其他使用者已退出。\nstd::unique_ptr<GRHI::GRHIApi> root(GRHI::CreateGRHI());\nif (!root) return;\nstd::unique_ptr<GRHI::IDevice> gpu(root->CreateDevice());\nif (!gpu) {\n    std::string reason = root->GetLastError();\n    return;\n}\n// 子对象先释放，作用域结束时 gpu 先于 root 析构。"
+    }
+  }
+}

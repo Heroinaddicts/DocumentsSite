@@ -1,0 +1,35 @@
+{
+  "id": "fd-7a4d284b87a671fba620",
+  "name": "RedisValue::IsNil",
+  "description": "判断当前值是否为 Redis 的 Nil。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::RedisValue::IsNil",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 45,
+          "condition": "",
+          "declaration": "__forceinline bool IsNil() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "当前回复的类型为 Nil 时返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "仅比较 _Type 与 Nil。请求失败、未设置类型或空字符串均不能单靠此方法识别，先检查 RedisResult::Success()。",
+      "example": "const bool missing = reply.Success() && reply._Value.IsNil();"
+    }
+  }
+}

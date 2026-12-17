@@ -1,0 +1,62 @@
+{
+  "id": "grhi-75e818867b320c086a5a",
+  "name": "CreateDevice",
+  "description": "按默认策略或指定物理显卡标识创建独立图形设备。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::GRHIApi::CreateDevice",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 653,
+          "condition": "",
+          "declaration": "virtual IDevice* CreateDevice(const std::string& adapterId = DefaultDeviceAdapterID) = 0;",
+          "parameters": [
+            {
+              "name": "adapterId",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "DefaultDeviceAdapterID",
+              "nullable": null,
+              "unit": "",
+              "description": "物理显卡标识。使用 GetAdapterList 返回的 Id，不能传显示名。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "DefaultDeviceAdapterID",
+                  "description": "空字符串请求默认选择，也适用于无法显式枚举的设备。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IDevice*",
+              "description": "成功返回新设备并清空入口错误，失败返回 nullptr。显式选择失败时不会自动改用默认显卡。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "标识未列出、构建只支持默认选择或后端未选中指定设备",
+          "effect": "返回 nullptr。重新检查当前列表，若业务允许可另行请求默认设备。"
+        },
+        {
+          "when": "驱动覆盖与平台后端冲突或设备创建失败",
+          "effect": "返回 nullptr，从此入口复制 GetLastError 后检查驱动和设备条件。"
+        }
+      ],
+      "threading": "在主线程访问共享入口，创建设备与销毁入口须串行。",
+      "lifetime": "调用期间读取标识。返回设备由调用方 delete，在入口销毁前必须先释放其全部子对象并删除设备。",
+      "usage": "空标识选择默认设备，非空值必须精确匹配本次枚举中的 Id。当前实现按平台使用 Windows 的 D3D12、macOS 和 iOS 的 Metal 或其他支持平台的 Vulkan，调用方不传后端名。",
+      "example": "// api 为已初始化的共享入口。默认选择也适用于未列出物理显卡的设备。\nstd::unique_ptr<IDevice> gpu(api->CreateDevice());\nif (!gpu) {\n    std::string reason = api->GetLastError();\n    return;\n}\n// 在 gpu 离开作用域前销毁其全部子对象。"
+    }
+  }
+}

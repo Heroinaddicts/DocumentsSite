@@ -1,0 +1,91 @@
+{
+  "id": "fd-9f6bf28b27b235bf67a3",
+  "name": "TryWrite",
+  "description": "尝试追加数据并报告能否完成。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::XBuffer::TryWrite",
+      "header": "XBuffer.hpp",
+      "source": "Utils/XBuffer.hpp",
+      "signatures": [
+        {
+          "line": 72,
+          "condition": "",
+          "declaration": "bool TryWrite(const void* data, int len, const char*, int);",
+          "parameters": [
+            {
+              "name": "data",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待追加的数据首地址。",
+              "constraints": [
+                {
+                  "operator": "lengthFrom",
+                  "value": "len",
+                  "description": "缓冲区有效长度由 len 指定。"
+                }
+              ]
+            },
+            {
+              "name": "len",
+              "type": "int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "本次要处理的字节数。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const char*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "保留的调用点文件名参数。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "保留的调用点行号参数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功完成追加或长度为 0 时返回 true，写入失败返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "负长度、非零长度的空地址、超过容量限制或无法分配",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "",
+      "lifetime": "",
+      "usage": "长度为 0 时直接返回 true。负长度、非零长度的空指针、所需长度超限或分配失败返回 false。整理或扩容可能改变原始地址。",
+      "example": "FoundationUtils::XBuffer buffer(2, 8);\nconst bool copied = buffer.TryWrite(\"abc\", 3, __FILE__, __LINE__);"
+    }
+  }
+}

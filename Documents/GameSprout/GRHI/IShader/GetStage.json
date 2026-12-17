@@ -1,0 +1,35 @@
+{
+  "id": "grhi-cb83eee863d110485e0b",
+  "name": "GetStage",
+  "description": "确认已创建的程序应装配到哪个着色阶段。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::IShader::GetStage",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 394,
+          "condition": "",
+          "declaration": "virtual ShaderStage GetStage() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "ShaderStage",
+              "description": "返回创建程序时的 ShaderStage，程序阶段固定。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "随所属设备串行使用。查询或绑定期间不得并发释放资源。",
+      "lifetime": "资源由调用方 delete。凡被命令引用，均须保持有效至提交或成功取消，并先于设备销毁。查询结果按值返回。",
+      "usage": "可在组装管线前检查顶点与片元程序是否放反。",
+      "example": "// vs 和 fs 为候选程序。\nif (vs->GetStage() != ShaderStage::Vertex ||\n    fs->GetStage() != ShaderStage::Fragment) return;"
+    }
+  }
+}

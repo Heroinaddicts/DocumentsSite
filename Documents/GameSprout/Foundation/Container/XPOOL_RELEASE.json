@@ -1,0 +1,82 @@
+{
+  "id": "fd-3a9c7e0d529053776d8f",
+  "name": "XPOOL_RELEASE",
+  "description": "按当前构建配置归还池中的对象。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "XPOOL_RELEASE",
+      "header": "Container/XPool.h",
+      "source": "FoundationApi/Container/XPool.h",
+      "signatures": [
+        {
+          "line": 235,
+          "condition": "defined(_DEBUG)",
+          "declaration": "#define XPOOL_RELEASE(pool, value) pool.RecoverObject((value), __FILE__, __LINE__)",
+          "parameters": [
+            {
+              "name": "pool",
+              "type": "macro",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "执行分配或回收操作的对象池。",
+              "constraints": []
+            },
+            {
+              "name": "value",
+              "type": "macro",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "从同一个对象池取得、尚未归还的对象指针。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        },
+        {
+          "line": 238,
+          "condition": "!(defined(_DEBUG))",
+          "declaration": "#define XPOOL_RELEASE(pool, value) pool.RecoverObject(value)",
+          "parameters": [
+            {
+              "name": "pool",
+              "type": "macro",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "执行分配或回收操作的对象池。",
+              "constraints": []
+            },
+            {
+              "name": "value",
+              "type": "macro",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "从同一个对象池取得、尚未归还的对象指针。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入原对象池和待归还的指针。宏在调试版中补充调用位置，回收后由调用方丢弃悬空指针。",
+      "example": "Foundation::XPool<int> pool;\nint* p = XPOOL_CREATE(pool, 42);\nXPOOL_RELEASE(pool, p);\np = nullptr;"
+    }
+  }
+}

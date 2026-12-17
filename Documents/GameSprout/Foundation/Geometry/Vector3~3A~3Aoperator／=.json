@@ -1,0 +1,53 @@
+{
+  "id": "fd-1e23370ebcc33dc04dae",
+  "name": "Vector3::operator／=",
+  "description": "原地将各分量除以标量。",
+  "order": 43,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::Vector3::operator/=",
+      "header": "Geometry/Vector3.h",
+      "source": "FoundationApi/Geometry/Vector3.h",
+      "signatures": [
+        {
+          "line": 130,
+          "condition": "",
+          "declaration": "__forceinline Vector3& operator /= (const float s);",
+          "parameters": [
+            {
+              "name": "s",
+              "type": "const float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "每个向量分量的除数。",
+              "constraints": [
+                {
+                  "operator": "ne",
+                  "value": "0",
+                  "description": "除数不能为 0。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector3&",
+              "description": "原地除以标量后的向量引用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "除数必须非零。实现先计算倒数再分别相乘。返回当前对象的引用。",
+      "example": "using namespace Foundation;\nVector3 v{2,4,6};\nv /= 2.0f;"
+    }
+  }
+}

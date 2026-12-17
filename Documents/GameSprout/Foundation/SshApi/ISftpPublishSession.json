@@ -1,0 +1,29 @@
+{
+  "id": "fd-87a16a9ebc482b892196",
+  "name": "ISftpPublishSession",
+  "description": "为 SFTP 会话提供可选的清单发布能力。",
+  "order": 34,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::ISftpPublishSession",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 115,
+          "condition": "",
+          "declaration": "class ISftpPublishSession {\npublic:\n    virtual ~ISftpPublishSession() = default;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "通过现有会话查询扩展，指针只在本次连接有效。与上传共享 Update 线程和操作位置。",
+      "example": "using Publish = Foundation::ISftpPublishSession;"
+    }
+  }
+}

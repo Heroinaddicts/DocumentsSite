@@ -1,0 +1,35 @@
+{
+  "id": "fd-0360669b5c7f4b77780d",
+  "name": "IMMap::Address",
+  "description": "借用文件映射的起始地址。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IMMap::Address",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 23,
+          "condition": "",
+          "declaration": "virtual void* Address() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void*",
+              "description": "映射区起始地址，在关闭前使用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "仅访问 Length() 给出的字节范围。只读映射按 const 字节处理。调用方协调读写和关闭，不能单独释放这个地址。",
+      "example": "const auto* bytes = static_cast<const unsigned char*>(view->Address());"
+    }
+  }
+}

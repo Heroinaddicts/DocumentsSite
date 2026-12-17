@@ -1,0 +1,48 @@
+{
+  "id": "grhi-8a870a44b92b387e9649",
+  "name": "GRHIWindowHandle",
+  "description": "按编译平台表达宿主原生窗口的句柄类型。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "alias",
+      "symbol": "GRHI::GRHIWindowHandle",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 477,
+          "condition": "defined(_WIN32)",
+          "declaration": "typedef ::HWND__* GRHIWindowHandle;",
+          "parameters": [],
+          "returns": []
+        },
+        {
+          "line": 479,
+          "condition": "!defined(_WIN32) && defined(__APPLE__) && TARGET_OS_OSX",
+          "declaration": "typedef void* GRHIWindowHandle;",
+          "parameters": [],
+          "returns": []
+        },
+        {
+          "line": 481,
+          "condition": "!defined(_WIN32) && !(defined(__APPLE__) && TARGET_OS_OSX)",
+          "declaration": "typedef unsigned long GRHIWindowHandle;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "零句柄、窗口对象类型错误或平台不支持原生包装",
+          "effect": "CreateSurface 可能失败。必须传入真实原生对象，已有同库 SDL 窗口则用 CreateSDLSurface。"
+        }
+      ],
+      "threading": "在宿主窗口的创建线程调用。涉及命令时还须是取得该命令的线程。",
+      "lifetime": "句柄只借用，宿主负责保证窗口在 Surface 的整个生命周期内有效。",
+      "usage": "Windows 对应 HWND 兼容指针，macOS 对应 NSView 指针，当前 Linux 包装路径使用 X11 窗口编号。其他平台的整数别名不保证可以包装窗口，不能用它传 Wayland 对象。",
+      "example": "// handle 为宿主按当前平台传入的原生句柄。\nGRHIWindowHandle native = handle;\nif (!native) return;\nstd::unique_ptr<ISurface> display(device->CreateSurface(native));\nif (!display) return;"
+    }
+  }
+}

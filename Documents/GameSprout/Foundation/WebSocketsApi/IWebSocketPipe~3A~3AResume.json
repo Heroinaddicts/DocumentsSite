@@ -1,0 +1,35 @@
+{
+  "id": "fd-66cbcb659e771bf81840",
+  "name": "IWebSocketPipe::Resume",
+  "description": "恢复派发缓冲区中的接收内容。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IWebSocketPipe::Resume",
+      "header": "IWebSocketsApi.h",
+      "source": "FoundationApi/IWebSocketsApi.h",
+      "signatures": [
+        {
+          "line": 33,
+          "condition": "",
+          "declaration": "virtual void Resume() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "若管道此前暂停且仍有效，会请求处理积压字节。已关闭或未暂停时无操作。",
+      "example": "using ResumeFn = decltype(&Foundation::IWebSocketPipe::Resume);"
+    }
+  }
+}

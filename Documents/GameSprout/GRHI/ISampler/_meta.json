@@ -1,0 +1,6 @@
+{
+  "id": "grhi-315df43a63e7a4e9ee63",
+  "name": "ISampler",
+  "description": "采样过滤、坐标寻址与各向异性设置。",
+  "order": 6
+}

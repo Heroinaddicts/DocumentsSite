@@ -1,0 +1,124 @@
+{
+  "id": "grhi-739c48888a58a374989c",
+  "name": "DrawIndexed",
+  "description": "从当前索引区间读取顶点编号，叠加有符号基顶点偏移后录制绘制。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::IRenderPass::DrawIndexed",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 444,
+          "condition": "",
+          "declaration": "virtual void DrawIndexed(uint32_t indexCount, uint32_t instanceCount = 1, uint32_t firstIndex = 0, int32_t vertexOffset = 0, uint32_t firstInstance = 0) = 0;",
+          "parameters": [
+            {
+              "name": "indexCount",
+              "type": "uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "索引",
+              "description": "每个实例读取的索引元素数。",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "每次绘制至少读取一项。"
+                },
+                {
+                  "operator": "lte",
+                  "value": "UINT32_MAX - firstIndex",
+                  "description": "起点与数量相加不能溢出。"
+                }
+              ]
+            },
+            {
+              "name": "instanceCount",
+              "type": "uint32_t",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "1",
+              "nullable": null,
+              "unit": "实例",
+              "description": "实例数，默认绘制一个实例。",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "每次绘制至少读取一项。"
+                },
+                {
+                  "operator": "lte",
+                  "value": "UINT32_MAX - firstInstance",
+                  "description": "起点与数量相加不能溢出。"
+                }
+              ]
+            },
+            {
+              "name": "firstIndex",
+              "type": "uint32_t",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "索引",
+              "description": "从已绑定的索引起点跳过的元素个数，默认 0。",
+              "constraints": []
+            },
+            {
+              "name": "vertexOffset",
+              "type": "int32_t",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "顶点",
+              "description": "加到每个索引值上的有符号顶点偏移，默认 0。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "[0, UINT32_MAX]",
+                  "description": "偏移后的最小和最大顶点编号均须在此范围内，且能在输入流中读取。"
+                }
+              ]
+            },
+            {
+              "name": "firstInstance",
+              "type": "uint32_t",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "实例",
+              "description": "首个实例编号，影响所有逐实例输入，默认 0。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。检查索引数据范围和对应的顶点、实例范围后记录绘制。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "缺少索引或其他必需绑定、数量为零、计数溢出、索引区间越界或基顶点调整后非法",
+          "effect": "该调用标记命令失败。先复制设备错误，结束 Pass 后收尾命令。已取窗口帧时必须提交，否则可以取消。"
+        }
+      ],
+      "threading": "在取得命令的线程录制并提交或取消。同一命令不可并发操作。",
+      "lifetime": "Pass 由命令持有，EndRenderPass 后失效。绑定的资源由调用方保留至命令提交或成功取消。",
+      "usage": "绑定索引缓冲和所有必须资源。读取区间以绑定时的字节偏移为基准，先按 firstIndex 跳过若干索引，再给每个索引加 vertexOffset。实例流只受实例范围影响。",
+      "example": "// pipeline 仅需一个顶点流。indices 含两组 UInt16 的 0、1、2，vertices 含六个顶点。\npass->SetPipeline(pipeline);\npass->SetVertexBuffer(0, vertices);\npass->SetIndexBuffer(indices, IndexFormat::UInt16);\n// 跳过前三个索引，将第二组三个索引分别映射到顶点 3、4、5。\npass->DrawIndexed(3, 1, 3, 3, 0);"
+    }
+  }
+}

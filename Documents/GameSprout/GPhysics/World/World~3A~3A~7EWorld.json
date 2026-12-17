@@ -1,0 +1,34 @@
+{
+  "id": "gphysics-world-destroy-world",
+  "name": "World::~World",
+  "description": "移除剩余刚体并释放世界持有的模拟、接触和本地缓存资源。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GPhysics::World::~World",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 152,
+          "condition": "",
+          "declaration": "~World();",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "外部缓存先于世界销毁或仍有并行访问。",
+          "effect": "违反借用或线程约定，可能访问失效对象。应在缓存有效且所有调用已结束时析构。"
+        }
+      ],
+      "threading": "由 World 所属线程串行调用。查询也要与 Step、刚体增删和世界销毁错开。",
+      "lifetime": "销毁后不可再访问世界或其中的刚体。外部 MeshCookCache 仍由调用方持有，按值取出的状态与事件继续有效。",
+      "usage": "在所属线程结束所有查询和步进后让对象离开作用域。需要保存末次状态时，在此前读取快照。析构不会向调用方派送 Exit。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleWorldDestroyWorld() {\n    using namespace GPhysics;\n    BodyState saved;\n    {\n        World world;\n        std::string error;\n        if (!world.Initialize(error)) return false;\n        BodySettings body;\n        body.Key = 9;\n        body.Transform.Position.X = 5;\n        if (!world.PutBody(body, error)) return false;\n        if (!world.GetBodyState(9, saved)) return false;\n    }\n    return saved.Transform.Position.X == 5;\n}"
+    }
+  }
+}

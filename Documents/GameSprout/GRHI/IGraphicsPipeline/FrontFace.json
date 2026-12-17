@@ -1,0 +1,42 @@
+{
+  "id": "grhi-d0756af60e139bef3c0f",
+  "name": "FrontFace",
+  "description": "指定用于判定三角形正面的顶点环绕方向。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GRHI::FrontFace",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 199,
+          "condition": "",
+          "declaration": "enum class FrontFace : uint8_t {\n    CounterClockwise, // 逆时针环绕的三角形视为正面。\n    Clockwise         // 顺时针环绕的三角形视为正面。\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "CounterClockwise",
+          "type": "GRHI::FrontFace",
+          "value": "0",
+          "description": "逆时针视为正面，管线的默认值。"
+        },
+        {
+          "name": "Clockwise",
+          "type": "GRHI::FrontFace",
+          "value": "1",
+          "description": "顺时针视为正面。"
+        }
+      ],
+      "errors": [],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "值本身不拥有设备资源。使用时按值复制，修改本地副本不会改变已创建的对象。",
+      "usage": "配合 CullMode 使用。若几何变换导致环绕方向翻转，需为实际方向选用对应管线。",
+      "example": "// 顶点程序按顺时针产生正面三角形，vs 和 fs 属于 device。\nGraphicsPipelineDesc desc{vs, fs, TextureFormat::RGBA8_UNorm};\ndesc.Winding = FrontFace::Clockwise;\ndesc.Cull = CullMode::Back;\nstd::unique_ptr<IGraphicsPipeline> pso(device->CreateGraphicsPipeline(desc));\nif (!pso) return;"
+    }
+  }
+}

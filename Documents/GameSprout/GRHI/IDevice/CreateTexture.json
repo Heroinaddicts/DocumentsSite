@@ -1,0 +1,69 @@
+{
+  "id": "grhi-f327862ae0dd0689e1a8",
+  "name": "CreateTexture",
+  "description": "创建具有固定格式、用途和级数的二维或立方体纹理，可同时上传首个子资源。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::IDevice::CreateTexture",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 575,
+          "condition": "",
+          "declaration": "virtual ITexture* CreateTexture(const TextureDesc& desc, const TextureInitialData* initialData = nullptr) = 0;",
+          "parameters": [
+            {
+              "name": "desc",
+              "type": "const TextureDesc&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "纹理尺寸、维度、用途、像素格式和 mip 数。",
+              "constraints": []
+            },
+            {
+              "name": "initialData",
+              "type": "const TextureInitialData*",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "nullptr",
+              "nullable": true,
+              "unit": "",
+              "description": "第 0 级第 0 层的完整像素。省略时内容未定义。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "nullptr",
+                  "description": "不上传初始像素，深度目标必须使用此值。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "ITexture*",
+              "description": "成功返回纹理对象。失败返回 nullptr，立即从本设备的 GetLastError 复制原因。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "尺寸或用途不合法、设备不支持格式组合、初始像素校验或上传失败",
+          "effect": "返回 nullptr。检查尺寸、用途、行距和实际像素字节数。"
+        }
+      ],
+      "threading": "在设备所属线程调用，与该设备的资源创建和销毁串行。",
+      "lifetime": "描述和像素只在本次调用期间借用，初始像素在返回前复制。资源由调用方 delete。凡被命令引用，均须保持有效至提交或成功取消，并先于设备销毁。",
+      "usage": "尺寸为正且 mip 数不超过完整链。Cube 为正方形。D32_Float 只允许深度目标用途及可选的 Sampled，初值通过 Pass 清除。未上传的其他面和级使用前必须写入。",
+      "example": "// device 为当前设备。两行 RGBA8，每行 8 字节，源行间距 12 字节。\nuint8_t pixels[20]{};\nTextureInitialData rows{pixels, sizeof pixels, 12};\nTextureDesc desc{2, 2};\nstd::unique_ptr<ITexture> image(device->CreateTexture(desc, &rows));\nif (!image) {\n    std::string reason = device->GetLastError();\n    return;\n}"
+    }
+  }
+}

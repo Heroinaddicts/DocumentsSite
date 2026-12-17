@@ -1,0 +1,47 @@
+{
+  "id": "fd-87992dad063e028b7b4a",
+  "name": "XAoi2D::fQueryGridVisualCallback",
+  "description": "接收网格范围内的候选实体编号列表。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "FoundationUtils::XAoi2D::fQueryGridVisualCallback",
+      "header": "XAOI.hpp",
+      "source": "Utils/XAOI.hpp",
+      "signatures": [
+        {
+          "line": 303,
+          "condition": "",
+          "declaration": "using fQueryGridVisualCallback = std::function<void(const std::vector<UInt64>& visual)>;",
+          "parameters": [
+            {
+              "name": "visual",
+              "type": "const std::vector<UInt64>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "临时的可见实体编号集合。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入的是可复用临时数组的只读引用。顺序不固定，若需留存请复制内容。",
+      "example": "std::vector<UInt64> ids;\nFoundationUtils::XAoi2D::fQueryGridVisualCallback collect = [&](const auto& v) { ids = v; };"
+    }
+  }
+}

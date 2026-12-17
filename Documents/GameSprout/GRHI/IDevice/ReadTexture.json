@@ -1,0 +1,69 @@
+{
+  "id": "grhi-124316d91b621c5d0ffe",
+  "name": "ReadTexture",
+  "description": "同步读取二维八位通道颜色纹理的基础级并返回紧密排列的 RGBA8 字节。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::IDevice::ReadTexture",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 580,
+          "condition": "",
+          "declaration": "virtual bool ReadTexture(ITexture* texture, std::vector<uint8_t>& pixels) = 0;",
+          "parameters": [
+            {
+              "name": "texture",
+              "type": "ITexture*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "当前设备的有效二维纹理，限定为 RGBA8 或 BGRA8 的线性或 sRGB 版本。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "UINT32_MAX",
+                  "description": "基础级总字节数不得超过传输容量上限。"
+                }
+              ]
+            },
+            {
+              "name": "pixels",
+              "type": "std::vector<uint8_t>&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "输出由顶行开始的 RGBA 字节，每像素 4 字节，行尾无填充。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true 并替换 pixels，失败返回 false 且清空输出。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "线程不符、尚有未结束命令、纹理归属或格式错误、非二维、超出传输上限或 GPU 下载失败",
+          "effect": "输出为空。先检查设备错误及命令状态，再决定是否重试。"
+        }
+      ],
+      "threading": "仅在创建设备的主线程同步调用，不能和该设备其他命令录制交错。",
+      "lifetime": "调用期间借用纹理。完成后 CPU 字节归调用方的 vector 持有，可独立于纹理使用。",
+      "usage": "先提交或取消本设备的所有命令。调用等待 GPU 完成，适用于按需截图或验证，避免逐帧阻塞。BGRA 会调换红蓝通道，sRGB 存储值不转换为线性。",
+      "example": "// texture 是 device 的 RGBA8 二维纹理，写入命令已提交，设备没有待处理命令。\nstd::vector<uint8_t> pixels;\nif (!device->ReadTexture(texture, pixels)) {\n    std::string reason = device->GetLastError();\n    return;\n}\nsize_t pitch = size_t(texture->GetWidth()) * 4;\nif (pixels.size() != pitch * texture->GetHeight()) return;"
+    }
+  }
+}

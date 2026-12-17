@@ -1,0 +1,47 @@
+{
+  "id": "fd-512019407e15169c04b7",
+  "name": "IsExist",
+  "description": "按值查询是否仍有对应的有效排队项。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::CommonQueue::IsExist",
+      "header": "CommonQueue.hpp",
+      "source": "Utils/CommonQueue.hpp",
+      "signatures": [
+        {
+          "line": 52,
+          "condition": "",
+          "declaration": "__forceinline bool IsExist(const T& t) const;",
+          "parameters": [
+            {
+              "name": "t",
+              "type": "const T&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要入队、查找或移除的元素值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "队列中仍存在该元素时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "只查询当前索引，不改变队列次序。被删除或取出的条目返回 false。跨线程时需与写操作使用相同的同步机制。",
+      "example": "const bool pending = queue.IsExist(7);"
+    }
+  }
+}

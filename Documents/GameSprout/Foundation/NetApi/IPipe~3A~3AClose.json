@@ -1,0 +1,35 @@
+{
+  "id": "fd-ddee847b1b749cd19659",
+  "name": "IPipe::Close",
+  "description": "请求关闭管道。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IPipe::Close",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 37,
+          "condition": "",
+          "declaration": "virtual void Close() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "关闭不转移对象所有权，也不保证未发出的数据送达。会话持有者应按终态事件清理关联。",
+      "example": "using CloseFn = decltype(&Foundation::IPipe::Close);"
+    }
+  }
+}

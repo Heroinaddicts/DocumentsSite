@@ -1,0 +1,54 @@
+{
+  "id": "fd-f53dda3f2bbc419e2fb0",
+  "name": "SystemIpcConnectionCallbacks",
+  "description": "接收本机客户端连接状态、整条消息和运行错误。",
+  "order": 28,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::SystemIpcConnectionCallbacks",
+      "header": "ISystemApi.h",
+      "source": "FoundationApi/ISystemApi.h",
+      "signatures": [
+        {
+          "line": 100,
+          "condition": "",
+          "declaration": "struct SystemIpcConnectionCallbacks final {\n    std::function<void()> _Connected;\n    std::function<void(const std::vector<UInt8>&)> _MessageReceived;\n    std::function<void()> _Disconnected;\n    std::function<void(const SystemError&)> _ErrorOccurred;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Connected",
+          "type": "std::function<void ()>",
+          "value": "",
+          "description": "客户端连接建立后的 Update 线程通知。"
+        },
+        {
+          "name": "_MessageReceived",
+          "type": "std::function<void (const std::vector<UInt8>&)>",
+          "value": "",
+          "description": "收到一条完整的二进制消息，字节数组仅在回调期间借用。"
+        },
+        {
+          "name": "_Disconnected",
+          "type": "std::function<void ()>",
+          "value": "",
+          "description": "连接已关闭，调用方应停止向该连接提交消息。"
+        },
+        {
+          "name": "_ErrorOccurred",
+          "type": "std::function<void (const SystemError&)>",
+          "value": "",
+          "description": "通知连接或收发错误，需保留诊断信息时复制 SystemError。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "按需设置 _Connected、_MessageReceived、_Disconnected 和 _ErrorOccurred。常规通知由 Update 调度，字节数组和错误引用仅在回调期间借用。同步连接失败仍需检查 ConnectLocalIpc 的返回值。",
+      "example": "Foundation::SystemIpcConnectionCallbacks callbacks;\ncallbacks._MessageReceived = [&state](const std::vector<UInt8>& bytes) {\n    state.lastMessage = bytes;\n};\ncallbacks._Disconnected = [&state] { state.closed = true; };"
+    }
+  }
+}

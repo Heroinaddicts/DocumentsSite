@@ -1,0 +1,85 @@
+{
+  "id": "grhi-819d11d20fc7440e097e",
+  "name": "SetIndexBuffer",
+  "description": "选择索引缓冲及其整数格式，供 DrawIndexed 读取。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::IRenderPass::SetIndexBuffer",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 434,
+          "condition": "",
+          "declaration": "virtual void SetIndexBuffer(IBuffer* buffer, IndexFormat format = IndexFormat::UInt32, size_t offset = 0) = 0;",
+          "parameters": [
+            {
+              "name": "buffer",
+              "type": "IBuffer*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "与当前命令同设备且具有 Index 用途的有效缓冲。",
+              "constraints": []
+            },
+            {
+              "name": "format",
+              "type": "IndexFormat",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "IndexFormat::UInt32",
+              "nullable": null,
+              "unit": "",
+              "description": "索引元素类型。UInt16 占 2 字节，默认的 UInt32 占 4 字节。",
+              "constraints": []
+            },
+            {
+              "name": "offset",
+              "type": "size_t",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "bytes",
+              "description": "相对缓冲起点的字节偏移，默认 0。",
+              "constraints": [
+                {
+                  "operator": "lt",
+                  "value": "buffer->GetSize()",
+                  "description": "偏移必须落在缓冲内。"
+                },
+                {
+                  "operator": "note",
+                  "value": "UInt16 按 2，UInt32 按 4",
+                  "description": "按所需字节边界对齐。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。记录后续索引绘制的字节起点与解释格式。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "索引格式未知、缓冲不可用或偏移越界、未对齐",
+          "effect": "该调用标记命令失败。先复制设备错误，结束 Pass 后收尾命令。已取窗口帧时必须提交，否则可以取消。"
+        }
+      ],
+      "threading": "在取得命令的线程录制并提交或取消。同一命令不可并发操作。",
+      "lifetime": "Pass 由命令持有，EndRenderPass 后失效。绑定的资源由调用方保留至命令提交或成功取消。",
+      "usage": "在 SetPipeline 之后绑定。offset 指向第一个可选索引的字节地址，DrawIndexed 的 firstIndex 在该地址基础上再按元素推进。",
+      "example": "// pass 已开始，pipeline 声明一个顶点流且无需其他槽位。\n// vertices 至少有三个顶点，indices 在 4 字节头部后存放 UInt16 的 0、1、2。\npass->SetPipeline(pipeline);\npass->SetVertexBuffer(0, vertices);\npass->SetIndexBuffer(indices, IndexFormat::UInt16, 4);\npass->DrawIndexed(3);"
+    }
+  }
+}

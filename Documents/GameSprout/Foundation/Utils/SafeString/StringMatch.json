@@ -1,0 +1,58 @@
+{
+  "id": "fd-f050a82fe21cffd66c23",
+  "name": "StringMatch",
+  "description": "查找子串首次出现的字节偏移。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeString::StringMatch",
+      "header": "SafeString.hpp",
+      "source": "Utils/SafeString.hpp",
+      "signatures": [
+        {
+          "line": 32,
+          "condition": "",
+          "declaration": "__forceinline int StringMatch(const std::string& src, const std::string& dst);",
+          "parameters": [
+            {
+              "name": "src",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "原始字符串。",
+              "constraints": []
+            },
+            {
+              "name": "dst",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要查找的子串。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "int",
+              "description": "首个匹配处的字节偏移，从 0 开始，未找到返回 -1。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "从原文起点开始查找，结果从 0 起算。未找到时返回 -1，空子串返回 0。对 UTF-8 文本，偏移按字节计算。",
+      "example": "int pos = FoundationUtils::SafeString::StringMatch(\"one/two\", \"two\"); // 4"
+    }
+  }
+}

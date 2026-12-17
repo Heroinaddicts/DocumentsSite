@@ -1,0 +1,58 @@
+{
+  "id": "fd-1cc73b932bffd5a5587f",
+  "name": "IRedisSession::AsyncGet",
+  "description": "按键获取文本，通过布尔值与字符串指针返回。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IRedisSession::AsyncGet",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 97,
+          "condition": "",
+          "declaration": "virtual void AsyncGet(const std::string& key, const fStringResult& callback) = 0;",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要读取值的 Redis 键名。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "const fStringResult&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收本次 Redis 操作状态或命令回复的回调。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "只有字符串结果才回调 true。缺少键和命令失败都回调 false 与空字符串。指针在回调内有效，若要保留值需复制。二进制数据和详细错误请用 AsyncGetEx。",
+      "example": "cache->AsyncGet(key, [](bool ok, const char* text) {\n    if (ok) { const std::string copy(text); }\n});"
+    }
+  }
+}

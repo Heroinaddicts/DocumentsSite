@@ -1,0 +1,29 @@
+{
+  "id": "fd-df62dd27d78402d0a488",
+  "name": "ITaskApi",
+  "description": "统一提交后台任务、管理所有者、取消请求及完成派发预算。",
+  "order": 36,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::ITaskApi",
+      "header": "ITaskApi.h",
+      "source": "FoundationApi/ITaskApi.h",
+      "signatures": [
+        {
+          "line": 132,
+          "condition": "",
+          "declaration": "class ITaskApi {\npublic:\n    virtual ~ITaskApi();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "从已启动的 FoundationApi 借用。先注册所有者，再提交单任务或组。由宿主持续调用 Update 获取正常结果，卸载前注销所有者并确保工作线程不再依赖宿主短期对象。",
+      "example": "auto* tasks = api->TaskApi();\nif (!tasks) return;\nconst UInt64 owner = tasks->RegisterTaskOwner();\nif (owner == Foundation::InvalidTaskOwnerId) return;\nFoundation::TaskSubmitOptions options{owner};"
+    }
+  }
+}

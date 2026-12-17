@@ -1,0 +1,47 @@
+{
+  "id": "fd-1b7c02c8dffc9b5658a2",
+  "name": "TShareMemoryMap::iterator::operator=",
+  "description": "将另一迭代器的位置赋给当前迭代器。",
+  "order": 33,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::TShareMemoryMap::iterator::operator=",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 72,
+          "condition": "",
+          "declaration": "iterator& operator=(const iterator& other);",
+          "parameters": [
+            {
+              "name": "other",
+              "type": "const iterator&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "参与本次操作的另一个同类型对象。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "iterator&",
+              "description": "已完成赋值的迭代器自身引用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "复制底层映射指针和节点号。目标原有的 PairRef 缓存失效，不会复制表内数据。",
+      "example": "auto cursor = table.End();\ncursor = table.Begin();"
+    }
+  }
+}

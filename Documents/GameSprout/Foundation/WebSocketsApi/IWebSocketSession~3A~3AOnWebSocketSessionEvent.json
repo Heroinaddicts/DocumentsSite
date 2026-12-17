@@ -1,0 +1,47 @@
+{
+  "id": "fd-2bb1d571d1e6ad1f7061",
+  "name": "IWebSocketSession::OnWebSocketSessionEvent",
+  "description": "同步派发一个 WebSocket 会话事件。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IWebSocketSession::OnWebSocketSessionEvent",
+      "header": "IWebSocketsApi.h",
+      "source": "FoundationApi/IWebSocketsApi.h",
+      "signatures": [
+        {
+          "line": 76,
+          "condition": "",
+          "declaration": "void OnWebSocketSessionEvent(const eWebSocketSessionEvent ev);",
+          "parameters": [
+            {
+              "name": "ev",
+              "type": "const eWebSocketSessionEvent",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "会话事件的枚举值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "忽略无效事件。先执行已注册函数，再调用对应虚函数。整个派发期间需保持对象及回调列表有效。",
+      "example": "using OnWebSocketSessionEventFn = decltype(&Foundation::IWebSocketSession::OnWebSocketSessionEvent);"
+    }
+  }
+}

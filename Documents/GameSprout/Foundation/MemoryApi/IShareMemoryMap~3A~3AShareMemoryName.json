@@ -1,0 +1,35 @@
+{
+  "id": "fd-f4997ecf5292d7e6889a",
+  "name": "IShareMemoryMap::ShareMemoryName",
+  "description": "获取共享表所在的共享内存段名。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IShareMemoryMap::ShareMemoryName",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 33,
+          "condition": "",
+          "declaration": "virtual const std::string& ShareMemoryName() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const std::string&",
+              "description": "共享内存区域名称的只读引用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "返回映射对象内部的字符串常量引用。一个段内可有多个表，跨句柄释放保留名称时应复制。",
+      "example": "const std::string segmentName = raw->ShareMemoryName();"
+    }
+  }
+}

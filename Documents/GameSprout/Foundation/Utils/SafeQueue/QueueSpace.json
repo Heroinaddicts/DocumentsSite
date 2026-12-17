@@ -1,0 +1,42 @@
+{
+  "id": "fd-41f9e7690d6012d8f12e",
+  "name": "QueueSpace",
+  "description": "把单个数据槽与原子占用标志组合在一起。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "FoundationUtils::SafeQueue::QueueSpace",
+      "header": "SafeQueue.hpp",
+      "source": "Utils/SafeQueue.hpp",
+      "signatures": [
+        {
+          "line": 30,
+          "condition": "",
+          "declaration": "template<typename T>\nstruct QueueSpace {\n    std::atomic<uint8_t> _Sign;\n    T _Data;\n    QueueSpace();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Sign",
+          "type": "std::atomic<uint8_t>",
+          "value": "",
+          "description": "原子状态位，0 为空闲，1 为可读。写入数据后发布，读完后复位。"
+        },
+        {
+          "name": "_Data",
+          "type": "T",
+          "value": "",
+          "description": "槽位中的元素值，读取方仅在状态位标记为可读时访问。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "构造后 _Sign 为 0。只有数据发布后才能读取 _Data，读完由队列清空标记。该结构本身不管理生产和消费索引。",
+      "example": "FoundationUtils::SafeQueue::QueueSpace<int> slot;\nconst bool ready = slot._Sign.load() == FoundationUtils::SafeQueue::HasData;"
+    }
+  }
+}

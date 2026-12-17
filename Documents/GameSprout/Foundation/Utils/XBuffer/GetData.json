@@ -1,0 +1,35 @@
+{
+  "id": "fd-d56fc3376841d7cdda52",
+  "name": "GetData",
+  "description": "取得当前读位置的只读指针。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::XBuffer::GetData",
+      "header": "XBuffer.hpp",
+      "source": "Utils/XBuffer.hpp",
+      "signatures": [
+        {
+          "line": 127,
+          "condition": "",
+          "declaration": "const char* GetData() const override;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const char*",
+              "description": "当前可读区起始地址，缓冲区发生变化后需重新获取。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "没有分配存储时可为空，已有存储也不代表有可读字节。调用方需独占缓冲区，异步操作仍使用此地址时不得写入或清空。",
+      "example": "// 当前线程独占 buffer\nconst int n = buffer.GetDataSize();\nconst char* begin = n > 0 ? buffer.GetData() : nullptr;"
+    }
+  }
+}

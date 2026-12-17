@@ -1,0 +1,47 @@
+{
+  "id": "fd-e3c6492b8c0f767928f3",
+  "name": "TShareMemoryMap::Find",
+  "description": "按键查找共享记录并返回迭代器。",
+  "order": 57,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::TShareMemoryMap::Find",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 264,
+          "condition": "",
+          "declaration": "iterator Find(const K& key) const;",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "const K&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要定位的键。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "iterator",
+              "description": "指向匹配键值对的迭代器，未找到时等于 End()。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "按 sizeof(K) 个字节匹配。未绑定或查找失败时返回 End()。删除或覆盖后应重新查找。",
+      "example": "auto pos = table.Find(id);\nif (pos != table.End()) { const auto copy = pos.Value(); }"
+    }
+  }
+}

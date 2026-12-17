@@ -1,0 +1,48 @@
+{
+  "id": "fd-6ba7897e7671e58b5778",
+  "name": "SftpUploadRequest",
+  "description": "描述一份内存文件的上传内容。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::SftpUploadRequest",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 29,
+          "condition": "",
+          "declaration": "struct SftpUploadRequest {\n    std::string _RemotePath;\n    std::vector<std::uint8_t> _Content;\n    std::uint32_t _Permissions = 0644;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_RemotePath",
+          "type": "std::string",
+          "value": "",
+          "description": "远端目标文件的 UTF-8 路径，需包含文件名。"
+        },
+        {
+          "name": "_Content",
+          "type": "std::vector<std::uint8_t>",
+          "value": "",
+          "description": "待上传的原始字节序列，允许包含零字节。"
+        },
+        {
+          "name": "_Permissions",
+          "type": "std::uint32_t",
+          "value": "0644",
+          "description": "创建文件时请求的权限位，默认八进制 0644，实际权限受远端策略影响。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "包含路径、字节数组和创建权限。普通上传允许截断同名文件，调用方应事先明确是否允许覆盖。",
+      "example": "Foundation::SftpUploadRequest request{};\nconst auto bytes = request._Content.size();"
+    }
+  }
+}

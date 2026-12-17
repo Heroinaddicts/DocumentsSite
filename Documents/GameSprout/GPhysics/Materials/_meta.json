@@ -1,0 +1,6 @@
+{
+  "id": "gphysics-group-materials",
+  "name": "Materials",
+  "description": "表面系数和两种材质的接触混合规则。",
+  "order": 2
+}

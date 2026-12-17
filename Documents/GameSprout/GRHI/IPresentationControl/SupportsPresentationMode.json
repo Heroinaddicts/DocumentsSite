@@ -1,0 +1,58 @@
+{
+  "id": "grhi-b22cf71864079501e9e3",
+  "name": "SupportsPresentationMode",
+  "description": "查询当前窗口能否采用指定呈现方式。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::IPresentationControl::SupportsPresentationMode",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 496,
+          "condition": "",
+          "declaration": "virtual bool SupportsPresentationMode(PresentationMode mode) const = 0;",
+          "parameters": [
+            {
+              "name": "mode",
+              "type": "PresentationMode",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "希望应用的呈现方式。仅 VSync、Mailbox、Immediate 可用。",
+              "constraints": [
+                {
+                  "operator": "ne",
+                  "value": "PresentationMode::Unavailable",
+                  "description": "此值仅用于查询窗口状态。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "窗口和设备有效、调用线程正确且支持该模式时返回 true，否则返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "无效枚举、非窗口线程、连接已释放或模式不受支持",
+          "effect": "返回 false。可保留现有模式，不要把它视为一次切换失败。"
+        }
+      ],
+      "threading": "在宿主窗口的创建线程调用。涉及命令时还须是取得该命令的线程。",
+      "lifetime": "通过 dynamic_cast 从 ISurface 借用，不能单独 delete。窗口连接释放后不再可用，Surface 删除后指针失效。",
+      "usage": "只探测后端能力，不更改模式，也不保证窗口此时可以切换。切换前仍要提交已取得的窗口帧。",
+      "example": "// surface 为当前窗口连接。\nauto* options = dynamic_cast<IPresentationControl*>(surface);\nbool supportsImmediate = options &&\n    options->SupportsPresentationMode(PresentationMode::Immediate);"
+    }
+  }
+}

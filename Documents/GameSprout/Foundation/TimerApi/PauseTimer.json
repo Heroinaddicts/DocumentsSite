@@ -1,0 +1,78 @@
+{
+  "id": "fd-fe042fd0749a7051355c",
+  "name": "PauseTimer",
+  "description": "暂停计时并保留剩余等待时间与次数。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITimerApi::PauseTimer",
+      "header": "ITimerApi.h",
+      "source": "FoundationApi/ITimerApi.h",
+      "signatures": [
+        {
+          "line": 35,
+          "condition": "",
+          "declaration": "virtual void PauseTimer(ITimer* timer, const int id, const UInt64 context = 0) = 0;",
+          "parameters": [
+            {
+              "name": "timer",
+              "type": "ITimer*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "接收定时器事件的对象，地址参与定时器的唯一标识。",
+              "constraints": []
+            },
+            {
+              "name": "id",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "调用方分配的定时器编号，同一对象可以登记多个编号。",
+              "constraints": []
+            },
+            {
+              "name": "context",
+              "type": "const UInt64",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "",
+              "description": "与登记项的上下文精确匹配。省略时只匹配 0。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。成功暂停后仍可通过 IsExistsTimer 查到该项。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "找不到有效登记项",
+          "effect": "直接返回，状态不变。"
+        },
+        {
+          "when": "已经暂停",
+          "effect": "调用前应核对状态，调试构建中可能触发断言。"
+        }
+      ],
+      "threading": "在宿主驱动 FoundationApi::Update 的线程上调用。",
+      "lifetime": "接收对象由调用方持有。登记有效期间以及回调返回前须保持对象存活。",
+      "usage": "在 Update 所在线程按 timer、id 和 context 查找，省略 context 时只匹配 0。不存在的项无操作。已登记的活动项记录暂停位置并同步通知 OnPause，暂停期间查询仍返回 true。由调用方记录暂停状态，重复暂停可能触发调试断言。",
+      "example": "// paused 为该键的状态，OnPause 和 OnResume 负责更新。\nif (!paused && timers->IsExistsTimer(&receiver, 7, 42)) {\n    timers->PauseTimer(&receiver, 7, 42);\n}"
+    }
+  }
+}

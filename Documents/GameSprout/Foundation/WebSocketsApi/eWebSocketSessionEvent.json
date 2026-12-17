@@ -1,0 +1,54 @@
+{
+  "id": "fd-92514ff0722d5ab97af7",
+  "name": "eWebSocketSessionEvent",
+  "description": "描述 WebSocket 连接状态变化。",
+  "order": 33,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "Foundation::eWebSocketSessionEvent",
+      "header": "IWebSocketsApi.h",
+      "source": "FoundationApi/IWebSocketsApi.h",
+      "signatures": [
+        {
+          "line": 11,
+          "condition": "",
+          "declaration": "enum class eWebSocketSessionEvent : uint32_t {\n    Connectfaild,\n    Connected,\n    Disconnected,\n    __COUNT__\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Connectfaild",
+          "type": "Foundation::eWebSocketSessionEvent",
+          "value": "0",
+          "description": "会话在连接建立前失败，名称沿用源码中的 Connectfaild。"
+        },
+        {
+          "name": "Connected",
+          "type": "Foundation::eWebSocketSessionEvent",
+          "value": "1",
+          "description": "连接及 WebSocket 握手完成，可以交换消息。"
+        },
+        {
+          "name": "Disconnected",
+          "type": "Foundation::eWebSocketSessionEvent",
+          "value": "2",
+          "description": "已建立的 WebSocket 会话结束，停止通过该会话收发。"
+        },
+        {
+          "name": "__COUNT__",
+          "type": "Foundation::eWebSocketSessionEvent",
+          "value": "3",
+          "description": "事件枚举的数量边界，不作为实际会话事件派发。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "Connected 表示已绑定，Disconnected 表示已断开，连接失败枚举按声明拼写为 Connectfaild。",
+      "example": "constexpr auto opened = Foundation::eWebSocketSessionEvent::Connected;"
+    }
+  }
+}

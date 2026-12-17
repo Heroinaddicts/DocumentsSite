@@ -1,0 +1,58 @@
+{
+  "id": "fd-a679e1c10a7dd009af16",
+  "name": "Connect",
+  "description": "提交会话建立请求并通过回调报告结果。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ISshApi::Connect",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 367,
+          "condition": "",
+          "declaration": "virtual void Connect( const SshConnectOptions & options, const fSshConnect & callback) = 0;",
+          "parameters": [
+            {
+              "name": "options",
+              "type": "const SshConnectOptions&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前调用使用的连接配置。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "const fSshConnect&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前操作或指定会话事件的处理函数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "不直接返回会话。参数检查或资源分配失败时可能同步回调，失败结果中的指针为空。成功后会话由提供方管理。",
+      "example": "using ConnectFn = decltype(&Foundation::ISshApi::Connect);"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "fd-f56bf5bc5d95d763458e",
+  "name": "UnregisterTaskOwner",
+  "description": "停止接受指定所有者的新任务，请求取消已有工作并抑制后续派发。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITaskApi::UnregisterTaskOwner",
+      "header": "ITaskApi.h",
+      "source": "FoundationApi/ITaskApi.h",
+      "signatures": [
+        {
+          "line": 139,
+          "condition": "",
+          "declaration": "virtual void UnregisterTaskOwner(UInt64 ownerId) = 0;",
+          "parameters": [
+            {
+              "name": "ownerId",
+              "type": "UInt64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要撤销完成通知资格的任务所有者编号。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入注册取得的编号。无效、已注销或内部保留编号会被忽略。调用不等待工作线程结束，已取出的回调仍可能执行。先让业务状态失效，后台工作独立持有数据，不能靠被抑制的回调做资源回收。",
+      "example": "tasks->UnregisterTaskOwner(owner);\nowner = Foundation::InvalidTaskOwnerId;"
+    }
+  }
+}

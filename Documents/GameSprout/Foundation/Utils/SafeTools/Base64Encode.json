@@ -1,0 +1,47 @@
+{
+  "id": "fd-01ba9c2ae3a9c9f4c4d6",
+  "name": "Base64Encode",
+  "description": "使用 SafeTools 的分组算法将字节串编码为文本。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeTools::Base64Encode",
+      "header": "SafeTools.hpp",
+      "source": "Utils/SafeTools.hpp",
+      "signatures": [
+        {
+          "line": 44,
+          "condition": "",
+          "declaration": "std::string Base64Encode(const std::string& src);",
+          "parameters": [
+            {
+              "name": "src",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要编码的字节序列。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::string",
+              "description": "当前分组算法编码后的字符串。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "每三个输入字节输出四个字符。当前实现在最后一组不足三个字节时也先输出四个字符，再追加等号，导致填充长度异常。需要标准 Base64 时使用 XBase64::Encode。",
+      "example": "auto text = FoundationUtils::SafeTools::Base64Encode(\"ABC\"); // QUJD"
+    }
+  }
+}

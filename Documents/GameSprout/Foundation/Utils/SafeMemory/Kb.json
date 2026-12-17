@@ -1,0 +1,29 @@
+{
+  "id": "fd-b15efc541a419e462652",
+  "name": "Kb",
+  "description": "表示 1 KiB 对应的字节数。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "FoundationUtils::SafeMemory::Kb",
+      "header": "SafeMemory.hpp",
+      "source": "Utils/SafeMemory.hpp",
+      "signatures": [
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "inline constexpr std::size_t Kb = 1024;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "常量值为 1024，类型为 std::size_t。可在编译期计算缓冲区容量。",
+      "example": "char buffer[4 * FoundationUtils::SafeMemory::Kb]{};"
+    }
+  }
+}

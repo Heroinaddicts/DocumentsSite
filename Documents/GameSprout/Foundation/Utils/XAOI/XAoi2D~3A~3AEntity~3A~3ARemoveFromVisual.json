@@ -1,0 +1,47 @@
+{
+  "id": "fd-98c3b83b7d33bcb6cb55",
+  "name": "XAoi2D::Entity::RemoveFromVisual",
+  "description": "从当前实体的可见集合移除指定编号。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::XAoi2D::Entity::RemoveFromVisual",
+      "header": "XAOI.hpp",
+      "source": "Utils/XAOI.hpp",
+      "signatures": [
+        {
+          "line": 110,
+          "condition": "",
+          "declaration": "__forceinline void RemoveFromVisual(Entity* const entity);",
+          "parameters": [
+            {
+              "name": "entity",
+              "type": "Entity* const",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "将要加入或移出集合的实体指针。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "通过参数指针读取编号，要求实体有效且此前可见。缺失时触发断言。另一侧集合不会随之改变。",
+      "example": "// a 和 b 独立构建，b 已加入 a 的可见集合\na.RemoveFromVisual(&b);"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "grhi-85cd628f004c4db64c7c",
+  "name": "GRHIApi",
+  "description": "提供图形系统共享入口，负责适配器快照、设备创建及其错误报告。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GRHI::GRHIApi",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 632,
+          "condition": "",
+          "declaration": "class GRHIApi {\npublic:\n    virtual ~GRHIApi();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "视频子系统初始化失败、适配器扩展异常，或扩展枚举为空且默认设备探测失败",
+          "effect": "入口工厂可返回 nullptr，此时没有可查询错误的入口对象。"
+        }
+      ],
+      "threading": "在主线程访问共享入口，创建设备与销毁入口须串行。",
+      "lifetime": "多个使用者共享入口。由唯一的负责人在所有设备销毁且其他使用者退出后 delete 一次。",
+      "usage": "动态链接通过 ExportGRHIApi 加载，静态链接调用 CreateGRHI。入口初始化视频子系统。支持物理枚举的构建在枚举成功但没有有效标识时实际探测默认设备，探测对象随即释放。",
+      "example": "// api 为已初始化的共享入口。默认选择也适用于未列出物理显卡的设备。\nconst auto& cards = api->GetAdapterList();\nstd::unique_ptr<IDevice> gpu(api->CreateDevice(DefaultDeviceAdapterID));\nif (!gpu) {\n    std::string reason = api->GetLastError();\n    return;\n}\n// 在 gpu 离开作用域前销毁其全部子对象。"
+    }
+  }
+}

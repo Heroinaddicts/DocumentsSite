@@ -1,0 +1,58 @@
+{
+  "id": "fd-10d658638e93e3702ff4",
+  "name": "Vector3::Cross",
+  "description": "计算两个指定向量的叉积。",
+  "order": 34,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::Vector3::Cross",
+      "header": "Geometry/Vector3.h",
+      "source": "FoundationApi/Geometry/Vector3.h",
+      "signatures": [
+        {
+          "line": 77,
+          "condition": "",
+          "declaration": "__forceinline Vector3 Cross(const Vector3& a, const Vector3& b);",
+          "parameters": [
+            {
+              "name": "a",
+              "type": "const Vector3&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "叉积的第一个向量。",
+              "constraints": []
+            },
+            {
+              "name": "b",
+              "type": "const Vector3&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "参与运算的第二个向量。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector3",
+              "description": "按 a × b 算出的叉积向量。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "按参数顺序计算 a × b。该方法需通过非 const 对象调用，计算时仅读取两个显式参数。",
+      "example": "using namespace Foundation;\nVector3 a{1,0,0}, b{0,1,0};\nauto normal = a.Cross(a, b);"
+    }
+  }
+}

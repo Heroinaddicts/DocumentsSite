@@ -1,0 +1,63 @@
+{
+  "id": "fd-669beaae28a5ad08d11b",
+  "name": "XEventPoolRegist",
+  "description": "自动附上事件登记位置的宏。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "XEventPoolRegist",
+      "header": "XEventPool.hpp",
+      "source": "Utils/XEventPool.hpp",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "#define XEventPoolRegist(pool, id, fun) pool.Register(id, fun, __FILE__, __LINE__)",
+          "parameters": [
+            {
+              "name": "pool",
+              "type": "macro",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收监听函数的事件池。",
+              "constraints": []
+            },
+            {
+              "name": "id",
+              "type": "macro",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "用于注册或查找监听函数的事件标识。",
+              "constraints": []
+            },
+            {
+              "name": "fun",
+              "type": "macro",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "事件到达时执行的监听函数。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入事件池对象、编号和有效函数指针。宏展开为 Register 调用并追加文件名和行号，调用时直接使用宏名。",
+      "example": "FoundationUtils::XEventPool<int, int> events;\nXEventPoolRegist(events, 1, +[](int) {});"
+    }
+  }
+}

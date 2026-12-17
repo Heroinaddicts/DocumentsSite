@@ -1,0 +1,52 @@
+{
+  "id": "gphysics-world-removebody",
+  "name": "World::RemoveBody",
+  "description": "按世界内的 Key 立即移除并释放一个刚体。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GPhysics::World::RemoveBody",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 157,
+          "condition": "",
+          "declaration": "void RemoveBody(uint64_t key);",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要移除的刚体 Key，传入不存在的键不执行操作。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。存在时同时移除该体的各个形状和编号映射。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "世界未初始化或键不存在。",
+          "effect": "直接返回，不报告错误，可安全重复移除。"
+        }
+      ],
+      "threading": "由 World 所属线程串行调用。查询也要与 Step、刚体增删和世界销毁错开。",
+      "lifetime": "原刚体在调用中释放。独立的状态快照、已交付事件及可复用的缓存条目保持有效。",
+      "usage": "移除后可用 ContainsBody 确认，查询将不再命中它。移除操作不输出事件，已有接触的结束在后续 Step 中按碰撞体编号对归并。需要区分先后两个物体时避免立即复用同一 Collider。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleWorldRemoveBody() {\n    using namespace GPhysics;\n    World world;\n    std::string error;\n    if (!world.Initialize(error)) return false;\n    BodySettings body;\n    body.Key = 1;\n    body.Motion = MotionType::Dynamic;\n    Shape box;\n    box.Collider = 101;\n    body.Shapes = {box};\n    if (!world.PutBody(body, error)) return false;\n    world.RemoveBody(1);\n    world.RemoveBody(1);\n    return !world.ContainsBody(1);\n}"
+    }
+  }
+}

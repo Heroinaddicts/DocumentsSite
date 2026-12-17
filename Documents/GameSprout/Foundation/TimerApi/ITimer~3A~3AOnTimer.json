@@ -1,0 +1,69 @@
+{
+  "id": "fd-fed6ace433a9238aea5d",
+  "name": "ITimer::OnTimer",
+  "description": "处理一次实际到期的定时事件。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITimer::OnTimer",
+      "header": "ITimerApi.h",
+      "source": "FoundationApi/ITimerApi.h",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "virtual void OnTimer(const int, const UInt64, const Int64);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "触发本次通知的定时器编号。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const UInt64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "该登记项关联的上下文值。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const Int64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "ms",
+              "description": "本次派发的系统时钟时间戳。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由时间轮在宿主更新线程同步派发。",
+      "lifetime": "通知期间不要释放正在执行回调的接收对象。",
+      "usage": "受保护的扩展点，供派生类实现或使用。\n按 id 和 context 区分登记项。tick 是派发时的系统时钟毫秒值，不是累计次数或本次间隔。回调在 Update 线程同步执行。正数 count 每触发一次减一，减至零后紧接正常结束通知。宿主停更会延迟派发，恢复时不要假定每个遗漏周期都有一次回调。",
+      "example": "// ITimer 派生类内\nUInt64 pulses = 0;\nvoid OnTimer(int id, UInt64 context, Int64) override {\n    if (id == 7 && context == 42) ++pulses;\n}"
+    }
+  }
+}

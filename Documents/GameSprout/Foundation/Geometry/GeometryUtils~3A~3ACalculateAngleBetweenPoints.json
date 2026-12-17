@@ -1,0 +1,58 @@
+{
+  "id": "fd-7cd57647d75fc5bb1d51",
+  "name": "GeometryUtils::CalculateAngleBetweenPoints",
+  "description": "返回起点指向目标点的方向角。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::GeometryUtils::CalculateAngleBetweenPoints",
+      "header": "Geometry/GeometryUtils.h",
+      "source": "FoundationApi/Geometry/GeometryUtils.h",
+      "signatures": [
+        {
+          "line": 114,
+          "condition": "",
+          "declaration": "__forceinline static float CalculateAngleBetweenPoints(const Vector2& startPos, const Vector2& targetPos);",
+          "parameters": [
+            {
+              "name": "startPos",
+              "type": "const Vector2&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "方向向量的起点。",
+              "constraints": []
+            },
+            {
+              "name": "targetPos",
+              "type": "const Vector2&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "方向向量的目标点。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "float",
+              "description": "从起点指向目标点的方向角，单位为度。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "使用坐标差计算 atan2，并映射为非负角度。两个输入点应不同。",
+      "example": "using namespace Foundation;\nauto result = GeometryUtils::CalculateAngleBetweenPoints({1,1}, {1,2});"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "fd-06b9da3cc00304535264",
+  "name": "IWebSocketServerAccept::Release",
+  "description": "释放 WebSocket 监听资源。",
+  "order": 27,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IWebSocketServerAccept::Release",
+      "header": "IWebSocketsApi.h",
+      "source": "FoundationApi/IWebSocketsApi.h",
+      "signatures": [
+        {
+          "line": 175,
+          "condition": "",
+          "declaration": "virtual void Release() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "由提供方销毁监听对象并解除服务关联。关闭期间可触发服务释放与会话断开回调。",
+      "example": "using ReleaseFn = decltype(&Foundation::IWebSocketServerAccept::Release);"
+    }
+  }
+}

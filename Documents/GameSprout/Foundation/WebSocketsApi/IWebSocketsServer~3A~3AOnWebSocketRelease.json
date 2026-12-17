@@ -1,0 +1,35 @@
+{
+  "id": "fd-879785bee32b82dcdd4d",
+  "name": "IWebSocketsServer::OnWebSocketRelease",
+  "description": "通知服务已解除监听关联。",
+  "order": 30,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IWebSocketsServer::OnWebSocketRelease",
+      "header": "IWebSocketsApi.h",
+      "source": "FoundationApi/IWebSocketsApi.h",
+      "signatures": [
+        {
+          "line": 185,
+          "condition": "",
+          "declaration": "virtual void OnWebSocketRelease() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "回调前监听指针已清空。释放监听或清理未能建立的监听对象时均可能同步触发。",
+      "example": "// 派生服务中清理本地标志\nbool listening = false;\nvoid OnWebSocketRelease() override { listening = false; }"
+    }
+  }
+}

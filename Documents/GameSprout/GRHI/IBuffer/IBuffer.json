@@ -1,0 +1,34 @@
+{
+  "id": "grhi-210cdc381cd8facc98b9",
+  "name": "IBuffer",
+  "description": "持有供顶点、实例、索引或顶点存储输入使用的 GPU 字节区域。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GRHI::IBuffer",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 341,
+          "condition": "",
+          "declaration": "class IBuffer : public IResource {\npublic:\n    virtual ~IBuffer();\n    explicit IBuffer(const uint64_t guid);\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "把含 Index 的缓冲作为更新目标",
+          "effect": "录制上传失败。要改变索引内容需新建缓冲。"
+        }
+      ],
+      "threading": "随所属设备串行使用。查询或绑定期间不得并发释放资源。",
+      "lifetime": "资源由调用方 delete。凡被命令引用，均须保持有效至提交或成功取消，并先于设备销毁。",
+      "usage": "通过 CreateBuffer 分配。使用 GetSize 和 GetUsage 核对可读范围和用途。可变数据在 Pass 外通过 UploadBuffers 更新。",
+      "example": "// device 为当前设备。用三组二维坐标填充顶点缓冲。\nfloat xy[]{-1, -1, 0, 1, 1, -1};\nBufferDesc desc{sizeof xy, BufferUsage::Vertex};\nBufferInitialData init{xy, sizeof xy};\nstd::unique_ptr<IBuffer> vertices(device->CreateBuffer(desc, &init));\nif (!vertices || vertices->GetSize() != sizeof xy) return;"
+    }
+  }
+}

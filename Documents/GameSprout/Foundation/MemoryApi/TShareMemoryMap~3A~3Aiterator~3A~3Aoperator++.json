@@ -1,0 +1,60 @@
+{
+  "id": "fd-d6c16ebaf0b299e94566",
+  "name": "TShareMemoryMap::iterator::operator++",
+  "description": "沿键字节顺序移到下一条记录。",
+  "order": 36,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::TShareMemoryMap::iterator::operator++",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 94,
+          "condition": "",
+          "declaration": "iterator& operator++();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "iterator&",
+              "description": "递增后的迭代器自身引用。"
+            }
+          ]
+        },
+        {
+          "line": 103,
+          "condition": "",
+          "declaration": "iterator operator++(int);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "用于区分后置自增和前置自增的占位参数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "iterator",
+              "description": "递增前的迭代器副本。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "前缀形式返回更新后的迭代器引用，后缀形式返回原位置副本。跨过尾项后等于 End()，递增会使旧的 PairRef 代理失效。",
+      "example": "if (it != table.End()) ++it;"
+    }
+  }
+}

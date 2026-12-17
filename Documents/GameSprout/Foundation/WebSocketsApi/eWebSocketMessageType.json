@@ -1,0 +1,42 @@
+{
+  "id": "fd-896104229ec5b30a2ca1",
+  "name": "eWebSocketMessageType",
+  "description": "区分文本消息与二进制消息。",
+  "order": 34,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "Foundation::eWebSocketMessageType",
+      "header": "IWebSocketsApi.h",
+      "source": "FoundationApi/IWebSocketsApi.h",
+      "signatures": [
+        {
+          "line": 18,
+          "condition": "",
+          "declaration": "enum class eWebSocketMessageType : uint8_t {\n    Text,\n    Binary\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Text",
+          "type": "Foundation::eWebSocketMessageType",
+          "value": "0",
+          "description": "按 UTF-8 文本解释消息负载。"
+        },
+        {
+          "name": "Binary",
+          "type": "Foundation::eWebSocketMessageType",
+          "value": "1",
+          "description": "按原始字节处理消息负载，允许包含零字节。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "用于显式消息发送。OnReceive 只提供字节和长度，不附带此类型。",
+      "example": "constexpr auto kind = Foundation::eWebSocketMessageType::Binary;"
+    }
+  }
+}

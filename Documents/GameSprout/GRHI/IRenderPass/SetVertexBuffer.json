@@ -1,0 +1,91 @@
+{
+  "id": "grhi-d8e2ce2b93d5ed8b085e",
+  "name": "SetVertexBuffer",
+  "description": "选择指定顶点或实例输入流的缓冲及起始字节。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::IRenderPass::SetVertexBuffer",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 433,
+          "condition": "",
+          "declaration": "virtual void SetVertexBuffer(uint32_t binding, IBuffer* buffer, size_t offset = 0) = 0;",
+          "parameters": [
+            {
+              "name": "binding",
+              "type": "uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "对应 VertexBindingDesc::Binding 的流编号。",
+              "constraints": [
+                {
+                  "operator": "lt",
+                  "value": "16",
+                  "description": "还须存在于当前布局。"
+                }
+              ]
+            },
+            {
+              "name": "buffer",
+              "type": "IBuffer*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "同设备有效缓冲，用途必须含 Vertex。",
+              "constraints": []
+            },
+            {
+              "name": "offset",
+              "type": "size_t",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "bytes",
+              "description": "第一条记录起点相对缓冲首地址的字节数，默认 0。",
+              "constraints": [
+                {
+                  "operator": "lt",
+                  "value": "buffer->GetSize()",
+                  "description": "偏移必须落在缓冲内。"
+                },
+                {
+                  "operator": "note",
+                  "value": "4",
+                  "description": "按所需字节边界对齐。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。把缓冲和偏移记录到该输入流。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "流编号未声明、缺 Vertex 用途、资源无效或偏移不合法",
+          "effect": "该调用标记命令失败。先复制设备错误，结束 Pass 后收尾命令。已取窗口帧时必须提交，否则可以取消。"
+        }
+      ],
+      "threading": "在取得命令的线程录制并提交或取消。同一命令不可并发操作。",
+      "lifetime": "Pass 由命令持有，EndRenderPass 后失效。绑定的资源由调用方保留至命令提交或成功取消。",
+      "usage": "先用 SetPipeline 建立布局，再为每一个 Binding 提供缓冲。逐顶点或逐实例推进由布局决定，Draw 会检查读到的最后一个属性是否越界。",
+      "example": "// pipeline 的绑定 0 为顶点，绑定 1 为实例。两块缓冲都有 Vertex 用途。\n// 顶点缓冲头部 16 字节不参与绘制，实例流包含两条记录。\npass->SetPipeline(pipeline);\npass->SetVertexBuffer(0, vertices, 16);\npass->SetVertexBuffer(1, instances);\npass->Draw(3, 2);"
+    }
+  }
+}

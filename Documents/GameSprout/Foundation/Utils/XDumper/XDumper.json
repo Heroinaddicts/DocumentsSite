@@ -1,0 +1,34 @@
+{
+  "id": "fd-73e318d00ede2bc5a925",
+  "name": "XDumper",
+  "description": "通过静态实例初始化平台崩溃诊断，并管理 Windows 未处理异常过滤器。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "FoundationUtils::XDumper",
+      "header": "XDumper.hpp",
+      "source": "Utils/XDumper.hpp",
+      "signatures": [
+        {
+          "line": 22,
+          "condition": "",
+          "declaration": "class XDumper {\npublic:\n    ~XDumper();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "系统禁止生成 core 或输出目录不可写",
+          "effect": "即使初始化返回，也可能没有转储文件。POSIX 上的上下文摘要只记录诊断环境。"
+        }
+      ],
+      "threading": "在启动工作线程之前完成首次调用。两个重载共用同一个局部静态对象，先完成初始化的调用确定设置。",
+      "lifetime": "返回的引用借用静态对象，调用方不得删除或显式析构。静态对象析构或所属模块卸载后不能再访问。",
+      "usage": "只能通过 GetInstance 取得对象。Windows 对未处理异常尝试写入小型转储和同名 .metadata.txt 诊断文件，析构时恢复之前的异常过滤器。POSIX 不拦截致命信号，初始化时准备 core-context.txt。Linux 另尝试保存进程状态等诊断信息，实际 core 位置受 core_pattern 控制。",
+      "example": "#include <XDumper.hpp>\nvoid PrepareDefaultDiagnostics() {\n    auto& diagnostics = FoundationUtils::XDumper::GetInstance();\n    (void)diagnostics;\n}"
+    }
+  }
+}

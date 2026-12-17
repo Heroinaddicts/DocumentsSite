@@ -1,0 +1,6 @@
+{
+  "id": "fd-1d6acbb69b3f4bdcf7b1",
+  "name": "RedisApi",
+  "description": "Redis 会话、命令结果与订阅消息。",
+  "order": 9
+}

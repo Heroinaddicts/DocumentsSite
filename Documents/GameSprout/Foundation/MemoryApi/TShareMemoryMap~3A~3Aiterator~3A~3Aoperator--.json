@@ -1,0 +1,60 @@
+{
+  "id": "fd-c206938ce64c94bf5c9e",
+  "name": "TShareMemoryMap::iterator::operator--",
+  "description": "沿键字节顺序移到上一条记录。",
+  "order": 37,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::TShareMemoryMap::iterator::operator--",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 109,
+          "condition": "",
+          "declaration": "iterator& operator--();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "iterator&",
+              "description": "递减后的迭代器自身引用。"
+            }
+          ]
+        },
+        {
+          "line": 118,
+          "condition": "",
+          "declaration": "iterator operator--(int);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "用于区分后置自减和前置自减的占位参数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "iterator",
+              "description": "递减前的迭代器副本。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "非空表对 End() 递减可取最后一条。前缀返回更新后的迭代器引用，后缀返回旧位置副本，原代理引用失效。",
+      "example": "if (!table.Empty()) {\n    auto last = table.End();\n    --last;\n}"
+    }
+  }
+}

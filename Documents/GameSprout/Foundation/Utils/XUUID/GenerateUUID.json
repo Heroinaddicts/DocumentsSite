@@ -1,0 +1,35 @@
+{
+  "id": "fd-e76880f9c92cb7dc4645",
+  "name": "GenerateUUID",
+  "description": "生成形如 UUID 的随机标识字符串。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::GenerateUUID",
+      "header": "XUUID.hpp",
+      "source": "Utils/XUUID.hpp",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "__forceinline std::string GenerateUUID();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::string",
+              "description": "按 UUID 形式排列的随机标识文本。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "依次拼接长度为 8、4、4、4、12 的小写十六进制段，以连字符分隔，共 36 个字符。未专门设置版本位和变体位，也未执行去重。",
+      "example": "auto id = FoundationUtils::GenerateUUID();"
+    }
+  }
+}

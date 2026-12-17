@@ -1,0 +1,47 @@
+{
+  "id": "gphysics-worldpose-equal",
+  "name": "WorldPose::operator==",
+  "description": "逐项比较两个 WorldPose 的世界位置与旋转。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GPhysics::WorldPose::operator==",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 37,
+          "condition": "",
+          "declaration": "bool operator==(const WorldPose &) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const WorldPose&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "右侧的 WorldPose 值。只读取其字段，不修改任一操作数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "全部字段按 C++ 相等运算比较均相等才返回 true。浮点比较不使用容差，含 NaN 的对应分量不相等。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可并行只读比较。比较期间不得并发改写任一操作数。",
+      "lifetime": "仅在表达式求值期间借用两侧对象，返回独立的布尔值。",
+      "usage": "适合检查快照复制是否保持原值。求解后的微小位移或四元数整体变号都可能使比较返回 false。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleWorldPoseEqual() {\n    using namespace GPhysics;\n    WorldPose saved{{42, 0, 0}, {}};\n    WorldPose next = saved;\n    next.Position.X += 0.001;\n    return !(saved == next);\n}"
+    }
+  }
+}

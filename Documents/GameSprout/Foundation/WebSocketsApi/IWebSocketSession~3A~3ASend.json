@@ -1,0 +1,75 @@
+{
+  "id": "fd-3d11d45de4b6b181c654",
+  "name": "IWebSocketSession::Send",
+  "description": "追加一段二进制字节。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IWebSocketSession::Send",
+      "header": "IWebSocketsApi.h",
+      "source": "FoundationApi/IWebSocketsApi.h",
+      "signatures": [
+        {
+          "line": 104,
+          "condition": "",
+          "declaration": "__forceinline void Send(const void* context, const int size, bool immediately = true) const;",
+          "parameters": [
+            {
+              "name": "context",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要发送的数据缓冲区地址。",
+              "constraints": [
+                {
+                  "operator": "lengthFrom",
+                  "value": "size",
+                  "description": "缓冲区有效长度由 size 指定。"
+                }
+              ]
+            },
+            {
+              "name": "size",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "本次操作涉及的有效字节数。",
+              "constraints": []
+            },
+            {
+              "name": "immediately",
+              "type": "bool",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "true",
+              "nullable": null,
+              "unit": "",
+              "description": "是否请求立即调度发送，不保证数据已抵达对端。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "context 是 size 字节的有效缓冲区，immediately 默认为 true。未绑定时忽略。需要独立的消息边界时使用 SendBinaryMessage。",
+      "example": "using SendFn = decltype(&Foundation::IWebSocketSession::Send);"
+    }
+  }
+}

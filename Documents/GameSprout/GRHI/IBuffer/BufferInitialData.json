@@ -1,0 +1,47 @@
+{
+  "id": "grhi-1fb5d9eb091d4fa58b89",
+  "name": "BufferInitialData",
+  "description": "提供从缓冲第一个字节开始复制的初始数据。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GRHI::BufferInitialData",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 107,
+          "condition": "",
+          "declaration": "struct BufferInitialData {\n    const void* Data = nullptr;\n    size_t DataSize = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Data",
+          "type": "const void*",
+          "value": "nullptr",
+          "description": "首字节地址。仅 DataSize 为 0 时可为空。"
+        },
+        {
+          "name": "DataSize",
+          "type": "size_t",
+          "value": "0",
+          "description": "从 Data 读取的字节数，不能超过 BufferDesc::Size。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "长度超出容量或正长度配空指针",
+          "effect": "创建返回 nullptr，检查数据源和字节计量。"
+        }
+      ],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "CreateBuffer 返回前完成 CPU 复制。数据和描述均由调用者管理。",
+      "usage": "传给 CreateBuffer 时只需提供有效前缀，未填满的尾部补零。要写非零起点的可变缓冲，可改用命令的 UploadBuffers。",
+      "example": "// device 为当前设备。初始化三组二维坐标，余下 8 字节补零。\nfloat xy[]{-1, -1, 0, 1, 1, -1};\nBufferDesc desc{sizeof xy + 8, BufferUsage::Vertex};\nBufferInitialData init{xy, sizeof xy};\nstd::unique_ptr<IBuffer> vertices(device->CreateBuffer(desc, &init));\nif (!vertices || vertices->GetSize() != sizeof xy + 8) return;"
+    }
+  }
+}

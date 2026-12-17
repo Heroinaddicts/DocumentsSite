@@ -1,0 +1,47 @@
+{
+  "id": "fd-37f6ed446652c281b0d7",
+  "name": "Close",
+  "description": "关闭当前文件流并清空内部句柄。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::XFile::Close",
+      "header": "XFile.hpp",
+      "source": "Utils/XFile.hpp",
+      "signatures": [
+        {
+          "line": 100,
+          "condition": "",
+          "declaration": "__forceinline void Close(const bool save = true);",
+          "parameters": [
+            {
+              "name": "save",
+              "type": "const bool",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "true",
+              "nullable": null,
+              "unit": "",
+              "description": "关闭前是否额外执行一次 Save。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "默认先执行 Save，再调用 fclose。传入 false 仅跳过额外的 Save，fclose 仍可能刷新数据。重复关闭无操作，关闭后可再次调用 Open。",
+      "example": "file.Close();"
+    }
+  }
+}

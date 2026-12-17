@@ -1,0 +1,43 @@
+{
+  "id": "fd-b985459cf091ab8bc9c5",
+  "name": "API",
+  "description": "标记 Foundation 动态库 C 入口的符号可见性。",
+  "order": 31,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "API",
+      "header": "FoundationExport.h",
+      "source": "FoundationApi/FoundationExport.h",
+      "signatures": [
+        {
+          "line": 27,
+          "condition": "defined(_WIN32) && defined(EXPORTS)",
+          "declaration": "#define API __declspec(dllexport)",
+          "parameters": [],
+          "returns": []
+        },
+        {
+          "line": 29,
+          "condition": "defined(_WIN32) && !(defined(EXPORTS))",
+          "declaration": "#define API __declspec(dllimport)",
+          "parameters": [],
+          "returns": []
+        },
+        {
+          "line": 33,
+          "condition": "!(defined(_WIN32))",
+          "declaration": "#define API __attribute__((visibility(\"default\")))",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "Windows 下库构建侧由 EXPORTS 选择导出，消费侧选择导入。其他支持平台使用默认可见性。应用通常只需包含 FoundationExport.h。",
+      "example": "// 与导出头一致的 C 入口声明\nextern \"C\" API Foundation::FoundationApi* CALL CreateFoundation() noexcept;"
+    }
+  }
+}

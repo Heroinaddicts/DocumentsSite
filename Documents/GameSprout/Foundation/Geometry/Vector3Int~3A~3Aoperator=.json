@@ -1,0 +1,53 @@
+{
+  "id": "fd-095a4f02ed6c6f00b633",
+  "name": "Vector3Int::operator=",
+  "description": "从整型数组复制三个分量。",
+  "order": 53,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::Vector3Int::operator=",
+      "header": "Geometry/Vector3.h",
+      "source": "FoundationApi/Geometry/Vector3.h",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "Vector3Int& operator=(const int* v);",
+          "parameters": [
+            {
+              "name": "v",
+              "type": "const int*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "提供连续的 3 个分量，按坐标顺序复制。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "3",
+                  "description": "数组至少包含 3 个可读元素。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector3Int&",
+              "description": "完成分量复制后的向量引用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入至少含三个 int 的有效地址。按 x、y、z 的顺序读取并返回自身引用。",
+      "example": "using namespace Foundation;\nint xyz[] = {1, 2, 3};\nVector3Int v;\nv = xyz;"
+    }
+  }
+}

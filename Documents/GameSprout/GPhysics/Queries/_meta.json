@@ -1,0 +1,6 @@
+{
+  "id": "gphysics-group-queries",
+  "name": "Queries",
+  "description": "以现有刚体扫掠或按指定线段查询碰撞体。",
+  "order": 7
+}

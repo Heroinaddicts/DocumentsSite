@@ -1,0 +1,35 @@
+{
+  "id": "fd-8f4540c624c4ace2041f",
+  "name": "File::GetCurrentExecutablePath",
+  "description": "取得当前宿主可执行程序的 UTF-8 路径。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeSystem::File::GetCurrentExecutablePath",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 96,
+          "condition": "",
+          "declaration": "const std::string& GetCurrentExecutablePath();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const std::string&",
+              "description": "宿主可执行文件的 UTF-8 路径引用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "首次调用时按平台解析，后续返回缓存字符串的只读引用。失败时可能为空。动态库中调用得到的是宿主程序位置。",
+      "example": "const auto& exe = FoundationUtils::SafeSystem::File::GetCurrentExecutablePath();\nif (exe.empty()) return;"
+    }
+  }
+}

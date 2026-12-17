@@ -1,0 +1,69 @@
+{
+  "id": "fd-97e86a77819ed889e5df",
+  "name": "ISftpSession::Upload",
+  "description": "提交单份文件内容并接收进度和结果。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ISftpSession::Upload",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 84,
+          "condition": "",
+          "declaration": "virtual bool Upload( SftpUploadRequest request, const fSftpUploadComplete& callback, const fSftpUploadProgress& progressCallback = {}) = 0;",
+          "parameters": [
+            {
+              "name": "request",
+              "type": "SftpUploadRequest",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "指定源文件、目标位置及上传选项的请求。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "const fSftpUploadComplete&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前操作或指定会话事件的处理函数。",
+              "constraints": []
+            },
+            {
+              "name": "progressCallback",
+              "type": "const fSftpUploadProgress&",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "{}",
+              "nullable": null,
+              "unit": "",
+              "description": "报告已传输量和总量的可选回调。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示操作已受理，最终结果由回调报告。false 表示请求被拒绝。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "在 Update 线程传入按值接收的请求、完成函数和可选进度函数。普通上传会截断已存在的同名文件。忙、已关闭或参数无效时返回 false 且无回调。受理后完成一次，包括中途关闭。",
+      "example": "using UploadFn = decltype(&Foundation::ISftpSession::Upload);"
+    }
+  }
+}

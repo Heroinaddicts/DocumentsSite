@@ -1,0 +1,47 @@
+{
+  "id": "fd-795281c3c178bff8b581",
+  "name": "IMysqlSession::EscapeString",
+  "description": "按当前连接的字符集处理 SQL 字符串字面量内容。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IMysqlSession::EscapeString",
+      "header": "IMysqlApi.h",
+      "source": "FoundationApi/IMysqlApi.h",
+      "signatures": [
+        {
+          "line": 93,
+          "condition": "",
+          "declaration": "virtual std::string EscapeString(const std::string& input) const = 0;",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "按当前连接字符集进行转义的原始文本。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::string",
+              "description": "按当前 MySQL 连接字符集处理的转义结果。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "同步获取连接锁，可能等待正在执行的命令。返回转义后的字符串副本，不含外层引号。线程初始化失败、连接为空或已关闭时返回空串，空输入也可能返回空串。仅用于值文本。",
+      "example": "const std::string escaped = db->EscapeString(\"O'Brien\");"
+    }
+  }
+}

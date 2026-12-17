@@ -1,0 +1,58 @@
+{
+  "id": "fd-e298ce773e3a60ee0d4b",
+  "name": "IRedisSession::AsyncRawCommand",
+  "description": "按命令名与参数数组提交一次 Redis 请求。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IRedisSession::AsyncRawCommand",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 110,
+          "condition": "",
+          "declaration": "virtual void AsyncRawCommand(const std::vector<std::string>& command, const fRedisResult& callback) = 0;",
+          "parameters": [
+            {
+              "name": "command",
+              "type": "const std::vector<std::string>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "按顺序排列的命令名和各个参数。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "const fRedisResult&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收本次 Redis 操作状态或命令回复的回调。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "按会话串行执行。每个参数单独占一项，按字节长度传递。空数组返回 InvalidArgument，命令执行错误或服务端错误见 _Code 和 _Error。回调中的回复如需保留应复制。",
+      "example": "cache->AsyncRawCommand({\"PING\"}, onReply);"
+    }
+  }
+}

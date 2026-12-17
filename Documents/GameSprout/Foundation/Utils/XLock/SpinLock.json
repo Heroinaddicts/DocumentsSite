@@ -1,0 +1,29 @@
+{
+  "id": "fd-83a15ca2353cf9c1805e",
+  "name": "SpinLock",
+  "description": "支持同一持有线程重复进入的自旋锁。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "FoundationUtils::SpinLock",
+      "header": "XLock.hpp",
+      "source": "Utils/XLock.hpp",
+      "signatures": [
+        {
+          "line": 48,
+          "condition": "",
+          "declaration": "class SpinLock : public ILock {\npublic:\n    virtual ~SpinLock() override;\n    SpinLock();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "未取得锁时 Lock 会忙等，宜保持临界区短小。同线程重复进入时按次数计数，最外层释放后其他线程才能取得锁。避免持锁等待 I/O 或调用可能阻塞的回调。",
+      "example": "FoundationUtils::SpinLock lock;\n{\n    AUTO_LOCK(lock);\n    ++counter;\n}"
+    }
+  }
+}

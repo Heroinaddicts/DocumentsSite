@@ -1,0 +1,35 @@
+{
+  "id": "fd-282194d1a2e41c76bbd8",
+  "name": "IWebSocketPipe::IsActiveConnect",
+  "description": "判断当前管道由哪一端发起。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IWebSocketPipe::IsActiveConnect",
+      "header": "IWebSocketsApi.h",
+      "source": "FoundationApi/IWebSocketsApi.h",
+      "signatures": [
+        {
+          "line": 30,
+          "condition": "",
+          "declaration": "virtual bool IsActiveConnect() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示由本端主动发起连接。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "本端主动发起时返回 true，接受的新连接返回 false。方向标记不反映当前收发状态。",
+      "example": "using IsActiveConnectFn = decltype(&Foundation::IWebSocketPipe::IsActiveConnect);"
+    }
+  }
+}

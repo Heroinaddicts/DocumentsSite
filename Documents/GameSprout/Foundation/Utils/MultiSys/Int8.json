@@ -1,0 +1,29 @@
+{
+  "id": "fd-5c96ef89c41fa86462bb",
+  "name": "Int8",
+  "description": "8 位有符号整数别名。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "alias",
+      "symbol": "Int8",
+      "header": "MultiSys.hpp",
+      "source": "Utils/MultiSys.hpp",
+      "signatures": [
+        {
+          "line": 30,
+          "condition": "",
+          "declaration": "using Int8 = std::int8_t;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "由 MultiSys.hpp 在全局作用域定义，对应 std::int8_t。作为数字输出时可先转成 int，避免当作字符显示。",
+      "example": "Int8 value = -1;"
+    }
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "id": "fd-576aa2489d2d43681c0e",
+  "name": "CreateObject",
+  "description": "从对象池申请槽位并构造对象。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::XPool::CreateObject",
+      "header": "Container/XPool.h",
+      "source": "FoundationApi/Container/XPool.h",
+      "signatures": [
+        {
+          "line": 65,
+          "condition": "!(defined(_DEBUG))",
+          "declaration": "T* CreateObject();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "T*",
+              "description": "池中已完成构造的对象指针，使用后须归还原池。"
+            }
+          ]
+        },
+        {
+          "line": 78,
+          "condition": "!(defined(_DEBUG))",
+          "declaration": "template<typename... Args>\nT* CreateObject(Args&&... args);",
+          "parameters": [
+            {
+              "name": "args",
+              "type": "Args&&...",
+              "direction": "in",
+              "required": false,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "用于构造池中对象的参数包。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "T*",
+              "description": "池中已完成构造的对象指针，使用后须归还原池。"
+            }
+          ]
+        },
+        {
+          "line": 61,
+          "condition": "defined(_DEBUG)",
+          "declaration": "T* CreateObject(const char* file, const int line);",
+          "parameters": [
+            {
+              "name": "file",
+              "type": "const char*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "调用处的源文件路径，通常传 __FILE__。",
+              "constraints": []
+            },
+            {
+              "name": "line",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "调用处的源文件行号，通常传 __LINE__。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "T*",
+              "description": "池中已完成构造的对象指针，使用后须归还原池。"
+            }
+          ]
+        },
+        {
+          "line": 74,
+          "condition": "defined(_DEBUG)",
+          "declaration": "template<typename... Args>\nT* CreateObject(const char* file, const int line, Args&&... args);",
+          "parameters": [
+            {
+              "name": "file",
+              "type": "const char*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "调用处的源文件路径，通常传 __FILE__。",
+              "constraints": []
+            },
+            {
+              "name": "line",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "调用处的源文件行号，通常传 __LINE__。",
+              "constraints": []
+            },
+            {
+              "name": "args",
+              "type": "Args&&...",
+              "direction": "in",
+              "required": false,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "用于构造池中对象的参数包。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "T*",
+              "description": "池中已完成构造的对象指针，使用后须归还原池。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "池必须保持存活。使用结束后将对象交给原池回收。",
+      "usage": "空闲槽位不足时扩容。可默认构造或提供构造参数。定义 _DEBUG 后，文件名和行号要放在参数最前面，可用 XPOOL_CREATE 自动填写。",
+      "example": "Foundation::XPool<int> pool;\nint* p = XPOOL_CREATE(pool, 42);\nXPOOL_RELEASE(pool, p);"
+    }
+  }
+}

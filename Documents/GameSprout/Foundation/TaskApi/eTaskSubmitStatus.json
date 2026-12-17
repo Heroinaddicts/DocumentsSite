@@ -1,0 +1,54 @@
+{
+  "id": "fd-5b0f2614a4da024f25ed",
+  "name": "eTaskSubmitStatus",
+  "description": "说明单任务是否已入队以及被拒绝的原因。",
+  "order": 24,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "Foundation::eTaskSubmitStatus",
+      "header": "ITaskApi.h",
+      "source": "FoundationApi/ITaskApi.h",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "enum class eTaskSubmitStatus : int {\n    Accepted,\n    InvalidRequest,\n    OwnerUnavailable,\n    TaskSystemUnavailable\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Accepted",
+          "type": "Foundation::eTaskSubmitStatus",
+          "value": "0",
+          "description": "任务已进入调度系统，执行结果由后续回调报告。"
+        },
+        {
+          "name": "InvalidRequest",
+          "type": "Foundation::eTaskSubmitStatus",
+          "value": "1",
+          "description": "缺少任务体或串行模式下未提供有效键。"
+        },
+        {
+          "name": "OwnerUnavailable",
+          "type": "Foundation::eTaskSubmitStatus",
+          "value": "2",
+          "description": "指定的回调所有者未注册或已注销。"
+        },
+        {
+          "name": "TaskSystemUnavailable",
+          "type": "Foundation::eTaskSubmitStatus",
+          "value": "3",
+          "description": "任务系统未就绪、已停止接收任务或无法完成入队。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "Accepted 表示已接收。InvalidRequest 常见于缺少任务体或串行键为零。OwnerUnavailable 表示所有者无效，TaskSystemUnavailable 表示系统未受理或入队失败。拒绝时没有完成回调。",
+      "example": "if (result._Status == Foundation::eTaskSubmitStatus::OwnerUnavailable) {\n    return; // 当前所有者不可再提交\n}"
+    }
+  }
+}

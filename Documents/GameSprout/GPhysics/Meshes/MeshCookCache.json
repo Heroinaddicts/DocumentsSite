@@ -1,0 +1,38 @@
+{
+  "id": "gphysics-meshcookcache",
+  "name": "MeshCookCache",
+  "description": "让同一线程上的多个世界按原始几何内容复用不可变碰撞形状。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GPhysics::MeshCookCache",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 137,
+          "condition": "",
+          "declaration": "class MeshCookCache final {\n  public:\n    explicit MeshCookCache(std::size_t budget = 32u * 1024u * 1024u);\n    ~MeshCookCache();\n    MeshCookCache(const MeshCookCache &) = delete;\n    MeshCookCache &operator=(const MeshCookCache &) = delete;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "尝试按值复制或赋值缓存。",
+          "effect": "编译失败。要共享几何，把同一个缓存地址传给各个世界。"
+        },
+        {
+          "when": "剩余预算无法容纳新条目。",
+          "effect": "本次仍可使用已构建几何，但缓存不会保留它，下次可能再次构建。"
+        }
+      ],
+      "threading": "缓存及借用它的全部 World 在同一所属线程上串行使用。",
+      "lifetime": "调用方拥有缓存。先创建缓存再创建借用它的 World，最后一个借用世界销毁后才可销毁缓存。",
+      "usage": "将同一缓存传给多个 World 的首次 Initialize。命中要求凸性相同、顶点各分量位模式与索引序列完全一致。不同刚体仍各自拥有碰撞编号、位姿、过滤和接触状态。容量不足时正常构建，不为新条目淘汰已有内容。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleMeshCookCache() {\n    using namespace GPhysics;\n    MeshCookCache cache(4u * 1024u * 1024u);\n    World first, second;\n    std::string error;\n    if (!first.Initialize(error, &cache)) return false;\n    return second.Initialize(error, &cache);\n}"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "fd-afd012bb1c211528de80",
+  "name": "Vector2::operator+=",
+  "description": "原地累加二维位移。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::Vector2::operator+=",
+      "header": "Geometry/Vector2.h",
+      "source": "FoundationApi/Geometry/Vector2.h",
+      "signatures": [
+        {
+          "line": 35,
+          "condition": "",
+          "declaration": "Vector2& operator+=(const Vector2& target);",
+          "parameters": [
+            {
+              "name": "target",
+              "type": "const Vector2&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "用于比较或参与运算的目标向量。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector2&",
+              "description": "已经累加位移的向量引用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "将右侧的 x、y 加到当前坐标并返回自身引用。",
+      "example": "using namespace Foundation;\nVector2 p{1,2};\np += Vector2{3,4};"
+    }
+  }
+}

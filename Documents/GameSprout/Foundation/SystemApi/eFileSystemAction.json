@@ -1,0 +1,54 @@
+{
+  "id": "fd-28c8b26318d4ef96b928",
+  "name": "eFileSystemAction",
+  "description": "区分创建、内容变化、删除和重命名事件。",
+  "order": 33,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "Foundation::eFileSystemAction",
+      "header": "ISystemApi.h",
+      "source": "FoundationApi/ISystemApi.h",
+      "signatures": [
+        {
+          "line": 142,
+          "condition": "",
+          "declaration": "enum class eFileSystemAction : uint8_t {\n    Create = 0,\n    Modify= 1,\n    Delete = 2,\n    Rename = 3 // File or directory rename; OldPath identifies the previous location.\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Create",
+          "type": "Foundation::eFileSystemAction",
+          "value": "0",
+          "description": "监视范围内出现新条目，Path 指向新增路径。"
+        },
+        {
+          "name": "Modify",
+          "type": "Foundation::eFileSystemAction",
+          "value": "1",
+          "description": "已有条目发生变化，文件仅扩展名大小写改变时也按此事件处理。"
+        },
+        {
+          "name": "Delete",
+          "type": "Foundation::eFileSystemAction",
+          "value": "2",
+          "description": "原路径上的条目消失，单文件订阅在此事件后结束。"
+        },
+        {
+          "name": "Rename",
+          "type": "Foundation::eFileSystemAction",
+          "value": "3",
+          "description": "同目录下的旧路径和新路径成功配对，可同时读取 OldPath 与 Path。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "同目录内短批次配对的改名通常报告 Rename。仅文件扩展名大小写变化时可收到带 OldPath 的 Modify，未能配对的移动可能拆成不同事件。",
+      "example": "if (event.Action == Foundation::eFileSystemAction::Rename) {\n    const auto oldPath = event.OldPath;\n    const auto newPath = event.Path;\n}"
+    }
+  }
+}

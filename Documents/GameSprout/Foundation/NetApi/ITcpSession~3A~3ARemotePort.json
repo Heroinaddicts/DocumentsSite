@@ -1,0 +1,35 @@
+{
+  "id": "fd-7debd0de9a03e2b89e50",
+  "name": "ITcpSession::RemotePort",
+  "description": "读取对端端口或缺省值。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITcpSession::RemotePort",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 263,
+          "condition": "",
+          "declaration": "__forceinline int RemotePort() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "int",
+              "description": "对端端口号。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "没有绑定管道时返回 -1。普通 TCP 在连接就绪后才记录端口，断开事件中已解绑。",
+      "example": "using RemotePortFn = decltype(&Foundation::ITcpSession::RemotePort);"
+    }
+  }
+}

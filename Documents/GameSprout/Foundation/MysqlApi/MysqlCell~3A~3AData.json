@@ -1,0 +1,35 @@
+{
+  "id": "fd-03f102007b02db5d4f45",
+  "name": "MysqlCell::Data",
+  "description": "借用当前单元格的字节地址。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::MysqlCell::Data",
+      "header": "IMysqlApi.h",
+      "source": "FoundationApi/IMysqlApi.h",
+      "signatures": [
+        {
+          "line": 50,
+          "condition": "",
+          "declaration": "__forceinline const char* Data() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const char*",
+              "description": "结果对象中数据的借用地址，按 Size() 指定的长度读取。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "返回 _Value 的内部缓冲区。SQL NULL 由 _IsNull 表达，不能用地址判空。对象被修改或释放后不再使用原地址。",
+      "example": "if (!cell._IsNull) {\n    std::string copy(cell.Data(), cell.Size());\n}"
+    }
+  }
+}

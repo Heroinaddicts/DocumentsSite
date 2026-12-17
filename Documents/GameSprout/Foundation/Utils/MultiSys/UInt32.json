@@ -1,0 +1,29 @@
+{
+  "id": "fd-7ace8453a53a8b020623",
+  "name": "UInt32",
+  "description": "32 位无符号整数别名。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "alias",
+      "symbol": "UInt32",
+      "header": "MultiSys.hpp",
+      "source": "Utils/MultiSys.hpp",
+      "signatures": [
+        {
+          "line": 36,
+          "condition": "",
+          "declaration": "using UInt32 = std::uint32_t;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "由 MultiSys.hpp 在全局作用域定义，对应 std::uint32_t。跨平台读写二进制数据时需另行约定字节序。",
+      "example": "UInt32 value = 1;"
+    }
+  }
+}

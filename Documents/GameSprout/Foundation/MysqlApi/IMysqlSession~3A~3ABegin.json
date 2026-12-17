@@ -1,0 +1,47 @@
+{
+  "id": "fd-65925652a44b737273e0",
+  "name": "IMysqlSession::Begin",
+  "description": "在当前 MySQL 会话中排队开启事务。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IMysqlSession::Begin",
+      "header": "IMysqlApi.h",
+      "source": "FoundationApi/IMysqlApi.h",
+      "signatures": [
+        {
+          "line": 90,
+          "condition": "",
+          "declaration": "virtual void Begin(const fMysqlQueryCallback& fun) = 0;",
+          "parameters": [
+            {
+              "name": "fun",
+              "type": "const fMysqlQueryCallback&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次数据库操作的结果回调。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "通过同一会话发送 BEGIN。应等待完成回调报告成功后发起事务内的操作，并防止其他业务在这个会话上插入语句。事务以 Commit 或 Rollback 结束。",
+      "example": "// onBegin 检查结果后再提交事务内语句。\ndb->Begin(onBegin);"
+    }
+  }
+}

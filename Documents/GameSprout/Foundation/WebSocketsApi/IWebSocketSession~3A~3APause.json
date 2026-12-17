@@ -1,0 +1,35 @@
+{
+  "id": "fd-e1a18ced29329c795cd9",
+  "name": "IWebSocketSession::Pause",
+  "description": "暂停接收回调。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IWebSocketSession::Pause",
+      "header": "IWebSocketsApi.h",
+      "source": "FoundationApi/IWebSocketsApi.h",
+      "signatures": [
+        {
+          "line": 115,
+          "condition": "",
+          "declaration": "__forceinline void Pause();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "仅在已绑定管道时有效。当前回调正常返回，后续已缓存内容可在恢复后处理。",
+      "example": "using PauseFn = decltype(&Foundation::IWebSocketSession::Pause);"
+    }
+  }
+}

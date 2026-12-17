@@ -1,0 +1,54 @@
+{
+  "id": "fd-e8414483794dbba9f4a5",
+  "name": "SystemIpcServerCallbacks",
+  "description": "为本机服务登记连接接入、消息、关闭和错误处理函数。",
+  "order": 29,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::SystemIpcServerCallbacks",
+      "header": "ISystemApi.h",
+      "source": "FoundationApi/ISystemApi.h",
+      "signatures": [
+        {
+          "line": 107,
+          "condition": "",
+          "declaration": "struct SystemIpcServerCallbacks final {\n    std::function<void(ISystemIpcConnection*)> _ConnectionAccepted;\n    std::function<void(ISystemIpcConnection*, const std::vector<UInt8>&)> _MessageReceived;\n    std::function<void(ISystemIpcConnection*)> _ConnectionClosed;\n    std::function<void(const SystemError&)> _ErrorOccurred;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_ConnectionAccepted",
+          "type": "std::function<void (ISystemIpcConnection*)>",
+          "value": "",
+          "description": "服务端收到新连接时传入对应的连接指针，关闭服务也会关闭该连接。"
+        },
+        {
+          "name": "_MessageReceived",
+          "type": "std::function<void (ISystemIpcConnection*, const std::vector<UInt8>&)>",
+          "value": "",
+          "description": "同时传入来源连接和一条完整消息，保留消息需复制字节数组。"
+        },
+        {
+          "name": "_ConnectionClosed",
+          "type": "std::function<void (ISystemIpcConnection*)>",
+          "value": "",
+          "description": "通知指定客户端连接已关闭，可清理与该连接关联的状态。"
+        },
+        {
+          "name": "_ErrorOccurred",
+          "type": "std::function<void (const SystemError&)>",
+          "value": "",
+          "description": "在 Update 线程报告服务或通信异常，错误详情由 SystemError 携带。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "_ConnectionAccepted、_MessageReceived 与 _ConnectionClosed 提供对应的连接指针，_ErrorOccurred 提供诊断。处理消息时核对连接状态，跨回调保存字节需复制。关闭后移除业务侧引用，避免重复释放。",
+      "example": "Foundation::SystemIpcServerCallbacks callbacks;\ncallbacks._MessageReceived = [](Foundation::ISystemIpcConnection* peer,\n                                const std::vector<UInt8>& data) {\n    if (peer && peer->IsConnected()) peer->Send(data.data(), data.size());\n};"
+    }
+  }
+}

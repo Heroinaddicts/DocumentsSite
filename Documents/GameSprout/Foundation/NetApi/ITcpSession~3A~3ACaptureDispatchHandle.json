@@ -1,0 +1,35 @@
+{
+  "id": "fd-78b66b62097912dbd83a",
+  "name": "ITcpSession::CaptureDispatchHandle",
+  "description": "获取可用于延后派发的会话句柄。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITcpSession::CaptureDispatchHandle",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 148,
+          "condition": "",
+          "declaration": "TcpSessionDispatchHandle CaptureDispatchHandle() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "TcpSessionDispatchHandle",
+              "description": "供后续派发时检查会话有效性的句柄。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "按值复制句柄，不延长会话寿命。用句柄派发时会检查会话是否仍登记，不能据此跨线程访问派生对象。",
+      "example": "// session 是当前有效的 ITcpSession 引用\nconst auto handle = session.CaptureDispatchHandle();"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "fd-be1e485014fe83e16f99",
+  "name": "SpscQueue::Count",
+  "description": "按累计写入数和读取数估算队列中的未读数量。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::SafeQueue::SpscQueue::Count",
+      "header": "SafeQueue.hpp",
+      "source": "Utils/SafeQueue.hpp",
+      "signatures": [
+        {
+          "line": 109,
+          "condition": "",
+          "declaration": "int Count() override;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "int",
+              "description": "队列报告的元素数量。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "两项计数分别读取，出现写入数小于读取数的瞬时情况时按 0 返回。用于诊断或统计，不能作为两线程之间的同步条件。",
+      "example": "const int estimate = queue.Count();"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "fd-768ba06b067a8e11c93a",
+  "name": "TaskGroupStartResult::TaskCount",
+  "description": "读取该次启动结果中的任务编号数量。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::TaskGroupStartResult::TaskCount",
+      "header": "ITaskApi.h",
+      "source": "FoundationApi/ITaskApi.h",
+      "signatures": [
+        {
+          "line": 107,
+          "condition": "",
+          "declaration": "std::size_t TaskCount() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::size_t",
+              "description": "成功受理的任务编号数量。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "返回 _TaskIds.size()，可用于展示总项数。空组或受理失败都可能返回 0，请另外检查 Accepted()。",
+      "example": "if (result.Accepted()) {\n    const std::size_t total = result.TaskCount();\n}"
+    }
+  }
+}

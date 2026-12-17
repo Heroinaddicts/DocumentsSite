@@ -1,0 +1,35 @@
+{
+  "id": "fd-6e77a9550e64feb0a632",
+  "name": "IShareMemoryMap::LastNode",
+  "description": "取得按键字节排序的最后一个节点。",
+  "order": 24,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IShareMemoryMap::LastNode",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 43,
+          "condition": "",
+          "declaration": "virtual UInt64 LastNode() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "UInt64",
+              "description": "最后一个有效节点编号，空表时返回无效值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "空表返回 InvalidNode()。从有效尾节点开始可用 PrevNode 逆序遍历。",
+      "example": "const auto last = raw->LastNode();"
+    }
+  }
+}

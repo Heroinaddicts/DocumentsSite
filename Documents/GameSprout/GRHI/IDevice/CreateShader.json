@@ -1,0 +1,63 @@
+{
+  "id": "grhi-137321d312882cd08789",
+  "name": "CreateShader",
+  "description": "从同一着色阶段的候选代码中创建一个当前设备可用的程序。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::IDevice::CreateShader",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 587,
+          "condition": "",
+          "declaration": "virtual IShader* CreateShader(const ShaderDesc& desc) = 0;",
+          "parameters": [
+            {
+              "name": "desc",
+              "type": "const ShaderDesc&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "阶段及非空程序版本数组。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "Codes",
+                  "description": "代码和入口名必须有效。MSL 的 DataSize 包括结尾空字符。"
+                },
+                {
+                  "operator": "note",
+                  "value": "资源槽数",
+                  "description": "常量每阶段最多 4 个，片元采样器最多 16 个，顶点存储缓冲最多 8 个。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IShader*",
+              "description": "成功返回选中阶段的程序。失败返回 nullptr，立即从本设备的 GetLastError 复制原因。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "阶段或槽数不符、找不到兼容代码、选定项非法或底层创建失败",
+          "effect": "返回 nullptr。核对设备后端、编译产物、实际入口和资源布局。"
+        }
+      ],
+      "threading": "在设备所属线程调用，与该设备的资源创建和销毁串行。",
+      "lifetime": "描述、候选数组、代码和入口字符串只在调用中借用。调用方删除返回对象，管线建好后可先删除源程序。",
+      "usage": "按给定顺序跳过不支持的格式。找到首个兼容版本后校验元数据并创建。编译失败不会尝试其余版本或切换后端。",
+      "example": "// spirv 是含 main 入口且不读资源的顶点阶段 SPIR-V 字节数组，device 支持该格式。\nShaderCode binary{};\nbinary.Format = ShaderCodeFormat::SPIRV;\nbinary.Data = spirv.data();\nbinary.DataSize = spirv.size();\nShaderDesc desc{ShaderStage::Vertex, &binary, 1};\nstd::unique_ptr<IShader> shader(device->CreateShader(desc));\nif (!shader || shader->GetStage() != ShaderStage::Vertex) return;"
+    }
+  }
+}

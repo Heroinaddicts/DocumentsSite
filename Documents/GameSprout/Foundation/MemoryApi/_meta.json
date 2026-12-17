@@ -1,0 +1,6 @@
+{
+  "id": "fd-82f7180e49925fb8fcc5",
+  "name": "MemoryApi",
+  "description": "文件映射和共享内存中的键值数据。",
+  "order": 5
+}

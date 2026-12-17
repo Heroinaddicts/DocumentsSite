@@ -1,0 +1,75 @@
+{
+  "id": "fd-fc69c8cd620e186bfca8",
+  "name": "GetInstance",
+  "description": "取得共享诊断对象。首次调用选择默认设置或显式配置，后续调用不会重新配置。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::XDumper::GetInstance",
+      "header": "XDumper.hpp",
+      "source": "Utils/XDumper.hpp",
+      "signatures": [
+        {
+          "line": 25,
+          "condition": "",
+          "declaration": "static XDumper& GetInstance();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "XDumper&",
+              "description": "返回静态对象的引用。若这是首次调用，将使用默认配置。"
+            }
+          ]
+        },
+        {
+          "line": 26,
+          "condition": "",
+          "declaration": "static XDumper& GetInstance(const DumpSettings& settings);",
+          "parameters": [
+            {
+              "name": "settings",
+              "type": "const DumpSettings&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "首次初始化使用的配置。仅读取，不保留引用或字段指针。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "DumpSettings{}",
+                  "description": "各字段均采用默认设置。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "XDumper&",
+              "description": "返回同一静态对象的引用。已有实例时忽略传入的配置。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "已有实例后再次传入其他设置",
+          "effect": "返回原实例，目录、运行标识与代次保持不变。"
+        },
+        {
+          "when": "目录创建、上下文写入或系统限制调整失败",
+          "effect": "这些操作没有独立的返回状态。取得引用不代表已生成转储或系统允许生成 core。"
+        }
+      ],
+      "threading": "在启动工作线程之前完成首次调用。两个重载共用同一个局部静态对象，先完成初始化的调用确定设置。",
+      "lifetime": "返回的引用借用静态对象，调用方不得删除或显式析构。静态对象析构或所属模块卸载后不能再访问。",
+      "usage": "无参重载转调 GetInstance(DumpSettings{})。默认根目录为 Dump，运行标识为 unmanaged，代次为 unknown。需要自定义时应在任何无参调用之前传入配置。Windows 安装未处理异常过滤器。POSIX 尝试调整 core 软限制并写入 core-context.txt，实际 core 文件位置由系统决定。",
+      "example": "#include <XDumper.hpp>\nbool ConfigureOnce() {\n    auto& first = FoundationUtils::XDumper::GetInstance({\"dumps\", \"session-12\", \"1\"});\n    auto& current = FoundationUtils::XDumper::GetInstance();\n    return &current == &first;\n}"
+    }
+  }
+}

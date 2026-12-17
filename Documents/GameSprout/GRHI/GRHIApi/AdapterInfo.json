@@ -1,0 +1,42 @@
+{
+  "id": "grhi-434fa5dd887d34e5aa0a",
+  "name": "AdapterInfo",
+  "description": "记录一张可供显式选择的物理显卡的标识和显示名。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GRHI::AdapterInfo",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 19,
+          "condition": "",
+          "declaration": "struct AdapterInfo {\n    const std::string Id;\n    const std::string Name;\n    AdapterInfo(const std::string& id, const std::string & name);\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Id",
+          "type": "const std::string",
+          "value": "",
+          "description": "不透明的非空选卡标识。原样传给 CreateDevice，不解析其编码。"
+        },
+        {
+          "name": "Name",
+          "type": "const std::string",
+          "value": "",
+          "description": "用于展示的名称，同名显卡可有不同标识。"
+        }
+      ],
+      "errors": [],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "构造函数复制两个字符串。列表元素由入口持有，跨入口使用时仅保存自有的字符串副本。",
+      "usage": "枚举阶段只读 Id 和 Name。再次运行先在当前列表中匹配保存的 Id，匹配后仍需处理设备创建失败。",
+      "example": "// 显示名只用来展示，持久化时复制标识。\nstd::vector<std::string> ids;\nstd::vector<std::string> labels;\nfor (const AdapterInfo& adapter : api->GetAdapterList()) {\n    ids.push_back(adapter.Id);\n    labels.push_back(adapter.Name);\n}"
+    }
+  }
+}

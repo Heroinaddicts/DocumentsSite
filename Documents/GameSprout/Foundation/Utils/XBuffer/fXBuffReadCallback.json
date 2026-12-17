@@ -1,0 +1,64 @@
+{
+  "id": "fd-f244a1de763ffb1a7cf3",
+  "name": "fXBuffReadCallback",
+  "description": "描述缓冲区的字节消费函数。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "FoundationUtils::fXBuffReadCallback",
+      "header": "XBuffer.hpp",
+      "source": "Utils/XBuffer.hpp",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "typedef std::function<int(const void* const data, const int size)> fXBuffReadCallback;",
+          "parameters": [
+            {
+              "name": "data",
+              "type": "const void* const",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "只在读取回调执行期间有效的数据地址。",
+              "constraints": [
+                {
+                  "operator": "lengthFrom",
+                  "value": "size",
+                  "description": "缓冲区有效长度由 size 指定。"
+                }
+              ]
+            },
+            {
+              "name": "size",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "提供给本次读取回调的可读字节数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "int",
+              "description": "实际消费的字节数，取值从 0 到 size。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "接收临时数据地址与可读字节数，返回实际消费的字节数。返回零可保留全部数据。处理期间不要修改同一缓冲区。",
+      "example": "FoundationUtils::fXBuffReadCallback pairs = [](const void*, int n) {\n    return n - n % 2;\n};"
+    }
+  }
+}

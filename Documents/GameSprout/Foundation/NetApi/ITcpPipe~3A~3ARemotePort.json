@@ -1,0 +1,35 @@
+{
+  "id": "fd-4c3f5f08aeda8255b57e",
+  "name": "ITcpPipe::RemotePort",
+  "description": "取得管道记录的对端端口。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITcpPipe::RemotePort",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 54,
+          "condition": "",
+          "declaration": "virtual int RemotePort() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "int",
+              "description": "对端端口号。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "普通 TCP 尚未就绪时返回 -1。仅在管道有效时读取并保存数值。",
+      "example": "using RemotePortFn = decltype(&Foundation::ITcpPipe::RemotePort);"
+    }
+  }
+}

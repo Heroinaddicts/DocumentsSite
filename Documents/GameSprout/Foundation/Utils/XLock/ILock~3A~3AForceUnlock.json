@@ -1,0 +1,35 @@
+{
+  "id": "fd-6d160caef4bfc77bc5a5",
+  "name": "ILock::ForceUnlock",
+  "description": "通过具体锁实现强制清空持有状态。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::ILock::ForceUnlock",
+      "header": "XLock.hpp",
+      "source": "Utils/XLock.hpp",
+      "signatures": [
+        {
+          "line": 18,
+          "condition": "",
+          "declaration": "virtual void ForceUnlock() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "此接口没有成功回执。仅在能够证明全部访问者都已停下且没有未释放的守卫时才考虑重置。不能用它打断另一线程中的临界区。",
+      "example": "// 确认所有参与线程均已退出，且没有活动守卫。\nlock.ForceUnlock();"
+    }
+  }
+}

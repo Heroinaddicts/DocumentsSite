@@ -1,0 +1,29 @@
+{
+  "id": "fd-1149e9409482fd3ce94e",
+  "name": "iQueue",
+  "description": "支持写入、取出和数量查询的模板队列接口。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "FoundationUtils::SafeQueue::iQueue",
+      "header": "SafeQueue.hpp",
+      "source": "Utils/SafeQueue.hpp",
+      "signatures": [
+        {
+          "line": 11,
+          "condition": "",
+          "declaration": "template<typename T>\nclass iQueue {\npublic:\n    virtual ~iQueue();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "通过接口引用访问具体实现，元素类型由模板指定。并发模型、扩容策略由实现决定。固定容量的 SpscQueue<T, Size, 0> 使用独立接口。",
+      "example": "FoundationUtils::SafeQueue::SpscQueue<int> queue;\nFoundationUtils::SafeQueue::iQueue<int>& entries = queue;\nentries.Push(7);"
+    }
+  }
+}

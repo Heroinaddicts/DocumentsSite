@@ -1,0 +1,59 @@
+{
+  "id": "gphysics-bodystate",
+  "name": "BodyState",
+  "description": "保存一次成功读取的刚体世界位姿、速度和激活状态。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GPhysics::BodyState",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 110,
+          "condition": "",
+          "declaration": "struct BodyState {\n    WorldPose Transform;\n    Vector3 LinearVelocity, AngularVelocity;\n    bool Active = false;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Transform",
+          "type": "WorldPose",
+          "value": "",
+          "description": "刚体原点当前的世界位姿，位置单位为米。"
+        },
+        {
+          "name": "LinearVelocity",
+          "type": "Vector3",
+          "value": "",
+          "description": "当前世界线速度，单位为米每秒。"
+        },
+        {
+          "name": "AngularVelocity",
+          "type": "Vector3",
+          "value": "",
+          "description": "当前世界角速度，单位为弧度每秒。"
+        },
+        {
+          "name": "Active",
+          "type": "bool",
+          "value": "false",
+          "description": "本次读取时刚体是否激活。静态或休眠刚体通常为 false。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "世界未初始化或找不到刚体。",
+          "effect": "GetBodyState 返回 false 并保留输出原值，避免把先前快照当作新结果。"
+        }
+      ],
+      "threading": "在 World 所属线程读取。读取完成后，可把独立快照交给其他线程。",
+      "lifetime": "由调用方拥有。后续 Step、刚体移除与世界销毁都不会更新或使该值失效。",
+      "usage": "先判断 World::GetBodyState 的返回值。读取刚体是否仍在世界中可用 ContainsBody，休眠和静态刚体仍可能有可读状态。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleBodyState() {\n    using namespace GPhysics;\n    World world;\n    std::string error;\n    if (!world.Initialize(error)) return false;\n    BodySettings body;\n    body.Key = 1;\n    body.Motion = MotionType::Dynamic;\n    Shape box;\n    box.Collider = 101;\n    body.Shapes = {box};\n    if (!world.PutBody(body, error)) return false;\n    BodyState snapshot;\n    if (!world.GetBodyState(body.Key, snapshot)) return false;\n    return snapshot.Transform.Position == body.Transform.Position;\n}"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "fd-2b536dde0583fe48c546",
+  "name": "ITcpSession",
+  "description": "承接 TCP 字节流与连接事件。",
+  "order": 40,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::ITcpSession",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 81,
+          "condition": "",
+          "declaration": "class ITcpSession : public ITcpSocket {\npublic:\n    virtual ~ITcpSession();\n    ITcpSession();\n    ITcpSession(const ITcpSession&) = delete;\n    ITcpSession(ITcpSession&&) = delete;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "由调用方管理，派生类需实现 OnReceive。默认构造登记派发状态，会话不可复制或移动。创建、使用和销毁均在初始化 Foundation 并驱动 Update 的线程完成。销毁派生对象前先停止并等待其他访问者退出。",
+      "example": "// 只统计接收字节的派生类型\nstruct Counter : Foundation::ITcpSession {\n    std::uint64_t bytes = 0;\n    int OnReceive(const void*, int n) override {\n        bytes += n;\n        return n;\n    }\n};"
+    }
+  }
+}

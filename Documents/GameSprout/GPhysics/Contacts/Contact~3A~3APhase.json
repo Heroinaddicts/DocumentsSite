@@ -1,0 +1,53 @@
+{
+  "id": "gphysics-contact-phase",
+  "name": "Contact::Phase",
+  "description": "标记一对形状开始接触、持续接触或结束接触。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GPhysics::Contact::Phase",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 116,
+          "condition": "",
+          "declaration": "enum class Phase : uint8_t { Enter, Stay, Exit };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Enter",
+          "type": "GPhysics::Contact::Phase",
+          "value": "0",
+          "description": "本步首次观察到该编号对，或该对的触发属性改变后建立新接触。"
+        },
+        {
+          "name": "Stay",
+          "type": "GPhysics::Contact::Phase",
+          "value": "1",
+          "description": "同一编号对及触发属性仍在，且本步再次观察到该接触。"
+        },
+        {
+          "name": "Exit",
+          "type": "GPhysics::Contact::Phase",
+          "value": "2",
+          "description": "旧接触已结束或触发属性改变，事件携带之前的接触信息。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "本步缺少某编号对的 Stay。",
+          "effect": "不能仅凭缺席判断已分离。双方均休眠时可能无新事件，应结合 Exit 与世界生命周期维护记录。"
+        }
+      ],
+      "threading": "由 World 所属线程在 Step 返回后读取。复制到独立存储后可交给其他线程。",
+      "lifetime": "阶段按值随 Contact 保存。历史由世界在 Step 间维护，移除刚体时不会同步派送事件。",
+      "usage": "以 FirstCollider 和 SecondCollider 组成接触键。若同一键从触发切换为实体接触或反向切换，会先报告旧属性的 Exit，再报告新属性的 Enter。两体都不活跃时可保留历史且不发 Stay。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleContactPhase() {\n    using namespace GPhysics;\n    World world;\n    std::string error;\n    if (!world.Initialize(error)) return false;\n    BodySettings body;\n    body.Key = 1;\n    body.Motion = MotionType::Dynamic;\n    Shape box;\n    box.Collider = 101;\n    body.Shapes = {box};\n    if (!world.PutBody(body, error)) return false;\n    BodySettings floor;\n    floor.Key = 2;\n    floor.Transform.Position.Y = -0.99;\n    Shape tile;\n    tile.Collider = 102;\n    floor.Shapes = {tile};\n    if (!world.PutBody(floor, error)) return false;\n    std::vector<Contact> events;\n    if (!world.Step(1.0f / 60, events, error)) return false;\n    if (events.empty() || events.front().State != Contact::Phase::Enter)\n        return false;\n    world.RemoveBody(2);\n    if (!world.Step(1.0f / 60, events, error)) return false;\n    return !events.empty() && events.front().State == Contact::Phase::Exit;\n}"
+    }
+  }
+}

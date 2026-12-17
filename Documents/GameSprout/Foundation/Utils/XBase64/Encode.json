@@ -1,0 +1,47 @@
+{
+  "id": "fd-2e76c81308d006acb4d3",
+  "name": "Encode",
+  "description": "把任意字节串编码成带填充的 Base64 文本。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::XBase64::Encode",
+      "header": "XBase64.hpp",
+      "source": "Utils/XBase64.hpp",
+      "signatures": [
+        {
+          "line": 23,
+          "condition": "",
+          "declaration": "__forceinline std::string Encode(const std::string& input);",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "等待编码的输入字节序列。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::string",
+              "description": "携带必要填充的 Base64 字符串。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "按 std::string 的实际长度读取，支持内嵌零字节。返回值不插入换行，最后一组不足三个字节时补一个或两个等号。",
+      "example": "auto text = FoundationUtils::XBase64::Encode(\"AB\"); // QUI="
+    }
+  }
+}

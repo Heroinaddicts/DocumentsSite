@@ -1,0 +1,47 @@
+{
+  "id": "fd-2e644480d9b812b7cd70",
+  "name": "XAoi2D::Entity::InsertIntoVisual",
+  "description": "把另一实体的编号加入当前实体可见集合。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::XAoi2D::Entity::InsertIntoVisual",
+      "header": "XAOI.hpp",
+      "source": "Utils/XAOI.hpp",
+      "signatures": [
+        {
+          "line": 101,
+          "condition": "",
+          "declaration": "__forceinline void InsertIntoVisual(Entity* const entity);",
+          "parameters": [
+            {
+              "name": "entity",
+              "type": "Entity* const",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "将要加入或移出集合的实体指针。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入有效实体指针。仅更新当前一侧，重复编号触发断言。正常空间操作会自行维护双方关系。",
+      "example": "// a 与 b 是独立构建、尚未建立关系的两个实体\na.InsertIntoVisual(&b);"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "fd-4658d72c65eb4ce7f313",
+  "name": "IBuffer::GetData",
+  "description": "借用当前可读区的起始地址。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::IBuffer::GetData",
+      "header": "XBuffer.hpp",
+      "source": "Utils/XBuffer.hpp",
+      "signatures": [
+        {
+          "line": 25,
+          "condition": "",
+          "declaration": "virtual const char* GetData() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const char*",
+              "description": "当前可读区起始地址，缓冲区发生变化后需重新获取。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "先用 GetDataSize 检查字节数，数据未必有字符串终止符。只在独占使用期间读取，不能跨写入、清空或销毁保留。",
+      "example": "// 独占 buffer 时复制可读数据\nconst int n = buffer.GetDataSize();\nif (n > 0) {\n    std::string copy(buffer.GetData(), n);\n}"
+    }
+  }
+}

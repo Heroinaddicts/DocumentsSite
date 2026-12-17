@@ -1,0 +1,48 @@
+{
+  "id": "fd-49d35d3df4d8396902bd",
+  "name": "eSftpPlatform",
+  "description": "表示当前会话识别的平台。",
+  "order": 35,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "Foundation::eSftpPlatform",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 133,
+          "condition": "",
+          "declaration": "enum class eSftpPlatform : std::uint8_t {\n    Unknown,\n    LinuxAmd64,\n    LinuxArm64\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Unknown",
+          "type": "Foundation::eSftpPlatform",
+          "value": "0",
+          "description": "未能确认受支持的平台，查询失败时也返回此值。"
+        },
+        {
+          "name": "LinuxAmd64",
+          "type": "Foundation::eSftpPlatform",
+          "value": "1",
+          "description": "本次连接的最终端点为 Linux x86-64。"
+        },
+        {
+          "name": "LinuxArm64",
+          "type": "Foundation::eSftpPlatform",
+          "value": "2",
+          "description": "本次连接的最终端点为 Linux AArch64。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "平台结果仅对本次连接有效。失败时为 Unknown，处理结果时同时检查错误类别。",
+      "example": "constexpr auto unknown = Foundation::eSftpPlatform::Unknown;"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "fd-2aabe2c0ea4b4d81cf61",
+  "name": "TShareMemoryMap::iterator::operator*",
+  "description": "取得当前节点的键值引用代理。",
+  "order": 38,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::TShareMemoryMap::iterator::operator*",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 124,
+          "condition": "",
+          "declaration": "PairRef& operator*() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "PairRef&",
+              "description": "当前键值对的代理引用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "只对有效节点解引用。代理保存在迭代器中，递增、递减、赋值或销毁后不再有效。",
+      "example": "if (it != table.End()) { const auto copy = (*it).second; }"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "fd-f7fe15ff33ec2349fa81",
+  "name": "DoubleToString",
+  "description": "把 double 转为十进制文本。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeString::DoubleToString",
+      "header": "SafeString.hpp",
+      "source": "Utils/SafeString.hpp",
+      "signatures": [
+        {
+          "line": 191,
+          "condition": "",
+          "declaration": "__forceinline std::string DoubleToString(const double value);",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const double",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待格式化为字符串的数值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::string",
+              "description": "格式化后的字符串。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "使用 std::to_string 的默认浮点格式，返回独立的 std::string。用于显示前先确认默认精度满足要求，往返转换可能丢失小数位。",
+      "example": "auto text = FoundationUtils::SafeString::DoubleToString(3.125);"
+    }
+  }
+}

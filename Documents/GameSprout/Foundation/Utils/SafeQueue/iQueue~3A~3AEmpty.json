@@ -1,0 +1,35 @@
+{
+  "id": "fd-4e3f0599dc13365b4968",
+  "name": "iQueue::Empty",
+  "description": "查询队列当前是否报告为空。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::SafeQueue::iQueue::Empty",
+      "header": "SafeQueue.hpp",
+      "source": "Utils/SafeQueue.hpp",
+      "signatures": [
+        {
+          "line": 19,
+          "condition": "",
+          "declaration": "virtual bool Empty();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "当前没有可用元素时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "默认实现比较 Count() 与 0。不会保留或取出元素，跨线程时结果可能随即改变。",
+      "example": "const bool empty = entries.Empty();"
+    }
+  }
+}

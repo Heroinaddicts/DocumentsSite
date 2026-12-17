@@ -1,0 +1,52 @@
+{
+  "id": "grhi-52ff562bdb67adfb167b",
+  "name": "SetViewport",
+  "description": "更新本段后续绘制使用的像素视口及深度映射。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::IRenderPass::SetViewport",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 427,
+          "condition": "",
+          "declaration": "virtual void SetViewport(const Viewport& viewport) = 0;",
+          "parameters": [
+            {
+              "name": "viewport",
+              "type": "const Viewport&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "相对目标左上角的矩形。宽高必须为正，各分量须有限，且 0 ≤ MinDepth ≤ MaxDepth ≤ 1。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。记录新视口，对此前的绘制无影响。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "视口尺寸非法、含非有限数或深度范围越界",
+          "effect": "该调用标记命令失败。先复制设备错误，结束 Pass 后收尾命令。已取窗口帧时必须提交，否则可以取消。"
+        }
+      ],
+      "threading": "在取得命令的线程录制并提交或取消。同一命令不可并发操作。",
+      "lifetime": "记录时复制视口，调用返回后可重用描述。Pass 在 EndRenderPass 后失效。",
+      "usage": "默认视口已覆盖整个目标。按实际像素尺寸分区绘制时，先在 Draw 前切换到对应矩形。",
+      "example": "// pass 的目标为 1280 × 720 像素，仅绘制右半边。\npass->SetViewport(Viewport{640, 0, 640, 720, 0, 1});"
+    }
+  }
+}

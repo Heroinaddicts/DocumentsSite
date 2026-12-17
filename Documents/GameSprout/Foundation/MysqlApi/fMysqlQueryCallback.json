@@ -1,0 +1,47 @@
+{
+  "id": "fd-c58f3d383d6a584bbf48",
+  "name": "fMysqlQueryCallback",
+  "description": "处理异步查询、语句执行或事务命令的结构化结果。",
+  "order": 26,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "Foundation::fMysqlQueryCallback",
+      "header": "IMysqlApi.h",
+      "source": "FoundationApi/IMysqlApi.h",
+      "signatures": [
+        {
+          "line": 79,
+          "condition": "",
+          "declaration": "using fMysqlQueryCallback = std::function<void(const MysqlResult&)>;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const MysqlResult&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "包含错误码、结果集和受影响行数的查询结果。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "回调内使用 const MysqlResult&。如需延后处理，将必要字段按值保存。无需调用 FreeQueryResult。",
+      "example": "Foundation::fMysqlQueryCallback callback = [](const Foundation::MysqlResult& r) {\n    if (!r.Success()) { const auto message = r._Error; }\n};"
+    }
+  }
+}

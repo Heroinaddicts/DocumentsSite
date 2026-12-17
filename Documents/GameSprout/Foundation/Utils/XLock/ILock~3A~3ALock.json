@@ -1,0 +1,58 @@
+{
+  "id": "fd-a0aa18aaa6cf191bf43f",
+  "name": "ILock::Lock",
+  "description": "等待取得锁，并提供加锁位置给具体实现。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::ILock::Lock",
+      "header": "XLock.hpp",
+      "source": "Utils/XLock.hpp",
+      "signatures": [
+        {
+          "line": 16,
+          "condition": "",
+          "declaration": "virtual void Lock(const char* file, const int line) = 0;",
+          "parameters": [
+            {
+              "name": "file",
+              "type": "const char*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "调用处的源文件路径，通常传 __FILE__。",
+              "constraints": []
+            },
+            {
+              "name": "line",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "调用处的源文件行号，通常传 __LINE__。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入调用文件和行号。返回后已进入临界区，必须保证所有退出路径释放锁。易产生提前返回的路径可使用 AUTO_LOCK。",
+      "example": "lock.Lock(__FILE__, __LINE__);\n++counter;\nlock.Unlock();"
+    }
+  }
+}

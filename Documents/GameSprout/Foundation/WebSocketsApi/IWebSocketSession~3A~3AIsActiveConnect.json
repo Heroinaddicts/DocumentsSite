@@ -1,0 +1,35 @@
+{
+  "id": "fd-54aa5260279cb5743ee8",
+  "name": "IWebSocketSession::IsActiveConnect",
+  "description": "查询是否为主动发起的会话。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IWebSocketSession::IsActiveConnect",
+      "header": "IWebSocketsApi.h",
+      "source": "FoundationApi/IWebSocketsApi.h",
+      "signatures": [
+        {
+          "line": 134,
+          "condition": "",
+          "declaration": "__forceinline bool IsActiveConnect() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示由本端主动发起连接。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "被动接入和未绑定都返回 false。用连接事件追踪当前状态。",
+      "example": "// session 为有效会话引用\nconst bool initiatedHere = session.IsActiveConnect();"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "fd-84405065aaea419ee13b",
+  "name": "fCreateFoundation",
+  "description": "描述动态库中无参数实例工厂的函数指针类型。",
+  "order": 32,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "Foundation::fCreateFoundation",
+      "header": "FoundationExport.h",
+      "source": "FoundationApi/FoundationExport.h",
+      "signatures": [
+        {
+          "line": 39,
+          "condition": "",
+          "declaration": "using fCreateFoundation = FoundationApi* (CALL*)() noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "FoundationApi*",
+              "description": "成功时返回 Foundation 实例地址，失败时为空。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "该类型带平台调用约定和 noexcept。核实创建及释放函数都已取得后再创建实例，失败返回空指针。",
+      "example": "Foundation::fCreateFoundation create = &CreateFoundation;\nFoundation::fReleaseFoundation release = &ReleaseFoundation;\nif (auto* api = create()) release(api);"
+    }
+  }
+}

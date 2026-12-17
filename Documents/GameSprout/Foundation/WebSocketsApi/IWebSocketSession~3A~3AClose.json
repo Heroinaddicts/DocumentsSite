@@ -1,0 +1,35 @@
+{
+  "id": "fd-c29ffa8841631bc1a3e9",
+  "name": "IWebSocketSession::Close",
+  "description": "向当前管道提出关闭请求。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IWebSocketSession::Close",
+      "header": "IWebSocketsApi.h",
+      "source": "FoundationApi/IWebSocketsApi.h",
+      "signatures": [
+        {
+          "line": 103,
+          "condition": "",
+          "declaration": "__forceinline void Close() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "未绑定时无操作。请求返回时管道可能仍有关联，需保持会话有效至解绑。",
+      "example": "using CloseFn = decltype(&Foundation::IWebSocketSession::Close);"
+    }
+  }
+}

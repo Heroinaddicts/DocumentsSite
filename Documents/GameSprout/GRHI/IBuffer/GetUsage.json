@@ -1,0 +1,35 @@
+{
+  "id": "grhi-ee8a34f712ccc581f92d",
+  "name": "GetUsage",
+  "description": "查询缓冲创建时声明的全部用途位。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::IBuffer::GetUsage",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 348,
+          "condition": "",
+          "declaration": "virtual BufferUsage GetUsage() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "BufferUsage",
+              "description": "返回 BufferUsage 位掩码，上传不会改变用途。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "随所属设备串行使用。查询或绑定期间不得并发释放资源。",
+      "lifetime": "资源由调用方 delete。凡被命令引用，均须保持有效至提交或成功取消，并先于设备销毁。查询结果按值返回。",
+      "usage": "用按位与判断是否允许特定绑定。包含 Index 标志的组合缓冲也不能交给 UploadBuffers。",
+      "example": "// buffer 为有效资源。\nif ((buffer->GetUsage() & BufferUsage::Vertex) == BufferUsage::None) return;"
+    }
+  }
+}

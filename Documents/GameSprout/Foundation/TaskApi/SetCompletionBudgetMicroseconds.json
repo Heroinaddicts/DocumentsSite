@@ -1,0 +1,58 @@
+{
+  "id": "fd-c087057f6a2a65a9e7d7",
+  "name": "SetCompletionBudgetMicroseconds",
+  "description": "调整单轮 Update 用于处理任务完成通知的时间。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITaskApi::SetCompletionBudgetMicroseconds",
+      "header": "ITaskApi.h",
+      "source": "FoundationApi/ITaskApi.h",
+      "signatures": [
+        {
+          "line": 162,
+          "condition": "",
+          "declaration": "virtual bool SetCompletionBudgetMicroseconds(UInt64 budget);",
+          "parameters": [
+            {
+              "name": "budget",
+              "type": "UInt64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "us",
+              "description": "单轮 Update 处理完成通知的时间预算。",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "须为正值。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "更新预算成功为 true，预算为 0 或实现不支持调整时为 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "budget == 0",
+          "effect": "返回 false，原预算保持不变。"
+        }
+      ],
+      "threading": "",
+      "lifetime": "",
+      "usage": "在 Update 同一线程传入正微秒数。0 无效并保留旧值，不支持调整的实现也返回 false。成功只影响派发时长，不抢占正在执行的回调，也不改变后台并发度。",
+      "example": "const UInt64 previous = tasks->GetCompletionBudgetMicroseconds();\nif (tasks->SetCompletionBudgetMicroseconds(2000)) {\n    api->Update(); // 在宿主循环外层推进一轮\n    tasks->SetCompletionBudgetMicroseconds(previous);\n}"
+    }
+  }
+}

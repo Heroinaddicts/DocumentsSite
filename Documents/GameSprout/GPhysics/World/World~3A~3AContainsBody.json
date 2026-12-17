@@ -1,0 +1,52 @@
+{
+  "id": "gphysics-world-containsbody",
+  "name": "World::ContainsBody",
+  "description": "检查此刻世界中是否登记了指定刚体键。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GPhysics::World::ContainsBody",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 158,
+          "condition": "",
+          "declaration": "bool ContainsBody(uint64_t key) const;",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待查的刚体 Key，传入零不会匹配有效刚体。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "世界已初始化且键存在时返回 true，否则返回 false。查询不唤醒刚体。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "世界未初始化或找不到该键。",
+          "effect": "均返回 false，没有独立错误信息。"
+        }
+      ],
+      "threading": "由 World 所属线程串行调用。查询也要与 Step、刚体增删和世界销毁错开。",
+      "lifetime": "只返回本次查询的布尔快照。移除、替换后需按实际需要重新查询。",
+      "usage": "可用于区分对象是否存在与是否处于激活状态。静态、休眠、全锁及没有形状的刚体均可能返回 true。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleWorldContainsBody() {\n    using namespace GPhysics;\n    World world;\n    std::string error;\n    if (!world.Initialize(error)) return false;\n    BodySettings body;\n    body.Key = 7;\n    if (!world.PutBody(body, error)) return false;\n    return world.ContainsBody(7) && !world.ContainsBody(8);\n}"
+    }
+  }
+}

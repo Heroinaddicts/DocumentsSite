@@ -1,0 +1,69 @@
+{
+  "id": "fd-744d7f67b437c53981ba",
+  "name": "ISftpVerifiedApi::ConnectSftpVerified",
+  "description": "在严格核验条件下申请文件传输会话。",
+  "order": 23,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ISftpVerifiedApi::ConnectSftpVerified",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 395,
+          "condition": "",
+          "declaration": "virtual void ConnectSftpVerified( const SshConnectOptions& options, const std::string& confirmedHostKey, const ISshApi::fSftpConnect& callback) = 0;",
+          "parameters": [
+            {
+              "name": "options",
+              "type": "const SshConnectOptions&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前调用使用的连接配置。",
+              "constraints": []
+            },
+            {
+              "name": "confirmedHostKey",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "调用方已确认的服务器主机密钥信息。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "const ISshApi::fSftpConnect&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前操作或指定会话事件的处理函数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "通过回调区分成功、未知身份和核验失败。未知身份需要独立确认，已变化的身份会被拒绝。失败时会话为空，参数检查错误可能同步返回给回调。",
+      "example": "using ConnectSftpVerifiedFn = decltype(&Foundation::ISftpVerifiedApi::ConnectSftpVerified);"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "fd-bbb4b26b36062fa9fc7a",
+  "name": "Vector2Int::operator()",
+  "description": "将坐标打包为整数或与另一个坐标比较。",
+  "order": 51,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::Vector2Int::operator()",
+      "header": "Geometry/Vector2.h",
+      "source": "FoundationApi/Geometry/Vector2.h",
+      "signatures": [
+        {
+          "line": 110,
+          "condition": "",
+          "declaration": "std::size_t operator()() const noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::size_t",
+              "description": "把 x 放在高位、y 放在低位得到的整数。"
+            }
+          ]
+        },
+        {
+          "line": 114,
+          "condition": "",
+          "declaration": "bool operator()(const Vector2Int& b) const noexcept;",
+          "parameters": [
+            {
+              "name": "b",
+              "type": "const Vector2Int&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "参与运算的第二个向量。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "两个坐标完全相等时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "无参时将 x 左移 32 位再与 y 按位或。负 y 会发生符号扩展，结果还受 size_t 位数限制。传入坐标时返回逐分量比较结果。",
+      "example": "using namespace Foundation;\nVector2Int p{2,3};\nauto key = p();\nbool same = p(Vector2Int{2,3});"
+    }
+  }
+}

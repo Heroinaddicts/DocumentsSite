@@ -1,0 +1,58 @@
+{
+  "id": "fd-503a3a0668fb71d1882a",
+  "name": "IRedisSession::AsyncDel",
+  "description": "异步移除指定键并返回删除数量。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IRedisSession::AsyncDel",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 104,
+          "condition": "",
+          "declaration": "virtual void AsyncDel(const std::string& key, const fRedisResult& callback) = 0;",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要读取或修改的 Redis 键。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "const fRedisResult&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收本次 Redis 操作状态或命令回复的回调。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "仅对业务允许删除的键调用。成功后检查 _Value._Integer，1 表示本次删除，0 表示没有删除记录。失败时读取 _Error。",
+      "example": "cache->AsyncDel(key, onReply);"
+    }
+  }
+}

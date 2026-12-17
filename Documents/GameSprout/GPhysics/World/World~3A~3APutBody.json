@@ -1,0 +1,78 @@
+{
+  "id": "gphysics-world-putbody",
+  "name": "World::PutBody",
+  "description": "按完整设置新增刚体，或在新刚体创建成功后替换同键旧刚体。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GPhysics::World::PutBody",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 156,
+          "condition": "",
+          "declaration": "bool PutBody(const BodySettings &, std::string &error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const BodySettings&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "刚体初始参数与完整形状数组。每个 Collider 非零且本体内唯一。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "设置中的 Key 必须非零，重复使用既有 Key 会替换该刚体。"
+                },
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "非凸三角网格仅用于静态或运动学非触发形状。网格需非零 GeometryRevision 和可用几何。"
+                }
+              ]
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "调用开始时清空。返回 false 时保存本次失败原因，成功时为空。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "新增或替换完成返回 true。返回 false 表示未安装新刚体，原有同键刚体保留，先前尝试构建的几何可能已计入缓存统计。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未初始化、Key 为零、刚体参数或任一形状无效。",
+          "effect": "返回 false 并写入设置错误。检查位姿、质量、自由度、形状编号、层和材质。"
+        },
+        {
+          "when": "几何构建失败、预处理类型或缩放不匹配，或没有可分配的刚体容量。",
+          "effect": "返回 false，读取 error 后修正几何或释放不再使用的刚体，再提交完整设置。"
+        }
+      ],
+      "threading": "由 World 所属线程串行调用。查询也要与 Step、刚体增删和世界销毁错开。",
+      "lifetime": "只在调用期间借用设置、Mesh 和 PreparedMesh。世界复制所需描述并独立持有几何，调用返回后可释放输入。",
+      "usage": "提交非零 Key 及全部形状。替换会采用新设置的位姿、速度和形状，不自动继承旧状态。只需要更新速度或位姿时使用 SetVelocity 或 SetPose。替换时会先申请新刚体，容量已满也可能导致替换失败。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleWorldPutBody() {\n    using namespace GPhysics;\n    World world;\n    std::string error;\n    if (!world.Initialize(error)) return false;\n    BodySettings body;\n    body.Key = 1;\n    body.Motion = MotionType::Dynamic;\n    Shape box;\n    box.Collider = 101;\n    body.Shapes = {box};\n    if (!world.PutBody(body, error)) return false;\n    body.Mass = 0;\n    body.Transform.Position.X = 5;\n    if (world.PutBody(body, error)) return false;\n    BodyState state;\n    return !error.empty() && world.GetBodyState(1, state)\n        && state.Transform.Position.X == 0;\n}"
+    }
+  }
+}

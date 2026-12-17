@@ -1,0 +1,35 @@
+{
+  "id": "fd-922b26d0798257208b30",
+  "name": "FoundationApi::WebSocketsApi",
+  "description": "取得 WebSocket 客户端会话与服务端监听入口。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::FoundationApi::WebSocketsApi",
+      "header": "FoundationApi.h",
+      "source": "FoundationApi/FoundationApi.h",
+      "signatures": [
+        {
+          "line": 53,
+          "condition": "",
+          "declaration": "virtual IWebSocketsApi* WebSocketsApi() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "IWebSocketsApi*",
+              "description": "借用的 IWebSocketsApi 服务指针，由 Foundation 实例管理。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "借用服务对象，不单独释放，所属 Foundation 释放前停止使用。",
+      "usage": "启动后借用 IWebSocketsApi，检查返回值后调用 LaunchSession 或 LaunchServer。连接对象和接收回调须在服务使用期间保持有效。",
+      "example": "Foundation::IWebSocketsApi* sockets = api->WebSocketsApi();\nif (!sockets) return;"
+    }
+  }
+}

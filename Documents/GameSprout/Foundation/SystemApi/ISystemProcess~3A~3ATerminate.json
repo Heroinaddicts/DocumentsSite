@@ -1,0 +1,47 @@
+{
+  "id": "fd-d0b53cda83defbf9ceec",
+  "name": "ISystemProcess::Terminate",
+  "description": "向尚在运行的子进程发出终止请求。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ISystemProcess::Terminate",
+      "header": "ISystemApi.h",
+      "source": "FoundationApi/ISystemApi.h",
+      "signatures": [
+        {
+          "line": 84,
+          "condition": "",
+          "declaration": "virtual bool Terminate(SystemError* error = nullptr) = 0;",
+          "parameters": [
+            {
+              "name": "error",
+              "type": "SystemError*",
+              "direction": "out",
+              "required": false,
+              "defaultValue": "nullptr",
+              "nullable": true,
+              "unit": "",
+              "description": "供调用方接收错误类别、平台错误码和文字说明的可选输出。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "终止请求成功时为 true，失败可读取诊断信息。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "优先按应用协议请求正常退出。进程已停止或平台调用失败返回 false，可选 error 填入原因。true 表示请求已发送，仍需等待退出通知并释放句柄。",
+      "example": "Foundation::SystemError error;\nif (child->IsRunning() && !child->Terminate(&error))\n    std::fprintf(stderr, \"%s\\n\", error._Message.c_str());"
+    }
+  }
+}

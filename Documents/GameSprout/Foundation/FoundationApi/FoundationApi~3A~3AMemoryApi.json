@@ -1,0 +1,35 @@
+{
+  "id": "fd-016c9f12ef9617a372db",
+  "name": "FoundationApi::MemoryApi",
+  "description": "取得文件映射和共享内存服务。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::FoundationApi::MemoryApi",
+      "header": "FoundationApi.h",
+      "source": "FoundationApi/FoundationApi.h",
+      "signatures": [
+        {
+          "line": 49,
+          "condition": "",
+          "declaration": "virtual IMemoryApi* MemoryApi() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "IMemoryApi*",
+              "description": "借用的 IMemoryApi 服务指针，由 Foundation 实例管理。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "借用服务对象，不单独释放，所属 Foundation 释放前停止使用。",
+      "usage": "服务指针由 Foundation 持有。文件映射使用完后由同一服务关闭，关闭前先停止使用从映射取得的地址。",
+      "example": "if (auto* memory = api->MemoryApi()) {\n    if (auto* map = memory->CreateMMap(filePath)) {\n        const auto size = map->Length();\n        memory->CloseMMap(map);\n    }\n}"
+    }
+  }
+}

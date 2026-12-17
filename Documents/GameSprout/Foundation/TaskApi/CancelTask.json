@@ -1,0 +1,52 @@
+{
+  "id": "fd-1c338a763353b5c5c0f0",
+  "name": "CancelTask",
+  "description": "对指定编号的任务发出协作式取消请求。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITaskApi::CancelTask",
+      "header": "ITaskApi.h",
+      "source": "FoundationApi/ITaskApi.h",
+      "signatures": [
+        {
+          "line": 146,
+          "condition": "",
+          "declaration": "virtual bool CancelTask(UInt64 taskId) = 0;",
+          "parameters": [
+            {
+              "name": "taskId",
+              "type": "UInt64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "提交成功后取得的任务编号。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "取消标记写入成功为 true，找不到可跟踪的任务时为 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "任务编号无效或任务已移出跟踪表",
+          "effect": "返回 false，未设置取消标记。"
+        }
+      ],
+      "threading": "",
+      "lifetime": "",
+      "usage": "无效或已从跟踪表移除的编号返回 false。true 表示写入取消标记。未开始的任务可被跳过，运行中的任务要主动检查标记。若结果已经确定而尚未派发，仍可能收到成功通知，最终状态以实际回调为准。",
+      "example": "const bool requested = tasks->CancelTask(pending);\nif (requested) {\n    // 保留 pending，等待实际完成通知。\n}"
+    }
+  }
+}

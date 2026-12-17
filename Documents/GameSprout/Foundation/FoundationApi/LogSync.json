@@ -1,0 +1,91 @@
+{
+  "id": "fd-0f07f4dd3ed4db421188",
+  "name": "LogSync",
+  "description": "在当前线程写入并保存单条同步日志。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::FoundationApi::LogSync",
+      "header": "FoundationApi.h",
+      "source": "FoundationApi/FoundationApi.h",
+      "signatures": [
+        {
+          "line": 67,
+          "condition": "",
+          "declaration": "virtual void LogSync(const int level, const char* content, const bool console, const char* file, const int line) = 0;",
+          "parameters": [
+            {
+              "name": "level",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "内置或自定义的整数日志级别。",
+              "constraints": []
+            },
+            {
+              "name": "content",
+              "type": "const char*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要记录的日志文本。",
+              "constraints": []
+            },
+            {
+              "name": "console",
+              "type": "const bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "是否同时向控制台输出。",
+              "constraints": []
+            },
+            {
+              "name": "file",
+              "type": "const char*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "调用处的源文件路径，通常传 __FILE__。",
+              "constraints": []
+            },
+            {
+              "name": "line",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "调用处的源文件行号，通常传 __LINE__。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "参数为级别、内容、控制台开关、源文件和行号。已配置时同步写文件并直接通知已登记的监听函数，可能阻塞调用者。未配置时改走异步队列。避免在日志监听中递归调用。",
+      "example": "api->LogSync(static_cast<int>(Foundation::eLogLevel::Error),\n             \"Startup failed\", true, __FILE__, __LINE__);"
+    }
+  }
+}

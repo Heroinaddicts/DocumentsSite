@@ -1,0 +1,58 @@
+{
+  "id": "fd-1895ddb39b38c0f17e58",
+  "name": "SetLogInfo",
+  "description": "创建日志目录与同步、异步两份日志文件，并启动写入线程。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::FoundationApi::SetLogInfo",
+      "header": "FoundationApi.h",
+      "source": "FoundationApi/FoundationApi.h",
+      "signatures": [
+        {
+          "line": 65,
+          "condition": "",
+          "declaration": "virtual bool SetLogInfo(const std::string& dir, const std::string& name) = 0;",
+          "parameters": [
+            {
+              "name": "dir",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "日志输出目录。",
+              "constraints": []
+            },
+            {
+              "name": "name",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "日志文件使用的名称。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功更新日志输出配置时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "在初始化完成后传入非空目录和文件名前缀。文件名包含 sync 或 async 和进程号。目录创建、打开文件或启动线程失败时返回 false。已经配置后再次传入有效参数会返回 true，原输出位置不变。",
+      "example": "const bool logging = api->SetLogInfo(\"./logs\", \"Host\");\nif (!logging) std::fputs(\"Log setup failed\\n\", stderr);"
+    }
+  }
+}

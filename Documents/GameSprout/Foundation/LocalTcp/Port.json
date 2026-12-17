@@ -1,0 +1,35 @@
+{
+  "id": "fd-8ace500dd6090d7a9af0",
+  "name": "Port",
+  "description": "读取服务端的实际监听端口，或客户端当前连接请求的目的端口。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::LocalTcp::Port",
+      "header": "Foundation/LocalTcp.h",
+      "source": "LocalTcp/include/Foundation/LocalTcp.h",
+      "signatures": [
+        {
+          "line": 51,
+          "condition": "",
+          "declaration": "std::uint16_t Port() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint16_t",
+              "description": "返回主机字节序的端口值。空闲、客户端已断开或 Close 后为 0。服务端断开单个连接不清除监听端口。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "与此 LocalTcp 实例的构造、Pump、Poll 和析构在同一线程执行。",
+      "lifetime": "返回值是数字副本。关闭或重新启动后，旧端口值可能已被其他端点占用。",
+      "usage": "Listen 或 ListenDirect 使用端口 0 时，用它取得系统分配的端口。客户端在正在连接时也能读到目的端口，不能把非零端口当成已连通的证据。",
+      "example": "#include <Foundation/LocalTcp.h>\nstd::uint16_t OpenLocalPort(Foundation::LocalTcp& server) {\n    if (!server.Listen(0)) return 0;\n    return server.Port();\n}"
+    }
+  }
+}

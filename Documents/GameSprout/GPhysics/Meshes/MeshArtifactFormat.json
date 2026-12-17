@@ -1,0 +1,35 @@
+{
+  "id": "gphysics-meshartifactformat",
+  "name": "MeshArtifactFormat",
+  "description": "取得当前构建所用的网格二进制格式标识。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "GPhysics::MeshArtifactFormat",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 58,
+          "condition": "",
+          "declaration": "std::uint64_t MeshArtifactFormat();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "description": "返回 64 位格式标识。同一构建的不同几何可以返回相同的值，不能据此判断内容或形状种类相同。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可在任意线程调用，无需初始化世界。",
+      "lifetime": "返回普通整数，可随缓存元数据保存。更换构建目标后重新查询。",
+      "usage": "保存预处理网格时，将格式标识与源内容标识、形状种类一同纳入缓存键。格式受后端修订、构建配置、目标系统、编译器、处理器架构、位宽和字节序等影响。加载仍要检查 Restore 的结果。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleMeshArtifactFormat() {\n    using namespace GPhysics;\n    MeshGeometry mesh{\n        {{-1, -1, -1}, {1, -1, -1}, {0, -1, 1}, {0, 1, 0}},\n        {0, 1, 2, 0, 3, 1, 1, 3, 2, 2, 3, 0}\n    };\n    std::string error;\n    std::vector<std::uint8_t> bytes;\n    if (!CookMeshArtifact(mesh, true, bytes, error)) return false;\n    const auto format = MeshArtifactFormat();\n    auto load = [&](std::uint64_t stored, CookedMesh& target) {\n        return stored == MeshArtifactFormat() && target.Restore(bytes, true, error);\n    };\n    CookedMesh target;\n    return !load(format ^ 1, target) && load(format, target);\n}"
+    }
+  }
+}

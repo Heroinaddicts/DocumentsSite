@@ -1,0 +1,29 @@
+{
+  "id": "fd-6bad54a596543a4d9e38",
+  "name": "XThreadPool",
+  "description": "预留的线程池模板。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "FoundationUtils::XThreadPool",
+      "header": "XThreadPool.hpp",
+      "source": "Utils/XThreadPool.hpp",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "template<int COUNT = 20>\nclass XThreadPool",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "COUNT 默认 20。当前类体为空，不会创建工作线程，也没有任务提交或等待接口。需要实际任务调度时使用 Foundation 的 TaskApi。",
+      "example": "// 仅引用类型，不会启动线程\nusing Placeholder = FoundationUtils::XThreadPool<>;"
+    }
+  }
+}

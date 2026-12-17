@@ -1,0 +1,58 @@
+{
+  "id": "fd-6dd04cc785ee7d62ecdd",
+  "name": "IMysqlSession::Execute",
+  "description": "排队执行 SQL，可在完成后读取影响行数、插入 ID 和结果集。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IMysqlSession::Execute",
+      "header": "IMysqlApi.h",
+      "source": "FoundationApi/IMysqlApi.h",
+      "signatures": [
+        {
+          "line": 89,
+          "condition": "",
+          "declaration": "virtual void Execute(const std::string& sql, const fMysqlQueryCallback& fun) = 0;",
+          "parameters": [
+            {
+              "name": "sql",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次会话中待执行的 SQL 文本。",
+              "constraints": []
+            },
+            {
+              "name": "fun",
+              "type": "const fMysqlQueryCallback&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次数据库操作的结果回调。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "与 QueryEx 共用执行队列。检查回调结果的 Success() 后再使用 _AffectedRows 和 _LastInsertId。多结果集应逐项读取 _ResultSets。回调期间借用结果，已关闭时可同步报错。",
+      "example": "db->Execute(\"SELECT 1\", [](const Foundation::MysqlResult& r) {\n    if (r.Success()) { const auto count = r._ResultSets.size(); }\n});"
+    }
+  }
+}

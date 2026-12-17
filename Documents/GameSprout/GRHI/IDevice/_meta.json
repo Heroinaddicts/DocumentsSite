@@ -1,0 +1,6 @@
+{
+  "id": "grhi-44177a421ac1b64ca722",
+  "name": "IDevice",
+  "description": "设备的创建接口、数据传输、命令提交和错误处理。",
+  "order": 2
+}

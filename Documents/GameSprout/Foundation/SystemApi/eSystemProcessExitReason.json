@@ -1,0 +1,48 @@
+{
+  "id": "fd-b0cc10e03adc4747d1a9",
+  "name": "eSystemProcessExitReason",
+  "description": "区分进程退出、收到终止请求及启动失败。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "Foundation::eSystemProcessExitReason",
+      "header": "ISystemApi.h",
+      "source": "FoundationApi/ISystemApi.h",
+      "signatures": [
+        {
+          "line": 37,
+          "condition": "",
+          "declaration": "enum class eSystemProcessExitReason : int {\n    Exited,\n    Terminated,\n    LaunchFailed\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Exited",
+          "type": "Foundation::eSystemProcessExitReason",
+          "value": "0",
+          "description": "进程自行结束，需再根据退出码判断是否成功。"
+        },
+        {
+          "name": "Terminated",
+          "type": "Foundation::eSystemProcessExitReason",
+          "value": "1",
+          "description": "对进程执行了终止操作，退出码按平台解释。"
+        },
+        {
+          "name": "LaunchFailed",
+          "type": "Foundation::eSystemProcessExitReason",
+          "value": "2",
+          "description": "启动阶段失败，未取得正常运行的子进程。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "Exited 表示进程退出，业务成功还需检查退出码。Terminated 表示实现记录了终止请求。LaunchFailed 也是退出信息的默认状态，启动函数返回空时直接查看 SystemError。",
+      "example": "const bool clean = info._Reason == Foundation::eSystemProcessExitReason::Exited\n    && info._ExitCode == 0;"
+    }
+  }
+}

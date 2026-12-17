@@ -1,0 +1,42 @@
+{
+  "id": "fd-3784dbba880174f1817b",
+  "name": "SystemIpcEndpoint",
+  "description": "以本机地址和访问令牌描述可连接的 IPC 服务。",
+  "order": 27,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::SystemIpcEndpoint",
+      "header": "ISystemApi.h",
+      "source": "FoundationApi/ISystemApi.h",
+      "signatures": [
+        {
+          "line": 89,
+          "condition": "",
+          "declaration": "struct SystemIpcEndpoint final {\n    std::string _Address;\n    std::string _AccessToken;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Address",
+          "type": "std::string",
+          "value": "",
+          "description": "本地服务绑定的回环地址和端口，形如 127.0.0.1:端口号。"
+        },
+        {
+          "name": "_AccessToken",
+          "type": "std::string",
+          "value": "",
+          "description": "与服务地址配套的非空访问令牌，仅传给预期的本地通信方。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "从服务端 GetEndpoint 取得完整值，访问令牌仅交给指定本机客户端。需要跨越返回引用的生命周期时复制对象。服务端关闭后旧端点不能继续用于连接。",
+      "example": "Foundation::SystemIpcEndpoint endpoint = server->GetEndpoint();"
+    }
+  }
+}

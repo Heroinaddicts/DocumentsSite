@@ -1,0 +1,29 @@
+{
+  "id": "fd-e3fec2f47d98f9cc9c9f",
+  "name": "txfree",
+  "description": "释放通过 txmalloc 分配的内存。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "txfree",
+      "header": "MultiSys.hpp",
+      "source": "Utils/MultiSys.hpp",
+      "signatures": [
+        {
+          "line": 55,
+          "condition": "",
+          "declaration": "#define txfree std::free",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "展开为 std::free，可以传入空指针。释放后不要再读取这段内存。",
+      "example": "void* buffer = txmalloc(256);\nif (buffer) txfree(buffer);"
+    }
+  }
+}

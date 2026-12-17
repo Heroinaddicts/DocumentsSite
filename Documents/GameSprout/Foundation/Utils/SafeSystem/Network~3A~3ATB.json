@@ -1,0 +1,29 @@
+{
+  "id": "fd-c3479089b94ed3f8ad96",
+  "name": "Network::TB",
+  "description": "按二进制进位表示太字节容量。",
+  "order": 29,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "FoundationUtils::SafeSystem::Network::TB",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 40,
+          "condition": "",
+          "declaration": "inline constexpr UInt64 TB = 1024 * GB;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "等于 1024 GB，即 2 的 40 次方字节。对字节数做整数除法时只保留完整单位。",
+      "example": "const UInt64 wholeUnits = totalBytes / FoundationUtils::SafeSystem::Network::TB;"
+    }
+  }
+}

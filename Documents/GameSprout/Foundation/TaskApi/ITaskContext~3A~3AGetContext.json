@@ -1,0 +1,35 @@
+{
+  "id": "fd-72257e73ec5e4ed018ea",
+  "name": "ITaskContext::GetContext",
+  "description": "借用任务保存的无类型结果指针。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITaskContext::GetContext",
+      "header": "ITaskApi.h",
+      "source": "FoundationApi/ITaskApi.h",
+      "signatures": [
+        {
+          "line": 73,
+          "condition": "",
+          "declaration": "virtual void* GetContext() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void*",
+              "description": "借用的上下文地址，未设置时为空。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "任务尚未设置结果时返回 nullptr。转换前确认真实类型，结果由任务管理，完成回调中不要保存地址或重复释放。",
+      "example": "const void* raw = context.GetContext();\nif (!raw) return;"
+    }
+  }
+}

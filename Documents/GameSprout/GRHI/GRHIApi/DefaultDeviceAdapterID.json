@@ -1,0 +1,29 @@
+{
+  "id": "grhi-d11a12038197cd730ed6",
+  "name": "DefaultDeviceAdapterID",
+  "description": "用保留的空字符串请求设备的默认选卡策略。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "GRHI::DefaultDeviceAdapterID",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 29,
+          "condition": "",
+          "declaration": "inline const std::string DefaultDeviceAdapterID{};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "头文件中的内联常量，不依赖某次显卡枚举。",
+      "usage": "省略 CreateDevice 的参数与传入此常量等效。即使枚举结果为空，也可以尝试默认设备，最终以创建结果为准。",
+      "example": "// api 为已初始化的共享入口。默认选择也适用于未列出物理显卡的设备。\nstd::unique_ptr<IDevice> gpu(api->CreateDevice(DefaultDeviceAdapterID));\nif (!gpu) {\n    std::string reason = api->GetLastError();\n    return;\n}\n// 在 gpu 离开作用域前销毁其全部子对象。"
+    }
+  }
+}

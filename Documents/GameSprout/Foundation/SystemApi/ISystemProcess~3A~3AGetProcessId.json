@@ -1,0 +1,35 @@
+{
+  "id": "fd-89f4a55ab0bdc9fe0419",
+  "name": "ISystemProcess::GetProcessId",
+  "description": "获取已启动子进程的平台进程编号。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ISystemProcess::GetProcessId",
+      "header": "ISystemApi.h",
+      "source": "FoundationApi/ISystemApi.h",
+      "signatures": [
+        {
+          "line": 82,
+          "condition": "",
+          "declaration": "virtual UInt64 GetProcessId() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "UInt64",
+              "description": "此进程的系统编号。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "返回 UInt64 数值，适合本次运行的诊断和关联。该值保存在句柄中，不能据此判断进程仍存活，释放句柄后禁止再调用。",
+      "example": "const UInt64 pid = child->GetProcessId();"
+    }
+  }
+}

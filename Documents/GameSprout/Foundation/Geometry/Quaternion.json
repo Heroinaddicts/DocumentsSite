@@ -1,0 +1,54 @@
+{
+  "id": "fd-3c024200c0ee5ed6a923",
+  "name": "Quaternion",
+  "description": "用四个浮点分量表示旋转。",
+  "order": 63,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::Quaternion",
+      "header": "Geometry/Quaternion.h",
+      "source": "FoundationApi/Geometry/Quaternion.h",
+      "signatures": [
+        {
+          "line": 8,
+          "condition": "",
+          "declaration": "class Quaternion {\npublic:\n    virtual ~Quaternion();\n    Quaternion();\n    Quaternion(const Quaternion& q);\n    Quaternion(float x_, float y_, float z_, float w_);\n    float _X;\n    float _Y;\n    float _Z;\n    float _W;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_X",
+          "type": "float",
+          "value": "",
+          "description": "四元数向量部分的 X 分量，单位旋转下为 0。"
+        },
+        {
+          "name": "_Y",
+          "type": "float",
+          "value": "",
+          "description": "四元数向量部分的 Y 分量，单位旋转下为 0。"
+        },
+        {
+          "name": "_Z",
+          "type": "float",
+          "value": "",
+          "description": "四元数向量部分的 Z 分量，单位旋转下为 0。"
+        },
+        {
+          "name": "_W",
+          "type": "float",
+          "value": "",
+          "description": "四元数的标量部分，默认值 1 与三个零向量分量组成单位旋转。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "默认构造得到单位四元数。显式构造的参数按 x、y、z、w 排列。",
+      "example": "using namespace Foundation;\nQuaternion identity{0,0,0,1};"
+    }
+  }
+}

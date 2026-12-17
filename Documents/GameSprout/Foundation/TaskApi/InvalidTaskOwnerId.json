@@ -1,0 +1,29 @@
+{
+  "id": "fd-192dd2242dcd682af818",
+  "name": "InvalidTaskOwnerId",
+  "description": "标记任务所有者注册失败或尚未登记。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "Foundation::InvalidTaskOwnerId",
+      "header": "ITaskApi.h",
+      "source": "FoundationApi/ITaskApi.h",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "inline constexpr UInt64 InvalidTaskOwnerId = static_cast<UInt64>(-1);",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "默认的 TaskSubmitOptions 使用此值。启动后调用 RegisterTaskOwner 取得有效编号再提交。",
+      "example": "const auto owner = tasks->RegisterTaskOwner();\nif (owner == Foundation::InvalidTaskOwnerId) return;"
+    }
+  }
+}

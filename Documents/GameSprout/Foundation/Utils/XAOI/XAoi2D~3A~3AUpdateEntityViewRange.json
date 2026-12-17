@@ -1,0 +1,80 @@
+{
+  "id": "fd-ddaafdd4529ebb521fdf",
+  "name": "XAoi2D::UpdateEntityViewRange",
+  "description": "预留的视野范围调整接口。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::XAoi2D::UpdateEntityViewRange",
+      "header": "XAOI.hpp",
+      "source": "Utils/XAOI.hpp",
+      "signatures": [
+        {
+          "line": 288,
+          "condition": "",
+          "declaration": "void UpdateEntityViewRange(const UInt64 guid, const int viewRange, const fCallback& onAppear, const fCallback& onDisappear);",
+          "parameters": [
+            {
+              "name": "guid",
+              "type": "const UInt64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "空间中唯一标识实体的编号。",
+              "constraints": []
+            },
+            {
+              "name": "viewRange",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "格",
+              "description": "沿坐标轴向外扩展的视野格数。",
+              "constraints": []
+            },
+            {
+              "name": "onAppear",
+              "type": "const fCallback&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "邻居进入可见范围时的回调。",
+              "constraints": []
+            },
+            {
+              "name": "onDisappear",
+              "type": "const fCallback&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "邻居离开可见范围时的回调。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "当前实现为空，传入编号、范围和两个回调不会改变实体视野，也不会触发回调。初始视野范围由 Insert 指定。",
+      "example": "// 仅标识接口类型，当前调用无效果\nusing ChangeRange = decltype(&FoundationUtils::XAoi2D::UpdateEntityViewRange);"
+    }
+  }
+}

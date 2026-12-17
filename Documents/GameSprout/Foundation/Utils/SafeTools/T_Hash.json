@@ -1,0 +1,29 @@
+{
+  "id": "fd-8324701362d6ab1b6cb8",
+  "name": "T_Hash",
+  "description": "把已有的哈希函数封装成可调用类型。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "FoundationUtils::SafeTools::T_Hash",
+      "header": "SafeTools.hpp",
+      "source": "Utils/SafeTools.hpp",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "template <typename T, size_t(*fun)(const T& src)>\nstruct T_Hash",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "第一个模板参数是输入类型，第二个是接收该类型常量引用并返回 size_t 的函数指针。实例不保存待处理的值，可直接用作容器的哈希器。",
+      "example": "struct Ops {\n    static size_t hash(const int& n) { return static_cast<size_t>(n); }\n};\nusing Hash = FoundationUtils::SafeTools::T_Hash<int, Ops::hash>;\nHash hashValue;\nauto key = hashValue(42);"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "fd-f510c7605f3ce4ca44a1",
+  "name": "eSshAuthType",
+  "description": "标识 SSH 配置中的身份验证方式。",
+  "order": 45,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "Foundation::eSshAuthType",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 257,
+          "condition": "",
+          "declaration": "enum class eSshAuthType : std::uint8_t {\n    Password,\n    PublicKey\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Password",
+          "type": "Foundation::eSshAuthType",
+          "value": "0",
+          "description": "使用该端点的登录口令认证用户。"
+        },
+        {
+          "name": "PublicKey",
+          "type": "Foundation::eSshAuthType",
+          "value": "1",
+          "description": "使用该端点指定的密钥对认证用户。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "仅表示配置类别，无法据此判断连接是否已经建立。",
+      "example": "using Type = Foundation::eSshAuthType;"
+    }
+  }
+}

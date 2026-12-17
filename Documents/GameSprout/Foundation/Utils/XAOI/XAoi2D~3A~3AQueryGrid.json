@@ -1,0 +1,94 @@
+{
+  "id": "fd-829b688e46d8082e0e99",
+  "name": "XAoi2D::QueryGrid",
+  "description": "按位置或网格编号查找已有网格。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::XAoi2D::QueryGrid",
+      "header": "XAOI.hpp",
+      "source": "Utils/XAOI.hpp",
+      "signatures": [
+        {
+          "line": 124,
+          "condition": "",
+          "declaration": "__forceinline Grid* QueryGrid(const float x, const float y);",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "const float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "横轴空间位置，除以格子边长再向下取整。",
+              "constraints": []
+            },
+            {
+              "name": "y",
+              "type": "const float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "纵轴空间位置，除以格子边长再向下取整。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Grid*",
+              "description": "已有网格的借用指针，未找到时返回 nullptr。"
+            }
+          ]
+        },
+        {
+          "line": 132,
+          "condition": "",
+          "declaration": "__forceinline Grid* QueryGrid(const int x, const int y);",
+          "parameters": [
+            {
+              "name": "x",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "横轴网格编号。",
+              "constraints": []
+            },
+            {
+              "name": "y",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "纵轴网格编号。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Grid*",
+              "description": "已有网格的借用指针，未找到时返回 nullptr。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "两个 float 参数表示位置，先除以格子边长并向下取整。两个 int 参数直接表示格子编号。未找到返回 nullptr，不会创建网格。",
+      "example": "FoundationUtils::XAoi2D area(1, 10.0f);\narea.CreateGrid(12.0f, -1.0f);\nconst bool same = area.QueryGrid(12.0f, -1.0f) == area.QueryGrid(1, -1);"
+    }
+  }
+}

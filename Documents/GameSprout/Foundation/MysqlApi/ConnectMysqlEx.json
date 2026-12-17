@@ -1,0 +1,138 @@
+{
+  "id": "fd-f0856d95e46e69f186db",
+  "name": "ConnectMysqlEx",
+  "description": "建立 MySQL 会话，并把连接错误码和原因一起交给调用方。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IMysqlApi::ConnectMysqlEx",
+      "header": "IMysqlApi.h",
+      "source": "FoundationApi/IMysqlApi.h",
+      "signatures": [
+        {
+          "line": 116,
+          "condition": "",
+          "declaration": "virtual void ConnectMysqlEx(const std::string& host, const int port, const std::string& db, const std::string& username, const std::string& password, fConnectMysqlResultCallback callback);",
+          "parameters": [
+            {
+              "name": "host",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "MySQL 服务器的主机名或地址。",
+              "constraints": []
+            },
+            {
+              "name": "port",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "MySQL 服务端口。",
+              "constraints": []
+            },
+            {
+              "name": "db",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "连接后使用的数据库名称。",
+              "constraints": []
+            },
+            {
+              "name": "username",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "数据库账户名。",
+              "constraints": []
+            },
+            {
+              "name": "password",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "数据库账户的认证信息。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "fConnectMysqlResultCallback",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "连接结果回调，接收会话或连接失败信息。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        },
+        {
+          "line": 136,
+          "condition": "",
+          "declaration": "virtual void ConnectMysqlEx(const MysqlConnectOptions& options, fConnectMysqlResultCallback callback) = 0;",
+          "parameters": [
+            {
+              "name": "options",
+              "type": "const MysqlConnectOptions&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "MySQL 连接参数及连接行为配置。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "fConnectMysqlResultCallback",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "连接结果回调，接收会话或连接失败信息。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "选项重载可指定超时、TLS 模式和多语句选项，独立参数重载会开启多语句。检查会话指针和 result.Success()。参数无效、服务未启动或提交失败可同步回调，已受理任务由 Update 交付。若要留存错误信息，请复制 result._Error。",
+      "example": "mysql->ConnectMysqlEx(options, [](Foundation::IMysqlSession* db, const Foundation::MysqlResult& result) {\n    if (!db || !result.Success()) return;\n    // 这里只检查连接，用完就关闭。\n    db->Close();\n});"
+    }
+  }
+}

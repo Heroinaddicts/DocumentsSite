@@ -1,0 +1,70 @@
+{
+  "id": "fd-328d502d921a3127fdde",
+  "name": "Connect",
+  "description": "向本机 127.0.0.1 的指定端口发起一次非阻塞连接。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::LocalTcp::Connect",
+      "header": "Foundation/LocalTcp.h",
+      "source": "LocalTcp/include/Foundation/LocalTcp.h",
+      "signatures": [
+        {
+          "line": 42,
+          "condition": "",
+          "declaration": "bool Connect(std::uint16_t port);",
+          "parameters": [
+            {
+              "name": "port",
+              "type": "std::uint16_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要连接的服务端端口，使用主机字节序。",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "必须提供实际监听端口。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示连接已发起或已建立，收到 Connected 之后才可发送。false 表示同步失败，检查 LastError()。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "目的端口为 0",
+          "effect": "返回 false，不发起连接。"
+        },
+        {
+          "when": "实例已在监听、连接中或已连接",
+          "effect": "返回 false，LastError() 报告 endpoint already active，原端点保持不变。"
+        },
+        {
+          "when": "待取事件没有足够的保留槽位",
+          "effect": "返回 false，LastError() 提示 poll pending events first。先取出旧事件再重试。"
+        },
+        {
+          "when": "非阻塞连接稍后失败",
+          "effect": "Pump 将带 Error 的 Disconnected 放入事件队列，可能没有先前的 Connected。"
+        }
+      ],
+      "threading": "与此 LocalTcp 实例的构造、Pump、Poll 和析构在同一线程执行。",
+      "lifetime": "目标地址在调用期间读取。实例由调用方保持存活，连接失败或断开后丢弃原 Peer，重连使用新编号。",
+      "usage": "把同一台机器上服务端的 Port() 传给客户端。调用后定期 Pump 并取出事件，只有 Connected 带来的本地编号能用于发送。客户端断开后可直接重新连接，未发出的数据不会自动重放。",
+      "example": "#include <Foundation/LocalTcp.h>\nbool StartPair(Foundation::LocalTcp& server, Foundation::LocalTcp& client) {\n    if (!server.Listen(0, 1)) return false;\n    if (client.Connect(server.Port())) return true;\n    server.Close();\n    return false;\n}"
+    }
+  }
+}

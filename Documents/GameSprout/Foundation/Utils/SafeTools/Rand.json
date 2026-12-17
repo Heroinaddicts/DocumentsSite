@@ -1,0 +1,47 @@
+{
+  "id": "fd-b9def12267ea80ef3ab4",
+  "name": "Rand",
+  "description": "在指定上界内生成一个伪随机整数。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeTools::Rand",
+      "header": "SafeTools.hpp",
+      "source": "Utils/SafeTools.hpp",
+      "signatures": [
+        {
+          "line": 32,
+          "condition": "",
+          "declaration": "inline UInt32 Rand(UInt32 range = 0xffff);",
+          "parameters": [
+            {
+              "name": "range",
+              "type": "UInt32",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0xffff",
+              "nullable": null,
+              "unit": "",
+              "description": "随机整数的上界，结果不含上界，0 单独处理。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "UInt32",
+              "description": "小于 range 的非负整数。range 为 0 时返回 0。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "range 为 0 时直接返回 0，否则结果小于 range。默认上界为 65535，但实际只使用 15 位状态，最大可能值为 32767。取模可能产生偏差，多线程共享状态时需要同步。",
+      "example": "auto index = FoundationUtils::SafeTools::Rand(6); // 0 到 5"
+    }
+  }
+}

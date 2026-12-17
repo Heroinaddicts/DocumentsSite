@@ -1,0 +1,47 @@
+{
+  "id": "fd-db88a404318cecec94b8",
+  "name": "ISftpTemporarySession::CleanupTemporary",
+  "description": "清理当前会话登记的临时发布内容。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ISftpTemporarySession::CleanupTemporary",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 254,
+          "condition": "",
+          "declaration": "virtual bool CleanupTemporary(const ISftpSession::fSftpUploadComplete& complete) = 0;",
+          "parameters": [
+            {
+              "name": "complete",
+              "type": "const ISftpSession::fSftpUploadComplete&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "操作结束时接收最终状态和结果的回调。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示操作已受理，最终结果由回调报告。false 表示请求被拒绝。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "仅接受完成函数并处理已登记条目。拒绝时无回调。完成时字节计数为零，如有残留应复制并核对详情。普通发布内容不属于此操作范围。",
+      "example": "using CleanupTemporaryFn = decltype(&Foundation::ISftpTemporarySession::CleanupTemporary);"
+    }
+  }
+}

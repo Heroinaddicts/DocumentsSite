@@ -1,0 +1,42 @@
+{
+  "id": "fd-d8904ec8278beb783a9b",
+  "name": "HttpSubmitResult",
+  "description": "保存同步受理状态和请求编号。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::HttpSubmitResult",
+      "header": "IHttpApi.h",
+      "source": "FoundationApi/IHttpApi.h",
+      "signatures": [
+        {
+          "line": 93,
+          "condition": "",
+          "declaration": "struct HttpSubmitResult final {\n    eHttpSubmitStatus _Status = eHttpSubmitStatus::InvalidRequest;\n    UInt64 _RequestId = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Status",
+          "type": "eHttpSubmitStatus",
+          "value": "eHttpSubmitStatus::InvalidRequest",
+          "description": "本次提交的即时结果，Accepted 仅表示异步请求已受理。"
+        },
+        {
+          "name": "_RequestId",
+          "type": "UInt64",
+          "value": "0",
+          "description": "受理后分配的非零编号，可用于取消请求和匹配回调，0 表示无有效编号。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "受理后通过 _RequestId 关联通知或请求取消。提交被拒绝时编号为 0。",
+      "example": "Foundation::HttpSubmitResult result{};\nconst auto id = result._RequestId;"
+    }
+  }
+}

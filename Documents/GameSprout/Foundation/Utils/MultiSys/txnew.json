@@ -1,0 +1,29 @@
+{
+  "id": "fd-fc7768e46326f54634f4",
+  "name": "txnew",
+  "description": "使用 C++ new 表达式构造对象。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "txnew",
+      "header": "MultiSys.hpp",
+      "source": "Utils/MultiSys.hpp",
+      "signatures": [
+        {
+          "line": 56,
+          "condition": "",
+          "declaration": "#define txnew new",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "写在类型之前。单对象用 txdel 释放，数组要使用匹配的数组形式。",
+      "example": "auto* count = txnew Int32(1);\ntxdel count;"
+    }
+  }
+}

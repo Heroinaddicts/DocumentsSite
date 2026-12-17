@@ -1,0 +1,52 @@
+{
+  "id": "grhi-eff57794f6afea117da1",
+  "name": "BeginRenderPass",
+  "description": "在命令中开始一段面向颜色、深度或两种附件的绘制。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::ICommandBuffer::BeginRenderPass",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 467,
+          "condition": "",
+          "declaration": "virtual IRenderPass* BeginRenderPass(const RenderPassDesc& desc) = 0;",
+          "parameters": [
+            {
+              "name": "desc",
+              "type": "const RenderPassDesc&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "包含至少一个有效目标及相应的加载和存储规则。窗口帧不能选择 Load。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IRenderPass*",
+              "description": "成功借出当前活动的 IRenderPass，失败返回 nullptr 并记录错误。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "命令已有错误、跨线程、嵌套开始或附件校验失败",
+          "effect": "不得继续绘制。若仍有活动 Pass 先结束，已取帧则提交，否则可取消。"
+        }
+      ],
+      "threading": "在取得命令的线程录制并提交或取消。同一命令不可并发操作。",
+      "lifetime": "描述按值记录。返回指针由命令管理，EndRenderPass 后不可再用，目标必须保持有效至命令收尾。",
+      "usage": "在前一个 Pass 结束后调用。目标来自同设备，窗口目标只允许所属命令使用。双附件尺寸须相同，初始视口覆盖整个目标。",
+      "example": "// target 是 device 上可写的颜色纹理。\nauto* list = device->AcquireCommandBuffer();\nif (!list) return;\nRenderPassDesc desc{};\ndesc.ColorTarget = target->GetColorTargetView();\ndesc.ClearColor = {0.2f, 0.3f, 0.4f, 1.0f};\nauto* p = list->BeginRenderPass(desc);\nif (!p) {\n    if (!device->Cancel(list)) device->Submit(list);\n    return;\n}\nlist->EndRenderPass(p);\nif (!device->Submit(list)) return;"
+    }
+  }
+}

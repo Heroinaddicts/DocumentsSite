@@ -1,0 +1,29 @@
+{
+  "id": "fd-15818d5df2cd198babc9",
+  "name": "IWebSocketsApi",
+  "description": "提供 WebSocket 客户端与服务端入口。",
+  "order": 39,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::IWebSocketsApi",
+      "header": "IWebSocketsApi.h",
+      "source": "FoundationApi/IWebSocketsApi.h",
+      "signatures": [
+        {
+          "line": 204,
+          "condition": "",
+          "declaration": "class IWebSocketsApi {\npublic:\n    virtual ~IWebSocketsApi();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "启动返回值与后续连接事件分别表示是否受理以及最终连接状态。调用方管理会话和服务对象。",
+      "example": "Foundation::IWebSocketsApi* web = nullptr;"
+    }
+  }
+}

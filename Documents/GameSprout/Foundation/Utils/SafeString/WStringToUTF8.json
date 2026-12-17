@@ -1,0 +1,47 @@
+{
+  "id": "fd-c43eb9e0fb55aa0af9cc",
+  "name": "WStringToUTF8",
+  "description": "把宽字符串转换为 UTF-8 字节串。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeString::WStringToUTF8",
+      "header": "SafeString.hpp",
+      "source": "Utils/SafeString.hpp",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "__forceinline std::string WStringToUTF8(const std::wstring& wstr);",
+          "parameters": [
+            {
+              "name": "wstr",
+              "type": "const std::wstring&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待转为 UTF-8 的宽字符串。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::string",
+              "description": "转换后的 UTF-8 字节序列。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "输入 std::wstring，返回新字符串。底层使用 std::codecvt_utf8<wchar_t>，可表示范围取决于平台的 wchar_t 宽度，转换失败可能抛出 std::range_error。",
+      "example": "auto text = FoundationUtils::SafeString::WStringToUTF8(L\"\\u4E2D\\u6587\");"
+    }
+  }
+}

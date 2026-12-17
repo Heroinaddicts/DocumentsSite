@@ -1,0 +1,69 @@
+{
+  "id": "fd-1f8ea5cb7495d185e88f",
+  "name": "GeometryUtils::isAngleBetween",
+  "description": "判断角度是否落在指定闭区间内。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::GeometryUtils::isAngleBetween",
+      "header": "Geometry/GeometryUtils.h",
+      "source": "FoundationApi/Geometry/GeometryUtils.h",
+      "signatures": [
+        {
+          "line": 59,
+          "condition": "",
+          "declaration": "__forceinline static bool isAngleBetween(float angle, float start, float end);",
+          "parameters": [
+            {
+              "name": "angle",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "deg",
+              "description": "以度表示的方向角。",
+              "constraints": []
+            },
+            {
+              "name": "start",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "deg",
+              "description": "角度区间起点，包含边界。",
+              "constraints": []
+            },
+            {
+              "name": "end",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "deg",
+              "description": "角度区间终点，允许跨越零度。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "角度在闭区间内时为 true，支持跨越零度。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "三个参数都用度。归一化后若终点小于起点，区间跨过 0°。",
+      "example": "using namespace Foundation;\nauto result = GeometryUtils::isAngleBetween(5, 350, 20);"
+    }
+  }
+}

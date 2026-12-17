@@ -1,0 +1,47 @@
+{
+  "id": "fd-0b7036dae9591ec88928",
+  "name": "ITaskGroup::SetTasksAllCompletedCallback",
+  "description": "在启动前设置或替换一次组级汇总回调。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITaskGroup::SetTasksAllCompletedCallback",
+      "header": "ITaskApi.h",
+      "source": "FoundationApi/ITaskApi.h",
+      "signatures": [
+        {
+          "line": 119,
+          "condition": "",
+          "declaration": "virtual bool SetTasksAllCompletedCallback(fTasksAllCompleted callback) = 0;",
+          "parameters": [
+            {
+              "name": "callback",
+              "type": "fTasksAllCompleted",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "所有任务结束后的汇总回调。传空函数可清除之前设置的回调。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "任务组仍可编辑并已更新组级回调时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入 fTasksAllCompleted，传空函数可清除。可编辑时返回 true。正常情况下汇总由 Update 线程在所有单项通知之后交付，计数依据任务结果。",
+      "example": "bool configured = group->SetTasksAllCompletedCallback(\n    [](bool ok, int done, int failed) {\n        if (!ok) std::fprintf(stderr, \"%d of %d failed\\n\", failed, done + failed);\n    });\nif (!configured) return;"
+    }
+  }
+}

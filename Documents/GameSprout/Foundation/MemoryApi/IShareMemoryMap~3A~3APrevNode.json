@@ -1,0 +1,47 @@
+{
+  "id": "fd-1e35f3a70b1ea9600248",
+  "name": "IShareMemoryMap::PrevNode",
+  "description": "查找当前节点的前一个节点。",
+  "order": 26,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IShareMemoryMap::PrevNode",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 45,
+          "condition": "",
+          "declaration": "virtual UInt64 PrevNode(const UInt64 node) const = 0;",
+          "parameters": [
+            {
+              "name": "node",
+              "type": "const UInt64",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前表中用作访问起点的节点编号。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "UInt64",
+              "description": "前驱节点编号，不存在时为无效值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "首节点的前驱和空表均返回 InvalidNode()。非空表对 InvalidNode() 求前驱会返回最后一个节点。",
+      "example": "for (auto n = raw->LastNode(); n != raw->InvalidNode(); n = raw->PrevNode(n)) {\n    const void* bytes = raw->Key(n);\n}"
+    }
+  }
+}

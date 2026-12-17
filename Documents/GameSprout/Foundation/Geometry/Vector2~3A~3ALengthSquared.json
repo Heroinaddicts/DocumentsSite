@@ -1,0 +1,35 @@
+{
+  "id": "fd-9a619afe30e518753261",
+  "name": "Vector2::LengthSquared",
+  "description": "返回向量长度的平方。",
+  "order": 24,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::Vector2::LengthSquared",
+      "header": "Geometry/Vector2.h",
+      "source": "FoundationApi/Geometry/Vector2.h",
+      "signatures": [
+        {
+          "line": 59,
+          "condition": "",
+          "declaration": "__forceinline float LengthSquared() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "float",
+              "description": "向量的长度平方。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "计算 x² + y²。比较距离时可与半径平方比较，省去开平方的开销。",
+      "example": "using namespace Foundation;\nbool inside = Vector2{3,4}.LengthSquared() <= 25.0f;"
+    }
+  }
+}

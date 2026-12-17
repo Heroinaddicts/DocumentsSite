@@ -1,0 +1,47 @@
+{
+  "id": "fd-f0a4527ac6323c1f2f00",
+  "name": "ITcpSession::OnTcpSessionEvent",
+  "description": "在当前调用中派发一个会话事件。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITcpSession::OnTcpSessionEvent",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 144,
+          "condition": "",
+          "declaration": "void OnTcpSessionEvent(const eTcpSessionEvent ev);",
+          "parameters": [
+            {
+              "name": "ev",
+              "type": "const eTcpSessionEvent",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "会话事件的枚举值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传输层先按注册顺序通知回调，再调用对应虚函数。回调可能释放会话，派发结束后不能假设对象仍存活。",
+      "example": "using OnTcpSessionEventFn = decltype(&Foundation::ITcpSession::OnTcpSessionEvent);"
+    }
+  }
+}

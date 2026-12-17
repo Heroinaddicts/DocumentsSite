@@ -1,0 +1,69 @@
+{
+  "id": "gphysics-world-getbodystate",
+  "name": "World::GetBodyState",
+  "description": "按刚体键读取当前世界位姿、线速度、角速度和激活标记。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GPhysics::World::GetBodyState",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 160,
+          "condition": "",
+          "declaration": "bool GetBodyState(uint64_t key, BodyState &) const;",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前世界内的刚体 Key，与形状的 Collider 分属不同编号。",
+              "constraints": [
+                {
+                  "operator": "ne",
+                  "value": "0",
+                  "description": "使用 PutBody 成功登记的键。"
+                }
+              ]
+            },
+            {
+              "name": "",
+              "type": "BodyState&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "成功时写入完整状态快照，失败时保留调用前的内容。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "读到该刚体时返回 true，包括静态和休眠刚体。未读取到时返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "世界未初始化或键不存在。",
+          "effect": "返回 false 并保持输出不变。确认键是否已被移除或尚未挂接。"
+        }
+      ],
+      "threading": "由 World 所属线程串行调用。查询也要与 Step、刚体增删和世界销毁错开。",
+      "lifetime": "仅在写入期间借用输出引用。BodyState 由调用方持有，后续模拟不会自动刷新快照。",
+      "usage": "在 Step 成功后读取模拟结果。函数不会推进时间或唤醒刚体。输出可复用，但只在本次返回 true 时解释其内容。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleWorldGetBodyState() {\n    using namespace GPhysics;\n    World world;\n    std::string error;\n    if (!world.Initialize(error)) return false;\n    BodySettings body;\n    body.Key = 1;\n    body.Motion = MotionType::Dynamic;\n    Shape box;\n    box.Collider = 101;\n    body.Shapes = {box};\n    if (!world.PutBody(body, error)) return false;\n    BodyState state;\n    if (!world.GetBodyState(1, state)) return false;\n    const WorldPose saved = state.Transform;\n    world.RemoveBody(1);\n    return !world.GetBodyState(1, state) && state.Transform == saved;\n}"
+    }
+  }
+}

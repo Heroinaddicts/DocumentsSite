@@ -1,0 +1,47 @@
+{
+  "id": "fd-2f6b744f18709c338760",
+  "name": "GeometryUtils::ToDegrees",
+  "description": "把弧度转换为角度。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::GeometryUtils::ToDegrees",
+      "header": "Geometry/GeometryUtils.h",
+      "source": "FoundationApi/Geometry/GeometryUtils.h",
+      "signatures": [
+        {
+          "line": 16,
+          "condition": "",
+          "declaration": "__forceinline static float ToDegrees(float radians);",
+          "parameters": [
+            {
+              "name": "radians",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "rad",
+              "description": "待转换的弧度值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "float",
+              "description": "输入弧度对应的角度值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "输入弧度值。需要限制角度范围时可再调用 NormalizeAngle。",
+      "example": "using namespace Foundation;\nauto result = GeometryUtils::ToDegrees(XPI);"
+    }
+  }
+}

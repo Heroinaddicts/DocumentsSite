@@ -1,0 +1,35 @@
+{
+  "id": "fd-553ba68c986427418d1d",
+  "name": "LastError",
+  "description": "借用实例最近记录的同步失败信息，例如绑定失败、非法地址或发送队列已满。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::LocalTcp::LastError",
+      "header": "Foundation/LocalTcp.h",
+      "source": "LocalTcp/include/Foundation/LocalTcp.h",
+      "signatures": [
+        {
+          "line": 67,
+          "condition": "",
+          "declaration": "const std::string& LastError() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const std::string&",
+              "description": "返回内部字符串的常量引用，无记录时为空。Poll 返回 false 通常只表示当前无事件。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "与此 LocalTcp 实例的构造、Pump、Poll 和析构在同一线程执行。",
+      "lifetime": "引用依赖实例。后续操作可改变其内容，跨操作或跨实例生命周期保留时先复制成 std::string。",
+      "usage": "在返回 false 的监听、连接或发送操作后立即读取。成功的 Send、开始有效的新端点操作和 Close 会清除旧信息。异步连接失败、收发错误或帧截断应读取 Disconnected 事件中的 Error。",
+      "example": "#include <Foundation/LocalTcp.h>\nstd::string TryListen(Foundation::LocalTcp& server) {\n    if (server.Listen(0, 1)) return {};\n    return server.LastError();\n}"
+    }
+  }
+}

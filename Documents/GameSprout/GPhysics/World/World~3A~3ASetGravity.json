@@ -1,0 +1,58 @@
+{
+  "id": "gphysics-world-setgravity",
+  "name": "World::SetGravity",
+  "description": "替换当前世界的重力加速度向量。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GPhysics::World::SetGravity",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 165,
+          "condition": "",
+          "declaration": "void SetGravity(Vector3 gravity);",
+          "parameters": [
+            {
+              "name": "gravity",
+              "type": "Vector3",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "m/s²",
+              "description": "世界坐标下的重力加速度。三个分量都必须有限。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "{0, 0, 0}",
+                  "description": "关闭本世界的重力加速度。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。有效设置用于后续模拟，不会推进当前时间。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "尚未初始化或重力任一分量非有限。",
+          "effect": "直接忽略，不保存待应用值，也不提供错误信息。"
+        }
+      ],
+      "threading": "由 World 所属线程串行调用。查询也要与 Step、刚体增删和世界销毁错开。",
+      "lifetime": "重力按值保存在世界中，直到被再次设置或世界销毁。",
+      "usage": "在 Initialize 成功后调用。动力学刚体通过自身 GravityFactor 调整重力影响。传入零向量可关闭世界重力，刚体已有的速度仍保留。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleWorldSetGravity() {\n    using namespace GPhysics;\n    World world;\n    std::string error;\n    if (!world.Initialize(error)) return false;\n    BodySettings body;\n    body.Key = 1;\n    body.Motion = MotionType::Dynamic;\n    Shape box;\n    box.Collider = 101;\n    body.Shapes = {box};\n    if (!world.PutBody(body, error)) return false;\n    world.SetGravity({0, -9.81f, 0});\n    std::vector<Contact> events;\n    if (!world.Step(1.0f / 60, events, error)) return false;\n    BodyState state;\n    return world.GetBodyState(1, state) && state.LinearVelocity.Y < 0;\n}"
+    }
+  }
+}

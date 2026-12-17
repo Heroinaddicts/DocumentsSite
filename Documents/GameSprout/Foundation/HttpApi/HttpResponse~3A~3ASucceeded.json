@@ -1,0 +1,35 @@
+{
+  "id": "fd-ca1c8f7c008d2910b6b6",
+  "name": "HttpResponse::Succeeded",
+  "description": "同时检查传输结果和 HTTP 状态码。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::HttpResponse::Succeeded",
+      "header": "IHttpApi.h",
+      "source": "FoundationApi/IHttpApi.h",
+      "signatures": [
+        {
+          "line": 76,
+          "condition": "",
+          "declaration": "bool Succeeded() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "传输成功且 HTTP 状态满足成功条件时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传输无错误且状态码在 200 至 299 之间时返回 true。应用数据是否有效仍需由调用方判断。",
+      "example": "Foundation::HttpResponse response{};\nresponse._StatusCode = 404;\nconst bool ok = response.Succeeded(); // false"
+    }
+  }
+}

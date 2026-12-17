@@ -1,0 +1,29 @@
+{
+  "id": "fd-a853113359cfd986dec6",
+  "name": "ISshApi",
+  "description": "提供 SSH 和文件传输的会话入口。",
+  "order": 54,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::ISshApi",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 352,
+          "condition": "",
+          "declaration": "class ISshApi {\npublic:\n    virtual ~ISshApi();\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "调用应由负责驱动 Foundation 的线程组织。连接可能在返回前失败，回调中的借用对象由提供方负责回收。",
+      "example": "using Api = Foundation::ISshApi;"
+    }
+  }
+}

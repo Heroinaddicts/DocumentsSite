@@ -1,0 +1,36 @@
+{
+  "id": "fd-4c2ac43c9f00b4f74a78",
+  "name": "ITimer",
+  "description": "接收一个或多个定时器的启动、触发、暂停、恢复和结束通知。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::ITimer",
+      "header": "ITimerApi.h",
+      "source": "FoundationApi/ITimerApi.h",
+      "signatures": [
+        {
+          "line": 8,
+          "condition": "",
+          "declaration": "class ITimer {\npublic:\n    ITimer();\n    virtual ~ITimer();\n    bool _TimerLog;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_TimerLog",
+          "type": "bool",
+          "value": "",
+          "description": "构造时初始化为 false 的日志标记，当前时间轮调度逻辑未读取该值。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "构造时 _TimerLog 默认为 false，当前时间轮未读取此标志。派生类按需覆写受保护的虚函数。时间轮借用对象地址，同一对象可用不同的 id、context 同时注册多项。把对象放在地址稳定的位置，先逐项停止再销毁。基类析构不会注销，回调中不要销毁自身或抛出异常。",
+      "example": "struct Heartbeat final : Foundation::ITimer {\n    int pulses = 0;\n    void OnTimer(int, UInt64, Int64) override { ++pulses; }\n};\n// 将 Heartbeat 作为宿主长期持有的成员。"
+    }
+  }
+}

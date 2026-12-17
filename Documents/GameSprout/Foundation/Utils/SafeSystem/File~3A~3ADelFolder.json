@@ -1,0 +1,47 @@
+{
+  "id": "fd-424159d77776e7dea2af",
+  "name": "File::DelFolder",
+  "description": "递归移除指定路径及其下的全部内容。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeSystem::File::DelFolder",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 132,
+          "condition": "",
+          "declaration": "bool DelFolder(const std::string& path);",
+          "parameters": [
+            {
+              "name": "path",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要访问的文件或目录路径。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "递归删除操作的执行结果。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入调用方已确认归属的 UTF-8 路径。内部调用 remove_all，不会先限制为目录类型。存在性检查未找到目标时也返回 true，删除中途失败可能已有部分内容被移除。执行前核对目标并停止占用。",
+      "example": "// scratchDir 是本次任务创建、已核对且不含链接的临时目录。\nnamespace Files = FoundationUtils::SafeSystem::File;\nif (Files::FolderExists(scratchDir)) {\n    const bool removed = Files::DelFolder(scratchDir);\n}"
+    }
+  }
+}

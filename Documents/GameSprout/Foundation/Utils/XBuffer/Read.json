@@ -1,0 +1,47 @@
+{
+  "id": "fd-51d33a02cf5d44466efa",
+  "name": "Read",
+  "description": "向单个消费者提供当前可读字节。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::XBuffer::Read",
+      "header": "XBuffer.hpp",
+      "source": "Utils/XBuffer.hpp",
+      "signatures": [
+        {
+          "line": 45,
+          "condition": "",
+          "declaration": "bool Read(const fXBuffReadCallback& callback) override;",
+          "parameters": [
+            {
+              "name": "callback",
+              "type": "const fXBuffReadCallback&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收连续可读区并返回已消费字节数的函数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "本轮实际消费了有效的正数字节数时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "空缓冲区不调用回调。回调返回有效正数才推进读位置并返回 true，返回 0 时保留原数据，越界触发断言。回调异常会继续抛出，回调内不可修改或清空此缓冲区。",
+      "example": "FoundationUtils::XBuffer buffer(16, 16);\nbuffer.Write(\"abc\", 3, __FILE__, __LINE__);\nconst bool read = buffer.Read([](const void*, int n) { return n - n % 2; });\nconst int left = buffer.GetDataSize(); // 1"
+    }
+  }
+}

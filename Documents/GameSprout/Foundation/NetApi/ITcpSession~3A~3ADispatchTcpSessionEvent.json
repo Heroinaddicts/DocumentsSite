@@ -1,0 +1,58 @@
+{
+  "id": "fd-d9311c73018e6e94ea91",
+  "name": "ITcpSession::DispatchTcpSessionEvent",
+  "description": "通过句柄向仍有效的会话派发事件。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITcpSession::DispatchTcpSessionEvent",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 152,
+          "condition": "",
+          "declaration": "static bool DispatchTcpSessionEvent( TcpSessionDispatchHandle dispatchHandle, const eTcpSessionEvent ev );",
+          "parameters": [
+            {
+              "name": "dispatchHandle",
+              "type": "TcpSessionDispatchHandle",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "用于定位仍存活的目标会话的派发句柄。",
+              "constraints": []
+            },
+            {
+              "name": "ev",
+              "type": "const eTcpSessionEvent",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "会话事件的枚举值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示进入会话事件派发流程，不保证存在监听函数。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入派发句柄和事件枚举。句柄无效或会话已销毁时返回 false。true 表示进入会话派发流程，无法说明是否存在监听者。同步执行，回调异常向上传递。",
+      "example": "using DispatchTcpSessionEventFn = decltype(&Foundation::ITcpSession::DispatchTcpSessionEvent);"
+    }
+  }
+}

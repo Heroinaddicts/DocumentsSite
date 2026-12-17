@@ -1,0 +1,34 @@
+{
+  "id": "grhi-f78ac1f0e2f24cd328ad",
+  "name": "ICommandBuffer",
+  "description": "持有一次性命令的上传、绘制段和窗口帧，直到提交或取消。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GRHI::ICommandBuffer",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 452,
+          "condition": "",
+          "declaration": "class ICommandBuffer {\npublic:\n    ICommandBuffer() = default;\n    virtual ~ICommandBuffer();\n    ICommandBuffer(const ICommandBuffer&) = delete;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "录制发生错误",
+          "effect": "检查设备错误，结束仍活动的 Pass。提交有效命令会将其回收，无帧时也可以取消。"
+        }
+      ],
+      "threading": "在取得命令的线程录制并提交或取消。同一命令不可并发操作。",
+      "lifetime": "命令由设备管理，禁止自行 delete。提交或成功取消即失效，引用的资源须保持有效到此时。",
+      "usage": "由 AcquireCommandBuffer 获取。Pass 外可上传，段内记录绑定与绘制。获得任何窗口画面后都要 Submit，不能改为 Cancel。",
+      "example": "// device 上有可更新的顶点缓冲 buffer 和颜色目标 target。\n// pipeline 仅使用一条 Float2 顶点流。\nauto* cmd = device->AcquireCommandBuffer();\nif (!cmd) return;\nfloat xy[]{-1, -1, 0, 1, 1, -1};\nBufferUpload update{buffer, 0, xy, sizeof xy};\nif (!cmd->UploadBuffers(&update, 1)) {\n    if (!device->Cancel(cmd)) device->Submit(cmd);\n    return;\n}\nRenderPassDesc desc{};\ndesc.ColorTarget = target->GetColorTargetView();\nif (auto* p = cmd->BeginRenderPass(desc)) {\n    p->SetPipeline(pipeline);\n    p->SetVertexBuffer(0, buffer);\n    p->Draw(3);\n    cmd->EndRenderPass(p);\n}\nif (!device->Submit(cmd)) return;"
+    }
+  }
+}

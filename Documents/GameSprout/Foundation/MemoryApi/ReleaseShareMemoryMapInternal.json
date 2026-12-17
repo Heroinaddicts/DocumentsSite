@@ -1,0 +1,47 @@
+{
+  "id": "fd-9005ef2d36370f8d105e",
+  "name": "ReleaseShareMemoryMapInternal",
+  "description": "为内存服务实现提供释放本地共享映射的扩展点。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IMemoryApi::ReleaseShareMemoryMapInternal",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 369,
+          "condition": "",
+          "declaration": "virtual void ReleaseShareMemoryMapInternal(IShareMemoryMap* map) = 0;",
+          "parameters": [
+            {
+              "name": "map",
+              "type": "IShareMemoryMap*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要释放的共享键值表视图。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "受保护的扩展点，供派生类实现或使用。\n受保护方法。公共模板在非空时传入原始映射指针，完成后清空模板句柄。调用方使用 ReleaseShareMemoryMap，避免保留失效地址。",
+      "example": "memory->ReleaseShareMemoryMap(table);"
+    }
+  }
+}

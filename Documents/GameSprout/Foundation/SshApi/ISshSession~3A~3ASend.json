@@ -1,0 +1,64 @@
+{
+  "id": "fd-f9f26e8c9a2ddcf7016d",
+  "name": "ISshSession::Send",
+  "description": "把已有会话的一段字节复制到发送缓冲区。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ISshSession::Send",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 345,
+          "condition": "",
+          "declaration": "virtual bool Send(const void * data, std::uint32_t size) = 0;",
+          "parameters": [
+            {
+              "name": "data",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要写入会话的字节缓冲区。",
+              "constraints": [
+                {
+                  "operator": "lengthFrom",
+                  "value": "size",
+                  "description": "缓冲区有效长度由 size 指定。"
+                }
+              ]
+            },
+            {
+              "name": "size",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "提交给会话的有效字节数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "会话接受数据时为 true，不代表对端已收到。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "未连接、指针为空或长度为零时返回 false。true 表示接受数据，不保证对端已收到。",
+      "example": "using SendFn = decltype(&Foundation::ISshSession::Send);"
+    }
+  }
+}

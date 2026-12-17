@@ -1,0 +1,102 @@
+{
+  "id": "fd-88cb41465eb991bb57c7",
+  "name": "LaunchServer",
+  "description": "为 WebSocket 服务申请监听资源。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IWebSocketsApi::LaunchServer",
+      "header": "IWebSocketsApi.h",
+      "source": "FoundationApi/IWebSocketsApi.h",
+      "signatures": [
+        {
+          "line": 209,
+          "condition": "",
+          "declaration": "virtual bool LaunchServer(IWebSocketsServer* server, const char* ip, const int port, const char* cert, const char* privateKey, const char* subproto = \"\") = 0;",
+          "parameters": [
+            {
+              "name": "server",
+              "type": "IWebSocketsServer*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "接收连接和错误通知的服务对象。",
+              "constraints": []
+            },
+            {
+              "name": "ip",
+              "type": "const char*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本机监听地址。",
+              "constraints": []
+            },
+            {
+              "name": "port",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "WebSocket 服务监听的本地端口。",
+              "constraints": []
+            },
+            {
+              "name": "cert",
+              "type": "const char*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前端的证书配置。",
+              "constraints": []
+            },
+            {
+              "name": "privateKey",
+              "type": "const char*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "与本端证书匹配的私钥配置。",
+              "constraints": []
+            },
+            {
+              "name": "subproto",
+              "type": "const char*",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "\"\"",
+              "nullable": null,
+              "unit": "",
+              "description": "协议协商使用的子协议，空字符串采用 Foundation。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示服务成功启动，配置无效或创建失败时返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "由调用方持有服务或会话对象，绑定期间保持有效。",
+      "usage": "服务须未绑定，空子协议使用 Foundation。参数无效或创建失败返回 false，成功后由服务回调提供各个接入会话。",
+      "example": "using LaunchServerFn = decltype(&Foundation::IWebSocketsApi::LaunchServer);"
+    }
+  }
+}

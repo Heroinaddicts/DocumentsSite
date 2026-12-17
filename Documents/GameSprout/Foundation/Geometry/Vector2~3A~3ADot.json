@@ -1,0 +1,47 @@
+{
+  "id": "fd-1db8e8c2111a95fac215",
+  "name": "Vector2::Dot",
+  "description": "返回两个向量的点积。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::Vector2::Dot",
+      "header": "Geometry/Vector2.h",
+      "source": "FoundationApi/Geometry/Vector2.h",
+      "signatures": [
+        {
+          "line": 63,
+          "condition": "",
+          "declaration": "__forceinline float Dot(const Vector2& v) const;",
+          "parameters": [
+            {
+              "name": "v",
+              "type": "const Vector2&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "与当前向量计算点积的另一个向量。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "float",
+              "description": "对应分量的乘积之和。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "分别相乘后求和。若两个输入都是单位向量，结果为夹角的余弦值。",
+      "example": "using namespace Foundation;\nVector2 a{3,4};\nfloat dot = a.Dot({4,5});"
+    }
+  }
+}

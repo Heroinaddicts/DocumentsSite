@@ -1,0 +1,29 @@
+{
+  "id": "fd-a09483d1657a9a5bc47f",
+  "name": "Time::Day",
+  "description": "用毫秒表示固定的 24 小时时长。",
+  "order": 34,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "FoundationUtils::SafeSystem::Time::Day",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 49,
+          "condition": "",
+          "declaration": "Day = 24 * Hour;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "值为 24 × Hour，即 86,400,000 毫秒。该单位按固定长度计算，不考虑本地日历换日和夏令时。累计多天时用 64 位乘法。",
+      "example": "constexpr Int64 retentionMs = Int64{30} * FoundationUtils::SafeSystem::Time::Day;"
+    }
+  }
+}

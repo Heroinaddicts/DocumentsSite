@@ -1,0 +1,84 @@
+{
+  "id": "fd-869a4987965850885255",
+  "name": "HttpRequest",
+  "description": "集中描述一次 HTTP 请求及资源限制。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::HttpRequest",
+      "header": "IHttpApi.h",
+      "source": "FoundationApi/IHttpApi.h",
+      "signatures": [
+        {
+          "line": 48,
+          "condition": "",
+          "declaration": "struct HttpRequest final {\n    std::string _Url;\n    eHttpMethod _Method = eHttpMethod::Get;\n    std::vector<HttpHeader> _Headers;\n    std::vector<UInt8> _Body;\n    UInt64 _ConnectTimeoutMilliseconds = 10000;\n    UInt64 _RequestTimeoutMilliseconds = 120000;\n    UInt64 _InactivityTimeoutSeconds = 0;\n    std::size_t _MaximumResponseSize = HttpDefaultMaximumResponseSize;\n    bool _FollowRedirects = true;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Url",
+          "type": "std::string",
+          "value": "",
+          "description": "请求目标，必须以小写 http:// 或 https:// 开头。"
+        },
+        {
+          "name": "_Method",
+          "type": "eHttpMethod",
+          "value": "eHttpMethod::Get",
+          "description": "请求方法，默认 GET。GET 和 HEAD 要求请求体为空。"
+        },
+        {
+          "name": "_Headers",
+          "type": "std::vector<HttpHeader>",
+          "value": "",
+          "description": "随请求发送的头字段列表，每个名称和值都需通过格式检查。"
+        },
+        {
+          "name": "_Body",
+          "type": "std::vector<UInt8>",
+          "value": "",
+          "description": "请求体原始字节，编码和媒体类型由调用方与服务端约定。"
+        },
+        {
+          "name": "_ConnectTimeoutMilliseconds",
+          "type": "UInt64",
+          "value": "10000",
+          "description": "连接阶段超时，单位毫秒，默认 10000，范围为 1 至 LONG_MAX。"
+        },
+        {
+          "name": "_RequestTimeoutMilliseconds",
+          "type": "UInt64",
+          "value": "120000",
+          "description": "整次请求的超时，单位毫秒，默认 120000，范围为 1 至 LONG_MAX。"
+        },
+        {
+          "name": "_InactivityTimeoutSeconds",
+          "type": "UInt64",
+          "value": "0",
+          "description": "传输持续低于每秒 1 字节的容忍秒数，0 关闭低速限制，最大为 LONG_MAX。"
+        },
+        {
+          "name": "_MaximumResponseSize",
+          "type": "std::size_t",
+          "value": "HttpDefaultMaximumResponseSize",
+          "description": "累计响应体的字节上限，必须大于 0，默认 16 MiB。使用分块回调时限制仍生效。"
+        },
+        {
+          "name": "_FollowRedirects",
+          "type": "bool",
+          "value": "true",
+          "description": "是否自动跟随服务端的重定向，默认开启。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "连接和请求总超时分别以毫秒计，默认 10000 和 120000。低速超时以秒计，设为 0 关闭该项。正文上限按字节计，默认跟随重定向。",
+      "example": "Foundation::HttpRequest request{};\nrequest._MaximumResponseSize = 1024 * 1024;\nrequest._InactivityTimeoutSeconds = 30;"
+    }
+  }
+}

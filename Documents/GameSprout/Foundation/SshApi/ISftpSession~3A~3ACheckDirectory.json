@@ -1,0 +1,58 @@
+{
+  "id": "fd-efd9b722cb72bc3fd214",
+  "name": "ISftpSession::CheckDirectory",
+  "description": "检查已有目录是否可写并尝试取得剩余空间。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ISftpSession::CheckDirectory",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 101,
+          "condition": "",
+          "declaration": "virtual bool CheckDirectory( std::string path, const fSftpDirectoryComplete& callback) = 0;",
+          "parameters": [
+            {
+              "name": "path",
+              "type": "std::string",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次目录操作的远端路径。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "const fSftpDirectoryComplete&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前操作或指定会话事件的处理函数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示操作已受理，最终结果由回调报告。false 表示请求被拒绝。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "检查会实际创建、写入、关闭并移除临时文件，可能发生清理失败。返回 false 时无回调。成功也可能缺少空间数据，需独立检查可选值。",
+      "example": "using CheckDirectoryFn = decltype(&Foundation::ISftpSession::CheckDirectory);"
+    }
+  }
+}

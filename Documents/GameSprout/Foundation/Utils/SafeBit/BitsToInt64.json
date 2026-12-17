@@ -1,0 +1,47 @@
+{
+  "id": "fd-e794f73ab1eb334cbb23",
+  "name": "BitsToInt64",
+  "description": "把高位在前的位向量还原成 64 位整数。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeBit::BitsToInt64",
+      "header": "SafeBit.hpp",
+      "source": "Utils/SafeBit.hpp",
+      "signatures": [
+        {
+          "line": 63,
+          "condition": "",
+          "declaration": "__forceinline Int64 BitsToInt64(const std::vector<bool>& bits);",
+          "parameters": [
+            {
+              "name": "bits",
+              "type": "const std::vector<bool>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "按高位在前排列的二进制位序列。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Int64",
+              "description": "按高位在前的次序还原得到的 Int64 值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "从下标 0 起取前 64 位，首项对应最高位。较短的输入在低位补零，较长的输入忽略多余尾项。空向量返回 0。",
+      "example": "auto bits = FoundationUtils::SafeBit::Int64ToBits(42);\nauto value = FoundationUtils::SafeBit::BitsToInt64(bits); // 42"
+    }
+  }
+}

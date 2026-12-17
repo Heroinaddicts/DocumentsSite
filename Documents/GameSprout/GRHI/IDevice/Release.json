@@ -1,0 +1,40 @@
+{
+  "id": "grhi-ae2adaee402ca04def91",
+  "name": "Release",
+  "description": "等待设备空闲并释放底层图形设备。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::IDevice::Release",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 564,
+          "condition": "",
+          "declaration": "virtual void Release() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。成功释放后不能再绘制或创建资源，再次调用不重复销毁。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "仍有登记中的资源或未收尾命令",
+          "effect": "当前实现记录设备错误并拒绝释放。先清理子对象，再执行释放。窗口连接也必须由调用方提前销毁。"
+        }
+      ],
+      "threading": "在设备所属线程调用，与该设备的资源创建和销毁串行。",
+      "lifetime": "Release 不删除包装对象。调用方仍须 delete 设备，之后方可销毁图形入口。",
+      "usage": "先提交或取消命令，再销毁全部 Surface 和资源。可以直接 delete 已清理完子对象的设备，析构会调用释放逻辑。",
+      "example": "// api 为共享入口，此处创建的独立设备尚未分配任何子对象。\nstd::unique_ptr<IDevice> gpu(api->CreateDevice());\nif (!gpu) return;\ngpu->Release();\ngpu.reset();"
+    }
+  }
+}

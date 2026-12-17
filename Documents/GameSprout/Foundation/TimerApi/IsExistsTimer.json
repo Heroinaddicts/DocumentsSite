@@ -1,0 +1,69 @@
+{
+  "id": "fd-57e3bd63632d8b183404",
+  "name": "IsExistsTimer",
+  "description": "检查某个定时器键是否仍在登记表中。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITimerApi::IsExistsTimer",
+      "header": "ITimerApi.h",
+      "source": "FoundationApi/ITimerApi.h",
+      "signatures": [
+        {
+          "line": 37,
+          "condition": "",
+          "declaration": "virtual bool IsExistsTimer(ITimer* timer, const int id, const UInt64 context = 0) = 0;",
+          "parameters": [
+            {
+              "name": "timer",
+              "type": "ITimer*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "接收定时器事件的对象，地址参与定时器的唯一标识。",
+              "constraints": []
+            },
+            {
+              "name": "id",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "调用方分配的定时器编号，同一对象可以登记多个编号。",
+              "constraints": []
+            },
+            {
+              "name": "context",
+              "type": "const UInt64",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "",
+              "description": "与登记项的上下文精确匹配。省略时只匹配 0。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示相同 timer、id 和 context 仍在登记表中，包括已暂停的项。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在宿主驱动 FoundationApi::Update 的线程上调用。",
+      "lifetime": "接收对象由调用方持有。登记有效期间以及回调返回前须保持对象存活。",
+      "usage": "在 Update 所在线程传入接收对象地址、id 和 context，缺省 context 为 0，不会匹配其他上下文。已暂停的项仍存在。自然结束在 OnEnd 前移除登记，强制结束通知期间旧项可能仍可查到。返回值只表示查询当时的登记情况。",
+      "example": "const bool exists = timers->IsExistsTimer(&receiver, 7, 42);\nif (!exists) {\n    timers->StartTimer(&receiver, 7, 0, 1, 100, 42, __FILE__, __LINE__);\n}"
+    }
+  }
+}

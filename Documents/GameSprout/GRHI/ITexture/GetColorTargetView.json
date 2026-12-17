@@ -1,0 +1,40 @@
+{
+  "id": "grhi-548e98504b9866011343",
+  "name": "GetColorTargetView",
+  "description": "取得纹理第 0 级第 0 层的颜色绘制视图。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GRHI::ITexture::GetColorTargetView",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 369,
+          "condition": "",
+          "declaration": "virtual ColorTargetView GetColorTargetView() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "ColorTargetView",
+              "description": "返回非拥有型颜色视图。没有可用颜色目标时 Token 为 0。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "缺少 ColorTarget 用途或纹理已释放",
+          "effect": "返回空视图。需要可写纹理时重新创建符合用途的资源。"
+        }
+      ],
+      "threading": "随所属设备串行使用。查询或绑定期间不得并发释放资源。",
+      "lifetime": "视图随纹理释放失效。调用不会复制纹理，也无须单独释放视图。",
+      "usage": "检查 Token 后填入 RenderPassDesc::ColorTarget。若要再采样该纹理，先结束写入 Pass 并保存结果。",
+      "example": "// device 为当前设备。先创建可写且可采样的离屏纹理。\nTextureDesc desc{512, 256};\ndesc.Usage = TextureUsage::ColorTarget | TextureUsage::Sampled;\nstd::unique_ptr<ITexture> target(device->CreateTexture(desc));\nif (!target) return;\nauto view = target->GetColorTargetView();\nif (!view.Token) return;\n// 把 view 交给 Pass。提交后才能销毁 target。"
+    }
+  }
+}

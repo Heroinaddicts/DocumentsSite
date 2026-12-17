@@ -1,0 +1,35 @@
+{
+  "id": "fd-ce2546c0dc65ebb2760c",
+  "name": "Vector3::ToV3Int",
+  "description": "把浮点向量转换成三维整数坐标。",
+  "order": 39,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::Vector3::ToV3Int",
+      "header": "Geometry/Vector3.h",
+      "source": "FoundationApi/Geometry/Vector3.h",
+      "signatures": [
+        {
+          "line": 104,
+          "condition": "",
+          "declaration": "__forceinline Vector3Int ToV3Int() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector3Int",
+              "description": "各分量向零截断得到的整数坐标。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "每个分量向零截断。传入值应有限并落在 int 可表示的范围内。",
+      "example": "using namespace Foundation;\nauto cell = Vector3{1.8f, -1.8f, 0}.ToV3Int();"
+    }
+  }
+}

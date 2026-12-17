@@ -1,0 +1,47 @@
+{
+  "id": "fd-dcc7357b29cac0775b21",
+  "name": "Vector3::operator+",
+  "description": "返回两个向量的和。",
+  "order": 40,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::Vector3::operator+",
+      "header": "Geometry/Vector3.h",
+      "source": "FoundationApi/Geometry/Vector3.h",
+      "signatures": [
+        {
+          "line": 112,
+          "condition": "",
+          "declaration": "__forceinline Vector3 operator+(const Vector3& v) const;",
+          "parameters": [
+            {
+              "name": "v",
+              "type": "const Vector3&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "运算符右侧的向量。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Vector3",
+              "description": "逐分量相加得到的新向量。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "逐分量相加，两个输入保持不变。",
+      "example": "using namespace Foundation;\nauto sum = Vector3{4,5,1} + Vector3{3,4,0};"
+    }
+  }
+}

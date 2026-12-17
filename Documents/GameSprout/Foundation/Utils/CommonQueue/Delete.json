@@ -1,0 +1,47 @@
+{
+  "id": "fd-7862c137a1e83c30b698",
+  "name": "Delete",
+  "description": "按值取消一个仍在排队的项目。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::CommonQueue::Delete",
+      "header": "CommonQueue.hpp",
+      "source": "Utils/CommonQueue.hpp",
+      "signatures": [
+        {
+          "line": 56,
+          "condition": "",
+          "declaration": "__forceinline void Delete(const T& t);",
+          "parameters": [
+            {
+              "name": "t",
+              "type": "const T&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要入队、查找或移除的元素值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "若找到键，立即从查重索引移除并给原节点标记失效。后续 Pop 跳过该节点。未找到时无操作，可以重新添加同值的新项目。",
+      "example": "queue.Delete(7);\nconst bool stillQueued = queue.IsExist(7);"
+    }
+  }
+}

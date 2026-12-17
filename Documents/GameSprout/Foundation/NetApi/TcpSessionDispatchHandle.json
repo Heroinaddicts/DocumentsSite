@@ -1,0 +1,42 @@
+{
+  "id": "fd-e056fbd8c9d375ce36ff",
+  "name": "TcpSessionDispatchHandle",
+  "description": "以非拥有方式记录 TCP 会话的派发身份。",
+  "order": 43,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::TcpSessionDispatchHandle",
+      "header": "TcpSessionDispatch.h",
+      "source": "FoundationApi/TcpSessionDispatch.h",
+      "signatures": [
+        {
+          "line": 16,
+          "condition": "",
+          "declaration": "struct TcpSessionDispatchHandle {\n    Detail::TcpSessionDispatchRegistry* Registry = nullptr;\n    std::uint64_t Id = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Registry",
+          "type": "Detail::TcpSessionDispatchRegistry*",
+          "value": "nullptr",
+          "description": "创建会话的模块所持有的分派注册表，跨模块回调通过它定位会话，调用者不持有所有权。"
+        },
+        {
+          "name": "Id",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "注册表内的会话编号，0 表示无效。非零编号仍需查表确认会话存活。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "从 CaptureDispatchHandle 取得，可按值复制。登记表归创建会话的模块所有，句柄不会延长对象或模块寿命。派发前由接口重新检查会话。",
+      "example": "Foundation::TcpSessionDispatchHandle handle{};"
+    }
+  }
+}

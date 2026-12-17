@@ -1,0 +1,29 @@
+{
+  "id": "fd-49c672e23bb01a62718c",
+  "name": "GeometryUtils",
+  "description": "提供角度转换和二维几何相交判定。",
+  "order": 60,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::GeometryUtils",
+      "header": "Geometry/GeometryUtils.h",
+      "source": "FoundationApi/Geometry/GeometryUtils.h",
+      "signatures": [
+        {
+          "line": 8,
+          "condition": "",
+          "declaration": "class GeometryUtils",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "直接通过类名调用静态方法。扇形参数用度，旋转矩形和椭圆用弧度。",
+      "example": "using namespace Foundation;\nfloat rotation = GeometryUtils::ToRadians(30.0f);"
+    }
+  }
+}

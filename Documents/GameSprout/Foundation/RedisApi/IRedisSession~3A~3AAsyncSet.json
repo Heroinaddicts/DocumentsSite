@@ -1,0 +1,69 @@
+{
+  "id": "fd-822eb89b95bb855d0f9c",
+  "name": "IRedisSession::AsyncSet",
+  "description": "异步写入或覆盖一个键值对。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IRedisSession::AsyncSet",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 98,
+          "condition": "",
+          "declaration": "virtual void AsyncSet(const std::string& key, const std::string& value, const fBoolResult& callback) = 0;",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待写入的 Redis 键名。",
+              "constraints": []
+            },
+            {
+              "name": "value",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要写入的新值。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "const fBoolResult&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收本次 Redis 操作状态或命令回复的回调。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "按原始字节长度传递 key 和 value。命令成功且回复为状态值时回调 true。需要附带过期时间时应选择合适的带选项命令。",
+      "example": "cache->AsyncSet(key, value, onWritten);"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "fd-4536b205f51cf62287c0",
+  "name": "GetDataSize",
+  "description": "读取当前尚未消费的字节数。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::XBuffer::GetDataSize",
+      "header": "XBuffer.hpp",
+      "source": "Utils/XBuffer.hpp",
+      "signatures": [
+        {
+          "line": 132,
+          "condition": "",
+          "declaration": "int GetDataSize() const override;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "int",
+              "description": "当前可读的字节总数。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "结果是读写位置之差。返回后数据量仍可能变化，长度查询本身不会延长裸指针的有效期。",
+      "example": "FoundationUtils::XBuffer buffer(128, 32);\nbuffer.Write(\"abc\", 3, __FILE__, __LINE__);\nconst int n = buffer.GetDataSize(); // 3"
+    }
+  }
+}

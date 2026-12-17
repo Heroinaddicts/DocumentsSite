@@ -1,0 +1,58 @@
+{
+  "id": "fd-13100227bb47acb96a91",
+  "name": "File::SaveStringToFile",
+  "description": "创建必要的父目录并用带 UTF-8 BOM 的内容覆盖文件。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeSystem::File::SaveStringToFile",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 110,
+          "condition": "",
+          "declaration": "__forceinline bool SaveStringToFile(const std::string& path, const std::string& content);",
+          "parameters": [
+            {
+              "name": "path",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要访问的文件或目录路径。",
+              "constraints": []
+            },
+            {
+              "name": "content",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "写入目标文件的字符串内容。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功保存文件时返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "参数为 UTF-8 路径和内容字节串。打开时会截断现有文件，先写 EF BB BF 再写原始内容，传入文本已有 BOM 时会重复写入。目录创建或打开失败返回 false，写入后检查流状态。操作没有原子替换或失败回滚保证。",
+      "example": "// reportPath 指向可覆盖且接受 BOM 的文本文件。\nconst bool written =\n    FoundationUtils::SafeSystem::File::SaveStringToFile(reportPath, \"Complete\\n\");"
+    }
+  }
+}

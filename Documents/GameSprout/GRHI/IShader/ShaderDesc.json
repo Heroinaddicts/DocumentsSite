@@ -1,0 +1,53 @@
+{
+  "id": "grhi-3a166c7097cd3098cd51",
+  "name": "ShaderDesc",
+  "description": "为一个着色阶段提供按优先次序排列的候选程序。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GRHI::ShaderDesc",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 172,
+          "condition": "",
+          "declaration": "struct ShaderDesc {\n    ShaderStage Stage = ShaderStage::Vertex;\n    const ShaderCode* Codes = nullptr;\n    size_t CodeCount = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Stage",
+          "type": "ShaderStage",
+          "value": "ShaderStage::Vertex",
+          "description": "候选程序共有的执行阶段，默认为 Vertex。"
+        },
+        {
+          "name": "Codes",
+          "type": "const ShaderCode*",
+          "value": "nullptr",
+          "description": "指向至少一个 ShaderCode 的连续数组，按选择优先级排列。"
+        },
+        {
+          "name": "CodeCount",
+          "type": "size_t",
+          "value": "0",
+          "description": "候选数组元素数，必须大于 0，以条目为单位。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "未提供候选、没有兼容格式或选中的版本创建失败",
+          "effect": "创建返回 nullptr。查设备错误后修正目标代码，设备后端保持原样。"
+        }
+      ],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "候选数组及其内部指针只需保持到 CreateShader 返回。",
+      "usage": "多个候选应表达同一逻辑。创建使用设备支持的第一种格式，调用方负责目标格式的绑定布局。",
+      "example": "// spirv 和 dxil 为同一片元程序的二进制，均使用槽 0 采样。\nShaderCode candidates[]{\n    {ShaderCodeFormat::SPIRV, spirv.data(), spirv.size(), \"main\", 1},\n    {ShaderCodeFormat::DXIL, dxil.data(), dxil.size(), \"main\", 1}\n};\nShaderDesc desc{};\ndesc.Stage = ShaderStage::Fragment;\ndesc.Codes = candidates;\ndesc.CodeCount = 2;\nstd::unique_ptr<IShader> fragment(device->CreateShader(desc));\nif (!fragment) return;"
+    }
+  }
+}

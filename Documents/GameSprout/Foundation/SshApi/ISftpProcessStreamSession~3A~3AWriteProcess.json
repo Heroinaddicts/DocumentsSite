@@ -1,0 +1,58 @@
+{
+  "id": "fd-288510c319c76e34d69d",
+  "name": "ISftpProcessStreamSession::WriteProcess",
+  "description": "为已关联进程提交一个原始输入块。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ISftpProcessStreamSession::WriteProcess",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 191,
+          "condition": "",
+          "declaration": "virtual bool WriteProcess(std::string bytes, std::function<void(bool)> complete) = 0;",
+          "parameters": [
+            {
+              "name": "bytes",
+              "type": "std::string",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "提交给进程输入流的字节序列。",
+              "constraints": []
+            },
+            {
+              "name": "complete",
+              "type": "std::function<void (bool)>",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "操作结束时接收最终状态和结果的回调。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示操作已受理，最终结果由回调报告。false 表示请求被拒绝。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "单块为 1 至 262144 字节，同一时间只允许一个未完成块。返回 false 时没有回调。受理后在 Update 线程回调一次，可能同步完成。未完成的块在退出通知前报告失败。",
+      "example": "using WriteProcessFn = decltype(&Foundation::ISftpProcessStreamSession::WriteProcess);"
+    }
+  }
+}

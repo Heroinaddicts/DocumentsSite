@@ -1,0 +1,54 @@
+{
+  "id": "fd-5e7adbddfd52e89e6978",
+  "name": "SshTcpTunnelOptions",
+  "description": "保存 TCP 通道配置与接收缓冲上限。",
+  "order": 50,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::SshTcpTunnelOptions",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 311,
+          "condition": "",
+          "declaration": "struct SshTcpTunnelOptions {\n    SshConnectOptions _Connection;\n    std::string _DestinationHost = \"127.0.0.1\";\n    std::uint16_t _DestinationPort = 0;\n    int _ReceiveBufferSize = 64 * 1024;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Connection",
+          "type": "SshConnectOptions",
+          "value": "",
+          "description": "建立转发通道前使用的 SSH 连接链和认证配置。"
+        },
+        {
+          "name": "_DestinationHost",
+          "type": "std::string",
+          "value": "\"127.0.0.1\"",
+          "description": "由最终 SSH 服务器解析的服务主机名，默认 127.0.0.1 指向该服务器自身。"
+        },
+        {
+          "name": "_DestinationPort",
+          "type": "std::uint16_t",
+          "value": "0",
+          "description": "最终服务的 TCP 端口，范围 1 至 65535，默认值 0 需替换。"
+        },
+        {
+          "name": "_ReceiveBufferSize",
+          "type": "int",
+          "value": "64 * 1024",
+          "description": "保留未消费数据的字节数上限，默认 64 KiB。缓存已满且消费无进展时关闭通道。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "接收上限按字节计，须为正值。无法及时消费数据且缓冲耗尽时通道可能关闭。",
+      "example": "using Options = Foundation::SshTcpTunnelOptions;"
+    }
+  }
+}

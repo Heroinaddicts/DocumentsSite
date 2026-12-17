@@ -1,0 +1,84 @@
+{
+  "id": "fd-a451742236973c87dc8d",
+  "name": "Hardware::HostResourceCounters",
+  "description": "保存宿主机 CPU、内存和磁盘的采样结果。",
+  "order": 24,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "FoundationUtils::SafeSystem::Hardware::HostResourceCounters",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 19,
+          "condition": "",
+          "declaration": "struct HostResourceCounters final {\n    bool _CpuAvailable = false;\n    UInt64 _CpuTotalTicks = 0;\n    UInt64 _CpuIdleTicks = 0;\n    bool _MemoryAvailable = false;\n    UInt64 _MemoryTotalBytes = 0;\n    UInt64 _MemoryAvailableBytes = 0;\n    bool _DiskAvailable = false;\n    UInt64 _DiskTotalBytes = 0;\n    UInt64 _DiskAvailableBytes = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_CpuAvailable",
+          "type": "bool",
+          "value": "false",
+          "description": "本次采样是否取得有效 CPU 计数，计算利用率时前后两次采样均应有效。"
+        },
+        {
+          "name": "_CpuTotalTicks",
+          "type": "UInt64",
+          "value": "0",
+          "description": "主机 CPU 累计总计数，含空闲时间。单位取决于平台，应用两次采样的差值计算区间占用。"
+        },
+        {
+          "name": "_CpuIdleTicks",
+          "type": "UInt64",
+          "value": "0",
+          "description": "与总计数同单位的累计空闲计数，Linux 还计入 I/O 等待时间。"
+        },
+        {
+          "name": "_MemoryAvailable",
+          "type": "bool",
+          "value": "false",
+          "description": "本次是否读到物理内存统计，失败时不能将默认值当作实际容量。"
+        },
+        {
+          "name": "_MemoryTotalBytes",
+          "type": "UInt64",
+          "value": "0",
+          "description": "主机物理内存总量，单位字节。"
+        },
+        {
+          "name": "_MemoryAvailableBytes",
+          "type": "UInt64",
+          "value": "0",
+          "description": "操作系统报告或估算的可用物理内存字节数，与平台的统计口径有关。"
+        },
+        {
+          "name": "_DiskAvailable",
+          "type": "bool",
+          "value": "false",
+          "description": "本次是否成功查询指定路径所在的文件系统。"
+        },
+        {
+          "name": "_DiskTotalBytes",
+          "type": "UInt64",
+          "value": "0",
+          "description": "指定路径所在文件系统的总容量，单位字节。"
+        },
+        {
+          "name": "_DiskAvailableBytes",
+          "type": "UInt64",
+          "value": "0",
+          "description": "该文件系统对当前调用方可用的字节数，可能小于全部空闲空间。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "分别检查 _CpuAvailable、_MemoryAvailable 与 _DiskAvailable。CPU 字段是平台累计计数，利用率需对同机两次采样求差。内存和磁盘容量、可用量均按字节表示。",
+      "example": "FoundationUtils::SafeSystem::Hardware::HostResourceCounters sample{};\nconst bool haveDisk = sample._DiskAvailable;"
+    }
+  }
+}

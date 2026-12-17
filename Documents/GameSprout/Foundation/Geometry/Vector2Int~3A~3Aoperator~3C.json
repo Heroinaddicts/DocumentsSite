@@ -1,0 +1,47 @@
+{
+  "id": "fd-d8e197e8bd7475fac94a",
+  "name": "Vector2Int::operator<",
+  "description": "按字典序比较两个整数坐标。",
+  "order": 50,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::Vector2Int::operator<",
+      "header": "Geometry/Vector2.h",
+      "source": "FoundationApi/Geometry/Vector2.h",
+      "signatures": [
+        {
+          "line": 106,
+          "condition": "",
+          "declaration": "bool operator<(const Vector2Int& target) const;",
+          "parameters": [
+            {
+              "name": "target",
+              "type": "const Vector2Int&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "用于比较或参与运算的目标向量。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "按 x 优先、y 次之的字典序小于右侧坐标时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "先比较 x，仅在 x 相等时比较 y，适用于有序容器。",
+      "example": "using namespace Foundation;\nbool before = Vector2Int{1,4} < Vector2Int{2,0};"
+    }
+  }
+}

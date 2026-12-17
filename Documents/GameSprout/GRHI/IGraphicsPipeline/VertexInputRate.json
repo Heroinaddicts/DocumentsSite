@@ -1,0 +1,42 @@
+{
+  "id": "grhi-1a9f5c8801ea5a0af63d",
+  "name": "VertexInputRate",
+  "description": "控制一条输入流按顶点还是按实例推进。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GRHI::VertexInputRate",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 220,
+          "condition": "",
+          "declaration": "enum class VertexInputRate : uint8_t { Vertex, Instance };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Vertex",
+          "type": "GRHI::VertexInputRate",
+          "value": "0",
+          "description": "每个顶点取一条记录，索引绘制按索引值和基顶点偏移选取。"
+        },
+        {
+          "name": "Instance",
+          "type": "GRHI::VertexInputRate",
+          "value": "1",
+          "description": "每个实例取一条记录，实例中的所有顶点共享。"
+        }
+      ],
+      "errors": [],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "值本身不拥有设备资源。使用时按值复制，修改本地副本不会改变已创建的对象。",
+      "usage": "同一管线可同时声明几何与实例流。索引影响逐顶点的读取位置，firstInstance 单独指定逐实例流的第一条记录。",
+      "example": "// device 上的 vs 读取位置和实例颜色，fs 输出颜色。\nVertexBindingDesc streams[]{\n    {0, 12, VertexInputRate::Vertex},\n    {1, 16, VertexInputRate::Instance}\n};\nVertexAttributeDesc attrs[]{\n    {0, 0, VertexFormat::Float3, 0},\n    {1, 1, VertexFormat::Float4, 0}\n};\nGraphicsPipelineDesc desc{vs, fs, TextureFormat::RGBA8_UNorm};\ndesc.VertexBindings = streams;\ndesc.VertexBindingCount = 2;\ndesc.VertexAttributes = attrs;\ndesc.VertexAttributeCount = 2;\nstd::unique_ptr<IGraphicsPipeline> pso(device->CreateGraphicsPipeline(desc));\nif (!pso) return;"
+    }
+  }
+}

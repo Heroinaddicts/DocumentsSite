@@ -1,0 +1,47 @@
+{
+  "id": "fd-8a5a739c2dfc43676ba9",
+  "name": "File::FileExists",
+  "description": "检查指定路径是否指向普通文件。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeSystem::File::FileExists",
+      "header": "SafeSystem.hpp",
+      "source": "Utils/SafeSystem.hpp",
+      "signatures": [
+        {
+          "line": 129,
+          "condition": "",
+          "declaration": "bool FileExists(const std::string& path);",
+          "parameters": [
+            {
+              "name": "path",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要访问的文件或目录路径。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "指定路径为普通文件时返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入 UTF-8 路径。目标为普通文件返回 true，目录、缺失文件或文件状态查询错误返回 false。真正打开文件时仍需检查结果。",
+      "example": "const bool exists = FoundationUtils::SafeSystem::File::FileExists(path);"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "fd-c16e73c4241aa9a35bbc",
+  "name": "IRedisSession::AsyncSetWhenNotExists",
+  "description": "仅在键尚不存在时设置初值。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IRedisSession::AsyncSetWhenNotExists",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 100,
+          "condition": "",
+          "declaration": "virtual void AsyncSetWhenNotExists(const std::string& key, const std::string& value, const fBoolResult& callback) = 0;",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待写入的 Redis 键名。",
+              "constraints": []
+            },
+            {
+              "name": "value",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要写入的新值。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "const fBoolResult&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收本次 Redis 操作状态或命令回复的回调。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "使用 SET 的 NX 条件。写入后回调 true，已有键或执行失败均为 false。调用方不能据此区分条件未满足与请求出错。",
+      "example": "cache->AsyncSetWhenNotExists(key, value, onWritten);"
+    }
+  }
+}

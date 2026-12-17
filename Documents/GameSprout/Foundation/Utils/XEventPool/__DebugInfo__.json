@@ -1,0 +1,42 @@
+{
+  "id": "fd-60296d8827271833933c",
+  "name": "__DebugInfo__",
+  "description": "保存事件处理函数的注册位置。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "FoundationUtils::XEventPool::__DebugInfo__",
+      "header": "XEventPool.hpp",
+      "source": "Utils/XEventPool.hpp",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "struct __DebugInfo__ {\n    const char* _File;\n    const int _Line;\n    __DebugInfo__(const char* file, const int line);\n    __DebugInfo__(const __DebugInfo__& info);\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_File",
+          "type": "const char*",
+          "value": "",
+          "description": "记录事件调用位置的源文件名指针，按指针保存，字符串需在信息使用期间有效。"
+        },
+        {
+          "name": "_Line",
+          "type": "const int",
+          "value": "",
+          "description": "对应源文件中的代码行号，通常传入 __LINE__ 以定位事件调用点。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "记录文件名指针与行号，复制时沿用文件名指针。传入的字符串应在整个登记期内保持有效。",
+      "example": "using Pool = FoundationUtils::XEventPool<int>;\nPool::__DebugInfo__ where(__FILE__, __LINE__);"
+    }
+  }
+}

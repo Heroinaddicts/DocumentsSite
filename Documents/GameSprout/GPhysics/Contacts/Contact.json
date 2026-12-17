@@ -1,0 +1,81 @@
+{
+  "id": "gphysics-contact",
+  "name": "Contact",
+  "description": "描述一对碰撞形状在一次模拟步中的接触阶段、触发属性和几何快照。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GPhysics::Contact",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 115,
+          "condition": "",
+          "declaration": "struct Contact {\n    enum class Phase : uint8_t { Enter, Stay, Exit };\n    Phase State = Phase::Enter;\n    uint64_t FirstCollider = 0, SecondCollider = 0;\n    bool Trigger = false;\n    Vector3 Normal;\n    float Penetration = 0;\n    std::vector<WorldPoint> Points;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "State",
+          "type": "Phase",
+          "value": "Phase::Enter",
+          "description": "按形状编号对归并得到的 Enter、Stay 或 Exit。"
+        },
+        {
+          "name": "FirstCollider",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "两侧碰撞体编号中较小的一方，取自 Shape::Collider。"
+        },
+        {
+          "name": "SecondCollider",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "两侧碰撞体编号中较大的一方。"
+        },
+        {
+          "name": "Trigger",
+          "type": "bool",
+          "value": "false",
+          "description": "只要一侧形状为触发器就为 true，此类接触不产生实体碰撞响应。"
+        },
+        {
+          "name": "Normal",
+          "type": "Vector3",
+          "value": "",
+          "description": "世界空间法线，按 FirstCollider 指向 SecondCollider 的方向整理。"
+        },
+        {
+          "name": "Penetration",
+          "type": "float",
+          "value": "0",
+          "description": "接触流形记录的带符号穿透深度，单位为米。可能为零或负值，不能只据此判定事件阶段。"
+        },
+        {
+          "name": "Points",
+          "type": "std::vector<WorldPoint>",
+          "value": "",
+          "description": "代表性接触流形的世界坐标点副本，使用双精度米坐标。读取前检查数量。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "不同刚体重复使用同一 Collider。",
+          "effect": "按编号对归并时可能将不同接触合并。调用方应保证世界内编号唯一。"
+        },
+        {
+          "when": "本步因容量限制失败。",
+          "effect": "事件可能不完整，不能据此认定某一对接触已经结束。"
+        }
+      ],
+      "threading": "由 World 所属线程在 Step 返回后读取。复制到独立存储后可交给其他线程。",
+      "lifetime": "Contact 拥有 Points 数组。重复使用同一 events 数组会使原元素引用失效。Exit 的编号对应的刚体可能已被移除。",
+      "usage": "只在 Step 成功后消费。使用排序后的两个 Collider 作为键。同一对形状若有多组接触，结果保留其中一组代表数据，不保证给出所有接触点或最深穿透。Exit 保存的是结束前的快照。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleContact() {\n    using namespace GPhysics;\n    World world;\n    std::string error;\n    if (!world.Initialize(error)) return false;\n    BodySettings body;\n    body.Key = 1;\n    body.Motion = MotionType::Dynamic;\n    Shape box;\n    box.Collider = 101;\n    body.Shapes = {box};\n    if (!world.PutBody(body, error)) return false;\n    BodySettings floor;\n    floor.Key = 2;\n    floor.Transform.Position.Y = -0.99;\n    Shape tile;\n    tile.Collider = 102;\n    floor.Shapes = {tile};\n    if (!world.PutBody(floor, error)) return false;\n    std::vector<Contact> events;\n    if (!world.Step(1.0f / 60, events, error)) return false;\n    for (const Contact& c : events) {\n        if (c.FirstCollider == 101 && c.SecondCollider == 102)\n            return !c.Trigger && c.State == Contact::Phase::Enter;\n    }\n    return false;\n}"
+    }
+  }
+}

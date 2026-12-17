@@ -1,0 +1,59 @@
+{
+  "id": "grhi-d00a1ea0c5258f6a74da",
+  "name": "TextureUsage",
+  "description": "声明纹理在整个生命周期内可承担的用途。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GRHI::TextureUsage",
+      "header": "GRHIApi.h",
+      "source": "GRHIApi/GRHIApi.h",
+      "signatures": [
+        {
+          "line": 53,
+          "condition": "",
+          "declaration": "enum class TextureUsage : uint8_t {\n    None = 0,           // 没有用途，不能据此创建可用纹理。\n    Sampled = 1 << 0,   // Shader 可以读取、采样这张纹理，例如读取图片颜色。\n    ColorTarget = 1 << 1, // 可以作为绘制输出，例如把场景画进这张纹理。\n    DepthStencilTarget = 1 << 2 // D32_Float 深度目标；当前不提供 stencil。\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "None",
+          "type": "GRHI::TextureUsage",
+          "value": "0",
+          "description": "没有使用权限，不能据此创建纹理。"
+        },
+        {
+          "name": "Sampled",
+          "type": "GRHI::TextureUsage",
+          "value": "1 << 0",
+          "description": "允许在片元阶段配合采样器读取。"
+        },
+        {
+          "name": "ColorTarget",
+          "type": "GRHI::TextureUsage",
+          "value": "1 << 1",
+          "description": "允许取得颜色目标视图并向其绘制。"
+        },
+        {
+          "name": "DepthStencilTarget",
+          "type": "GRHI::TextureUsage",
+          "value": "1 << 2",
+          "description": "用于 D32_Float 深度附件。可叠加 Sampled，不能叠加 ColorTarget。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "用途为空、格式不匹配或设备不支持组合",
+          "effect": "CreateTexture 返回 nullptr，读取设备错误并调整用途。"
+        }
+      ],
+      "threading": "可在本地构造并按值传递。共享同一份数据时避免并发修改。",
+      "lifetime": "值本身不拥有设备资源。使用时按值复制，修改本地副本不会改变已创建的对象。",
+      "usage": "创建前用按位或合并需求。先写后采样的颜色纹理要同时请求两种用途，并结束写入 Pass 后再读取。",
+      "example": "// 创建可供后续 Pass 采样的深度目标。\nTextureDesc desc{512, 512, TextureFormat::D32_Float};\ndesc.Usage = TextureUsage::DepthStencilTarget | TextureUsage::Sampled;\nstd::unique_ptr<ITexture> map(device->CreateTexture(desc));\nif (!map || !map->GetDepthTargetView().Token) return;\n// 首段 DepthStore 设为 Store，结束该段后再采样。"
+    }
+  }
+}

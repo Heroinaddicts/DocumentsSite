@@ -1,0 +1,35 @@
+{
+  "id": "fd-21fa36293e42b7043044",
+  "name": "ITcpSession::IsActiveConnect",
+  "description": "判断会话当前是否绑定了主动发起的连接。",
+  "order": 23,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ITcpSession::IsActiveConnect",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 271,
+          "condition": "",
+          "declaration": "__forceinline bool IsActiveConnect() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示由本端主动发起连接。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "未绑定和被动接入都返回 false。不能用此值判断当前是否可以收发。",
+      "example": "// session 是有效的 ITcpSession 引用\nconst bool initiatedHere = session.IsActiveConnect();"
+    }
+  }
+}

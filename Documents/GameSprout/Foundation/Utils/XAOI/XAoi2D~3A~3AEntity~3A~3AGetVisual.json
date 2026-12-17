@@ -1,0 +1,35 @@
+{
+  "id": "fd-3f021ef019b5278aefde",
+  "name": "XAoi2D::Entity::GetVisual",
+  "description": "借用实体当前可见的编号集合。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::XAoi2D::Entity::GetVisual",
+      "header": "XAOI.hpp",
+      "source": "Utils/XAOI.hpp",
+      "signatures": [
+        {
+          "line": 119,
+          "condition": "",
+          "declaration": "__forceinline const std::unordered_set<UInt64>& GetVisual() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const std::unordered_set<UInt64>&",
+              "description": "当前可见实体编号集合的只读引用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "返回只读集合引用。成员可能随位置或实体变化而更新，实体回收后引用失效，需长期保留时按值复制。",
+      "example": "// entity 为有效实体引用\nconst auto snapshot = entity.GetVisual();"
+    }
+  }
+}

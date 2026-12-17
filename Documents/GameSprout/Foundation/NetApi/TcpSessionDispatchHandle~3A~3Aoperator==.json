@@ -1,0 +1,47 @@
+{
+  "id": "fd-51448eb1c5740a950219",
+  "name": "TcpSessionDispatchHandle::operator==",
+  "description": "比较两个派发句柄的身份。",
+  "order": 33,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::TcpSessionDispatchHandle::operator==",
+      "header": "TcpSessionDispatch.h",
+      "source": "FoundationApi/TcpSessionDispatch.h",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "bool operator==(const TcpSessionDispatchHandle&) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const TcpSessionDispatchHandle&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "用于比较登记表和编号的另一派发句柄。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "登记表和派发编号均相同时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "登记表指针和编号都相同才相等。默认空句柄也会相等，比较不会访问会话或检查其寿命。",
+      "example": "Foundation::TcpSessionDispatchHandle a{}, b{};\nconst bool same = a == b; // true"
+    }
+  }
+}

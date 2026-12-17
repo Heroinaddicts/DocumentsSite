@@ -1,0 +1,69 @@
+{
+  "id": "gphysics-world-initialize",
+  "name": "World::Initialize",
+  "description": "首次建立物理世界并选定本地或外部网格缓存。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GPhysics::World::Initialize",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 155,
+          "condition": "",
+          "declaration": "bool Initialize(std::string &error, MeshCookCache *meshCookCache = nullptr);",
+          "parameters": [
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "调用开始时清空。返回 false 时保存本次失败原因，成功时为空。",
+              "constraints": []
+            },
+            {
+              "name": "meshCookCache",
+              "type": "MeshCookCache*",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "nullptr",
+              "nullable": true,
+              "unit": "",
+              "description": "可选的外部网格缓存。为空时世界使用内部缓存。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "nullptr",
+                  "description": "首次成功初始化时采用世界独有的网格缓存。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "首次初始化成功或已初始化时返回 true。构造世界内部资源失败时返回 false 并写入 error。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "世界内部资源构造失败。",
+          "effect": "返回 false 并报告初始化错误，世界仍未就绪。排查资源状况后可重试。"
+        }
+      ],
+      "threading": "由 World 所属线程调用。使用外部缓存时，所有借用该缓存的世界共用同一所属线程。",
+      "lifetime": "世界持有创建的模拟资源。外部缓存只借用，须在所有借用世界销毁后才释放。",
+      "usage": "在操作刚体前调用。成功后重复调用直接返回 true，保留全部刚体和接触历史，也不会切换到新传入的缓存。需要重新选择缓存时请新建 World。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleWorldInitialize() {\n    using namespace GPhysics;\n    MeshCookCache cache;\n    World world;\n    std::string error;\n    if (!world.Initialize(error, &cache)) return false;\n    BodySettings body;\n    body.Key = 1;\n    if (!world.PutBody(body, error)) return false;\n    return world.Initialize(error) && world.ContainsBody(1);\n}"
+    }
+  }
+}

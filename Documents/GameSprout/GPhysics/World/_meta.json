@@ -1,0 +1,6 @@
+{
+  "id": "gphysics-group-world",
+  "name": "World",
+  "description": "创建物理世界，管理刚体、施力和推进模拟。",
+  "order": 5
+}

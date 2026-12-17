@@ -1,0 +1,47 @@
+{
+  "id": "fd-f045b920b90bbf833cf2",
+  "name": "ReadToBuff",
+  "description": "从文件开头分块读入调用方提供的缓冲区。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::XFile::ReadToBuff",
+      "header": "XFile.hpp",
+      "source": "Utils/XFile.hpp",
+      "signatures": [
+        {
+          "line": 82,
+          "condition": "",
+          "declaration": "__forceinline void ReadToBuff(OUT IBuffer& buff);",
+          "parameters": [
+            {
+              "name": "buff",
+              "type": "IBuffer&",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "用于接收文件内容的缓冲区。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入 IBuffer 的可写引用。每次最多读 1024 字节并调用一次 Write，不主动清空原内容。未打开文件时直接返回。若只需本次内容，调用前先清空缓冲区。",
+      "example": "// buffer 是调用方提供的 IBuffer 引用\nbuffer.Clear();\nfile.ReadToBuff(buffer);"
+    }
+  }
+}

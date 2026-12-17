@@ -1,0 +1,52 @@
+{
+  "id": "fd-13280b76c641e070bf33",
+  "name": "SpscQueue<T, Size, 0>::Pull",
+  "description": "从固定环形队列按先进先出顺序取出一项。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::SafeQueue::SpscQueue<T, Size, 0>::Pull",
+      "header": "SafeQueue.hpp",
+      "source": "Utils/SafeQueue.hpp",
+      "signatures": [
+        {
+          "line": 153,
+          "condition": "",
+          "declaration": "bool Pull(T& value) noexcept;",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "T&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收取出的队首元素。读取失败时保持原值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功读取时为 true，若无元素可读则返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有可读元素",
+          "effect": "返回 false，保持输出不变。"
+        }
+      ],
+      "threading": "由消费者调用。",
+      "lifetime": "",
+      "usage": "只在消费者线程调用。队列为空时返回 false 并保留原输出。读取成功时复制元素并发布可重新使用的槽位，随后返回 true。",
+      "example": "// queue 为 SpscQueue<unsigned, 4, 0> 的引用。\nunsigned value = 0;\nif (queue.Pull(value)) std::printf(\"%u\\n\", value);"
+    }
+  }
+}

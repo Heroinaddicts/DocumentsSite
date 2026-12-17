@@ -1,0 +1,96 @@
+{
+  "id": "fd-13f34ece92a73c6abb8c",
+  "name": "eRedisValueType",
+  "description": "指明 Redis 回复中应读取的值字段。",
+  "order": 27,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "Foundation::eRedisValueType",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 23,
+          "condition": "",
+          "declaration": "enum class eRedisValueType {\n    None = 0,\n    String,\n    Array,\n    Integer,\n    Nil,\n    Status,\n    Error,\n    Double,\n    Bool,\n    Map,\n    Set\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "None",
+          "type": "Foundation::eRedisValueType",
+          "value": "0",
+          "description": "尚未填充值或未识别的回复类型。"
+        },
+        {
+          "name": "String",
+          "type": "Foundation::eRedisValueType",
+          "value": "1",
+          "description": "按字节保存的字符串，也用于逐字文本和大整数的文本表示。"
+        },
+        {
+          "name": "Array",
+          "type": "Foundation::eRedisValueType",
+          "value": "2",
+          "description": "有序子项列表，推送和属性回复也通过此类型承载。"
+        },
+        {
+          "name": "Integer",
+          "type": "Foundation::eRedisValueType",
+          "value": "3",
+          "description": "使用 _Integer 读取的 64 位有符号整数。"
+        },
+        {
+          "name": "Nil",
+          "type": "Foundation::eRedisValueType",
+          "value": "4",
+          "description": "服务端明确返回空值，例如未找到指定键，可用 IsNil 判断。"
+        },
+        {
+          "name": "Status",
+          "type": "Foundation::eRedisValueType",
+          "value": "5",
+          "description": "命令状态文本，例如 OK，内容保存在 _String。"
+        },
+        {
+          "name": "Error",
+          "type": "Foundation::eRedisValueType",
+          "value": "6",
+          "description": "服务端的错误文本，内容保存在 _String。"
+        },
+        {
+          "name": "Double",
+          "type": "Foundation::eRedisValueType",
+          "value": "7",
+          "description": "使用 _Double 读取的双精度数，_String 同时保留原始文本。"
+        },
+        {
+          "name": "Bool",
+          "type": "Foundation::eRedisValueType",
+          "value": "8",
+          "description": "使用 _Boolean 读取的逻辑值。"
+        },
+        {
+          "name": "Map",
+          "type": "Foundation::eRedisValueType",
+          "value": "9",
+          "description": "映射回复，_Children 按键和值交替排列。"
+        },
+        {
+          "name": "Set",
+          "type": "Foundation::eRedisValueType",
+          "value": "10",
+          "description": "集合回复，_Children 保存各元素，调用方不应依赖排列顺序。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "按 _Type 区分 None、Nil、String、Integer、Status、Error 等。集合类型读取 _Children。Nil 表示空回复，None 是未设置值的初始状态。",
+      "example": "const bool isText = reply._Value._Type == Foundation::eRedisValueType::String;"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "fd-fc32566fe848a1639053",
+  "name": "s_MysqlCodeSuccess",
+  "description": "标识 MySQL 请求成功。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "Foundation::s_MysqlCodeSuccess",
+      "header": "IMysqlApi.h",
+      "source": "FoundationApi/IMysqlApi.h",
+      "signatures": [
+        {
+          "line": 9,
+          "condition": "",
+          "declaration": "inline constexpr int s_MysqlCodeSuccess = 0;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "该常量为零。普通 Query 按 code 判断，结构化结果可调用 Success()。",
+      "example": "const bool ok = result._Code == Foundation::s_MysqlCodeSuccess;"
+    }
+  }
+}

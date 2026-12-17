@@ -1,0 +1,74 @@
+{
+  "id": "fd-164b6fac05f9d75dd665",
+  "name": "StartProcess",
+  "description": "启动本机子进程并返回可查询、终止和释放的句柄。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ISystemApi::StartProcess",
+      "header": "ISystemApi.h",
+      "source": "FoundationApi/ISystemApi.h",
+      "signatures": [
+        {
+          "line": 169,
+          "condition": "",
+          "declaration": "virtual ISystemProcess* StartProcess(const SystemProcessStartInfo& startInfo, const SystemProcessCallbacks& callbacks, SystemError* error = nullptr) = 0;",
+          "parameters": [
+            {
+              "name": "startInfo",
+              "type": "const SystemProcessStartInfo&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "指定可执行文件、参数、环境变量及工作目录的进程启动配置。",
+              "constraints": []
+            },
+            {
+              "name": "callbacks",
+              "type": "const SystemProcessCallbacks&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收标准输出、标准错误和退出状态的进程回调。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "SystemError*",
+              "direction": "out",
+              "required": false,
+              "defaultValue": "nullptr",
+              "nullable": true,
+              "unit": "",
+              "description": "供调用方接收错误类别、平台错误码和文字说明的可选输出。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "ISystemProcess*",
+              "description": "子进程句柄。启动失败返回 nullptr，成功后调用方需 Release。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "路径为空、启动参数无效或操作系统启动失败",
+          "effect": "返回 nullptr。传入 error 时检查其中的诊断信息。"
+        }
+      ],
+      "threading": "事件在宿主 Update 时派发。",
+      "lifetime": "进程退出后仍需调用 Release 释放句柄。",
+      "usage": "Launch 后传入启动配置、回调集合和可选诊断地址。可执行路径为空、配置无效或平台启动失败时返回 nullptr，不能等待退出通知代替失败检查。成功后在宿主 Update 中接收通知，退出后仍要 Release。",
+      "example": "Foundation::SystemProcessStartInfo start;\nstart._Executable = executablePath;\nstart._Arguments = {\"--version\"};\nstart._CaptureOutput = true;\nFoundation::SystemError error;\nauto* child = sys->StartProcess(start, callbacks, &error);\nif (!child) {\n    std::fprintf(stderr, \"%s\\n\", error._Message.c_str());\n    return;\n}\n// 保存 child，收到退出通知后调用 child->Release()。"
+    }
+  }
+}

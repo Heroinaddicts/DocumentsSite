@@ -1,0 +1,29 @@
+{
+  "id": "fd-431e87a70d0dfe0eb3eb",
+  "name": "FoundationTaskOwnerId",
+  "description": "Foundation 内部任务所用的保留所有者编号 0。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "Foundation::FoundationTaskOwnerId",
+      "header": "ITaskApi.h",
+      "source": "FoundationApi/ITaskApi.h",
+      "signatures": [
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "inline constexpr UInt64 FoundationTaskOwnerId = 0;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "内部所有者始终视为有效，常规注销不能让它失效。外部服务应注册自己的所有者，避免对象释放后仍收到通知。",
+      "example": "const auto owner = tasks->RegisterTaskOwner();\nif (owner == Foundation::InvalidTaskOwnerId) return;\nconst bool external = owner != Foundation::FoundationTaskOwnerId;"
+    }
+  }
+}

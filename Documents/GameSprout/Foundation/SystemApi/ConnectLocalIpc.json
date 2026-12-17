@@ -1,0 +1,69 @@
+{
+  "id": "fd-1275a16022307fe9487e",
+  "name": "ConnectLocalIpc",
+  "description": "连接由本机 IPC 服务提供的端点。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ISystemApi::ConnectLocalIpc",
+      "header": "ISystemApi.h",
+      "source": "FoundationApi/ISystemApi.h",
+      "signatures": [
+        {
+          "line": 171,
+          "condition": "",
+          "declaration": "virtual ISystemIpcConnection* ConnectLocalIpc(const SystemIpcEndpoint& endpoint, const SystemIpcConnectionCallbacks& callbacks, SystemError* error = nullptr) = 0;",
+          "parameters": [
+            {
+              "name": "endpoint",
+              "type": "const SystemIpcEndpoint&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "服务器提供的本机 IPC 端点。",
+              "constraints": []
+            },
+            {
+              "name": "callbacks",
+              "type": "const SystemIpcConnectionCallbacks&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收连接状态、消息和错误通知的客户端回调。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "SystemError*",
+              "direction": "out",
+              "required": false,
+              "defaultValue": "nullptr",
+              "nullable": true,
+              "unit": "",
+              "description": "供调用方接收错误类别、平台错误码和文字说明的可选输出。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "ISystemIpcConnection*",
+              "description": "本机连接对象，连接失败返回 nullptr。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "使用服务端返回的完整端点和客户端回调，连接建立含同步等待。仅接受本机回环地址。参数、连接或端点验证失败时返回 nullptr 并可通过 error 查看原因。成功后通过 Update 收取消息，使用结束要 Release。",
+      "example": "Foundation::SystemError error;\nauto* client = sys->ConnectLocalIpc(endpoint, callbacks, &error);\nif (!client) {\n    std::fprintf(stderr, \"%s\\n\", error._Message.c_str());\n    return;\n}\n// 保留 client 至会话结束，再调用 client->Release()。"
+    }
+  }
+}

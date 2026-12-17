@@ -1,0 +1,29 @@
+{
+  "id": "fd-a9d50ed8af49ec0f5409",
+  "name": "UInt8",
+  "description": "8 位无符号整数别名。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "alias",
+      "symbol": "UInt8",
+      "header": "MultiSys.hpp",
+      "source": "Utils/MultiSys.hpp",
+      "signatures": [
+        {
+          "line": 34,
+          "condition": "",
+          "declaration": "using UInt8 = std::uint8_t;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "由 MultiSys.hpp 在全局作用域定义，对应 std::uint8_t。作为数字输出时可先转成 int，避免当作字符显示。",
+      "example": "UInt8 value = 1;"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "fd-eeb8ed36b036aae92234",
+  "name": "RedisValue",
+  "description": "表示单个 Redis 回复值或嵌套集合。",
+  "order": 28,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::RedisValue",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 37,
+          "condition": "",
+          "declaration": "struct RedisValue {\n    eRedisValueType _Type = eRedisValueType::None;\n    std::string _String;\n    Int64 _Integer = 0;\n    double _Double = 0.0;\n    bool _Boolean = false;\n    std::vector<RedisValue> _Children;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Type",
+          "type": "eRedisValueType",
+          "value": "eRedisValueType::None",
+          "description": "当前回复的类型标记，应据此选择有效的数据字段。"
+        },
+        {
+          "name": "_String",
+          "type": "std::string",
+          "value": "",
+          "description": "保存字符串、状态、错误等回复的原始字节，允许包含零字节。"
+        },
+        {
+          "name": "_Integer",
+          "type": "Int64",
+          "value": "0",
+          "description": "整型回复的有符号数值，布尔回复也保留底层整数值。"
+        },
+        {
+          "name": "_Double",
+          "type": "double",
+          "value": "0.0",
+          "description": "双精度浮点回复的数值表示。"
+        },
+        {
+          "name": "_Boolean",
+          "type": "bool",
+          "value": "false",
+          "description": "布尔回复的逻辑值，只有对应类型下的 false 才表示否。"
+        },
+        {
+          "name": "_Children",
+          "type": "std::vector<RedisValue>",
+          "value": "",
+          "description": "递归保存复合回复的各子项，映射以键、值交替存放。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "先检查 _Type，再按类型读取 _String、_Integer、_Double、_Boolean 或 _Children。若要在回调结束后继续使用，请复制需要的字段。",
+      "example": "const auto& v = reply._Value;\nif (v._Type == Foundation::eRedisValueType::Array) {\n    const auto count = v._Children.size();\n}"
+    }
+  }
+}

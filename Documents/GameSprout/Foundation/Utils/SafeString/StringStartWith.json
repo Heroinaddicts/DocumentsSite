@@ -1,0 +1,58 @@
+{
+  "id": "fd-17fa82ba7daedcebf1d5",
+  "name": "StringStartWith",
+  "description": "判断字符串是否以指定前缀开头。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeString::StringStartWith",
+      "header": "SafeString.hpp",
+      "source": "Utils/SafeString.hpp",
+      "signatures": [
+        {
+          "line": 96,
+          "condition": "",
+          "declaration": "__forceinline bool StringStartWith(const std::string& src, const std::string& sub);",
+          "parameters": [
+            {
+              "name": "src",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "原始字符串。",
+              "constraints": []
+            },
+            {
+              "name": "sub",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "用于检查字符串开头的前缀。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "字符串以前缀开头时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "传入原文和前缀，逐字节区分大小写。前缀为空时返回 true，前缀比原文长时返回 false。",
+      "example": "bool local = FoundationUtils::SafeString::StringStartWith(\"data/a\", \"data/\");"
+    }
+  }
+}

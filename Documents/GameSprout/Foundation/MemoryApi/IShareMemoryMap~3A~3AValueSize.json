@@ -1,0 +1,35 @@
+{
+  "id": "fd-58e1b73d4d9ba17902e2",
+  "name": "IShareMemoryMap::ValueSize",
+  "description": "读取每个值固定占用的有效数据字节数。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IShareMemoryMap::ValueSize",
+      "header": "IMemoryApi.h",
+      "source": "FoundationApi/IMemoryApi.h",
+      "signatures": [
+        {
+          "line": 36,
+          "condition": "",
+          "declaration": "virtual UInt64 ValueSize() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "UInt64",
+              "description": "单个值的字节数。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "插入时 valueSize 必须等于此值。读取 Value() 时按相同布局解释，不能超出该范围。",
+      "example": "const bool sizeMatches = raw->ValueSize() == sizeof(amount);"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "fd-50862d9073c46b92f88e",
+  "name": "ISftpTemporarySession::StartProcess",
+  "description": "为已关联的临时发布申请一次启动。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ISftpTemporarySession::StartProcess",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 242,
+          "condition": "",
+          "declaration": "virtual bool StartProcess(const fProcessLine& line, const fProcessExit& exited) = 0;",
+          "parameters": [
+            {
+              "name": "line",
+              "type": "const fProcessLine&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "收到进程输出行时调用的函数。",
+              "constraints": []
+            },
+            {
+              "name": "exited",
+              "type": "const fProcessExit&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "进程退出时接收退出码和诊断信息的回调。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示操作已受理，最终结果由回调报告。false 表示请求被拒绝。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "仅接受行通知和退出通知，不提供任意命令参数。拒绝时返回 false 且无回调。受理后包括会话关闭在内仅通知一次退出，退出码与传输错误分开判断。",
+      "example": "using StartProcessFn = decltype(&Foundation::ISftpTemporarySession::StartProcess);"
+    }
+  }
+}

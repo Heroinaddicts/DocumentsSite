@@ -1,0 +1,35 @@
+{
+  "id": "fd-ad82cbe5f62979f8f38d",
+  "name": "Count",
+  "description": "返回尚未取出或删除的有效条目数。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "FoundationUtils::CommonQueue::Count",
+      "header": "CommonQueue.hpp",
+      "source": "Utils/CommonQueue.hpp",
+      "signatures": [
+        {
+          "line": 64,
+          "condition": "",
+          "declaration": "__forceinline int Count() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "int",
+              "description": "队列报告的元素数量。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "按当前索引大小返回 int。已经逻辑删除、仍等待出队回收的节点不会计入。",
+      "example": "const int remaining = queue.Count();"
+    }
+  }
+}

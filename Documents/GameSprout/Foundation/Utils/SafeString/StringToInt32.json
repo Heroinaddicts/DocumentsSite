@@ -1,0 +1,47 @@
+{
+  "id": "fd-5399deaa09ecaf5cf8d5",
+  "name": "StringToInt32",
+  "description": "把十进制文本解析为 32 位有符号整数。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "FoundationUtils::SafeString::StringToInt32",
+      "header": "SafeString.hpp",
+      "source": "Utils/SafeString.hpp",
+      "signatures": [
+        {
+          "line": 130,
+          "condition": "",
+          "declaration": "__forceinline Int32 StringToInt32(const std::string& str);",
+          "parameters": [
+            {
+              "name": "str",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "需要解析的文本。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Int32",
+              "description": "转换后的 Int32 数值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "按 INT_MIN 和 INT_MAX 检查转换值。未解析出数字或遇到多余尾字符或检测到越界时触发断言，继续执行时返回 0。实现未检查 errno，极大数值需另行校验。",
+      "example": "auto number = FoundationUtils::SafeString::StringToInt32(\"-123456\");"
+    }
+  }
+}

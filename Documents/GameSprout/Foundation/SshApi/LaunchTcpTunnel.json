@@ -1,0 +1,58 @@
+{
+  "id": "fd-cb763ef4e3c86443ae05",
+  "name": "LaunchTcpTunnel",
+  "description": "为调用方已有的 TCP 会话申请传输通道。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::ISshApi::LaunchTcpTunnel",
+      "header": "ISshApi.h",
+      "source": "FoundationApi/ISshApi.h",
+      "signatures": [
+        {
+          "line": 377,
+          "condition": "",
+          "declaration": "virtual bool LaunchTcpTunnel( ITcpSession* session, const SshTcpTunnelOptions& options) = 0;",
+          "parameters": [
+            {
+              "name": "session",
+              "type": "ITcpSession*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "关联的 TCP 会话。",
+              "constraints": []
+            },
+            {
+              "name": "options",
+              "type": "const SshTcpTunnelOptions&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次会话的连接选项和目标地址信息。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "启动请求受理时为 true，无效参数或启动失败时为 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "要求会话尚未绑定且接收缓冲上限为正。无效参数或启动失败时返回 false。会话归调用方，底层管道由 Foundation 管理，最终状态见会话事件。",
+      "example": "using LaunchTcpTunnelFn = decltype(&Foundation::ISshApi::LaunchTcpTunnel);"
+    }
+  }
+}

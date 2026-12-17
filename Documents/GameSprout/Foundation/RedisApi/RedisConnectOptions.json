@@ -1,0 +1,60 @@
+{
+  "id": "fd-0a482e616f557b174217",
+  "name": "RedisConnectOptions",
+  "description": "描述 Redis 连接和超时配置。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::RedisConnectOptions",
+      "header": "IRedisApi.h",
+      "source": "FoundationApi/IRedisApi.h",
+      "signatures": [
+        {
+          "line": 7,
+          "condition": "",
+          "declaration": "struct RedisConnectOptions {\n    std::string _Host;\n    UInt16 _Port = 6379;\n    std::string _Password;\n    UInt32 _ConnectTimeoutMilliseconds = 10000;\n    UInt32 _OperationTimeoutMilliseconds = 30000;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Host",
+          "type": "std::string",
+          "value": "",
+          "description": "Redis 服务的主机名或地址，不能为空。"
+        },
+        {
+          "name": "_Port",
+          "type": "UInt16",
+          "value": "6379",
+          "description": "Redis 监听端口，范围 1 至 65535，默认 6379。"
+        },
+        {
+          "name": "_Password",
+          "type": "std::string",
+          "value": "",
+          "description": "连接后用于认证的口令，留空时跳过口令认证。"
+        },
+        {
+          "name": "_ConnectTimeoutMilliseconds",
+          "type": "UInt32",
+          "value": "10000",
+          "description": "建立连接的超时毫秒数，必须大于 0，默认 10000。"
+        },
+        {
+          "name": "_OperationTimeoutMilliseconds",
+          "type": "UInt32",
+          "value": "30000",
+          "description": "连接后执行通信操作的超时毫秒数，必须大于 0，默认 30000。"
+        }
+      ],
+      "errors": [],
+      "threading": "",
+      "lifetime": "",
+      "usage": "主机不能为空，端口默认 6379。连接超时默认 10000 毫秒，操作超时默认 30000 毫秒，两者均不能为零。",
+      "example": "Foundation::RedisConnectOptions opts;\nopts._OperationTimeoutMilliseconds = 5000;"
+    }
+  }
+}
