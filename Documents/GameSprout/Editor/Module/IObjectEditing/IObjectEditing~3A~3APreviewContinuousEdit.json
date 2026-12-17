@@ -1,0 +1,69 @@
+{
+  "id": "edmod-1aa786a2a6d2ec8a0345",
+  "name": "IObjectEditing::PreviewContinuousEdit",
+  "description": "试应用新值并在失败时回到前一有效预览。",
+  "order": 43,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IObjectEditing::PreviewContinuousEdit",
+      "header": "IObjectEditing.h",
+      "source": "GameSprout/Module/Interface/IObjectEditing.h",
+      "signatures": [
+        {
+          "line": 43,
+          "condition": "",
+          "declaration": "virtual bool PreviewContinuousEdit(const ISceneManager::fSceneEditOperation&, const ISceneManager::fSceneEditOperation&,std::string& error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const ISceneManager::fSceneEditOperation&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "应用本帧预览。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const ISceneManager::fSceneEditOperation&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "恢复上一次有效值的操作。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true时已应用当前预览。false时检查error，恢复到上一次有效值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "一次性编辑提供执行和撤销操作。连续交互先Begin，再多次Preview，最后Commit或Cancel，失焦时也要结束事务。",
+      "example": "void example(IObjectEditing& service, const ISceneManager::fSceneEditOperation& arg1, const ISceneManager::fSceneEditOperation& arg2) {\n    std::string error;\n    if (!service.PreviewContinuousEdit(arg1, arg2, error)) return;\n}"
+    }
+  }
+}

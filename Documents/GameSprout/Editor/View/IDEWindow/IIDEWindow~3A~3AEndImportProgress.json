@@ -1,0 +1,47 @@
+{
+  "id": "edview-35f916e14bad3a70e91a",
+  "name": "IIDEWindow::EndImportProgress",
+  "description": "结束已全部结算的导入批次。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEWindow::EndImportProgress",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 189,
+          "condition": "",
+          "declaration": "virtual bool EndImportProgress(uint64_t token);",
+          "parameters": [
+            {
+              "name": "token",
+              "type": "uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "仍在队列中的批次令牌",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "已移除返回 true，令牌未知、未全部结算或不支持返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在主窗初始化后由 Qt 主线程处理。工作线程通过模块事件报告进展，不直接更新遮罩。",
+      "lifetime": "主窗在 Initialize 后提供接口。由宿主持有，Release 之前注销自己的回调并撤下控件，之后不能再访问。",
+      "usage": "先结算到固定总量，再结束批次。队首结束后显示下一批，若只剩初始化工作则恢复不定进度。仍须单独配对 Unloading。",
+      "example": "void Example(IIDEWindow& ui, std::uint64_t& token) {\n    if (ui.EndImportProgress(token)) token = 0;\n}"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": "edmod-425738e8b3bde69fae65",
+  "name": "IReusableLocalPlay::PrepareReusableLocalPlay",
+  "description": "为Windows联调准备带输入键复用能力的一次性构建函数。",
+  "order": 192,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IReusableLocalPlay::PrepareReusableLocalPlay",
+      "header": "IBuildSetting.h",
+      "source": "GameSprout/Module/Interface/IBuildSetting.h",
+      "signatures": [
+        {
+          "line": 192,
+          "condition": "",
+          "declaration": "virtual bool PrepareReusableLocalPlay(int clientCount, ReusablePlayBuild& out, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "clientCount",
+              "type": "int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本局预计同时连接的客户端数量。",
+              "constraints": [
+                {
+                  "operator": "gte",
+                  "value": "1",
+                  "description": "至少需要一个客户端。"
+                }
+              ]
+            },
+            {
+              "name": "out",
+              "type": "ReusablePlayBuild&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收已冻结输入的一次性组包函数，交给后台任务执行。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true时接收已冻结输入的一次性组包函数，交给后台任务执行。false时检查错误，不能使用未完成的输出。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "操作未能完成，返回false。",
+          "effect": "检查错误文本及当前编辑目标，成功前不使用输出结果。"
+        }
+      ],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "准备阶段冻结项目输入，生成的组包函数交给一个工作任务使用。完成或取消后由会话清理暂存目录。",
+      "usage": "区分选中的方案与已激活方案。普通构建通过监听状态观察完成，联调准备函数仅冻结构建输入。",
+      "example": "void example(IReusableLocalPlay& service, int clientCount, ReusablePlayBuild& out) {\n    std::string error;\n    if (!service.PrepareReusableLocalPlay(clientCount, out, error)) return;\n}"
+    }
+  }
+}

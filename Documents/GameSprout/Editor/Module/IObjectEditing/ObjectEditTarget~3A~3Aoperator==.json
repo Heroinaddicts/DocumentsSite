@@ -1,0 +1,47 @@
+{
+  "id": "edmod-f0c5ec73b2896407955a",
+  "name": "ObjectEditTarget::operator==",
+  "description": "逐字段比较两个ObjectEditTarget值是否相等。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ObjectEditTarget::operator==",
+      "header": "IObjectEditing.h",
+      "source": "GameSprout/Module/Interface/IObjectEditing.h",
+      "signatures": [
+        {
+          "line": 9,
+          "condition": "",
+          "declaration": "bool operator==(const ObjectEditTarget&) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const ObjectEditTarget&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "同类型的比较对象。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "逐字段比较两个ObjectEditTarget值是否相等。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "一次性编辑提供执行和撤销操作。连续交互先Begin，再多次Preview，最后Commit或Cancel，失焦时也要结束事务。",
+      "example": "bool compare(const ObjectEditTarget& left, const ObjectEditTarget& right) {\n    return left == right;\n}"
+    }
+  }
+}

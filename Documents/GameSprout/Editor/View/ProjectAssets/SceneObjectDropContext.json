@@ -1,0 +1,54 @@
+{
+  "id": "edview-9ee538e4becf62b2ad92",
+  "name": "SceneObjectDropContext",
+  "description": "将场景对象拖到资源浏览器时的来源身份与目标目录。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "SceneObjectDropContext",
+      "header": "IProjectAssetsUI.h",
+      "source": "GameSprout/View/Interface/IProjectAssetsUI.h",
+      "signatures": [
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "struct SceneObjectDropContext {\n    std::string Directory;\n    uint64_t SessionID=0,WorldID=0,ObjectID=0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Directory",
+          "type": "std::string",
+          "value": "",
+          "description": "Assets 相对目标目录，空串为根目录"
+        },
+        {
+          "name": "SessionID",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "拖动来源文档或场景会话 ID"
+        },
+        {
+          "name": "WorldID",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "来源运行世界 ID"
+        },
+        {
+          "name": "ObjectID",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "被拖动对象的运行实例 ID"
+        }
+      ],
+      "errors": [],
+      "threading": "值本身不调度线程。宿主在编辑器主线程读取或传递，跨调用使用需核对当前上下文。",
+      "lifetime": "按值保存。身份只对相应上下文有效，目标变化后应重新解析，不持有资源对象。",
+      "usage": "拖到目录行取该目录，其余位置取当前浏览目录。执行前由业务模块核对会话、世界和对象仍然匹配。",
+      "example": "void Example(const SceneObjectDropContext& target) {\n    if (!target.ObjectID) return;\n    qDebug() << QString::fromStdString(target.Directory);\n}"
+    }
+  }
+}

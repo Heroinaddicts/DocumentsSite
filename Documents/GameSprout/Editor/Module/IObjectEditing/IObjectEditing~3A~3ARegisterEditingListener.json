@@ -1,0 +1,52 @@
+{
+  "id": "edmod-5fbfe284d5cea89ae62a",
+  "name": "IObjectEditing::RegisterEditingListener",
+  "description": "登记场景对象属性事务的变化监听，按监听对象地址识别。",
+  "order": 52,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IObjectEditing::RegisterEditingListener",
+      "header": "IObjectEditing.h",
+      "source": "GameSprout/Module/Interface/IObjectEditing.h",
+      "signatures": [
+        {
+          "line": 52,
+          "condition": "",
+          "declaration": "virtual bool RegisterEditingListener(IObjectEditingListener*) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "IObjectEditingListener*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "监听对象地址，解绑时使用原地址。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示监听已登记，false表示本次未能登记。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有登记成功。",
+          "effect": "检查对象地址、重复注册及服务可用性，不依赖本次订阅接收事件。"
+        }
+      ],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "一次性编辑提供执行和撤销操作。连续交互先Begin，再多次Preview，最后Commit或Cancel，失焦时也要结束事务。先登记监听，再取得初始状态。",
+      "example": "void example(IObjectEditing& service, IObjectEditingListener* arg1) {\n    if (!service.RegisterEditingListener(arg1)) return;\n}"
+    }
+  }
+}

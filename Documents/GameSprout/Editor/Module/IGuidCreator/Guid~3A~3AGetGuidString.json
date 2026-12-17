@@ -1,0 +1,35 @@
+{
+  "id": "edmod-8629e3c0e736b2ebe82b",
+  "name": "Guid::GetGuidString",
+  "description": "按分量内低位在前的顺序生成32位小写十六进制文本。",
+  "order": 24,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Guid::GetGuidString",
+      "header": "IGuidCreator.h",
+      "source": "GameSprout/Module/Interface/IGuidCreator.h",
+      "signatures": [
+        {
+          "line": 24,
+          "condition": "",
+          "declaration": "std::string GetGuidString() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::string",
+              "description": "按分量内低位在前的顺序生成32位小写十六进制文本，按值返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "保存或交换时使用32位十六进制文本。全零值无效，不能据此发布资源或覆盖已有身份。",
+      "example": "void example(const std::string& text) {\n    const Guid id(text);\n    if (!id.IsValid()) return;\n    const std::string canonical = id.GetGuidString();\n}"
+    }
+  }
+}

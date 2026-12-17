@@ -1,0 +1,35 @@
+{
+  "id": "edmod-3708ca8ab20f7a2a7dc2",
+  "name": "IGuidCreator::CreateGuid",
+  "description": "为新源分配128位身份，全零表示生成失败。",
+  "order": 89,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IGuidCreator::CreateGuid",
+      "header": "IGuidCreator.h",
+      "source": "GameSprout/Module/Interface/IGuidCreator.h",
+      "signatures": [
+        {
+          "line": 89,
+          "condition": "",
+          "declaration": "virtual Guid CreateGuid() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "Guid",
+              "description": "为新源分配128位身份，全零表示生成失败，按值返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "保存或交换时使用32位十六进制文本。全零值无效，不能据此发布资源或覆盖已有身份。",
+      "example": "void example(IGuidCreator& service) {\n    auto current = service.CreateGuid();\n}"
+    }
+  }
+}

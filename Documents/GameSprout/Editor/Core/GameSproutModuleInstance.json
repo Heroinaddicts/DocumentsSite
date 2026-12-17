@@ -1,0 +1,46 @@
+{
+  "id": "edcore-b79ac20276f0c4298e6c",
+  "name": "GameSproutModuleInstance",
+  "description": "在一个翻译单元中定义业务模块静态实例并导出无异常的GetModule入口。",
+  "order": 174,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "GameSproutModuleInstance",
+      "header": "GameSproutEditorApi.h",
+      "source": "GameSprout/GameSproutEditor/Api/GameSproutEditorApi.h",
+      "signatures": [
+        {
+          "line": 174,
+          "condition": "",
+          "declaration": "#define GameSproutModuleInstance(Module) \\\n    Module s_##Module; \\\n    GameSproutExport GameSproutEditor::IGameSproutModule* (GetModule)() noexcept { \\\n        return &s_##Module; \\\n    }",
+          "parameters": [
+            {
+              "name": "Module",
+              "type": "identifier",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "具体实现类名，需可默认构造并派生自相应插件接口。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "导出名称不匹配或符号不可见。",
+          "effect": "宿主找不到约定入口，无法通过该动态库取得插件实例。"
+        }
+      ],
+      "threading": "由编辑器主线程装配和调度，不能跨线程调用界面或在更新钩子里轮询业务模块。",
+      "lifetime": "入口返回动态库的静态对象地址，宿主不直接删除，模块卸载后地址失效。",
+      "usage": "每个动态库只提供一个同类入口。用括号包围导出函数名，避免同名查询宏展开。",
+      "example": "// 在插件导出单元中包含实现类定义后使用一次。\nGameSproutModuleInstance(Project)"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "edview-9d07a07835e0b6853a41",
+  "name": "IIDEMenu::SetShortcut",
+  "description": "以 Qt 可移植文本配置应用范围的快捷键。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEMenu::SetShortcut",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 30,
+          "condition": "",
+          "declaration": "virtual void SetShortcut(const QString& shortcut);",
+          "parameters": [
+            {
+              "name": "shortcut",
+              "type": "const QString&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "QKeySequence::PortableText 格式，空串清除",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。以 Qt 可移植文本配置应用范围的快捷键。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "菜单由窗口或面板持有。卸载功能前清空叶子回调并禁用菜单，不自行 delete。",
+      "usage": "从所属 .ui 的 QAction 提取定义。Qt 解析序列，宿主不负责解决多个命令的快捷键冲突。接口默认实现不处理。",
+      "example": "void Example(IIDEMenu& ui, QAction& action) {\n    ui.SetShortcut(action.shortcut().toString(QKeySequence::PortableText));\n}"
+    }
+  }
+}

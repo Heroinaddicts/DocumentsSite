@@ -1,0 +1,42 @@
+{
+  "id": "edmod-ce1f9fe07622a7414e98",
+  "name": "TerrainScatterInstance",
+  "description": "同时保存独立场景实例的持久和运行时身份。",
+  "order": 29,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "TerrainScatterInstance",
+      "header": "ITerrainScatter.h",
+      "source": "GameSprout/Module/Interface/ITerrainScatter.h",
+      "signatures": [
+        {
+          "line": 29,
+          "condition": "",
+          "declaration": "struct TerrainScatterInstance",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "FileID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "场景文件ID。"
+        },
+        {
+          "name": "ObjectID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "当前场景对象ID。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "按地形放置、来源和用途区分归属。成功提交的非空笔触进入场景历史，跨块移动按元素重映射更新选择。",
+      "example": "void inspect(const TerrainScatterInstance& data) {\n    const auto& field1 = data.FileID;\n    const auto& field2 = data.ObjectID;\n}"
+    }
+  }
+}

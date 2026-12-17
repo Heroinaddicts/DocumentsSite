@@ -1,0 +1,84 @@
+{
+  "id": "edmod-1fbb71a4fa0bdd688485",
+  "name": "LightingBakeRequest",
+  "description": "指定场景内的烘焙目标与采样精度。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "LightingBakeRequest",
+      "header": "ILightingBaker.h",
+      "source": "GameSprout/Module/Interface/ILightingBaker.h",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "struct LightingBakeRequest {\n    std::uint64_t SceneID = 0;\n    LightingBakeKind Kind = LightingBakeKind::ReflectionProbe;\n    std::size_t Index = 0;\n    std::uint32_t FaceSize = 64;\n    std::uint32_t ReflectionSize = 64;\n    std::uint32_t ReflectionSamples = 128;\n    std::array<std::uint32_t,3> Grid{3,2,3};\n    float CaptureDistance = 150;\n    bool StaticOnly = true;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "SceneID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "场景ID。"
+        },
+        {
+          "name": "Kind",
+          "type": "LightingBakeKind",
+          "value": "LightingBakeKind::ReflectionProbe",
+          "description": "烘焙类型。"
+        },
+        {
+          "name": "Index",
+          "type": "std::size_t",
+          "value": "0",
+          "description": "目标在相应列表中的下标。"
+        },
+        {
+          "name": "FaceSize",
+          "type": "std::uint32_t",
+          "value": "64",
+          "description": "采集面的像素边长。"
+        },
+        {
+          "name": "ReflectionSize",
+          "type": "std::uint32_t",
+          "value": "64",
+          "description": "输出反射面像素边长。"
+        },
+        {
+          "name": "ReflectionSamples",
+          "type": "std::uint32_t",
+          "value": "128",
+          "description": "反射过滤样本数。"
+        },
+        {
+          "name": "Grid",
+          "type": "std::array<std::uint32_t, 3>",
+          "value": "{3,2,3}",
+          "description": "三个轴的采样网格尺寸。"
+        },
+        {
+          "name": "CaptureDistance",
+          "type": "float",
+          "value": "150",
+          "description": "采集距离，米。"
+        },
+        {
+          "name": "StaticOnly",
+          "type": "bool",
+          "value": "true",
+          "description": "仅采集静态对象。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "采集、过滤、导入分别报告进度。烘焙生成独立资产并通过一次可撤销编辑赋给目标，采集结束仍需等待导入。",
+      "example": "void inspect(const LightingBakeRequest& data) {\n    const auto& field1 = data.SceneID;\n    const auto& field2 = data.Kind;\n    const auto& field3 = data.Index;\n}"
+    }
+  }
+}

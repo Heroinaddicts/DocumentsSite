@@ -1,0 +1,75 @@
+{
+  "id": "edmod-c42c57484daad89eecad",
+  "name": "IAssetsManager::DeleteSourceAsset",
+  "description": "将整份源及其Meta移入系统回收站，保留其他资产中的缺失引用。",
+  "order": 582,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAssetsManager::DeleteSourceAsset",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 582,
+          "condition": "",
+          "declaration": "virtual bool DeleteSourceAsset(const Guid&, const std::string& expectedPath, std::string& error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const Guid&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "源资源的稳定GUID。",
+              "constraints": []
+            },
+            {
+              "name": "expectedPath",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "与登记记录比对的源路径。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "必须与当前GUID登记的路径一致。"
+                }
+              ]
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示整份源及其Meta已移入回收站，旧引用保留身份并显示缺失。false时核对路径与错误。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "元数据和设置由资产管理器持有，删除源或释放模块前停止借用。跨事件保存GUID，重新查询后再使用。",
+      "usage": "使用源GUID查询元数据，使用GUID与LocalID引用产物。先订阅事件再读快照，源写入后还需检查导入状态。",
+      "example": "void example(IAssetsManager& service, const Guid& arg1, const std::string& expectedPath) {\n    std::string error;\n    if (!service.DeleteSourceAsset(arg1, expectedPath, error)) return;\n}"
+    }
+  }
+}

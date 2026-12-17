@@ -1,0 +1,36 @@
+{
+  "id": "edcore-4cdbe978d1ccb227561f",
+  "name": "GameSproutViewApi",
+  "description": "供界面和模块查询已加载插件及共享运行时。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutEditor::GameSproutViewApi",
+      "header": "GameSproutEditorApi.h",
+      "source": "GameSprout/GameSproutEditor/Api/GameSproutEditorApi.h",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "class GameSproutViewApi",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Runtime",
+          "type": "GameSproutRuntime::IGameSproutRuntime* const",
+          "value": "",
+          "description": "应用持有的唯一运行时，借用期间不得释放。"
+        }
+      ],
+      "errors": [],
+      "threading": "由编辑器主线程装配和调度，不能跨线程调用界面或在更新钩子里轮询业务模块。",
+      "lifetime": "接口和上下文由宿主持有，插件仅在自身有效阶段借用。Release中先解绑监听与扩展。",
+      "usage": "构造时传入应用持有的运行时指针。查找插件先按注册名获取借用指针。使用模板查询时必须保证模板类型与注册名匹配。",
+      "example": "auto* runtime = editor._Runtime;\nif (!runtime) return;"
+    }
+  }
+}

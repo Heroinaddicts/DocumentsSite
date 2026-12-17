@@ -1,0 +1,35 @@
+{
+  "id": "edmod-7dbf9ced3d847f01356a",
+  "name": "ITerrainScatter::ReadHierarchy",
+  "description": "按地形、资源与用途读取跨笔触分组。",
+  "order": 122,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ITerrainScatter::ReadHierarchy",
+      "header": "ITerrainScatter.h",
+      "source": "GameSprout/Module/Interface/ITerrainScatter.h",
+      "signatures": [
+        {
+          "line": 122,
+          "condition": "",
+          "declaration": "virtual TerrainScatterHierarchySnapshot ReadHierarchy() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "TerrainScatterHierarchySnapshot",
+              "description": "按地形、资源与用途读取跨笔触分组，按值返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "按地形放置、来源和用途区分归属。成功提交的非空笔触进入场景历史，跨块移动按元素重映射更新选择。",
+      "example": "void example(ITerrainScatter& service) {\n    auto current = service.ReadHierarchy();\n}"
+    }
+  }
+}

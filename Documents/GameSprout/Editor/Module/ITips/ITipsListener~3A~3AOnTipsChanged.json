@@ -1,0 +1,47 @@
+{
+  "id": "edmod-a03b261751e10e7aebbb",
+  "name": "ITipsListener::OnTipsChanged",
+  "description": "以合并后的快照更新任务展示，不保留回调引用。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ITipsListener::OnTipsChanged",
+      "header": "ITips.h",
+      "source": "GameSprout/Module/Interface/ITips.h",
+      "signatures": [
+        {
+          "line": 25,
+          "condition": "",
+          "declaration": "virtual void OnTipsChanged(const TipsState& state) = 0;",
+          "parameters": [
+            {
+              "name": "state",
+              "type": "const TipsState&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次操作对应的状态快照。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。以合并后的快照更新任务展示，不保留回调引用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "在主线程发布进度和终态。取消请求只改变处理阶段，实际结束时再提交成功、失败或已取消。先登记监听，再取得初始状态。",
+      "example": "void example(ITipsListener& service, const TipsState& state) {\n    service.OnTipsChanged(state);\n}"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "id": "edmod-51b136ea2442710cb17e",
+  "name": "ITips::Begin",
+  "description": "创建用户可见的任务记录，按需设置父任务和取消入口。",
+  "order": 43,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ITips::Begin",
+      "header": "ITips.h",
+      "source": "GameSprout/Module/Interface/ITips.h",
+      "signatures": [
+        {
+          "line": 43,
+          "condition": "",
+          "declaration": "virtual std::uint64_t Begin(TipInfo task, TipCancel cancel = {}) = 0;",
+          "parameters": [
+            {
+              "name": "task",
+              "type": "TipInfo",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "新任务的标题、父任务与初始进度。",
+              "constraints": []
+            },
+            {
+              "name": "cancel",
+              "type": "TipCancel",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "{}",
+              "nullable": null,
+              "unit": "",
+              "description": "可选的取消请求处理函数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "description": "非零值用于关联后续进度和结果。0表示未建立任务记录。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未能登记请求，返回0。",
+          "effect": "不等待该编号的后续通知。业务仍须自行处理工作结果。"
+        }
+      ],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "Tips保留取消函数到终态。先Finish，再释放被取消回调借用的对象。",
+      "usage": "在主线程发布进度和终态。取消请求只改变处理阶段，实际结束时再提交成功、失败或已取消。",
+      "example": "void summarize(ITips& tips, bool succeeded, const std::string& reason) {\n    TipInfo info;\n    info.Title = \"汇总检查结果\";\n    const auto id = tips.Begin(info);\n    if (!id) return;\n    tips.Report(id, \"整理诊断\", {}, 1, 1);\n    tips.Finish(id, succeeded ? TipStatus::Succeeded : TipStatus::Failed, reason);\n}"
+    }
+  }
+}

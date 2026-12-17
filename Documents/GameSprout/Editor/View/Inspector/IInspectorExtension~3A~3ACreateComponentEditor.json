@@ -1,0 +1,58 @@
+{
+  "id": "edview-0ec25165167b8eb06725",
+  "name": "IInspectorExtension::CreateComponentEditor",
+  "description": "为一个受支持的组件接口类型创建属性控件。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IInspectorExtension::CreateComponentEditor",
+      "header": "InspectorPanel.h",
+      "source": "GameSprout/View/Interface/InspectorPanel.h",
+      "signatures": [
+        {
+          "line": 108,
+          "condition": "",
+          "declaration": "virtual ComponentEditor* CreateComponentEditor(const std::type_info&, QWidget*);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const std::type_info&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "精确的接口类型信息",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "QWidget*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "组件编辑器的 Qt 父控件",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "ComponentEditor*",
+              "description": "匹配时返回新控件，不支持返回 nullptr 让下一扩展尝试。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由检查器在 Qt 主线程调用或接收。选择变更可能导致页面刷新，回调结束后重新确认目标。",
+      "lifetime": "扩展实例由功能 View 持有，页面由 Qt 父控件持有。先注销扩展再销毁实现。切换目标或 Deactivate 后不保留资源或运行节点指针。",
+      "usage": "独立于 CanInspect。按 typeid 区分类型，不要为不支持的组件返回空白占位页。",
+      "example": "void Example(IInspectorExtension& ui, const std::type_info& type, QWidget& parent) {\n    auto* editor = ui.CreateComponentEditor(type, &parent);\n    if (!editor) return;\n}"
+    }
+  }
+}

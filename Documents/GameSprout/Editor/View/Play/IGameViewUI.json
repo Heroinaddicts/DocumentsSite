@@ -1,0 +1,34 @@
+{
+  "id": "edview-f16521e26f291050b574",
+  "name": "IGameViewUI",
+  "description": "控制 Game 页并订阅游戏输出尺寸变化。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IGameViewUI",
+      "header": "IGameViewUI.h",
+      "source": "GameSprout/View/Interface/IGameViewUI.h",
+      "signatures": [
+        {
+          "line": 7,
+          "condition": "",
+          "declaration": "class IGameViewUI : public GameSproutEditor::IGameSproutView",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "尚未建立输出，或存在同一 owner 的订阅",
+          "effect": "前者读取零尺寸，后者拒绝重复注册。等待尺寸通知或复用已有连接。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程操作界面。",
+      "lifetime": "回调绑定到订阅者地址，销毁接收方前用原 owner 注销。输出尺寸按值复制。",
+      "usage": "先注册尺寸回调，再读取一次 GetViewportSize。按实际输出像素换算输入，避免把停靠区或逻辑像素尺寸当作渲染分辨率。",
+      "example": "void Example(IGameViewUI& view, QWidget& owner, IGameViewUI::fViewportSizeCallback resize) {\n    if (!view.RegisterViewportSizeCallback(&owner, resize)) return;\n    resize(view.GetViewportSize());\n    // 释放 owner 前执行 view.UnregisterViewportSizeCallback(&owner)。\n}"
+    }
+  }
+}

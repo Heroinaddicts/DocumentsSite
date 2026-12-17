@@ -1,0 +1,63 @@
+{
+  "id": "edmod-5b055e701bfd7c0f54f3",
+  "name": "IServerGamePorts::LoadGamePorts",
+  "description": "按登记服务器ID异步读取可分配端口与修订令牌。",
+  "order": 111,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IServerGamePorts::LoadGamePorts",
+      "header": "IServerManager.h",
+      "source": "GameSprout/Module/Interface/IServerManager.h",
+      "signatures": [
+        {
+          "line": 111,
+          "condition": "",
+          "declaration": "virtual std::uint64_t LoadGamePorts(const std::string& serverId, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "serverId",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "已登记的服务器标识。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "description": "返回本次请求编号，0表示未受理，非零时另等异步完成。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未能登记请求，返回0。",
+          "effect": "不等待该编号的后续通知。检查error。"
+        }
+      ],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "从IServerManager动态取得端口扩展。监听者须公开继承两个监听接口，并通过IServerManager登记与解绑。保存时传回上次读取的Revision。",
+      "example": "void example(IServerGamePorts& service, const std::string& serverId) {\n    std::string error;\n    const auto requestId = service.LoadGamePorts(serverId, error);\n    if (!requestId) return;\n}"
+    }
+  }
+}

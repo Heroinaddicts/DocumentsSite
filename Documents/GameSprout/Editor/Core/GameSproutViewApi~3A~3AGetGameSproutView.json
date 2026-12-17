@@ -1,0 +1,52 @@
+{
+  "id": "edcore-10a4cf35d7f46f34ba06",
+  "name": "GameSproutViewApi::GetGameSproutView",
+  "description": "按名称查找界面并静态转为指定接口，调用方保证类型正确。",
+  "order": 29,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutEditor::GameSproutViewApi::GetGameSproutView",
+      "header": "GameSproutEditorApi.h",
+      "source": "GameSprout/GameSproutEditor/Api/GameSproutEditorApi.h",
+      "signatures": [
+        {
+          "line": 29,
+          "condition": "",
+          "declaration": "template<typename V>\nV * GetGameSproutView(const std::string &name) const;",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "注册时的插件名，例如Project或ConsoleUI，不含接口前缀I。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "V*",
+              "description": "返回宿主持有的界面插件指针，未找到时为nullptr。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "名称没有匹配已加载插件。",
+          "effect": "结果为nullptr。检查注册名和加载顺序后再使用。"
+        }
+      ],
+      "threading": "由编辑器主线程装配和调度，不能跨线程调用界面或在更新钩子里轮询业务模块。",
+      "lifetime": "接口和上下文由宿主持有，插件仅在自身有效阶段借用。Release中先解绑监听与扩展。",
+      "usage": "使用插件注册名和配套接口类型。模板查询在按名查找后直接强制转换，类型错误不能靠空指针检查识别。",
+      "example": "auto* target = editor.GetGameSproutView<IConsoleUI>(\"ConsoleUI\");\nif (!target) return;"
+    }
+  }
+}

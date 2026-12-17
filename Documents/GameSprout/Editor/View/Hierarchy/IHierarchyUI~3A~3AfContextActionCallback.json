@@ -1,0 +1,35 @@
+{
+  "id": "edview-b92c929315ce81d295d0",
+  "name": "IHierarchyUI::fContextActionCallback",
+  "description": "接收层级菜单的无参命令。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "IHierarchyUI::fContextActionCallback",
+      "header": "IHierarchyUI.h",
+      "source": "GameSprout/View/Interface/IHierarchyUI.h",
+      "signatures": [
+        {
+          "line": 31,
+          "condition": "",
+          "declaration": "using fContextActionCallback=void(*)();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。接收层级菜单的无参命令。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "Launch 注册，Release 先按原 owner 注销全组扩展，再销毁捕获对象和页面。上下文只含身份值，执行操作前重新确认目标。",
+      "usage": "使用无捕获函数。执行时通过 GetActionContext 读取当前目标，避免持有上次菜单的选择快照。",
+      "example": "void Example(IHierarchyUI& view, QWidget& owner, QAction& action) {\n    IHierarchyUI::fContextActionCallback command = [] { qDebug() << \"执行层级命令\"; };\n    view.RegisterContextAction(&owner, {action.text().toStdString()}, command);\n}"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "edview-ae98209f9da8902e3e1c",
+  "name": "ILightingUI",
+  "description": "提供灯光组件编辑与环境照明窗口。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ILightingUI",
+      "header": "ILightingUI.h",
+      "source": "GameSprout/View/Interface/ILightingUI.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "class ILightingUI : public GameSproutEditor::IGameSproutView",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "环境照明窗口尚未建立",
+          "effect": "Show 不创建灯光，也不会临时补建窗口。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程操作界面。",
+      "lifetime": "窗口归 LightingUI，组件页归 Inspector。卸载前先解除菜单与扩展注册。",
+      "usage": "选择灯光对象后在 Inspector 修改组件。Show 显示环境照明窗口，Hide 同时隐藏环境窗口与错误提示。",
+      "example": "void Example(GameSproutEditor::GameSproutViewApi& editor) {\n    auto* view = editor.GetGameSproutView<ILightingUI>(\"LightingUI\");\n    if (!view) return;\n    view->Show();\n}"
+    }
+  }
+}

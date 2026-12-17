@@ -1,0 +1,35 @@
+{
+  "id": "edview-457c998a3eab1b80052b",
+  "name": "ISceneEditorUI::RefreshDocumentActions",
+  "description": "根据当前外部文档与场景状态重新计算菜单可用性。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneEditorUI::RefreshDocumentActions",
+      "header": "ISceneEditorUI.h",
+      "source": "GameSprout/View/Interface/ISceneEditorUI.h",
+      "signatures": [
+        {
+          "line": 19,
+          "condition": "",
+          "declaration": "virtual void RefreshDocumentActions();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。根据当前外部文档与场景状态重新计算菜单可用性。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "由编辑器持有。退出时先注销文档处理器。队列操作需检查宿主仍在、目标文档未被替换。",
+      "usage": "在文档激活、退出或保存条件变化后调用。无需反复注销重注册，也不应每帧调用。",
+      "example": "void Example(ISceneEditorUI& ui) {\n    ui.RefreshDocumentActions();\n}"
+    }
+  }
+}

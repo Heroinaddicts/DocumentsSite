@@ -1,0 +1,47 @@
+{
+  "id": "edview-06eb58e956c834122fcb",
+  "name": "InspectorPanel::TracksAsset",
+  "description": "判断当前页面是否还依赖某个变更的资源。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "InspectorPanel::TracksAsset",
+      "header": "InspectorPanel.h",
+      "source": "GameSprout/View/Interface/InspectorPanel.h",
+      "signatures": [
+        {
+          "line": 71,
+          "condition": "",
+          "declaration": "virtual bool TracksAsset(const std::string&) const;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待检查的源资源 GUID 字符串",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "额外依赖匹配返回 true，默认 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由检查器在 Qt 主线程调用或接收。选择变更可能导致页面刷新，回调结束后重新确认目标。",
+      "lifetime": "扩展实例由功能 View 持有，页面由 Qt 父控件持有。先注销扩展再销毁实现。切换目标或 Deactivate 后不保留资源或运行节点指针。",
+      "usage": "宿主也会检查直接选择的资源。此入口用于识别引用资源变化并触发刷新，按已有身份快速判断。",
+      "example": "void Example(InspectorPanel& ui, const std::string& guid) {\n    if (ui.TracksAsset(guid)) qDebug() << \"依赖有变化\";\n}"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "edmod-7c3f778b341af076f7d9",
+  "name": "ScriptCompileSource",
+  "description": "关联一份脚本源与稳定资产身份。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ScriptCompileSource",
+      "header": "IScriptCompiler.h",
+      "source": "GameSprout/Module/Interface/IScriptCompiler.h",
+      "signatures": [
+        {
+          "line": 4,
+          "condition": "",
+          "declaration": "struct ScriptCompileSource {\n    std::string Path;\n    std::string SourceGuid;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Path",
+          "type": "std::string",
+          "value": "",
+          "description": "相对Assets的源路径，不传.meta。"
+        },
+        {
+          "name": "SourceGuid",
+          "type": "std::string",
+          "value": "",
+          "description": "源GUID。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "以完整项目源码、元数据和SDK构建指纹。生成结果按值交付，加载候选库前复核库摘要和字段模式。",
+      "example": "void inspect(const ScriptCompileSource& data) {\n    const auto& field1 = data.Path;\n    const auto& field2 = data.SourceGuid;\n}"
+    }
+  }
+}

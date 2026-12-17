@@ -1,0 +1,47 @@
+{
+  "id": "edmod-3b200d4626b628334302",
+  "name": "ITips::UnregisterListener",
+  "description": "移除后台任务通知与取消的变化监听，按监听对象地址识别。",
+  "order": 36,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ITips::UnregisterListener",
+      "header": "ITips.h",
+      "source": "GameSprout/Module/Interface/ITips.h",
+      "signatures": [
+        {
+          "line": 36,
+          "condition": "",
+          "declaration": "virtual void UnregisterListener(ITipsListener*) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "ITipsListener*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "监听对象地址，解绑时使用原地址。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。移除后台任务通知与取消的变化监听，按监听对象地址识别。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "在主线程发布进度和终态。取消请求只改变处理阶段，实际结束时再提交成功、失败或已取消。先登记监听，再取得初始状态。",
+      "example": "void example(ITips& service, ITipsListener* arg1) {\n    service.UnregisterListener(arg1);\n}"
+    }
+  }
+}

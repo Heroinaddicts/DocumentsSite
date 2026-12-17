@@ -1,0 +1,6 @@
+{
+  "id": "edmod-7a7454e2f2434fda916f",
+  "name": "VegetationAssetLimits",
+  "description": "植被源文件读取预算。作者服务与导入器读取JSON源前使用相同的字节上限，避免读入过大的源。",
+  "order": 500
+}

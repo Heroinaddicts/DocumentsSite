@@ -1,0 +1,66 @@
+{
+  "id": "edmod-0abeb30a255d171e19a2",
+  "name": "ShaderCompileResult",
+  "description": "汇总编译成败、反射描述及各目标代码。",
+  "order": 38,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ShaderCompileResult",
+      "header": "IShaderCompiler.h",
+      "source": "GameSprout/Module/Interface/IShaderCompiler.h",
+      "signatures": [
+        {
+          "line": 38,
+          "condition": "",
+          "declaration": "struct ShaderCompileResult {\n    bool Success = false;\n    std::string Error;\n    std::string Diagnostics;\n    std::string ReflectionJson = \"{}\";\n    std::vector<ShaderCompiledCode> Codes;\n    std::vector<ShaderCompileDependency> Dependencies;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Success",
+          "type": "bool",
+          "value": "false",
+          "description": "全部编译是否成功。"
+        },
+        {
+          "name": "Error",
+          "type": "std::string",
+          "value": "",
+          "description": "失败原因。"
+        },
+        {
+          "name": "Diagnostics",
+          "type": "std::string",
+          "value": "",
+          "description": "编译器诊断。"
+        },
+        {
+          "name": "ReflectionJson",
+          "type": "std::string",
+          "value": "\"{}\"",
+          "description": "独立反射JSON，不拼入代码。"
+        },
+        {
+          "name": "Codes",
+          "type": "std::vector<ShaderCompiledCode>",
+          "value": "",
+          "description": "目标代码序列。"
+        },
+        {
+          "name": "Dependencies",
+          "type": "std::vector<ShaderCompileDependency>",
+          "value": "",
+          "description": "实际读取的依赖。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "使用受控包含目录和独立工作目录。编译后分别处理代码、反射和依赖摘要，诊断可能包含警告。",
+      "example": "void inspect(const ShaderCompileResult& data) {\n    const auto& field1 = data.Success;\n    const auto& field2 = data.Error;\n    const auto& field3 = data.Diagnostics;\n}"
+    }
+  }
+}

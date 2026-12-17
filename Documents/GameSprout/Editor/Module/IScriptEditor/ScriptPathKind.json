@@ -1,0 +1,54 @@
+{
+  "id": "edmod-c0bc37e1d21ea3bad997",
+  "name": "ScriptPathKind",
+  "description": "标识递归字段路径的单步寻址方式。",
+  "order": 54,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "ScriptPathKind",
+      "header": "IScriptEditor.h",
+      "source": "GameSprout/Module/Interface/IScriptEditor.h",
+      "signatures": [
+        {
+          "line": 54,
+          "condition": "",
+          "declaration": "enum class ScriptPathKind : uint8_t { Member, Element, EntryKey, EntryValue };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Member",
+          "type": "ScriptPathKind",
+          "value": "0",
+          "description": "结构体成员。"
+        },
+        {
+          "name": "Element",
+          "type": "ScriptPathKind",
+          "value": "1",
+          "description": "序列元素。"
+        },
+        {
+          "name": "EntryKey",
+          "type": "ScriptPathKind",
+          "value": "2",
+          "description": "字典键。"
+        },
+        {
+          "name": "EntryValue",
+          "type": "ScriptPathKind",
+          "value": "3",
+          "description": "字典值。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "选择对象时读取一次快照，再由事件驱动刷新。会话或世界变化后重新定位目标，不能持有旧字段地址。",
+      "example": "constexpr ScriptPathKind selected = ScriptPathKind::Member;"
+    }
+  }
+}

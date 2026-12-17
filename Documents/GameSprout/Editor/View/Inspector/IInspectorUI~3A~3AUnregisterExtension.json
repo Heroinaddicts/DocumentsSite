@@ -1,0 +1,47 @@
+{
+  "id": "edview-6653c83a70aba50e4bd8",
+  "name": "IInspectorUI::UnregisterExtension",
+  "description": "注销扩展，清除对应附加区及主页面。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IInspectorUI::UnregisterExtension",
+      "header": "IInspectorUI.h",
+      "source": "GameSprout/View/Interface/IInspectorUI.h",
+      "signatures": [
+        {
+          "line": 27,
+          "condition": "",
+          "declaration": "virtual void UnregisterExtension(IInspectorExtension* extension) = 0;",
+          "parameters": [
+            {
+              "name": "extension",
+              "type": "IInspectorExtension*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "注册时使用的扩展实例",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。注销扩展，清除对应附加区及主页面。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "扩展实例由功能 View 持有，页面由 Qt 父控件持有。先注销扩展再销毁实现。切换目标或 Deactivate 后不保留资源或运行节点指针。",
+      "usage": "宿主还会停用缓存页面，因为其组件编辑器可能来自当前扩展。未匹配时不处理。应在扩展实现仍存活时调用。",
+      "example": "void Example(IInspectorUI& ui, IInspectorExtension& ext) {\n    ui.UnregisterExtension(&ext);\n}"
+    }
+  }
+}

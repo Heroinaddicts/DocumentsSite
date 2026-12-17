@@ -1,0 +1,35 @@
+{
+  "id": "edview-9b31c37c75ce9e05d5a7",
+  "name": "InspectorObjectChanges::Empty",
+  "description": "判断当前对象刷新批次是否没有变更标记。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "InspectorObjectChanges::Empty",
+      "header": "InspectorPanel.h",
+      "source": "GameSprout/View/Interface/InspectorPanel.h",
+      "signatures": [
+        {
+          "line": 36,
+          "condition": "",
+          "declaration": "bool Empty() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "仅 Header 为假且两个组件集合都为空时返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "值本身不调度线程。宿主在编辑器主线程读取或传递，跨调用使用需核对当前上下文。",
+      "lifetime": "只读取当前值，无外部资源依赖。",
+      "usage": "用于过滤空的局部更新。观察者要求的重载仍可单独触发。",
+      "example": "void Example(InspectorObjectChanges& ui) {\n    if (ui.Empty()) return;\n}"
+    }
+  }
+}

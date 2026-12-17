@@ -1,0 +1,72 @@
+{
+  "id": "edmod-5443430073ff9661f4f2",
+  "name": "RemotePlayPhase",
+  "description": "描述远程会话的探测、启动和回收状态。",
+  "order": 132,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "RemotePlayPhase",
+      "header": "IServerManager.h",
+      "source": "GameSprout/Module/Interface/IServerManager.h",
+      "signatures": [
+        {
+          "line": 132,
+          "condition": "",
+          "declaration": "enum class RemotePlayPhase { Idle, Preparing, Starting, Ready, Stopping, Released, Failed };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Idle",
+          "type": "RemotePlayPhase",
+          "value": "0",
+          "description": "空闲或探测完成。"
+        },
+        {
+          "name": "Preparing",
+          "type": "RemotePlayPhase",
+          "value": "1",
+          "description": "正在探测或准备。"
+        },
+        {
+          "name": "Starting",
+          "type": "RemotePlayPhase",
+          "value": "2",
+          "description": "正在启动。"
+        },
+        {
+          "name": "Ready",
+          "type": "RemotePlayPhase",
+          "value": "3",
+          "description": "可用端点已就绪。"
+        },
+        {
+          "name": "Stopping",
+          "type": "RemotePlayPhase",
+          "value": "4",
+          "description": "取消或清理中。"
+        },
+        {
+          "name": "Released",
+          "type": "RemotePlayPhase",
+          "value": "5",
+          "description": "已释放，终态。"
+        },
+        {
+          "name": "Failed",
+          "type": "RemotePlayPhase",
+          "value": "6",
+          "description": "执行失败，终态。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "使用登记ID定位目标。目录操作的请求号关联进度和完成，登录凭据不得写入日志，指纹须用户明确核对。",
+      "example": "constexpr RemotePlayPhase selected = RemotePlayPhase::Idle;"
+    }
+  }
+}

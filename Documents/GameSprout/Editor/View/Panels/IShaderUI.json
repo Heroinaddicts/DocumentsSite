@@ -1,0 +1,34 @@
+{
+  "id": "edview-e63a0dfa2dcf3111d788",
+  "name": "IShaderUI",
+  "description": "在 Project 注册着色器和材质创建菜单。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IShaderUI",
+      "header": "IShaderUI.h",
+      "source": "GameSprout/View/Interface/IShaderUI.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "class IShaderUI : public GameSproutEditor::IGameSproutView",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "尚无创建对话框",
+          "effect": "Show 无操作，不创建任何文件。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程操作界面。",
+      "lifetime": "创建命令以 ShaderUI 为 owner，卸载时从 Project 注销。对话框归本功能管理。",
+      "usage": "在 Project 选择目标目录，通过创建菜单发起 Unlit 着色器或材质创建。Show 只能恢复当前创建对话框。",
+      "example": "void Example(GameSproutEditor::GameSproutViewApi& editor) {\n    auto* view = editor.GetGameSproutView<IShaderUI>(\"ShaderUI\");\n    if (!view) return;\n    view->Show();\n}"
+    }
+  }
+}

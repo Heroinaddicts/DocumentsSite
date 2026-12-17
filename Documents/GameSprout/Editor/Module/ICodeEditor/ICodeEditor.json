@@ -1,0 +1,29 @@
+{
+  "id": "edmod-641b4ee2770550c1d646",
+  "name": "ICodeEditor",
+  "description": "为工程中的脚本准备代码工程并请求外部编辑器打开源文件，后续结果由状态事件报告。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ICodeEditor",
+      "header": "ICodeEditor.h",
+      "source": "GameSprout/Module/Interface/ICodeEditor.h",
+      "signatures": [
+        {
+          "line": 17,
+          "condition": "",
+          "declaration": "class ICodeEditor : public GameSproutEditor::IGameSproutModule",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "打开脚本前确保源仍在项目内。工程准备与实际唤起会分阶段完成，后续跟踪CodeEditorState。",
+      "example": "auto* service = editor.GetGameSproutModule<ICodeEditor>(\"CodeEditor\");\nif (!service) return;"
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "id": "edview-c32a473edf59980258ee",
+  "name": "SceneToolProjection::Projection",
+  "description": "由 CameraSettings 与物理尺寸生成规范投影矩阵。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "SceneToolProjection::Projection",
+      "header": "SceneToolProjection.h",
+      "source": "GameSprout/View/Interface/SceneToolProjection.h",
+      "signatures": [
+        {
+          "line": 7,
+          "condition": "",
+          "declaration": "inline bool Projection(const GameSproutRuntime::CameraSettings& camera, std::uint32_t width, std::uint32_t height, GameSproutRuntime::Mat4& projection);",
+          "parameters": [
+            {
+              "name": "camera",
+              "type": "const GameSproutRuntime::CameraSettings&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "相机投影参数，透视视场角单位为弧度",
+              "constraints": []
+            },
+            {
+              "name": "width",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "物理像素",
+              "description": "目标宽度，大于零",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "渲染目标对应边的像素数必须为正。"
+                }
+              ]
+            },
+            {
+              "name": "height",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "物理像素",
+              "description": "目标高度，大于零",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "渲染目标对应边的像素数必须为正。"
+                }
+              ]
+            },
+            {
+              "name": "projection",
+              "type": "GameSproutRuntime::Mat4&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "由 Runtime 生成的规范投影矩阵",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true。投影只在构造成功后写入。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "尺寸为零、类型未知、远面不大于近面或计算无效",
+          "effect": "返回 false。"
+        },
+        {
+          "when": "透视近距非正或垂直角不在 (0,π)，正交高度非正或近距为负",
+          "effect": "拒绝该投影。"
+        }
+      ],
+      "threading": "纯数学计算，不访问 Qt 或场景。可并行使用各自的输出变量和只读相机快照。",
+      "lifetime": "输入相机及坐标按调用借用，输出归调用方。仅在成功后使用输出，并匹配同一帧及同一渲染尺寸。",
+      "usage": "使用实际宽高比。右手视图前向为负 Z，反向深度近面为 1、远面为 0，调用方不再次反转。",
+      "example": "void Example(const GameSproutRuntime::RenderedCamera& frame) {\n    GameSproutRuntime::Mat4 projection;\n    if (!SceneToolProjection::Projection(frame.Camera.Projection, frame.Width, frame.Height, projection)) return;\n}"
+    }
+  }
+}

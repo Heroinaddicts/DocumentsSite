@@ -1,0 +1,74 @@
+{
+  "id": "edmod-fc4600856a9e57c53798",
+  "name": "IAssetSourceDeletion::MoveInspectedSource",
+  "description": "提交已检查的票据，完成回调分别报告操作结果与源是否移除。",
+  "order": 565,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAssetSourceDeletion::MoveInspectedSource",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 565,
+          "condition": "",
+          "declaration": "virtual bool MoveInspectedSource(const std::shared_ptr<IAssetDeleteInspection>& ticket, std::function<void(bool success, bool removed, const std::string& error)> completed, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "ticket",
+              "type": "const std::shared_ptr<IAssetDeleteInspection>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "已通过后台检查的删除票据。",
+              "constraints": []
+            },
+            {
+              "name": "completed",
+              "type": "std::function<void (bool, bool, const std::string&)>",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "操作结束时接收实际结果的回调。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "false表示票据未获受理。true表示等待数据库处理后的完成回调，部分失败时也要检查removed。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "请求未被接受。",
+          "effect": "返回false，不将操作显示为已完成。读取error了解拒绝原因。"
+        }
+      ],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "受理后由主线程回调一次，服务释放时不再投递。错误引用仅在回调内有效，回调应保护界面对象的生命周期。",
+      "usage": "完成后台检查及主线程保护复核后才提交票据。数据库处理完毕后检查success与removed，部分失败时removed仍可能为true。",
+      "example": "void example(IAssetSourceDeletion& service, const std::shared_ptr<IAssetDeleteInspection>& ticket, std::function<void (bool, bool, const std::string&)> completed) {\n    std::string error;\n    if (!service.MoveInspectedSource(ticket, completed, error)) return;\n}"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "edmod-28ff4f0139d5c4c037ad",
+  "name": "IAsyncPlaySession::CancelBeginPlaySession",
+  "description": "取消未发布的播放世界并丢弃回调，已发布会话改用EndPlaySession。",
+  "order": 239,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAsyncPlaySession::CancelBeginPlaySession",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 239,
+          "condition": "",
+          "declaration": "virtual bool CancelBeginPlaySession() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示未发布候选已取消，回调被丢弃。false时检查是否已进入播放或正在原子发布。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "主线程执行文档事务，编辑回调不重入场景管理器。耗时准备由任务系统处理。",
+      "lifetime": "运行对象指针属于活动世界，切换或重建后重新解析。历史中的函数可能多次执行，捕获稳定身份与值。",
+      "usage": "成功提交后在后续更新中完成。取消或释放会丢弃回调并回滚未发布候选。已经进入播放时改用EndPlaySession。",
+      "example": "void example(IAsyncPlaySession& service) {\n    auto current = service.CancelBeginPlaySession();\n}"
+    }
+  }
+}

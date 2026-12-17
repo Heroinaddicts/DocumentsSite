@@ -1,0 +1,54 @@
+{
+  "id": "edmod-417796f6e01867992afb",
+  "name": "MultiplayerFramePreferences",
+  "description": "表示本机帧偏好及保存状态。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "MultiplayerFramePreferences",
+      "header": "IMultiplayerFramePreferences.h",
+      "source": "GameSprout/Module/Interface/IMultiplayerFramePreferences.h",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "struct MultiplayerFramePreferences {\n    MultiplayerFrameSettings Settings;\n    bool Pending = false;\n    bool Invalid = false;\n    std::string Error;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Settings",
+          "type": "MultiplayerFrameSettings",
+          "value": "",
+          "description": "当前参数。"
+        },
+        {
+          "name": "Pending",
+          "type": "bool",
+          "value": "false",
+          "description": "待处理变更。"
+        },
+        {
+          "name": "Invalid",
+          "type": "bool",
+          "value": "false",
+          "description": "配置无效。"
+        },
+        {
+          "name": "Error",
+          "type": "std::string",
+          "value": "",
+          "description": "读写失败信息。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "从IMultiplayerSession获取可选扩展。保存失败保留之前的设置，Invalid时需先明确保存有效设置再启动窗口客户端。",
+      "example": "void inspect(const MultiplayerFramePreferences& data) {\n    const auto& field1 = data.Settings;\n    const auto& field2 = data.Pending;\n    const auto& field3 = data.Invalid;\n}"
+    }
+  }
+}

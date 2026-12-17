@@ -1,0 +1,203 @@
+{
+  "id": "agenttools-scene-hierarchy",
+  "name": "scene.hierarchy",
+  "description": "现场查询。按原始场景层级读取根节点或指定父对象的直接子节点。",
+  "order": 34,
+  "api": {
+    "RPC": {
+      "kind": "request",
+      "service": "gamesprout",
+      "method": "scene.hierarchy",
+      "source": "GameSprout/Tools/Developer/project_access.py",
+      "access": [
+        {
+          "audience": "Internal",
+          "routing": "instance",
+          "permission": "本地 MCP 客户端通过 stdio 连接指定的 gamesprout 进程。启动 mcp_server.py 时须传 --bundle <知识包目录>。再传 --project <工程绝对路径>。Assets 必须是目录，解析后须位于授权工程内。还需 --editor <私有会话文件绝对路径>，编辑器以 --developer-bridge=<同一文件> 打开相同工程。",
+          "example": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"scene.hierarchy\",\"arguments\":{}}}"
+        }
+      ],
+      "timeoutMs": 6000,
+      "request": [
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "defaultValue": "0",
+          "unit": "",
+          "min": "0",
+          "max": "2147483647",
+          "enum": [],
+          "description": "从 0 开始的起始位置。"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "defaultValue": "50",
+          "unit": "项",
+          "min": "1",
+          "max": "200",
+          "enum": [],
+          "description": "单页最多返回的条目数。"
+        },
+        {
+          "name": "parentId",
+          "type": "string",
+          "required": false,
+          "defaultValue": null,
+          "unit": "字符",
+          "min": "1",
+          "max": "20",
+          "enum": [],
+          "description": "传入上一层的 objectId，省略时使用活动场景根。按非零 uint64 的十进制字符串传递，不带前导零。"
+        }
+      ],
+      "response": [
+        {
+          "name": "source",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "live-editor"
+          ],
+          "description": "数据来自本次编辑器连接。"
+        },
+        {
+          "name": "result",
+          "type": "object",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "编辑器返回的工具结果。"
+        },
+        {
+          "name": "result.sceneId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "当前场景的运行时身份，十进制字符串。"
+        },
+        {
+          "name": "result.parentId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "此次查询实际使用的父对象或场景根身份。"
+        },
+        {
+          "name": "result.total",
+          "type": "integer",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "直接子节点总数。"
+        },
+        {
+          "name": "result.offset",
+          "type": "integer",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "本页起始位置。"
+        },
+        {
+          "name": "result.items",
+          "type": "array",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "本页的直接子节点。"
+        },
+        {
+          "name": "result.items[].objectId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "子节点运行时身份，可用作下一层的 parentId。"
+        },
+        {
+          "name": "result.items[].fileId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "已有文档身份，没有时为 \"0\"。读取不会创建身份。"
+        },
+        {
+          "name": "result.items[].name",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "节点当前名称，改名时原样传给 expectedName。"
+        },
+        {
+          "name": "result.items[].childCount",
+          "type": "integer",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "该子节点的直接子节点数量。"
+        },
+        {
+          "name": "result.items[].activeSelf",
+          "type": "boolean",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "节点自己的启用标记，不包含祖先造成的影响。"
+        }
+      ],
+      "event": [],
+      "errors": [],
+      "idempotency": "只读，每次重新读取对应数据。现场可能在两次请求间变化。",
+      "retry": "先核对连接、工程和当前身份。现场已变化时重新读取上游数据，分页从头开始。",
+      "cancel": "没有独立的取消工具。结束等待不保证对端处理已经停止。",
+      "usage": "从 tools/list 确认已授权此工具。该工具不接收 sceneId，也没有 hasMore 字段。核对响应 sceneId 和 parentId 后再合并页面，offset + items.length 达到 total 即结束。读取的是场景对象顺序，不应用层级视图的虚拟分组或隐藏规则。示例取自隔离编辑器测试宿主，使用时应重新取得本次工程的标识。\n\n示例通过 tools/call 调用。请求表对应 params.arguments，拒绝额外参数。响应表对应成功返回的 result.structuredContent。失败先查 result.isError 和 content[0].text。无活动场景、父对象不在当前场景或读取期间层级改变时可失败。本地通道交换的等待上限为 6 秒，断线或工程不符时不会退回磁盘查询。",
+      "exampleRequest": "{}",
+      "exampleResponse": "{\"source\":\"live-editor\",\"result\":{\"items\":[{\"activeSelf\":true,\"childCount\":0,\"fileId\":\"1\",\"name\":\"Main Camera\",\"objectId\":\"8\"},{\"activeSelf\":true,\"childCount\":1,\"fileId\":\"5\",\"name\":\"Sample\",\"objectId\":\"9\"},{\"activeSelf\":true,\"childCount\":0,\"fileId\":\"9\",\"name\":\"Vegetation\",\"objectId\":\"10\"},{\"activeSelf\":true,\"childCount\":0,\"fileId\":\"12\",\"name\":\"Logic\",\"objectId\":\"11\"}],\"offset\":0,\"parentId\":\"7\",\"sceneId\":\"7\",\"total\":4}}",
+      "exampleEvent": ""
+    }
+  }
+}

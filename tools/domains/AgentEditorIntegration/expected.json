@@ -1,0 +1,184 @@
+[
+  {
+    "project": "GameSprout",
+    "language": "C++",
+    "symbol": "IAgentContext",
+    "source": "GameSprout/Module/Interface/IAgentContextCreator.h",
+    "kind": "type",
+    "signatures": [
+      {
+        "condition": "",
+        "declaration": "class IAgentContext {\npublic:\n    virtual ~IAgentContext() {}\n\n    virtual IAgentToolDefine * CreateToolDefine(const QString & cmd) = 0;\n\n    virtual IAgentToolCallResult * CreateToolCallResult(const QString & cmd) = 0;\n\n    virtual QString ConvertToQJsonString() const = 0;\n};"
+      }
+    ]
+  },
+  {
+    "project": "GameSprout",
+    "language": "C++",
+    "symbol": "IAgentContext::ConvertToQJsonString",
+    "source": "GameSprout/Module/Interface/IAgentContextCreator.h",
+    "kind": "method",
+    "signatures": [
+      {
+        "condition": "",
+        "declaration": "virtual QString ConvertToQJsonString() const = 0;"
+      }
+    ]
+  },
+  {
+    "project": "GameSprout",
+    "language": "C++",
+    "symbol": "IAgentContext::CreateToolCallResult",
+    "source": "GameSprout/Module/Interface/IAgentContextCreator.h",
+    "kind": "method",
+    "signatures": [
+      {
+        "condition": "",
+        "declaration": "virtual IAgentToolCallResult * CreateToolCallResult(const QString & cmd) = 0;"
+      }
+    ]
+  },
+  {
+    "project": "GameSprout",
+    "language": "C++",
+    "symbol": "IAgentContext::CreateToolDefine",
+    "source": "GameSprout/Module/Interface/IAgentContextCreator.h",
+    "kind": "method",
+    "signatures": [
+      {
+        "condition": "",
+        "declaration": "virtual IAgentToolDefine * CreateToolDefine(const QString & cmd) = 0;"
+      }
+    ]
+  },
+  {
+    "project": "GameSprout",
+    "language": "C++",
+    "symbol": "IAgentContextCreator",
+    "source": "GameSprout/Module/Interface/IAgentContextCreator.h",
+    "kind": "type",
+    "signatures": [
+      {
+        "condition": "",
+        "declaration": "class IAgentContextCreator : public GameSproutEditor::IGameSproutModule {\npublic:\n    virtual ~IAgentContextCreator() {}\n};"
+      }
+    ]
+  },
+  {
+    "project": "GameSprout",
+    "language": "C++",
+    "symbol": "IAgentToolCall",
+    "source": "GameSprout/Module/Interface/IAgentContextCreator.h",
+    "kind": "type",
+    "signatures": [
+      {
+        "condition": "",
+        "declaration": "class IAgentToolCall {\npublic:\n    virtual ~IAgentToolCall() {}\n\n    virtual IAgentToolCallResult * Call() = 0;\n};"
+      }
+    ]
+  },
+  {
+    "project": "GameSprout",
+    "language": "C++",
+    "symbol": "IAgentToolCall::Call",
+    "source": "GameSprout/Module/Interface/IAgentContextCreator.h",
+    "kind": "method",
+    "signatures": [
+      {
+        "condition": "",
+        "declaration": "virtual IAgentToolCallResult * Call() = 0;"
+      }
+    ]
+  },
+  {
+    "project": "GameSprout",
+    "language": "C++",
+    "symbol": "IAgentToolCallResult",
+    "source": "GameSprout/Module/Interface/IAgentContextCreator.h",
+    "kind": "type",
+    "signatures": [
+      {
+        "condition": "",
+        "declaration": "class IAgentToolCallResult {\npublic:\n    virtual ~IAgentToolCallResult() {}\n};"
+      }
+    ]
+  },
+  {
+    "project": "GameSprout",
+    "language": "C++",
+    "symbol": "IAgentToolDefine",
+    "source": "GameSprout/Module/Interface/IAgentContextCreator.h",
+    "kind": "type",
+    "signatures": [
+      {
+        "condition": "",
+        "declaration": "class IAgentToolDefine {\npublic:\n    virtual ~IAgentToolDefine() {}\n\n    virtual void AddArgsDefine(const QString & name, const eAgentValue argsType, const QString & desc) = 0;\n};"
+      }
+    ]
+  },
+  {
+    "project": "GameSprout",
+    "language": "C++",
+    "symbol": "IAgentToolDefine::AddArgsDefine",
+    "source": "GameSprout/Module/Interface/IAgentContextCreator.h",
+    "kind": "method",
+    "signatures": [
+      {
+        "condition": "",
+        "declaration": "virtual void AddArgsDefine(const QString & name, const eAgentValue argsType, const QString & desc) = 0;"
+      }
+    ]
+  },
+  {
+    "project": "GameSprout",
+    "language": "C++",
+    "symbol": "eAgentValue",
+    "source": "GameSprout/Module/Interface/IAgentContextCreator.h",
+    "kind": "enum",
+    "signatures": [
+      {
+        "condition": "",
+        "declaration": "enum class eAgentValue : uint8_t {\n    UInt8 = 0,\n    UInt16 = 1,\n    UInt32 = 2,\n    UInt64 = 3,\n    Int8 = 4,\n    Int16 = 5,\n    Int32 = 6,\n    Int64 = 7,\n    String = 8,\n    Bool = 9,\n    Float = 10,\n    Double = 11\n};"
+      }
+    ]
+  },
+  {
+    "project": "GameSprout",
+    "language": "C++",
+    "symbol": "IAgentLocal",
+    "source": "GameSprout/Module/Interface/IAgentLocal.h",
+    "kind": "type",
+    "signatures": [
+      {
+        "condition": "",
+        "declaration": "class IAgentLocal : public GameSproutEditor::IGameSproutModule {\npublic:\n    virtual ~IAgentLocal() {}\n};"
+      }
+    ]
+  },
+  {
+    "project": "GameSprout",
+    "language": "C++",
+    "symbol": "IDeveloperBridge",
+    "source": "GameSprout/Module/Interface/IDeveloperBridge.h",
+    "kind": "type",
+    "signatures": [
+      {
+        "condition": "",
+        "declaration": "class IDeveloperBridge : public GameSproutEditor::IGameSproutModule {\npublic:\n    ~IDeveloperBridge() override = default;\n};"
+      }
+    ]
+  },
+  {
+    "project": "GameSprout",
+    "language": "C++",
+    "symbol": "IAgentWindowUI",
+    "source": "GameSprout/View/Interface/IAgentWindowUI.h",
+    "kind": "type",
+    "signatures": [
+      {
+        "condition": "",
+        "declaration": "class IAgentWindowUI : public GameSproutEditor::IGameSproutView {\npublic:\n    virtual ~IAgentWindowUI() {}\n};"
+      }
+    ]
+  }
+]

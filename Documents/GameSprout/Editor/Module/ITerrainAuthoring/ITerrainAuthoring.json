@@ -1,0 +1,29 @@
+{
+  "id": "edmod-5c0b6a0e4877819febc0",
+  "name": "ITerrainAuthoring",
+  "description": "创建、打开和放置分块地形，管理雕刻与材质权重笔触、独立历史、保存及重导入。",
+  "order": 94,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ITerrainAuthoring",
+      "header": "ITerrainAuthoring.h",
+      "source": "GameSprout/Module/Interface/ITerrainAuthoring.h",
+      "signatures": [
+        {
+          "line": 94,
+          "condition": "",
+          "declaration": "class ITerrainAuthoring : public GameSproutEditor::IGameSproutModule",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "地形源有独立历史。笔触提交后仍需保存源，源已保存但导入失败时使用RetryImport，避免重复编辑。",
+      "example": "auto* service = editor.GetGameSproutModule<ITerrainAuthoring>(\"TerrainAuthoring\");\nif (!service) return;"
+    }
+  }
+}

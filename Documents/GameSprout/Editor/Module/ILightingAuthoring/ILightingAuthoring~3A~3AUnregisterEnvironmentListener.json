@@ -1,0 +1,47 @@
+{
+  "id": "edmod-ab2d7a902aa5357c900c",
+  "name": "ILightingAuthoring::UnregisterEnvironmentListener",
+  "description": "移除灯光和环境光照的变化监听，按监听对象地址识别。",
+  "order": 32,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ILightingAuthoring::UnregisterEnvironmentListener",
+      "header": "ILightingAuthoring.h",
+      "source": "GameSprout/Module/Interface/ILightingAuthoring.h",
+      "signatures": [
+        {
+          "line": 32,
+          "condition": "",
+          "declaration": "virtual void UnregisterEnvironmentListener(ILightingEnvironmentListener*) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "ILightingEnvironmentListener*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "监听对象地址，解绑时使用原地址。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。移除灯光和环境光照的变化监听，按监听对象地址识别。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "创建前核对编辑能力，修改时使用当前对象与组件身份。编辑成功后跟随场景事件更新显示。先登记监听，再取得初始状态。",
+      "example": "void example(ILightingAuthoring& service, ILightingEnvironmentListener* arg1) {\n    service.UnregisterEnvironmentListener(arg1);\n}"
+    }
+  }
+}

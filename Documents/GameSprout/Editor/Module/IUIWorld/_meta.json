@@ -1,0 +1,6 @@
+{
+  "id": "edmod-833c490ae9a2fd721f65",
+  "name": "IUIWorld",
+  "description": "编辑器界面组件标记。这些接口标识界面组件类别，创建游戏界面控件请使用IUIAuthoring。",
+  "order": 470
+}

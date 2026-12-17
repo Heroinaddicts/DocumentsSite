@@ -1,0 +1,6 @@
+{
+  "id": "edmod-eac7bfbce6a397349bce",
+  "name": "IConsole",
+  "description": "编辑器日志。日志按UTF-8纯文本展示。勿输出凭据或不必要的用户数据。",
+  "order": 110
+}

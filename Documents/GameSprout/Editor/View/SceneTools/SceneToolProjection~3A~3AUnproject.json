@@ -1,0 +1,134 @@
+{
+  "id": "edview-61465662f320a038cebc",
+  "name": "SceneToolProjection::Unproject",
+  "description": "把屏幕像素还原成单位世界射线及沿射线的两个裁面距离。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "SceneToolProjection::Unproject",
+      "header": "SceneToolProjection.h",
+      "source": "GameSprout/View/Interface/SceneToolProjection.h",
+      "signatures": [
+        {
+          "line": 21,
+          "condition": "",
+          "declaration": "inline bool Unproject(const GameSproutRuntime::RenderCamera& camera, std::uint32_t width, std::uint32_t height, GameSproutRuntime::Vector2 pixel, GameSproutRuntime::WorldRay& ray, double& nearDistance, double& farDistance);",
+          "parameters": [
+            {
+              "name": "camera",
+              "type": "const GameSproutRuntime::RenderCamera&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "与本帧匹配的相机、世界眼点及视图矩阵",
+              "constraints": []
+            },
+            {
+              "name": "width",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "物理像素",
+              "description": "实际目标宽度，非零",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "渲染目标对应边的像素数必须为正。"
+                }
+              ]
+            },
+            {
+              "name": "height",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "物理像素",
+              "description": "实际目标高度，非零",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "渲染目标对应边的像素数必须为正。"
+                }
+              ]
+            },
+            {
+              "name": "pixel",
+              "type": "GameSproutRuntime::Vector2",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "物理像素",
+              "description": "左上原点的有限目标坐标，调用方按需要检查边界",
+              "constraints": []
+            },
+            {
+              "name": "ray",
+              "type": "GameSproutRuntime::WorldRay&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "透视从眼点发射，正交从偏移后的眼平面起射",
+              "constraints": []
+            },
+            {
+              "name": "nearDistance",
+              "type": "double&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "米",
+              "description": "沿单位射线到近面的参数",
+              "constraints": []
+            },
+            {
+              "name": "farDistance",
+              "type": "double&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "米",
+              "description": "沿单位射线到远面的参数",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功写入射线及双精度距离返回 true，失败返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "宽高为零、投影无效、像素非有限、视图不可逆或射线无法归一化",
+          "effect": "返回 false，不使用本次输出。"
+        },
+        {
+          "when": "前向深度非正或计算结果非有限",
+          "effect": "拒绝无效射线，不交换近远面。"
+        }
+      ],
+      "threading": "纯数学计算，不访问 Qt 或场景。可并行使用各自的输出变量和只读相机快照。",
+      "lifetime": "输入相机及坐标按调用借用，输出归调用方。仅在成功后使用输出，并匹配同一帧及同一渲染尺寸。",
+      "usage": "先用投影缩放还原 XY，再用逆视图变换方向。轴向裁距需除以方向的前向深度，离轴时不能直接当作射线距离。",
+      "example": "void Example(const GameSproutRuntime::RenderedCamera& frame, GameSproutRuntime::Vector2 pixel) {\n    GameSproutRuntime::WorldRay ray;\n    double nearT, farT;\n    if (!SceneToolProjection::Unproject(frame.Camera, frame.Width, frame.Height, pixel, ray, nearT, farT)) return;\n    const auto start = ray.GetPoint(nearT);\n}"
+    }
+  }
+}

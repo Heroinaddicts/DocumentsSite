@@ -1,0 +1,35 @@
+{
+  "id": "edview-d151d37114e70641f0b6",
+  "name": "ISceneTool::CancelSceneToolDrag",
+  "description": "中断在途拖动并撤销临时编辑。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneTool::CancelSceneToolDrag",
+      "header": "ISceneTool.h",
+      "source": "GameSprout/View/Interface/ISceneTool.h",
+      "signatures": [
+        {
+          "line": 26,
+          "condition": "",
+          "declaration": "virtual void CancelSceneToolDrag() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。中断在途拖动并撤销临时编辑。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Scene 视口的主线程事件或绘制期间调用。切换工具可同步触发取消和停用。",
+      "lifetime": "Scene 仅借用工具，销毁前按 owner 注销。回调中的帧、指针及绘制列表只在本次调用内借用，跨帧仅留身份和值。",
+      "usage": "Esc、切换工具、重置相机或注销都可能调用。没有在途事务时也应安全返回，不得当成正常提交。",
+      "example": "void Example(ISceneTool& ui) {\n    if (ui.IsSceneToolDragging()) ui.CancelSceneToolDrag();\n}"
+    }
+  }
+}

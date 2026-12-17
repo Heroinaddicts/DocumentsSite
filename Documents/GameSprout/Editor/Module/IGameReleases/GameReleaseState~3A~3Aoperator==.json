@@ -1,0 +1,47 @@
+{
+  "id": "edmod-25c9b89fb29ffcd94966",
+  "name": "GameReleaseState::operator==",
+  "description": "逐字段比较两个GameReleaseState值是否相等。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameReleaseState::operator==",
+      "header": "IGameReleases.h",
+      "source": "GameSprout/Module/Interface/IGameReleases.h",
+      "signatures": [
+        {
+          "line": 16,
+          "condition": "",
+          "declaration": "bool operator==(const GameReleaseState&) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const GameReleaseState&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "同类型的比较对象。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "逐字段比较两个GameReleaseState值是否相等。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "从IGameVersions做dynamic_cast取得可选扩展。指令只报告受理，等待Busy结束并复核Error和版本指向。",
+      "example": "bool compare(const GameReleaseState& left, const GameReleaseState& right) {\n    return left == right;\n}"
+    }
+  }
+}

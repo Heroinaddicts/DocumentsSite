@@ -1,0 +1,35 @@
+{
+  "id": "edmod-0e5d8554bf2b54799303",
+  "name": "IAnimationPreview::ResetAnimationPreview",
+  "description": "重置动画预览及其播放位置。",
+  "order": 24,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAnimationPreview::ResetAnimationPreview",
+      "header": "IAnimationPreview.h",
+      "source": "GameSprout/Module/Interface/IAnimationPreview.h",
+      "signatures": [
+        {
+          "line": 24,
+          "condition": "",
+          "declaration": "virtual void ResetAnimationPreview() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。重置动画预览及其播放位置。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "对象预览使用当前场景的运行时ID。预览被重置时丢弃播放位置，不能用旧对象身份驱动新场景。",
+      "example": "void example(IAnimationPreview& service) {\n    service.ResetAnimationPreview();\n}"
+    }
+  }
+}

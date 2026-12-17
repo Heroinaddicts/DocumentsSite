@@ -1,0 +1,63 @@
+{
+  "id": "edmod-1751f05751b2bc2bb58e",
+  "name": "ISceneManager::QueryComponentByFileID",
+  "description": "按文件身份重新查找组件。",
+  "order": 155,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneManager::QueryComponentByFileID",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 155,
+          "condition": "",
+          "declaration": "virtual GameSproutRuntime::IComponent* QueryComponentByFileID(uint64_t,uint64_t) const;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前对象运行ID。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "对象的组件FileID。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "GameSproutRuntime::IComponent*",
+              "description": "成功时返回借用指针，不可用时返回空。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有对应目标或服务无法提供该对象。",
+          "effect": "检查空指针后停止使用。"
+        }
+      ],
+      "threading": "主线程执行文档事务，编辑回调不重入场景管理器。耗时准备由任务系统处理。",
+      "lifetime": "运行对象指针属于活动世界，切换或重建后重新解析。历史中的函数可能多次执行，捕获稳定身份与值。",
+      "usage": "第一项是当前对象的运行ID，第二项是持久组件FileID。重新打开场景后先根据对象FileID解析新的运行对象。",
+      "example": "void example(ISceneManager& service, uint64_t arg1, uint64_t arg2) {\n    auto current = service.QueryComponentByFileID(arg1, arg2);\n    if (!current) return;\n}"
+    }
+  }
+}

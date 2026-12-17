@@ -1,0 +1,47 @@
+{
+  "id": "edmod-1dde088252a443be257f",
+  "name": "IAssetsPipeline::Invalidate",
+  "description": "作废该GUID过期任务的提交资格。",
+  "order": 120,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAssetsPipeline::Invalidate",
+      "header": "IAssetsPipeline.h",
+      "source": "GameSprout/Module/Interface/IAssetsPipeline.h",
+      "signatures": [
+        {
+          "line": 120,
+          "condition": "",
+          "declaration": "virtual void Invalidate(const Guid & guid) = 0;",
+          "parameters": [
+            {
+              "name": "guid",
+              "type": "const Guid&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "源资源GUID。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。作废该GUID过期任务的提交资格。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "从元数据冻结输入并经任务系统处理。主线程完成回调要区分失效、重试和实际导入成功，按已发布代次取用产物。",
+      "example": "void example(IAssetsPipeline& service, const Guid& guid) {\n    service.Invalidate(guid);\n}"
+    }
+  }
+}

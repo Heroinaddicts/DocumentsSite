@@ -1,0 +1,35 @@
+{
+  "id": "edmod-fc0b416df050676e4104",
+  "name": "IModelImportSettings::GetAnimationClips",
+  "description": "读取模型动画片段规则。片段按源Take名称匹配。",
+  "order": 194,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IModelImportSettings::GetAnimationClips",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 194,
+          "condition": "",
+          "declaration": "virtual const std::vector<AnimationClipImportOptions>& GetAnimationClips() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const std::vector<AnimationClipImportOptions>&",
+              "description": "返回借用的只读引用。读取模型动画片段规则。片段按源Take名称匹配。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "元数据和设置由资产管理器持有，删除源或释放模块前停止借用。跨事件保存GUID，重新查询后再使用。",
+      "usage": "从IAssetMeta取得导入设置并用dynamic_cast核对类型。片段按源Take名称匹配。修改设置对象不会自动发布。提交时校验编辑基准并跟踪导入事件。",
+      "example": "void example(IModelImportSettings& service) {\n    const auto& current = service.GetAnimationClips();\n}"
+    }
+  }
+}

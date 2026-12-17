@@ -1,0 +1,35 @@
+{
+  "id": "edmod-4b2ebcd9a84e72ebf325",
+  "name": "IAnimationPreviewListener::OnAnimationPreviewReset",
+  "description": "清空已失效的对象片段预览状态。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAnimationPreviewListener::OnAnimationPreviewReset",
+      "header": "IAnimationPreview.h",
+      "source": "GameSprout/Module/Interface/IAnimationPreview.h",
+      "signatures": [
+        {
+          "line": 14,
+          "condition": "",
+          "declaration": "virtual void OnAnimationPreviewReset();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。清空已失效的对象片段预览状态。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "对象预览使用当前场景的运行时ID。预览被重置时丢弃播放位置，不能用旧对象身份驱动新场景。先登记监听，再取得初始状态。",
+      "example": "void example(IAnimationPreviewListener& service) {\n    service.OnAnimationPreviewReset();\n}"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "edview-fc8b733eebe9330ba4e9",
+  "name": "InspectorSection::Load",
+  "description": "以检查器解析出的对象判定并加载附加区域。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "InspectorSection::Load",
+      "header": "InspectorPanel.h",
+      "source": "GameSprout/View/Interface/InspectorPanel.h",
+      "signatures": [
+        {
+          "line": 89,
+          "condition": "",
+          "declaration": "virtual bool Load(const InspectorTarget&,bool changed,std::string& error)=0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const InspectorTarget&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前目标，可能是被锁定的节点",
+              "constraints": []
+            },
+            {
+              "name": "changed",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前目标身份相对上次是否改变",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "有错误时填写说明，不适用时可留空",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示展示此区，false 表示隐藏，不替换主面板。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由检查器在 Qt 主线程调用或接收。选择变更可能导致页面刷新，回调结束后重新确认目标。",
+      "lifetime": "附加区只借用本次解析的目标，切换场景或锁定对象时必须重新核验。",
+      "usage": "重新按身份查询附加信息。失效或不适用时主动清理相关状态，不能依赖每次隐藏都调用 Deactivate。",
+      "example": "void Example(InspectorSection& ui, const InspectorTarget& target) {\n    std::string error;\n    const bool show = ui.Load(target, false, error);\n    ui.setVisible(show);\n}"
+    }
+  }
+}

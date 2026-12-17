@@ -1,0 +1,47 @@
+{
+  "id": "edview-6921fbdf045aec107a80",
+  "name": "IPlayModeUI::DetachToolbarExtension",
+  "description": "从运行栏摘下扩展，隐藏并清空其 Qt 父控件。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IPlayModeUI::DetachToolbarExtension",
+      "header": "IPlayModeUI.h",
+      "source": "GameSprout/View/Interface/IPlayModeUI.h",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "virtual bool DetachToolbarExtension(QWidget* widget) = 0;",
+          "parameters": [
+            {
+              "name": "widget",
+              "type": "QWidget*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "曾成功挂入当前扩展区的控件",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "已摘下返回 true，空指针或不在扩展布局中返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "控件归扩展方。先解除挂载再销毁控件，宿主退出也会摘下剩余扩展。",
+      "usage": "释放时先断开业务通知，再摘下并由功能方处置控件。",
+      "example": "void Example(IPlayModeUI& ui, QWidget* panel) {\n    if (ui.DetachToolbarExtension(panel)) panel->deleteLater();\n}"
+    }
+  }
+}

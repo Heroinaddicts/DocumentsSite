@@ -1,0 +1,35 @@
+{
+  "id": "edview-5dfe48d5ca6b74f1b85f",
+  "name": "IIDEDocker::Activate",
+  "description": "显示并选中当前标签页。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEDocker::Activate",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 83,
+          "condition": "",
+          "declaration": "virtual void Activate() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。显示并选中当前标签页。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "停靠面板归主窗。内容菜单和子控件由面板管理，移除内容前先断开相关回调，窗口释放后所有借用失效。",
+      "usage": "浮动宿主已最小化时会恢复并抬到前面。不对整个应用请求 activateWindow，适合定位现有面板。",
+      "example": "void Example(IIDEDocker& ui) {\n    if (!ui.IsContentVisible()) ui.Activate();\n}"
+    }
+  }
+}

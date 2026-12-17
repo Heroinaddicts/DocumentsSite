@@ -1,0 +1,52 @@
+{
+  "id": "edcore-7918f2cf114c299a3557",
+  "name": "IGameSproutModule::Initialize",
+  "description": "初始化业务服务和所需资源，成功后执行初始化钩子。",
+  "order": 139,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutEditor::IGameSproutModule::Initialize",
+      "header": "GameSproutEditorApi.h",
+      "source": "GameSprout/GameSproutEditor/Api/GameSproutEditorApi.h",
+      "signatures": [
+        {
+          "line": 139,
+          "condition": "",
+          "declaration": "virtual bool Initialize(GameSproutModuleApi * const api) = 0;",
+          "parameters": [
+            {
+              "name": "api",
+              "type": "GameSproutModuleApi* const",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "宿主借给模块的服务入口，含编辑器查询接口与Foundation。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true允许宿主继续，false中止当前阶段并报告启动失败。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "插件未完成必需准备，返回false。",
+          "effect": "宿主停止启动流程，释放逻辑须能处理仅部分初始化的状态。"
+        }
+      ],
+      "threading": "由编辑器主线程装配和调度，不能跨线程调用界面或在更新钩子里轮询业务模块。",
+      "lifetime": "接口和上下文由宿主持有，插件仅在自身有效阶段借用。Release中先解绑监听与扩展。",
+      "usage": "在插件实现类中覆写，由宿主通过受保护入口调用。宿主先对模块、再对界面执行各阶段。全部Launch及其回调成功后才进入LaunchFinished。实现Release时也要能处理部分初始化。",
+      "example": "bool Initialize(GameSproutEditor::GameSproutModuleApi* api) override {\n    return api && api->_Foundation;\n}"
+    }
+  }
+}

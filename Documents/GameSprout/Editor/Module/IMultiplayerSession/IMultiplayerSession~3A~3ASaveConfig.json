@@ -1,0 +1,58 @@
+{
+  "id": "edmod-4cbd4e380d7afc6cf961",
+  "name": "IMultiplayerSession::SaveConfig",
+  "description": "在空闲期保存目标和客户端参数，修复无效配置。",
+  "order": 68,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IMultiplayerSession::SaveConfig",
+      "header": "IMultiplayerSession.h",
+      "source": "GameSprout/Module/Interface/IMultiplayerSession.h",
+      "signatures": [
+        {
+          "line": 68,
+          "condition": "",
+          "declaration": "virtual bool SaveConfig(const MultiplayerSessionConfig& config, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "config",
+              "type": "const MultiplayerSessionConfig&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本机保存的多人会话选项。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示多人启动参数已保存，原配置读取错误已解除。false时读取本次错误说明。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "本机Hosting跟随编辑器，远程控制器仅属于一局。状态始终对应所选ServerId，Active清除前不要重复启动。",
+      "example": "void example(IMultiplayerSession& service, const MultiplayerSessionConfig& config) {\n    std::string error;\n    if (!service.SaveConfig(config, error)) return;\n}"
+    }
+  }
+}

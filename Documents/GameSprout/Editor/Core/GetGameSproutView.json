@@ -1,0 +1,68 @@
+{
+  "id": "edcore-e811b70c1b19095495f5",
+  "name": "GetGameSproutView",
+  "description": "按插件名拼出I前缀接口并把界面指针赋给已有变量，未找到时为空。",
+  "order": 42,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "GetGameSproutView",
+      "header": "GameSproutEditorApi.h",
+      "source": "GameSprout/GameSproutEditor/Api/GameSproutEditorApi.h",
+      "signatures": [
+        {
+          "line": 42,
+          "condition": "",
+          "declaration": "#define GetGameSproutView(editor, v, name) v = editor->GetGameSproutView<I##name>(#name);",
+          "parameters": [
+            {
+              "name": "editor",
+              "type": "GameSproutEditor::GameSproutViewApi*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "已启动的编辑器查询上下文。",
+              "constraints": []
+            },
+            {
+              "name": "v",
+              "type": "I##name*",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收借用指针的可赋值变量。",
+              "constraints": []
+            },
+            {
+              "name": "name",
+              "type": "identifier",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "无引号且不带I前缀的注册名，须与实际接口匹配。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "名称没有匹配已加载插件。",
+          "effect": "结果为nullptr。检查注册名和加载顺序后再使用。"
+        }
+      ],
+      "threading": "由编辑器主线程装配和调度，不能跨线程调用界面或在更新钩子里轮询业务模块。",
+      "lifetime": "接口和上下文由宿主持有，插件仅在自身有效阶段借用。Release中先解绑监听与扩展。",
+      "usage": "使用插件注册名和配套接口类型。模板查询在按名查找后直接强制转换，类型错误不能靠空指针检查识别。",
+      "example": "IConsoleUI* target = nullptr;\nGetGameSproutView(editor, target, ConsoleUI);\nif (!target) return;"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "edview-6295a3dab3c9c3f66862",
+  "name": "ISceneTool",
+  "description": "功能 View 实现的场景绘制、输入和拖动事务协议。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ISceneTool",
+      "header": "ISceneTool.h",
+      "source": "GameSprout/View/Interface/ISceneTool.h",
+      "signatures": [
+        {
+          "line": 18,
+          "condition": "",
+          "declaration": "class ISceneTool",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有匹配活动场景的已呈现相机帧",
+          "effect": "路由器跳过工具绘制和指针回调，不能沿用上一次的场景对象。"
+        }
+      ],
+      "threading": "视口在主线程转发输入和绘制。切换活动工具会同步取消拖动、通知停用。",
+      "lifetime": "Scene 仅借用工具，销毁前按 owner 注销。回调中的帧、指针及绘制列表只在本次调用内借用，跨帧仅留身份和值。",
+      "usage": "先注册后激活。按下时开始业务事务，移动预览，放开只提交一次，取消回滚。相机导航优先，未消费事件继续交给内建编辑逻辑。",
+      "example": "void Example(ISceneViewUI& view, QWidget& owner, ISceneTool& tool) {\n    if (!view.RegisterSceneTool(&owner, &tool)) return;\n    if (!view.ActivateSceneTool(&tool)) view.UnregisterSceneTools(&owner);\n}"
+    }
+  }
+}

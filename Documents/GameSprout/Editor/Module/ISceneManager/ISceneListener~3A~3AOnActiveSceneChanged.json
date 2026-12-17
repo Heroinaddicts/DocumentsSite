@@ -1,0 +1,35 @@
+{
+  "id": "edmod-b170a8c403f6a1ce23b5",
+  "name": "ISceneListener::OnActiveSceneChanged",
+  "description": "活动场景切换后重新获取场景并丢弃旧指针。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneListener::OnActiveSceneChanged",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 14,
+          "condition": "",
+          "declaration": "virtual void OnActiveSceneChanged() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。活动场景切换后重新获取场景并丢弃旧指针。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "使用当前场景运行ID定位活动对象，持久数据使用FileID。一次历史提交完成后再按事件更新界面，事务回调中禁止重入场景编辑。先登记监听，再取得初始状态。",
+      "example": "void example(ISceneListener& service) {\n    service.OnActiveSceneChanged();\n}"
+    }
+  }
+}

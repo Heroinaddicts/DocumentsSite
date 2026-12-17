@@ -1,0 +1,52 @@
+{
+  "id": "edmod-58dbcc5bf9fa9dfe231c",
+  "name": "IAssetsManager::ReimportAsset",
+  "description": "请求重新导入现有源，后续通过资产事件判断发布结果。",
+  "order": 577,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAssetsManager::ReimportAsset",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 577,
+          "condition": "",
+          "declaration": "virtual bool ReimportAsset(const Guid & guid) = 0;",
+          "parameters": [
+            {
+              "name": "guid",
+              "type": "const Guid&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "源资源GUID。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示重新导入已受理，须从资源事件和GetImportState确认发布。false表示未能受理请求。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "请求未被接受。",
+          "effect": "返回false，不将操作显示为已完成。核对当前状态与目标是否仍有效。"
+        }
+      ],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "元数据和设置由资产管理器持有，删除源或释放模块前停止借用。跨事件保存GUID，重新查询后再使用。",
+      "usage": "使用源GUID查询元数据，使用GUID与LocalID引用产物。先订阅事件再读快照，源写入后还需检查导入状态。",
+      "example": "bool retry(IAssetsManager& assets, const Guid& id) {\n    const auto* meta = assets.QueryAsset(id);\n    if (!meta || meta->GetImportState() != eAssetImportState::Failed) return false;\n    return assets.ReimportAsset(id);\n}"
+    }
+  }
+}

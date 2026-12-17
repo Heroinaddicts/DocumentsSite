@@ -1,0 +1,52 @@
+{
+  "id": "edmod-5e5fb4b5998b5b654eea",
+  "name": "ILDBTable::ForEach",
+  "description": "同步逐条访问，回调返回假正常停止，禁止在回调内操作所属会话。",
+  "order": 36,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ILDBTable::ForEach",
+      "header": "ILocalDatabase.h",
+      "source": "GameSprout/Module/Interface/ILocalDatabase.h",
+      "signatures": [
+        {
+          "line": 36,
+          "condition": "",
+          "declaration": "virtual bool ForEach(const fVisitCallback& callback) const = 0;",
+          "parameters": [
+            {
+              "name": "callback",
+              "type": "const fVisitCallback&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收本次操作结果的回调。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "遍历完成或回调主动停止均返回true。会话不可用或读取失败返回false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "回调为空、会话已关闭或读取出错。",
+          "effect": "ForEach返回false。回调抛出的异常由调用者处理。"
+        }
+      ],
+      "threading": "在主线程串行访问会话。遍历回调中不得再次操作所属会话。",
+      "lifetime": "表随会话销毁，关闭后拒绝操作。访问回调借用数据指针，返回前复制需要保留的内容。",
+      "usage": "在主线程同步访问。会话负责表包装对象，关闭后表拒绝读写。调用方负责销毁自行创建或打开的会话。",
+      "example": "bool readFirst(ILDBTable& table, std::string& first) {\n    first.clear();\n    return table.ForEach([&first](const std::string& key, const void*, int) {\n        first = key;\n        return false;\n    });\n}"
+    }
+  }
+}

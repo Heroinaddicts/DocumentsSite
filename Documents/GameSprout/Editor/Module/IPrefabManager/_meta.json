@@ -1,0 +1,6 @@
+{
+  "id": "edmod-f90a0ca18bbc6cd5b990",
+  "name": "IPrefabManager",
+  "description": "预制体资源、实例和覆盖。遍历实例时使用源身份和场景FileID。应用覆盖会影响源，执行前确认目标和外部修改，保留源写入结果并复核导入。",
+  "order": 280
+}

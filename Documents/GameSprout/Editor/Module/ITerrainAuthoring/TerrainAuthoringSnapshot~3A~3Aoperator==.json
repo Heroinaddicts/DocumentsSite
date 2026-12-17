@@ -1,0 +1,47 @@
+{
+  "id": "edmod-b1328255f55141384100",
+  "name": "TerrainAuthoringSnapshot::operator==",
+  "description": "比较地形编辑器快照的场景归属、修订、源状态和材质层信息。",
+  "order": 39,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "TerrainAuthoringSnapshot::operator==",
+      "header": "ITerrainAuthoring.h",
+      "source": "GameSprout/Module/Interface/ITerrainAuthoring.h",
+      "signatures": [
+        {
+          "line": 39,
+          "condition": "",
+          "declaration": "bool operator==(const TerrainAuthoringSnapshot& other) const;",
+          "parameters": [
+            {
+              "name": "other",
+              "type": "const TerrainAuthoringSnapshot&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "同类型的比较对象。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "比较地形编辑器快照的场景归属、修订、源状态和材质层信息。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "地形源有独立历史。笔触提交后仍需保存源，源已保存但导入失败时使用RetryImport，避免重复编辑。",
+      "example": "bool compare(const TerrainAuthoringSnapshot& left, const TerrainAuthoringSnapshot& right) {\n    return left == right;\n}"
+    }
+  }
+}

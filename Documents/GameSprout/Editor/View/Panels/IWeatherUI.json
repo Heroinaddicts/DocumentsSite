@@ -1,0 +1,34 @@
+{
+  "id": "edview-8d82a506c593993b2e79",
+  "name": "IWeatherUI",
+  "description": "打开天气编辑页面。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IWeatherUI",
+      "header": "IWeatherUI.h",
+      "source": "GameSprout/View/Interface/IWeatherUI.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "class IWeatherUI : public GameSproutEditor::IGameSproutView",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "订阅失败或首次 ReadWeather 失败",
+          "effect": "Launch 返回 false。预览停止失败则由界面显示服务说明。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程操作界面。",
+      "lifetime": "窗口与天气监听由 WeatherUI 持有。预览控制使用当前场景 ID，不跨场景复用目标。",
+      "usage": "Launch 先监听天气事件再读取天气快照。Show 打开窗口，Hide 在预览播放期间请求停止预览后隐藏窗口。",
+      "example": "void Example(GameSproutEditor::GameSproutViewApi& editor) {\n    auto* view = editor.GetGameSproutView<IWeatherUI>(\"WeatherUI\");\n    if (!view) return;\n    view->Show();\n}"
+    }
+  }
+}

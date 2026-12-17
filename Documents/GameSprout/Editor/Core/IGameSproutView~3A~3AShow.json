@@ -1,0 +1,35 @@
+{
+  "id": "edcore-b8eb2bc0754a4cda73e0",
+  "name": "IGameSproutView::Show",
+  "description": "请求显示插件界面，基类默认无动作。",
+  "order": 116,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutEditor::IGameSproutView::Show",
+      "header": "GameSproutEditorApi.h",
+      "source": "GameSprout/GameSproutEditor/Api/GameSproutEditorApi.h",
+      "signatures": [
+        {
+          "line": 116,
+          "condition": "",
+          "declaration": "virtual void Show();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。请求显示插件界面，基类默认无动作。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由编辑器主线程装配和调度，不能跨线程调用界面或在更新钩子里轮询业务模块。",
+      "lifetime": "接口和上下文由宿主持有，插件仅在自身有效阶段借用。Release中先解绑监听与扩展。",
+      "usage": "通过宿主取得已加载界面。具体可见性行为取决于插件是否覆写了这一入口。",
+      "example": "if (auto* view = editor.FindGameSproutView(\"ConsoleUI\")) view->Show();"
+    }
+  }
+}

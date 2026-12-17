@@ -1,0 +1,29 @@
+{
+  "id": "edmod-907c71ae38e277b3b218",
+  "name": "IPanel",
+  "description": "标识界面面板组件。",
+  "order": 31,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IPanel",
+      "header": "IUIWorld.h",
+      "source": "GameSprout/Module/Interface/IUIWorld.h",
+      "signatures": [
+        {
+          "line": 31,
+          "condition": "",
+          "declaration": "class IPanel : public IComponent",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "这些接口标识界面组件类别，创建游戏界面控件请使用IUIAuthoring。",
+      "example": "auto* selected = dynamic_cast<IPanel*>(&component);\nif (!selected) return;"
+    }
+  }
+}

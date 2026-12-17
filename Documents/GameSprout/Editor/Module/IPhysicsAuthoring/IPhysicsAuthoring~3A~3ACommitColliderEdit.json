@@ -1,0 +1,47 @@
+{
+  "id": "edmod-d3e1624ad2ce2bd0b56b",
+  "name": "IPhysicsAuthoring::CommitColliderEdit",
+  "description": "按最终值提交碰撞体编辑。",
+  "order": 31,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IPhysicsAuthoring::CommitColliderEdit",
+      "header": "IPhysicsAuthoring.h",
+      "source": "GameSprout/Module/Interface/IPhysicsAuthoring.h",
+      "signatures": [
+        {
+          "line": 31,
+          "condition": "",
+          "declaration": "virtual bool CommitColliderEdit(std::string& error);",
+          "parameters": [
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示已结束预览并提交最终形状。false时读取本次错误说明。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "按场景、对象和组件实例定位形状。预览结束后提交或取消，独立物理材质源另走快照保存。",
+      "example": "void example(IPhysicsAuthoring& service) {\n    std::string error;\n    if (!service.CommitColliderEdit(error)) return;\n}"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "edmod-4b67d5e313d5188c1bce",
+  "name": "IScriptImportSettings::SetExecutionOrder",
+  "description": "设置脚本默认执行顺序。记录导入元数据中的顺序值。",
+  "order": 369,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IScriptImportSettings::SetExecutionOrder",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 369,
+          "condition": "",
+          "declaration": "virtual void SetExecutionOrder(const int32_t value) = 0;",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const int32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "脚本默认执行顺序。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "记录导入元数据中的顺序值。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。设置脚本默认执行顺序。记录导入元数据中的顺序值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "元数据和设置由资产管理器持有，删除源或释放模块前停止借用。跨事件保存GUID，重新查询后再使用。",
+      "usage": "从IAssetMeta取得导入设置并用dynamic_cast核对类型。记录导入元数据中的顺序值。修改设置对象不会自动发布。提交时校验编辑基准并跟踪导入事件。",
+      "example": "void example(IScriptImportSettings& service, const int32_t value) {\n    service.SetExecutionOrder(value);\n}"
+    }
+  }
+}

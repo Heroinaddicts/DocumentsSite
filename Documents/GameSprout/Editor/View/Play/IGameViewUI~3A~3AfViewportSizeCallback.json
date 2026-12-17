@@ -1,0 +1,47 @@
+{
+  "id": "edview-c0a062b263631764fdee",
+  "name": "IGameViewUI::fViewportSizeCallback",
+  "description": "接收游戏输出尺寸变化通知。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "IGameViewUI::fViewportSizeCallback",
+      "header": "IGameViewUI.h",
+      "source": "GameSprout/View/Interface/IGameViewUI.h",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "using fViewportSizeCallback = std::function<void(GameSproutRuntime::Vector2)>;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "GameSproutRuntime::Vector2",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "物理像素",
+              "description": "宽和高分别在 X、Y，零表示尚无可用尺寸",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。接收游戏输出尺寸变化通知。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "视口归 GameViewUI。尺寸按值传递，释放监听者或卸载视口前以原 owner 注销。",
+      "usage": "由 OutputSizeChanged 触发，注册时不补发当前值。先检查两个分量再计算比例。",
+      "example": "void Example(IGameViewUI& view, QWidget& owner) {\n    IGameViewUI::fViewportSizeCallback resized = [](auto s) { if (s.Y > 0) qDebug() << s.X / s.Y; };\n    if (view.RegisterViewportSizeCallback(&owner, resized)) resized(view.GetViewportSize());\n}"
+    }
+  }
+}

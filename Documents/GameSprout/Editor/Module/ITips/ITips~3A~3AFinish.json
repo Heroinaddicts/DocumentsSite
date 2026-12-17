@@ -1,0 +1,85 @@
+{
+  "id": "edmod-f02ebd7f28352bca7939",
+  "name": "ITips::Finish",
+  "description": "将任务确认为成功、失败或取消并释放取消回调。",
+  "order": 46,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ITips::Finish",
+      "header": "ITips.h",
+      "source": "GameSprout/Module/Interface/ITips.h",
+      "signatures": [
+        {
+          "line": 46,
+          "condition": "",
+          "declaration": "virtual bool Finish(std::uint64_t id, TipStatus status, const std::string& error = {}, const std::string& detail = {}) = 0;",
+          "parameters": [
+            {
+              "name": "id",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "由Begin返回的任务ID。",
+              "constraints": []
+            },
+            {
+              "name": "status",
+              "type": "TipStatus",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "实际终态。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "{}",
+              "nullable": null,
+              "unit": "",
+              "description": "实际失败的诊断，成功时通常为空。",
+              "constraints": []
+            },
+            {
+              "name": "detail",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "{}",
+              "nullable": null,
+              "unit": "",
+              "description": "当前步骤或最终结果说明。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true时写入终态并释放取消回调。false时检查任务编号、重复结束或非法状态。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "任务ID不存在、已经结束或请求状态不符。",
+          "effect": "返回false。检查Begin返回值和任务实际阶段，禁止重复提交终态。"
+        }
+      ],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "Tips保留取消函数到终态。先Finish，再释放被取消回调借用的对象。",
+      "usage": "只接受Succeeded、Failed和Cancelled终态。收到取消请求后应等待业务实际停止再提交Cancelled。",
+      "example": "void summarize(ITips& tips, bool succeeded, const std::string& reason) {\n    TipInfo info;\n    info.Title = \"汇总检查结果\";\n    const auto id = tips.Begin(info);\n    if (!id) return;\n    tips.Report(id, \"整理诊断\", {}, 1, 1);\n    tips.Finish(id, succeeded ? TipStatus::Succeeded : TipStatus::Failed, reason);\n}"
+    }
+  }
+}

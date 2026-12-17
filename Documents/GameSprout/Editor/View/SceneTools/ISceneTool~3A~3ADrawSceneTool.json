@@ -1,0 +1,58 @@
+{
+  "id": "edview-eca7794e22abc71953b2",
+  "name": "ISceneTool::DrawSceneTool",
+  "description": "在视口绘制阶段追加本功能的可视化辅助内容。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneTool::DrawSceneTool",
+      "header": "ISceneTool.h",
+      "source": "GameSprout/View/Interface/ISceneTool.h",
+      "signatures": [
+        {
+          "line": 22,
+          "condition": "",
+          "declaration": "virtual void DrawSceneTool(const SceneToolContext&,GameSproutRuntime::DebugDrawList&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const SceneToolContext&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "帧与活动场景匹配的上下文",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "GameSproutRuntime::DebugDrawList&",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本帧调试绘制列表，保留其他工具已有内容",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。在视口绘制阶段追加本功能的可视化辅助内容。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Scene 视口的主线程事件或绘制期间调用。切换工具可同步触发取消和停用。",
+      "lifetime": "Scene 仅借用工具，销毁前按 owner 注销。回调中的帧、指针及绘制列表只在本次调用内借用，跨帧仅留身份和值。",
+      "usage": "仅向列表追加手柄、轮廓或笔刷。避免在绘制回调中提交业务修改。仍活动时路由器随后读取工具错误。",
+      "example": "void Example(ISceneTool& ui, const SceneToolContext& ctx, GameSproutRuntime::DebugDrawList& draw) {\n    if (ctx.Runtime && ctx.Frame.SceneID == ctx.SceneID) ui.DrawSceneTool(ctx, draw);\n}"
+    }
+  }
+}

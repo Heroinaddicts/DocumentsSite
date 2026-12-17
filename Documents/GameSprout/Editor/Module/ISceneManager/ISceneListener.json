@@ -1,0 +1,29 @@
+{
+  "id": "edmod-b98e8df403ab44563f5b",
+  "name": "ISceneListener",
+  "description": "接收场景、文档身份与编辑历史的事件。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ISceneListener",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "class ISceneListener",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "实现OnActiveSceneChanged、OnPlaySessionChanged、OnPlaySessionChanging等通知，由订阅方在服务可用时登记。使用当前场景运行ID定位活动对象，持久数据使用FileID。一次历史提交完成后再按事件更新界面，事务回调中禁止重入场景编辑。",
+      "example": "if (!service.RegisterSceneListener(&listener)) return;\n// 展示结束时解除订阅。\nservice.UnregisterSceneListener(&listener);"
+    }
+  }
+}

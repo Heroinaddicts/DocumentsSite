@@ -1,0 +1,84 @@
+{
+  "id": "edmod-818476367367fb41de79",
+  "name": "TerrainScatterSnapshot",
+  "description": "显示当前地形的散布能力和笔触预览。",
+  "order": 91,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "TerrainScatterSnapshot",
+      "header": "ITerrainScatter.h",
+      "source": "GameSprout/Module/Interface/ITerrainScatter.h",
+      "signatures": [
+        {
+          "line": 91,
+          "condition": "",
+          "declaration": "struct TerrainScatterSnapshot {\n    std::uint64_t SceneID=0,TerrainRootObjectID=0,Revision=0;\n    bool CanScatter=false,StrokeActive=false;\n    std::uint32_t InstanceCount=0;\n    std::vector<TerrainScatterPoint> PendingPoints;\n    std::uint64_t HierarchyRevision=0;\n    std::string Error;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "SceneID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "场景ID。"
+        },
+        {
+          "name": "TerrainRootObjectID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "地形放置根ID。"
+        },
+        {
+          "name": "Revision",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "状态修订号。"
+        },
+        {
+          "name": "CanScatter",
+          "type": "bool",
+          "value": "false",
+          "description": "是否可散布。"
+        },
+        {
+          "name": "StrokeActive",
+          "type": "bool",
+          "value": "false",
+          "description": "是否在绘制。"
+        },
+        {
+          "name": "InstanceCount",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "当前地形所有用途实例总数。"
+        },
+        {
+          "name": "PendingPoints",
+          "type": "std::vector<TerrainScatterPoint>",
+          "value": "",
+          "description": "绘制时为预定位置，擦除时为受影响位置。"
+        },
+        {
+          "name": "HierarchyRevision",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "层级修订号，笔刷移动不改变。"
+        },
+        {
+          "name": "Error",
+          "type": "std::string",
+          "value": "",
+          "description": "归属异常说明。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "按地形放置、来源和用途区分归属。成功提交的非空笔触进入场景历史，跨块移动按元素重映射更新选择。",
+      "example": "void inspect(const TerrainScatterSnapshot& data) {\n    const auto& field1 = data.SceneID;\n    const auto& field2 = data.TerrainRootObjectID;\n    const auto& field3 = data.Revision;\n}"
+    }
+  }
+}

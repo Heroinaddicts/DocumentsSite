@@ -1,0 +1,35 @@
+{
+  "id": "edview-3771a7dbbcc6f0139746",
+  "name": "ISceneViewUI::IsRenderingAvailable",
+  "description": "判断当前 Scene 视口是否已有渲染器。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneViewUI::IsRenderingAvailable",
+      "header": "ISceneViewUI.h",
+      "source": "GameSprout/View/Interface/ISceneViewUI.h",
+      "signatures": [
+        {
+          "line": 29,
+          "condition": "",
+          "declaration": "virtual bool IsRenderingAvailable() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "视口存在且渲染器非空时返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "Scene 仅借用工具，销毁前按 owner 注销。回调中的帧、指针及绘制列表只在本次调用内借用，跨帧仅留身份和值。",
+      "usage": "用于诊断初始化。渲染器存在并不保证已经呈现可拾取的有效帧。",
+      "example": "void Example(ISceneViewUI& ui) {\n    if (!ui.IsRenderingAvailable()) qWarning() << QString::fromStdString(ui.GetRenderError());\n}"
+    }
+  }
+}

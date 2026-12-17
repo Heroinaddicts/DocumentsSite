@@ -1,0 +1,34 @@
+{
+  "id": "agenttools-main-window-destroy",
+  "name": "MainWindow::~MainWindow",
+  "description": "释放窗口界面包装对象，随后由 Qt 父子对象析构流程回收仍存在的查询和网络对象。",
+  "order": 112,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "MainWindow::~MainWindow",
+      "header": "MainWindow.h",
+      "source": "GameSprout/GameSproutAgent/MainWindow.h",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "~MainWindow() override;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "本地查询尚未返回",
+          "effect": "仍存在的 DocumentationQuery 在析构时停止自己的子进程，可能不再回调。"
+        }
+      ],
+      "threading": "在 QApplication 已初始化的 GUI 线程创建、操作和销毁窗口。",
+      "lifetime": "在 QApplication 结束前销毁窗口。对象销毁后不再使用其子控件、发起中的查询或指向它们的裸指针。",
+      "usage": "默认程序入口在事件循环返回后依靠栈对象自动析构。仅将窗口隐藏并不等同于销毁。",
+      "example": "int main(int argc, char* argv[]) {\n    QApplication app(argc, argv);\n    MainWindow window(nullptr, app.arguments());\n    window.show();\n    return app.exec();\n}"
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "id": "edmod-ec0fa17cae911233d368",
+  "name": "ISceneManager::SetObjectStaticFlags",
+  "description": "只修改掩码指定的静态标志位，可包含子层级。",
+  "order": 140,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneManager::SetObjectStaticFlags",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 140,
+          "condition": "",
+          "declaration": "virtual bool SetObjectStaticFlags(uint64_t objectID,GameSproutRuntime::StaticFlags values, GameSproutRuntime::StaticFlags changedFlags,bool includeChildren,std::string& error);",
+          "parameters": [
+            {
+              "name": "objectID",
+              "type": "uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前场景内的运行时对象ID。",
+              "constraints": []
+            },
+            {
+              "name": "values",
+              "type": "GameSproutRuntime::StaticFlags",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要写入的位值。",
+              "constraints": []
+            },
+            {
+              "name": "changedFlags",
+              "type": "GameSproutRuntime::StaticFlags",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "允许本次改动的标志位掩码。",
+              "constraints": []
+            },
+            {
+              "name": "includeChildren",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "是否同时处理子对象。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示已更新掩码指定的静态标志位。false时读取本次错误说明。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "主线程执行文档事务，编辑回调不重入场景管理器。耗时准备由任务系统处理。",
+      "lifetime": "运行对象指针属于活动世界，切换或重建后重新解析。历史中的函数可能多次执行，捕获稳定身份与值。",
+      "usage": "使用当前场景运行ID定位活动对象，持久数据使用FileID。一次历史提交完成后再按事件更新界面，事务回调中禁止重入场景编辑。",
+      "example": "void example(ISceneManager& service, uint64_t objectID, GameSproutRuntime::StaticFlags values, GameSproutRuntime::StaticFlags changedFlags, bool includeChildren) {\n    std::string error;\n    if (!service.SetObjectStaticFlags(objectID, values, changedFlags, includeChildren, error)) return;\n}"
+    }
+  }
+}

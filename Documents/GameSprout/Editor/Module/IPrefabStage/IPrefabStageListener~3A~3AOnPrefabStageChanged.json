@@ -1,0 +1,47 @@
+{
+  "id": "edmod-3b95bb29cd109e980ecf",
+  "name": "IPrefabStageListener::OnPrefabStageChanged",
+  "description": "接收预制体阶段的脏状态、缺源和外部冲突。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IPrefabStageListener::OnPrefabStageChanged",
+      "header": "IPrefabStage.h",
+      "source": "GameSprout/Module/Interface/IPrefabStage.h",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "virtual void OnPrefabStageChanged(const PrefabStageState&)=0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const PrefabStageState&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "报告临时预制体编辑文档及外部源冲突。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。接收预制体阶段的脏状态、缺源和外部冲突。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "编辑期间主场景挂起。先处理未保存变更及外部冲突，关闭后按场景事件重新取得主场景对象。先登记监听，再取得初始状态。",
+      "example": "void example(IPrefabStageListener& service, const PrefabStageState& arg1) {\n    service.OnPrefabStageChanged(arg1);\n}"
+    }
+  }
+}

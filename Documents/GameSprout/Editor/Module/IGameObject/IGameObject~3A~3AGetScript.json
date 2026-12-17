@@ -1,0 +1,40 @@
+{
+  "id": "edmod-a96ee520702422a369ba",
+  "name": "IGameObject::GetScript",
+  "description": "按脚本类型取得当前对象上的脚本。",
+  "order": 36,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IGameObject::GetScript",
+      "header": "IGameObject.h",
+      "source": "GameSprout/Module/Interface/IGameObject.h",
+      "signatures": [
+        {
+          "line": 36,
+          "condition": "",
+          "declaration": "template<typename S>\nS * GetScript();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "S*",
+              "description": "成功时返回借用指针，不可用时返回空。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有对应目标或服务无法提供该对象。",
+          "effect": "检查空指针后停止使用。"
+        }
+      ],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "模板按类型信息查找对象实现提供的组件和脚本。这里的IScript属于编辑器对象模型，与Runtime脚本实例分开。",
+      "example": "auto* script = object.GetScript<IScript>();\nif (!script) return;"
+    }
+  }
+}

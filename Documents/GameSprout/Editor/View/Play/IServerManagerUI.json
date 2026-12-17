@@ -1,0 +1,34 @@
+{
+  "id": "edview-7f9fb964bf9b38d91b20",
+  "name": "IServerManagerUI",
+  "description": "显示服务器目录和测试、部署等管理操作。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IServerManagerUI",
+      "header": "IServerManagerUI.h",
+      "source": "GameSprout/View/Interface/IServerManagerUI.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "class IServerManagerUI : public GameSproutEditor::IGameSproutView",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "服务器服务尚未完成订阅",
+          "effect": "Show 不展示未建立状态的窗口。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程操作界面。",
+      "lifetime": "窗口由 ServerManagerUI 持有，Hide 走对话框拒绝路径。释放前解除服务器目录监听。",
+      "usage": "完成服务订阅后用 Show 打开服务器目录，窗口最小化时会恢复。管理服务器记录与从顶部启动多人会话是两个独立操作。",
+      "example": "void Example(GameSproutEditor::GameSproutViewApi& editor) {\n    auto* view = editor.GetGameSproutView<IServerManagerUI>(\"ServerManagerUI\");\n    if (!view) return;\n    view->Show();\n}"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "edmod-03c0e1cb5a612b5ccedd",
+  "name": "ILightingEnvironmentListener::OnEnvironmentLightingChanged",
+  "description": "接收场景环境光照配置变化。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ILightingEnvironmentListener::OnEnvironmentLightingChanged",
+      "header": "ILightingAuthoring.h",
+      "source": "GameSprout/Module/Interface/ILightingAuthoring.h",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "virtual void OnEnvironmentLightingChanged(const EnvironmentLightingSnapshot&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const EnvironmentLightingSnapshot&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "表示场景环境光照的可读写状态。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。接收场景环境光照配置变化。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "创建前核对编辑能力，修改时使用当前对象与组件身份。编辑成功后跟随场景事件更新显示。先登记监听，再取得初始状态。",
+      "example": "void example(ILightingEnvironmentListener& service, const EnvironmentLightingSnapshot& arg1) {\n    service.OnEnvironmentLightingChanged(arg1);\n}"
+    }
+  }
+}

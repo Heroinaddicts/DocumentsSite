@@ -1,0 +1,93 @@
+{
+  "id": "agenttools-resources-list",
+  "name": "MCP 文档资源列表",
+  "description": "MCP 资源发现。列出当前读者可访问的手册标题与 gamesprout://docs/ URI。",
+  "order": 3,
+  "api": {
+    "RPC": {
+      "kind": "request",
+      "service": "gamesprout",
+      "method": "resources/list",
+      "source": "GameSprout/Tools/Developer/mcp_server.py",
+      "access": [
+        {
+          "audience": "Internal",
+          "routing": "instance",
+          "permission": "本地 MCP 客户端通过 stdio 连接指定的 gamesprout 进程。启动 mcp_server.py 时须传 --bundle <知识包目录>。",
+          "example": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"resources/list\",\"params\":{}}"
+        }
+      ],
+      "timeoutMs": null,
+      "request": [
+        {
+          "name": "cursor",
+          "type": "string",
+          "required": false,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "协议可带游标。当前处理函数一次返回全部条目，不生成 nextCursor，调用时省略。"
+        }
+      ],
+      "response": [
+        {
+          "name": "resources",
+          "type": "array",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "知识包中当前读者可见的章节。"
+        },
+        {
+          "name": "resources[].name",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "章节标题。"
+        },
+        {
+          "name": "resources[].uri",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "gamesprout://docs/ 加区分大小写的文档 ID。"
+        },
+        {
+          "name": "resources[].mimeType",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "text/markdown"
+          ],
+          "description": "列表中公布的 Markdown 媒体类型。"
+        }
+      ],
+      "event": [],
+      "errors": [],
+      "idempotency": "只读，同一进程使用启动时载入的知识包和读者范围。相同输入的结果稳定。",
+      "retry": "核对参数和当前读者范围后可重查。更换知识包或启动参数后需重启服务。",
+      "cancel": "不提供独立的取消工具。调用端可停止等待，服务端可能已完成查询。",
+      "usage": "通过 --audience 选择读者范围。默认 game，editor 增加编辑器扩展资料，engine 可列出全部章节。使用返回的 uri 调用 resources/read。该方法独立于工具列表，不能传给 tools/call。\n\n示例给出初始化后的 JSON-RPC 请求，字段表对应 params 和 result。",
+      "exampleRequest": "{}",
+      "exampleResponse": "{\"resources\":[{\"name\":\"在 GameSproutAgent 查询本地手册和 SDK\",\"uri\":\"gamesprout://docs/AI/Agent\",\"mimeType\":\"text/markdown\"},{\"name\":\"用 MCP 诊断场景、资源与植被\",\"uri\":\"gamesprout://docs/AI/Inspection\",\"mimeType\":\"text/markdown\"},{\"name\":\"让 AI 查到正在使用的 SDK\",\"uri\":\"gamesprout://docs/AI/Setup\",\"mimeType\":\"text/markdown\"},{\"name\":\"材质已保存却没有生效，如何排查资源导入\",\"uri\":\"gamesprout://docs/Assets/Import\",\"mimeType\":\"text/markdown\"},{\"name\":\"从资源引用追到导入产物\",\"uri\":\"gamesprout://docs/Assets/Resources\",\"mimeType\":\"text/markdown\"},{\"name\":\"远程多人调试的游戏端口\",\"uri\":\"gamesprout://docs/Build/GamePorts\",\"mimeType\":\"text/markdown\"},{\"name\":\"管理多人调试版本与本地发布\",\"uri\":\"gamesprout://docs/Build/GameVersions\",\"mimeType\":\"text/markdown\"},{\"name\":\"Linux 联机调试的服务器本地装配\",\"uri\":\"gamesprout://docs/Build/LinuxDebugDeployment\",\"mimeType\":\"text/markdown\"},{\"name\":\"在编辑器里选择服务器并启动两个客户端\",\"uri\":\"gamesprout://docs/Build/Multiplayer\",\"mimeType\":\"text/markdown\"},{\"name\":\"从编辑器发布并验证桌面 Player\",\"uri\":\"gamesprout://docs/Build/Player\",\"mimeType\":\"text/markdown\"},{\"name\":\"发布独立服务器并核对托管包\",\"uri\":\"gamesprout://docs/Build/Server\",\"mimeType\":\"text/markdown\"},{\"name\":\"查看和取消编辑器任务\",\"uri\":\"gamesprout://docs/Build/Tasks\",\"mimeType\":\"text/markdown\"},{\"name\":\"为第三人称角色绑定和切换动画\",\"uri\":\"gamesprout://docs/Gameplay/Animation\",\"mimeType\":\"text/markdown\"},{\"name\":\"用 Animator 驱动分层动作、角色位移和手脚约束\",\"uri\":\"gamesprout://docs/Gameplay/Animator\",\"mimeType\":\"text/markdown\"},{\"name\":\"世界与局部坐标、矩阵和相机相对空间\",\"uri\":\"gamesprout://docs/Gameplay/Coordinates\",\"mimeType\":\"text/markdown\"},{\"name\":\"把键盘、鼠标和手柄映射为游戏动作\",\"uri\":\"gamesprout://docs/Gameplay/Input\",\"mimeType\":\"text/markdown\"},{\"name\":\"用角色 Prefab 创建和维护多个实例\",\"uri\":\"gamesprout://docs/Gameplay/Prefab\",\"mimeType\":\"text/markdown\"},{\"name\":\"射线查询、场景拾取与第三人称相机避障\",\"uri\":\"gamesprout://docs/Gameplay/Queries\",\"mimeType\":\"text/markdown\"},{\"name\":\"管理游戏世界、场景与对象的生命周期\",\"uri\":\"gamesprout://docs/Gameplay/World\",\"mimeType\":\"text/markdown\"},{\"name\":\"从第三人称示例跑通第一个项目\",\"uri\":\"gamesprout://docs/GettingStarted/Playground\",\"mimeType\":\"text/markdown\"},{\"name\":\"第一次在编辑器里修改场景\",\"uri\":\"gamesprout://docs/GettingStarted/Workspace\",\"mimeType\":\"text/markdown\"},{\"name\":\"刚体、碰撞形状与连续碰撞检测\",\"uri\":\"gamesprout://docs/Physics/Bodies\",\"mimeType\":\"text/markdown\"},{\"name\":\"射线查询、碰撞事件与形状调试\",\"uri\":\"gamesprout://docs/Physics/Contacts\",\"mimeType\":\"text/markdown\"},{\"name\":\"GameSprout 开发者手册\",\"uri\":\"gamesprout://docs/README\",\"mimeType\":\"text/markdown\"},{\"name\":\"从游戏相机到成帧画面\",\"uri\":\"gamesprout://docs/Rendering/CameraLighting\",\"mimeType\":\"text/markdown\"},{\"name\":\"在编辑器里给镂空招牌配材质、打光和调色\",\"uri\":\"gamesprout://docs/Rendering/EditorLook\",\"mimeType\":\"text/markdown\"},{\"name\":\"为游戏网格绑定材质、贴图与自定义着色器\",\"uri\":\"gamesprout://docs/Rendering/Materials\",\"mimeType\":\"text/markdown\"},{\"name\":\"编写并验证 C++ 组件\",\"uri\":\"gamesprout://docs/Scripting/Component\",\"mimeType\":\"text/markdown\"},{\"name\":\"编写第一个能运行的游戏脚本\",\"uri\":\"gamesprout://docs/Scripting/FirstScript\",\"mimeType\":\"text/markdown\"},{\"name\":\"创建分块地形、整平道路并绘制材质\",\"uri\":\"gamesprout://docs/Terrain/Authoring\",\"mimeType\":\"text/markdown\"},{\"name\":\"在地形上散布植被、编辑距离分档和摆放建筑\",\"uri\":\"gamesprout://docs/Terrain/Vegetation\",\"mimeType\":\"text/markdown\"},{\"name\":\"制作随窗口缩放的计数按钮\",\"uri\":\"gamesprout://docs/UI/Canvas\",\"mimeType\":\"text/markdown\"}]}",
+      "exampleEvent": ""
+    }
+  }
+}

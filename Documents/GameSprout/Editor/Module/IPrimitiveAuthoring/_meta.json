@@ -1,0 +1,6 @@
+{
+  "id": "edmod-6836a896a26cdb3ddc68",
+  "name": "IPrimitiveAuthoring",
+  "description": "基本几何体创建。创建前核对当前场景可编辑性。用返回的对象ID更新选择，切换场景后重新定位。",
+  "order": 300
+}

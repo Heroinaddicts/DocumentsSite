@@ -1,0 +1,74 @@
+{
+  "id": "edmod-d4038eb34cdb57c05f0d",
+  "name": "IScriptCompiler::Compile",
+  "description": "同步编译或仅准备经反射验证的源码快照，支持取消和缓存命中。",
+  "order": 52,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IScriptCompiler::Compile",
+      "header": "IScriptCompiler.h",
+      "source": "GameSprout/Module/Interface/IScriptCompiler.h",
+      "signatures": [
+        {
+          "line": 52,
+          "condition": "",
+          "declaration": "virtual bool Compile(const ScriptCompileRequest& request, ScriptCompileResult& result, const std::function<bool()>& cancelled) const = 0;",
+          "parameters": [
+            {
+              "name": "request",
+              "type": "const ScriptCompileRequest&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "按当前上下文组装的操作请求。",
+              "constraints": []
+            },
+            {
+              "name": "result",
+              "type": "ScriptCompileResult&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "写入本次请求的实际结果。",
+              "constraints": []
+            },
+            {
+              "name": "cancelled",
+              "type": "const std::function<bool ()>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "返回true请求协作式取消的检查函数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "编译或准备成功返回true。失败返回false，诊断保存在结果对象中。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "源码、工具链或工作目录未通过检查。",
+          "effect": "读取result中的诊断，不加载未通过验证的产物。"
+        }
+      ],
+      "threading": "在Foundation TaskApi工作任务内同步执行，避免阻塞界面。仅使用已冻结输入和允许跨线程持有的服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "在TaskApi工作任务内执行。PrepareSourcesOnly只生成通过反射校验的源码和绑定，读取SourcesDirectory。常规编译再按LibraryHash复核动态库。",
+      "example": "bool prepareSources(IScriptCompiler& compiler, ScriptCompileRequest request,\n                    const std::function<bool()>& cancelled, std::string& directory) {\n    request.PrepareSourcesOnly = true;\n    ScriptCompileResult result;\n    if (!compiler.Compile(request, result, cancelled)) return false;\n    directory = result.SourcesDirectory;\n    return true;\n}"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "edmod-7aaae7b50291a3e01bad",
+  "name": "IScriptEditor::RegisterScriptListener",
+  "description": "登记脚本热重载与字段编辑的变化监听，按监听对象地址识别。",
+  "order": 86,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IScriptEditor::RegisterScriptListener",
+      "header": "IScriptEditor.h",
+      "source": "GameSprout/Module/Interface/IScriptEditor.h",
+      "signatures": [
+        {
+          "line": 86,
+          "condition": "",
+          "declaration": "virtual bool RegisterScriptListener(IScriptEditorListener* listener) = 0;",
+          "parameters": [
+            {
+              "name": "listener",
+              "type": "IScriptEditorListener*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "监听对象地址，解绑时使用原地址。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示监听已登记，false表示本次未能登记。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有登记成功。",
+          "effect": "检查对象地址、重复注册及服务可用性，不依赖本次订阅接收事件。"
+        }
+      ],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "选择对象时读取一次快照，再由事件驱动刷新。会话或世界变化后重新定位目标，不能持有旧字段地址。先登记监听，再取得初始状态。",
+      "example": "void example(IScriptEditor& service, IScriptEditorListener* listener) {\n    if (!service.RegisterScriptListener(listener)) return;\n}"
+    }
+  }
+}

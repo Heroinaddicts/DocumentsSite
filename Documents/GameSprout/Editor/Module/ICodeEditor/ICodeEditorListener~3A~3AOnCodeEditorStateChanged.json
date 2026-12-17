@@ -1,0 +1,47 @@
+{
+  "id": "edmod-5718f4e91ebf98466e68",
+  "name": "ICodeEditorListener::OnCodeEditorStateChanged",
+  "description": "接收工程准备、打开结果或错误。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ICodeEditorListener::OnCodeEditorStateChanged",
+      "header": "ICodeEditor.h",
+      "source": "GameSprout/Module/Interface/ICodeEditor.h",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "virtual void OnCodeEditorStateChanged(const CodeEditorState&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const CodeEditorState&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "跟踪代码工程生成和源文件打开请求。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。接收工程准备、打开结果或错误。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "打开脚本前确保源仍在项目内。工程准备与实际唤起会分阶段完成，后续跟踪CodeEditorState。先登记监听，再取得初始状态。",
+      "example": "void example(ICodeEditorListener& service, const CodeEditorState& arg1) {\n    service.OnCodeEditorStateChanged(arg1);\n}"
+    }
+  }
+}

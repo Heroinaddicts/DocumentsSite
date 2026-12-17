@@ -1,0 +1,58 @@
+{
+  "id": "edmod-9c0e5684b4c3082a72b0",
+  "name": "ISceneManager::GetComponentFileID",
+  "description": "取得对象上组件对应的持久文件ID。",
+  "order": 154,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneManager::GetComponentFileID",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 154,
+          "condition": "",
+          "declaration": "virtual uint64_t GetComponentFileID(uint64_t,uint64_t) const;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前对象运行ID。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "组件运行时实例ID。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "uint64_t",
+              "description": "返回当前文档中的稳定FileID。无法解析时返回0。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "主线程执行文档事务，编辑回调不重入场景管理器。耗时准备由任务系统处理。",
+      "lifetime": "运行对象指针属于活动世界，切换或重建后重新解析。历史中的函数可能多次执行，捕获稳定身份与值。",
+      "usage": "先按对象运行ID和组件实例ID取得组件FileID。重新定位时将当前对象运行ID和该FileID传给QueryComponentByFileID。",
+      "example": "void example(ISceneManager& service, uint64_t arg1, uint64_t arg2) {\n    auto current = service.GetComponentFileID(arg1, arg2);\n}"
+    }
+  }
+}

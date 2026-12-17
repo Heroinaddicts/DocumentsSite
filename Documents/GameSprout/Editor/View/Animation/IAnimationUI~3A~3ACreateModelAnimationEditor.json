@@ -1,0 +1,52 @@
+{
+  "id": "edview-d3eb9f2d0394ed7ecd9e",
+  "name": "IAnimationUI::CreateModelAnimationEditor",
+  "description": "创建可嵌入模型导入页的动画片段编辑控件。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAnimationUI::CreateModelAnimationEditor",
+      "header": "IAnimationUI.h",
+      "source": "GameSprout/View/Interface/IAnimationUI.h",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "virtual IModelAnimationEditor* CreateModelAnimationEditor(QWidget* parent) = 0;",
+          "parameters": [
+            {
+              "name": "parent",
+              "type": "QWidget*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": true,
+              "unit": "",
+              "description": "提供所有权的宿主控件",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IModelAnimationEditor*",
+              "description": "返回新建的 IModelAnimationEditor，供宿主填充来源和草稿。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "传入空父控件",
+          "effect": "构造器不会代为建立父子关系，须另行管理控件。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "编辑对话框由 AnimationUI 管理，嵌入式片段编辑器由调用方提供的 Qt 父控件持有。关闭前断开捕获外部对象的回调。",
+      "usage": "传入实际的 .ui 容器。先设置可选片段与节点路径，再载入选项，最后连接草稿变更。",
+      "example": "void Example(IAnimationUI& ui, QWidget& parent, const Json::Value& clips) {\n    auto* page = ui.CreateModelAnimationEditor(&parent);\n    if (page) page->Load(clips);\n}"
+    }
+  }
+}

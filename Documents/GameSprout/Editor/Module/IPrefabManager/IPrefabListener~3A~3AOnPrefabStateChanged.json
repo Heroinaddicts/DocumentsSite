@@ -1,0 +1,35 @@
+{
+  "id": "edmod-5faa34d2be2df450f5b8",
+  "name": "IPrefabListener::OnPrefabStateChanged",
+  "description": "接收来源连接、差异或实例状态变化。",
+  "order": 26,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IPrefabListener::OnPrefabStateChanged",
+      "header": "IPrefabManager.h",
+      "source": "GameSprout/Module/Interface/IPrefabManager.h",
+      "signatures": [
+        {
+          "line": 26,
+          "condition": "",
+          "declaration": "virtual void OnPrefabStateChanged()=0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。接收来源连接、差异或实例状态变化。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "遍历实例时使用源身份和场景FileID。应用覆盖会影响源，执行前确认目标和外部修改，保留源写入结果并复核导入。先登记监听，再取得初始状态。",
+      "example": "void example(IPrefabListener& service) {\n    service.OnPrefabStateChanged();\n}"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "edview-e8a3836d46f567cad123",
+  "name": "ITipsUI",
+  "description": "通过状态栏入口和任务浮层展示可见的后台任务。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ITipsUI",
+      "header": "ITipsUI.h",
+      "source": "GameSprout/View/Interface/ITipsUI.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "class ITipsUI : public GameSproutEditor::IGameSproutView",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "订阅尚未成功",
+          "effect": "Show 直接返回，不创建无状态的浮层。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程操作界面。",
+      "lifetime": "先退订任务状态并清空菜单回调，再移除状态栏入口和任务浮层。",
+      "usage": "在任务服务订阅成功后，Show 从状态栏按钮展开任务浮层。Hide 只收起面板，取消任务需等待服务终态。",
+      "example": "void Example(GameSproutEditor::GameSproutViewApi& editor) {\n    auto* view = editor.GetGameSproutView<ITipsUI>(\"TipsUI\");\n    if (!view) return;\n    view->Show();\n}"
+    }
+  }
+}

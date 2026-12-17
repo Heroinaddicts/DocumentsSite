@@ -1,0 +1,69 @@
+{
+  "id": "edmod-ebbc01d8615034bbe3d6",
+  "name": "IBuildSetting::CreateProfile",
+  "description": "为目标平台创建具名方案。",
+  "order": 205,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IBuildSetting::CreateProfile",
+      "header": "IBuildSetting.h",
+      "source": "GameSprout/Module/Interface/IBuildSetting.h",
+      "signatures": [
+        {
+          "line": 205,
+          "condition": "",
+          "declaration": "virtual bool CreateProfile(BuildPlatform, const std::string& name, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "BuildPlatform",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "枚举构建平台与独立服务器目标。",
+              "constraints": []
+            },
+            {
+              "name": "name",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "创建或查询使用的名称。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示目标平台已增加具名方案。false时读取本次错误说明。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "区分选中的方案与已激活方案。普通构建通过监听状态观察完成，联调准备函数仅冻结构建输入。",
+      "example": "void example(IBuildSetting& service, BuildPlatform arg1, const std::string& name) {\n    std::string error;\n    if (!service.CreateProfile(arg1, name, error)) return;\n}"
+    }
+  }
+}

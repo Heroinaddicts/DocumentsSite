@@ -1,0 +1,35 @@
+{
+  "id": "edmod-5fb4a18748e24815eec1",
+  "name": "IAsyncSceneSave::CancelSaveScene",
+  "description": "释放时放弃待完成的保存回调，区别于用户发起的取消。",
+  "order": 250,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAsyncSceneSave::CancelSaveScene",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 250,
+          "condition": "",
+          "declaration": "virtual void CancelSaveScene() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。释放时放弃待完成的保存回调，区别于用户发起的取消。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "主线程执行文档事务，编辑回调不重入场景管理器。耗时准备由任务系统处理。",
+      "lifetime": "运行对象指针属于活动世界，切换或重建后重新解析。历史中的函数可能多次执行，捕获稳定身份与值。",
+      "usage": "空路径保存活动资源，其余路径遵守SaveSceneAs约束。用户取消仍有完成通知，调用方释放时可通过CancelSaveScene放弃回调。",
+      "example": "void example(IAsyncSceneSave& service) {\n    service.CancelSaveScene();\n}"
+    }
+  }
+}

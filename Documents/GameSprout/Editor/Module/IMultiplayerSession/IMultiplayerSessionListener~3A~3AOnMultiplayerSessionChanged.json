@@ -1,0 +1,47 @@
+{
+  "id": "edmod-c08a939d7157c2ddd260",
+  "name": "IMultiplayerSessionListener::OnMultiplayerSessionChanged",
+  "description": "接收当前会话、服务器、控制器和本机客户端状态。",
+  "order": 60,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IMultiplayerSessionListener::OnMultiplayerSessionChanged",
+      "header": "IMultiplayerSession.h",
+      "source": "GameSprout/Module/Interface/IMultiplayerSession.h",
+      "signatures": [
+        {
+          "line": 60,
+          "condition": "",
+          "declaration": "virtual void OnMultiplayerSessionChanged(const MultiplayerSessionState& state) = 0;",
+          "parameters": [
+            {
+              "name": "state",
+              "type": "const MultiplayerSessionState&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次操作对应的状态快照。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。接收当前会话、服务器、控制器和本机客户端状态。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "本机Hosting跟随编辑器，远程控制器仅属于一局。状态始终对应所选ServerId，Active清除前不要重复启动。先登记监听，再取得初始状态。",
+      "example": "void example(IMultiplayerSessionListener& service, const MultiplayerSessionState& state) {\n    service.OnMultiplayerSessionChanged(state);\n}"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "id": "edmod-72ad6c4f2e4a5c9ac7a3",
+  "name": "IShaderCompiler::Compile",
+  "description": "同步编译指定平台代码并输出独立的反射和包含文件摘要。",
+  "order": 53,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IShaderCompiler::Compile",
+      "header": "IShaderCompiler.h",
+      "source": "GameSprout/Module/Interface/IShaderCompiler.h",
+      "signatures": [
+        {
+          "line": 53,
+          "condition": "",
+          "declaration": "virtual bool Compile(const ShaderCompileRequest & request, ShaderCompileResult & result) const = 0;",
+          "parameters": [
+            {
+              "name": "request",
+              "type": "const ShaderCompileRequest&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "按当前上下文组装的操作请求。",
+              "constraints": []
+            },
+            {
+              "name": "result",
+              "type": "ShaderCompileResult&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "写入本次请求的实际结果。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "编译或准备成功返回true。失败返回false，诊断保存在结果对象中。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "源码、工具链或工作目录未通过检查。",
+          "effect": "读取result中的诊断，不加载未通过验证的产物。"
+        }
+      ],
+      "threading": "在Foundation TaskApi工作任务内同步执行，避免阻塞界面。仅使用已冻结输入和允许跨线程持有的服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "使用受控包含目录和独立工作目录。编译后分别处理代码、反射和依赖摘要，诊断可能包含警告。",
+      "example": "void example(IShaderCompiler& service, const ShaderCompileRequest& request, ShaderCompileResult& result) {\n    if (!service.Compile(request, result)) return;\n}"
+    }
+  }
+}

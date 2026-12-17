@@ -1,0 +1,35 @@
+{
+  "id": "edmod-a9594d0ab0a659854024",
+  "name": "IAsset::GetDataSize",
+  "description": "读取产物数据的字节数。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAsset::GetDataSize",
+      "header": "IAssetsPipeline.h",
+      "source": "GameSprout/Module/Interface/IAssetsPipeline.h",
+      "signatures": [
+        {
+          "line": 25,
+          "condition": "",
+          "declaration": "virtual uint64_t GetDataSize() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "uint64_t",
+              "description": "读取产物数据的字节数，按值返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "从元数据冻结输入并经任务系统处理。主线程完成回调要区分失效、重试和实际导入成功，按已发布代次取用产物。",
+      "example": "void example(IAsset& service) {\n    auto current = service.GetDataSize();\n}"
+    }
+  }
+}

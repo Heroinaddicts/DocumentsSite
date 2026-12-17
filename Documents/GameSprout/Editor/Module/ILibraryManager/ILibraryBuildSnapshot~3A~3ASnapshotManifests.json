@@ -1,0 +1,35 @@
+{
+  "id": "edmod-ed0a94d73f0663c2b34b",
+  "name": "ILibraryBuildSnapshot::SnapshotManifests",
+  "description": "在主线程获取独立的已发布清单代次，供构建工作线程只读使用。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ILibraryBuildSnapshot::SnapshotManifests",
+      "header": "ILibraryManager.h",
+      "source": "GameSprout/Module/Interface/ILibraryManager.h",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "virtual std::vector<std::shared_ptr<const AssetImportManifest>> SnapshotManifests() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::vector<std::shared_ptr<const AssetImportManifest>>",
+              "description": "在主线程获取独立的已发布清单代次，供构建工作线程只读使用，按值返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "主线程查询已发布清单。后台打包应先取得不可变清单快照，不能把数据库会话或借用产物指针送到工作线程。",
+      "example": "void example(ILibraryBuildSnapshot& library) {\n    const auto manifests = library.SnapshotManifests();\n    for (const auto& manifest : manifests) {\n        if (!manifest) continue;\n        const auto generation = manifest->Generation;\n        const auto files = manifest->Assets.size();\n    }\n}"
+    }
+  }
+}

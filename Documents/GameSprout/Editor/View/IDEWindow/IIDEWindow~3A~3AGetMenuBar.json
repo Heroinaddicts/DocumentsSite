@@ -1,0 +1,35 @@
+{
+  "id": "edview-126121e31e17725285ef",
+  "name": "IIDEWindow::GetMenuBar",
+  "description": "借用主窗菜单栏注册接口。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEWindow::GetMenuBar",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 139,
+          "condition": "",
+          "declaration": "virtual IIDEMenuBar * GetMenuBar() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "IIDEMenuBar *",
+              "description": "初始化成功后返回菜单栏指针，释放后返回 nullptr。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "主窗在 Initialize 后提供接口。由宿主持有，Release 之前注销自己的回调并撤下控件，之后不能再访问。",
+      "usage": "功能方在 Launch 取得接口，从自己的 .ui 读取标题并注册命令。菜单对象由宿主管理。",
+      "example": "void Example(IIDEWindow& ui) {\n    if (auto* bar = ui.GetMenuBar()) bar->CreateChildMenu(QStringLiteral(\"窗口\"));\n}"
+    }
+  }
+}

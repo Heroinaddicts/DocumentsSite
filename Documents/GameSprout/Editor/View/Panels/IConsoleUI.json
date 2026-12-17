@@ -1,0 +1,34 @@
+{
+  "id": "edview-2ab0a6df26b79c63875d",
+  "name": "IConsoleUI",
+  "description": "展示编辑器日志并接受带级别及来源位置的消息。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IConsoleUI",
+      "header": "IConsoleUI.h",
+      "source": "GameSprout/View/Interface/IConsoleUI.h",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "class IConsoleUI : public GameSproutEditor::IGameSproutView",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "分派对象还未建立",
+          "effect": "仍输出 Qt 调试信息，面板中不会追加这一条记录。"
+        }
+      ],
+      "threading": "界面操作使用 Qt 主线程。Initialize 成功后，工作线程可调用 ConsoleLog，正文会排队送到界面线程。",
+      "lifetime": "调用期间保持接口存活，关停前先停止工作线程投递。位置和正文在排队前已经复制。",
+      "usage": "用 ConsoleLog 发送 UTF-8 纯文本和源码位置。Show 定位控制台，消息是否显示还取决于界面分派和过滤状态。",
+      "example": "void Example(GameSproutEditor::GameSproutViewApi& editor) {\n    auto* view = editor.GetGameSproutView<IConsoleUI>(\"ConsoleUI\");\n    if (!view) return;\n    view->ConsoleLog(__FILE__, __LINE__, eConsoleLog::Trace, \"视口已就绪\");\n}"
+    }
+  }
+}

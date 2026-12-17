@@ -1,0 +1,52 @@
+{
+  "id": "edmod-e475c8b37fe8290a2bc6",
+  "name": "IMultiplayerSession::Start",
+  "description": "按保存的目标准备当前项目并提交一局多人调试。",
+  "order": 74,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IMultiplayerSession::Start",
+      "header": "IMultiplayerSession.h",
+      "source": "GameSprout/Module/Interface/IMultiplayerSession.h",
+      "signatures": [
+        {
+          "line": 74,
+          "condition": "",
+          "declaration": "virtual bool Start(std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true只表示已受理，在OnMultiplayerSessionChanged中确认会话阶段及错误。false表示当前请求未获受理。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "请求未被接受。",
+          "effect": "返回false，不将操作显示为已完成。读取error了解拒绝原因。"
+        }
+      ],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "本机Hosting跟随编辑器，远程控制器仅属于一局。状态始终对应所选ServerId，Active清除前不要重复启动。",
+      "example": "void example(IMultiplayerSession& service) {\n    std::string error;\n    if (!service.Start(error)) return;\n}"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "edview-6d9b8a391d96a3fac8d7",
+  "name": "IProjectSettingsUI",
+  "description": "显示项目设置草稿并提交保存。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IProjectSettingsUI",
+      "header": "IProjectSettingsUI.h",
+      "source": "GameSprout/View/Interface/IProjectSettingsUI.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "class IProjectSettingsUI : public GameSproutEditor::IGameSproutView",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "项目设置服务未提供异步保存能力",
+          "effect": "界面提示检查模块，不会改走同步写盘。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程操作界面。",
+      "lifetime": "先注销设置变更与完成通知，再取消自己尚未完成的保存请求。",
+      "usage": "Show 打开项目设置草稿。异步保存期间锁定提交，失败时保留可修改内容。Hide 只隐藏窗口。",
+      "example": "void Example(GameSproutEditor::GameSproutViewApi& editor) {\n    auto* view = editor.GetGameSproutView<IProjectSettingsUI>(\"ProjectSettingsUI\");\n    if (!view) return;\n    view->Show();\n}"
+    }
+  }
+}

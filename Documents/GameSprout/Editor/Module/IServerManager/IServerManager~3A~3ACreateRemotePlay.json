@@ -1,0 +1,63 @@
+{
+  "id": "edmod-cf4c1a27aba210a20773",
+  "name": "IServerManager::CreateRemotePlay",
+  "description": "冻结已登记服务器与跳板路由，返回仅供本局使用的线程安全邮箱。",
+  "order": 195,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IServerManager::CreateRemotePlay",
+      "header": "IServerManager.h",
+      "source": "GameSprout/Module/Interface/IServerManager.h",
+      "signatures": [
+        {
+          "line": 195,
+          "condition": "",
+          "declaration": "virtual std::shared_ptr<IRemotePlay> CreateRemotePlay(const std::string& serverId, std::string& error);",
+          "parameters": [
+            {
+              "name": "serverId",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "已登记的服务器标识。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::shared_ptr<IRemotePlay>",
+              "description": "成功时返回共享句柄，不可用时返回空。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有对应目标或服务无法提供该对象。",
+          "effect": "检查空指针后停止使用。读取error取得详细原因。"
+        }
+      ],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "返回的共享邮箱独立于登记项，后续操作不持有模块裸指针。关闭时通知Stop并等待本局释放。",
+      "usage": "使用登记ID定位目标。目录操作的请求号关联进度和完成，登录凭据不得写入日志，指纹须用户明确核对。",
+      "example": "void example(IServerManager& service, const std::string& serverId) {\n    std::string error;\n    auto current = service.CreateRemotePlay(serverId, error);\n    if (!current) return;\n}"
+    }
+  }
+}

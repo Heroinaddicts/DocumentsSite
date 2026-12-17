@@ -1,0 +1,115 @@
+{
+  "id": "agenttools-tools-call",
+  "name": "MCP 调用工具",
+  "description": "MCP 工具调用。按当前会话的工具名和参数对象执行一次请求，返回文本内容、成功时的结构化结果或错误提示。",
+  "order": 2,
+  "api": {
+    "RPC": {
+      "kind": "request",
+      "service": "gamesprout",
+      "method": "tools/call",
+      "source": "GameSprout/Tools/Developer/mcp_server.py",
+      "access": [
+        {
+          "audience": "Internal",
+          "routing": "instance",
+          "permission": "本地 MCP 客户端通过 stdio 连接指定的 gamesprout 进程。启动 mcp_server.py 时须传 --bundle <知识包目录>。",
+          "example": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"sdk.version\",\"arguments\":{}}}"
+        }
+      ],
+      "timeoutMs": null,
+      "request": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "tools/list 给出的完整工具名。例如 sdk.version。"
+        },
+        {
+          "name": "arguments",
+          "type": "object",
+          "required": false,
+          "defaultValue": "{}",
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "按对应工具的 inputSchema 传入。无参工具可以传空对象。"
+        }
+      ],
+      "response": [
+        {
+          "name": "content",
+          "type": "array",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "工具结果内容块。"
+        },
+        {
+          "name": "content[].type",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "text"
+          ],
+          "description": "当前服务以文本块承载结果。"
+        },
+        {
+          "name": "content[].text",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "调用成功时可解析为 JSON 对象，失败时为可读错误文本。"
+        },
+        {
+          "name": "structuredContent",
+          "type": "object",
+          "required": false,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "本服务的工具成功时提供，与首个文本块解析结果相同。"
+        },
+        {
+          "name": "isError",
+          "type": "boolean",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "为 true 表示工具失败，先查看错误文本。协议层的 error 则在 result 之外。"
+        }
+      ],
+      "event": [],
+      "errors": [],
+      "idempotency": "取决于目标工具。请求 ID 用于配对响应，不提供写操作去重保证。",
+      "retry": "读操作检查参数和上下文后可重查。写入或启动子进程后若失去响应，先确认现场状态。",
+      "cancel": "没有统一的回滚或停止命令，不能由客户端结束等待推断执行已停止。",
+      "usage": "每个工具页面按工具名列出参数和成功结果。发送时将名称放入 params.name，将参数放入 params.arguments。服务名称为 gamesprout，通信使用本地标准输入输出上的逐行 JSON-RPC 2.0。示例为初始化完成后的第二个请求，调用者需自行分配唯一的请求 ID。\n\n示例给出初始化后的 JSON-RPC 请求，字段表对应 params 和 result。校验不通过时消息以 Input validation error 开头。未开放工具返回 Unknown or disabled tool。工具异常以文本报告，没有统一的业务错误码表。",
+      "exampleRequest": "{\"name\":\"sdk.version\",\"arguments\":{}}",
+      "exampleResponse": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"content_hash\\\": \\\"f7f3f5df1de5a05304ab2013383bb99fd0c5db3458ec840505a73b99e2ebecc2\\\",\\n  \\\"audience\\\": \\\"game\\\",\\n  \\\"source\\\": \\\"offline-sdk\\\",\\n  \\\"sdk_hash\\\": \\\"6097b100c6421774fcb212317355340f660b8080d87a4454a16d1b5792f1a6b9\\\",\\n  \\\"runtime_abi\\\": 7,\\n  \\\"script_abi\\\": 18\\n}\"}],\"structuredContent\":{\"content_hash\":\"f7f3f5df1de5a05304ab2013383bb99fd0c5db3458ec840505a73b99e2ebecc2\",\"audience\":\"game\",\"source\":\"offline-sdk\",\"sdk_hash\":\"6097b100c6421774fcb212317355340f660b8080d87a4454a16d1b5792f1a6b9\",\"runtime_abi\":7,\"script_abi\":18},\"isError\":false}",
+      "exampleEvent": ""
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "edmod-497ad22e1a671e88a716",
+  "name": "IsWindowsServerBuild",
+  "description": "判断是否启用Windows独立服务器方案。",
+  "order": 134,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "IsWindowsServerBuild",
+      "header": "IBuildSetting.h",
+      "source": "GameSprout/Module/Interface/IBuildSetting.h",
+      "signatures": [
+        {
+          "line": 134,
+          "condition": "",
+          "declaration": "inline bool IsWindowsServerBuild(const BuildProfile& profile);",
+          "parameters": [
+            {
+              "name": "profile",
+              "type": "const BuildProfile&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "构建配置。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "判断是否启用Windows独立服务器方案。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "区分选中的方案与已激活方案。普通构建通过监听状态观察完成，联调准备函数仅冻结构建输入。",
+      "example": "void example(const BuildProfile& profile) {\n    auto current = IsWindowsServerBuild(profile);\n}"
+    }
+  }
+}

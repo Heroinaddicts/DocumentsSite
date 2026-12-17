@@ -1,0 +1,80 @@
+{
+  "id": "edmod-6807a18be26ec76c728f",
+  "name": "IProjectSettings::SaveSettings",
+  "description": "核对期望修订号后原子保存，移除已保存的标签须用异步扩展。",
+  "order": 23,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IProjectSettings::SaveSettings",
+      "header": "IProjectSettings.h",
+      "source": "GameSprout/Module/Interface/IProjectSettings.h",
+      "signatures": [
+        {
+          "line": 23,
+          "condition": "",
+          "declaration": "virtual bool SaveSettings(const GameSproutRuntime::RuntimeProjectSettings&, std::uint64_t expectedRevision, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const GameSproutRuntime::RuntimeProjectSettings&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "项目设置完整值。",
+              "constraints": []
+            },
+            {
+              "name": "expectedRevision",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "读取编辑基准时取得的修订号。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "只能使用本次编辑起点的修订号。"
+                }
+              ]
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示按预期修订号完成原子保存。false时检查修订冲突、标签约束和执行状态。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "修订已变、删除已保存标签或设置无效。",
+          "effect": "重新读取设置，删除标签走IProjectSettingsAsync执行引用预检。"
+        }
+      ],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "保存使用原修订号。播放中、事件回调中、复用标签ID或掩码非法时拒绝提交。临时视口抗锯齿降级不得覆盖项目配置。",
+      "example": "void example(IProjectSettings& service, const GameSproutRuntime::RuntimeProjectSettings& arg1, std::uint64_t expectedRevision) {\n    std::string error;\n    if (!service.SaveSettings(arg1, expectedRevision, error)) return;\n}"
+    }
+  }
+}

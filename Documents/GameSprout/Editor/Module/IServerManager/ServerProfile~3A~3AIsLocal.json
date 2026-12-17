@@ -1,0 +1,35 @@
+{
+  "id": "edmod-5814c83fd6d99084cf57",
+  "name": "ServerProfile::IsLocal",
+  "description": "检查是否为保留的本机ID。",
+  "order": 24,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ServerProfile::IsLocal",
+      "header": "IServerManager.h",
+      "source": "GameSprout/Module/Interface/IServerManager.h",
+      "signatures": [
+        {
+          "line": 24,
+          "condition": "",
+          "declaration": "bool IsLocal() const noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "检查是否为保留的本机ID。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "使用登记ID定位目标。目录操作的请求号关联进度和完成，登录凭据不得写入日志，指纹须用户明确核对。",
+      "example": "void example(ServerProfile& service) {\n    auto current = service.IsLocal();\n}"
+    }
+  }
+}

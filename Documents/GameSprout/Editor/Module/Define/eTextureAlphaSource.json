@@ -1,0 +1,42 @@
+{
+  "id": "edmod-d15a30805c1bc5e6c97c",
+  "name": "eTextureAlphaSource",
+  "description": "选择纹理透明度的来源。",
+  "order": 67,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "eTextureAlphaSource",
+      "header": "Define.h",
+      "source": "GameSprout/Module/Interface/Define.h",
+      "signatures": [
+        {
+          "line": 67,
+          "condition": "",
+          "declaration": "enum class eTextureAlphaSource : uint8_t {\n    None,\n    FromSource\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "None",
+          "type": "eTextureAlphaSource",
+          "value": "0",
+          "description": "不取源透明度。"
+        },
+        {
+          "name": "FromSource",
+          "type": "eTextureAlphaSource",
+          "value": "1",
+          "description": "读取源Alpha通道。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "导入器决定处理流程。查询具体产物时使用GUID、LocalID和eAssetType，不能用枚举数值强转推断资产类型。",
+      "example": "constexpr eTextureAlphaSource selected = eTextureAlphaSource::FromSource;"
+    }
+  }
+}

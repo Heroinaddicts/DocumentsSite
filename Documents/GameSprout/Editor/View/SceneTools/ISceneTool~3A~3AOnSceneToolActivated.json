@@ -1,0 +1,47 @@
+{
+  "id": "edview-627cddfdc568b21a2d6e",
+  "name": "ISceneTool::OnSceneToolActivated",
+  "description": "通知工具已成为当前工具或已被停用。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneTool::OnSceneToolActivated",
+      "header": "ISceneTool.h",
+      "source": "GameSprout/View/Interface/ISceneTool.h",
+      "signatures": [
+        {
+          "line": 21,
+          "condition": "",
+          "declaration": "virtual void OnSceneToolActivated(bool active) = 0;",
+          "parameters": [
+            {
+              "name": "active",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "true 表示激活，false 表示已停用",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。通知工具已成为当前工具或已被停用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Scene 视口的主线程事件或绘制期间调用。切换工具可同步触发取消和停用。",
+      "lifetime": "Scene 仅借用工具，销毁前按 owner 注销。回调中的帧、指针及绘制列表只在本次调用内借用，跨帧仅留身份和值。",
+      "usage": "在这里同步按钮状态。停用前宿主已调用 CancelSceneToolDrag，回调期间不要重新抢占工具。",
+      "example": "void Example(ISceneTool& ui, bool selected) {\n    ui.OnSceneToolActivated(selected);\n}"
+    }
+  }
+}

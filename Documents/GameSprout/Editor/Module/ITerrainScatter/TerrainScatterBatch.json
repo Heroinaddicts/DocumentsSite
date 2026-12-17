@@ -1,0 +1,60 @@
+{
+  "id": "edmod-34d3a400d5af32333b65",
+  "name": "TerrainScatterBatch",
+  "description": "描述地形块内的一个植被宿主。",
+  "order": 34,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "TerrainScatterBatch",
+      "header": "ITerrainScatter.h",
+      "source": "GameSprout/Module/Interface/ITerrainScatter.h",
+      "signatures": [
+        {
+          "line": 34,
+          "condition": "",
+          "declaration": "struct TerrainScatterBatch",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "FileID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "宿主文件ID。"
+        },
+        {
+          "name": "ObjectID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "宿主运行时对象ID。"
+        },
+        {
+          "name": "ChunkX",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "X块索引。"
+        },
+        {
+          "name": "ChunkZ",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "Z块索引。"
+        },
+        {
+          "name": "InstanceCount",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "宿主内株数。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "按地形放置、来源和用途区分归属。成功提交的非空笔触进入场景历史，跨块移动按元素重映射更新选择。",
+      "example": "void inspect(const TerrainScatterBatch& data) {\n    const auto& field1 = data.FileID;\n    const auto& field2 = data.ObjectID;\n    const auto& field3 = data.ChunkX;\n}"
+    }
+  }
+}

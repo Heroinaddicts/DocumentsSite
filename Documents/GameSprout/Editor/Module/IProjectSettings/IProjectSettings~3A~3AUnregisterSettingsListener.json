@@ -1,0 +1,47 @@
+{
+  "id": "edmod-e5c7e9fe85970b1414a2",
+  "name": "IProjectSettings::UnregisterSettingsListener",
+  "description": "移除项目公共设置的变化监听，按监听对象地址识别。",
+  "order": 27,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IProjectSettings::UnregisterSettingsListener",
+      "header": "IProjectSettings.h",
+      "source": "GameSprout/Module/Interface/IProjectSettings.h",
+      "signatures": [
+        {
+          "line": 27,
+          "condition": "",
+          "declaration": "virtual void UnregisterSettingsListener(IProjectSettingsListener*) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "IProjectSettingsListener*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "监听对象地址，解绑时使用原地址。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。移除项目公共设置的变化监听，按监听对象地址识别。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "从同一次编辑会话保存设置和修订号，使用原修订号提交。冲突后重读并重新合并，禁止盲目覆盖。先登记监听，再取得初始状态。",
+      "example": "void example(IProjectSettings& service, IProjectSettingsListener* arg1) {\n    service.UnregisterSettingsListener(arg1);\n}"
+    }
+  }
+}

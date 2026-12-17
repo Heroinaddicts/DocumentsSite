@@ -1,0 +1,58 @@
+{
+  "id": "edmod-930b8a0266b30fcbda4a",
+  "name": "ITerrainScatter::SaveVegetationType",
+  "description": "创建或按原摘要保存植被原型。",
+  "order": 140,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ITerrainScatter::SaveVegetationType",
+      "header": "ITerrainScatter.h",
+      "source": "GameSprout/Module/Interface/ITerrainScatter.h",
+      "signatures": [
+        {
+          "line": 140,
+          "condition": "",
+          "declaration": "virtual bool SaveVegetationType(TerrainVegetationTypeDraft&,std::string& error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "TerrainVegetationTypeDraft&",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "保存可复用的多部件植被原型草稿。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示已保存原型源，后续导入另查资源状态。false时读取本次错误说明。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "按地形放置、来源和用途区分归属。成功提交的非空笔触进入场景历史，跨块移动按元素重映射更新选择。",
+      "example": "void example(ITerrainScatter& service, TerrainVegetationTypeDraft& arg1) {\n    std::string error;\n    if (!service.SaveVegetationType(arg1, error)) return;\n}"
+    }
+  }
+}

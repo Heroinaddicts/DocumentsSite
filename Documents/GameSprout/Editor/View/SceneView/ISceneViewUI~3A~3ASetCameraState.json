@@ -1,0 +1,52 @@
+{
+  "id": "edview-64885df422bb14c8142f",
+  "name": "ISceneViewUI::SetCameraState",
+  "description": "取消当前交互并尝试应用整份观察状态。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneViewUI::SetCameraState",
+      "header": "ISceneViewUI.h",
+      "source": "GameSprout/View/Interface/ISceneViewUI.h",
+      "signatures": [
+        {
+          "line": 26,
+          "condition": "",
+          "declaration": "virtual bool SetCameraState(const SceneViewCameraState& state) = 0;",
+          "parameters": [
+            {
+              "name": "state",
+              "type": "const SceneViewCameraState&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "所有分量需有限，轨道距离、速度、视场及裁面须符合 SceneViewCameraState 约束",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "状态生效返回 true，未创建视口或校验失败返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "已有视口但状态无效",
+          "effect": "保留原相机参数，进入校验前已取消的变换与工具拖动不会恢复。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "Scene 仅借用工具，销毁前按 owner 注销。回调中的帧、指针及绘制列表只在本次调用内借用，跨帧仅留身份和值。",
+      "usage": "成功时规范化偏航角并钳制俯仰角。位置与轨道中心原样保存，调用方负责保持几何一致。",
+      "example": "void Example(ISceneViewUI& ui) {\n    auto state = ui.GetCameraState();\n    state.MoveSpeed = 8;\n    if (!ui.SetCameraState(state)) return;\n}"
+    }
+  }
+}

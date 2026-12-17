@@ -1,0 +1,6 @@
+{
+  "id": "agenttools-root",
+  "name": "Tools",
+  "description": "GameSproutAgent 查询入口与 gamesprout MCP 服务。默认查离线知识包，--project 开放工程查询，编译、测试及编辑器现场各需单独授权。此目录的 RPC 入口以 Internal 和 instance 表示客户端连接的本地进程。实际传输为 stdio 上的 JSON-RPC 2.0。工具名放在 tools/call 的 params.name 中。",
+  "order": 10
+}

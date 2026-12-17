@@ -1,0 +1,74 @@
+{
+  "id": "edmod-ca60dca23493c2da5748",
+  "name": "IAsyncSceneSave::SaveSceneAsync",
+  "description": "提交异步保存，空路径使用当前场景，非空按另存规则。",
+  "order": 248,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAsyncSceneSave::SaveSceneAsync",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 248,
+          "condition": "",
+          "declaration": "virtual bool SaveSceneAsync(const std::string& relativePath,ISceneManager::fSceneOpenCompleted completed, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "relativePath",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "相对Assets的新场景路径，留空保存当前场景。",
+              "constraints": []
+            },
+            {
+              "name": "completed",
+              "type": "ISceneManager::fSceneOpenCompleted",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "操作结束时接收实际结果的回调。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true只表示已受理，待主线程回调确认是否写盘，用户取消也会通知。false表示当前请求未获受理。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "请求未被接受。",
+          "effect": "返回false，不将操作显示为已完成。读取error了解拒绝原因。"
+        }
+      ],
+      "threading": "主线程执行文档事务，编辑回调不重入场景管理器。耗时准备由任务系统处理。",
+      "lifetime": "运行对象指针属于活动世界，切换或重建后重新解析。历史中的函数可能多次执行，捕获稳定身份与值。",
+      "usage": "空路径保存活动资源，其余路径遵守SaveSceneAs约束。用户取消仍有完成通知，调用方释放时可通过CancelSaveScene放弃回调。",
+      "example": "void example(IAsyncSceneSave& service, const std::string& relativePath, ISceneManager::fSceneOpenCompleted completed) {\n    std::string error;\n    if (!service.SaveSceneAsync(relativePath, completed, error)) return;\n}"
+    }
+  }
+}

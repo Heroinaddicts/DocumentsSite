@@ -1,0 +1,74 @@
+{
+  "id": "edmod-f41dea241d1d700116c8",
+  "name": "ISceneManager::BeginTransformEdit",
+  "description": "为一次变换拖动保存原始局部变换并占用事务。",
+  "order": 174,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneManager::BeginTransformEdit",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 174,
+          "condition": "",
+          "declaration": "virtual bool BeginTransformEdit(uint64_t,const std::string&,std::string& error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "对象运行ID。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "变换操作的历史名称。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示已记录原始变换并占用连续事务。false时不能发送预览。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "场景仍在连续预览中，或从通知回调中重入场景编辑。",
+          "effect": "先结束预览或退出通知回调，再核对活动文档和目标身份。"
+        }
+      ],
+      "threading": "主线程执行文档事务，编辑回调不重入场景管理器。耗时准备由任务系统处理。",
+      "lifetime": "运行对象指针属于活动世界，切换或重建后重新解析。历史中的函数可能多次执行，捕获稳定身份与值。",
+      "usage": "使用当前场景运行ID定位活动对象，持久数据使用FileID。一次历史提交完成后再按事件更新界面，事务回调中禁止重入场景编辑。",
+      "example": "void example(ISceneManager& service, uint64_t arg1, const std::string& arg2) {\n    std::string error;\n    if (!service.BeginTransformEdit(arg1, arg2, error)) return;\n}"
+    }
+  }
+}

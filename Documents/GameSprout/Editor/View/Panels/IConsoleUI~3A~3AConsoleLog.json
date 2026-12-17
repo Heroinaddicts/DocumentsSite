@@ -1,0 +1,85 @@
+{
+  "id": "edview-27ebdb1395df209da1ea",
+  "name": "IConsoleUI::ConsoleLog",
+  "description": "投递一条可带源码位置的纯文本日志。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IConsoleUI::ConsoleLog",
+      "header": "IConsoleUI.h",
+      "source": "GameSprout/View/Interface/IConsoleUI.h",
+      "signatures": [
+        {
+          "line": 18,
+          "condition": "",
+          "declaration": "virtual void ConsoleLog(const char * file, const int line, const eConsoleLog e, const std::string & log) = 0;",
+          "parameters": [
+            {
+              "name": "file",
+              "type": "const char *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": true,
+              "unit": "",
+              "description": "以零结尾的 UTF-8 文件名，空时省略位置",
+              "constraints": []
+            },
+            {
+              "name": "line",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "行",
+              "description": "文件行号，只有提供文件名才显示",
+              "constraints": []
+            },
+            {
+              "name": "e",
+              "type": "const eConsoleLog",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "控制台显示等级",
+              "constraints": []
+            },
+            {
+              "name": "log",
+              "type": "const std::string &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "UTF-8 消息正文，按字符串长度转换",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。投递一条可带源码位置的纯文本日志。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "界面分派对象尚未创建或已释放",
+          "effect": "没有面板追加操作，仍会产生 Qt 输出。"
+        }
+      ],
+      "threading": "Initialize 成功后允许工作线程调用，非界面线程的消息排队交给界面线程。调用期间须保证 View 存活。",
+      "lifetime": "分派前复制正文和位置，调用方保证参数与 View 至少存活到本次调用返回。",
+      "usage": "先输出 Qt 调试信息，再通过 Qt 自动连接送达面板。不要以调用返回推断工作线程消息已经显示。",
+      "example": "void Example(IConsoleUI& ui) {\n    ui.ConsoleLog(__FILE__, __LINE__, eConsoleLog::Error, \"资源不可用\");\n}"
+    }
+  }
+}

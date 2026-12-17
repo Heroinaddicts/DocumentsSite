@@ -1,0 +1,47 @@
+{
+  "id": "edmod-f64eba221afec5e90f24",
+  "name": "IEnvironmentAuthoring::FormatValue",
+  "description": "将环境值转换成编辑文本。",
+  "order": 30,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IEnvironmentAuthoring::FormatValue",
+      "header": "IEnvironmentAuthoring.h",
+      "source": "GameSprout/Module/Interface/IEnvironmentAuthoring.h",
+      "signatures": [
+        {
+          "line": 30,
+          "condition": "",
+          "declaration": "virtual std::string FormatValue(const GameSproutRuntime::EnvironmentValue&) const=0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const GameSproutRuntime::EnvironmentValue&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "保留类型信息的环境参数值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::string",
+              "description": "将环境值转换成编辑文本，按值返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "读取当前场景快照并检查Editable。界面切换场景后重新获取SceneID和环境设置，避免向旧场景写入。",
+      "example": "void example(IEnvironmentAuthoring& service, const GameSproutRuntime::EnvironmentValue& arg1) {\n    auto current = service.FormatValue(arg1);\n}"
+    }
+  }
+}

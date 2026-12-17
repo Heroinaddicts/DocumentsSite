@@ -1,0 +1,58 @@
+{
+  "id": "edmod-5f919b75e2ac777c3818",
+  "name": "ScriptFrameworkUsage::ReferencesSdk",
+  "description": "检查包含指令或宏定义中是否出现指定SDK目录的完整头路径。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "ScriptFrameworkUsage::ReferencesSdk",
+      "header": "ScriptFrameworkUsage.h",
+      "source": "GameSprout/Module/Interface/ScriptFrameworkUsage.h",
+      "signatures": [
+        {
+          "line": 17,
+          "condition": "",
+          "declaration": "inline bool ReferencesSdk(QByteArray bytes, const char* folder);",
+          "parameters": [
+            {
+              "name": "bytes",
+              "type": "QByteArray",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "扫描的源码字节。",
+              "constraints": []
+            },
+            {
+              "name": "folder",
+              "type": "const char*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "SDK公开头的目录名。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "检查包含指令或宏定义中是否出现指定SDK目录的完整头路径。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "编译与工程索引共享轻量词法扫描。支持指令中的完整路径及续行，跳过注释与原始字符串，不执行宏拼接或条件求值。",
+      "example": "void example(QByteArray bytes, const char* folder) {\n    if (!ScriptFrameworkUsage::ReferencesSdk(bytes, folder)) return;\n}"
+    }
+  }
+}

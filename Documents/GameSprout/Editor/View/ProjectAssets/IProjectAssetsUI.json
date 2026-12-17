@@ -1,0 +1,34 @@
+{
+  "id": "edview-08bc3811fe7c431c2950",
+  "name": "IProjectAssetsUI",
+  "description": "管理项目资源浏览、身份选择及功能方注册的命令。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IProjectAssetsUI",
+      "header": "IProjectAssetsUI.h",
+      "source": "GameSprout/View/Interface/IProjectAssetsUI.h",
+      "signatures": [
+        {
+          "line": 17,
+          "condition": "",
+          "declaration": "class IProjectAssetsUI : public GameSproutEditor::IGameSproutView",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "打开处理器未接管源文件",
+          "effect": "浏览器可继续交给系统打开。已处理请求的扩展应返回 true。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程操作界面。",
+      "lifetime": "按原 owner 调用 UnregisterExtensions 解除整组扩展。选择和拖放使用身份副本，不向外传资源指针。",
+      "usage": "在 Launch 登记打开、右键、快捷键及投放操作。创建文件成功后用 NotifyAssetCreated 定位，登记和导入由资源服务完成。",
+      "example": "void Example(IProjectAssetsUI& browser, const std::string& createdPath) {\n    // 在功能模块确认文件创建成功后请求定位。\n    if (createdPath.empty()) return;\n    browser.NotifyAssetCreated(createdPath);\n    browser.Show();\n}"
+    }
+  }
+}

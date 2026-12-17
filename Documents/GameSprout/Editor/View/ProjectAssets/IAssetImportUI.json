@@ -1,0 +1,34 @@
+{
+  "id": "edview-4fcb3ff727122b013678",
+  "name": "IAssetImportUI",
+  "description": "为 Inspector 注册源资源导入设置页面。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IAssetImportUI",
+      "header": "IAssetImportUI.h",
+      "source": "GameSprout/View/Interface/IAssetImportUI.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "class IAssetImportUI : public GameSproutEditor::IGameSproutView",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "目标包含场景节点，或资源选择数不为一",
+          "effect": "导入扩展不接管当前主页面。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程操作界面。",
+      "lifetime": "Inspector 缓存导入页。卸载时先注销扩展，让检查器释放页面。",
+      "usage": "在 Project 单选资源后由 Inspector 路由。Show 只显示检查器，导入设置由页面上的应用操作提交。",
+      "example": "void Example(GameSproutEditor::GameSproutViewApi& editor) {\n    auto* view = editor.GetGameSproutView<IAssetImportUI>(\"AssetImportUI\");\n    if (!view) return;\n    view->Show();\n}"
+    }
+  }
+}

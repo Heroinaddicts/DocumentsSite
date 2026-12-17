@@ -1,0 +1,35 @@
+{
+  "id": "edmod-fd9dbeb62b251e5cab6e",
+  "name": "IBuildSetting::GetState",
+  "description": "读取方案选择、激活状态、进度与上次输出。",
+  "order": 202,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IBuildSetting::GetState",
+      "header": "IBuildSetting.h",
+      "source": "GameSprout/Module/Interface/IBuildSetting.h",
+      "signatures": [
+        {
+          "line": 202,
+          "condition": "",
+          "declaration": "virtual BuildSettingsState GetState() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "BuildSettingsState",
+              "description": "读取方案选择、激活状态、进度与上次输出，按值返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "区分选中的方案与已激活方案。普通构建通过监听状态观察完成，联调准备函数仅冻结构建输入。",
+      "example": "void example(IBuildSetting& service) {\n    auto current = service.GetState();\n}"
+    }
+  }
+}

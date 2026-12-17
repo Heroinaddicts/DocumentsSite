@@ -1,0 +1,53 @@
+{
+  "id": "edmod-fbec97dd6f8afead0df3",
+  "name": "IFontImportSettings::SetCustomCharacters",
+  "description": "设置预生成字符集。使用UTF-8，空文本沿用导入器默认策略。",
+  "order": 303,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IFontImportSettings::SetCustomCharacters",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 303,
+          "condition": "",
+          "declaration": "virtual void SetCustomCharacters(const std::string & value) = 0;",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "预生成字符集。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "使用UTF-8，空文本沿用导入器默认策略。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。设置预生成字符集。使用UTF-8，空文本沿用导入器默认策略。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "元数据和设置由资产管理器持有，删除源或释放模块前停止借用。跨事件保存GUID，重新查询后再使用。",
+      "usage": "从IAssetMeta取得导入设置并用dynamic_cast核对类型。使用UTF-8，空文本沿用导入器默认策略。修改设置对象不会自动发布。提交时校验编辑基准并跟踪导入事件。",
+      "example": "void example(IFontImportSettings& service, const std::string& value) {\n    service.SetCustomCharacters(value);\n}"
+    }
+  }
+}

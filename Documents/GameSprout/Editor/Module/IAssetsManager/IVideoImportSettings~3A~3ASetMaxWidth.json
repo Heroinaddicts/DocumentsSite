@@ -1,0 +1,53 @@
+{
+  "id": "edmod-d8ff0a154e31cbb2e786",
+  "name": "IVideoImportSettings::SetMaxWidth",
+  "description": "设置转码最大宽度。必须大于零。",
+  "order": 321,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IVideoImportSettings::SetMaxWidth",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 321,
+          "condition": "",
+          "declaration": "virtual bool SetMaxWidth(const uint32_t value) = 0;",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "转码最大宽度。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "必须大于零。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "设置转码最大宽度。必须大于零。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "元数据和设置由资产管理器持有，删除源或释放模块前停止借用。跨事件保存GUID，重新查询后再使用。",
+      "usage": "从IAssetMeta取得导入设置并用dynamic_cast核对类型。必须大于零。修改设置对象不会自动发布。提交时校验编辑基准并跟踪导入事件。",
+      "example": "void example(IVideoImportSettings& service, const uint32_t value) {\n    auto current = service.SetMaxWidth(value);\n}"
+    }
+  }
+}

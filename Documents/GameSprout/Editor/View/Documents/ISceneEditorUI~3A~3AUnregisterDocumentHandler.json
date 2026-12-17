@@ -1,0 +1,47 @@
+{
+  "id": "edview-958817f35d4502b992e4",
+  "name": "ISceneEditorUI::UnregisterDocumentHandler",
+  "description": "按所有者移除文档路由并更新菜单。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneEditorUI::UnregisterDocumentHandler",
+      "header": "ISceneEditorUI.h",
+      "source": "GameSprout/View/Interface/ISceneEditorUI.h",
+      "signatures": [
+        {
+          "line": 18,
+          "condition": "",
+          "declaration": "virtual void UnregisterDocumentHandler(const void*);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "注册使用的同一地址",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。按所有者移除文档路由并更新菜单。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "由编辑器持有。退出时先注销文档处理器。队列操作需检查宿主仍在、目标文档未被替换。",
+      "usage": "先注销再销毁文档对象。旧关闭回调的后续动作会因注册身份失效而被忽略。",
+      "example": "void Example(ISceneEditorUI& ui, QWidget& owner) {\n    ui.UnregisterDocumentHandler(&owner);\n}"
+    }
+  }
+}

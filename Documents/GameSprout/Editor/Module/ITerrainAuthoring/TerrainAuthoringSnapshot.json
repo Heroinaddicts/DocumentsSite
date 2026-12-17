@@ -1,0 +1,186 @@
+{
+  "id": "edmod-af39e416f3c3b46fb5c1",
+  "name": "TerrainAuthoringSnapshot",
+  "description": "读取地形源与场景放置、预览和历史的联合状态。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "TerrainAuthoringSnapshot",
+      "header": "ITerrainAuthoring.h",
+      "source": "GameSprout/Module/Interface/ITerrainAuthoring.h",
+      "signatures": [
+        {
+          "line": 17,
+          "condition": "",
+          "declaration": "struct TerrainAuthoringSnapshot",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "SceneID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "活动场景ID。"
+        },
+        {
+          "name": "RootObjectID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "地形根对象ID。"
+        },
+        {
+          "name": "Revision",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "作者数据修订号。"
+        },
+        {
+          "name": "ChunkObjectIDs",
+          "type": "std::vector<std::uint64_t>",
+          "value": "",
+          "description": "已确认归属的分块对象ID。"
+        },
+        {
+          "name": "MeshPreviewRevision",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "网格预览修订号。"
+        },
+        {
+          "name": "Guid",
+          "type": "std::string",
+          "value": "",
+          "description": "当前源GUID。"
+        },
+        {
+          "name": "Path",
+          "type": "std::string",
+          "value": "",
+          "description": "当前源路径。"
+        },
+        {
+          "name": "Error",
+          "type": "std::string",
+          "value": "",
+          "description": "失败诊断。"
+        },
+        {
+          "name": "Origin",
+          "type": "GameSproutRuntime::WorldPoint",
+          "value": "{}",
+          "description": "世界原点，米。"
+        },
+        {
+          "name": "CellsPerChunk",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "每块每边格数。"
+        },
+        {
+          "name": "CellSize",
+          "type": "float",
+          "value": "0",
+          "description": "每格边长，米。"
+        },
+        {
+          "name": "Editable",
+          "type": "bool",
+          "value": "false",
+          "description": "是否可编辑。"
+        },
+        {
+          "name": "Dirty",
+          "type": "bool",
+          "value": "false",
+          "description": "是否有未保存变更。"
+        },
+        {
+          "name": "StrokeActive",
+          "type": "bool",
+          "value": "false",
+          "description": "是否有活动笔触。"
+        },
+        {
+          "name": "CanUndo",
+          "type": "bool",
+          "value": "false",
+          "description": "是否可撤销。"
+        },
+        {
+          "name": "CanRedo",
+          "type": "bool",
+          "value": "false",
+          "description": "是否可重做。"
+        },
+        {
+          "name": "ImportReady",
+          "type": "bool",
+          "value": "false",
+          "description": "导入产物已就绪。"
+        },
+        {
+          "name": "CanPlace",
+          "type": "bool",
+          "value": "false",
+          "description": "能否放置到场景。"
+        },
+        {
+          "name": "CanBrush",
+          "type": "bool",
+          "value": "false",
+          "description": "能否开始绘制。"
+        },
+        {
+          "name": "ImportNeedsRetry",
+          "type": "bool",
+          "value": "false",
+          "description": "源已保存但仍需重试导入。"
+        },
+        {
+          "name": "ChunksX",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "X轴块数。"
+        },
+        {
+          "name": "ChunksZ",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "Z轴块数。"
+        },
+        {
+          "name": "BaseMaterial",
+          "type": "GameSproutRuntime::ResourceReference",
+          "value": "",
+          "description": "基础材质引用。"
+        },
+        {
+          "name": "BaseMaterialMissing",
+          "type": "bool",
+          "value": "false",
+          "description": "基础材质是否缺失。"
+        },
+        {
+          "name": "TargetLayers",
+          "type": "std::vector<TerrainTargetLayer>",
+          "value": "",
+          "description": "图层顺序与权重通道一一对应。"
+        },
+        {
+          "name": "PlacedGuid",
+          "type": "std::string",
+          "value": "",
+          "description": "场景中已放置地形的源GUID。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "地形源有独立历史。笔触提交后仍需保存源，源已保存但导入失败时使用RetryImport，避免重复编辑。",
+      "example": "void inspect(const TerrainAuthoringSnapshot& data) {\n    const auto& field1 = data.SceneID;\n    const auto& field2 = data.RootObjectID;\n    const auto& field3 = data.Revision;\n}"
+    }
+  }
+}

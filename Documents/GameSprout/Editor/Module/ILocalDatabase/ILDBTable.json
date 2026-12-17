@@ -1,0 +1,29 @@
+{
+  "id": "edmod-329f4f1451e271e80d48",
+  "name": "ILDBTable",
+  "description": "在所属数据库会话内按键读取和修改字节记录。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ILDBTable",
+      "header": "ILocalDatabase.h",
+      "source": "GameSprout/Module/Interface/ILocalDatabase.h",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "class ILDBTable",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在主线程串行访问会话。遍历回调中不得再次操作所属会话。",
+      "lifetime": "表随会话销毁，关闭后拒绝操作。访问回调借用数据指针，返回前复制需要保留的内容。",
+      "usage": "在主线程同步访问。会话负责表包装对象，关闭后表拒绝读写。调用方负责销毁自行创建或打开的会话。",
+      "example": "void example(ILDBTable& service, const std::string& key) {\n    auto current = service.IsExists(key);\n}"
+    }
+  }
+}

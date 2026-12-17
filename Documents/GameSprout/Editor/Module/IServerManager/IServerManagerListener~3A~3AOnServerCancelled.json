@@ -1,0 +1,47 @@
+{
+  "id": "edmod-c8e9dae0cbf39f8890ed",
+  "name": "IServerManagerListener::OnServerCancelled",
+  "description": "请求槽释放后接收已取消通知。",
+  "order": 95,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IServerManagerListener::OnServerCancelled",
+      "header": "IServerManager.h",
+      "source": "GameSprout/Module/Interface/IServerManager.h",
+      "signatures": [
+        {
+          "line": 95,
+          "condition": "",
+          "declaration": "virtual void OnServerCancelled(std::uint64_t);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "被取消的请求编号。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。请求槽释放后接收已取消通知。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "一次只处理一个请求。部署忽略草稿字段，使用已登记ID及保存的WorkDir。请求槽释放后报告取消，已提交的版本不会回滚。Linux联调走IRemotePlay。",
+      "example": "void example(IServerManagerListener& service, std::uint64_t arg1) {\n    service.OnServerCancelled(arg1);\n}"
+    }
+  }
+}

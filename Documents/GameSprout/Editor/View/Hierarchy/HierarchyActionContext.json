@@ -1,0 +1,42 @@
+{
+  "id": "edview-bd60d65f974666e4d372",
+  "name": "HierarchyActionContext",
+  "description": "层级菜单命令所针对的场景与节点身份。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "HierarchyActionContext",
+      "header": "IHierarchyUI.h",
+      "source": "GameSprout/View/Interface/IHierarchyUI.h",
+      "signatures": [
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "struct HierarchyActionContext {\n    uint64_t SceneID=0,ObjectID=0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "SceneID",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "运行场景实例 ID，零表示缺少普通场景上下文"
+        },
+        {
+          "name": "ObjectID",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "实际对象的运行实例 ID，零表示未指定节点"
+        }
+      ],
+      "errors": [],
+      "threading": "值本身不调度线程。宿主在编辑器主线程读取或传递，跨调用使用需核对当前上下文。",
+      "lifetime": "按值保存。身份只对相应上下文有效，目标变化后应重新解析，不持有资源对象。",
+      "usage": "右键后从 GetActionContext 获取。仅场景有效时可按功能规则操作根部，虚拟植被分组不提供普通对象上下文。",
+      "example": "void Example(IHierarchyUI& tree) {\n    const auto target = tree.GetActionContext();\n    if (!target.SceneID || !target.ObjectID) return;\n}"
+    }
+  }
+}

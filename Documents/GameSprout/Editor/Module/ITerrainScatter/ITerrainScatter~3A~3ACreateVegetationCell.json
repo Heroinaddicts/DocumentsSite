@@ -1,0 +1,58 @@
+{
+  "id": "edmod-90a67889ddd47b378c43",
+  "name": "ITerrainScatter::CreateVegetationCell",
+  "description": "创建指向原型的独立.vegcell资源。",
+  "order": 143,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ITerrainScatter::CreateVegetationCell",
+      "header": "ITerrainScatter.h",
+      "source": "GameSprout/Module/Interface/ITerrainScatter.h",
+      "signatures": [
+        {
+          "line": 143,
+          "condition": "",
+          "declaration": "virtual bool CreateVegetationCell(TerrainVegetationCellDraft&,std::string& error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "TerrainVegetationCellDraft&",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "维护外置植被块与共享原型的关联。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示已创建指向原型的植被块源。false时读取本次错误说明。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "按地形放置、来源和用途区分归属。成功提交的非空笔触进入场景历史，跨块移动按元素重映射更新选择。",
+      "example": "void example(ITerrainScatter& service, TerrainVegetationCellDraft& arg1) {\n    std::string error;\n    if (!service.CreateVegetationCell(arg1, error)) return;\n}"
+    }
+  }
+}

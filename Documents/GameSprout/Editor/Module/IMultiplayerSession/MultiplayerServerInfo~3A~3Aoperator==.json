@@ -1,0 +1,47 @@
+{
+  "id": "edmod-fb84cf34160875778e31",
+  "name": "MultiplayerServerInfo::operator==",
+  "description": "逐字段比较两个MultiplayerServerInfo值是否相等。",
+  "order": 28,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "MultiplayerServerInfo::operator==",
+      "header": "IMultiplayerSession.h",
+      "source": "GameSprout/Module/Interface/IMultiplayerSession.h",
+      "signatures": [
+        {
+          "line": 28,
+          "condition": "",
+          "declaration": "bool operator==(const MultiplayerServerInfo&) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const MultiplayerServerInfo&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "同类型的比较对象。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "逐字段比较两个MultiplayerServerInfo值是否相等。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "本机Hosting跟随编辑器，远程控制器仅属于一局。状态始终对应所选ServerId，Active清除前不要重复启动。",
+      "example": "bool compare(const MultiplayerServerInfo& left, const MultiplayerServerInfo& right) {\n    return left == right;\n}"
+    }
+  }
+}

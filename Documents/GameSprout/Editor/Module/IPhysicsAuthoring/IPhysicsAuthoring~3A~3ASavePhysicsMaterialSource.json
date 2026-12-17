@@ -1,0 +1,80 @@
+{
+  "id": "edmod-3c0a7279d2980f3027f0",
+  "name": "IPhysicsAuthoring::SavePhysicsMaterialSource",
+  "description": "按原始快照校验后保存物理材质。",
+  "order": 40,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IPhysicsAuthoring::SavePhysicsMaterialSource",
+      "header": "IPhysicsAuthoring.h",
+      "source": "GameSprout/Module/Interface/IPhysicsAuthoring.h",
+      "signatures": [
+        {
+          "line": 40,
+          "condition": "",
+          "declaration": "virtual bool SavePhysicsMaterialSource(const GameSproutRuntime::ResourceReference& reference, const GameSproutRuntime::PhysicsMaterialData& data,const std::string& expectedSourceSnapshot, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "reference",
+              "type": "const GameSproutRuntime::ResourceReference&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "资源引用，含源GUID和子资源LocalID。",
+              "constraints": []
+            },
+            {
+              "name": "data",
+              "type": "const GameSproutRuntime::PhysicsMaterialData&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "对应记录的数据。",
+              "constraints": []
+            },
+            {
+              "name": "expectedSourceSnapshot",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "开始编辑时取得的源快照。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示已按编辑快照保存物理材质源。false时读取本次错误说明。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "按场景、对象和组件实例定位形状。预览结束后提交或取消，独立物理材质源另走快照保存。",
+      "example": "void example(IPhysicsAuthoring& service, const GameSproutRuntime::ResourceReference& reference, const GameSproutRuntime::PhysicsMaterialData& data, const std::string& expectedSourceSnapshot) {\n    std::string error;\n    if (!service.SavePhysicsMaterialSource(reference, data, expectedSourceSnapshot, error)) return;\n}"
+    }
+  }
+}

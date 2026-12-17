@@ -1,0 +1,47 @@
+{
+  "id": "edmod-42b5904346e1c8912e9f",
+  "name": "IAssetMeta::SerializeMeta",
+  "description": "将当前元数据序列化到JSON字符串。",
+  "order": 511,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAssetMeta::SerializeMeta",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 511,
+          "condition": "",
+          "declaration": "virtual bool SerializeMeta(std::string & json) const = 0;",
+          "parameters": [
+            {
+              "name": "json",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "写入当前编辑数据的JSON表示。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true时json可作为独立的UTF-8元数据快照。false时不能使用输出。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "使用源GUID查询元数据，使用GUID与LocalID引用产物。先订阅事件再读快照，源写入后还需检查导入状态。",
+      "example": "void example(IAssetMeta& service, std::string& json) {\n    if (!service.SerializeMeta(json)) return;\n}"
+    }
+  }
+}

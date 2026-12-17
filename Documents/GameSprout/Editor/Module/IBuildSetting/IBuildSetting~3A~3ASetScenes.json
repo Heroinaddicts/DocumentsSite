@@ -1,0 +1,58 @@
+{
+  "id": "edmod-e532eab524e031a853a1",
+  "name": "IBuildSetting::SetScenes",
+  "description": "替换全局场景顺序和启用标志。",
+  "order": 210,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IBuildSetting::SetScenes",
+      "header": "IBuildSetting.h",
+      "source": "GameSprout/Module/Interface/IBuildSetting.h",
+      "signatures": [
+        {
+          "line": 210,
+          "condition": "",
+          "declaration": "virtual bool SetScenes(const std::vector<BuildScene>&, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const std::vector<BuildScene>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "构建中按顺序排列的场景列表。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示已更新项目场景顺序及启用状态。false时读取本次错误说明。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "区分选中的方案与已激活方案。普通构建通过监听状态观察完成，联调准备函数仅冻结构建输入。",
+      "example": "void example(IBuildSetting& service, const std::vector<BuildScene>& arg1) {\n    std::string error;\n    if (!service.SetScenes(arg1, error)) return;\n}"
+    }
+  }
+}

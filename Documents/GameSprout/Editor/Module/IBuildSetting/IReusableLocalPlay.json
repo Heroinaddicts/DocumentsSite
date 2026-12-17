@@ -1,0 +1,29 @@
+{
+  "id": "edmod-6ff7a06be865faca8f94",
+  "name": "IReusableLocalPlay",
+  "description": "支持先按构建键查找现成版本的本地构建扩展。",
+  "order": 189,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IReusableLocalPlay",
+      "header": "IBuildSetting.h",
+      "source": "GameSprout/Module/Interface/IBuildSetting.h",
+      "signatures": [
+        {
+          "line": 189,
+          "condition": "",
+          "declaration": "class IReusableLocalPlay",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "区分选中的方案与已激活方案。普通构建通过监听状态观察完成，联调准备函数仅冻结构建输入。",
+      "example": "void example(IReusableLocalPlay& service, int clientCount, ReusablePlayBuild& out) {\n    std::string error;\n    if (!service.PrepareReusableLocalPlay(clientCount, out, error)) return;\n}"
+    }
+  }
+}

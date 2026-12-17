@@ -1,0 +1,63 @@
+{
+  "id": "edmod-79ba219679c515513373",
+  "name": "ILibraryManager::QueryAsset",
+  "description": "用GUID和LocalID查询已发布对象。",
+  "order": 36,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ILibraryManager::QueryAsset",
+      "header": "ILibraryManager.h",
+      "source": "GameSprout/Module/Interface/ILibraryManager.h",
+      "signatures": [
+        {
+          "line": 36,
+          "condition": "",
+          "declaration": "virtual IAsset * QueryAsset(const Guid & guid, uint64_t localID) = 0;",
+          "parameters": [
+            {
+              "name": "guid",
+              "type": "const Guid&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "源资源GUID。",
+              "constraints": []
+            },
+            {
+              "name": "localID",
+              "type": "uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "源内稳定子资源编号。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IAsset*",
+              "description": "成功时返回借用指针，不可用时返回空。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有对应目标或服务无法提供该对象。",
+          "effect": "检查空指针后停止使用。"
+        }
+      ],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "资产指针和引用由库管理器持有，同一源重新提交、移除或服务释放后失效。",
+      "usage": "主线程查询已发布清单。后台打包应先取得不可变清单快照，不能把数据库会话或借用产物指针送到工作线程。",
+      "example": "void example(ILibraryManager& service, const Guid& guid, uint64_t localID) {\n    auto current = service.QueryAsset(guid, localID);\n    if (!current) return;\n}"
+    }
+  }
+}

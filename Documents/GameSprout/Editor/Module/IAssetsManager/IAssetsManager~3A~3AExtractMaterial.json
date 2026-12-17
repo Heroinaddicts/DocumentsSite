@@ -1,0 +1,96 @@
+{
+  "id": "edmod-869cb781ca09eda38091",
+  "name": "IAssetsManager::ExtractMaterial",
+  "description": "从模型提取独立材质，分配新GUID并保留LocalID和原模型映射。",
+  "order": 598,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAssetsManager::ExtractMaterial",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 598,
+          "condition": "",
+          "declaration": "virtual bool ExtractMaterial(const Guid & guid, uint64_t localID, const std::string & relativeMatPath, std::string & outputGuid, std::string & error) = 0;",
+          "parameters": [
+            {
+              "name": "guid",
+              "type": "const Guid&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "源资源GUID。",
+              "constraints": []
+            },
+            {
+              "name": "localID",
+              "type": "uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "源内稳定子资源编号。",
+              "constraints": []
+            },
+            {
+              "name": "relativeMatPath",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "相对Assets的目标材质路径。",
+              "constraints": []
+            },
+            {
+              "name": "outputGuid",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "写入新资源的GUID。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true时outputGuid为新材质GUID，模型的旧引用仍按映射解析。false时检查error及目标目录。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "源已变化、路径或内容不合法，或写入失败。",
+          "effect": "重新读取原始数据并检查error。若源已落盘而后续导入失败，修复依赖后重新导入。"
+        }
+      ],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "元数据和设置由资产管理器持有，删除源或释放模块前停止借用。跨事件保存GUID，重新查询后再使用。",
+      "usage": "在已有父目录内创建新的.mat，禁止覆盖源或Meta。保留源模型GUID和LocalID映射，导入失败时不要丢弃新材质。",
+      "example": "void example(IAssetsManager& service, const Guid& guid, uint64_t localID, const std::string& relativeMatPath, std::string& outputGuid) {\n    std::string error;\n    if (!service.ExtractMaterial(guid, localID, relativeMatPath, outputGuid, error)) return;\n}"
+    }
+  }
+}

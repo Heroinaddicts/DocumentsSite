@@ -1,0 +1,6 @@
+{
+  "id": "edmod-59512d54d2aada8d2c89",
+  "name": "IMultiplayerFramePreferences",
+  "description": "多人运行帧偏好。从IMultiplayerSession获取可选扩展。保存失败保留之前的设置，Invalid时需先明确保存有效设置再启动窗口客户端。",
+  "order": 230
+}

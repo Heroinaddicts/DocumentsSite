@@ -1,0 +1,35 @@
+{
+  "id": "edmod-5d02c8ca9ae6585d6ded",
+  "name": "IStaticAuthoring::GetSupportedFlags",
+  "description": "返回当前可编辑的标志位集合。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IStaticAuthoring::GetSupportedFlags",
+      "header": "IStaticAuthoring.h",
+      "source": "GameSprout/Module/Interface/IStaticAuthoring.h",
+      "signatures": [
+        {
+          "line": 17,
+          "condition": "",
+          "declaration": "virtual GameSproutRuntime::StaticFlags GetSupportedFlags() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "GameSproutRuntime::StaticFlags",
+              "description": "返回当前可编辑的标志位集合，按值返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "只提交支持的变更位并保留其他标志。是否联动子节点由调用方明确选择。",
+      "example": "void example(IStaticAuthoring& service) {\n    auto current = service.GetSupportedFlags();\n}"
+    }
+  }
+}

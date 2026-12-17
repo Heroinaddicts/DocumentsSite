@@ -1,0 +1,6 @@
+{
+  "id": "edview-group-inspectorpages",
+  "name": "InspectorPages",
+  "description": "主面板、对象附加区与宿主回调。",
+  "order": 60
+}

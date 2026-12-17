@@ -1,0 +1,48 @@
+{
+  "id": "edmod-802f94a40ac690766940",
+  "name": "MultiplayerSessionConfig",
+  "description": "保存多人运行时采用的客户端数量及目标机器。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "MultiplayerSessionConfig",
+      "header": "IMultiplayerSession.h",
+      "source": "GameSprout/Module/Interface/IMultiplayerSession.h",
+      "signatures": [
+        {
+          "line": 9,
+          "condition": "",
+          "declaration": "struct MultiplayerSessionConfig",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "ClientCount",
+          "type": "int",
+          "value": "2",
+          "description": "客户端数量为1到32，默认2。"
+        },
+        {
+          "name": "HeadlessClients",
+          "type": "bool",
+          "value": "false",
+          "description": "是否以无窗口模式启动客户端。"
+        },
+        {
+          "name": "ServerId",
+          "type": "std::string",
+          "value": "\"local\"",
+          "description": "已登记服务器ID，local表示本机。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "本机Hosting跟随编辑器，远程控制器仅属于一局。状态始终对应所选ServerId，Active清除前不要重复启动。",
+      "example": "void inspect(const MultiplayerSessionConfig& data) {\n    const auto& field1 = data.ClientCount;\n    const auto& field2 = data.HeadlessClients;\n    const auto& field3 = data.ServerId;\n}"
+    }
+  }
+}

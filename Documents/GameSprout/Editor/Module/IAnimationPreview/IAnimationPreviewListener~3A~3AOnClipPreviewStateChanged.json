@@ -1,0 +1,58 @@
+{
+  "id": "edmod-d01b21ad69c5bdab812b",
+  "name": "IAnimationPreviewListener::OnClipPreviewStateChanged",
+  "description": "接收指定对象片段播放位置或状态变化。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAnimationPreviewListener::OnClipPreviewStateChanged",
+      "header": "IAnimationPreview.h",
+      "source": "GameSprout/Module/Interface/IAnimationPreview.h",
+      "signatures": [
+        {
+          "line": 11,
+          "condition": "",
+          "declaration": "virtual void OnClipPreviewStateChanged(uint64_t objectID, const GameSproutRuntime::AnimationClipPlaybackState& state);",
+          "parameters": [
+            {
+              "name": "objectID",
+              "type": "uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前场景内的运行时对象ID。",
+              "constraints": []
+            },
+            {
+              "name": "state",
+              "type": "const GameSproutRuntime::AnimationClipPlaybackState&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次操作对应的状态快照。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。接收指定对象片段播放位置或状态变化。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "对象预览使用当前场景的运行时ID。预览被重置时丢弃播放位置，不能用旧对象身份驱动新场景。先登记监听，再取得初始状态。",
+      "example": "void example(IAnimationPreviewListener& service, uint64_t objectID, const GameSproutRuntime::AnimationClipPlaybackState& state) {\n    service.OnClipPreviewStateChanged(objectID, state);\n}"
+    }
+  }
+}

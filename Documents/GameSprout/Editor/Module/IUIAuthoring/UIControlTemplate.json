@@ -1,0 +1,66 @@
+{
+  "id": "edmod-9edc1884299a12b2b8ee",
+  "name": "UIControlTemplate",
+  "description": "选择待创建的界面节点模板。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "UIControlTemplate",
+      "header": "IUIAuthoring.h",
+      "source": "GameSprout/Module/Interface/IUIAuthoring.h",
+      "signatures": [
+        {
+          "line": 7,
+          "condition": "",
+          "declaration": "enum class UIControlTemplate { Canvas, Empty, Panel, Image, Text, Button };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Canvas",
+          "type": "UIControlTemplate",
+          "value": "0",
+          "description": "画布。"
+        },
+        {
+          "name": "Empty",
+          "type": "UIControlTemplate",
+          "value": "1",
+          "description": "空节点。"
+        },
+        {
+          "name": "Panel",
+          "type": "UIControlTemplate",
+          "value": "2",
+          "description": "面板。"
+        },
+        {
+          "name": "Image",
+          "type": "UIControlTemplate",
+          "value": "3",
+          "description": "图片。"
+        },
+        {
+          "name": "Text",
+          "type": "UIControlTemplate",
+          "value": "4",
+          "description": "文本。"
+        },
+        {
+          "name": "Button",
+          "type": "UIControlTemplate",
+          "value": "5",
+          "description": "按钮。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "先校验可编辑场景和父级。矩形拖动使用连续预览，结束时一次提交或取消。",
+      "example": "constexpr UIControlTemplate selected = UIControlTemplate::Canvas;"
+    }
+  }
+}

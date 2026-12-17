@@ -1,0 +1,38 @@
+{
+  "id": "agenttools-documentation-query",
+  "name": "DocumentationQuery",
+  "description": "为一条 /docs 或 /api 命令建立一次本地 MCP 标准输入输出会话，从离线知识包取得手册摘要或接口卡片。",
+  "order": 100,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "DocumentationQuery",
+      "header": "DocumentationQuery.h",
+      "source": "GameSprout/GameSproutAgent/DocumentationQuery.h",
+      "signatures": [
+        {
+          "line": 7,
+          "condition": "",
+          "declaration": "class DocumentationQuery final : public QObject {\n    Q_OBJECT\npublic:\n    explicit DocumentationQuery(QObject* parent);\n    ~DocumentationQuery() override;\n    void start(bool api, const QString& query, const QStringList& arguments);\n\nsignals:\n    void completed(bool success, const QString& message);\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "关键词为空或配置不可用",
+          "effect": "可能在 start 返回前发出 completed(false, message)。"
+        },
+        {
+          "when": "查询子进程出错或返回了无效内容",
+          "effect": "通过 completed 返回失败说明，窗口保留本次本地查询结果。"
+        }
+      ],
+      "threading": "在父对象所属线程创建并启动查询。QProcess 和单次定时器依赖该线程的 Qt 事件循环。",
+      "lifetime": "每条命令新建一个对象。finish 先安排 deleteLater，再发出 completed。父对象提前析构会一并销毁查询，此时可能收不到结果。",
+      "usage": "GameSproutAgent 内的 Qt 查询对象。先连接 completed，再调用一次 start。子进程只收到 --bundle，使用默认 game 读者范围。查询过程不访问项目或编辑器。默认读取程序目录里的 GameSproutDocs.json。可传一次 --docs-config=<绝对 JSON 文件路径> 指定配置。文件上限 64 KiB，只接受 python、server、bundle 三个非空路径字符串。相对路径按配置文件目录解析，前两项应为现有文件，最后一项应为知识包目录。",
+      "example": "// 在有事件循环的 QObject 成员函数中调用，this 作为接收上下文。\nauto* query = new DocumentationQuery(this);\nconnect(query, &DocumentationQuery::completed, this,\n        [](bool ok, const QString& text) {\n            if (ok) qInfo().noquote() << text;\n            else qWarning().noquote() << text;\n        });\nquery->start(false, QStringLiteral(\"Raycast\"), QCoreApplication::arguments());"
+    }
+  }
+}

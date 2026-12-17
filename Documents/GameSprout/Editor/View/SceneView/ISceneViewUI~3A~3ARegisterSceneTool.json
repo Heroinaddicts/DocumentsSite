@@ -1,0 +1,63 @@
+{
+  "id": "edview-a3a1edb9e625cfa5e305",
+  "name": "ISceneViewUI::RegisterSceneTool",
+  "description": "登记一个由功能方实现的 Scene 交互工具。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneViewUI::RegisterSceneTool",
+      "header": "ISceneViewUI.h",
+      "source": "GameSprout/View/Interface/ISceneViewUI.h",
+      "signatures": [
+        {
+          "line": 33,
+          "condition": "",
+          "declaration": "virtual bool RegisterSceneTool(const void*,ISceneTool*);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "非空的功能方身份，同一 owner 可注册多个工具",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "ISceneTool*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "存活到注销完成的非空工具对象",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "首次登记该工具指针返回 true，不自动激活。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "指针为空、工具已登记、视口未初始化或无能力",
+          "effect": "返回 false，已有注册不变。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "Scene 仅借用工具，销毁前按 owner 注销。回调中的帧、指针及绘制列表只在本次调用内借用，跨帧仅留身份和值。",
+      "usage": "在 Launch 注册。不同 owner 不能重复登记同一个工具对象，用户选择工具时再激活。",
+      "example": "void Example(ISceneViewUI& ui, QWidget& owner, ISceneTool& tool) {\n    if (!ui.RegisterSceneTool(&owner, &tool)) return;\n}"
+    }
+  }
+}

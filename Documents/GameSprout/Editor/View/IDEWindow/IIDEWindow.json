@@ -1,0 +1,34 @@
+{
+  "id": "edview-b54e06981b9d3641150d",
+  "name": "IIDEWindow",
+  "description": "提供主窗菜单、工具条、停靠区、加载遮罩及其状态事件。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IIDEWindow",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 134,
+          "condition": "",
+          "declaration": "class IIDEWindow : public GameSproutEditor::IGameSproutView",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "窗口尚未就绪，或可选宿主扩展不存在",
+          "effect": "先检查 GetMenuBar、CreateDocker 或动态转换的结果，缺失时跳过对应注册。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程操作界面。",
+      "lifetime": "主窗管理菜单、停靠位和成功挂入的工具条控件。Release 前先解除回调。借出的菜单和面板指针随主窗释放失效。",
+      "usage": "Initialize 后可取菜单栏并创建面板。在 Launch 注册事件并读取首份状态，等 LaunchFinished 再排列依赖其他 View 的面板。状态栏和关闭拦截可用 dynamic_cast 查询。通用阶段见 Editor/Core 的 GameSproutEditor::IGameSproutView。",
+      "example": "void Example(GameSproutEditor::GameSproutViewApi& editor) {\n    auto* host = editor.GetGameSproutView<IIDEWindow>(\"IDEWindow\");\n    if (!host) return;\n    auto* dock = host->QueryDocker(QStringLiteral(\"Scene\"));\n    if (dock) dock->Activate();\n}"
+    }
+  }
+}

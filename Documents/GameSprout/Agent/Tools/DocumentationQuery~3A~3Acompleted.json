@@ -1,0 +1,63 @@
+{
+  "id": "agenttools-documentation-query-completed",
+  "name": "DocumentationQuery::completed",
+  "description": "单次查询的 Qt 完成信号。成功时交付已排版的查询结果，失败时交付可展示的诊断文本。",
+  "order": 103,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "DocumentationQuery::completed",
+      "header": "DocumentationQuery.h",
+      "source": "GameSprout/GameSproutAgent/DocumentationQuery.h",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "void completed(bool success, const QString& message);",
+          "parameters": [
+            {
+              "name": "success",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "为 true 表示接收到可展示的结果并且服务正常退出。零命中也可以成功。",
+              "constraints": []
+            },
+            {
+              "name": "message",
+              "type": "const QString&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "成功的 /api 查询包含 HTML 资料卡。/docs 结果和全部失败消息按纯文本显示。跨回调保存时复制字符串。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "Qt 信号无返回值。槽函数可恢复输入控件并展示本次结果。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "success 为 false",
+          "effect": "message 是失败原因。窗口不会将这次命令转发给聊天模型。"
+        }
+      ],
+      "threading": "在查询对象所属线程发出。相同线程的默认连接可同步进入槽。更新界面时使用有效的 GUI 接收对象作为连接上下文。",
+      "lifetime": "每条命令新建一个对象。finish 先安排 deleteLater，再发出 completed。父对象提前析构会一并销毁查询，此时可能收不到结果。",
+      "usage": "在 start 前连接该信号。记录本次是否调用 api.search，只有接口查询成功时才按 HTML 展示。请求正常完成或出错时由 finish 最多发出一次。",
+      "example": "// 在窗口成员函数中，output 是仍存活的 QTextBrowser*。\nconst bool api = true;\nauto* lookup = new DocumentationQuery(this);\nconnect(lookup, &DocumentationQuery::completed, output,\n        [output, api](bool ok, const QString& message) {\n            if (ok && api) output->insertHtml(message);\n            else output->insertPlainText(message);\n        });\nlookup->start(api, QStringLiteral(\"Raycast\"), QCoreApplication::arguments());"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "edmod-23af5017869c9d576bf0",
+  "name": "ScriptObjectTarget::operator==",
+  "description": "逐字段比较两个ScriptObjectTarget值是否相等。",
+  "order": 31,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ScriptObjectTarget::operator==",
+      "header": "IScriptEditor.h",
+      "source": "GameSprout/Module/Interface/IScriptEditor.h",
+      "signatures": [
+        {
+          "line": 31,
+          "condition": "",
+          "declaration": "bool operator==(const ScriptObjectTarget&) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const ScriptObjectTarget&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "同类型的比较对象。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "逐字段比较两个ScriptObjectTarget值是否相等。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "选择对象时读取一次快照，再由事件驱动刷新。会话或世界变化后重新定位目标，不能持有旧字段地址。",
+      "example": "bool compare(const ScriptObjectTarget& left, const ScriptObjectTarget& right) {\n    return left == right;\n}"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "edview-f29bff20c9b443c60f16",
+  "name": "IInspectorExtension::SceneObjectSectionPlacement",
+  "description": "指定对象附加区使用的布局位置。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IInspectorExtension::SceneObjectSectionPlacement",
+      "header": "InspectorPanel.h",
+      "source": "GameSprout/View/Interface/InspectorPanel.h",
+      "signatures": [
+        {
+          "line": 111,
+          "condition": "",
+          "declaration": "virtual InspectorSectionPlacement SceneObjectSectionPlacement() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "InspectorSectionPlacement",
+              "description": "默认返回 BeforeObject，指定 ObjectHeader 时依赖主页面提供的头部容器。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由检查器在 Qt 主线程调用或接收。选择变更可能导致页面刷新，回调结束后重新确认目标。",
+      "lifetime": "扩展实例由功能 View 持有，页面由 Qt 父控件持有。先注销扩展再销毁实现。切换目标或 Deactivate 后不保留资源或运行节点指针。",
+      "usage": "保持策略稳定。宿主按有效的目标容器及布局创建附加页面，没有头部布局时不自动移到正文。",
+      "example": "void Example(IInspectorExtension& ui) {\n    const auto place = ui.SceneObjectSectionPlacement();\n    if (place == InspectorSectionPlacement::BeforeObject) qDebug() << \"主面板前\";\n}"
+    }
+  }
+}

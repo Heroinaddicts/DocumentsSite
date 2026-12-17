@@ -1,0 +1,56 @@
+{
+  "id": "edview-f724a13232020b3c5ecb",
+  "name": "IPrefabStageUI::OpenPrefab",
+  "description": "排队切换到指定预制体编辑文档。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IPrefabStageUI::OpenPrefab",
+      "header": "IPrefabStageUI.h",
+      "source": "GameSprout/View/Interface/IPrefabStageUI.h",
+      "signatures": [
+        {
+          "line": 8,
+          "condition": "",
+          "declaration": "virtual void OpenPrefab(const std::string& guid)=0;",
+          "parameters": [
+            {
+              "name": "guid",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "预制体源资源 GUID 字符串，不传文件路径",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。排队切换到指定预制体编辑文档。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "非编辑状态、已释放或导航被取代",
+          "effect": "忽略本次操作。"
+        },
+        {
+          "when": "用户取消关闭或服务打开失败",
+          "effect": "不会成功进入新目标，服务错误由界面提示。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "由编辑器持有。退出时先注销文档处理器。队列操作需检查宿主仍在、目标文档未被替换。",
+      "usage": "同一目标直接显示 Scene。切换时先关闭原文档，保留主场景检查器状态。后来的导航可取代尚未执行的请求。",
+      "example": "void Example(IPrefabStageUI& ui, const std::string& guid) {\n    if (!guid.empty()) ui.OpenPrefab(guid);\n}"
+    }
+  }
+}

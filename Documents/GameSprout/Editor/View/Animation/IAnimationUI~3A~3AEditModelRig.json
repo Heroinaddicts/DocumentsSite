@@ -1,0 +1,52 @@
+{
+  "id": "edview-b3a7d1634509a7d10c3d",
+  "name": "IAnimationUI::EditModelRig",
+  "description": "打开或重新显示指定的模型骨架编辑器。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAnimationUI::EditModelRig",
+      "header": "IAnimationUI.h",
+      "source": "GameSprout/View/Interface/IAnimationUI.h",
+      "signatures": [
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "virtual bool EditModelRig(const GameSproutRuntime::ResourceReference&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const GameSproutRuntime::ResourceReference&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "目标模型骨架的资源引用，Guid 不得为空，保留实际 LocalID。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "窗口已打开或已重新显示返回 true，不代表资源已保存。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "缺少编辑服务或分派对象、Guid 为空、旧对话框拒绝关闭",
+          "effect": "返回 false，不能强行切换编辑目标。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "编辑对话框由 AnimationUI 管理，嵌入式片段编辑器由调用方提供的 Qt 父控件持有。关闭前断开捕获外部对象的回调。",
+      "usage": "从选择解析出模型骨架引用后调用。目标相同时复用对话框，目标不同时先请求关闭同类旧窗口。",
+      "example": "void Example(IAnimationUI& ui, const GameSproutRuntime::ResourceReference& ref) {\n    if (!ui.EditModelRig(ref)) return;\n}"
+    }
+  }
+}

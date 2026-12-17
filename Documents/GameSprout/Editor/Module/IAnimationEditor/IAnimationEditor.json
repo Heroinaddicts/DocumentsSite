@@ -1,0 +1,29 @@
+{
+  "id": "edmod-29c80e875bd80c1bd628",
+  "name": "IAnimationEditor",
+  "description": "创建动画控制器和骨骼遮罩，读取或提交模型骨架设置，并根据骨骼结构建议人形映射。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IAnimationEditor",
+      "header": "IAnimationEditor.h",
+      "source": "GameSprout/Module/Interface/IAnimationEditor.h",
+      "signatures": [
+        {
+          "line": 7,
+          "condition": "",
+          "declaration": "class IAnimationEditor : public GameSproutEditor::IGameSproutModule",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "加载后保留原始快照，修改副本并连同快照保存。发生外部冲突时重新读取源，导入结果另查资产状态。",
+      "example": "auto* service = editor.GetGameSproutModule<IAnimationEditor>(\"AnimationEditor\");\nif (!service) return;"
+    }
+  }
+}

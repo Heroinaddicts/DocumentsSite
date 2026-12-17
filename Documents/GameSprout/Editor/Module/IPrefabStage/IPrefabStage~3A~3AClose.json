@@ -1,0 +1,58 @@
+{
+  "id": "edmod-c0f5b088f54df5ca19e0",
+  "name": "IPrefabStage::Close",
+  "description": "关闭临时文档，是否丢弃修改由调用者显式选择。",
+  "order": 26,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IPrefabStage::Close",
+      "header": "IPrefabStage.h",
+      "source": "GameSprout/Module/Interface/IPrefabStage.h",
+      "signatures": [
+        {
+          "line": 26,
+          "condition": "",
+          "declaration": "virtual bool Close(bool discardChanges,std::string& error)=0;",
+          "parameters": [
+            {
+              "name": "discardChanges",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "是否明确放弃未保存的变更。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示已退出临时文档，重新获取当前主场景。false时读取本次错误说明。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "编辑期间主场景挂起。先处理未保存变更及外部冲突，关闭后按场景事件重新取得主场景对象。",
+      "example": "void example(IPrefabStage& service, bool discardChanges) {\n    std::string error;\n    if (!service.Close(discardChanges, error)) return;\n}"
+    }
+  }
+}

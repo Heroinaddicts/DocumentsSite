@@ -1,0 +1,48 @@
+{
+  "id": "edmod-c627048d3855f0660316",
+  "name": "eTextureWrapMode",
+  "description": "决定采样坐标越界时的寻址方式。",
+  "order": 80,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "eTextureWrapMode",
+      "header": "Define.h",
+      "source": "GameSprout/Module/Interface/Define.h",
+      "signatures": [
+        {
+          "line": 80,
+          "condition": "",
+          "declaration": "enum class eTextureWrapMode : uint8_t {\n    Repeat,      // 重复平铺。\n    ClampToEdge, // 使用边缘颜色。\n    MirrorRepeat // 镜像重复。\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Repeat",
+          "type": "eTextureWrapMode",
+          "value": "0",
+          "description": "重复平铺。"
+        },
+        {
+          "name": "ClampToEdge",
+          "type": "eTextureWrapMode",
+          "value": "1",
+          "description": "限制在边缘。"
+        },
+        {
+          "name": "MirrorRepeat",
+          "type": "eTextureWrapMode",
+          "value": "2",
+          "description": "镜像重复。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "导入器决定处理流程。查询具体产物时使用GUID、LocalID和eAssetType，不能用枚举数值强转推断资产类型。",
+      "example": "constexpr eTextureWrapMode selected = eTextureWrapMode::Repeat;"
+    }
+  }
+}

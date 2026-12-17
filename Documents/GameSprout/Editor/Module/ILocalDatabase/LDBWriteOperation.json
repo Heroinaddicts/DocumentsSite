@@ -1,0 +1,54 @@
+{
+  "id": "edmod-5c59c31bc55040bfe93f",
+  "name": "LDBWriteOperation",
+  "description": "描述本地数据库批处理中的一条写入或删除。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "LDBWriteOperation",
+      "header": "ILocalDatabase.h",
+      "source": "GameSprout/Module/Interface/ILocalDatabase.h",
+      "signatures": [
+        {
+          "line": 11,
+          "condition": "",
+          "declaration": "struct LDBWriteOperation {\n    std::string Table;\n    std::string Key;\n    std::vector<uint8_t> Data;\n    bool Delete = false;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Table",
+          "type": "std::string",
+          "value": "",
+          "description": "目标数据表。"
+        },
+        {
+          "name": "Key",
+          "type": "std::string",
+          "value": "",
+          "description": "记录键。"
+        },
+        {
+          "name": "Data",
+          "type": "std::vector<uint8_t>",
+          "value": "",
+          "description": "待写入数据。"
+        },
+        {
+          "name": "Delete",
+          "type": "bool",
+          "value": "false",
+          "description": "删除该键时设为真。"
+        }
+      ],
+      "errors": [],
+      "threading": "在主线程串行访问会话。遍历回调中不得再次操作所属会话。",
+      "lifetime": "表随会话销毁，关闭后拒绝操作。访问回调借用数据指针，返回前复制需要保留的内容。",
+      "usage": "在主线程同步访问。会话负责表包装对象，关闭后表拒绝读写。调用方负责销毁自行创建或打开的会话。",
+      "example": "void inspect(const LDBWriteOperation& data) {\n    const auto& field1 = data.Table;\n    const auto& field2 = data.Key;\n    const auto& field3 = data.Data;\n}"
+    }
+  }
+}

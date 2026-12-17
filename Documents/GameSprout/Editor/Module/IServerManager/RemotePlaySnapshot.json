@@ -1,0 +1,96 @@
+{
+  "id": "edmod-87415f9e36ccfefb1937",
+  "name": "RemotePlaySnapshot",
+  "description": "按值报告远程实例、直连端点和退出状态。",
+  "order": 133,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "RemotePlaySnapshot",
+      "header": "IServerManager.h",
+      "source": "GameSprout/Module/Interface/IServerManager.h",
+      "signatures": [
+        {
+          "line": 133,
+          "condition": "",
+          "declaration": "struct RemotePlaySnapshot {\n    RemotePlayPhase Phase = RemotePlayPhase::Idle;\n    std::string Message, Error, InstanceId, AllocationId;\n    std::int64_t ControllerPid = 0;\n    std::uint64_t Generation = 0;\n    int Players = -1;\n    std::uint16_t Port = 0;\n    std::string Platform;\n    std::string DirectIPv4;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Phase",
+          "type": "RemotePlayPhase",
+          "value": "RemotePlayPhase::Idle",
+          "description": "本局阶段。"
+        },
+        {
+          "name": "Message",
+          "type": "std::string",
+          "value": "",
+          "description": "进度信息。"
+        },
+        {
+          "name": "Error",
+          "type": "std::string",
+          "value": "",
+          "description": "失败原因。"
+        },
+        {
+          "name": "InstanceId",
+          "type": "std::string",
+          "value": "",
+          "description": "实例标识。"
+        },
+        {
+          "name": "AllocationId",
+          "type": "std::string",
+          "value": "",
+          "description": "分配标识。"
+        },
+        {
+          "name": "ControllerPid",
+          "type": "std::int64_t",
+          "value": "0",
+          "description": "远端控制器进程号。"
+        },
+        {
+          "name": "Generation",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "实例代次。"
+        },
+        {
+          "name": "Players",
+          "type": "int",
+          "value": "-1",
+          "description": "已连接人数，负数为未知。"
+        },
+        {
+          "name": "Port",
+          "type": "std::uint16_t",
+          "value": "0",
+          "description": "Ready阶段有效的远端游戏端口。"
+        },
+        {
+          "name": "Platform",
+          "type": "std::string",
+          "value": "",
+          "description": "POSIX探测成功返回linux-amd64。"
+        },
+        {
+          "name": "DirectIPv4",
+          "type": "std::string",
+          "value": "",
+          "description": "Ready阶段客户端应使用的可达IPv4。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "使用登记ID定位目标。目录操作的请求号关联进度和完成，登录凭据不得写入日志，指纹须用户明确核对。",
+      "example": "void onSessionChange(IRemotePlay& remote) {\n    const auto state = remote.Read();\n    if (state.Phase != RemotePlayPhase::Ready || !state.Port) return;\n    if (!ServerProfile::ValidDirectIPv4(state.DirectIPv4)) return;\n    const auto host = state.DirectIPv4;\n    const auto gamePort = state.Port;\n}"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "edview-58492f491a5bb6e72032",
+  "name": "ISpatialLightingUI",
+  "description": "显示空间照明设置及场景相关操作。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ISpatialLightingUI",
+      "header": "ISpatialLightingUI.h",
+      "source": "GameSprout/View/Interface/ISpatialLightingUI.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "class ISpatialLightingUI : public GameSproutEditor::IGameSproutView",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "缺少主窗、窗口尚未建立或服务绑定失败",
+          "effect": "无法完成 Launch，不能通过菜单进入该窗口。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程操作界面。",
+      "lifetime": "SpatialLightingUI 持有窗口实例，绑定期间只借用公开服务。",
+      "usage": "Show 显示空间照明窗口。窗口绑定场景、项目设置、资源及选择服务后响应操作，打开窗口本身不会执行烘焙。",
+      "example": "void Example(GameSproutEditor::GameSproutViewApi& editor) {\n    auto* view = editor.GetGameSproutView<ISpatialLightingUI>(\"SpatialLightingUI\");\n    if (!view) return;\n    view->Show();\n}"
+    }
+  }
+}

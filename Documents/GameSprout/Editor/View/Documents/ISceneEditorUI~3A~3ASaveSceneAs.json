@@ -1,0 +1,40 @@
+{
+  "id": "edview-bcb92910e6c08886dd91",
+  "name": "ISceneEditorUI::SaveSceneAs",
+  "description": "为当前主场景请求另存位置。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneEditorUI::SaveSceneAs",
+      "header": "ISceneEditorUI.h",
+      "source": "GameSprout/View/Interface/ISceneEditorUI.h",
+      "signatures": [
+        {
+          "line": 9,
+          "condition": "",
+          "declaration": "virtual void SaveSceneAs() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。为当前主场景请求另存位置。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "活动外部文档、场景为空或正在处理其他命令",
+          "effect": "不另存主场景。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "由编辑器持有。退出时先注销文档处理器。队列操作需检查宿主仍在、目标文档未被替换。",
+      "usage": "有场景且允许编辑时显示保存对话框，用户确认后才提交。外部文档须自行定义另存策略。",
+      "example": "void Example(ISceneEditorUI& ui) {\n    ui.SaveSceneAs();\n}"
+    }
+  }
+}

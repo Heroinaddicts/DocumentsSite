@@ -1,0 +1,47 @@
+{
+  "id": "edmod-c4db00c4b59ae0d79038",
+  "name": "IGameReleasesListener::OnGameReleasesChanged",
+  "description": "接收版本发布进度及测试版与稳定版指向变化。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IGameReleasesListener::OnGameReleasesChanged",
+      "header": "IGameReleases.h",
+      "source": "GameSprout/Module/Interface/IGameReleases.h",
+      "signatures": [
+        {
+          "line": 22,
+          "condition": "",
+          "declaration": "virtual void OnGameReleasesChanged(const GameReleaseState& state) = 0;",
+          "parameters": [
+            {
+              "name": "state",
+              "type": "const GameReleaseState&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次操作对应的状态快照。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。接收版本发布进度及测试版与稳定版指向变化。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "从IGameVersions做dynamic_cast取得可选扩展。指令只报告受理，等待Busy结束并复核Error和版本指向。先登记监听，再取得初始状态。",
+      "example": "void example(IGameReleasesListener& service, const GameReleaseState& state) {\n    service.OnGameReleasesChanged(state);\n}"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "edmod-a5d1f295fd34a81e98d1",
+  "name": "BuildScene",
+  "description": "指定构建场景清单中的一项。",
+  "order": 50,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "BuildScene",
+      "header": "IBuildSetting.h",
+      "source": "GameSprout/Module/Interface/IBuildSetting.h",
+      "signatures": [
+        {
+          "line": 50,
+          "condition": "",
+          "declaration": "struct BuildScene",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Guid",
+          "type": "std::string",
+          "value": "",
+          "description": "场景源GUID。"
+        },
+        {
+          "name": "Path",
+          "type": "std::string",
+          "value": "",
+          "description": "资源路径。"
+        },
+        {
+          "name": "Enabled",
+          "type": "bool",
+          "value": "true",
+          "description": "是否加入本次构建。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "区分选中的方案与已激活方案。普通构建通过监听状态观察完成，联调准备函数仅冻结构建输入。",
+      "example": "void inspect(const BuildScene& data) {\n    const auto& field1 = data.Guid;\n    const auto& field2 = data.Path;\n    const auto& field3 = data.Enabled;\n}"
+    }
+  }
+}

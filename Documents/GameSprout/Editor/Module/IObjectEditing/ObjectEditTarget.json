@@ -1,0 +1,48 @@
+{
+  "id": "edmod-09cf7855a461c33e479d",
+  "name": "ObjectEditTarget",
+  "description": "定位本次属性编辑的场景、对象与组件。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ObjectEditTarget",
+      "header": "IObjectEditing.h",
+      "source": "GameSprout/Module/Interface/IObjectEditing.h",
+      "signatures": [
+        {
+          "line": 4,
+          "condition": "",
+          "declaration": "struct ObjectEditTarget",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "SceneID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "运行时场景ID。"
+        },
+        {
+          "name": "ObjectID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "运行时对象ID。"
+        },
+        {
+          "name": "ComponentID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "目标组件实例ID。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "一次性编辑提供执行和撤销操作。连续交互先Begin，再多次Preview，最后Commit或Cancel，失焦时也要结束事务。",
+      "example": "void inspect(const ObjectEditTarget& data) {\n    const auto& field1 = data.SceneID;\n    const auto& field2 = data.ObjectID;\n    const auto& field3 = data.ComponentID;\n}"
+    }
+  }
+}

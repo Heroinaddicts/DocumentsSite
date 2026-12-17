@@ -1,0 +1,29 @@
+{
+  "id": "edmod-a0b5594f15270644a37e",
+  "name": "IPhysicsAuthoring",
+  "description": "按组件实例定位并编辑碰撞体，支持几何拟合、连续预览以及独立物理材质源的读写。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IPhysicsAuthoring",
+      "header": "IPhysicsAuthoring.h",
+      "source": "GameSprout/Module/Interface/IPhysicsAuthoring.h",
+      "signatures": [
+        {
+          "line": 21,
+          "condition": "",
+          "declaration": "class IPhysicsAuthoring : public GameSproutEditor::IGameSproutModule",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "按场景、对象和组件实例定位形状。预览结束后提交或取消，独立物理材质源另走快照保存。",
+      "example": "auto* service = editor.GetGameSproutModule<IPhysicsAuthoring>(\"PhysicsAuthoring\");\nif (!service) return;"
+    }
+  }
+}

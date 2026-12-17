@@ -1,0 +1,47 @@
+{
+  "id": "edmod-10b76aa829b5a7821578",
+  "name": "ISelectionManager::SetSceneObjectSelection",
+  "description": "提交对象选择，供层级与属性面板同步。",
+  "order": 33,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISelectionManager::SetSceneObjectSelection",
+      "header": "ISelectionManager.h",
+      "source": "GameSprout/Module/Interface/ISelectionManager.h",
+      "signatures": [
+        {
+          "line": 33,
+          "condition": "",
+          "declaration": "virtual void SetSceneObjectSelection(const SceneObjectSelection & selection) = 0;",
+          "parameters": [
+            {
+              "name": "selection",
+              "type": "const SceneObjectSelection&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前选择的值快照。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。提交对象选择，供层级与属性面板同步。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "先注册再读取当前选择。场景身份不可跨世界使用，源资源与子资源按GUID、LocalID区分。",
+      "example": "void example(ISelectionManager& service, const SceneObjectSelection& selection) {\n    service.SetSceneObjectSelection(selection);\n}"
+    }
+  }
+}

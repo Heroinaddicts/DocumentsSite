@@ -1,0 +1,120 @@
+{
+  "id": "agenttools-assets-import-status",
+  "name": "assets.import_status",
+  "description": "现场查询。按 GUID 读取编辑器注册表中的资源路径、导入状态和导入诊断。",
+  "order": 33,
+  "api": {
+    "RPC": {
+      "kind": "request",
+      "service": "gamesprout",
+      "method": "assets.import_status",
+      "source": "GameSprout/Tools/Developer/project_access.py",
+      "access": [
+        {
+          "audience": "Internal",
+          "routing": "instance",
+          "permission": "本地 MCP 客户端通过 stdio 连接指定的 gamesprout 进程。启动 mcp_server.py 时须传 --bundle <知识包目录>。再传 --project <工程绝对路径>。Assets 必须是目录，解析后须位于授权工程内。还需 --editor <私有会话文件绝对路径>，编辑器以 --developer-bridge=<同一文件> 打开相同工程。",
+          "example": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"assets.import_status\",\"arguments\":{\"guid\":\"12345678123456781234567812345678\"}}}"
+        }
+      ],
+      "timeoutMs": 6000,
+      "request": [
+        {
+          "name": "guid",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "字符",
+          "min": "32",
+          "max": "32",
+          "enum": [],
+          "description": "资产 GUID，32 位十六进制，不带连字符。编辑器拒绝全零值。"
+        }
+      ],
+      "response": [
+        {
+          "name": "source",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "live-editor"
+          ],
+          "description": "数据来自本次编辑器连接。"
+        },
+        {
+          "name": "result",
+          "type": "object",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "编辑器返回的工具结果。"
+        },
+        {
+          "name": "result.guid",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "解析后的资产 GUID。"
+        },
+        {
+          "name": "result.path",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "资产服务记录的路径。"
+        },
+        {
+          "name": "result.state",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "Pending",
+            "Ready",
+            "Failed",
+            "NotRequired"
+          ],
+          "description": "等待导入、已就绪、导入失败或无需导入。"
+        },
+        {
+          "name": "result.error",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "资产服务保存的导入错误文本，可为空。"
+        }
+      ],
+      "event": [],
+      "errors": [],
+      "idempotency": "只读，每次重新读取对应数据。现场可能在两次请求间变化。",
+      "retry": "先核对连接、工程和当前身份。现场已变化时重新读取上游数据，分页从头开始。",
+      "cancel": "没有独立的取消工具。结束等待不保证对端处理已经停止。",
+      "usage": "从 tools/list 确认已授权此工具。先用 assets.search 或 editor.selection 查找候选 GUID，再核对现场路径。state 为 Failed 表示成功读取到一次导入失败状态，调用本身仍可成功。示例取自隔离编辑器测试宿主，使用时应重新取得本次工程的标识。\n\n示例通过 tools/call 调用。请求表对应 params.arguments，拒绝额外参数。响应表对应成功返回的 result.structuredContent。失败先查 result.isError 和 content[0].text。GUID 无效、没有对应注册项、资产服务不可用或导入状态无法识别时返回工具错误。本地通道交换的等待上限为 6 秒，断线或工程不符时不会退回磁盘查询。",
+      "exampleRequest": "{\"guid\":\"12345678123456781234567812345678\"}",
+      "exampleResponse": "{\"source\":\"live-editor\",\"result\":{\"error\":\"Test import failure\",\"guid\":\"12345678123456781234567812345678\",\"path\":\"Leaf.mat\",\"state\":\"Failed\"}}",
+      "exampleEvent": ""
+    }
+  }
+}

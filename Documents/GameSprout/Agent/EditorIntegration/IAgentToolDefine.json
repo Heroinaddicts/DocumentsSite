@@ -1,0 +1,34 @@
+{
+  "id": "agenteditor-iagenttooldefine",
+  "name": "IAgentToolDefine",
+  "description": "预留的工具定义接口。通过 AddArgsDefine 逐项描述参数名、参数类型和说明。",
+  "order": 60,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IAgentToolDefine",
+      "header": "IAgentContextCreator.h",
+      "source": "GameSprout/Module/Interface/IAgentContextCreator.h",
+      "signatures": [
+        {
+          "line": 23,
+          "condition": "",
+          "declaration": "class IAgentToolDefine {\npublic:\n    virtual ~IAgentToolDefine() {}\n\n    virtual void AddArgsDefine(const QString & name, const eAgentValue argsType, const QString & desc) = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "需要确认某个参数是否登记成功。",
+          "effect": "接口没有登记状态或回读方法，需向具体实现查询。"
+        }
+      ],
+      "threading": "未规定多个线程能否同时修改定义。没有额外保证时，在同一线程依次填写参数。",
+      "lifetime": "定义对象带有虚析构函数。若指针来自上下文，应按上下文实现的约定使用和释放。示例只借用引用。",
+      "usage": "从具体上下文的 CreateToolDefine 取得定义，或直接接受提供方传入的引用。每次调用描述一个参数。该类型没有读取参数表、绑定执行函数或设置实际参数值的方法。",
+      "example": "#include \"IAgentContextCreator.h\"\n\nvoid DescribeSearch(IAgentToolDefine& tool) {\n    tool.AddArgsDefine(QStringLiteral(\"text\"), eAgentValue::String,\n                       QStringLiteral(\"检索词\"));\n    tool.AddArgsDefine(QStringLiteral(\"recursive\"), eAgentValue::Bool,\n                       QStringLiteral(\"是否搜索子目录\"));\n}"
+    }
+  }
+}

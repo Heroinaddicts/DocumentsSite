@@ -1,0 +1,48 @@
+{
+  "id": "edmod-4b6a62eaf98f589a07e8",
+  "name": "TerrainTargetLayer",
+  "description": "定义一个可绘制权重的目标图层。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "TerrainTargetLayer",
+      "header": "ITerrainAuthoring.h",
+      "source": "GameSprout/Module/Interface/ITerrainAuthoring.h",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "struct TerrainTargetLayer",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Name",
+          "type": "std::string",
+          "value": "",
+          "description": "图层名称。"
+        },
+        {
+          "name": "Material",
+          "type": "GameSproutRuntime::ResourceReference",
+          "value": "",
+          "description": "绑定材质引用。"
+        },
+        {
+          "name": "MaterialMissing",
+          "type": "bool",
+          "value": "false",
+          "description": "材质引用是否失效。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "地形源有独立历史。笔触提交后仍需保存源，源已保存但导入失败时使用RetryImport，避免重复编辑。",
+      "example": "void inspect(const TerrainTargetLayer& data) {\n    const auto& field1 = data.Name;\n    const auto& field2 = data.Material;\n    const auto& field3 = data.MaterialMissing;\n}"
+    }
+  }
+}

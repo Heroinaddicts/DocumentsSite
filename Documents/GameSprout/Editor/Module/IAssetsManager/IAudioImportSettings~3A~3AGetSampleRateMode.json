@@ -1,0 +1,35 @@
+{
+  "id": "edmod-d694cd1c64b5fc990c3f",
+  "name": "IAudioImportSettings::GetSampleRateMode",
+  "description": "读取音频采样率策略。选择保留、优化或显式覆盖。",
+  "order": 119,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAudioImportSettings::GetSampleRateMode",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 119,
+          "condition": "",
+          "declaration": "virtual eAudioSampleRateMode GetSampleRateMode() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "eAudioSampleRateMode",
+              "description": "读取音频采样率策略。选择保留、优化或显式覆盖，按值返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "元数据和设置由资产管理器持有，删除源或释放模块前停止借用。跨事件保存GUID，重新查询后再使用。",
+      "usage": "从IAssetMeta取得导入设置并用dynamic_cast核对类型。选择保留、优化或显式覆盖。修改设置对象不会自动发布。提交时校验编辑基准并跟踪导入事件。",
+      "example": "void example(IAudioImportSettings& service) {\n    auto current = service.GetSampleRateMode();\n}"
+    }
+  }
+}

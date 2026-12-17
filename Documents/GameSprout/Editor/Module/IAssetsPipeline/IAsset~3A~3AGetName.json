@@ -1,0 +1,35 @@
+{
+  "id": "edmod-ef63e3d632e90150d5f3",
+  "name": "IAsset::GetName",
+  "description": "查询该对象的显示名。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAsset::GetName",
+      "header": "IAssetsPipeline.h",
+      "source": "GameSprout/Module/Interface/IAssetsPipeline.h",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "virtual const std::string & GetName() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const std::string&",
+              "description": "返回借用的只读引用。查询该对象的显示名。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "资产指针和引用由库管理器持有，同一源重新提交、移除或服务释放后失效。",
+      "usage": "从元数据冻结输入并经任务系统处理。主线程完成回调要区分失效、重试和实际导入成功，按已发布代次取用产物。",
+      "example": "void example(IAsset& service) {\n    const auto& current = service.GetName();\n}"
+    }
+  }
+}

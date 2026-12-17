@@ -1,0 +1,54 @@
+{
+  "id": "edmod-eea7b1e798c4582399dc",
+  "name": "ColliderShapeKind",
+  "description": "指示碰撞体使用的形状参数分支。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "ColliderShapeKind",
+      "header": "IPhysicsAuthoring.h",
+      "source": "GameSprout/Module/Interface/IPhysicsAuthoring.h",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "enum class ColliderShapeKind : std::uint8_t { Box,Sphere,Capsule,Mesh };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Box",
+          "type": "ColliderShapeKind",
+          "value": "0",
+          "description": "盒体。"
+        },
+        {
+          "name": "Sphere",
+          "type": "ColliderShapeKind",
+          "value": "1",
+          "description": "球体。"
+        },
+        {
+          "name": "Capsule",
+          "type": "ColliderShapeKind",
+          "value": "2",
+          "description": "胶囊体。"
+        },
+        {
+          "name": "Mesh",
+          "type": "ColliderShapeKind",
+          "value": "3",
+          "description": "网格。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "按场景、对象和组件实例定位形状。预览结束后提交或取消，独立物理材质源另走快照保存。",
+      "example": "constexpr ColliderShapeKind selected = ColliderShapeKind::Box;"
+    }
+  }
+}

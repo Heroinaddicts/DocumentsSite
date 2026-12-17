@@ -1,0 +1,34 @@
+{
+  "id": "edview-24f2497b64558dfe7a46",
+  "name": "IIDEDocker",
+  "description": "主窗管理的可复用停靠位及其内容、标签控件与显示事件。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IIDEDocker",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 67,
+          "condition": "",
+          "declaration": "class IIDEDocker",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "已有不同内容或控件由其他面板管理",
+          "effect": "AttachWidget 返回 false，原页面不变。"
+        }
+      ],
+      "threading": "在 Qt 主线程调整布局。注册内容可见性回调后读取一次快照，后续按标签显隐事件更新。",
+      "lifetime": "停靠位置由主窗持有。移除标题或内容会销毁对应控件，此前应断开控件回调。",
+      "usage": "用稳定名称创建或查询。内容控件和标题控件挂载成功后交给面板。Close 隐藏，RemoveWidget 销毁内容但保留停靠位。",
+      "example": "void Example(IIDEWindow& host, QWidget* page) {\n    auto* dock = host.CreateDocker(QStringLiteral(\"Terrain\"));\n    if (dock && dock->AttachWidget(page)) dock->SetTitle(QStringLiteral(\"地形编辑器\"));\n}"
+    }
+  }
+}

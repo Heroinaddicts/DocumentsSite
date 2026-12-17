@@ -1,0 +1,47 @@
+{
+  "id": "agenttools-documentation-query-create",
+  "name": "DocumentationQuery::DocumentationQuery",
+  "description": "创建单次查询对象，连接进程启动、标准输出、错误和退出信号。构造时不读取配置，也不启动 Python。",
+  "order": 101,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "DocumentationQuery::DocumentationQuery",
+      "header": "DocumentationQuery.h",
+      "source": "GameSprout/GameSproutAgent/DocumentationQuery.h",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "explicit DocumentationQuery(QObject* parent);",
+          "parameters": [
+            {
+              "name": "parent",
+              "type": "QObject*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": true,
+              "unit": "",
+              "description": "Qt 父对象。通常传入发起查询的窗口，便于窗口销毁时回收进行中的查询。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "nullptr",
+                  "description": "不设父对象时，调用者需负责未启动或提前放弃的查询。正常结束仍会安排延迟删除。"
+                }
+              ]
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在父对象所属线程创建并启动查询。QProcess 和单次定时器依赖该线程的 Qt 事件循环。",
+      "lifetime": "每条命令新建一个对象。finish 先安排 deleteLater，再发出 completed。父对象提前析构会一并销毁查询，此时可能收不到结果。",
+      "usage": "使用 new 创建。子进程的标准错误输出重定向到空设备，监听 completed 获取可显示的结果。",
+      "example": "// 在有事件循环的 QObject 成员函数中调用，this 作为接收上下文。\nauto* query = new DocumentationQuery(this);\nconnect(query, &DocumentationQuery::completed, this,\n        [](bool ok, const QString& text) {\n            if (ok) qInfo().noquote() << text;\n            else qWarning().noquote() << text;\n        });\nquery->start(false, QStringLiteral(\"Raycast\"), QCoreApplication::arguments());"
+    }
+  }
+}

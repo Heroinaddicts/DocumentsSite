@@ -1,0 +1,47 @@
+{
+  "id": "edmod-56ab287d1a0cb190806e",
+  "name": "IRuntimeAssets::UnregisterResourceListener",
+  "description": "移除运行时资源提供器的变化监听，按监听对象地址识别。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IRuntimeAssets::UnregisterResourceListener",
+      "header": "IRuntimeAssets.h",
+      "source": "GameSprout/Module/Interface/IRuntimeAssets.h",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "virtual void UnregisterResourceListener(IRuntimeAssetsListener*) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "IRuntimeAssetsListener*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "监听对象地址，解绑时使用原地址。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。移除运行时资源提供器的变化监听，按监听对象地址识别。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "资源发布后按事件刷新依赖目标。持久引用使用资源身份，旧加载结果不能代替新一代资源。先登记监听，再取得初始状态。",
+      "example": "void example(IRuntimeAssets& service, IRuntimeAssetsListener* arg1) {\n    service.UnregisterResourceListener(arg1);\n}"
+    }
+  }
+}

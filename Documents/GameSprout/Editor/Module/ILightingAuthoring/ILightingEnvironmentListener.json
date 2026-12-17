@@ -1,0 +1,29 @@
+{
+  "id": "edmod-89123927aff88af255a6",
+  "name": "ILightingEnvironmentListener",
+  "description": "接收灯光和环境光照的事件。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ILightingEnvironmentListener",
+      "header": "ILightingAuthoring.h",
+      "source": "GameSprout/Module/Interface/ILightingAuthoring.h",
+      "signatures": [
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "class ILightingEnvironmentListener",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "实现OnEnvironmentLightingChanged，由订阅方在服务可用时登记。创建前核对编辑能力，修改时使用当前对象与组件身份。编辑成功后跟随场景事件更新显示。",
+      "example": "if (!service.RegisterEnvironmentListener(&listener)) return;\n// 展示结束时解除订阅。\nservice.UnregisterEnvironmentListener(&listener);"
+    }
+  }
+}

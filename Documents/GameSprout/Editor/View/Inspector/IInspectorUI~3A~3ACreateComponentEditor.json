@@ -1,0 +1,58 @@
+{
+  "id": "edview-127aac107e24aad49eb0",
+  "name": "IInspectorUI::CreateComponentEditor",
+  "description": "按照组件接口的 RTTI 查询编辑控件工厂。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IInspectorUI::CreateComponentEditor",
+      "header": "IInspectorUI.h",
+      "source": "GameSprout/View/Interface/IInspectorUI.h",
+      "signatures": [
+        {
+          "line": 28,
+          "condition": "",
+          "declaration": "virtual ComponentEditor* CreateComponentEditor(const std::type_info& type, QWidget* parent) = 0;",
+          "parameters": [
+            {
+              "name": "type",
+              "type": "const std::type_info&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "目标组件接口类型的 typeid",
+              "constraints": []
+            },
+            {
+              "name": "parent",
+              "type": "QWidget*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "供新编辑器挂载的 Qt 父控件",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "ComponentEditor*",
+              "description": "按优先级返回第一个非空编辑器，无扩展支持时返回 nullptr。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "扩展实例由功能 View 持有，页面由 Qt 父控件持有。先注销扩展再销毁实现。切换目标或 Deactivate 后不保留资源或运行节点指针。",
+      "usage": "传编译期约定的组件接口类型。控件由 Qt 父级持有，调用者在页面重建后重新获取。",
+      "example": "void Example(IInspectorUI& ui, QWidget& parent, const std::type_info& type) {\n    if (auto* editor = ui.CreateComponentEditor(type, &parent)) qDebug() << \"已匹配组件\";\n}"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "edmod-e89c88c20ba826b2cfce",
+  "name": "TryReusePlay",
+  "description": "按已验证输入键尝试复用双端包，未命中时保持目录为空。",
+  "order": 186,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "TryReusePlay",
+      "header": "IBuildSetting.h",
+      "source": "GameSprout/Module/Interface/IBuildSetting.h",
+      "signatures": [
+        {
+          "line": 186,
+          "condition": "",
+          "declaration": "using TryReusePlay = std::function<bool(const std::string& key, bool& hit, std::string& error)>;",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次查找使用的键。",
+              "constraints": []
+            },
+            {
+              "name": "hit",
+              "type": "bool&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "写入是否实际命中可复用版本。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示查询正常完成，另看hit判断是否复用。false表示恢复出错。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在Foundation TaskApi工作任务内同步执行，避免阻塞界面。仅使用已冻结输入和允许跨线程持有的服务。",
+      "lifetime": "准备阶段冻结项目输入，生成的组包函数交给一个工作任务使用。完成或取消后由会话清理暂存目录。",
+      "usage": "输入为一次组包任务专用。组包结束前不能释放编译器和导入管线。成果含Server/HostingBuild.json和Client下的本机播放器。复用未命中须保持暂存目录为空。",
+      "example": "void example(const TryReusePlay& handler, const std::string& key, bool& hit) {\n    if (!handler) return;\n    std::string error;\n    if (!handler(key, hit, error)) return;\n}"
+    }
+  }
+}

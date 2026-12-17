@@ -1,0 +1,48 @@
+{
+  "id": "edmod-912accde3c7e95a460bc",
+  "name": "TerrainScatterHierarchySnapshot",
+  "description": "为层级树提供按资源聚合的散布信息。",
+  "order": 51,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "TerrainScatterHierarchySnapshot",
+      "header": "ITerrainScatter.h",
+      "source": "GameSprout/Module/Interface/ITerrainScatter.h",
+      "signatures": [
+        {
+          "line": 51,
+          "condition": "",
+          "declaration": "struct TerrainScatterHierarchySnapshot {\n    std::uint64_t SceneID=0,Revision=0;\n    std::vector<TerrainScatterGroup> Groups;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "SceneID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "场景ID。"
+        },
+        {
+          "name": "Revision",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "层级修订号。"
+        },
+        {
+          "name": "Groups",
+          "type": "std::vector<TerrainScatterGroup>",
+          "value": "",
+          "description": "植被可聚合显示，独立预制体逐个选择。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "按地形放置、来源和用途区分归属。成功提交的非空笔触进入场景历史，跨块移动按元素重映射更新选择。",
+      "example": "void inspect(const TerrainScatterHierarchySnapshot& data) {\n    const auto& field1 = data.SceneID;\n    const auto& field2 = data.Revision;\n    const auto& field3 = data.Groups;\n}"
+    }
+  }
+}

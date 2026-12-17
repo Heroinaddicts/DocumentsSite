@@ -1,0 +1,47 @@
+{
+  "id": "edmod-a12a6f58cf277e2bb178",
+  "name": "ISceneManager::BeginPropertyPreview",
+  "description": "为连续属性编辑预留场景文档。",
+  "order": 181,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneManager::BeginPropertyPreview",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 181,
+          "condition": "",
+          "declaration": "virtual bool BeginPropertyPreview(std::string& error);",
+          "parameters": [
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示已取得属性预览占用，结束后必须释放。false时读取本次错误说明。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "主线程执行文档事务，编辑回调不重入场景管理器。耗时准备由任务系统处理。",
+      "lifetime": "运行对象指针属于活动世界，切换或重建后重新解析。历史中的函数可能多次执行，捕获稳定身份与值。",
+      "usage": "使用当前场景运行ID定位活动对象，持久数据使用FileID。一次历史提交完成后再按事件更新界面，事务回调中禁止重入场景编辑。",
+      "example": "void example(ISceneManager& service) {\n    std::string error;\n    if (!service.BeginPropertyPreview(error)) return;\n}"
+    }
+  }
+}

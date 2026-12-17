@@ -1,0 +1,47 @@
+{
+  "id": "edview-147f2f2dc5c92dd8af11",
+  "name": "IProjectAssetsUI::fContextActionEnabled",
+  "description": "判定资源菜单与快捷键操作是否可执行。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "IProjectAssetsUI::fContextActionEnabled",
+      "header": "IProjectAssetsUI.h",
+      "source": "GameSprout/View/Interface/IProjectAssetsUI.h",
+      "signatures": [
+        {
+          "line": 25,
+          "condition": "",
+          "declaration": "using fContextActionEnabled = std::function<bool(const ProjectAssetActionContext&)>;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const ProjectAssetActionContext&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次资源操作的只读上下文",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "返回 true 允许触发，false 禁用该命令。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "Launch 注册，Release 先按原 owner 注销全组扩展，再销毁捕获对象和页面。上下文只含身份值，执行操作前重新确认目标。",
+      "usage": "根据当前身份和已知业务状态判断，保持无副作用。可在弹出或刷新菜单时多次调用，缺省不另加条件。",
+      "example": "void Example(const ProjectAssetActionContext& context) {\n    IProjectAssetsUI::fContextActionEnabled enabled = [](const auto& c) { return !c.Selection.empty(); };\n    if (!enabled(context)) return;\n}"
+    }
+  }
+}

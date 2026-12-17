@@ -1,0 +1,6 @@
+{
+  "id": "edmod-9dadefa6e0f2972e4ee1",
+  "name": "IPrefabStage",
+  "description": "预制体临时编辑场景。编辑期间主场景挂起。先处理未保存变更及外部冲突，关闭后按场景事件重新取得主场景对象。",
+  "order": 290
+}

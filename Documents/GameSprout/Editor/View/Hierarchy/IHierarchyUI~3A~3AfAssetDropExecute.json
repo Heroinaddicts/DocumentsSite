@@ -1,0 +1,58 @@
+{
+  "id": "edview-236f7046e9d6bf332ec1",
+  "name": "IHierarchyUI::fAssetDropExecute",
+  "description": "处理确认放下后的资源投放到层级父节点。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "IHierarchyUI::fAssetDropExecute",
+      "header": "IHierarchyUI.h",
+      "source": "GameSprout/View/Interface/IHierarchyUI.h",
+      "signatures": [
+        {
+          "line": 30,
+          "condition": "",
+          "declaration": "using fAssetDropExecute=std::function<bool(const HierarchyAssetDropContext&,std::string&)>;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const HierarchyAssetDropContext&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "已通过探测的来源和目标快照",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "执行失败时用于状态栏显示的 UTF-8 错误",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功接管返回 true，拒绝返回 false，不再尝试其他执行器。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "Launch 注册，Release 先按原 owner 注销全组扩展，再销毁捕获对象和页面。上下文只含身份值，执行操作前重新确认目标。",
+      "usage": "只在有效放下时触发。调用所属模块前再次确认身份和目标，耗时工作由模块调度。",
+      "example": "void Example(const HierarchyAssetDropContext& target, IHierarchyUI::fAssetDropExecute execute) {\n    std::string error;\n    if (execute && !execute(target, error)) qWarning() << QString::fromStdString(error);\n}"
+    }
+  }
+}

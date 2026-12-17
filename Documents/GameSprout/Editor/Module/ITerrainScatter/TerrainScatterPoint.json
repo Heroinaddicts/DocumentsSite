@@ -1,0 +1,48 @@
+{
+  "id": "edmod-f4a369370b4cbb024eb7",
+  "name": "TerrainScatterPoint",
+  "description": "描述一次散布的预览位置、朝向与大小。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "TerrainScatterPoint",
+      "header": "ITerrainScatter.h",
+      "source": "GameSprout/Module/Interface/ITerrainScatter.h",
+      "signatures": [
+        {
+          "line": 25,
+          "condition": "",
+          "declaration": "struct TerrainScatterPoint {\n    GameSproutRuntime::WorldPoint Position{};\n    float Yaw=0.f,Scale=1.f;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Position",
+          "type": "GameSproutRuntime::WorldPoint",
+          "value": "{}",
+          "description": "世界位置，米。"
+        },
+        {
+          "name": "Yaw",
+          "type": "float",
+          "value": "0.f",
+          "description": "偏航角，度。"
+        },
+        {
+          "name": "Scale",
+          "type": "float",
+          "value": "1.f",
+          "description": "统一缩放倍率。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "按地形放置、来源和用途区分归属。成功提交的非空笔触进入场景历史，跨块移动按元素重映射更新选择。",
+      "example": "void inspect(const TerrainScatterPoint& data) {\n    const auto& field1 = data.Position;\n    const auto& field2 = data.Yaw;\n    const auto& field3 = data.Scale;\n}"
+    }
+  }
+}

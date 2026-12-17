@@ -1,0 +1,47 @@
+{
+  "id": "edview-d689320862fd887106bb",
+  "name": "IIDEDocker::RemoveTitleBarWidget",
+  "description": "移除并销毁当前标题控件。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEDocker::RemoveTitleBarWidget",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 105,
+          "condition": "",
+          "declaration": "virtual bool RemoveTitleBarWidget(QWidget* widget);",
+          "parameters": [
+            {
+              "name": "widget",
+              "type": "QWidget*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "挂载时的同一个控件地址",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "销毁成功返回 true，空值、不匹配或未实现返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "停靠面板归主窗。内容菜单和子控件由面板管理，移除内容前先断开相关回调，窗口释放后所有借用失效。",
+      "usage": "先断开功能回调。成功后立即清空借用指针，不能再次删除。",
+      "example": "void Example(IIDEDocker& ui, QWidget*& tools) {\n    if (ui.RemoveTitleBarWidget(tools)) tools = nullptr;\n}"
+    }
+  }
+}

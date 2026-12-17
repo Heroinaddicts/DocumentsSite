@@ -1,0 +1,75 @@
+{
+  "id": "edmod-fb31d999277051d96528",
+  "name": "ITerrainAuthoring::ReadLayerWeights",
+  "description": "读取指定图层的逐点字节权重。",
+  "order": 141,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ITerrainAuthoring::ReadLayerWeights",
+      "header": "ITerrainAuthoring.h",
+      "source": "GameSprout/Module/Interface/ITerrainAuthoring.h",
+      "signatures": [
+        {
+          "line": 141,
+          "condition": "",
+          "declaration": "virtual bool ReadLayerWeights(std::uint32_t index,std::vector<std::uint8_t>& output,std::string& error) const;",
+          "parameters": [
+            {
+              "name": "index",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "从零开始的目标层下标。",
+              "constraints": [
+                {
+                  "operator": "lt",
+                  "value": "4",
+                  "description": "下标还必须落在实际已建目标层内。"
+                }
+              ]
+            },
+            {
+              "name": "output",
+              "type": "std::vector<std::uint8_t>&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "写入指定目标层逐点权重，每项范围为0至255。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true时按行主序输出目标层权重，每个高度样本一字节。false时检查层索引和源状态。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "按地形采样点的行主序读取，每点一个字节。每点基础层权重为255减去所有目标层权重之和。",
+      "example": "void example(ITerrainAuthoring& service, std::uint32_t index, std::vector<std::uint8_t>& output) {\n    std::string error;\n    if (!service.ReadLayerWeights(index, output, error)) return;\n}"
+    }
+  }
+}

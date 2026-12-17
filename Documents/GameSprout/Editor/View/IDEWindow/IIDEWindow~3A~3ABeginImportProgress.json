@@ -1,0 +1,69 @@
+{
+  "id": "edview-30d4b077e50a179eb8d8",
+  "name": "IIDEWindow::BeginImportProgress",
+  "description": "登记一批总量固定的实际导入工作。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEWindow::BeginImportProgress",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 181,
+          "condition": "",
+          "declaration": "virtual uint64_t BeginImportProgress(uint64_t total, const std::string& description);",
+          "parameters": [
+            {
+              "name": "total",
+              "type": "uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "项",
+              "description": "排除直接复用缓存后的实际处理数量，必须大于零",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "只登记实际需要结算的资源。"
+                }
+              ]
+            },
+            {
+              "name": "description",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本批首次显示的 UTF-8 说明",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "uint64_t",
+              "description": "返回非零批次令牌，零表示没有建立批次。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "遮罩未就绪、总量为零、令牌耗尽或不支持",
+          "effect": "返回 0，不追加批次。"
+        }
+      ],
+      "threading": "在主窗初始化后由 Qt 主线程处理。工作线程通过模块事件报告进展，不直接更新遮罩。",
+      "lifetime": "令牌到 EndImportProgress 成功、最后一次 Unloading 或窗口释放为止有效。",
+      "usage": "多个批次按登记顺序展示。该调用不增加 Loading 引用，显示期间另行维持遮罩。保存令牌供后续状态事件使用。",
+      "example": "void Example(IIDEWindow& ui, std::uint64_t& token, std::uint64_t total) {\n    token = ui.BeginImportProgress(total, \"正在导入资源\");\n    if (!token) return;\n}"
+    }
+  }
+}

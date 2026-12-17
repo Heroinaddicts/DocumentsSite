@@ -1,0 +1,74 @@
+{
+  "id": "edview-6b756bcd72aeda2c2d1f",
+  "name": "InspectorPanel::Load",
+  "description": "按目标身份装载主属性页或刷新当前内容。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "InspectorPanel::Load",
+      "header": "InspectorPanel.h",
+      "source": "GameSprout/View/Interface/InspectorPanel.h",
+      "signatures": [
+        {
+          "line": 58,
+          "condition": "",
+          "declaration": "virtual bool Load(const InspectorTarget& target, bool changed, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "target",
+              "type": "const InspectorTarget&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "由宿主解析过的场景对象或单个资源",
+              "constraints": []
+            },
+            {
+              "name": "changed",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "与先前目标身份不同为 true，同一目标刷新可为 false",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "加载失败或需要展示的 UTF-8 操作说明",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "页面可展示返回 true，不能使用返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "返回 false",
+          "effect": "宿主停用并隐藏当前页，清空展示并显示错误。"
+        }
+      ],
+      "threading": "由检查器在 Qt 主线程调用或接收。选择变更可能导致页面刷新，回调结束后重新确认目标。",
+      "lifetime": "目标只在调用期间借用。页面可缓存身份值，同一页后续可能用于另一对象。",
+      "usage": "每次按身份重新查询，不能仅在 changed 为真时初始化。相同目标刷新时避免无条件覆盖草稿，程序性回填应抑制编辑信号。",
+      "example": "void Example(InspectorPanel& ui, const InspectorTarget& target, bool changed) {\n    std::string error;\n    if (!ui.Load(target, changed, error)) qWarning() << QString::fromStdString(error);\n}"
+    }
+  }
+}

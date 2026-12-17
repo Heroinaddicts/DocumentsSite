@@ -1,0 +1,72 @@
+{
+  "id": "edmod-832325669cc4c9ca3846",
+  "name": "AssetEvent",
+  "description": "携带资源变动时的身份、路径与导入结果。",
+  "order": 522,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "AssetEvent",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 522,
+          "condition": "",
+          "declaration": "struct AssetEvent",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Action",
+          "type": "eAssetMetaEvent",
+          "value": "",
+          "description": "元数据变化类型。"
+        },
+        {
+          "name": "GuidValue",
+          "type": "const Guid",
+          "value": "",
+          "description": "对应源资产GUID。"
+        },
+        {
+          "name": "Path",
+          "type": "std::string",
+          "value": "",
+          "description": "本次事件的资源路径。"
+        },
+        {
+          "name": "OldPath",
+          "type": "std::string",
+          "value": "",
+          "description": "变更前的路径，迁移时用于清除旧索引。"
+        },
+        {
+          "name": "Importer",
+          "type": "eAssetImporterType",
+          "value": "",
+          "description": "导入器种类。"
+        },
+        {
+          "name": "State",
+          "type": "eAssetImportState",
+          "value": "",
+          "description": "当前导入状态。"
+        },
+        {
+          "name": "Error",
+          "type": "std::string",
+          "value": "",
+          "description": "失败时的诊断。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "事件包含操作、GUID、当前和原始路径、导入器、导入状态及错误。移动时检查OldPath，删除后直接读取事件快照，不再依赖元数据指针。",
+      "example": "void inspect(const AssetEvent& data) {\n    const auto& field1 = data.Action;\n    const auto& field2 = data.GuidValue;\n    const auto& field3 = data.Path;\n}"
+    }
+  }
+}

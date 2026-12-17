@@ -1,0 +1,54 @@
+{
+  "id": "edmod-1f1209602375aa14b9b1",
+  "name": "LightingBakeState",
+  "description": "将采集进度和后处理阶段一并报告。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "LightingBakeState",
+      "header": "ILightingBaker.h",
+      "source": "GameSprout/Module/Interface/ILightingBaker.h",
+      "signatures": [
+        {
+          "line": 21,
+          "condition": "",
+          "declaration": "struct LightingBakeState",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Phase",
+          "type": "LightingBakePhase",
+          "value": "LightingBakePhase::Idle",
+          "description": "当前阶段。"
+        },
+        {
+          "name": "CompletedFaces",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "已采集面数。"
+        },
+        {
+          "name": "TotalFaces",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "计划采集面数。"
+        },
+        {
+          "name": "Message",
+          "type": "std::string",
+          "value": "",
+          "description": "状态说明或失败诊断。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "采集、过滤、导入分别报告进度。烘焙生成独立资产并通过一次可撤销编辑赋给目标，采集结束仍需等待导入。",
+      "example": "void inspect(const LightingBakeState& data) {\n    const auto& field1 = data.Phase;\n    const auto& field2 = data.CompletedFaces;\n    const auto& field3 = data.TotalFaces;\n}"
+    }
+  }
+}

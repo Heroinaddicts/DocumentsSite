@@ -1,0 +1,58 @@
+{
+  "id": "edmod-1625036f1f70e39071c3",
+  "name": "IServerManager::Remove",
+  "description": "按登记ID移除可删除的服务器资料。",
+  "order": 183,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IServerManager::Remove",
+      "header": "IServerManager.h",
+      "source": "GameSprout/Module/Interface/IServerManager.h",
+      "signatures": [
+        {
+          "line": 183,
+          "condition": "",
+          "declaration": "virtual bool Remove(const std::string& id, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "id",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "登记的服务器标识。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示登记项已移除。false时检查是否为内建本机或仍作为跳板被引用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "使用登记ID定位目标。目录操作的请求号关联进度和完成，登录凭据不得写入日志，指纹须用户明确核对。",
+      "example": "void example(IServerManager& service, const std::string& id) {\n    std::string error;\n    if (!service.Remove(id, error)) return;\n}"
+    }
+  }
+}

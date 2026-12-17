@@ -1,0 +1,91 @@
+{
+  "id": "edmod-09eb8b2e75e52995258b",
+  "name": "IStaticAuthoring::SetFlags",
+  "description": "按变更掩码提交对象静态标志，并可包含后代。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IStaticAuthoring::SetFlags",
+      "header": "IStaticAuthoring.h",
+      "source": "GameSprout/Module/Interface/IStaticAuthoring.h",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "virtual bool SetFlags(std::uint64_t objectID, GameSproutRuntime::StaticFlags values, GameSproutRuntime::StaticFlags changedFlags, bool includeChildren, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "objectID",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前场景内的运行时对象ID。",
+              "constraints": []
+            },
+            {
+              "name": "values",
+              "type": "GameSproutRuntime::StaticFlags",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要写入的位值。",
+              "constraints": []
+            },
+            {
+              "name": "changedFlags",
+              "type": "GameSproutRuntime::StaticFlags",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "允许本次改动的标志位掩码。",
+              "constraints": []
+            },
+            {
+              "name": "includeChildren",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "是否同时处理子对象。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示已提交支持的标志位变更，其余位保留原值。false时读取本次错误说明。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "只提交支持的变更位并保留其他标志。是否联动子节点由调用方明确选择。",
+      "example": "void example(IStaticAuthoring& service, std::uint64_t objectID, GameSproutRuntime::StaticFlags values, GameSproutRuntime::StaticFlags changedFlags, bool includeChildren) {\n    std::string error;\n    if (!service.SetFlags(objectID, values, changedFlags, includeChildren, error)) return;\n}"
+    }
+  }
+}

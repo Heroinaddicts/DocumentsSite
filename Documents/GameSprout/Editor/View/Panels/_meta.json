@@ -1,0 +1,6 @@
+{
+  "id": "edview-group-panels",
+  "name": "Panels",
+  "description": "状态栏、任务、控制台及其他功能界面的公共入口。",
+  "order": 120
+}

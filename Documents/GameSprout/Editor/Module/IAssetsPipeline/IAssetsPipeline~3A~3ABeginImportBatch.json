@@ -1,0 +1,47 @@
+{
+  "id": "edmod-ad13018ea9c4cb65040d",
+  "name": "IAssetsPipeline::BeginImportBatch",
+  "description": "按待处理数量登记导入批次进度，不延迟提交。",
+  "order": 114,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAssetsPipeline::BeginImportBatch",
+      "header": "IAssetsPipeline.h",
+      "source": "GameSprout/Module/Interface/IAssetsPipeline.h",
+      "signatures": [
+        {
+          "line": 114,
+          "condition": "",
+          "declaration": "virtual uint64_t BeginImportBatch(uint64_t count);",
+          "parameters": [
+            {
+              "name": "count",
+              "type": "uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本批预计处理数量。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "uint64_t",
+              "description": "按待处理数量登记导入批次进度，不延迟提交，按值返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "从元数据冻结输入并经任务系统处理。主线程完成回调要区分失效、重试和实际导入成功，按已发布代次取用产物。",
+      "example": "void example(IAssetsPipeline& service, uint64_t count) {\n    auto current = service.BeginImportBatch(count);\n}"
+    }
+  }
+}

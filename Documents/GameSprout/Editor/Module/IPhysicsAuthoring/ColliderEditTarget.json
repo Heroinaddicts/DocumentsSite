@@ -1,0 +1,48 @@
+{
+  "id": "edmod-d77fcb4a76257aab9a90",
+  "name": "ColliderEditTarget",
+  "description": "锁定即将编辑的碰撞体。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ColliderEditTarget",
+      "header": "IPhysicsAuthoring.h",
+      "source": "GameSprout/Module/Interface/IPhysicsAuthoring.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "struct ColliderEditTarget",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "SceneID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "所属场景ID。"
+        },
+        {
+          "name": "ObjectID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "所属对象ID。"
+        },
+        {
+          "name": "ComponentID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "组件实例ID。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "按场景、对象和组件实例定位形状。预览结束后提交或取消，独立物理材质源另走快照保存。",
+      "example": "void inspect(const ColliderEditTarget& data) {\n    const auto& field1 = data.SceneID;\n    const auto& field2 = data.ObjectID;\n    const auto& field3 = data.ComponentID;\n}"
+    }
+  }
+}

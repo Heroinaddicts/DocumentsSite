@@ -1,0 +1,6 @@
+{
+  "id": "edmod-9c9c4b1ae1908d6990d5",
+  "name": "IShaderAuthoring",
+  "description": "着色器和材质创建。在有效的Assets子目录中选择不冲突的名称。创建后以资产事件确认导入及依赖状态。",
+  "order": 400
+}

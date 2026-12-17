@@ -1,0 +1,52 @@
+{
+  "id": "edmod-fb6d010a2a73bdf93dbb",
+  "name": "IAnimationPreview::RegisterPreviewListener",
+  "description": "登记动画模拟与片段预览的变化监听，按监听对象地址识别。",
+  "order": 34,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAnimationPreview::RegisterPreviewListener",
+      "header": "IAnimationPreview.h",
+      "source": "GameSprout/Module/Interface/IAnimationPreview.h",
+      "signatures": [
+        {
+          "line": 34,
+          "condition": "",
+          "declaration": "virtual bool RegisterPreviewListener(IAnimationPreviewListener*) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "IAnimationPreviewListener*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "监听对象地址，解绑时使用原地址。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示监听已登记，false表示本次未能登记。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有登记成功。",
+          "effect": "检查对象地址、重复注册及服务可用性，不依赖本次订阅接收事件。"
+        }
+      ],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "对象预览使用当前场景的运行时ID。预览被重置时丢弃播放位置，不能用旧对象身份驱动新场景。先登记监听，再取得初始状态。",
+      "example": "void example(IAnimationPreview& service, IAnimationPreviewListener* arg1) {\n    if (!service.RegisterPreviewListener(arg1)) return;\n}"
+    }
+  }
+}

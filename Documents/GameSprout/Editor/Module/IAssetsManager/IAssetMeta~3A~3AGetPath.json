@@ -1,0 +1,35 @@
+{
+  "id": "edmod-9e91eb9e8737aa415900",
+  "name": "IAssetMeta::GetPath",
+  "description": "读取相对Assets的源路径。",
+  "order": 501,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAssetMeta::GetPath",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 501,
+          "condition": "",
+          "declaration": "virtual const std::string & GetPath() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const std::string&",
+              "description": "返回借用的只读引用。读取相对Assets的源路径。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "使用源GUID查询元数据，使用GUID与LocalID引用产物。先订阅事件再读快照，源写入后还需检查导入状态。",
+      "example": "void example(IAssetMeta& service) {\n    const auto& current = service.GetPath();\n}"
+    }
+  }
+}

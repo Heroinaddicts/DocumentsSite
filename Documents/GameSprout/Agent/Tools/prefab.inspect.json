@@ -1,0 +1,375 @@
+{
+  "id": "agenttools-prefab-inspect",
+  "name": "prefab.inspect",
+  "description": "现场查询。读取选定对象所属预制体实例的根身份、来源、缺失状态和一页覆盖记录。",
+  "order": 37,
+  "api": {
+    "RPC": {
+      "kind": "request",
+      "service": "gamesprout",
+      "method": "prefab.inspect",
+      "source": "GameSprout/Tools/Developer/project_access.py",
+      "access": [
+        {
+          "audience": "Internal",
+          "routing": "instance",
+          "permission": "本地 MCP 客户端通过 stdio 连接指定的 gamesprout 进程。启动 mcp_server.py 时须传 --bundle <知识包目录>。再传 --project <工程绝对路径>。Assets 必须是目录，解析后须位于授权工程内。还需 --editor <私有会话文件绝对路径>，编辑器以 --developer-bridge=<同一文件> 打开相同工程。",
+          "example": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"prefab.inspect\",\"arguments\":{\"sceneId\":\"7\",\"objectId\":\"9\",\"limit\":1}}}"
+        }
+      ],
+      "timeoutMs": 6000,
+      "request": [
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "defaultValue": "0",
+          "unit": "",
+          "min": "0",
+          "max": "2147483647",
+          "enum": [],
+          "description": "从 0 开始的起始位置。"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "defaultValue": "50",
+          "unit": "项",
+          "min": "1",
+          "max": "200",
+          "enum": [],
+          "description": "单页最多返回的条目数。"
+        },
+        {
+          "name": "sceneId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "字符",
+          "min": "1",
+          "max": "20",
+          "enum": [],
+          "description": "使用 editor.status 或 scene.hierarchy 返回的当前场景身份。按非零 uint64 的十进制字符串传递，不带前导零。"
+        },
+        {
+          "name": "objectId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "字符",
+          "min": "1",
+          "max": "20",
+          "enum": [],
+          "description": "当前场景内对象的运行时身份，取自 scene.hierarchy。按非零 uint64 的十进制字符串传递，不带前导零。"
+        }
+      ],
+      "response": [
+        {
+          "name": "source",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "live-editor"
+          ],
+          "description": "数据来自本次编辑器连接。"
+        },
+        {
+          "name": "result",
+          "type": "object",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "编辑器返回的工具结果。"
+        },
+        {
+          "name": "result.sceneId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "当前场景的运行时身份，十进制字符串。"
+        },
+        {
+          "name": "result.objectId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "当前对象的运行时身份，十进制字符串。"
+        },
+        {
+          "name": "result.rootFileId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "实例根在场景文档中的文件身份。"
+        },
+        {
+          "name": "result.rootObjectId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "实例根在当前场景中的运行时身份。"
+        },
+        {
+          "name": "result.source",
+          "type": "object",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "预制体源资源引用。"
+        },
+        {
+          "name": "result.source.guid",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "资源 GUID，未指定时可为空。"
+        },
+        {
+          "name": "result.source.localId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "本地子资源身份，十进制字符串。"
+        },
+        {
+          "name": "result.sourcePath",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "记录的预制体源路径。"
+        },
+        {
+          "name": "result.missingSource",
+          "type": "boolean",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "源预制体缺失或身份无效。可用基线仍可能产生覆盖记录。"
+        },
+        {
+          "name": "result.error",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "读取到的源诊断，允许为空。"
+        },
+        {
+          "name": "result.hasOverrides",
+          "type": "boolean",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "该实例是否记录了覆盖。"
+        },
+        {
+          "name": "result.total",
+          "type": "integer",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "实例覆盖总数。"
+        },
+        {
+          "name": "result.offset",
+          "type": "integer",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "本页起始位置。"
+        },
+        {
+          "name": "result.items",
+          "type": "array",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "本页的实例覆盖。"
+        },
+        {
+          "name": "result.hasMore",
+          "type": "boolean",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "offset 加本页条目数小于 total 时为 true。"
+        },
+        {
+          "name": "result.items[].kind",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "Property",
+            "AddedObject",
+            "RemovedObject",
+            "AddedComponent",
+            "RemovedComponent",
+            "Unknown"
+          ],
+          "description": "覆盖类别。"
+        },
+        {
+          "name": "result.items[].sourceObjectId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "覆盖记录的源对象文档身份。"
+        },
+        {
+          "name": "result.items[].componentId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "组件文档身份，不能直接当作 component.inspect 的运行时组件 ID。"
+        },
+        {
+          "name": "result.items[].componentType",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "涉及的组件类型。"
+        },
+        {
+          "name": "result.items[].objectName",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "覆盖涉及的对象名。"
+        },
+        {
+          "name": "result.items[].propertyPath",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "覆盖的属性路径。"
+        },
+        {
+          "name": "result.items[].sourceValueJson",
+          "type": "string",
+          "required": false,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "源值的 JSON 文本，保留整数精度。"
+        },
+        {
+          "name": "result.items[].instanceValueJson",
+          "type": "string",
+          "required": false,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "实例值的 JSON 文本。"
+        },
+        {
+          "name": "result.items[].valuesOmitted",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "两份文本合计超过 3072 字节时设为 true 并省略两者。"
+        }
+      ],
+      "event": [],
+      "errors": [],
+      "idempotency": "只读，每次重新读取对应数据。现场可能在两次请求间变化。",
+      "retry": "先核对连接、工程和当前身份。现场已变化时重新读取上游数据，分页从头开始。",
+      "cancel": "没有独立的取消工具。结束等待不保证对端处理已经停止。",
+      "usage": "从 tools/list 确认已授权此工具。仅在编辑模式查询。先读取 scene.hierarchy 的 sceneId 和 objectId。用 offset 加上本页 items 的实际长度读取下一页。每页单独查询，场景改变时从头读取。为避免只读调用分配文件身份，服务先检查整场景对象和组件是否已有文档身份。示例取自隔离编辑器测试宿主，使用时应重新取得本次工程的标识。\n\n示例通过 tools/call 调用。请求表对应 params.arguments，拒绝额外参数。响应表对应成功返回的 result.structuredContent。失败先查 result.isError 和 content[0].text。未关联预制体、处于播放或编辑预览、场景超过 10 万个对象或存在未分配的文档身份时可能失败。本地通道交换的等待上限为 6 秒，断线或工程不符时不会退回磁盘查询。",
+      "exampleRequest": "{\"sceneId\":\"7\",\"objectId\":\"9\",\"limit\":1}",
+      "exampleResponse": "{\"source\":\"live-editor\",\"result\":{\"error\":\"Prefab来源缺失或身份无效。\",\"hasMore\":true,\"hasOverrides\":true,\"items\":[{\"componentId\":\"8\",\"componentType\":\"GameSproutRuntime.Transform\",\"instanceValueJson\":\"2.0\",\"kind\":\"Property\",\"objectName\":\"Child\",\"propertyPath\":\"/Position/1\",\"sourceObjectId\":\"7\",\"sourceValueJson\":\"0\"}],\"missingSource\":true,\"objectId\":\"9\",\"offset\":0,\"rootFileId\":\"5\",\"rootObjectId\":\"9\",\"sceneId\":\"7\",\"source\":{\"guid\":\"40000000000000000000000000000000\",\"localId\":\"1\"},\"sourcePath\":\"Missing.prefab\",\"total\":2}}",
+      "exampleEvent": ""
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "id": "edmod-d7c5d454c5be583c0f82",
+  "name": "ITips::Report",
+  "description": "更新指定任务的阶段、详情和工作量。",
+  "order": 44,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ITips::Report",
+      "header": "ITips.h",
+      "source": "GameSprout/Module/Interface/ITips.h",
+      "signatures": [
+        {
+          "line": 44,
+          "condition": "",
+          "declaration": "virtual bool Report(std::uint64_t id, const std::string& stage, const std::string& detail = {}, std::uint64_t completed = 0, std::uint64_t total = 0) = 0;",
+          "parameters": [
+            {
+              "name": "id",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "由Begin返回的任务ID。",
+              "constraints": []
+            },
+            {
+              "name": "stage",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前工作阶段。",
+              "constraints": []
+            },
+            {
+              "name": "detail",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "{}",
+              "nullable": null,
+              "unit": "",
+              "description": "当前步骤或最终结果说明。",
+              "constraints": []
+            },
+            {
+              "name": "completed",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "",
+              "description": "已完成的工作量，与total使用相同单位。",
+              "constraints": []
+            },
+            {
+              "name": "total",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "",
+              "description": "总工作量，传0表示进度未知。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "0",
+                  "description": "总量未知。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示该任务接受进度更新。false时检查任务编号以及是否已经结束。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "任务ID不存在、已经结束或请求状态不符。",
+          "effect": "返回false。检查Begin返回值和任务实际阶段，禁止重复提交终态。"
+        }
+      ],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "在主线程发布进度和终态。取消请求只改变处理阶段，实际结束时再提交成功、失败或已取消。",
+      "example": "void summarize(ITips& tips, bool succeeded, const std::string& reason) {\n    TipInfo info;\n    info.Title = \"汇总检查结果\";\n    const auto id = tips.Begin(info);\n    if (!id) return;\n    tips.Report(id, \"整理诊断\", {}, 1, 1);\n    tips.Finish(id, succeeded ? TipStatus::Succeeded : TipStatus::Failed, reason);\n}"
+    }
+  }
+}

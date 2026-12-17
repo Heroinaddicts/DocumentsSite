@@ -1,0 +1,35 @@
+{
+  "id": "edview-b4eb6c2e14ab7590073a",
+  "name": "IIDEWindow::IsLoading",
+  "description": "读取主窗当前是否持有加载引用。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEWindow::IsLoading",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 169,
+          "condition": "",
+          "declaration": "virtual bool IsLoading() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "引用数大于零返回 true，默认实现返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在主窗初始化后由 Qt 主线程处理。工作线程通过模块事件报告进展，不直接更新遮罩。",
+      "lifetime": "主窗在 Initialize 后提供接口。由宿主持有，Release 之前注销自己的回调并撤下控件，之后不能再访问。",
+      "usage": "注册状态回调后首读。该值不能推断资源是否已导入成功，也不能据此代替其他所有者退出加载。",
+      "example": "void Example(IIDEWindow& ui) {\n    if (ui.IsLoading()) return;\n}"
+    }
+  }
+}

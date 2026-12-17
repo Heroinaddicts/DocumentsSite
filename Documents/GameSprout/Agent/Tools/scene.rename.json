@@ -1,0 +1,159 @@
+{
+  "id": "agenttools-scene-rename",
+  "name": "scene.rename",
+  "description": "现场写入。核对主编辑场景、对象身份、文件身份及原名后，通过可撤销的编辑事务重命名一个对象。",
+  "order": 40,
+  "api": {
+    "RPC": {
+      "kind": "request",
+      "service": "gamesprout",
+      "method": "scene.rename",
+      "source": "GameSprout/Tools/Developer/project_access.py",
+      "access": [
+        {
+          "audience": "Internal",
+          "routing": "instance",
+          "permission": "本地 MCP 客户端通过 stdio 连接指定的 gamesprout 进程。启动 mcp_server.py 时须传 --bundle <知识包目录>。再传 --project <工程绝对路径>。Assets 必须是目录，解析后须位于授权工程内。还需 --editor <私有会话文件绝对路径>，编辑器以 --developer-bridge=<同一文件> 打开相同工程。会话文件须设置 allowRename=true，服务还需传 --allow-rename。",
+          "example": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"scene.rename\",\"arguments\":{\"sceneId\":\"7\",\"objectId\":\"9\",\"fileId\":\"5\",\"expectedName\":\"Sample\",\"name\":\"样例对象\"}}}"
+        }
+      ],
+      "timeoutMs": 6000,
+      "request": [
+        {
+          "name": "sceneId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "字符",
+          "min": "1",
+          "max": "20",
+          "enum": [],
+          "description": "使用 editor.status 或 scene.hierarchy 返回的当前场景身份。按非零 uint64 的十进制字符串传递，不带前导零。"
+        },
+        {
+          "name": "objectId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "字符",
+          "min": "1",
+          "max": "20",
+          "enum": [],
+          "description": "当前场景内对象的运行时身份，取自 scene.hierarchy。按非零 uint64 的十进制字符串传递，不带前导零。"
+        },
+        {
+          "name": "fileId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "字符",
+          "min": "1",
+          "max": "20",
+          "enum": [],
+          "description": "所选对象的既有文件身份，须能反查到同一对象。按非零 uint64 的十进制字符串传递，不带前导零。"
+        },
+        {
+          "name": "expectedName",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "字符",
+          "min": "",
+          "max": "256",
+          "enum": [],
+          "description": "当前名称，逐字匹配。原名为空时可传空字符串。"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "字符",
+          "min": "1",
+          "max": "256",
+          "enum": [],
+          "description": "新名须与原名不同，去空白后非空，不含 NUL、换行或回车。编辑器还检查 UTF-16 长度。"
+        }
+      ],
+      "response": [
+        {
+          "name": "source",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "live-editor"
+          ],
+          "description": "数据来自本次编辑器连接。"
+        },
+        {
+          "name": "result",
+          "type": "object",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "编辑器返回的工具结果。"
+        },
+        {
+          "name": "result.sceneId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "当前场景的运行时身份，十进制字符串。"
+        },
+        {
+          "name": "result.objectId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "当前对象的运行时身份，十进制字符串。"
+        },
+        {
+          "name": "result.fileId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "复核通过的非零对象文件身份。"
+        },
+        {
+          "name": "result.name",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "编辑事务实际写入的新名称。"
+        }
+      ],
+      "event": [],
+      "errors": [],
+      "idempotency": "无幂等键。成功修改后再次提交相同的 expectedName 通常会因原名不再匹配而失败。",
+      "retry": "断线或超时可能发生在事务提交之后。先重新读取场景和对象，确认当前名称及三个身份，再决定是否重新申请改名。不要自动重放。",
+      "cancel": "没有取消已提交事务的 MCP 工具。放弃等待不会回滚。需要撤销时先核对编辑器历史。",
+      "usage": "从 tools/list 确认已授权此工具。先取 editor.status 和 scene.hierarchy，获得确认后原样带回三个 ID 与 expectedName。仅允许主场景编辑模式，不能修改场景根。禁止在播放、临时文档、挂起文档、属性预览或变换编辑期间改名。成功后可在编辑器撤销或重做，仍需另行保存。示例取自隔离编辑器测试宿主，使用时应重新取得本次工程的标识和当前名称。\n\n示例通过 tools/call 调用。请求表对应 params.arguments，拒绝额外参数。响应表对应成功返回的 result.structuredContent。失败先查 result.isError 和 content[0].text。身份变化、原名不符、同名、事务冲突或开关未启用会拒绝请求。本地通道交换的等待上限为 6 秒，断线或工程不符时不会退回磁盘查询。",
+      "exampleRequest": "{\"sceneId\":\"7\",\"objectId\":\"9\",\"fileId\":\"5\",\"expectedName\":\"Sample\",\"name\":\"样例对象\"}",
+      "exampleResponse": "{\"source\":\"live-editor\",\"result\":{\"fileId\":\"5\",\"name\":\"样例对象\",\"objectId\":\"9\",\"sceneId\":\"7\"}}",
+      "exampleEvent": ""
+    }
+  }
+}

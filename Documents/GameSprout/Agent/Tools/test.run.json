@@ -1,0 +1,82 @@
+{
+  "id": "agenttools-test-run",
+  "name": "test.run",
+  "description": "工程命令。在预先指定的构建目录中调用 CTest，按允许列表精确选择一个测试名称。",
+  "order": 26,
+  "api": {
+    "RPC": {
+      "kind": "request",
+      "service": "gamesprout",
+      "method": "test.run",
+      "source": "GameSprout/Tools/Developer/project_access.py",
+      "access": [
+        {
+          "audience": "Internal",
+          "routing": "instance",
+          "permission": "本地 MCP 客户端通过 stdio 连接指定的 gamesprout 进程。启动 mcp_server.py 时须传 --bundle <知识包目录>。再传 --project <工程绝对路径>。Assets 必须是目录，解析后须位于授权工程内。还需能找到 ctest，指定 --test-dir 和 --test。只授权可在后台执行的可信测试。",
+          "example": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"test.run\",\"arguments\":{\"name\":\"Agent.Documentation\"}}}"
+        }
+      ],
+      "timeoutMs": null,
+      "request": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "必须完全匹配本次 tools/list 中 inputSchema.properties.name.enum 的一个值。示例假设已授权 Agent.Documentation。"
+        }
+      ],
+      "response": [
+        {
+          "name": "source",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "process"
+          ],
+          "description": "结果来自独立进程。"
+        },
+        {
+          "name": "exitCode",
+          "type": "integer",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "工具成功时为 0。非零退出转为工具错误，无法从成功对象中读取。"
+        },
+        {
+          "name": "output",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "标准输出与标准错误合并后的末尾 10000 字节，按 UTF-8 解码，无法解码的字节使用替换字符。"
+        }
+      ],
+      "event": [],
+      "errors": [],
+      "idempotency": "每次调用都会重新执行所选测试。测试可能写入构建目录或改变其他状态，服务不去重。",
+      "retry": "先检查输出和已有的测试进程。确认上次运行已结束且测试允许再次执行，才能重试。",
+      "cancel": "没有停止子进程的 MCP 工具。调用端取消等待后，工作线程中的进程可能继续执行，已写入的文件不会由该工具回滚。",
+      "usage": "从 tools/list 确认已授权此工具。示例会话传入 --test Agent.Documentation。启动时用 --test-dir <构建目录绝对路径> 和一个或多个 --test <名称> 配置。名称仅允许 ASCII 字母、数字、下划线、点、短横线。--config 默认 Release。服务会转义名称并以 ^ 和 $ 限定 CTest 的 -R，附带 --no-tests=error 和 --output-on-failure。客户端不能更改目录或追加其他命令。同一服务中的编译和测试共用一把异步锁。启动后子进程超时参数为 180 秒，不包含等待锁的时间。子进程关闭标准输入并设置 QT_QPA_PLATFORM=offscreen。示例替换了本机测试目录。\n\n示例通过 tools/call 调用。请求表对应 params.arguments，拒绝额外参数。响应表对应成功返回的 result.structuredContent。失败先查 result.isError 和 content[0].text。未授权的名称会在输入校验阶段拒绝。无法启动、超时或返回非零退出码时调用失败。非零退出的消息带有退出码和输出末尾。",
+      "exampleRequest": "{\"name\":\"Agent.Documentation\"}",
+      "exampleResponse": "{\"source\":\"process\",\"exitCode\":0,\"output\":\"Test project D:/Build/Agent\\n    Start 1: Agent.Documentation\\n1/1 Test #1: Agent.Documentation ..............   Passed    3.09 sec\\n\\n100% tests passed out of 1\\n\\nTotal Test time (real) =   3.09 sec\\n\"}",
+      "exampleEvent": ""
+    }
+  }
+}

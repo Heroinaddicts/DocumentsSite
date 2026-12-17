@@ -1,0 +1,120 @@
+{
+  "id": "edmod-7d5d935cdf13f2fa2a59",
+  "name": "BuildSettingsState",
+  "description": "同时报告所选方案、已激活方案和最近一次构建结果。",
+  "order": 150,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "BuildSettingsState",
+      "header": "IBuildSetting.h",
+      "source": "GameSprout/Module/Interface/IBuildSetting.h",
+      "signatures": [
+        {
+          "line": 150,
+          "condition": "",
+          "declaration": "struct BuildSettingsState {\n    BuildPlatform Selected = BuildPlatform::MacOS;\n    BuildPlatform Active = BuildPlatform::MacOS;\n    BuildOperation Operation = BuildOperation::Idle;\n    std::vector<BuildScene> Scenes;\n    std::vector<BuildScene> AvailableScenes;\n    std::string Message;\n    std::string Error;\n    std::string LastOutput;\n    std::string SelectedProfileId;\n    std::string ActiveProfileId;\n    std::vector<BuildProfile> Profiles;\n    HarmonyLocalBuildSettings HarmonyLocal;\n    HarmonyBuildStatus HarmonyStatus;\n    bool CancellationRequested = false;\n    bool Cancelled = false;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Selected",
+          "type": "BuildPlatform",
+          "value": "BuildPlatform::MacOS",
+          "description": "当前选择平台。"
+        },
+        {
+          "name": "Active",
+          "type": "BuildPlatform",
+          "value": "BuildPlatform::MacOS",
+          "description": "生效平台。"
+        },
+        {
+          "name": "Operation",
+          "type": "BuildOperation",
+          "value": "BuildOperation::Idle",
+          "description": "操作阶段。"
+        },
+        {
+          "name": "Scenes",
+          "type": "std::vector<BuildScene>",
+          "value": "",
+          "description": "全局场景列表。"
+        },
+        {
+          "name": "AvailableScenes",
+          "type": "std::vector<BuildScene>",
+          "value": "",
+          "description": "可加入的项目场景。"
+        },
+        {
+          "name": "Message",
+          "type": "std::string",
+          "value": "",
+          "description": "阶段说明。"
+        },
+        {
+          "name": "Error",
+          "type": "std::string",
+          "value": "",
+          "description": "失败原因。"
+        },
+        {
+          "name": "LastOutput",
+          "type": "std::string",
+          "value": "",
+          "description": "上次输出位置。"
+        },
+        {
+          "name": "SelectedProfileId",
+          "type": "std::string",
+          "value": "",
+          "description": "选择中的方案ID。"
+        },
+        {
+          "name": "ActiveProfileId",
+          "type": "std::string",
+          "value": "",
+          "description": "已激活的方案ID。"
+        },
+        {
+          "name": "Profiles",
+          "type": "std::vector<BuildProfile>",
+          "value": "",
+          "description": "方案集合。"
+        },
+        {
+          "name": "HarmonyLocal",
+          "type": "HarmonyLocalBuildSettings",
+          "value": "",
+          "description": "本机鸿蒙参数。"
+        },
+        {
+          "name": "HarmonyStatus",
+          "type": "HarmonyBuildStatus",
+          "value": "",
+          "description": "鸿蒙工具和设备检查结果。"
+        },
+        {
+          "name": "CancellationRequested",
+          "type": "bool",
+          "value": "false",
+          "description": "已收到取消请求。"
+        },
+        {
+          "name": "Cancelled",
+          "type": "bool",
+          "value": "false",
+          "description": "任务实际取消。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "区分选中的方案与已激活方案。普通构建通过监听状态观察完成，联调准备函数仅冻结构建输入。",
+      "example": "void inspect(const BuildSettingsState& data) {\n    const auto& field1 = data.Selected;\n    const auto& field2 = data.Active;\n    const auto& field3 = data.Operation;\n}"
+    }
+  }
+}

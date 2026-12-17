@@ -1,0 +1,48 @@
+{
+  "id": "edmod-075018a8d79206a41832",
+  "name": "WeatherLook",
+  "description": "选择应用或预览的天气外观。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "WeatherLook",
+      "header": "IWeatherAuthoring.h",
+      "source": "GameSprout/Module/Interface/IWeatherAuthoring.h",
+      "signatures": [
+        {
+          "line": 5,
+          "condition": "",
+          "declaration": "enum class WeatherLook { Clear, Cloudy, Overcast };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Clear",
+          "type": "WeatherLook",
+          "value": "0",
+          "description": "晴朗。"
+        },
+        {
+          "name": "Cloudy",
+          "type": "WeatherLook",
+          "value": "1",
+          "description": "多云。"
+        },
+        {
+          "name": "Overcast",
+          "type": "WeatherLook",
+          "value": "2",
+          "description": "阴天。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "将预览和作者数据分开。试看外观或时间后明确应用或重置，场景变动后重读预览能力。",
+      "example": "constexpr WeatherLook selected = WeatherLook::Clear;"
+    }
+  }
+}

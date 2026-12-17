@@ -1,0 +1,90 @@
+{
+  "id": "edmod-2fdaf23a54a80a028844",
+  "name": "SceneDocumentBatchEdit",
+  "description": "用场景FileID组织批量更新、删除和插入。",
+  "order": 74,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "SceneDocumentBatchEdit",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 74,
+          "condition": "",
+          "declaration": "struct SceneDocumentBatchEdit {\n    std::string Label;\n    std::vector<uint64_t> UpdateNodes,DeleteRoots;\n    std::vector<std::string> InsertDocuments;\n    std::function<bool(uint64_t,const std::string&,std::string&,std::string&)> UpdateNode;\n    std::function<bool(const std::vector<SceneSubtreeDocument>&,const std::vector<uint64_t>&, const std::string&,std::string&,std::string&)> BuildAnnotations;\n    bool RequirePublishable=false;\n    std::vector<SceneSourceEdit> SourceEdits;\n    std::vector<uint64_t> InsertParentFileIDs;\n    std::function<std::vector<SceneDocumentElementRemap>()> ElementRemaps;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Label",
+          "type": "std::string",
+          "value": "",
+          "description": "操作名称。"
+        },
+        {
+          "name": "UpdateNodes",
+          "type": "std::vector<uint64_t>",
+          "value": "",
+          "description": "需原位编辑的节点FileID。"
+        },
+        {
+          "name": "DeleteRoots",
+          "type": "std::vector<uint64_t>",
+          "value": "",
+          "description": "待删除子树根FileID。"
+        },
+        {
+          "name": "InsertDocuments",
+          "type": "std::vector<std::string>",
+          "value": "",
+          "description": "按顺序插入的文档JSON。"
+        },
+        {
+          "name": "UpdateNode",
+          "type": "std::function<bool (uint64_t, const std::string&, std::string&, std::string&)>",
+          "value": "",
+          "description": "修改单个节点JSON，保持身份与父级。"
+        },
+        {
+          "name": "BuildAnnotations",
+          "type": "std::function<bool (const std::vector<SceneSubtreeDocument>&, const std::vector<uint64_t>&, const std::string&, std::string&, std::string&)>",
+          "value": "",
+          "description": "结合插入结果及删除集合重建注解。"
+        },
+        {
+          "name": "RequirePublishable",
+          "type": "bool",
+          "value": "false",
+          "description": "提交前验证发布结构与深度预算。"
+        },
+        {
+          "name": "SourceEdits",
+          "type": "std::vector<SceneSourceEdit>",
+          "value": "",
+          "description": "一同提交并检查冲突的外部源变动。"
+        },
+        {
+          "name": "InsertParentFileIDs",
+          "type": "std::vector<uint64_t>",
+          "value": "",
+          "description": "每次插入对应的存活父FileID，零指场景根。"
+        },
+        {
+          "name": "ElementRemaps",
+          "type": "std::function<std::vector<SceneDocumentElementRemap> ()>",
+          "value": "",
+          "description": "注解确定后生成一次元素身份映射。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "现有节点用场景FileID，插入子树使用独立文档ID。注解和节点回调只处理值数据，不重入场景服务或操作运行时对象。",
+      "example": "void inspect(const SceneDocumentBatchEdit& data) {\n    const auto& field1 = data.Label;\n    const auto& field2 = data.UpdateNodes;\n    const auto& field3 = data.DeleteRoots;\n}"
+    }
+  }
+}

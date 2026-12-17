@@ -1,0 +1,78 @@
+{
+  "id": "edmod-7b66e80876ee69a75bf9",
+  "name": "BuildPlatform",
+  "description": "枚举构建平台与独立服务器目标。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "BuildPlatform",
+      "header": "IBuildSetting.h",
+      "source": "GameSprout/Module/Interface/IBuildSetting.h",
+      "signatures": [
+        {
+          "line": 9,
+          "condition": "",
+          "declaration": "enum class BuildPlatform { MacOS, Android, HarmonyOS, IOS, Linux, MacOSServer, LinuxServer, Windows };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "MacOS",
+          "type": "BuildPlatform",
+          "value": "0",
+          "description": "macOS客户端。"
+        },
+        {
+          "name": "Android",
+          "type": "BuildPlatform",
+          "value": "1",
+          "description": "Android客户端。"
+        },
+        {
+          "name": "HarmonyOS",
+          "type": "BuildPlatform",
+          "value": "2",
+          "description": "HarmonyOS客户端。"
+        },
+        {
+          "name": "IOS",
+          "type": "BuildPlatform",
+          "value": "3",
+          "description": "iOS客户端。"
+        },
+        {
+          "name": "Linux",
+          "type": "BuildPlatform",
+          "value": "4",
+          "description": "Linux客户端。"
+        },
+        {
+          "name": "MacOSServer",
+          "type": "BuildPlatform",
+          "value": "5",
+          "description": "macOS服务器。"
+        },
+        {
+          "name": "LinuxServer",
+          "type": "BuildPlatform",
+          "value": "6",
+          "description": "Linux服务器。"
+        },
+        {
+          "name": "Windows",
+          "type": "BuildPlatform",
+          "value": "7",
+          "description": "Windows客户端或服务器。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "区分选中的方案与已激活方案。普通构建通过监听状态观察完成，联调准备函数仅冻结构建输入。",
+      "example": "constexpr BuildPlatform selected = BuildPlatform::MacOS;"
+    }
+  }
+}

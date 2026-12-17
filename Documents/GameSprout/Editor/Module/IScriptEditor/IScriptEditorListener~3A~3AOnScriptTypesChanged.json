@@ -1,0 +1,47 @@
+{
+  "id": "edmod-2b6d6d3ca7abad965944",
+  "name": "IScriptEditorListener::OnScriptTypesChanged",
+  "description": "接收可用脚本类型集合变化。",
+  "order": 76,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IScriptEditorListener::OnScriptTypesChanged",
+      "header": "IScriptEditor.h",
+      "source": "GameSprout/Module/Interface/IScriptEditor.h",
+      "signatures": [
+        {
+          "line": 76,
+          "condition": "",
+          "declaration": "virtual void OnScriptTypesChanged(const std::vector<EditorScriptType>& types);",
+          "parameters": [
+            {
+              "name": "types",
+              "type": "const std::vector<EditorScriptType>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "已注册的脚本类型。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。接收可用脚本类型集合变化。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "选择对象时读取一次快照，再由事件驱动刷新。会话或世界变化后重新定位目标，不能持有旧字段地址。先登记监听，再取得初始状态。",
+      "example": "void example(IScriptEditorListener& service, const std::vector<EditorScriptType>& types) {\n    service.OnScriptTypesChanged(types);\n}"
+    }
+  }
+}

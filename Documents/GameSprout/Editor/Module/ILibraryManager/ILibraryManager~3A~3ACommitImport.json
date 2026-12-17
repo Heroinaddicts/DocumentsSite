@@ -1,0 +1,69 @@
+{
+  "id": "edmod-ada8ded43463c52fcba4",
+  "name": "ILibraryManager::CommitImport",
+  "description": "将暂存产物和依赖索引提交为新代次。",
+  "order": 27,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ILibraryManager::CommitImport",
+      "header": "ILibraryManager.h",
+      "source": "GameSprout/Module/Interface/ILibraryManager.h",
+      "signatures": [
+        {
+          "line": 27,
+          "condition": "",
+          "declaration": "virtual bool CommitImport(const std::string & stage, AssetImportManifest & manifest, std::string & error) = 0;",
+          "parameters": [
+            {
+              "name": "stage",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "已备齐产物的暂存目录。",
+              "constraints": []
+            },
+            {
+              "name": "manifest",
+              "type": "AssetImportManifest&",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待发布的清单，提交时更新代次信息。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true时清单和产物以新代次发布。false时读取error，不把暂存文件当作最终产物。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "主线程查询已发布清单。后台打包应先取得不可变清单快照，不能把数据库会话或借用产物指针送到工作线程。",
+      "example": "void example(ILibraryManager& service, const std::string& stage, AssetImportManifest& manifest) {\n    std::string error;\n    if (!service.CommitImport(stage, manifest, error)) return;\n}"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "edview-03c0d898f1380bf89ab6",
+  "name": "IInspectorUI",
+  "description": "把选择或锁定目标路由给检查器扩展并协调待应用编辑。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IInspectorUI",
+      "header": "IInspectorUI.h",
+      "source": "GameSprout/View/Interface/IInspectorUI.h",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "class IInspectorUI : public GameSproutEditor::IGameSproutView",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "锁定对象失效",
+          "effect": "检查器显示失效提示。解锁后才继续跟随全局选择。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程操作界面。",
+      "lifetime": "功能方持有扩展，检查器持有其页面。先 UnregisterExtension，再销毁实现和页面所需服务。",
+      "usage": "在 Launch 注册 IInspectorExtension。同一扩展复用主页面，目标改变时重新加载。切换文档前用 CaptureViewState 保存可能与全局选择不同的锁定目标。",
+      "example": "void Example(IInspectorUI& inspector, IInspectorExtension& extension) {\n    if (!inspector.RegisterExtension(&extension)) return;\n    inspector.Show();\n    // 扩展对象销毁前执行 inspector.UnregisterExtension(&extension)。\n}"
+    }
+  }
+}

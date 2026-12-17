@@ -1,0 +1,34 @@
+{
+  "id": "edview-c92bd618b40bfa997af8",
+  "name": "ITerrainUI",
+  "description": "提供可停靠的地形编辑工具与 Scene 交互。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ITerrainUI",
+      "header": "ITerrainUI.h",
+      "source": "GameSprout/View/Interface/ITerrainUI.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "class ITerrainUI : public GameSproutEditor::IGameSproutView",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "面板隐藏、地形不允许编辑或笔划已在进行",
+          "effect": "不会因切换工具页而自动开始另一笔操作。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程操作界面。",
+      "lifetime": "工具箱绑定停靠内容的可见性回调。隐藏页面会停用工具箱笔刷和散布工具，释放前需注销 Scene 工具。",
+      "usage": "首次显示时复用或创建 Terrain 面板，尝试加入 Hierarchy 标签组。当前工具页、可编辑状态和停靠页可见性共同决定是否启用笔刷。",
+      "example": "void Example(GameSproutEditor::GameSproutViewApi& editor) {\n    auto* view = editor.GetGameSproutView<ITerrainUI>(\"TerrainUI\");\n    if (!view) return;\n    view->Show();\n}"
+    }
+  }
+}

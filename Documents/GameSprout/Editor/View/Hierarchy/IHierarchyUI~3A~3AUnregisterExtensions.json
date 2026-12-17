@@ -1,0 +1,47 @@
+{
+  "id": "edview-c8f959dd870b0af42301",
+  "name": "IHierarchyUI::UnregisterExtensions",
+  "description": "批量撤销同一功能方的层级扩展。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IHierarchyUI::UnregisterExtensions",
+      "header": "IHierarchyUI.h",
+      "source": "GameSprout/View/Interface/IHierarchyUI.h",
+      "signatures": [
+        {
+          "line": 37,
+          "condition": "",
+          "declaration": "virtual void UnregisterExtensions(const void*);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "登记扩展时使用的所有者地址",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。批量撤销同一功能方的层级扩展。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "Launch 注册，Release 先按原 owner 注销全组扩展，再销毁捕获对象和页面。上下文只含身份值，执行操作前重新确认目标。",
+      "usage": "禁用对应菜单回调，移除菜单及资源拖放处理器。页眉控件需另行移除。未匹配地址不影响其他功能。",
+      "example": "void Example(IHierarchyUI& ui, QWidget& owner) {\n    ui.UnregisterExtensions(&owner);\n}"
+    }
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "id": "edmod-144b31e279f601562789",
+  "name": "MultiplayerSessionState",
+  "description": "汇总对局、控制器、目标服务器和本机客户端状态。",
+  "order": 39,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "MultiplayerSessionState",
+      "header": "IMultiplayerSession.h",
+      "source": "GameSprout/Module/Interface/IMultiplayerSession.h",
+      "signatures": [
+        {
+          "line": 39,
+          "condition": "",
+          "declaration": "struct MultiplayerSessionState",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Config",
+          "type": "MultiplayerSessionConfig",
+          "value": "",
+          "description": "当前运行配置。"
+        },
+        {
+          "name": "Phase",
+          "type": "MultiplayerSessionPhase",
+          "value": "MultiplayerSessionPhase::Idle",
+          "description": "对局阶段。"
+        },
+        {
+          "name": "Servers",
+          "type": "std::vector<MultiplayerServerInfo>",
+          "value": "",
+          "description": "服务器记录。"
+        },
+        {
+          "name": "Clients",
+          "type": "std::vector<MultiplayerClientInfo>",
+          "value": "",
+          "description": "本局客户端列表。"
+        },
+        {
+          "name": "Message",
+          "type": "std::string",
+          "value": "",
+          "description": "进度说明。"
+        },
+        {
+          "name": "Error",
+          "type": "std::string",
+          "value": "",
+          "description": "对局错误。"
+        },
+        {
+          "name": "ControllerPhase",
+          "type": "MultiplayerControllerPhase",
+          "value": "MultiplayerControllerPhase::Unavailable",
+          "description": "控制器阶段。"
+        },
+        {
+          "name": "ControllerError",
+          "type": "std::string",
+          "value": "",
+          "description": "控制器错误。"
+        },
+        {
+          "name": "ControllerPid",
+          "type": "std::int64_t",
+          "value": "0",
+          "description": "控制器进程ID。"
+        },
+        {
+          "name": "SdkAvailable",
+          "type": "bool",
+          "value": "false",
+          "description": "本机控制SDK是否可用。"
+        },
+        {
+          "name": "Active",
+          "type": "bool",
+          "value": "false",
+          "description": "是否处于活动流程。"
+        },
+        {
+          "name": "ServerAvailable",
+          "type": "bool",
+          "value": "true",
+          "description": "所选服务器是否仍可用。"
+        },
+        {
+          "name": "ConfigInvalid",
+          "type": "bool",
+          "value": "false",
+          "description": "本机配置读取失败，显式保存前禁启动。"
+        },
+        {
+          "name": "VersionId",
+          "type": "std::string",
+          "value": "",
+          "description": "本局版本摘要。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "本机Hosting跟随编辑器，远程控制器仅属于一局。状态始终对应所选ServerId，Active清除前不要重复启动。",
+      "example": "void inspect(const MultiplayerSessionState& data) {\n    const auto& field1 = data.Config;\n    const auto& field2 = data.Phase;\n    const auto& field3 = data.Servers;\n}"
+    }
+  }
+}

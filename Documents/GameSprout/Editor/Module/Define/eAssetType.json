@@ -1,0 +1,264 @@
+{
+  "id": "edmod-4256dcd9cb60564bbb58",
+  "name": "eAssetType",
+  "description": "区分同一源中可独立引用的产物类型，类型由实际导入对象决定。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "eAssetType",
+      "header": "PreparedAssetType.h",
+      "source": "GameSprout/PreparedResources/PreparedAssetType.h",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "enum class eAssetType : uint16_t {\n    Unknown = 0,\n\n    // 几何、表面及其他基础资源。\n    Texture = 1,\n    Mesh = 3,\n    Model = 4,\n    Material = 5,\n    Shader = 6,\n    ComputeShader = 7,\n    Font = 9,\n    RenderTexture = 21,\n    Cubemap = 22,\n    SpriteAtlas = 23,\n    Sprite = 32, // 图片的一个可独立引用区域，与 Texture 对象分开。\n\n    // 动画和骨骼；一个 Model 可以包含多个动画片段。\n    Skeleton = 30, // 骨骼层级、绑定姿态等骨架描述。\n    Avatar = 31,   // 通用或人形动画使用的骨架映射描述。\n    AnimationClip = 14,\n    AnimatorController = 15,\n    AnimatorOverrideController = 16,\n    AvatarMask = 17,\n\n    // 音视频和数据资源。\n    Audio = 2, // 音频片段资源。\n    AudioMixer = 18,\n    Video = 10,\n    Text = 11,\n    Script = 12,\n    DataAsset = 27,\n\n    // 场景、物理、地形和光照相关资源。\n    Scene = 13,\n    Prefab = 255, // 可由Runtime装配的对象模板。\n    PhysicsMaterial = 19,\n    PhysicsMaterial2D = 20,\n    TerrainData = 24,\n    TerrainLayer = 25,\n    ShaderVariantCollection = 26,\n    LightingSettings = 28,\n    LightmapParameters = 29,\n    Environment = 33,\n    Irradiance = 34,\n    VegetationCell = 35,\n    VegetationType = 36,\n\n    // 编辑器侧资源类别，不作为可执行 Shader 或游戏运行时目录产物。\n    ShaderInclude = 8,\n    Folder = 254\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Unknown",
+          "type": "eAssetType",
+          "value": "0",
+          "description": "未归类。"
+        },
+        {
+          "name": "Texture",
+          "type": "eAssetType",
+          "value": "1",
+          "description": "纹理。"
+        },
+        {
+          "name": "Mesh",
+          "type": "eAssetType",
+          "value": "3",
+          "description": "网格。"
+        },
+        {
+          "name": "Model",
+          "type": "eAssetType",
+          "value": "4",
+          "description": "模型。"
+        },
+        {
+          "name": "Material",
+          "type": "eAssetType",
+          "value": "5",
+          "description": "材质。"
+        },
+        {
+          "name": "Shader",
+          "type": "eAssetType",
+          "value": "6",
+          "description": "着色器。"
+        },
+        {
+          "name": "ComputeShader",
+          "type": "eAssetType",
+          "value": "7",
+          "description": "计算着色器。"
+        },
+        {
+          "name": "Font",
+          "type": "eAssetType",
+          "value": "9",
+          "description": "字体。"
+        },
+        {
+          "name": "RenderTexture",
+          "type": "eAssetType",
+          "value": "21",
+          "description": "渲染纹理。"
+        },
+        {
+          "name": "Cubemap",
+          "type": "eAssetType",
+          "value": "22",
+          "description": "立方体贴图。"
+        },
+        {
+          "name": "SpriteAtlas",
+          "type": "eAssetType",
+          "value": "23",
+          "description": "精灵图集。"
+        },
+        {
+          "name": "Sprite",
+          "type": "eAssetType",
+          "value": "32",
+          "description": "纹理中可被独立引用的区域。"
+        },
+        {
+          "name": "Skeleton",
+          "type": "eAssetType",
+          "value": "30",
+          "description": "关节层级及绑定姿态。"
+        },
+        {
+          "name": "Avatar",
+          "type": "eAssetType",
+          "value": "31",
+          "description": "通用或人形骨架映射。"
+        },
+        {
+          "name": "AnimationClip",
+          "type": "eAssetType",
+          "value": "14",
+          "description": "动画片段。"
+        },
+        {
+          "name": "AnimatorController",
+          "type": "eAssetType",
+          "value": "15",
+          "description": "动画控制器。"
+        },
+        {
+          "name": "AnimatorOverrideController",
+          "type": "eAssetType",
+          "value": "16",
+          "description": "动画替换控制器。"
+        },
+        {
+          "name": "AvatarMask",
+          "type": "eAssetType",
+          "value": "17",
+          "description": "骨骼遮罩。"
+        },
+        {
+          "name": "Audio",
+          "type": "eAssetType",
+          "value": "2",
+          "description": "音频。"
+        },
+        {
+          "name": "AudioMixer",
+          "type": "eAssetType",
+          "value": "18",
+          "description": "混音器。"
+        },
+        {
+          "name": "Video",
+          "type": "eAssetType",
+          "value": "10",
+          "description": "视频。"
+        },
+        {
+          "name": "Text",
+          "type": "eAssetType",
+          "value": "11",
+          "description": "文本。"
+        },
+        {
+          "name": "Script",
+          "type": "eAssetType",
+          "value": "12",
+          "description": "原生脚本。"
+        },
+        {
+          "name": "DataAsset",
+          "type": "eAssetType",
+          "value": "27",
+          "description": "数据资产。"
+        },
+        {
+          "name": "Scene",
+          "type": "eAssetType",
+          "value": "13",
+          "description": "场景。"
+        },
+        {
+          "name": "Prefab",
+          "type": "eAssetType",
+          "value": "255",
+          "description": "预制体。"
+        },
+        {
+          "name": "PhysicsMaterial",
+          "type": "eAssetType",
+          "value": "19",
+          "description": "物理材质。"
+        },
+        {
+          "name": "PhysicsMaterial2D",
+          "type": "eAssetType",
+          "value": "20",
+          "description": "二维物理材质。"
+        },
+        {
+          "name": "TerrainData",
+          "type": "eAssetType",
+          "value": "24",
+          "description": "地形高度数据。"
+        },
+        {
+          "name": "TerrainLayer",
+          "type": "eAssetType",
+          "value": "25",
+          "description": "地形图层。"
+        },
+        {
+          "name": "ShaderVariantCollection",
+          "type": "eAssetType",
+          "value": "26",
+          "description": "着色器变体集合。"
+        },
+        {
+          "name": "LightingSettings",
+          "type": "eAssetType",
+          "value": "28",
+          "description": "光照设置。"
+        },
+        {
+          "name": "LightmapParameters",
+          "type": "eAssetType",
+          "value": "29",
+          "description": "光照贴图参数。"
+        },
+        {
+          "name": "Environment",
+          "type": "eAssetType",
+          "value": "33",
+          "description": "环境资源。"
+        },
+        {
+          "name": "Irradiance",
+          "type": "eAssetType",
+          "value": "34",
+          "description": "间接光照。"
+        },
+        {
+          "name": "VegetationCell",
+          "type": "eAssetType",
+          "value": "35",
+          "description": "植被实例块。"
+        },
+        {
+          "name": "VegetationType",
+          "type": "eAssetType",
+          "value": "36",
+          "description": "植被原型。"
+        },
+        {
+          "name": "ShaderInclude",
+          "type": "eAssetType",
+          "value": "8",
+          "description": "编辑器着色器包含文件，不作为可执行着色器。"
+        },
+        {
+          "name": "Folder",
+          "type": "eAssetType",
+          "value": "254",
+          "description": "编辑器目录身份，不生成运行期对象。"
+        }
+      ],
+      "errors": [],
+      "threading": "值枚举可以随独立快照跨线程传递。",
+      "lifetime": "枚举值不持有对象。跨代次按源GUID和LocalID重新查询。",
+      "usage": "通过IAsset::GetAssetType检查对象。模型源可以同时导入网格、材质或动画，不能将eAssetImporterType强制转换为本枚举。",
+      "example": "bool isMesh(const IAsset& asset) {\n    return asset.GetAssetType() == eAssetType::Mesh;\n}"
+    }
+  }
+}

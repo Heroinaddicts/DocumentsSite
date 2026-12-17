@@ -1,0 +1,96 @@
+{
+  "id": "edmod-cb846685f6b16debd893",
+  "name": "ISceneManager::EditObject",
+  "description": "将执行和反向回调纳入一次对象属性历史。",
+  "order": 130,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneManager::EditObject",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 130,
+          "condition": "",
+          "declaration": "virtual bool EditObject(uint64_t objectID, const std::string& label, const fSceneEditOperation& apply, const fSceneEditOperation& revert, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "objectID",
+              "type": "uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前场景内的运行时对象ID。",
+              "constraints": []
+            },
+            {
+              "name": "label",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "供编辑历史显示的操作名称。",
+              "constraints": []
+            },
+            {
+              "name": "apply",
+              "type": "const fSceneEditOperation&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "执行或重做时调用的操作。",
+              "constraints": []
+            },
+            {
+              "name": "revert",
+              "type": "const fSceneEditOperation&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "撤销时恢复原值的操作。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示编辑已提交，撤销时使用revert。false时读取error，不推进调用方的历史指针。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "场景仍在连续预览中，或从通知回调中重入场景编辑。",
+          "effect": "先结束预览或退出通知回调，再核对活动文档和目标身份。"
+        }
+      ],
+      "threading": "主线程执行文档事务，编辑回调不重入场景管理器。耗时准备由任务系统处理。",
+      "lifetime": "用值捕获稳定标识和前后数据，按传入对象重新解析组件。撤销重做可能再次调用，不得捕获运行对象或界面指针。",
+      "usage": "传入当前对象运行ID和可读历史名称。apply与revert分别按对象重新解析组件，只捕获前后值，不捕获界面或运行节点指针。",
+      "example": "void example(ISceneManager& service, uint64_t objectID, const std::string& label, const ISceneManager::fSceneEditOperation& apply, const ISceneManager::fSceneEditOperation& revert) {\n    std::string error;\n    if (!service.EditObject(objectID, label, apply, revert, error)) return;\n}"
+    }
+  }
+}

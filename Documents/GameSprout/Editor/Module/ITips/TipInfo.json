@@ -1,0 +1,102 @@
+{
+  "id": "edmod-22faef6fc0e9b0cb5d3e",
+  "name": "TipInfo",
+  "description": "一项用户可见任务的进度及其父子关系。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "TipInfo",
+      "header": "ITips.h",
+      "source": "GameSprout/Module/Interface/ITips.h",
+      "signatures": [
+        {
+          "line": 9,
+          "condition": "",
+          "declaration": "struct TipInfo",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Id",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "任务ID。"
+        },
+        {
+          "name": "ParentId",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "父任务ID，零为顶层。"
+        },
+        {
+          "name": "Title",
+          "type": "std::string",
+          "value": "",
+          "description": "标题。"
+        },
+        {
+          "name": "Stage",
+          "type": "std::string",
+          "value": "",
+          "description": "当前阶段。"
+        },
+        {
+          "name": "Detail",
+          "type": "std::string",
+          "value": "",
+          "description": "进度明细。"
+        },
+        {
+          "name": "Error",
+          "type": "std::string",
+          "value": "",
+          "description": "失败原因。"
+        },
+        {
+          "name": "Completed",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "已完成工作量。"
+        },
+        {
+          "name": "Total",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "计划总量，零为未知。"
+        },
+        {
+          "name": "Status",
+          "type": "TipStatus",
+          "value": "TipStatus::Running",
+          "description": "任务状态。"
+        },
+        {
+          "name": "Cancellable",
+          "type": "bool",
+          "value": "false",
+          "description": "当前能否申请取消。"
+        },
+        {
+          "name": "StartedUtcMs",
+          "type": "std::int64_t",
+          "value": "0",
+          "description": "开始时间，UTC毫秒。"
+        },
+        {
+          "name": "FinishedUtcMs",
+          "type": "std::int64_t",
+          "value": "0",
+          "description": "结束时间，UTC毫秒。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "在主线程发布进度和终态。取消请求只改变处理阶段，实际结束时再提交成功、失败或已取消。",
+      "example": "void summarize(ITips& tips, bool succeeded, const std::string& reason) {\n    TipInfo info;\n    info.Title = \"汇总检查结果\";\n    const auto id = tips.Begin(info);\n    if (!id) return;\n    tips.Report(id, \"整理诊断\", {}, 1, 1);\n    tips.Finish(id, succeeded ? TipStatus::Succeeded : TipStatus::Failed, reason);\n}"
+    }
+  }
+}

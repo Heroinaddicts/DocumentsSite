@@ -1,0 +1,47 @@
+{
+  "id": "edmod-85f5f13422af1075f37b",
+  "name": "IServerManagerListener::OnServerProgress",
+  "description": "接收准备、校验或传输进度，零总量时展示阶段文本。",
+  "order": 92,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IServerManagerListener::OnServerProgress",
+      "header": "IServerManager.h",
+      "source": "GameSprout/Module/Interface/IServerManager.h",
+      "signatures": [
+        {
+          "line": 92,
+          "condition": "",
+          "declaration": "virtual void OnServerProgress(const ServerProgress&);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const ServerProgress&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "按请求标识关联文件传输进度。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。接收准备、校验或传输进度，零总量时展示阶段文本。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "使用登记ID定位目标。目录操作的请求号关联进度和完成，登录凭据不得写入日志，指纹须用户明确核对。先登记监听，再取得初始状态。",
+      "example": "void example(IServerManagerListener& service, const ServerProgress& arg1) {\n    service.OnServerProgress(arg1);\n}"
+    }
+  }
+}

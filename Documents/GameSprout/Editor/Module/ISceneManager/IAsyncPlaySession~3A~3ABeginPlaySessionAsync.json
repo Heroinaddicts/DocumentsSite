@@ -1,0 +1,63 @@
+{
+  "id": "edmod-8594b304da3533c4603c",
+  "name": "IAsyncPlaySession::BeginPlaySessionAsync",
+  "description": "异步准备播放世界并在后续主线程更新时完成。",
+  "order": 237,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAsyncPlaySession::BeginPlaySessionAsync",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 237,
+          "condition": "",
+          "declaration": "virtual bool BeginPlaySessionAsync(ISceneManager::fSceneOpenCompleted,std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "ISceneManager::fSceneOpenCompleted",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "构造播放世界后通知结果的回调。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true只表示已受理，待后续更新回调确认播放世界是否发布，取消或释放时丢弃回调。false表示当前请求未获受理。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "请求未被接受。",
+          "effect": "返回false，不将操作显示为已完成。读取error了解拒绝原因。"
+        }
+      ],
+      "threading": "主线程执行文档事务，编辑回调不重入场景管理器。耗时准备由任务系统处理。",
+      "lifetime": "运行对象指针属于活动世界，切换或重建后重新解析。历史中的函数可能多次执行，捕获稳定身份与值。",
+      "usage": "成功提交后在后续更新中完成。取消或释放会丢弃回调并回滚未发布候选。已经进入播放时改用EndPlaySession。",
+      "example": "void example(IAsyncPlaySession& service, ISceneManager::fSceneOpenCompleted arg1) {\n    std::string error;\n    if (!service.BeginPlaySessionAsync(arg1, error)) return;\n}"
+    }
+  }
+}

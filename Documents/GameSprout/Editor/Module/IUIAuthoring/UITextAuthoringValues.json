@@ -1,0 +1,54 @@
+{
+  "id": "edmod-d0f514db33457f9929e8",
+  "name": "UITextAuthoringValues",
+  "description": "描述可提交的文本内容及排版属性。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "UITextAuthoringValues",
+      "header": "IUIAuthoring.h",
+      "source": "GameSprout/Module/Interface/IUIAuthoring.h",
+      "signatures": [
+        {
+          "line": 9,
+          "condition": "",
+          "declaration": "struct UITextAuthoringValues {\n    std::string Text;\n    GameSproutRuntime::ResourceReference Font;\n    GameSproutRuntime::Color Color;\n    float FontSize=GameSproutRuntime::DefaultUIFontSize;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Text",
+          "type": "std::string",
+          "value": "",
+          "description": "文本内容。"
+        },
+        {
+          "name": "Font",
+          "type": "GameSproutRuntime::ResourceReference",
+          "value": "",
+          "description": "字体资源引用。"
+        },
+        {
+          "name": "Color",
+          "type": "GameSproutRuntime::Color",
+          "value": "",
+          "description": "字体颜色。"
+        },
+        {
+          "name": "FontSize",
+          "type": "float",
+          "value": "GameSproutRuntime::DefaultUIFontSize",
+          "description": "字号。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "先校验可编辑场景和父级。矩形拖动使用连续预览，结束时一次提交或取消。",
+      "example": "void inspect(const UITextAuthoringValues& data) {\n    const auto& field1 = data.Text;\n    const auto& field2 = data.Font;\n    const auto& field3 = data.Color;\n}"
+    }
+  }
+}

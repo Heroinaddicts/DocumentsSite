@@ -1,0 +1,53 @@
+{
+  "id": "edmod-d93a42dd6c2d2fa27ae9",
+  "name": "IModelImportSettings::SetAnimationType",
+  "description": "设置动画骨架解释方式。人形模式还需配置映射与参考姿态。",
+  "order": 199,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IModelImportSettings::SetAnimationType",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 199,
+          "condition": "",
+          "declaration": "virtual void SetAnimationType(const eModelAnimationType value) = 0;",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const eModelAnimationType",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "动画骨架解释方式。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "人形模式还需配置映射与参考姿态。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。设置动画骨架解释方式。人形模式还需配置映射与参考姿态。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "元数据和设置由资产管理器持有，删除源或释放模块前停止借用。跨事件保存GUID，重新查询后再使用。",
+      "usage": "从IAssetMeta取得导入设置并用dynamic_cast核对类型。人形模式还需配置映射与参考姿态。修改设置对象不会自动发布。提交时校验编辑基准并跟踪导入事件。",
+      "example": "void example(IModelImportSettings& service, const eModelAnimationType value) {\n    service.SetAnimationType(value);\n}"
+    }
+  }
+}

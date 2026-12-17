@@ -1,0 +1,35 @@
+{
+  "id": "edmod-e045cd489d7a0ede043c",
+  "name": "ISceneManager::HasCachedUnsavedChanges",
+  "description": "读取界面展示用脏标记，执行命令前仍应检查实时状态。",
+  "order": 196,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneManager::HasCachedUnsavedChanges",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 196,
+          "condition": "",
+          "declaration": "virtual bool HasCachedUnsavedChanges() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "读取界面展示用脏标记，执行命令前仍应检查实时状态。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "主线程执行文档事务，编辑回调不重入场景管理器。耗时准备由任务系统处理。",
+      "lifetime": "运行对象指针属于活动世界，切换或重建后重新解析。历史中的函数可能多次执行，捕获稳定身份与值。",
+      "usage": "使用当前场景运行ID定位活动对象，持久数据使用FileID。一次历史提交完成后再按事件更新界面，事务回调中禁止重入场景编辑。",
+      "example": "void example(ISceneManager& service) {\n    auto current = service.HasCachedUnsavedChanges();\n}"
+    }
+  }
+}

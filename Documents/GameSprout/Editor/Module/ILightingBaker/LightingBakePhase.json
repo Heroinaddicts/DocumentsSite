@@ -1,0 +1,66 @@
+{
+  "id": "edmod-786a0368699b7fa45f6f",
+  "name": "LightingBakePhase",
+  "description": "标记烘焙任务的实际阶段。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "LightingBakePhase",
+      "header": "ILightingBaker.h",
+      "source": "GameSprout/Module/Interface/ILightingBaker.h",
+      "signatures": [
+        {
+          "line": 9,
+          "condition": "",
+          "declaration": "enum class LightingBakePhase : std::uint8_t { Idle, Capturing, Filtering, Importing, Complete, Failed };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Idle",
+          "type": "LightingBakePhase",
+          "value": "0",
+          "description": "等待任务。"
+        },
+        {
+          "name": "Capturing",
+          "type": "LightingBakePhase",
+          "value": "1",
+          "description": "采集各面。"
+        },
+        {
+          "name": "Filtering",
+          "type": "LightingBakePhase",
+          "value": "2",
+          "description": "过滤采样结果。"
+        },
+        {
+          "name": "Importing",
+          "type": "LightingBakePhase",
+          "value": "3",
+          "description": "导入烘焙资源。"
+        },
+        {
+          "name": "Complete",
+          "type": "LightingBakePhase",
+          "value": "4",
+          "description": "完成烘焙。"
+        },
+        {
+          "name": "Failed",
+          "type": "LightingBakePhase",
+          "value": "5",
+          "description": "失败，检查消息。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "采集、过滤、导入分别报告进度。烘焙生成独立资产并通过一次可撤销编辑赋给目标，采集结束仍需等待导入。",
+      "example": "constexpr LightingBakePhase selected = LightingBakePhase::Idle;"
+    }
+  }
+}

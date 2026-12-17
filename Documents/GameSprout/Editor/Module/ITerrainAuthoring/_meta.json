@@ -1,0 +1,6 @@
+{
+  "id": "edmod-d183a12992427997435a",
+  "name": "ITerrainAuthoring",
+  "description": "地形源、放置和雕刻。地形源有独立历史。笔触提交后仍需保存源，源已保存但导入失败时使用RetryImport，避免重复编辑。",
+  "order": 430
+}

@@ -1,0 +1,91 @@
+{
+  "id": "edmod-658dfb72d4c3c7b9c594",
+  "name": "IScriptEditor::SetFieldPath",
+  "description": "按结构成员或容器下标更新嵌套字段。",
+  "order": 121,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IScriptEditor::SetFieldPath",
+      "header": "IScriptEditor.h",
+      "source": "GameSprout/Module/Interface/IScriptEditor.h",
+      "signatures": [
+        {
+          "line": 121,
+          "condition": "",
+          "declaration": "virtual bool SetFieldPath(const ScriptFieldTarget& target,const std::string& fieldID, const ScriptFieldPath& path,const GameSproutRuntime::ScriptValue& value,std::string& error);",
+          "parameters": [
+            {
+              "name": "target",
+              "type": "const ScriptFieldTarget&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要编辑或查询的精确目标。",
+              "constraints": []
+            },
+            {
+              "name": "fieldID",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "字段的稳定标识。",
+              "constraints": []
+            },
+            {
+              "name": "path",
+              "type": "const ScriptFieldPath&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "从根字段逐步进入成员或容器的路径。",
+              "constraints": []
+            },
+            {
+              "name": "value",
+              "type": "const GameSproutRuntime::ScriptValue&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "符合字段声明类型的脚本值。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示已更新给定子路径的值，空路径等同修改根字段。false时读取本次错误说明。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "选择对象时读取一次快照，再由事件驱动刷新。会话或世界变化后重新定位目标，不能持有旧字段地址。",
+      "example": "void example(IScriptEditor& service, const ScriptFieldTarget& target, const std::string& fieldID, const ScriptFieldPath& path, const GameSproutRuntime::ScriptValue& value) {\n    std::string error;\n    if (!service.SetFieldPath(target, fieldID, path, value, error)) return;\n}"
+    }
+  }
+}

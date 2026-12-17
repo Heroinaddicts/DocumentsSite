@@ -1,0 +1,48 @@
+{
+  "id": "edmod-daa11c5689d00cedb538",
+  "name": "ScriptObjectTarget",
+  "description": "标记一个仅在当前脚本字段会话有效的对象。",
+  "order": 27,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ScriptObjectTarget",
+      "header": "IScriptEditor.h",
+      "source": "GameSprout/Module/Interface/IScriptEditor.h",
+      "signatures": [
+        {
+          "line": 27,
+          "condition": "",
+          "declaration": "struct ScriptObjectTarget",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "SessionID",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "编辑会话ID。"
+        },
+        {
+          "name": "WorldID",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "世界ID。"
+        },
+        {
+          "name": "ObjectID",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "对象运行时ID。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "选择对象时读取一次快照，再由事件驱动刷新。会话或世界变化后重新定位目标，不能持有旧字段地址。",
+      "example": "void inspect(const ScriptObjectTarget& data) {\n    const auto& field1 = data.SessionID;\n    const auto& field2 = data.WorldID;\n    const auto& field3 = data.ObjectID;\n}"
+    }
+  }
+}

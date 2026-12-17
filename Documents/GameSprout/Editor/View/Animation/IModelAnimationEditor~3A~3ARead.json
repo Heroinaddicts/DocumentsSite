@@ -1,0 +1,63 @@
+{
+  "id": "edview-0622486b8c5013f4ef4a",
+  "name": "IModelAnimationEditor::Read",
+  "description": "把当前正在编辑的行合入片段设置快照。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IModelAnimationEditor::Read",
+      "header": "IModelAnimationEditor.h",
+      "source": "GameSprout/View/Interface/IModelAnimationEditor.h",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "virtual bool Read(Json::Value& clips, std::string& error) const = 0;",
+          "parameters": [
+            {
+              "name": "clips",
+              "type": "Json::Value&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "完整片段数组，只有成功时可提交",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前行校验失败的原因，读取前清空",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，保留当前片段原 Name。校验失败返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "当前行无效",
+          "effect": "输出可能只包含旧数组，不可提交。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "编辑对话框由 AnimationUI 管理，嵌入式片段编辑器由调用方提供的 Qt 父控件持有。关闭前断开捕获外部对象的回调。",
+      "usage": "在宿主应用设置前调用，失败时保留当前编辑页并展示 error。",
+      "example": "void Example(IModelAnimationEditor& ui) {\n    Json::Value clips; std::string error;\n    if (!ui.Read(clips, error)) qWarning() << QString::fromStdString(error);\n}"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "edmod-ad6b36ee34c8d9fb985b",
+  "name": "ModelHumanoidImportSettings",
+  "description": "定义人形骨架与导入骨架之间的映射。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ModelHumanoidImportSettings",
+      "header": "HumanoidImportSettings.h",
+      "source": "GameSprout/Module/Interface/HumanoidImportSettings.h",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "struct ModelHumanoidImportSettings {\n    std::vector<GameSproutRuntime::HumanBoneMapping> HumanBones;\n    std::vector<HumanoidReferencePose> ReferencePose;\n    float HumanScale=0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "HumanBones",
+          "type": "std::vector<GameSproutRuntime::HumanBoneMapping>",
+          "value": "",
+          "description": "人体骨与源节点的对应关系。"
+        },
+        {
+          "name": "ReferencePose",
+          "type": "std::vector<HumanoidReferencePose>",
+          "value": "",
+          "description": "可选参考姿态覆盖，空时沿用骨架姿态。"
+        },
+        {
+          "name": "HumanScale",
+          "type": "float",
+          "value": "0",
+          "description": "人体缩放比例，零表示从有效参考姿态推导。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "骨骼映射和参考姿态使用稳定路径。再次导入模型后重新校验路径与父子关系。",
+      "example": "void inspect(const ModelHumanoidImportSettings& data) {\n    const auto& field1 = data.HumanBones;\n    const auto& field2 = data.ReferencePose;\n    const auto& field3 = data.HumanScale;\n}"
+    }
+  }
+}

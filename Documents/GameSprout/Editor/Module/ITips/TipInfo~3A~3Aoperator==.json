@@ -1,0 +1,47 @@
+{
+  "id": "edmod-2adfcca4e2e5d7c4b117",
+  "name": "TipInfo::operator==",
+  "description": "逐字段比较两个TipInfo值是否相等。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "TipInfo::operator==",
+      "header": "ITips.h",
+      "source": "GameSprout/Module/Interface/ITips.h",
+      "signatures": [
+        {
+          "line": 16,
+          "condition": "",
+          "declaration": "bool operator==(const TipInfo&) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const TipInfo&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "同类型的比较对象。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "逐字段比较两个TipInfo值是否相等。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "在主线程发布进度和终态。取消请求只改变处理阶段，实际结束时再提交成功、失败或已取消。",
+      "example": "bool compare(const TipInfo& left, const TipInfo& right) {\n    return left == right;\n}"
+    }
+  }
+}

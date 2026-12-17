@@ -1,0 +1,47 @@
+{
+  "id": "edmod-21fc9fe882e0aa6a5696",
+  "name": "IProjectSettingsAsync::CancelSettingsSave",
+  "description": "按请求号取消尚未提交的保存。",
+  "order": 42,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IProjectSettingsAsync::CancelSettingsSave",
+      "header": "IProjectSettings.h",
+      "source": "GameSprout/Module/Interface/IProjectSettings.h",
+      "signatures": [
+        {
+          "line": 42,
+          "condition": "",
+          "declaration": "virtual void CancelSettingsSave(std::uint64_t requestId) = 0;",
+          "parameters": [
+            {
+              "name": "requestId",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "受理时分配的请求编号。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。按请求号取消尚未提交的保存。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "从同一次编辑会话保存设置和修订号，使用原修订号提交。冲突后重读并重新合并，禁止盲目覆盖。",
+      "example": "void example(IProjectSettingsAsync& service, std::uint64_t requestId) {\n    service.CancelSettingsSave(requestId);\n}"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "edmod-19d3e0efc4acd26b43e3",
+  "name": "TerrainMaxTargetLayers",
+  "description": "地形上除基础材质之外最多可用的四个权重通道。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "TerrainMaxTargetLayers",
+      "header": "ITerrainAuthoring.h",
+      "source": "GameSprout/Module/Interface/ITerrainAuthoring.h",
+      "signatures": [
+        {
+          "line": 8,
+          "condition": "",
+          "declaration": "inline constexpr std::uint32_t TerrainMaxTargetLayers=4;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "编译期常量，可在包含该头的翻译单元直接使用。",
+      "usage": "地形源有独立历史。笔触提交后仍需保存源，源已保存但导入失败时使用RetryImport，避免重复编辑。",
+      "example": "constexpr auto limit = TerrainMaxTargetLayers;"
+    }
+  }
+}

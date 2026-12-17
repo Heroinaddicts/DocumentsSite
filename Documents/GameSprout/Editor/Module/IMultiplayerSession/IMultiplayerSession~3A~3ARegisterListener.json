@@ -1,0 +1,52 @@
+{
+  "id": "edmod-6c6b4181cb9f60faa9a8",
+  "name": "IMultiplayerSession::RegisterListener",
+  "description": "登记多人运行会话的变化监听，按监听对象地址识别。",
+  "order": 79,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IMultiplayerSession::RegisterListener",
+      "header": "IMultiplayerSession.h",
+      "source": "GameSprout/Module/Interface/IMultiplayerSession.h",
+      "signatures": [
+        {
+          "line": 79,
+          "condition": "",
+          "declaration": "virtual bool RegisterListener(IMultiplayerSessionListener*) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "IMultiplayerSessionListener*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "监听对象地址，解绑时使用原地址。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示监听已登记，false表示本次未能登记。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有登记成功。",
+          "effect": "检查对象地址、重复注册及服务可用性，不依赖本次订阅接收事件。"
+        }
+      ],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "本机Hosting跟随编辑器，远程控制器仅属于一局。状态始终对应所选ServerId，Active清除前不要重复启动。先登记监听，再取得初始状态。",
+      "example": "void example(IMultiplayerSession& service, IMultiplayerSessionListener* arg1) {\n    if (!service.RegisterListener(arg1)) return;\n}"
+    }
+  }
+}

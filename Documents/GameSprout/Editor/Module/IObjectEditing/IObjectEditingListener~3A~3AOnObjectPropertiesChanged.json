@@ -1,0 +1,47 @@
+{
+  "id": "edmod-efb014904bdeec802aca",
+  "name": "IObjectEditingListener::OnObjectPropertiesChanged",
+  "description": "关联对象、世界与预览阶段接收属性变动。",
+  "order": 23,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IObjectEditingListener::OnObjectPropertiesChanged",
+      "header": "IObjectEditing.h",
+      "source": "GameSprout/Module/Interface/IObjectEditing.h",
+      "signatures": [
+        {
+          "line": 23,
+          "condition": "",
+          "declaration": "virtual void OnObjectPropertiesChanged(const ObjectEditEvent&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const ObjectEditEvent&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "将属性变动范围和播放状态一起交给观察者。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。关联对象、世界与预览阶段接收属性变动。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "一次性编辑提供执行和撤销操作。连续交互先Begin，再多次Preview，最后Commit或Cancel，失焦时也要结束事务。先登记监听，再取得初始状态。",
+      "example": "void example(IObjectEditingListener& service, const ObjectEditEvent& arg1) {\n    service.OnObjectPropertiesChanged(arg1);\n}"
+    }
+  }
+}

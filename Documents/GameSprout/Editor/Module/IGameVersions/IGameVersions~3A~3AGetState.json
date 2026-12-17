@@ -1,0 +1,35 @@
+{
+  "id": "edmod-9e7e50493cdf809472cc",
+  "name": "IGameVersions::GetState",
+  "description": "查询本地版本列表，列表项不持有运行租约。",
+  "order": 62,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IGameVersions::GetState",
+      "header": "IGameVersions.h",
+      "source": "GameSprout/Module/Interface/IGameVersions.h",
+      "signatures": [
+        {
+          "line": 62,
+          "condition": "",
+          "declaration": "virtual GameVersionState GetState() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "GameVersionState",
+              "description": "查询本地版本列表，列表项不持有运行租约，按值返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "返回独立的目录快照，不携带版本租约。需要占用版本时保留捕获或恢复结果中的Lease。",
+      "usage": "版本ID使用完整的64位小写十六进制摘要。调用方持有租约期间不要删除该版，保留标记不能替代外部归档。",
+      "example": "void example(IGameVersions& service) {\n    auto current = service.GetState();\n}"
+    }
+  }
+}

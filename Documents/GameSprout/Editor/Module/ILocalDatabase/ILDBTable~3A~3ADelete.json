@@ -1,0 +1,47 @@
+{
+  "id": "edmod-809665b7b5ebc14f13cd",
+  "name": "ILDBTable::Delete",
+  "description": "删除记录，键已不存在也算成功。",
+  "order": 31,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ILDBTable::Delete",
+      "header": "ILocalDatabase.h",
+      "source": "GameSprout/Module/Interface/ILocalDatabase.h",
+      "signatures": [
+        {
+          "line": 31,
+          "condition": "",
+          "declaration": "virtual bool Delete(const std::string & key) = 0;",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次查找使用的键。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "删除成功或键不存在均返回true。会话已关闭或键非法时返回false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在主线程串行访问会话。遍历回调中不得再次操作所属会话。",
+      "lifetime": "表随会话销毁，关闭后拒绝操作。访问回调借用数据指针，返回前复制需要保留的内容。",
+      "usage": "在主线程同步访问。会话负责表包装对象，关闭后表拒绝读写。调用方负责销毁自行创建或打开的会话。",
+      "example": "void example(ILDBTable& service, const std::string& key) {\n    if (!service.Delete(key)) return;\n}"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "edview-b132146054b19118e77a",
+  "name": "SceneToolPointer",
+  "description": "提供 Scene 工具事件位置和修饰状态。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "SceneToolPointer",
+      "header": "ISceneTool.h",
+      "source": "GameSprout/View/Interface/ISceneTool.h",
+      "signatures": [
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "struct SceneToolPointer {\n    GameSproutRuntime::Vector2 Pixel;\n    bool Shift = false, Alt = false, Snap = false;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Pixel",
+          "type": "GameSproutRuntime::Vector2",
+          "value": "",
+          "description": "左上为原点的目标物理像素，X 向右，Y 向下"
+        },
+        {
+          "name": "Shift",
+          "type": "bool",
+          "value": "false",
+          "description": "本次事件携带 Shift"
+        },
+        {
+          "name": "Alt",
+          "type": "bool",
+          "value": "false",
+          "description": "本次事件携带 Alt，导航可先行消费组合键"
+        },
+        {
+          "name": "Snap",
+          "type": "bool",
+          "value": "false",
+          "description": "当前事件吸附请求与工具栏吸附状态的逻辑或"
+        }
+      ],
+      "errors": [],
+      "threading": "值本身不调度线程。宿主在编辑器主线程读取或传递，跨调用使用需核对当前上下文。",
+      "lifetime": "当前输入样本按值构造。可复制像素做拖动去重，下一次事件仍应读取新的修饰键。",
+      "usage": "指针已由路由器按输出宽高分别换算。离开窗口时可能收到负坐标，敏感操作应自行检查边界。",
+      "example": "void Example(const SceneToolPointer& p) {\n    if (p.Pixel.X < 0 || p.Pixel.Y < 0) return;\n    qDebug() << p.Snap;\n}"
+    }
+  }
+}

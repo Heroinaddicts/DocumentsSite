@@ -1,0 +1,48 @@
+{
+  "id": "edmod-f7977a3d66011a57b1d7",
+  "name": "SceneTransformState",
+  "description": "保存父空间内的场景变换。",
+  "order": 26,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "SceneTransformState",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 26,
+          "condition": "",
+          "declaration": "struct SceneTransformState {\n    GameSproutRuntime::Vector3d Position;\n    GameSproutRuntime::Quaternion Rotation;\n    GameSproutRuntime::Vector3 Scale{1,1,1};\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Position",
+          "type": "GameSproutRuntime::Vector3d",
+          "value": "",
+          "description": "双精度本地位置，米。"
+        },
+        {
+          "name": "Rotation",
+          "type": "GameSproutRuntime::Quaternion",
+          "value": "",
+          "description": "本地旋转。"
+        },
+        {
+          "name": "Scale",
+          "type": "GameSproutRuntime::Vector3",
+          "value": "{1,1,1}",
+          "description": "本地缩放。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "使用当前场景运行ID定位活动对象，持久数据使用FileID。一次历史提交完成后再按事件更新界面，事务回调中禁止重入场景编辑。",
+      "example": "void inspect(const SceneTransformState& data) {\n    const auto& field1 = data.Position;\n    const auto& field2 = data.Rotation;\n    const auto& field3 = data.Scale;\n}"
+    }
+  }
+}

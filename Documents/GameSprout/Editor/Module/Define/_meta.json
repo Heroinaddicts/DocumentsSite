@@ -1,0 +1,6 @@
+{
+  "id": "edmod-78ef495c0a253cab0c4b",
+  "name": "Define",
+  "description": "导入枚举。导入器决定处理流程。查询具体产物时使用GUID、LocalID和eAssetType，不能用枚举数值强转推断资产类型。",
+  "order": 20
+}

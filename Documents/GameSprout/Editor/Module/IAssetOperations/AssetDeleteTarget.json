@@ -1,0 +1,48 @@
+{
+  "id": "edmod-912d539c29217388e944",
+  "name": "AssetDeleteTarget",
+  "description": "锁定待删除源的身份，防止确认后路径已变化。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "AssetDeleteTarget",
+      "header": "IAssetOperations.h",
+      "source": "GameSprout/Module/Interface/IAssetOperations.h",
+      "signatures": [
+        {
+          "line": 9,
+          "condition": "",
+          "declaration": "struct AssetDeleteTarget",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Guid",
+          "type": "std::string",
+          "value": "",
+          "description": "源资源GUID。"
+        },
+        {
+          "name": "Path",
+          "type": "std::string",
+          "value": "",
+          "description": "确认时的项目资源路径。"
+        },
+        {
+          "name": "Directory",
+          "type": "bool",
+          "value": "false",
+          "description": "是否为目录。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "先取得去重计划并让用户确认，再提交同一计划。多源删除可能部分成功，失败时刷新源清单和选择。",
+      "example": "void inspect(const AssetDeleteTarget& data) {\n    const auto& field1 = data.Guid;\n    const auto& field2 = data.Path;\n    const auto& field3 = data.Directory;\n}"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "edmod-e197fce366365ebae004",
+  "name": "ISceneManager::BeginDocumentSession",
+  "description": "挂起主作者场景并进入单层临时文档。",
+  "order": 108,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneManager::BeginDocumentSession",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 108,
+          "condition": "",
+          "declaration": "virtual bool BeginDocumentSession(const SceneDocumentSessionRequest&,std::string& error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const SceneDocumentSessionRequest&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "打开单层临时作者文档。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true时主文档已挂起，临时文档成为活动对象。false时按error排查嵌套会话与文档状态。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "主线程执行文档事务，编辑回调不重入场景管理器。耗时准备由任务系统处理。",
+      "lifetime": "运行对象指针属于活动世界，切换或重建后重新解析。历史中的函数可能多次执行，捕获稳定身份与值。",
+      "usage": "使用当前场景运行ID定位活动对象，持久数据使用FileID。一次历史提交完成后再按事件更新界面，事务回调中禁止重入场景编辑。",
+      "example": "void example(ISceneManager& service, const SceneDocumentSessionRequest& arg1) {\n    std::string error;\n    if (!service.BeginDocumentSession(arg1, error)) return;\n}"
+    }
+  }
+}

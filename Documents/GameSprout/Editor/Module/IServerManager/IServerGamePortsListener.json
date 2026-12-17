@@ -1,0 +1,29 @@
+{
+  "id": "edmod-8f8e1808aa2a5dfd1f88",
+  "name": "IServerGamePortsListener",
+  "description": "接收服务器登记、工作目录与远程联调的事件，回调中只借用通知数据。",
+  "order": 119,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IServerGamePortsListener",
+      "header": "IServerManager.h",
+      "source": "GameSprout/Module/Interface/IServerManager.h",
+      "signatures": [
+        {
+          "line": 119,
+          "condition": "",
+          "declaration": "class IServerGamePortsListener",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "从IServerManager动态取得端口扩展。监听者须公开继承两个监听接口，并通过IServerManager登记与解绑。保存时传回上次读取的Revision。",
+      "example": "struct PortsObserver : IServerManagerListener, IServerGamePortsListener {\n    void OnServerCatalogChanged(const ServerCatalogSnapshot&) override {}\n    void OnServerResult(const ServerResult&) override {}\n    void OnGamePorts(std::uint64_t id, const std::string&, const ServerGamePorts& ports,\n                     const std::string& error) override {\n        if (error.empty()) qDebug() << id << ports.First << ports.Last;\n    }\n};"
+    }
+  }
+}

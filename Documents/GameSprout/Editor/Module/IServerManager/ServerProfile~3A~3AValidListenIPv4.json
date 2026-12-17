@@ -1,0 +1,47 @@
+{
+  "id": "edmod-2adaf0a7c02b12c84d9d",
+  "name": "ServerProfile::ValidListenIPv4",
+  "description": "校验游戏监听IPv4，允许0.0.0.0或满足直连规则的地址。",
+  "order": 43,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ServerProfile::ValidListenIPv4",
+      "header": "IServerManager.h",
+      "source": "GameSprout/Module/Interface/IServerManager.h",
+      "signatures": [
+        {
+          "line": 43,
+          "condition": "",
+          "declaration": "static constexpr bool ValidListenIPv4(std::string_view value) noexcept;",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "std::string_view",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待检查的点分十进制IPv4字面量。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "校验游戏监听IPv4，允许0.0.0.0或满足直连规则的地址。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "客户端取GameHost，留空回退Host。远程服务器GameBind留空时监听0.0.0.0，本机保留GameBind。不要把全接口监听地址作为直连目的地址。",
+      "example": "void example(const ServerProfile& server) {\n    if (server.IsLocal()) return;\n    auto destination = server.GameAddress();\n    auto bind = server.GameListenAddress();\n    if (!ServerProfile::ValidDirectIPv4(destination)) return;\n    if (!ServerProfile::ValidListenIPv4(bind)) return;\n    // 客户端使用destination，只有服务端使用bind。\n}"
+    }
+  }
+}

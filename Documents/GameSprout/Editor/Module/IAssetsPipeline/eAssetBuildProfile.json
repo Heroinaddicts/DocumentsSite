@@ -1,0 +1,66 @@
+{
+  "id": "edmod-4a0532bfc58516ba09be",
+  "name": "eAssetBuildProfile",
+  "description": "指定发布时转换产物所需的目标环境。",
+  "order": 86,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "eAssetBuildProfile",
+      "header": "IAssetsPipeline.h",
+      "source": "GameSprout/Module/Interface/IAssetsPipeline.h",
+      "signatures": [
+        {
+          "line": 86,
+          "condition": "",
+          "declaration": "enum class eAssetBuildProfile { MetalMacOS, Vulkan, MetalIOS, Headless, MetalIOSSimulator, Direct3D12 };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "MetalMacOS",
+          "type": "eAssetBuildProfile",
+          "value": "0",
+          "description": "macOS的Metal。"
+        },
+        {
+          "name": "Vulkan",
+          "type": "eAssetBuildProfile",
+          "value": "1",
+          "description": "Vulkan后端。"
+        },
+        {
+          "name": "MetalIOS",
+          "type": "eAssetBuildProfile",
+          "value": "2",
+          "description": "iOS真机Metal。"
+        },
+        {
+          "name": "Headless",
+          "type": "eAssetBuildProfile",
+          "value": "3",
+          "description": "无图形服务器。"
+        },
+        {
+          "name": "MetalIOSSimulator",
+          "type": "eAssetBuildProfile",
+          "value": "4",
+          "description": "iOS模拟器Metal。"
+        },
+        {
+          "name": "Direct3D12",
+          "type": "eAssetBuildProfile",
+          "value": "5",
+          "description": "Direct3D12后端。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "从元数据冻结输入并经任务系统处理。主线程完成回调要区分失效、重试和实际导入成功，按已发布代次取用产物。",
+      "example": "constexpr eAssetBuildProfile selected = eAssetBuildProfile::MetalMacOS;"
+    }
+  }
+}

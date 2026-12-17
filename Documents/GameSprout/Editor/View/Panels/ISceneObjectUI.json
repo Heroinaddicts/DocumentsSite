@@ -1,0 +1,34 @@
+{
+  "id": "edview-da285eee37c261af23e6",
+  "name": "ISceneObjectUI",
+  "description": "向 Inspector 注册场景对象主页面。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ISceneObjectUI",
+      "header": "ISceneObjectUI.h",
+      "source": "GameSprout/View/Interface/ISceneObjectUI.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "class ISceneObjectUI : public GameSproutEditor::IGameSproutView",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "当前目标没有场景对象 ID",
+          "effect": "该扩展不接管资源页面。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程操作界面。",
+      "lifetime": "Inspector 管理页面并按目标复用。卸载前注销扩展，组件编辑器不得跨页面重建使用。",
+      "usage": "选择场景节点后显示 Inspector。该扩展提供对象主页面及变换、网格、渲染器、相机等组件编辑器。",
+      "example": "void Example(GameSproutEditor::GameSproutViewApi& editor) {\n    auto* view = editor.GetGameSproutView<ISceneObjectUI>(\"SceneObjectUI\");\n    if (!view) return;\n    view->Show();\n}"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "edmod-11829df2cf3bfb97816f",
+  "name": "IPhysicsAuthoring::HasColliderEdit",
+  "description": "查询碰撞体编辑是否进行中。",
+  "order": 33,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IPhysicsAuthoring::HasColliderEdit",
+      "header": "IPhysicsAuthoring.h",
+      "source": "GameSprout/Module/Interface/IPhysicsAuthoring.h",
+      "signatures": [
+        {
+          "line": 33,
+          "condition": "",
+          "declaration": "virtual bool HasColliderEdit() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "查询碰撞体编辑是否进行中。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "按场景、对象和组件实例定位形状。预览结束后提交或取消，独立物理材质源另走快照保存。",
+      "example": "void example(IPhysicsAuthoring& service) {\n    auto current = service.HasColliderEdit();\n}"
+    }
+  }
+}

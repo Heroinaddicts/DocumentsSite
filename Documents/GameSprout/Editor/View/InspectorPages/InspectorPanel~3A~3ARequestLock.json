@@ -1,0 +1,52 @@
+{
+  "id": "edview-2b6ce1fca48798bc1030",
+  "name": "InspectorPanel::RequestLock",
+  "description": "请求宿主改变检查器锁定开关。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "InspectorPanel::RequestLock",
+      "header": "InspectorPanel.h",
+      "source": "GameSprout/View/Interface/InspectorPanel.h",
+      "signatures": [
+        {
+          "line": 75,
+          "condition": "",
+          "declaration": "std::function<void(bool)> RequestLock;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "true 锁定当前目标，false 重新跟随选择",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。请求宿主改变检查器锁定开关。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "函数槽尚未安装或已解除",
+          "effect": "先判断可调用性。不要直接调用空的 std::function。"
+        }
+      ],
+      "threading": "由检查器在 Qt 主线程调用或接收。选择变更可能导致页面刷新，回调结束后重新确认目标。",
+      "lifetime": "扩展实例由功能 View 持有，页面由 Qt 父控件持有。先注销扩展再销毁实现。切换目标或 Deactivate 后不保留资源或运行节点指针。",
+      "usage": "该槽由宿主安装，改变按钮可触发选择刷新。锁定状态的正向通知使用 SetLocked。",
+      "example": "void Example(InspectorPanel& ui) {\n    if (ui.RequestLock) ui.RequestLock(true);\n}"
+    }
+  }
+}

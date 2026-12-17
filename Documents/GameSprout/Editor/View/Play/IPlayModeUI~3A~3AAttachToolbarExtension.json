@@ -1,0 +1,52 @@
+{
+  "id": "edview-d82407840b8a81b668d5",
+  "name": "IPlayModeUI::AttachToolbarExtension",
+  "description": "把功能控件挂在单机运行按钮右侧并显示。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IPlayModeUI::AttachToolbarExtension",
+      "header": "IPlayModeUI.h",
+      "source": "GameSprout/View/Interface/IPlayModeUI.h",
+      "signatures": [
+        {
+          "line": 14,
+          "condition": "",
+          "declaration": "virtual bool AttachToolbarExtension(QWidget* widget) = 0;",
+          "parameters": [
+            {
+              "name": "widget",
+              "type": "QWidget*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "无父控件的 .ui 根控件，objectName 非空且在扩展区唯一",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功插入返回 true，拒绝时返回 false，控件仍由调用方负责。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "宿主未创建、控件为空、传入宿主自身、已挂载或名称冲突",
+          "effect": "不改变现有顺序。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "控件归扩展方。先解除挂载再销毁控件，宿主退出也会摘下剩余扩展。",
+      "usage": "用稳定的 objectName 决定顺序，不依赖插件启动先后。与 IIDEWindow 的工具条接口所有权不同。",
+      "example": "void Example(IPlayModeUI& ui, QWidget& panel) {\n    if (!ui.AttachToolbarExtension(&panel)) return;\n    // 在 panel 析构前调用 DetachToolbarExtension。\n}"
+    }
+  }
+}

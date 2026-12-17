@@ -1,0 +1,6 @@
+{
+  "id": "edmod-cfd2f68865fd446b5d5c",
+  "name": "IGameReleases",
+  "description": "测试版本与稳定版本。从IGameVersions做dynamic_cast取得可选扩展。指令只报告受理，等待Busy结束并复核Error和版本指向。",
+  "order": 150
+}

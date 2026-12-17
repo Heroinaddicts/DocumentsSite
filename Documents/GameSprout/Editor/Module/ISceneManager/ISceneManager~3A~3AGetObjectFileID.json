@@ -1,0 +1,47 @@
+{
+  "id": "edmod-c65a1c56d63eb5aa4f47",
+  "name": "ISceneManager::GetObjectFileID",
+  "description": "从运行对象标识取得场景文件ID。",
+  "order": 161,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneManager::GetObjectFileID",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 161,
+          "condition": "",
+          "declaration": "virtual uint64_t GetObjectFileID(uint64_t) const;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前对象运行ID。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "uint64_t",
+              "description": "返回当前文档中的稳定FileID。无法解析时返回0。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "主线程执行文档事务，编辑回调不重入场景管理器。耗时准备由任务系统处理。",
+      "lifetime": "运行对象指针属于活动世界，切换或重建后重新解析。历史中的函数可能多次执行，捕获稳定身份与值。",
+      "usage": "使用当前场景运行ID定位活动对象，持久数据使用FileID。一次历史提交完成后再按事件更新界面，事务回调中禁止重入场景编辑。",
+      "example": "void example(ISceneManager& service, uint64_t arg1) {\n    auto current = service.GetObjectFileID(arg1);\n}"
+    }
+  }
+}

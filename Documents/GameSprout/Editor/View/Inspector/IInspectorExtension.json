@@ -1,0 +1,34 @@
+{
+  "id": "edview-abfcedb4d046f53661f1",
+  "name": "IInspectorExtension",
+  "description": "功能 View 向检查器注册主页面、组件工厂或对象附加区的协议。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IInspectorExtension",
+      "header": "InspectorPanel.h",
+      "source": "GameSprout/View/Interface/InspectorPanel.h",
+      "signatures": [
+        {
+          "line": 102,
+          "condition": "",
+          "declaration": "class IInspectorExtension",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "CanInspect 匹配后 CreatePanel 返回 nullptr",
+          "effect": "检查器显示页面创建失败，不会继续选择其他主面板。"
+        }
+      ],
+      "threading": "在 Qt 主线程注册。CanInspect 只判断支持范围，页面创建和内容加载分开执行。",
+      "lifetime": "注册表只借用扩展实例。先注销扩展并让宿主停用关联页面，再销毁扩展及其服务。",
+      "usage": "按功能只覆盖所需入口。主页面按优先级竞争，附加区可以与组件页共存。注册对象必须在其页面和回调销毁期间保持有效。",
+      "example": "void Example(IInspectorUI& host, IInspectorExtension& extension) {\n    if (!host.RegisterExtension(&extension)) return;\n    // Release 中先调用 host.UnregisterExtension(&extension)。\n}"
+    }
+  }
+}

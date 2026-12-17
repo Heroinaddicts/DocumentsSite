@@ -1,0 +1,58 @@
+{
+  "id": "edmod-d184505f6cc7e6a72092",
+  "name": "IPhysicsAuthoring::CanEditCollider",
+  "description": "核对场景、对象和碰撞体是否可编辑。",
+  "order": 27,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IPhysicsAuthoring::CanEditCollider",
+      "header": "IPhysicsAuthoring.h",
+      "source": "GameSprout/Module/Interface/IPhysicsAuthoring.h",
+      "signatures": [
+        {
+          "line": 27,
+          "condition": "",
+          "declaration": "virtual bool CanEditCollider(const ColliderEditTarget&,std::string& error) const;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const ColliderEditTarget&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "锁定即将编辑的碰撞体。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "核对场景、对象和碰撞体是否可编辑。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "按场景、对象和组件实例定位形状。预览结束后提交或取消，独立物理材质源另走快照保存。",
+      "example": "void example(IPhysicsAuthoring& service, const ColliderEditTarget& arg1) {\n    std::string error;\n    auto current = service.CanEditCollider(arg1, error);\n}"
+    }
+  }
+}

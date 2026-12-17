@@ -1,0 +1,63 @@
+{
+  "id": "edview-2083f7a29cf9907cfed3",
+  "name": "IIDEWindowCloseGuard::RegisterCloseGuard",
+  "description": "安装唯一的主窗关闭判定函数。",
+  "order": 30,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEWindowCloseGuard::RegisterCloseGuard",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 129,
+          "condition": "",
+          "declaration": "virtual bool RegisterCloseGuard(const void* owner, const std::function<bool()>& canClose) = 0;",
+          "parameters": [
+            {
+              "name": "owner",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "非空拦截者地址",
+              "constraints": []
+            },
+            {
+              "name": "canClose",
+              "type": "const std::function<bool()>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "返回 true 允许关闭，false 拦截本次关闭",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "过滤器创建成功返回 true，已占用或参数无效返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "窗口未就绪、已有拦截器或参数为空",
+          "effect": "保留原有状态，不能覆盖其他所有者。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "过滤器归主窗，函数捕获的对象必须在 UnregisterCloseGuard 前保持有效。",
+      "usage": "在窗口初始化后安装。需要保存时先拒绝关闭，向所属模块提交保存，不阻塞事件循环。",
+      "example": "void Example(IIDEWindowCloseGuard& ui, QWidget& owner, IInspectorUI& inspector) {\n    if (!ui.RegisterCloseGuard(&owner, [&inspector] { return !inspector.HasPendingChanges(); })) return;\n}"
+    }
+  }
+}

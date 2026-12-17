@@ -1,0 +1,74 @@
+{
+  "id": "edview-5f9fa95e48c91becab21",
+  "name": "IIDEWindow::SetHorizontalDockStretch",
+  "description": "登记三列相邻时优先伸缩中列的布局策略。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEWindow::SetHorizontalDockStretch",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 192,
+          "condition": "",
+          "declaration": "virtual bool SetHorizontalDockStretch(IIDEDocker*, IIDEDocker*, IIDEDocker*);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "IIDEDocker*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "左栏代表",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "IIDEDocker*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "中间可伸缩列代表",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "IIDEDocker*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "右栏代表",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "三者有效且管理器接受返回 true，否则返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "宿主不支持、管理器未就绪、成员重复或不属于本窗口",
+          "effect": "无法登记该策略。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "主窗在 Initialize 后提供接口。由宿主持有，Release 之前注销自己的回调并撤下控件，之后不能再访问。",
+      "usage": "先布局和设置初始比例。用户手动改变侧栏宽度后，窗口缩放时尽量保持侧栏宽度，三列需保持相邻。",
+      "example": "void Example(IIDEWindow& ui, IIDEDocker& left, IIDEDocker& center, IIDEDocker& right) {\n    if (!ui.SetHorizontalDockStretch(&left, &center, &right)) return;\n}"
+    }
+  }
+}

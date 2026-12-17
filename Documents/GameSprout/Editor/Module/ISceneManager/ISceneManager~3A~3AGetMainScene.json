@@ -1,0 +1,40 @@
+{
+  "id": "edmod-788206b2a4b7db26aa98",
+  "name": "ISceneManager::GetMainScene",
+  "description": "取得主场景，区分临时编辑文档。",
+  "order": 113,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneManager::GetMainScene",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 113,
+          "condition": "",
+          "declaration": "virtual GameSproutRuntime::IScene* GetMainScene() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "GameSproutRuntime::IScene*",
+              "description": "成功时返回借用指针，不可用时返回空。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有对应目标或服务无法提供该对象。",
+          "effect": "检查空指针后停止使用。"
+        }
+      ],
+      "threading": "主线程执行文档事务，编辑回调不重入场景管理器。耗时准备由任务系统处理。",
+      "lifetime": "运行对象指针属于活动世界，切换或重建后重新解析。历史中的函数可能多次执行，捕获稳定身份与值。",
+      "usage": "使用当前场景运行ID定位活动对象，持久数据使用FileID。一次历史提交完成后再按事件更新界面，事务回调中禁止重入场景编辑。",
+      "example": "void example(ISceneManager& service) {\n    auto current = service.GetMainScene();\n    if (!current) return;\n}"
+    }
+  }
+}

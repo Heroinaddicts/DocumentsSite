@@ -1,0 +1,60 @@
+{
+  "id": "edmod-730a5a1726ba41fad1a2",
+  "name": "TerrainBrushMode",
+  "description": "选择对顶点高度或图层权重的操作。",
+  "order": 67,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "TerrainBrushMode",
+      "header": "ITerrainAuthoring.h",
+      "source": "GameSprout/Module/Interface/ITerrainAuthoring.h",
+      "signatures": [
+        {
+          "line": 67,
+          "condition": "",
+          "declaration": "enum class TerrainBrushMode { Raise, Lower, Flatten, Paint, Erase };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Raise",
+          "type": "TerrainBrushMode",
+          "value": "0",
+          "description": "有符号增高。"
+        },
+        {
+          "name": "Lower",
+          "type": "TerrainBrushMode",
+          "value": "1",
+          "description": "按强度绝对值降低。"
+        },
+        {
+          "name": "Flatten",
+          "type": "TerrainBrushMode",
+          "value": "2",
+          "description": "向目标高度整平。"
+        },
+        {
+          "name": "Paint",
+          "type": "TerrainBrushMode",
+          "value": "3",
+          "description": "增加目标层权重。"
+        },
+        {
+          "name": "Erase",
+          "type": "TerrainBrushMode",
+          "value": "4",
+          "description": "擦除目标层权重。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "地形源有独立历史。笔触提交后仍需保存源，源已保存但导入失败时使用RetryImport，避免重复编辑。",
+      "example": "constexpr TerrainBrushMode selected = TerrainBrushMode::Raise;"
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "id": "edmod-030ab244c78c7b76b60c",
+  "name": "PrefabStageState",
+  "description": "报告临时预制体编辑文档及外部源冲突。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "PrefabStageState",
+      "header": "IPrefabStage.h",
+      "source": "GameSprout/Module/Interface/IPrefabStage.h",
+      "signatures": [
+        {
+          "line": 5,
+          "condition": "",
+          "declaration": "struct PrefabStageState {\n    bool Active=false,Dirty=false,MissingSource=false,ExternalConflict=false;\n    std::string Guid,Path,Error;\n    uint64_t SceneID=0,ContentRootObjectID=0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Active",
+          "type": "bool",
+          "value": "false",
+          "description": "是否已进入编辑。"
+        },
+        {
+          "name": "Dirty",
+          "type": "bool",
+          "value": "false",
+          "description": "有未保存修改。"
+        },
+        {
+          "name": "MissingSource",
+          "type": "bool",
+          "value": "false",
+          "description": "源已缺失。"
+        },
+        {
+          "name": "ExternalConflict",
+          "type": "bool",
+          "value": "false",
+          "description": "外部修改与草稿冲突。"
+        },
+        {
+          "name": "Guid",
+          "type": "std::string",
+          "value": "",
+          "description": "源GUID。"
+        },
+        {
+          "name": "Path",
+          "type": "std::string",
+          "value": "",
+          "description": "源路径。"
+        },
+        {
+          "name": "Error",
+          "type": "std::string",
+          "value": "",
+          "description": "操作错误。"
+        },
+        {
+          "name": "SceneID",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "临时场景ID。"
+        },
+        {
+          "name": "ContentRootObjectID",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "内容根对象ID。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "编辑期间主场景挂起。先处理未保存变更及外部冲突，关闭后按场景事件重新取得主场景对象。",
+      "example": "void inspect(const PrefabStageState& data) {\n    const auto& field1 = data.Active;\n    const auto& field2 = data.Dirty;\n    const auto& field3 = data.MissingSource;\n}"
+    }
+  }
+}

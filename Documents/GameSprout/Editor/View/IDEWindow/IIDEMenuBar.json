@@ -1,0 +1,34 @@
+{
+  "id": "edview-a8ccd885da0bc26311ff",
+  "name": "IIDEMenuBar",
+  "description": "由主窗提供的顶层菜单注册入口。",
+  "order": 26,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IIDEMenuBar",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 33,
+          "condition": "",
+          "declaration": "class IIDEMenuBar",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "标题去除首尾空白后为空",
+          "effect": "CreateChildMenu 返回 nullptr。"
+        }
+      ],
+      "threading": "主窗初始化后在 Qt 主线程注册顶层菜单。",
+      "lifetime": "菜单栏由主窗持有。顶层同名菜单可能由多个功能共用，不能由单个扩展销毁。",
+      "usage": "从 GetMenuBar 借用，先查返回值，再按功能 .ui 提供的菜单标题创建或复用顶层菜单。",
+      "example": "void Example(IIDEWindow& host, const QString& title) {\n    if (auto* bar = host.GetMenuBar()) bar->CreateChildMenu(title);\n}"
+    }
+  }
+}

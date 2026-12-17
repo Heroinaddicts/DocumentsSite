@@ -1,0 +1,35 @@
+{
+  "id": "edmod-d86d4718c67efb579e91",
+  "name": "ITerrainAuthoring::ReadTerrain",
+  "description": "查询已开地形源、场景归属、笔触与导入状态。",
+  "order": 99,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ITerrainAuthoring::ReadTerrain",
+      "header": "ITerrainAuthoring.h",
+      "source": "GameSprout/Module/Interface/ITerrainAuthoring.h",
+      "signatures": [
+        {
+          "line": 99,
+          "condition": "",
+          "declaration": "virtual TerrainAuthoringSnapshot ReadTerrain() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "TerrainAuthoringSnapshot",
+              "description": "查询已开地形源、场景归属、笔触与导入状态，按值返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "地形源有独立历史。笔触提交后仍需保存源，源已保存但导入失败时使用RetryImport，避免重复编辑。",
+      "example": "void example(ITerrainAuthoring& service) {\n    auto current = service.ReadTerrain();\n}"
+    }
+  }
+}

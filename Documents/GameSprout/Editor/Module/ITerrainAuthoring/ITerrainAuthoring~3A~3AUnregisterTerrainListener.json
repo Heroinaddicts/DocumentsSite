@@ -1,0 +1,47 @@
+{
+  "id": "edmod-ba55f092d46ffba2009e",
+  "name": "ITerrainAuthoring::UnregisterTerrainListener",
+  "description": "移除地形源、放置和雕刻的变化监听，按监听对象地址识别。",
+  "order": 119,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ITerrainAuthoring::UnregisterTerrainListener",
+      "header": "ITerrainAuthoring.h",
+      "source": "GameSprout/Module/Interface/ITerrainAuthoring.h",
+      "signatures": [
+        {
+          "line": 119,
+          "condition": "",
+          "declaration": "virtual void UnregisterTerrainListener(ITerrainAuthoringListener*) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "ITerrainAuthoringListener*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "监听对象地址，解绑时使用原地址。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。移除地形源、放置和雕刻的变化监听，按监听对象地址识别。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "地形源有独立历史。笔触提交后仍需保存源，源已保存但导入失败时使用RetryImport，避免重复编辑。先登记监听，再取得初始状态。",
+      "example": "void example(ITerrainAuthoring& service, ITerrainAuthoringListener* arg1) {\n    service.UnregisterTerrainListener(arg1);\n}"
+    }
+  }
+}

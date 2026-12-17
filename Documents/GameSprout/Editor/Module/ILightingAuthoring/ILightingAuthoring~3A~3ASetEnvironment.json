@@ -1,0 +1,69 @@
+{
+  "id": "edmod-d2d0163292db259161fd",
+  "name": "ILightingAuthoring::SetEnvironment",
+  "description": "提交指定场景的环境光照参数。",
+  "order": 29,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ILightingAuthoring::SetEnvironment",
+      "header": "ILightingAuthoring.h",
+      "source": "GameSprout/Module/Interface/ILightingAuthoring.h",
+      "signatures": [
+        {
+          "line": 29,
+          "condition": "",
+          "declaration": "virtual bool SetEnvironment(std::uint64_t sceneID,const GameSproutRuntime::EnvironmentLightingSettings&,std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "sceneID",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前场景运行ID，提交前核对是否仍活动。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const GameSproutRuntime::EnvironmentLightingSettings&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "环境光照设置。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示已提交场景环境光照设置。false时读取本次错误说明。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "创建前核对编辑能力，修改时使用当前对象与组件身份。编辑成功后跟随场景事件更新显示。",
+      "example": "void example(ILightingAuthoring& service, std::uint64_t sceneID, const GameSproutRuntime::EnvironmentLightingSettings& arg2) {\n    std::string error;\n    if (!service.SetEnvironment(sceneID, arg2, error)) return;\n}"
+    }
+  }
+}

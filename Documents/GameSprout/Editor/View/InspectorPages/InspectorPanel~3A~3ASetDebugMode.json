@@ -1,0 +1,47 @@
+{
+  "id": "edview-791472bb6d9425def590",
+  "name": "InspectorPanel::SetDebugMode",
+  "description": "同步检查器的诊断显示模式。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "InspectorPanel::SetDebugMode",
+      "header": "InspectorPanel.h",
+      "source": "GameSprout/View/Interface/InspectorPanel.h",
+      "signatures": [
+        {
+          "line": 65,
+          "condition": "",
+          "declaration": "virtual void SetDebugMode(bool);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "true 显示调试内容，false 恢复普通显示",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。同步检查器的诊断显示模式。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由检查器在 Qt 主线程调用或接收。选择变更可能导致页面刷新，回调结束后重新确认目标。",
+      "lifetime": "扩展实例由功能 View 持有，页面由 Qt 父控件持有。先注销扩展再销毁实现。切换目标或 Deactivate 后不保留资源或运行节点指针。",
+      "usage": "宿主更新展示时可重复推送。页面可调整自身调试控件，默认不处理。",
+      "example": "void Example(InspectorPanel& ui, bool debug) {\n    ui.SetDebugMode(debug);\n}"
+    }
+  }
+}

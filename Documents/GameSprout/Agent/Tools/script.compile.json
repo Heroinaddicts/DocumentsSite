@@ -1,0 +1,70 @@
+{
+  "id": "agenttools-script-compile",
+  "name": "script.compile",
+  "description": "工程命令。运行预先指定的脚本构建程序，在授权工程的 Library 中生成或复用构建产物。",
+  "order": 25,
+  "api": {
+    "RPC": {
+      "kind": "request",
+      "service": "gamesprout",
+      "method": "script.compile",
+      "source": "GameSprout/Tools/Developer/project_access.py",
+      "access": [
+        {
+          "audience": "Internal",
+          "routing": "instance",
+          "permission": "本地 MCP 客户端通过 stdio 连接指定的 gamesprout 进程。启动 mcp_server.py 时须传 --bundle <知识包目录>。再传 --project <工程绝对路径>。Assets 必须是目录，解析后须位于授权工程内。另需 --compiler <可信可执行文件绝对路径>。该命令可写文件并执行本地代码，应先完成调用审批。",
+          "example": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"script.compile\",\"arguments\":{}}}"
+        }
+      ],
+      "timeoutMs": null,
+      "request": [],
+      "response": [
+        {
+          "name": "source",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "process"
+          ],
+          "description": "结果来自独立进程。"
+        },
+        {
+          "name": "exitCode",
+          "type": "integer",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "工具成功时为 0。非零退出转为工具错误，无法从成功对象中读取。"
+        },
+        {
+          "name": "output",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "标准输出与标准错误合并后的末尾 10000 字节，按 UTF-8 解码，无法解码的字节使用替换字符。"
+        }
+      ],
+      "event": [],
+      "errors": [],
+      "idempotency": "每次调用都会发起构建。编译器可能命中缓存，也可能更新文件，服务不按请求 ID 去重。",
+      "retry": "超时或断开后先核对构建记录和编译进程。确认上次任务已结束、工程与工具路径无误后再决定是否重新构建。",
+      "cancel": "没有停止子进程的 MCP 工具。调用端取消等待后，工作线程中的进程可能继续执行，已写入的文件不会由该工具回滚。",
+      "usage": "从 tools/list 确认已授权此工具。调用前确认工程与编译器可信。服务只追加 --ProjectRoot=<工程绝对路径>。GameSproutScriptBuild 需要 Info/GameLogic.json 和源文件的 Script 类型 .meta，均使用 Version 1。它不补建身份。成功后可用 scripts.types 查验构建指纹，编辑器热替换状态需单独核实。同一服务中的编译和测试共用一把异步锁。启动后子进程超时参数为 180 秒，不包含等待锁的时间。子进程关闭标准输入并设置 QT_QPA_PLATFORM=offscreen。示例只保留一次成功构建的末尾三行，已替换本机路径。\n\n示例通过 tools/call 调用。请求表对应 params.arguments，拒绝额外参数。响应表对应成功返回的 result.structuredContent。失败先查 result.isError 和 content[0].text。无法启动、超时或返回非零退出码时调用失败。非零退出的消息带有退出码和输出末尾。",
+      "exampleRequest": "{}",
+      "exampleResponse": "{\"source\":\"process\",\"exitCode\":0,\"output\":\"GameLogic build succeeded\\r\\nGameLogic library: D:/Projects/Example/Library/ScriptBuild/Build/Output/GameLogic.dll\\r\\nGameLogic fingerprint: 2c81025cce850a78e7173509a57fc89481ae3a772fd9c1ec2fe5bed790d6e9b5\\r\\n\"}",
+      "exampleEvent": ""
+    }
+  }
+}

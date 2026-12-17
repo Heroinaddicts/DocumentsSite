@@ -1,0 +1,35 @@
+{
+  "id": "edmod-42f0642ac9b2ea465805",
+  "name": "IAnimationPreview::IsAnimationPreviewPlaying",
+  "description": "查询场景动画预览是否在推进。",
+  "order": 23,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAnimationPreview::IsAnimationPreviewPlaying",
+      "header": "IAnimationPreview.h",
+      "source": "GameSprout/Module/Interface/IAnimationPreview.h",
+      "signatures": [
+        {
+          "line": 23,
+          "condition": "",
+          "declaration": "virtual bool IsAnimationPreviewPlaying() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "查询场景动画预览是否在推进。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "对象预览使用当前场景的运行时ID。预览被重置时丢弃播放位置，不能用旧对象身份驱动新场景。",
+      "example": "void example(IAnimationPreview& service) {\n    auto current = service.IsAnimationPreviewPlaying();\n}"
+    }
+  }
+}

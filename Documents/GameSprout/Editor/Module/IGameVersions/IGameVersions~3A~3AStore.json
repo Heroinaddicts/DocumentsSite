@@ -1,0 +1,40 @@
+{
+  "id": "edmod-68bae4dc38e2ee9ebad6",
+  "name": "IGameVersions::Store",
+  "description": "取得独立于模块对象生命周期的线程安全版本存储。",
+  "order": 69,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IGameVersions::Store",
+      "header": "IGameVersions.h",
+      "source": "GameSprout/Module/Interface/IGameVersions.h",
+      "signatures": [
+        {
+          "line": 69,
+          "condition": "",
+          "declaration": "virtual std::shared_ptr<IGameVersionStore> Store() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::shared_ptr<IGameVersionStore>",
+              "description": "成功时返回共享句柄，不可用时返回空。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有对应目标或服务无法提供该对象。",
+          "effect": "检查空指针后停止使用。"
+        }
+      ],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "在主线程取得共享服务。服务独立持有工程路径，可以交给工作任务，任务不必持有模块本身。",
+      "usage": "版本ID使用完整的64位小写十六进制摘要。调用方持有租约期间不要删除该版，保留标记不能替代外部归档。",
+      "example": "void prepare(IGameVersions& versions) {\n    auto store = versions.Store();\n    if (!store) return;\n    // 将共享句柄交给后台任务，避免在任务里持有versions。\n}"
+    }
+  }
+}

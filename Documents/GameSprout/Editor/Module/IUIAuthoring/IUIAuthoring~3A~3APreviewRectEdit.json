@@ -1,0 +1,58 @@
+{
+  "id": "edmod-1ecece5a868c97669c3a",
+  "name": "IUIAuthoring::PreviewRectEdit",
+  "description": "在当前拖动中预览锚点、尺寸和旋转。",
+  "order": 32,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IUIAuthoring::PreviewRectEdit",
+      "header": "IUIAuthoring.h",
+      "source": "GameSprout/Module/Interface/IUIAuthoring.h",
+      "signatures": [
+        {
+          "line": 32,
+          "condition": "",
+          "declaration": "virtual bool PreviewRectEdit(const UIRectAuthoringValues&,std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const UIRectAuthoringValues&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "记录界面矩形变换的预览值。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示控件已显示本次矩形预览，仍需提交或取消。false时读取本次错误说明。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "先校验可编辑场景和父级。矩形拖动使用连续预览，结束时一次提交或取消。",
+      "example": "void example(IUIAuthoring& service, const UIRectAuthoringValues& arg1) {\n    std::string error;\n    if (!service.PreviewRectEdit(arg1, error)) return;\n}"
+    }
+  }
+}

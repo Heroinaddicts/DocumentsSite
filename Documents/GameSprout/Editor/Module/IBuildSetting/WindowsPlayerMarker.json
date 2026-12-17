@@ -1,0 +1,29 @@
+{
+  "id": "edmod-f598b97a7768b3459694",
+  "name": "WindowsPlayerMarker",
+  "description": "Windows客户端包的归属标记文件名，输出前须同时核对正文。",
+  "order": 61,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "WindowsPlayerMarker",
+      "header": "IBuildSetting.h",
+      "source": "GameSprout/Module/Interface/IBuildSetting.h",
+      "signatures": [
+        {
+          "line": 61,
+          "condition": "",
+          "declaration": "inline constexpr const char* WindowsPlayerMarker = \".gamesprout-windows-player\";",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "编译期常量，可在包含该头的翻译单元直接使用。",
+      "usage": "区分选中的方案与已激活方案。普通构建通过监听状态观察完成，联调准备函数仅冻结构建输入。",
+      "example": "const std::string_view marker = WindowsPlayerMarker;"
+    }
+  }
+}

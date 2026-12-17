@@ -1,0 +1,29 @@
+{
+  "id": "edmod-4c2c5239509bc145ab4e",
+  "name": "IButton",
+  "description": "标识界面按钮组件。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IButton",
+      "header": "IUIWorld.h",
+      "source": "GameSprout/Module/Interface/IUIWorld.h",
+      "signatures": [
+        {
+          "line": 21,
+          "condition": "",
+          "declaration": "class IButton : public IComponent",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "这些接口标识界面组件类别，创建游戏界面控件请使用IUIAuthoring。",
+      "example": "auto* selected = dynamic_cast<IButton*>(&component);\nif (!selected) return;"
+    }
+  }
+}

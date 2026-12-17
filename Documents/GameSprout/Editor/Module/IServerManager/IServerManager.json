@@ -1,0 +1,29 @@
+{
+  "id": "edmod-9ae561ce47be584e04d5",
+  "name": "IServerManager",
+  "description": "登记服务器及跳板路由，提交目录检查和版本部署，或为一局远程调试创建独立邮箱。",
+  "order": 178,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IServerManager",
+      "header": "IServerManager.h",
+      "source": "GameSprout/Module/Interface/IServerManager.h",
+      "signatures": [
+        {
+          "line": 178,
+          "condition": "",
+          "declaration": "class IServerManager : public GameSproutEditor::IGameSproutModule",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "使用登记ID定位目标。目录操作的请求号关联进度和完成，登录凭据不得写入日志，指纹须用户明确核对。",
+      "example": "void inspect(IServerManager& servers) {\n    const auto catalog = servers.ReadCatalog();\n    // 变更后按登记ID重新定位，避免复用列表下标。\n    for (const auto& server : catalog.Servers) {\n        if (!server.IsLocal()) {\n            auto address = server.GameAddress();\n            if (ServerProfile::ValidDirectIPv4(address))\n                qDebug() << QString::fromStdString(address);\n        }\n    }\n}"
+    }
+  }
+}

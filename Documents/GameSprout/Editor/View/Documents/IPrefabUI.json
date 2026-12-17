@@ -1,0 +1,34 @@
+{
+  "id": "edview-10b2710f82ad7e4bae73",
+  "name": "IPrefabUI",
+  "description": "注册预制体实例化、保存、双向拖放和实例附加区域。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IPrefabUI",
+      "header": "IPrefabUI.h",
+      "source": "GameSprout/View/Interface/IPrefabUI.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "class IPrefabUI : public GameSproutEditor::IGameSproutView",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "当前为播放会话或正在独立编辑文档",
+          "effect": "普通场景下的预制体创作操作不可用。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程操作界面。",
+      "lifetime": "分别从 Hierarchy 与 Project 注销拖放、菜单，再解除 Inspector 的实例附加区。",
+      "usage": "在 Project 实例化预制体，或从 Hierarchy 把节点拖到资源目录。进入预制体文档编辑用 IPrefabStageUI。",
+      "example": "void Example(GameSproutEditor::GameSproutViewApi& editor) {\n    auto* view = editor.GetGameSproutView<IPrefabUI>(\"PrefabUI\");\n    if (!view) return;\n    auto* project = editor.GetGameSproutView<IProjectAssetsUI>(\"ProjectAssetsUI\");\n    if (project) project->Show();\n}"
+    }
+  }
+}

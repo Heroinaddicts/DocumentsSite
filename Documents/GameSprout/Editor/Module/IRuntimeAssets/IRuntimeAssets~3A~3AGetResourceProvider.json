@@ -1,0 +1,40 @@
+{
+  "id": "edmod-a6421ef4649712748768",
+  "name": "IRuntimeAssets::GetResourceProvider",
+  "description": "借用供编辑器Runtime解析资源的提供器。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IRuntimeAssets::GetResourceProvider",
+      "header": "IRuntimeAssets.h",
+      "source": "GameSprout/Module/Interface/IRuntimeAssets.h",
+      "signatures": [
+        {
+          "line": 18,
+          "condition": "",
+          "declaration": "virtual GameSproutRuntime::IRuntimeResourceProvider* GetResourceProvider() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "GameSproutRuntime::IRuntimeResourceProvider*",
+              "description": "成功时返回借用指针，不可用时返回空。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有对应目标或服务无法提供该对象。",
+          "effect": "检查空指针后停止使用。"
+        }
+      ],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "资源发布后按事件刷新依赖目标。持久引用使用资源身份，旧加载结果不能代替新一代资源。",
+      "example": "void example(IRuntimeAssets& service) {\n    auto current = service.GetResourceProvider();\n    if (!current) return;\n}"
+    }
+  }
+}

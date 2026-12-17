@@ -1,0 +1,52 @@
+{
+  "id": "edmod-43055e5bc98b4e6d154d",
+  "name": "ILightingAuthoring::RegisterEnvironmentListener",
+  "description": "登记灯光和环境光照的变化监听，按监听对象地址识别。",
+  "order": 31,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ILightingAuthoring::RegisterEnvironmentListener",
+      "header": "ILightingAuthoring.h",
+      "source": "GameSprout/Module/Interface/ILightingAuthoring.h",
+      "signatures": [
+        {
+          "line": 31,
+          "condition": "",
+          "declaration": "virtual bool RegisterEnvironmentListener(ILightingEnvironmentListener*) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "ILightingEnvironmentListener*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "监听对象地址，解绑时使用原地址。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示监听已登记，false表示本次未能登记。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有登记成功。",
+          "effect": "检查对象地址、重复注册及服务可用性，不依赖本次订阅接收事件。"
+        }
+      ],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "创建前核对编辑能力，修改时使用当前对象与组件身份。编辑成功后跟随场景事件更新显示。先登记监听，再取得初始状态。",
+      "example": "void example(ILightingAuthoring& service, ILightingEnvironmentListener* arg1) {\n    if (!service.RegisterEnvironmentListener(arg1)) return;\n}"
+    }
+  }
+}

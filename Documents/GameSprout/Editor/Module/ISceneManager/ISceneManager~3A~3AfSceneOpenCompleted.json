@@ -1,0 +1,58 @@
+{
+  "id": "edmod-0ddbd5517d35108a63b6",
+  "name": "ISceneManager::fSceneOpenCompleted",
+  "description": "接收场景准备或保存任务的完成结果与错误。",
+  "order": 205,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "ISceneManager::fSceneOpenCompleted",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 205,
+          "condition": "",
+          "declaration": "using fSceneOpenCompleted = std::function<void(bool,const std::string&)>;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "操作是否成功。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败时的诊断文本。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。接收场景准备或保存任务的完成结果与错误。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "主线程执行文档事务，编辑回调不重入场景管理器。耗时准备由任务系统处理。",
+      "lifetime": "运行对象指针属于活动世界，切换或重建后重新解析。历史中的函数可能多次执行，捕获稳定身份与值。",
+      "usage": "调用前判断异步入口是否受理。回调根据首个参数区分成功和失败，第二个参数在失败时提供原因，回调结束前复制所需文本。",
+      "example": "void example(const ISceneManager::fSceneOpenCompleted& handler, bool arg1, const std::string& arg2) {\n    if (!handler) return;\n    handler(arg1, arg2);\n}"
+    }
+  }
+}

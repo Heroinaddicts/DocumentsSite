@@ -1,0 +1,35 @@
+{
+  "id": "edview-b6a47b254e4632b35af0",
+  "name": "IHierarchyUI::GetActionContext",
+  "description": "读取本次层级命令实际作用的场景与对象。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IHierarchyUI::GetActionContext",
+      "header": "IHierarchyUI.h",
+      "source": "GameSprout/View/Interface/IHierarchyUI.h",
+      "signatures": [
+        {
+          "line": 36,
+          "condition": "",
+          "declaration": "virtual HierarchyActionContext GetActionContext() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "HierarchyActionContext",
+              "description": "菜单上下文存在时返回右键捕获值，否则取活动场景及当前选择。虚拟分组返回空上下文。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "Launch 注册，Release 先按原 owner 注销全组扩展，再销毁捕获对象和页面。上下文只含身份值，执行操作前重新确认目标。",
+      "usage": "回调内读取后核验 SceneID，再按命令是否需要对象处理 ObjectID 为零的情形。",
+      "example": "void Example(IHierarchyUI& ui) {\n    const auto target = ui.GetActionContext();\n    if (!target.SceneID) return;\n}"
+    }
+  }
+}

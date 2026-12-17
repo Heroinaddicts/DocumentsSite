@@ -1,0 +1,46 @@
+{
+  "id": "agenteditor-ideveloperbridge",
+  "name": "IDeveloperBridge",
+  "description": "已实现的编辑器本地通信模块，默认关闭监听。公开 C++ 类型用于识别模块，外部工具通过本地套接字请求服务。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IDeveloperBridge",
+      "header": "IDeveloperBridge.h",
+      "source": "GameSprout/Module/Interface/IDeveloperBridge.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "class IDeveloperBridge : public GameSproutEditor::IGameSproutModule {\npublic:\n    ~IDeveloperBridge() override = default;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未指定会话文件，配置无效，或本次要使用的端点已被占用。",
+          "effect": "模块可被加载，但不会开启新监听，也不会接管已有端点。检查启动配置及编辑器警告。"
+        },
+        {
+          "when": "令牌不匹配、工程路径不符、请求超限或相关场景服务忙。",
+          "effect": "收到失败响应时检查 ok=false 和 error。令牌不符返回 Unauthorized，路径不符返回 Project mismatch。"
+        },
+        {
+          "when": "响应正文超过 1 MiB。",
+          "effect": "服务端以错误响应替代原结果。对于分页查询，减少单页数量后重试。"
+        },
+        {
+          "when": "连接数超过上限、超时或编辑器退出。",
+          "effect": "连接可能在收到完整行前断开。写操作的执行状态可能未知，先重新读取对象再决定是否重试。"
+        }
+      ],
+      "threading": "QLocalServer 在编辑器线程同步处理请求。示例中的阻塞读写只供独立客户端使用，在编辑器线程等待自身回复会阻塞请求处理。",
+      "lifetime": "全部插件 Launch 成功后，模块在 LaunchFinished 读取一次启动配置，使用 QLocalServer::UserAccessOption 监听。编辑器优先释放桥接服务，关闭监听及未完成的连接。重新启动后使用新会话，联调结束删除自建的临时会话文件。",
+      "usage": "在编辑器内按注册名 DeveloperBridge 查询模块。非空仅表示已加载，接口没有直接派发命令的方法。编辑器插件应直接使用对应领域的公开服务。\n\n从外部接入时，在工程外准备仅当前用户可读的临时 JSON 文件，并用 --developer-bridge=<文件绝对路径> 启动编辑器。该参数只传一次。文件须为可读的普通文件，不能是符号链接，大小至多 4096 字节。根对象恰有三个字段。endpoint 是 1 至 60 个字符的端点名，token 是 32 至 128 个字符的随机会话令牌，两者仅允许 ASCII 字母、数字、下划线和连字符。allowRename 必须是布尔值，只读会话设为 false。每次启动使用新名称和令牌，勿在命令行、工程或日志中记录令牌。只供同一开发者的本地工具使用，不要将端点转发到网络。\n\n外部客户端用 QLocalSocket 连接 endpoint。每个连接发送一行 UTF-8 JSON 并读取一行响应。请求带 token、tool 和对象类型的 arguments。先以空参数调用 editor.status，成功时核对 result.projectRoot，后续请求可在顶层附上匹配的工程绝对路径 projectRoot。scene.rename 还需要启用 allowRename，并且必须带匹配的 projectRoot。身份编号按十进制字符串传递。请求含换行最多 64 KiB，响应正文最多 1 MiB，服务端最多保留 8 个直接客户端连接，接入 5 秒后会中止未结束的连接。\n\n示例的两个函数分别供编辑器插件与独立的 Qt 客户端使用。连接和读回流程参照 GameSprout/Tests/DeveloperBridge/DeveloperBridgeChecks.cpp 中的 Call 与 Test。客户端从私有会话文件取得 endpoint 和 token，返回的工程路径用于与预期工程核对。示例将未取得可用路径的情况统一处理为空字符串。",
+      "example": "#include \"IDeveloperBridge.h\"\n#include <QElapsedTimer>\n#include <QJsonDocument>\n#include <QJsonObject>\n#include <QLocalSocket>\n\n// 编辑器插件只检查模块是否已登记。\nbool HasBridge(GameSproutEditor::GameSproutViewApi& editor) {\n    return editor.GetGameSproutModule<IDeveloperBridge>(\"DeveloperBridge\") != nullptr;\n}\n\n// 在独立客户端进程中请求当前工程路径。\nQString ReadBridgeProject(const QString& endpoint, const QString& token) {\n    QLocalSocket socket;\n    socket.connectToServer(endpoint);\n    if (!socket.waitForConnected(1000)) return {};\n\n    const QJsonObject request{{\"token\", token}, {\"tool\", \"editor.status\"},\n                              {\"arguments\", QJsonObject{}}};\n    const auto line = QJsonDocument(request).toJson(QJsonDocument::Compact) + '\\n';\n    if (socket.write(line) != line.size()) return {};\n    socket.flush();\n    QElapsedTimer timer;\n    timer.start();\n    while (!socket.canReadLine()) {\n        const auto remaining = 2500 - timer.elapsed();\n        if (remaining <= 0 || !socket.waitForReadyRead(int(remaining))) return {};\n    }\n    const auto reply = QJsonDocument::fromJson(socket.readLine()).object();\n    if (!reply.value(\"ok\").toBool()) return {};\n    return reply.value(\"result\").toObject().value(\"projectRoot\").toString();\n}"
+    }
+  }
+}

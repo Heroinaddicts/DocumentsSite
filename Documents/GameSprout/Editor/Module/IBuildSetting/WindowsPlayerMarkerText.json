@@ -1,0 +1,29 @@
+{
+  "id": "edmod-fa75bfa794a050b392b8",
+  "name": "WindowsPlayerMarkerText",
+  "description": "Windows客户端包的归属标记正文，保留末尾换行。",
+  "order": 62,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "WindowsPlayerMarkerText",
+      "header": "IBuildSetting.h",
+      "source": "GameSprout/Module/Interface/IBuildSetting.h",
+      "signatures": [
+        {
+          "line": 62,
+          "condition": "",
+          "declaration": "inline constexpr const char* WindowsPlayerMarkerText = \"GameSprout Windows Player v1\\n\";",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "编译期常量，可在包含该头的翻译单元直接使用。",
+      "usage": "区分选中的方案与已激活方案。普通构建通过监听状态观察完成，联调准备函数仅冻结构建输入。",
+      "example": "const std::string_view marker = WindowsPlayerMarkerText;"
+    }
+  }
+}

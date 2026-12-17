@@ -1,0 +1,36 @@
+{
+  "id": "edmod-56cc3c6cb19e77f4dfa2",
+  "name": "AssetDeletePlan",
+  "description": "汇集用户将要确认删除的完整源资源。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "AssetDeletePlan",
+      "header": "IAssetOperations.h",
+      "source": "GameSprout/Module/Interface/IAssetOperations.h",
+      "signatures": [
+        {
+          "line": 14,
+          "condition": "",
+          "declaration": "struct AssetDeletePlan {\n    std::vector<AssetDeleteTarget> Sources;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Sources",
+          "type": "std::vector<AssetDeleteTarget>",
+          "value": "",
+          "description": "去除父目录已覆盖子项后的目标集合。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "先取得去重计划并让用户确认，再提交同一计划。多源删除可能部分成功，失败时刷新源清单和选择。",
+      "example": "void inspect(const AssetDeletePlan& data) {\n    const auto& field1 = data.Sources;\n}"
+    }
+  }
+}

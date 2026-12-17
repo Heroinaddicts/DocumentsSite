@@ -1,0 +1,47 @@
+{
+  "id": "edview-5f669e4b850f613d9caf",
+  "name": "ISceneEditorUI::fDocumentClose",
+  "description": "关闭外部文档并有条件地继续原导航。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "ISceneEditorUI::fDocumentClose",
+      "header": "ISceneEditorUI.h",
+      "source": "GameSprout/View/Interface/ISceneEditorUI.h",
+      "signatures": [
+        {
+          "line": 16,
+          "condition": "",
+          "declaration": "using fDocumentClose=std::function<void(const std::function<void()>&)>;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const std::function<void()>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "文档确已关闭后才调用的后续动作，异步场景按值复制",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。关闭外部文档并有条件地继续原导航。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "由编辑器持有。退出时先注销文档处理器。队列操作需检查宿主仍在、目标文档未被替换。",
+      "usage": "用户取消时不调用后续动作。宿主复核分派对象、注册身份与活动文档，避免在失效上下文继续。",
+      "example": "#include \"IPrefabStage.h\"\nvoid Example(IPrefabStage& stage, const std::function<void()>& next) {\n    ISceneEditorUI::fDocumentClose close = [&stage](const auto& resume) {\n        std::string error;\n        if (!stage.Close(false, error)) {\n            qWarning() << QString::fromStdString(error);\n            return;\n        }\n        if (resume) resume();\n    };\n    // 主线程安全点的无损关闭分支，存在未保存修改时不继续。\n    if (stage.GetState().Active) close(next);\n}"
+    }
+  }
+}

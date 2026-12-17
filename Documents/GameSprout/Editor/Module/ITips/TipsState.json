@@ -1,0 +1,36 @@
+{
+  "id": "edmod-288df4fef7b3b19951cf",
+  "name": "TipsState",
+  "description": "承载运行中任务及已完成的历史记录。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "TipsState",
+      "header": "ITips.h",
+      "source": "GameSprout/Module/Interface/ITips.h",
+      "signatures": [
+        {
+          "line": 18,
+          "condition": "",
+          "declaration": "struct TipsState",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Tasks",
+          "type": "std::vector<TipInfo>",
+          "value": "",
+          "description": "任务值列表。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "在主线程发布进度和终态。取消请求只改变处理阶段，实际结束时再提交成功、失败或已取消。",
+      "example": "void inspect(const TipsState& data) {\n    const auto& field1 = data.Tasks;\n}"
+    }
+  }
+}

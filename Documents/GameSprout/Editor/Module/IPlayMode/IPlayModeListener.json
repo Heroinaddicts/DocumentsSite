@@ -1,0 +1,29 @@
+{
+  "id": "edmod-540377bf35296ae92549",
+  "name": "IPlayModeListener",
+  "description": "接收编辑与播放世界切换的事件。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IPlayModeListener",
+      "header": "IPlayMode.h",
+      "source": "GameSprout/Module/Interface/IPlayMode.h",
+      "signatures": [
+        {
+          "line": 11,
+          "condition": "",
+          "declaration": "class IPlayModeListener",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "实现OnPlayModeStateChanged，由订阅方在服务可用时登记。主线程提交控制请求，以状态事件区分进入中、运行、暂停和退出。切换世界时释放旧运行对象引用。",
+      "example": "if (!service.RegisterPlayModeListener(&listener)) return;\n// 展示结束时解除订阅。\nservice.UnregisterPlayModeListener(&listener);"
+    }
+  }
+}

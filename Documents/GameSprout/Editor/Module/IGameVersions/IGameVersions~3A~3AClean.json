@@ -1,0 +1,52 @@
+{
+  "id": "edmod-f6d16b99fde1dc924d23",
+  "name": "IGameVersions::Clean",
+  "description": "清理自上次使用满七天且未保留、未占用的版本。",
+  "order": 68,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IGameVersions::Clean",
+      "header": "IGameVersions.h",
+      "source": "GameSprout/Module/Interface/IGameVersions.h",
+      "signatures": [
+        {
+          "line": 68,
+          "condition": "",
+          "declaration": "virtual bool Clean(std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true只表示已受理，收到OnGameVersionsChanged后复核版本目录和Error。false表示当前请求未获受理。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "请求未被接受。",
+          "effect": "返回false，不将操作显示为已完成。读取error了解拒绝原因。"
+        }
+      ],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "版本ID使用完整的64位小写十六进制摘要。调用方持有租约期间不要删除该版，保留标记不能替代外部归档。保留或持有租约的版本不能移除。",
+      "example": "bool expire(IGameVersions& versions, std::string& error) {\n    // 这里只报告受理。收到版本列表事件后再检查Error和剩余记录。\n    return versions.Clean(error);\n}"
+    }
+  }
+}

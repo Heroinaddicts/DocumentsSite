@@ -1,0 +1,6 @@
+{
+  "id": "edmod-ef2167ced5d3539bf020",
+  "name": "IProjectSettings",
+  "description": "项目公共设置。从同一次编辑会话保存设置和修订号，使用原修订号提交。冲突后重读并重新合并，禁止盲目覆盖。",
+  "order": 320
+}

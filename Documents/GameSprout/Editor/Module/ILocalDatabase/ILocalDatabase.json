@@ -1,0 +1,29 @@
+{
+  "id": "edmod-b30267a496eb6d060052",
+  "name": "ILocalDatabase",
+  "description": "创建或打开项目本地的LMDB目录，由返回的会话管理命名表及跨表写事务。",
+  "order": 55,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ILocalDatabase",
+      "header": "ILocalDatabase.h",
+      "source": "GameSprout/Module/Interface/ILocalDatabase.h",
+      "signatures": [
+        {
+          "line": 55,
+          "condition": "",
+          "declaration": "class ILocalDatabase : public GameSproutEditor::IGameSproutModule",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在主线程串行访问会话。遍历回调中不得再次操作所属会话。",
+      "lifetime": "表随会话销毁，关闭后拒绝操作。访问回调借用数据指针，返回前复制需要保留的内容。",
+      "usage": "在主线程同步访问。会话负责表包装对象，关闭后表拒绝读写。调用方负责销毁自行创建或打开的会话。",
+      "example": "auto* service = editor.GetGameSproutModule<ILocalDatabase>(\"LocalDatabase\");\nif (!service) return;"
+    }
+  }
+}

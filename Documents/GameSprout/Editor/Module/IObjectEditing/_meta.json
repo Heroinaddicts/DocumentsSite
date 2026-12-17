@@ -1,0 +1,6 @@
+{
+  "id": "edmod-53098f1c6216adfacd0e",
+  "name": "IObjectEditing",
+  "description": "场景对象属性事务。一次性编辑提供执行和撤销操作。连续交互先Begin，再多次Preview，最后Commit或Cancel，失焦时也要结束事务。",
+  "order": 250
+}

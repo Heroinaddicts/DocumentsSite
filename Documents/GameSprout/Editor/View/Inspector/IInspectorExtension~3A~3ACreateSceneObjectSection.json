@@ -1,0 +1,58 @@
+{
+  "id": "edview-1a2ed77b209db0a6025c",
+  "name": "IInspectorExtension::CreateSceneObjectSection",
+  "description": "创建能够和对象主面板并存的附加区。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IInspectorExtension::CreateSceneObjectSection",
+      "header": "InspectorPanel.h",
+      "source": "GameSprout/View/Interface/InspectorPanel.h",
+      "signatures": [
+        {
+          "line": 110,
+          "condition": "",
+          "declaration": "virtual InspectorSection* CreateSceneObjectSection(const InspectorServices&,QWidget*);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const InspectorServices&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "公开服务表",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "QWidget*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "由放置策略决定的 Qt 父容器",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "InspectorSection*",
+              "description": "返回 InspectorSection 子类，默认 nullptr 表示没有附加区。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由检查器在 Qt 主线程调用或接收。选择变更可能导致页面刷新，回调结束后重新确认目标。",
+      "lifetime": "扩展实例由功能 View 持有，页面由 Qt 父控件持有。先注销扩展再销毁实现。切换目标或 Deactivate 后不保留资源或运行节点指针。",
+      "usage": "宿主把页面插入现有布局。父容器改变时会重建区域，适用性由 Load 对具体目标判断。",
+      "example": "void Example(IInspectorExtension& ui, const InspectorServices& services, QWidget& parent) {\n    if (!parent.layout()) return;\n    auto* section = ui.CreateSceneObjectSection(services, &parent);\n    if (!section) return;\n}"
+    }
+  }
+}

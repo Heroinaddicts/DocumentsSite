@@ -1,0 +1,66 @@
+{
+  "id": "edmod-5d29455f85647a0b3a45",
+  "name": "ScriptComponentChoice",
+  "description": "记录组件引用候选及其所属场景对象。",
+  "order": 67,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ScriptComponentChoice",
+      "header": "IScriptEditor.h",
+      "source": "GameSprout/Module/Interface/IScriptEditor.h",
+      "signatures": [
+        {
+          "line": 67,
+          "condition": "",
+          "declaration": "struct ScriptComponentChoice {\n    ScriptObjectTarget Object;\n    uint64_t ComponentInstanceID=0;\n    std::string Name, Path, Type;\n    uint64_t ComponentFileID=0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Object",
+          "type": "ScriptObjectTarget",
+          "value": "",
+          "description": "对象身份。"
+        },
+        {
+          "name": "ComponentInstanceID",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "运行时组件实例ID。"
+        },
+        {
+          "name": "Name",
+          "type": "std::string",
+          "value": "",
+          "description": "组件显示名。"
+        },
+        {
+          "name": "Path",
+          "type": "std::string",
+          "value": "",
+          "description": "候选路径。"
+        },
+        {
+          "name": "Type",
+          "type": "std::string",
+          "value": "",
+          "description": "类型约束。"
+        },
+        {
+          "name": "ComponentFileID",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "当前已有的组件文件ID，浏览不分配。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "选择对象时读取一次快照，再由事件驱动刷新。会话或世界变化后重新定位目标，不能持有旧字段地址。",
+      "example": "void inspect(const ScriptComponentChoice& data) {\n    const auto& field1 = data.Object;\n    const auto& field2 = data.ComponentInstanceID;\n    const auto& field3 = data.Name;\n}"
+    }
+  }
+}

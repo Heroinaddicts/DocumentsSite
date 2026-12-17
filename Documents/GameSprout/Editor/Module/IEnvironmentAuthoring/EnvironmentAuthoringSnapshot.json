@@ -1,0 +1,48 @@
+{
+  "id": "edmod-399ba7d0bd7afc928937",
+  "name": "EnvironmentAuthoringSnapshot",
+  "description": "取得当前场景的环境编辑条件和参数。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "EnvironmentAuthoringSnapshot",
+      "header": "IEnvironmentAuthoring.h",
+      "source": "GameSprout/Module/Interface/IEnvironmentAuthoring.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "struct EnvironmentAuthoringSnapshot",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "SceneID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "运行时场景身份。"
+        },
+        {
+          "name": "Editable",
+          "type": "bool",
+          "value": "false",
+          "description": "是否可编辑。"
+        },
+        {
+          "name": "Settings",
+          "type": "GameSproutRuntime::EnvironmentSettings",
+          "value": "",
+          "description": "环境配置值。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "读取当前场景快照并检查Editable。界面切换场景后重新获取SceneID和环境设置，避免向旧场景写入。",
+      "example": "void inspect(const EnvironmentAuthoringSnapshot& data) {\n    const auto& field1 = data.SceneID;\n    const auto& field2 = data.Editable;\n    const auto& field3 = data.Settings;\n}"
+    }
+  }
+}

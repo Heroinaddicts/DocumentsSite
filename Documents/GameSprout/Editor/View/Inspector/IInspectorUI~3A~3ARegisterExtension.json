@@ -1,0 +1,52 @@
+{
+  "id": "edview-d5a9e4e1450a9ef08a5e",
+  "name": "IInspectorUI::RegisterExtension",
+  "description": "将功能方加入本检查器的扩展注册表。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IInspectorUI::RegisterExtension",
+      "header": "IInspectorUI.h",
+      "source": "GameSprout/View/Interface/IInspectorUI.h",
+      "signatures": [
+        {
+          "line": 26,
+          "condition": "",
+          "declaration": "virtual bool RegisterExtension(IInspectorExtension* extension) = 0;",
+          "parameters": [
+            {
+              "name": "extension",
+              "type": "IInspectorExtension*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "由功能方保持存活的非空扩展对象",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "加入成功返回 true，并按优先级稳定降序排列后请求刷新。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "空指针或相同指针重复登记",
+          "effect": "返回 false，注册表不变。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "扩展实例由功能 View 持有，页面由 Qt 父控件持有。先注销扩展再销毁实现。切换目标或 Deactivate 后不保留资源或运行节点指针。",
+      "usage": "在 Launch 注册。相同优先级维持注册顺序，首个匹配主页面的扩展接管目标。附加区独立处理。",
+      "example": "void Example(IInspectorUI& ui, IInspectorExtension& ext) {\n    if (!ui.RegisterExtension(&ext)) return;\n}"
+    }
+  }
+}

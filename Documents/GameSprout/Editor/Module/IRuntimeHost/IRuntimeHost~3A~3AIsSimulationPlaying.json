@@ -1,0 +1,35 @@
+{
+  "id": "edmod-b6fb382641e7936d10fa",
+  "name": "IRuntimeHost::IsSimulationPlaying",
+  "description": "查询编辑器模拟是否启用。",
+  "order": 29,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IRuntimeHost::IsSimulationPlaying",
+      "header": "IRuntimeHost.h",
+      "source": "GameSprout/Module/Interface/IRuntimeHost.h",
+      "signatures": [
+        {
+          "line": 29,
+          "condition": "",
+          "declaration": "virtual bool IsSimulationPlaying() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "查询编辑器模拟是否启用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "宿主驱动帧事件。区分编辑器模拟和游戏执行会话，在安全点切换执行状态，不能在空闲帧遍历其他模块。",
+      "example": "void example(IRuntimeHost& service) {\n    auto current = service.IsSimulationPlaying();\n}"
+    }
+  }
+}

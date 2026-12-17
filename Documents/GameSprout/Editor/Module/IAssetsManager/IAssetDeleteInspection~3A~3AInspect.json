@@ -1,0 +1,58 @@
+{
+  "id": "edmod-66c08445819d587baf9f",
+  "name": "IAssetDeleteInspection::Inspect",
+  "description": "在工作线程检查待删除源树及取消条件。",
+  "order": 551,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAssetDeleteInspection::Inspect",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 551,
+          "condition": "",
+          "declaration": "virtual bool Inspect(const std::function<bool()>& cancelled, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "cancelled",
+              "type": "const std::function<bool ()>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "返回true请求协作式取消的检查函数。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示本次检查通过，仍须在主线程复核身份与保护条件。false时读取error，放弃提交票据。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在Foundation TaskApi工作任务内同步执行，避免阻塞界面。仅使用已冻结输入和允许跨线程持有的服务。",
+      "lifetime": "元数据和设置由资产管理器持有，删除源或释放模块前停止借用。跨事件保存GUID，重新查询后再使用。",
+      "usage": "每张票据只执行一次检查，绑定同一服务、源GUID、路径和磁盘修订。首次移动开始前可请求取消。",
+      "example": "void example(IAssetDeleteInspection& service, const std::function<bool ()>& cancelled) {\n    std::string error;\n    if (!service.Inspect(cancelled, error)) return;\n}"
+    }
+  }
+}

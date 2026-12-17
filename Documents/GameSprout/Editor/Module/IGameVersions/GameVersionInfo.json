@@ -1,0 +1,102 @@
+{
+  "id": "edmod-af3fa9333d1b888ae52c",
+  "name": "GameVersionInfo",
+  "description": "标识可还原的本地双端包和保留状态。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameVersionInfo",
+      "header": "IGameVersions.h",
+      "source": "GameSprout/Module/Interface/IGameVersions.h",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "struct GameVersionInfo",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Id",
+          "type": "std::string",
+          "value": "",
+          "description": "64位小写十六进制内容摘要。"
+        },
+        {
+          "name": "BuildId",
+          "type": "std::string",
+          "value": "",
+          "description": "服务端构建标识。"
+        },
+        {
+          "name": "ProfileId",
+          "type": "std::string",
+          "value": "",
+          "description": "托管配置ID。"
+        },
+        {
+          "name": "ClientPlatform",
+          "type": "std::string",
+          "value": "",
+          "description": "客户端平台。"
+        },
+        {
+          "name": "ServerPlatform",
+          "type": "std::string",
+          "value": "",
+          "description": "服务端平台。"
+        },
+        {
+          "name": "Scene",
+          "type": "std::string",
+          "value": "",
+          "description": "入口场景GUID与LocalID组合。"
+        },
+        {
+          "name": "Bytes",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "总字节数。"
+        },
+        {
+          "name": "MaxPlayers",
+          "type": "int",
+          "value": "0",
+          "description": "人数上限。"
+        },
+        {
+          "name": "CreatedUtcMs",
+          "type": "std::int64_t",
+          "value": "0",
+          "description": "创建时间，UTC毫秒。"
+        },
+        {
+          "name": "LastUsedUtcMs",
+          "type": "std::int64_t",
+          "value": "0",
+          "description": "最近使用时间，UTC毫秒。"
+        },
+        {
+          "name": "Pinned",
+          "type": "bool",
+          "value": "false",
+          "description": "手动保留，跳过到期清理。"
+        },
+        {
+          "name": "Lease",
+          "type": "std::shared_ptr<void>",
+          "value": "",
+          "description": "工作结果携带的使用租约，列表快照不持有。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "捕获和恢复后将Lease持有至本局结束。目录快照不携带租约，默认比较也会比较共享指针。",
+      "usage": "版本ID使用完整的64位小写十六进制摘要。调用方持有租约期间不要删除该版，保留标记不能替代外部归档。",
+      "example": "void inspect(const GameVersionInfo& data) {\n    const auto& field1 = data.Id;\n    const auto& field2 = data.BuildId;\n    const auto& field3 = data.ProfileId;\n}"
+    }
+  }
+}

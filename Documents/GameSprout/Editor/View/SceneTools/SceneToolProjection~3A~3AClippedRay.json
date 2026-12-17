@@ -1,0 +1,123 @@
+{
+  "id": "edview-388229a62f112aacec46",
+  "name": "SceneToolProjection::ClippedRay",
+  "description": "构造从近裁面开始、止于远裁面的可见射线段。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "SceneToolProjection::ClippedRay",
+      "header": "SceneToolProjection.h",
+      "source": "GameSprout/View/Interface/SceneToolProjection.h",
+      "signatures": [
+        {
+          "line": 49,
+          "condition": "",
+          "declaration": "inline bool ClippedRay(const GameSproutRuntime::RenderCamera& camera, std::uint32_t width, std::uint32_t height, GameSproutRuntime::Vector2 pixel, GameSproutRuntime::WorldRay& output, double& distance);",
+          "parameters": [
+            {
+              "name": "camera",
+              "type": "const GameSproutRuntime::RenderCamera&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "与本帧匹配的相机、世界眼点及视图矩阵",
+              "constraints": []
+            },
+            {
+              "name": "width",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "物理像素",
+              "description": "实际目标宽度，非零",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "渲染目标对应边的像素数必须为正。"
+                }
+              ]
+            },
+            {
+              "name": "height",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "物理像素",
+              "description": "实际目标高度，非零",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "渲染目标对应边的像素数必须为正。"
+                }
+              ]
+            },
+            {
+              "name": "pixel",
+              "type": "GameSproutRuntime::Vector2",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "物理像素",
+              "description": "左上原点的有限目标坐标，调用方按需要检查边界",
+              "constraints": []
+            },
+            {
+              "name": "output",
+              "type": "GameSproutRuntime::WorldRay&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "起点已移至近面的世界单位射线",
+              "constraints": []
+            },
+            {
+              "name": "distance",
+              "type": "double&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "米",
+              "description": "远面参数减近面参数得到的最大追踪长度",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，并输出射线与正长度。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "宽高为零、投影无效、像素非有限、视图不可逆或射线无法归一化",
+          "effect": "返回 false，不使用本次输出。"
+        },
+        {
+          "when": "起点非有限或区间非正",
+          "effect": "拒绝输出。"
+        }
+      ],
+      "threading": "纯数学计算，不访问 Qt 或场景。可并行使用各自的输出变量和只读相机快照。",
+      "lifetime": "输入相机及坐标按调用借用，输出归调用方。仅在成功后使用输出，并匹配同一帧及同一渲染尺寸。",
+      "usage": "用于节点拾取和地表笔刷，将输出长度作为查询上限，不再减去近裁距。需要手柄约束时另用 HandleRay。",
+      "example": "void Example(const GameSproutRuntime::RenderedCamera& frame, GameSproutRuntime::Vector2 pixel) {\n    GameSproutRuntime::WorldRay ray;\n    double length;\n    if (!SceneToolProjection::ClippedRay(frame.Camera, frame.Width, frame.Height, pixel, ray, length)) return;\n    const auto end = ray.GetPoint(length);\n}"
+    }
+  }
+}

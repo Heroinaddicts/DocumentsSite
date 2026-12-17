@@ -1,0 +1,29 @@
+{
+  "id": "edmod-5952558bbff618cccdfc",
+  "name": "IMultiplayerFramePreferences",
+  "description": "读写本机多人客户端的前后台帧率和垂直同步偏好，供启动窗口客户端时使用。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IMultiplayerFramePreferences",
+      "header": "IMultiplayerFramePreferences.h",
+      "source": "GameSprout/Module/Interface/IMultiplayerFramePreferences.h",
+      "signatures": [
+        {
+          "line": 25,
+          "condition": "",
+          "declaration": "class IMultiplayerFramePreferences",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "从IMultiplayerSession获取可选扩展。保存失败保留之前的设置，Invalid时需先明确保存有效设置再启动窗口客户端。",
+      "example": "void example(IMultiplayerFramePreferences& service) {\n    auto current = service.ReadFramePreferences();\n}"
+    }
+  }
+}

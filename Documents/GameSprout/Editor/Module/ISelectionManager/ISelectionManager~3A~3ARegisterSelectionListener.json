@@ -1,0 +1,52 @@
+{
+  "id": "edmod-7cd9c8301c4eb9dd38cf",
+  "name": "ISelectionManager::RegisterSelectionListener",
+  "description": "登记资源与场景对象选择的变化监听，按监听对象地址识别。",
+  "order": 36,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISelectionManager::RegisterSelectionListener",
+      "header": "ISelectionManager.h",
+      "source": "GameSprout/Module/Interface/ISelectionManager.h",
+      "signatures": [
+        {
+          "line": 36,
+          "condition": "",
+          "declaration": "virtual bool RegisterSelectionListener(ISelectionListener * listener) = 0;",
+          "parameters": [
+            {
+              "name": "listener",
+              "type": "ISelectionListener*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "监听对象地址，解绑时使用原地址。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示监听已登记，false表示本次未能登记。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有登记成功。",
+          "effect": "检查对象地址、重复注册及服务可用性，不依赖本次订阅接收事件。"
+        }
+      ],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "先注册再读取当前选择。场景身份不可跨世界使用，源资源与子资源按GUID、LocalID区分。先登记监听，再取得初始状态。",
+      "example": "void example(ISelectionManager& service, ISelectionListener* listener) {\n    if (!service.RegisterSelectionListener(listener)) return;\n}"
+    }
+  }
+}

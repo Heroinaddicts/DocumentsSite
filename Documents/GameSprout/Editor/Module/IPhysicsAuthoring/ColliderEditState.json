@@ -1,0 +1,66 @@
+{
+  "id": "edmod-e084a95cb7c453470442",
+  "name": "ColliderEditState",
+  "description": "汇集碰撞体通用属性和具体形状数据。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ColliderEditState",
+      "header": "IPhysicsAuthoring.h",
+      "source": "GameSprout/Module/Interface/IPhysicsAuthoring.h",
+      "signatures": [
+        {
+          "line": 11,
+          "condition": "",
+          "declaration": "struct ColliderEditState {\n    ColliderShapeKind Kind=ColliderShapeKind::Box;\n    GameSproutRuntime::ColliderSettings Settings;\n    GameSproutRuntime::BoxColliderShape Box;\n    GameSproutRuntime::SphereColliderShape Sphere;\n    GameSproutRuntime::CapsuleColliderShape Capsule;\n    GameSproutRuntime::MeshColliderShape Mesh;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Kind",
+          "type": "ColliderShapeKind",
+          "value": "ColliderShapeKind::Box",
+          "description": "当前形状种类。"
+        },
+        {
+          "name": "Settings",
+          "type": "GameSproutRuntime::ColliderSettings",
+          "value": "",
+          "description": "通用碰撞参数。"
+        },
+        {
+          "name": "Box",
+          "type": "GameSproutRuntime::BoxColliderShape",
+          "value": "",
+          "description": "盒体参数。"
+        },
+        {
+          "name": "Sphere",
+          "type": "GameSproutRuntime::SphereColliderShape",
+          "value": "",
+          "description": "球体参数。"
+        },
+        {
+          "name": "Capsule",
+          "type": "GameSproutRuntime::CapsuleColliderShape",
+          "value": "",
+          "description": "胶囊体参数。"
+        },
+        {
+          "name": "Mesh",
+          "type": "GameSproutRuntime::MeshColliderShape",
+          "value": "",
+          "description": "网格碰撞参数。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "按场景、对象和组件实例定位形状。预览结束后提交或取消，独立物理材质源另走快照保存。",
+      "example": "void inspect(const ColliderEditState& data) {\n    const auto& field1 = data.Kind;\n    const auto& field2 = data.Settings;\n    const auto& field3 = data.Box;\n}"
+    }
+  }
+}

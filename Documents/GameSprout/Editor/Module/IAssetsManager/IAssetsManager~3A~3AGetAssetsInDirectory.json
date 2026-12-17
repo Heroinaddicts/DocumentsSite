@@ -1,0 +1,47 @@
+{
+  "id": "edmod-8fda9fc883dc06ef0da6",
+  "name": "IAssetsManager::GetAssetsInDirectory",
+  "description": "仅列出目录直接子项，目录在前，空路径表示Assets根。",
+  "order": 603,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAssetsManager::GetAssetsInDirectory",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 603,
+          "condition": "",
+          "declaration": "virtual std::vector<IAssetMeta *> GetAssetsInDirectory(const std::string & path) const = 0;",
+          "parameters": [
+            {
+              "name": "path",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "相对Assets的目录，空字符串代表根目录。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::vector<IAssetMeta*>",
+              "description": "仅列出目录直接子项，目录在前，空路径表示Assets根，按值返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "返回的向量归调用方所有，内部指针仅供借用。源被移除、子资产重新发布或模块释放后重新查询。",
+      "usage": "使用源GUID查询元数据，使用GUID与LocalID引用产物。先订阅事件再读快照，源写入后还需检查导入状态。",
+      "example": "void example(IAssetsManager& service, const std::string& path) {\n    auto current = service.GetAssetsInDirectory(path);\n}"
+    }
+  }
+}

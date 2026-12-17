@@ -1,0 +1,47 @@
+{
+  "id": "edmod-26b6cdd35229f585b73f",
+  "name": "IRuntimeHost::StepGameplay",
+  "description": "在暂停状态推进一次游戏逻辑。",
+  "order": 35,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IRuntimeHost::StepGameplay",
+      "header": "IRuntimeHost.h",
+      "source": "GameSprout/Module/Interface/IRuntimeHost.h",
+      "signatures": [
+        {
+          "line": 35,
+          "condition": "",
+          "declaration": "virtual bool StepGameplay(std::string& error);",
+          "parameters": [
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示已请求执行一个游戏帧。false时读取本次错误说明。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "宿主驱动帧事件。区分编辑器模拟和游戏执行会话，在安全点切换执行状态，不能在空闲帧遍历其他模块。",
+      "example": "void example(IRuntimeHost& service) {\n    std::string error;\n    if (!service.StepGameplay(error)) return;\n}"
+    }
+  }
+}

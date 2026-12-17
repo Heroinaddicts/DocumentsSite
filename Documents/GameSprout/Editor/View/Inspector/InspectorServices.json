@@ -1,0 +1,60 @@
+{
+  "id": "edview-ce28b26fedd01e5e199b",
+  "name": "InspectorServices",
+  "description": "给检查器扩展提供编辑器与业务服务的借用入口。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "InspectorServices",
+      "header": "InspectorPanel.h",
+      "source": "GameSprout/View/Interface/InspectorPanel.h",
+      "signatures": [
+        {
+          "line": 18,
+          "condition": "",
+          "declaration": "struct InspectorServices {\n    GameSproutEditor::GameSproutViewApi* Editor = nullptr;\n    IAssetsManager* Assets = nullptr;\n    ILibraryManager* Library = nullptr;\n    ISelectionManager* Selection = nullptr;\n    ISceneManager* Scenes = nullptr;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Editor",
+          "type": "GameSproutEditor::GameSproutViewApi*",
+          "value": "nullptr",
+          "description": "编辑器 View API，可按注册名查询公开能力"
+        },
+        {
+          "name": "Assets",
+          "type": "IAssetsManager*",
+          "value": "nullptr",
+          "description": "源资源及元数据管理服务"
+        },
+        {
+          "name": "Library",
+          "type": "ILibraryManager*",
+          "value": "nullptr",
+          "description": "已导入资源库服务"
+        },
+        {
+          "name": "Selection",
+          "type": "ISelectionManager*",
+          "value": "nullptr",
+          "description": "项目资源和场景对象选择服务"
+        },
+        {
+          "name": "Scenes",
+          "type": "ISceneManager*",
+          "value": "nullptr",
+          "description": "场景查询与编辑服务"
+        }
+      ],
+      "errors": [],
+      "threading": "值本身不调度线程。宿主在编辑器主线程读取或传递，跨调用使用需核对当前上下文。",
+      "lifetime": "表按值传递，内部均为可空借用指针。先关闭扩展和页面，再释放所属服务。",
+      "usage": "按面板所需能力判空，使用 Assets 查源、Library 查产物，Selection 和 Scenes 处理身份及场景操作。页面缓存服务表时不延长服务寿命。",
+      "example": "void Example(const InspectorServices& services) {\n    if (!services.Selection) return;\n    const auto selection = services.Selection->GetSceneObjectSelection();\n}"
+    }
+  }
+}

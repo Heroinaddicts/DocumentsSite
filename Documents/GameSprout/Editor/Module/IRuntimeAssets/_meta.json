@@ -1,0 +1,6 @@
+{
+  "id": "edmod-58fd2eeee21e4a9615f5",
+  "name": "IRuntimeAssets",
+  "description": "运行时资源提供器。资源发布后按事件刷新依赖目标。持久引用使用资源身份，旧加载结果不能代替新一代资源。",
+  "order": 330
+}

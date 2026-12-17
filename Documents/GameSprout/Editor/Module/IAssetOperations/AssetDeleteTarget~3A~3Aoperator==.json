@@ -1,0 +1,47 @@
+{
+  "id": "edmod-547025d1f16ca81b4393",
+  "name": "AssetDeleteTarget::operator==",
+  "description": "逐字段比较两个AssetDeleteTarget值是否相等。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "AssetDeleteTarget::operator==",
+      "header": "IAssetOperations.h",
+      "source": "GameSprout/Module/Interface/IAssetOperations.h",
+      "signatures": [
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "bool operator==(const AssetDeleteTarget&) const=default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const AssetDeleteTarget&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "同类型的比较对象。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "逐字段比较两个AssetDeleteTarget值是否相等。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "先取得去重计划并让用户确认，再提交同一计划。多源删除可能部分成功，失败时刷新源清单和选择。",
+      "example": "bool compare(const AssetDeleteTarget& left, const AssetDeleteTarget& right) {\n    return left == right;\n}"
+    }
+  }
+}

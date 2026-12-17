@@ -1,0 +1,63 @@
+{
+  "id": "edview-454696dfc781ff0efb1e",
+  "name": "IInspectorExtension::CreatePanel",
+  "description": "为匹配的目标类别构造可复用的主页面。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IInspectorExtension::CreatePanel",
+      "header": "InspectorPanel.h",
+      "source": "GameSprout/View/Interface/InspectorPanel.h",
+      "signatures": [
+        {
+          "line": 107,
+          "condition": "",
+          "declaration": "virtual InspectorPanel* CreatePanel(const InspectorServices&, QWidget*);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const InspectorServices&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "供页面保存借用入口的服务表",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "QWidget*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "宿主给出的 Qt 父容器",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "InspectorPanel*",
+              "description": "返回派生自 InspectorPanel 的页面，默认 nullptr。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "已匹配但返回空",
+          "effect": "显示无法创建页面，不继续尝试低优先级主页面。"
+        }
+      ],
+      "threading": "由检查器在 Qt 主线程调用或接收。选择变更可能导致页面刷新，回调结束后重新确认目标。",
+      "lifetime": "扩展实例由功能 View 持有，页面由 Qt 父控件持有。先注销扩展再销毁实现。切换目标或 Deactivate 后不保留资源或运行节点指针。",
+      "usage": "宿主按扩展缓存实例并安装回调，通过 Load 切换目标。页面由 Qt 父级和宿主管理。",
+      "example": "void Example(IInspectorExtension& ui, const InspectorServices& services, QWidget& parent, const InspectorTarget& target) {\n    if (!ui.CanInspect(services, target)) return;\n    auto* page = ui.CreatePanel(services, &parent);\n    if (!page) return;\n}"
+    }
+  }
+}

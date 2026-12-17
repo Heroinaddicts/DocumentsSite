@@ -1,0 +1,6 @@
+{
+  "id": "edmod-71c2bcbcb83f4ca4a2a0",
+  "name": "IWeatherAuthoring",
+  "description": "天气配置和时间预览。将预览和作者数据分开。试看外观或时间后明确应用或重置，场景变动后重读预览能力。",
+  "order": 480
+}

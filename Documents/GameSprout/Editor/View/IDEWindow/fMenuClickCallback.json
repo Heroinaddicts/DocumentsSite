@@ -1,0 +1,40 @@
+{
+  "id": "edview-3f35dccf790f7c00b513",
+  "name": "fMenuClickCallback",
+  "description": "主菜单与面板菜单共用的无参命令函数指针。",
+  "order": 28,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "fMenuClickCallback",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 16,
+          "condition": "",
+          "declaration": "typedef void(*fMenuClickCallback)();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。主菜单与面板菜单共用的无参命令函数指针。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "清空回调",
+          "effect": "主菜单需另行禁用，内容区右键菜单的叶子会自动禁用。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "菜单由窗口或面板持有。卸载功能前清空叶子回调并禁用菜单，不自行 delete。",
+      "usage": "使用静态函数或无捕获 lambda。通过目标菜单安装，插件卸载前清除回调，避免残留地址。",
+      "example": "void Example(IIDEMenu& item) {\n    fMenuClickCallback run = [] { qDebug() << \"菜单命令\"; };\n    item.SetClickCallback(run);\n}"
+    }
+  }
+}

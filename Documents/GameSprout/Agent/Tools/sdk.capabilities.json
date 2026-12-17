@@ -1,0 +1,151 @@
+{
+  "id": "agenttools-sdk-capabilities",
+  "name": "sdk.capabilities",
+  "description": "基础工具。列出进程启动时启用的工具名，统计当前可读章节与索引中的声明。",
+  "order": 11,
+  "api": {
+    "RPC": {
+      "kind": "request",
+      "service": "gamesprout",
+      "method": "sdk.capabilities",
+      "source": "GameSprout/Tools/Developer/mcp_server.py",
+      "access": [
+        {
+          "audience": "Internal",
+          "routing": "instance",
+          "permission": "本地 MCP 客户端通过 stdio 连接指定的 gamesprout 进程。启动 mcp_server.py 时须传 --bundle <知识包目录>。",
+          "example": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"sdk.capabilities\",\"arguments\":{}}}"
+        }
+      ],
+      "timeoutMs": null,
+      "request": [],
+      "response": [
+        {
+          "name": "content_hash",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "生成包内容的 SHA-256，计算时排除 content_hash 字段。"
+        },
+        {
+          "name": "audience",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "game",
+            "editor",
+            "engine"
+          ],
+          "description": "启动时选择的读者范围。默认 game，editor 也能阅读游戏手册，engine 可读全部章节。"
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "offline-sdk"
+          ],
+          "description": "数据来自加载的离线知识包。"
+        },
+        {
+          "name": "sdk_hash",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "Runtime 和 Player 两个 Api 目录下头文件的 SHA-256，包含相对路径及统一为 LF 的文件内容。"
+        },
+        {
+          "name": "runtime_abi",
+          "type": "integer",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "生成知识包时索引到的 RuntimeABIVersion。"
+        },
+        {
+          "name": "script_abi",
+          "type": "integer",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "生成知识包时索引到的 ScriptModuleABIVersion。"
+        },
+        {
+          "name": "tools",
+          "type": "array",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "按名称排序的已启用工具列表。"
+        },
+        {
+          "name": "tools[]",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "可直接作为 tools/call 的 name。"
+        },
+        {
+          "name": "documents",
+          "type": "integer",
+          "required": true,
+          "defaultValue": null,
+          "unit": "篇",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "按当前读者范围筛选后的文章数。"
+        },
+        {
+          "name": "declarations",
+          "type": "integer",
+          "required": true,
+          "defaultValue": null,
+          "unit": "条",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "全部索引声明数。同名重载逐条计数，读者范围只筛选文章。"
+        }
+      ],
+      "event": [],
+      "errors": [],
+      "idempotency": "只读，同一进程使用启动时载入的知识包和读者范围。相同输入的结果稳定。",
+      "retry": "核对参数和当前读者范围后可重查。更换知识包或启动参数后需重启服务。",
+      "cancel": "不提供独立的取消工具。调用端可停止等待，服务端可能已完成查询。",
+      "usage": "默认 7 项。--project 再增加 project.info、assets.search 和 scripts.types。--editor <会话文件绝对路径> 另开放 10 个现场查询，允许改名还需文件授权和 --allow-rename。--compiler 独立启用 script.compile，--test-dir 配合 --test 启用 test.run。列出工具只表示已登记，未探测编辑器是否可达，也未执行编译器或测试。用 tools/list 获取每个工具的输入约束。\n\n示例通过 tools/call 调用。请求表对应 params.arguments，拒绝额外参数。响应表对应成功返回的 result.structuredContent。失败先查 result.isError 和 content[0].text。",
+      "exampleRequest": "{}",
+      "exampleResponse": "{\"content_hash\":\"f7f3f5df1de5a05304ab2013383bb99fd0c5db3458ec840505a73b99e2ebecc2\",\"audience\":\"game\",\"source\":\"offline-sdk\",\"sdk_hash\":\"6097b100c6421774fcb212317355340f660b8080d87a4454a16d1b5792f1a6b9\",\"runtime_abi\":7,\"script_abi\":18,\"tools\":[\"api.describe\",\"api.find_examples\",\"api.search\",\"docs.read\",\"docs.search\",\"sdk.capabilities\",\"sdk.version\"],\"documents\":32,\"declarations\":2736}",
+      "exampleEvent": ""
+    }
+  }
+}

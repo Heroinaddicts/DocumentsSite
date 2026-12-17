@@ -1,0 +1,58 @@
+{
+  "id": "edview-340cac3f8604d9085d7e",
+  "name": "IIDEDocker::EnsureWidth",
+  "description": "首次展示时尝试把停靠列拓宽到建议宽度。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEDocker::EnsureWidth",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 111,
+          "condition": "",
+          "declaration": "virtual void EnsureWidth(int width);",
+          "parameters": [
+            {
+              "name": "width",
+              "type": "int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "逻辑像素",
+              "description": "正的列宽提示",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "非正宽度不生效。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。首次展示时尝试把停靠列拓宽到建议宽度。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "宽度非正、浮动、已有足够宽度或未实现",
+          "effect": "不调整。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "停靠面板归主窗。内容菜单和子控件由面板管理，移除内容前先断开相关回调，窗口释放后所有借用失效。",
+      "usage": "在加入布局后调用一次，用户仍可自由拖动。不要把它作为每帧强制最小宽度的手段。",
+      "example": "void Example(IIDEDocker& ui) {\n    ui.EnsureWidth(340);\n}"
+    }
+  }
+}

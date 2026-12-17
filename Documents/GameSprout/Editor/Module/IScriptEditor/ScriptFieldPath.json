@@ -1,0 +1,29 @@
+{
+  "id": "edmod-4d2976eaf6aab4b615ec",
+  "name": "ScriptFieldPath",
+  "description": "由字段和容器步骤组成的有序路径，在指定脚本字段内定位子值。",
+  "order": 61,
+  "api": {
+    "C++": {
+      "kind": "alias",
+      "symbol": "ScriptFieldPath",
+      "header": "IScriptEditor.h",
+      "source": "GameSprout/Module/Interface/IScriptEditor.h",
+      "signatures": [
+        {
+          "line": 61,
+          "condition": "",
+          "declaration": "using ScriptFieldPath=std::vector<ScriptPathStep>;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "选择对象时读取一次快照，再由事件驱动刷新。会话或世界变化后重新定位目标，不能持有旧字段地址。",
+      "example": "void example(const ScriptPathStep& step) {\n    ScriptFieldPath path;\n    path.push_back(step);\n}"
+    }
+  }
+}

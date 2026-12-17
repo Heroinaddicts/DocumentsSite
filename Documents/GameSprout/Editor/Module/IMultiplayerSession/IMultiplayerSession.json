@@ -1,0 +1,29 @@
+{
+  "id": "edmod-c780e1c3966dc3697bde",
+  "name": "IMultiplayerSession",
+  "description": "按已保存的服务器配置启动当前工程或历史版本，管理本局实例、客户端和停止过程。",
+  "order": 65,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IMultiplayerSession",
+      "header": "IMultiplayerSession.h",
+      "source": "GameSprout/Module/Interface/IMultiplayerSession.h",
+      "signatures": [
+        {
+          "line": 65,
+          "condition": "",
+          "declaration": "class IMultiplayerSession : public GameSproutEditor::IGameSproutModule",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "本机Hosting跟随编辑器，远程控制器仅属于一局。状态始终对应所选ServerId，Active清除前不要重复启动。",
+      "example": "auto* service = editor.GetGameSproutModule<IMultiplayerSession>(\"MultiplayerSession\");\nif (!service) return;"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "id": "edmod-a7b7759284f5660a9fa6",
+  "name": "PrefabInstanceInfo",
+  "description": "报告实例所属源及其覆盖明细。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "PrefabInstanceInfo",
+      "header": "IPrefabManager.h",
+      "source": "GameSprout/Module/Interface/IPrefabManager.h",
+      "signatures": [
+        {
+          "line": 16,
+          "condition": "",
+          "declaration": "struct PrefabInstanceInfo {\n    uint64_t RootObjectID=0,RootFileID=0;\n    GameSproutRuntime::ResourceReference Source;\n    std::string SourcePath,Error;\n    bool MissingSource=false,HasOverrides=false;\n    std::vector<PrefabOverrideInfo> Overrides;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "RootObjectID",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "实例根对象ID。"
+        },
+        {
+          "name": "RootFileID",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "场景内根FileID。"
+        },
+        {
+          "name": "Source",
+          "type": "GameSproutRuntime::ResourceReference",
+          "value": "",
+          "description": "源资源引用。"
+        },
+        {
+          "name": "SourcePath",
+          "type": "std::string",
+          "value": "",
+          "description": "源资源路径。"
+        },
+        {
+          "name": "Error",
+          "type": "std::string",
+          "value": "",
+          "description": "读取或比对错误。"
+        },
+        {
+          "name": "MissingSource",
+          "type": "bool",
+          "value": "false",
+          "description": "源是否丢失。"
+        },
+        {
+          "name": "HasOverrides",
+          "type": "bool",
+          "value": "false",
+          "description": "是否存在差异。"
+        },
+        {
+          "name": "Overrides",
+          "type": "std::vector<PrefabOverrideInfo>",
+          "value": "",
+          "description": "差异逐项列表。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "遍历实例时使用源身份和场景FileID。应用覆盖会影响源，执行前确认目标和外部修改，保留源写入结果并复核导入。",
+      "example": "void inspect(const PrefabInstanceInfo& data) {\n    const auto& field1 = data.RootObjectID;\n    const auto& field2 = data.RootFileID;\n    const auto& field3 = data.Source;\n}"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "edmod-12b8d2cd1960ea4ae87f",
+  "name": "IMultiplayerFramePreferences::SaveFramePreferences",
+  "description": "原子保存本机帧偏好，失败时保留原值。",
+  "order": 29,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IMultiplayerFramePreferences::SaveFramePreferences",
+      "header": "IMultiplayerFramePreferences.h",
+      "source": "GameSprout/Module/Interface/IMultiplayerFramePreferences.h",
+      "signatures": [
+        {
+          "line": 29,
+          "condition": "",
+          "declaration": "virtual bool SaveFramePreferences(MultiplayerFrameSettings settings, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "settings",
+              "type": "MultiplayerFrameSettings",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "该对象的设置值。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示本机前后台帧设置已保存。false时读取本次错误说明。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "从IMultiplayerSession获取可选扩展。保存失败保留之前的设置，Invalid时需先明确保存有效设置再启动窗口客户端。",
+      "example": "void example(IMultiplayerFramePreferences& service, MultiplayerFrameSettings settings) {\n    std::string error;\n    if (!service.SaveFramePreferences(settings, error)) return;\n}"
+    }
+  }
+}

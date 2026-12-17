@@ -1,0 +1,54 @@
+{
+  "id": "edmod-7ed24255d86fec7c423d",
+  "name": "eAssetImportState",
+  "description": "区分源资产当前导入状态。",
+  "order": 492,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "eAssetImportState",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 492,
+          "condition": "",
+          "declaration": "enum class eAssetImportState : uint8_t { Pending, Ready, Failed, NotRequired };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Pending",
+          "type": "eAssetImportState",
+          "value": "0",
+          "description": "等待导入或重新处理。"
+        },
+        {
+          "name": "Ready",
+          "type": "eAssetImportState",
+          "value": "1",
+          "description": "产物已就绪。"
+        },
+        {
+          "name": "Failed",
+          "type": "eAssetImportState",
+          "value": "2",
+          "description": "导入失败，读取具体错误。"
+        },
+        {
+          "name": "NotRequired",
+          "type": "eAssetImportState",
+          "value": "3",
+          "description": "无需导入。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "使用源GUID查询元数据，使用GUID与LocalID引用产物。先订阅事件再读快照，源写入后还需检查导入状态。",
+      "example": "constexpr eAssetImportState selected = eAssetImportState::Pending;"
+    }
+  }
+}

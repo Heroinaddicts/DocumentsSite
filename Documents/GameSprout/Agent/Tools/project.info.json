@@ -1,0 +1,59 @@
+{
+  "id": "agenttools-project-info",
+  "name": "project.info",
+  "description": "工程工具。返回 --project 指定的工程目录名称，用于核对当前服务的读取范围。",
+  "order": 20,
+  "api": {
+    "RPC": {
+      "kind": "request",
+      "service": "gamesprout",
+      "method": "project.info",
+      "source": "GameSprout/Tools/Developer/project_access.py",
+      "access": [
+        {
+          "audience": "Internal",
+          "routing": "instance",
+          "permission": "本地 MCP 客户端通过 stdio 连接指定的 gamesprout 进程。启动 mcp_server.py 时须传 --bundle <知识包目录>。再传 --project <工程绝对路径>。Assets 必须是目录，解析后须位于授权工程内。",
+          "example": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"project.info\",\"arguments\":{}}}"
+        }
+      ],
+      "timeoutMs": null,
+      "request": [],
+      "response": [
+        {
+          "name": "source",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "disk"
+          ],
+          "description": "读取授权工程的磁盘信息。"
+        },
+        {
+          "name": "project",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "启动时解析出的工程根目录最后一段。不会返回完整路径或 Info/project.json 的显示名称。"
+        }
+      ],
+      "event": [],
+      "errors": [],
+      "idempotency": "只读，返回启动时解析后的目录名，目录随后移动或删除也不会更新缓存的路径。",
+      "retry": "先确认工程、授权和数据状态。修正原因后可重新查询。",
+      "cancel": "立即读取进程内的工程路径，无配套取消工具。",
+      "usage": "从 tools/list 确认已授权此工具。工程绑定在进程启动时确定。调用时不会检查编辑器连接或重新扫描磁盘。同名目录可能对应不同工程，切换工程需要用新的 --project 重启服务。\n\n示例通过 tools/call 调用。请求表对应 params.arguments，拒绝额外参数。响应表对应成功返回的 result.structuredContent。失败先查 result.isError 和 content[0].text。绝对路径无效、没有 Assets 目录或 Assets 指向工程外时，工程模式无法启动。",
+      "exampleRequest": "{}",
+      "exampleResponse": "{\"source\":\"disk\",\"project\":\"Example\"}",
+      "exampleEvent": ""
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "edview-53e11502795802960cac",
+  "name": "IMultiplayerUI",
+  "description": "提供内嵌多人运行控件与独立实例管理窗口。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IMultiplayerUI",
+      "header": "IMultiplayerUI.h",
+      "source": "GameSprout/View/Interface/IMultiplayerUI.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "class IMultiplayerUI : public GameSproutEditor::IGameSproutView",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "停止操作尚待确认时调用 Hide",
+          "effect": "取消本次待确认操作并隐藏相关窗口，不代替用户确认停止。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程操作界面。",
+      "lifetime": "运行栏扩展由多人功能持有，释放前须从 PlayModeUI 摘下。实例窗口与顶部控件使用同一套会话状态。",
+      "usage": "Show 只显示已挂入运行栏的控件。查看服务器、版本及客户端详情用 ShowInstances。隐藏窗口不会停止运行中的会话。",
+      "example": "void Example(GameSproutEditor::GameSproutViewApi& editor) {\n    auto* view = editor.GetGameSproutView<IMultiplayerUI>(\"MultiplayerUI\");\n    if (!view) return;\n    view->ShowInstances();\n}"
+    }
+  }
+}

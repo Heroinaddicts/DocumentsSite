@@ -1,0 +1,42 @@
+{
+  "id": "edmod-c6b5a7c89bcfc70a241d",
+  "name": "HumanoidReferencePose",
+  "description": "对指定骨骼覆盖参考姿态。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "HumanoidReferencePose",
+      "header": "HumanoidImportSettings.h",
+      "source": "GameSprout/Module/Interface/HumanoidImportSettings.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "struct HumanoidReferencePose {\n    std::string Path;\n    GameSproutRuntime::TransformPose Pose;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Path",
+          "type": "std::string",
+          "value": "",
+          "description": "稳定骨骼节点路径。"
+        },
+        {
+          "name": "Pose",
+          "type": "GameSproutRuntime::TransformPose",
+          "value": "",
+          "description": "该节点参考变换。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "骨骼映射和参考姿态使用稳定路径。再次导入模型后重新校验路径与父子关系。",
+      "example": "void inspect(const HumanoidReferencePose& data) {\n    const auto& field1 = data.Path;\n    const auto& field2 = data.Pose;\n}"
+    }
+  }
+}

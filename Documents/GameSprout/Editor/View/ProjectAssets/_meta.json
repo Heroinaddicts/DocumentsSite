@@ -1,0 +1,6 @@
+{
+  "id": "edview-group-projectassets",
+  "name": "ProjectAssets",
+  "description": "项目资源菜单、快捷键与打开路由。",
+  "order": 40
+}

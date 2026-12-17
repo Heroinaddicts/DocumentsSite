@@ -1,0 +1,35 @@
+{
+  "id": "edview-06e072e519b35bbd2284",
+  "name": "ISceneTool::IsSceneToolDragging",
+  "description": "报告当前工具是否持有拖动事务。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneTool::IsSceneToolDragging",
+      "header": "ISceneTool.h",
+      "source": "GameSprout/View/Interface/ISceneTool.h",
+      "signatures": [
+        {
+          "line": 27,
+          "condition": "",
+          "declaration": "virtual bool IsSceneToolDragging() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "正在拖动返回 true，悬停或已结束时返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Scene 视口的主线程事件或绘制期间调用。切换工具可同步触发取消和停用。",
+      "lifetime": "Scene 仅借用工具，销毁前按 owner 注销。回调中的帧、指针及绘制列表只在本次调用内借用，跨帧仅留身份和值。",
+      "usage": "宿主据此决定按下后的输入捕获、Esc 取消及重绘。保持与业务事务同步。",
+      "example": "void Example(ISceneTool& ui) {\n    if (ui.IsSceneToolDragging()) qDebug() << \"工具正拖动\";\n}"
+    }
+  }
+}

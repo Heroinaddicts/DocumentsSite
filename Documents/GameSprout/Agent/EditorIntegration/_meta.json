@@ -1,0 +1,6 @@
+{
+  "id": "agenteditor-integration",
+  "name": "EditorIntegration",
+  "description": "编辑器接入 Agent 的 C++ 接口。DeveloperBridge 已支持可选的本地通信。AgentLocal、AgentContextCreator、工具调用与 AgentWindowUI 目前仅提供预留接口。",
+  "order": 20
+}

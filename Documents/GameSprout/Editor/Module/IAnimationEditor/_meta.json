@@ -1,0 +1,6 @@
+{
+  "id": "edmod-fcdbbdf56186a88d010a",
+  "name": "IAnimationEditor",
+  "description": "动画控制器、遮罩和骨架源编辑。加载后保留原始快照，修改副本并连同快照保存。发生外部冲突时重新读取源，导入结果另查资产状态。",
+  "order": 40
+}

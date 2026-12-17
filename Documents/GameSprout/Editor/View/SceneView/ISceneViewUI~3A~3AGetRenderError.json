@@ -1,0 +1,35 @@
+{
+  "id": "edview-e56d59b5b425536108eb",
+  "name": "ISceneViewUI::GetRenderError",
+  "description": "取得当前视口的渲染诊断字符串。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneViewUI::GetRenderError",
+      "header": "ISceneViewUI.h",
+      "source": "GameSprout/View/Interface/ISceneViewUI.h",
+      "signatures": [
+        {
+          "line": 30,
+          "condition": "",
+          "declaration": "virtual std::string GetRenderError() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::string",
+              "description": "按值返回最近保存的错误，可能为空。未初始化返回 Scene viewport is not initialized。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "Scene 仅借用工具，销毁前按 owner 注销。回调中的帧、指针及绘制列表只在本次调用内借用，跨帧仅留身份和值。",
+      "usage": "渲染能力或帧建立失败时按需读取。工具自己产生的交互错误通过 ISceneTool 的接口报告。",
+      "example": "void Example(ISceneViewUI& ui) {\n    const auto error = ui.GetRenderError();\n    if (!error.empty()) qWarning() << QString::fromStdString(error);\n}"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "edview-e84302ccb3d6c01f242a",
+  "name": "IProjectAssetsUI::NotifyAssetCreated",
+  "description": "请求在资源登记完成后定位刚创建的文件。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IProjectAssetsUI::NotifyAssetCreated",
+      "header": "IProjectAssetsUI.h",
+      "source": "GameSprout/View/Interface/IProjectAssetsUI.h",
+      "signatures": [
+        {
+          "line": 45,
+          "condition": "",
+          "declaration": "virtual void NotifyAssetCreated(const std::string& relativePath) = 0;",
+          "parameters": [
+            {
+              "name": "relativePath",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "创建成功后的 Assets 相对文件路径，包含扩展名",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。请求在资源登记完成后定位刚创建的文件。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "路径为空或窗口未建立",
+          "effect": "忽略。"
+        },
+        {
+          "when": "资源尚未登记",
+          "effect": "暂时不能按身份选中，等待资源事件。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "Launch 注册，Release 先按原 owner 注销全组扩展，再销毁捕获对象和页面。上下文只含身份值，执行操作前重新确认目标。",
+      "usage": "在业务模块确认创建成功后调用。导航到父目录并排队刷新，不触发导入或打开。新的定位请求会替换前一个待定位路径。",
+      "example": "void Example(IProjectAssetsUI& ui, const std::string& path, bool created) {\n    if (created) ui.NotifyAssetCreated(path);\n}"
+    }
+  }
+}

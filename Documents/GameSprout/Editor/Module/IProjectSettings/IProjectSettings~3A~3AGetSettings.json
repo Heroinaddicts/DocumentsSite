@@ -1,0 +1,35 @@
+{
+  "id": "edmod-4b3625457bf343629e6e",
+  "name": "IProjectSettings::GetSettings",
+  "description": "读取项目运行设置的独立副本。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IProjectSettings::GetSettings",
+      "header": "IProjectSettings.h",
+      "source": "GameSprout/Module/Interface/IProjectSettings.h",
+      "signatures": [
+        {
+          "line": 19,
+          "condition": "",
+          "declaration": "virtual GameSproutRuntime::RuntimeProjectSettings GetSettings() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "GameSproutRuntime::RuntimeProjectSettings",
+              "description": "读取项目运行设置的独立副本，按值返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "从同一次编辑会话保存设置和修订号，使用原修订号提交。冲突后重读并重新合并，禁止盲目覆盖。",
+      "example": "void example(IProjectSettings& service) {\n    auto current = service.GetSettings();\n}"
+    }
+  }
+}

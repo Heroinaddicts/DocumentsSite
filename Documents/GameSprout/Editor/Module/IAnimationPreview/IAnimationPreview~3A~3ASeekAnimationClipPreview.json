@@ -1,0 +1,69 @@
+{
+  "id": "edmod-15ebfc6a02dc59913f2b",
+  "name": "IAnimationPreview::SeekAnimationClipPreview",
+  "description": "将片段预览定位到相对时间。",
+  "order": 29,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAnimationPreview::SeekAnimationClipPreview",
+      "header": "IAnimationPreview.h",
+      "source": "GameSprout/Module/Interface/IAnimationPreview.h",
+      "signatures": [
+        {
+          "line": 29,
+          "condition": "",
+          "declaration": "virtual bool SeekAnimationClipPreview(uint64_t objectID,float seconds,std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "objectID",
+              "type": "uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前场景内的运行时对象ID。",
+              "constraints": []
+            },
+            {
+              "name": "seconds",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "秒",
+              "description": "相对片段起点的时间。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示预览已定位到请求的片段时间。false时读取本次错误说明。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "对象预览使用当前场景的运行时ID。预览被重置时丢弃播放位置，不能用旧对象身份驱动新场景。",
+      "example": "void example(IAnimationPreview& service, uint64_t objectID, float seconds) {\n    std::string error;\n    if (!service.SeekAnimationClipPreview(objectID, seconds, error)) return;\n}"
+    }
+  }
+}

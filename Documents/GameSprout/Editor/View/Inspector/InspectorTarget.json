@@ -1,0 +1,42 @@
+{
+  "id": "edview-e964f062471e885a3c7f",
+  "name": "InspectorTarget",
+  "description": "传递检查器已经解析的目标身份。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "InspectorTarget",
+      "header": "InspectorPanel.h",
+      "source": "GameSprout/View/Interface/InspectorPanel.h",
+      "signatures": [
+        {
+          "line": 27,
+          "condition": "",
+          "declaration": "struct InspectorTarget {\n    std::vector<ProjectAssetSelection> Assets;\n    SceneObjectSelection Scene;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Assets",
+          "type": "std::vector<ProjectAssetSelection>",
+          "value": "",
+          "description": "资源选择身份序列，可能为空或多选"
+        },
+        {
+          "name": "Scene",
+          "type": "SceneObjectSelection",
+          "value": "",
+          "description": "场景及节点实例 ID，ObjectID 为零表示无节点目标"
+        }
+      ],
+      "errors": [],
+      "threading": "值本身不调度线程。宿主在编辑器主线程读取或传递，跨调用使用需核对当前上下文。",
+      "lifetime": "按值保存。身份只对相应上下文有效，目标变化后应重新解析，不持有资源对象。",
+      "usage": "宿主优先采用锁定对象，统一解析地形分块。有场景对象时清空资源目标。资源主页面目前按单选路由。",
+      "example": "void Example(const InspectorTarget& target) {\n    if (target.Scene.ObjectID || target.Assets.size() != 1) return;\n    const auto asset = target.Assets.front();\n}"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "id": "edview-d116c3c0dc6d93a76eb6",
+  "name": "IGameViewUI::RegisterViewportSizeCallback",
+  "description": "为一个订阅方连接游戏输出尺寸信号。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IGameViewUI::RegisterViewportSizeCallback",
+      "header": "IGameViewUI.h",
+      "source": "GameSprout/View/Interface/IGameViewUI.h",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "virtual bool RegisterViewportSizeCallback(const void* owner, const fViewportSizeCallback&) = 0;",
+          "parameters": [
+            {
+              "name": "owner",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "非空且未注册的订阅者地址",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const fViewportSizeCallback&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "可调用的尺寸接收函数",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "连接成功返回 true，不立即派发。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "缺少视口或分派对象、地址重复、参数为空或 Qt 连接失败",
+          "effect": "返回 false，旧注册保持原样。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "视口归 GameViewUI。尺寸按值传递，释放监听者或卸载视口前以原 owner 注销。",
+      "usage": "先订阅后取一次尺寸。后续只消费事件，关闭时以同一地址解除连接。",
+      "example": "void Example(IGameViewUI& ui, QWidget& owner, IGameViewUI::fViewportSizeCallback resize) {\n    if (ui.RegisterViewportSizeCallback(&owner, resize)) resize(ui.GetViewportSize());\n}"
+    }
+  }
+}

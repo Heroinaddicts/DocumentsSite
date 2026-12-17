@@ -1,0 +1,66 @@
+{
+  "id": "edmod-ce410bf1196bae6bb7dd",
+  "name": "ScriptFieldSnapshot",
+  "description": "展示一个反射字段及其嵌套值。",
+  "order": 33,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ScriptFieldSnapshot",
+      "header": "IScriptEditor.h",
+      "source": "GameSprout/Module/Interface/IScriptEditor.h",
+      "signatures": [
+        {
+          "line": 33,
+          "condition": "",
+          "declaration": "struct ScriptFieldSnapshot {\n    GameSproutRuntime::ScriptFieldInfo Info;\n    GameSproutRuntime::ScriptValue Value;\n    std::string ObjectName;\n    std::string ObjectPath;\n    bool MissingObject = false;\n    std::vector<ScriptFieldSnapshot> Children;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Info",
+          "type": "GameSproutRuntime::ScriptFieldInfo",
+          "value": "",
+          "description": "字段描述。"
+        },
+        {
+          "name": "Value",
+          "type": "GameSproutRuntime::ScriptValue",
+          "value": "",
+          "description": "当前值。"
+        },
+        {
+          "name": "ObjectName",
+          "type": "std::string",
+          "value": "",
+          "description": "引用对象名。"
+        },
+        {
+          "name": "ObjectPath",
+          "type": "std::string",
+          "value": "",
+          "description": "引用对象路径。"
+        },
+        {
+          "name": "MissingObject",
+          "type": "bool",
+          "value": "false",
+          "description": "引用目标缺失。"
+        },
+        {
+          "name": "Children",
+          "type": "std::vector<ScriptFieldSnapshot>",
+          "value": "",
+          "description": "子字段序列，字典按键值成对排列。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "选择对象时读取一次快照，再由事件驱动刷新。会话或世界变化后重新定位目标，不能持有旧字段地址。",
+      "example": "void inspect(const ScriptFieldSnapshot& data) {\n    const auto& field1 = data.Info;\n    const auto& field2 = data.Value;\n    const auto& field3 = data.ObjectName;\n}"
+    }
+  }
+}

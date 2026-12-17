@@ -1,0 +1,52 @@
+{
+  "id": "edmod-ea996bd4c913add4193d",
+  "name": "ISceneManager::RegisterSceneListener",
+  "description": "登记场景、文档身份与编辑历史的变化监听，按监听对象地址识别。",
+  "order": 201,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneManager::RegisterSceneListener",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 201,
+          "condition": "",
+          "declaration": "virtual bool RegisterSceneListener(ISceneListener* listener) = 0;",
+          "parameters": [
+            {
+              "name": "listener",
+              "type": "ISceneListener*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "监听对象地址，解绑时使用原地址。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示监听已登记，false表示本次未能登记。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有登记成功。",
+          "effect": "检查对象地址、重复注册及服务可用性，不依赖本次订阅接收事件。"
+        }
+      ],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "使用当前场景运行ID定位活动对象，持久数据使用FileID。一次历史提交完成后再按事件更新界面，事务回调中禁止重入场景编辑。先登记监听，再取得初始状态。",
+      "example": "void example(ISceneManager& service, ISceneListener* listener) {\n    if (!service.RegisterSceneListener(listener)) return;\n}"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "edcore-9191f9f15f00e51ea618",
+  "name": "IGameSproutModule::Update",
+  "description": "由宿主更新业务模块，处理自身已排队的工作。",
+  "order": 143,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutEditor::IGameSproutModule::Update",
+      "header": "GameSproutEditorApi.h",
+      "source": "GameSprout/GameSproutEditor/Api/GameSproutEditorApi.h",
+      "signatures": [
+        {
+          "line": 143,
+          "condition": "",
+          "declaration": "virtual void Update(GameSproutModuleApi * const api);",
+          "parameters": [
+            {
+              "name": "api",
+              "type": "GameSproutModuleApi* const",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "宿主借给模块的服务入口，含编辑器查询接口与Foundation。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。由宿主更新业务模块，处理自身已排队的工作。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由编辑器主线程装配和调度，不能跨线程调用界面或在更新钩子里轮询业务模块。",
+      "lifetime": "接口和上下文由宿主持有，插件仅在自身有效阶段借用。Release中先解绑监听与扩展。",
+      "usage": "在插件实现类中覆写，由宿主通过受保护入口调用。宿主先对模块、再对界面执行各阶段。全部Launch及其回调成功后才进入LaunchFinished。实现Release时也要能处理部分初始化。",
+      "example": "void Update(GameSproutEditor::GameSproutModuleApi* api) override {\n    if (!api) return;\n}"
+    }
+  }
+}

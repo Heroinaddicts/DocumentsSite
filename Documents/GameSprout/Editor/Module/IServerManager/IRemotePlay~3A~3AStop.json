@@ -1,0 +1,35 @@
+{
+  "id": "edmod-5e174567947fb3756872",
+  "name": "IRemotePlay::Stop",
+  "description": "异步取消准备或结束远程游戏并回收临时部署。",
+  "order": 173,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IRemotePlay::Stop",
+      "header": "IServerManager.h",
+      "source": "GameSprout/Module/Interface/IServerManager.h",
+      "signatures": [
+        {
+          "line": 173,
+          "condition": "",
+          "declaration": "virtual void Stop() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。异步取消准备或结束远程游戏并回收临时部署。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "接口支持跨线程使用。由会话工作任务发起操作，主线程不阻塞等待。",
+      "lifetime": "以共享指针保持本局邮箱。停止后等待Released或Failed，再回收本局独占的暂存包。",
+      "usage": "POSIX目标先调用ProbePlatform并等到Idle且Platform为linux-amd64。Windows目标等待端口检查进入Idle。启动后仅在Ready使用DirectIPv4和远端Port，清单保留到终态。",
+      "example": "void example(IRemotePlay& service) {\n    service.Stop();\n}"
+    }
+  }
+}

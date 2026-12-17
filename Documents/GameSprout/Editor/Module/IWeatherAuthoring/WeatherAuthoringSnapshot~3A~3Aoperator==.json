@@ -1,0 +1,47 @@
+{
+  "id": "edmod-252e797dd57a228be29b",
+  "name": "WeatherAuthoringSnapshot::operator==",
+  "description": "逐字段比较两个WeatherAuthoringSnapshot值是否相等。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "WeatherAuthoringSnapshot::operator==",
+      "header": "IWeatherAuthoring.h",
+      "source": "GameSprout/Module/Interface/IWeatherAuthoring.h",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "bool operator==(const WeatherAuthoringSnapshot&) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const WeatherAuthoringSnapshot&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "同类型的比较对象。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "逐字段比较两个WeatherAuthoringSnapshot值是否相等。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "将预览和作者数据分开。试看外观或时间后明确应用或重置，场景变动后重读预览能力。",
+      "example": "bool compare(const WeatherAuthoringSnapshot& left, const WeatherAuthoringSnapshot& right) {\n    return left == right;\n}"
+    }
+  }
+}

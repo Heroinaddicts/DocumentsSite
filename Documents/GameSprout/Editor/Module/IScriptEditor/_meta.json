@@ -1,0 +1,6 @@
+{
+  "id": "edmod-bba266d8554f7ffeaa8a",
+  "name": "IScriptEditor",
+  "description": "脚本热重载与字段编辑。选择对象时读取一次快照，再由事件驱动刷新。会话或世界变化后重新定位目标，不能持有旧字段地址。",
+  "order": 370
+}

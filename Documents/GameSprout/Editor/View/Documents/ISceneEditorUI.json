@@ -1,0 +1,34 @@
+{
+  "id": "edview-5a03350b4c38862b385b",
+  "name": "ISceneEditorUI",
+  "description": "为场景菜单和外部文档提供交互式打开与保存路由。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ISceneEditorUI",
+      "header": "ISceneEditorUI.h",
+      "source": "GameSprout/View/Interface/ISceneEditorUI.h",
+      "signatures": [
+        {
+          "line": 5,
+          "condition": "",
+          "declaration": "class ISceneEditorUI : public GameSproutEditor::IGameSproutView",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "场景正在变换或已有保存任务",
+          "effect": "保存命令不重复提交。等待当前交互或服务任务结束。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程操作界面。",
+      "lifetime": "功能 View 在释放前注销文档处理器。关闭回调的后续动作只在注册仍有效且已退出文档时继续。",
+      "usage": "活动文档优先接管保存。主场景未命名时打开保存对话框，已有路径时提交异步保存，完成后再决定是否继续导航。",
+      "example": "void Example(GameSproutEditor::GameSproutViewApi& editor) {\n    auto* view = editor.GetGameSproutView<ISceneEditorUI>(\"SceneEditorUI\");\n    if (!view) return;\n    view->SaveScene();\n}"
+    }
+  }
+}

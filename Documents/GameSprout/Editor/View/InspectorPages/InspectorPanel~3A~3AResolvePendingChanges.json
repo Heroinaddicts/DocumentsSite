@@ -1,0 +1,40 @@
+{
+  "id": "edview-db63e41cab9929ac728d",
+  "name": "InspectorPanel::ResolvePendingChanges",
+  "description": "在跳转前让用户先处理当前页的未应用编辑。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "InspectorPanel::ResolvePendingChanges",
+      "header": "InspectorPanel.h",
+      "source": "GameSprout/View/Interface/InspectorPanel.h",
+      "signatures": [
+        {
+          "line": 76,
+          "condition": "",
+          "declaration": "std::function<bool()> ResolvePendingChanges;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "无修改、成功应用或选择放弃时返回 true。取消返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "应用失败",
+          "effect": "应用操作不会接受对话框，可修正或取消。"
+        }
+      ],
+      "threading": "由检查器在 Qt 主线程调用或接收。选择变更可能导致页面刷新，回调结束后重新确认目标。",
+      "lifetime": "扩展实例由功能 View 持有，页面由 Qt 父控件持有。先注销扩展再销毁实现。切换目标或 Deactivate 后不保留资源或运行节点指针。",
+      "usage": "宿主可能打开模态决策框，期间的刷新会推迟。回调返回后重新核对目标。未安装回调且存在草稿时不要直接跳转。",
+      "example": "void Example(InspectorPanel& ui) {\n    if (ui.HasPendingChanges() && (!ui.ResolvePendingChanges || !ui.ResolvePendingChanges())) return;\n}"
+    }
+  }
+}

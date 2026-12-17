@@ -1,0 +1,42 @@
+{
+  "id": "edmod-e3044b1eb5311c03b703",
+  "name": "ShaderCompileDependency",
+  "description": "记录参与本次编译的包含文件。",
+  "order": 34,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ShaderCompileDependency",
+      "header": "IShaderCompiler.h",
+      "source": "GameSprout/Module/Interface/IShaderCompiler.h",
+      "signatures": [
+        {
+          "line": 34,
+          "condition": "",
+          "declaration": "struct ShaderCompileDependency {\n    std::string Path;\n    std::string ContentHash;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Path",
+          "type": "std::string",
+          "value": "",
+          "description": "相对源码根目录的路径。"
+        },
+        {
+          "name": "ContentHash",
+          "type": "std::string",
+          "value": "",
+          "description": "实际使用字节的SHA256。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "使用受控包含目录和独立工作目录。编译后分别处理代码、反射和依赖摘要，诊断可能包含警告。",
+      "example": "void inspect(const ShaderCompileDependency& data) {\n    const auto& field1 = data.Path;\n    const auto& field2 = data.ContentHash;\n}"
+    }
+  }
+}

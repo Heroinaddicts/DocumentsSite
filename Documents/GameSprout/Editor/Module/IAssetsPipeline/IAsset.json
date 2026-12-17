@@ -1,0 +1,29 @@
+{
+  "id": "edmod-f84e240834e37fee17a7",
+  "name": "IAsset",
+  "description": "已发布子资源及其产物描述的借用接口。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IAsset",
+      "header": "IAssetsPipeline.h",
+      "source": "GameSprout/Module/Interface/IAssetsPipeline.h",
+      "signatures": [
+        {
+          "line": 14,
+          "condition": "",
+          "declaration": "class IAsset",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "按源GUID与LocalID查找对象，再用PreparedAssetType.h中的eAssetType判断类型。模型导入器可以同时产出材质、网格和片段。",
+      "example": "void example(IAsset& service) {\n    const auto& current = service.GetGuid();\n}"
+    }
+  }
+}

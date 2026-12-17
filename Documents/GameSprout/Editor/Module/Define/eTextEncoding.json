@@ -1,0 +1,60 @@
+{
+  "id": "edmod-c0b3c5e518304e9434ff",
+  "name": "eTextEncoding",
+  "description": "指示文本导入时的字节解释方式。",
+  "order": 154,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "eTextEncoding",
+      "header": "Define.h",
+      "source": "GameSprout/Module/Interface/Define.h",
+      "signatures": [
+        {
+          "line": 154,
+          "condition": "",
+          "declaration": "enum class eTextEncoding : uint8_t {\n    Auto,\n    UTF8,\n    UTF16LE,\n    UTF16BE,\n    Binary,\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Auto",
+          "type": "eTextEncoding",
+          "value": "0",
+          "description": "自动识别。"
+        },
+        {
+          "name": "UTF8",
+          "type": "eTextEncoding",
+          "value": "1",
+          "description": "UTF-8文本。"
+        },
+        {
+          "name": "UTF16LE",
+          "type": "eTextEncoding",
+          "value": "2",
+          "description": "小端UTF-16。"
+        },
+        {
+          "name": "UTF16BE",
+          "type": "eTextEncoding",
+          "value": "3",
+          "description": "大端UTF-16。"
+        },
+        {
+          "name": "Binary",
+          "type": "eTextEncoding",
+          "value": "4",
+          "description": "按原始二进制处理。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "导入器决定处理流程。查询具体产物时使用GUID、LocalID和eAssetType，不能用枚举数值强转推断资产类型。",
+      "example": "constexpr eTextEncoding selected = eTextEncoding::Auto;"
+    }
+  }
+}

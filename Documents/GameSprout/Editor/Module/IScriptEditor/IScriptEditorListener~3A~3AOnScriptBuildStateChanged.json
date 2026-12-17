@@ -1,0 +1,47 @@
+{
+  "id": "edmod-910b1cd5d2e642cd094a",
+  "name": "IScriptEditorListener::OnScriptBuildStateChanged",
+  "description": "接收编译或重载状态变化。",
+  "order": 77,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IScriptEditorListener::OnScriptBuildStateChanged",
+      "header": "IScriptEditor.h",
+      "source": "GameSprout/Module/Interface/IScriptEditor.h",
+      "signatures": [
+        {
+          "line": 77,
+          "condition": "",
+          "declaration": "virtual void OnScriptBuildStateChanged(const ScriptBuildState& state);",
+          "parameters": [
+            {
+              "name": "state",
+              "type": "const ScriptBuildState&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次操作对应的状态快照。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。接收编译或重载状态变化。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "选择对象时读取一次快照，再由事件驱动刷新。会话或世界变化后重新定位目标，不能持有旧字段地址。先登记监听，再取得初始状态。",
+      "example": "void example(IScriptEditorListener& service, const ScriptBuildState& state) {\n    service.OnScriptBuildStateChanged(state);\n}"
+    }
+  }
+}

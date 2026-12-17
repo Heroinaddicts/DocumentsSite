@@ -1,0 +1,29 @@
+{
+  "id": "edmod-46aeac00f8d299c972a8",
+  "name": "IShaderAuthoring",
+  "description": "在项目目录中创建无光照着色器、内置材质或引用所选着色器的材质。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IShaderAuthoring",
+      "header": "IShaderAuthoring.h",
+      "source": "GameSprout/Module/Interface/IShaderAuthoring.h",
+      "signatures": [
+        {
+          "line": 9,
+          "condition": "",
+          "declaration": "class IShaderAuthoring : public GameSproutEditor::IGameSproutModule",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "在有效的Assets子目录中选择不冲突的名称。创建后以资产事件确认导入及依赖状态。",
+      "example": "auto* service = editor.GetGameSproutModule<IShaderAuthoring>(\"ShaderAuthoring\");\nif (!service) return;"
+    }
+  }
+}

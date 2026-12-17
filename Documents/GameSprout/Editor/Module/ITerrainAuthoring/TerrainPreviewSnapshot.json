@@ -1,0 +1,72 @@
+{
+  "id": "edmod-1402aba4f8184f95d173",
+  "name": "TerrainPreviewSnapshot",
+  "description": "按独立的X和Z分块尺寸读取地表高度预览。",
+  "order": 53,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "TerrainPreviewSnapshot",
+      "header": "ITerrainAuthoring.h",
+      "source": "GameSprout/Module/Interface/ITerrainAuthoring.h",
+      "signatures": [
+        {
+          "line": 53,
+          "condition": "",
+          "declaration": "struct TerrainPreviewSnapshot {\n    GameSproutRuntime::WorldPoint Origin{};\n    std::uint32_t CellsPerChunk=0;\n    float CellSize=0;\n    std::vector<float> Heights;\n    std::uint64_t Revision=0;\n    std::uint32_t ChunksX=0,ChunksZ=0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Origin",
+          "type": "GameSproutRuntime::WorldPoint",
+          "value": "{}",
+          "description": "地形世界原点。"
+        },
+        {
+          "name": "CellsPerChunk",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "每块每边格数。"
+        },
+        {
+          "name": "CellSize",
+          "type": "float",
+          "value": "0",
+          "description": "格边长，米。"
+        },
+        {
+          "name": "Heights",
+          "type": "std::vector<float>",
+          "value": "",
+          "description": "高度样本。"
+        },
+        {
+          "name": "Revision",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "预览修订号。"
+        },
+        {
+          "name": "ChunksX",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "横向块数。"
+        },
+        {
+          "name": "ChunksZ",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "纵向块数。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "地形源有独立历史。笔触提交后仍需保存源，源已保存但导入失败时使用RetryImport，避免重复编辑。",
+      "example": "void inspect(const TerrainPreviewSnapshot& data) {\n    const auto& field1 = data.Origin;\n    const auto& field2 = data.CellsPerChunk;\n    const auto& field3 = data.CellSize;\n}"
+    }
+  }
+}

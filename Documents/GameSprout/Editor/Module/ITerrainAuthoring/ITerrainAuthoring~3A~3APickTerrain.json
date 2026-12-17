@@ -1,0 +1,80 @@
+{
+  "id": "edmod-98ee9dea0d49da93152d",
+  "name": "ITerrainAuthoring::PickTerrain",
+  "description": "用世界射线拾取当前地表，命中点Y可用作整平目标。",
+  "order": 111,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ITerrainAuthoring::PickTerrain",
+      "header": "ITerrainAuthoring.h",
+      "source": "GameSprout/Module/Interface/ITerrainAuthoring.h",
+      "signatures": [
+        {
+          "line": 111,
+          "condition": "",
+          "declaration": "virtual bool PickTerrain(GameSproutRuntime::WorldPoint origin,GameSproutRuntime::Vector3d direction, double maxDistance,TerrainBrushHit&) const = 0;",
+          "parameters": [
+            {
+              "name": "origin",
+              "type": "GameSproutRuntime::WorldPoint",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "米",
+              "description": "世界空间起点。",
+              "constraints": []
+            },
+            {
+              "name": "direction",
+              "type": "GameSproutRuntime::Vector3d",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "世界空间射线方向。",
+              "constraints": []
+            },
+            {
+              "name": "maxDistance",
+              "type": "double",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "米",
+              "description": "射线最大检测距离。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "TerrainBrushHit&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "命中时写入世界空间位置、法线和距离。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true时命中当前地表并写入位置、距离和法线。未命中返回false，不能使用旧命中点。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "地形源有独立历史。笔触提交后仍需保存源，源已保存但导入失败时使用RetryImport，避免重复编辑。",
+      "example": "void example(ITerrainAuthoring& service, GameSproutRuntime::WorldPoint origin, GameSproutRuntime::Vector3d direction, double maxDistance, TerrainBrushHit& arg4) {\n    if (!service.PickTerrain(origin, direction, maxDistance, arg4)) return;\n}"
+    }
+  }
+}

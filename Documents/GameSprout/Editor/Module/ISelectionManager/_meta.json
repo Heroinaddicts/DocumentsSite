@@ -1,0 +1,6 @@
+{
+  "id": "edmod-1c55986f7fea50c1c4a3",
+  "name": "ISelectionManager",
+  "description": "资源与场景对象选择。先注册再读取当前选择。场景身份不可跨世界使用，源资源与子资源按GUID、LocalID区分。",
+  "order": 380
+}

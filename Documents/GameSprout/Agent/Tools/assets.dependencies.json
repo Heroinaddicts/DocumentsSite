@@ -1,0 +1,516 @@
+{
+  "id": "agenttools-assets-dependencies",
+  "name": "assets.dependencies",
+  "description": "现场查询。按 GUID 正查资源依赖或反查使用者，分页返回节点和关联边。",
+  "order": 35,
+  "api": {
+    "RPC": {
+      "kind": "request",
+      "service": "gamesprout",
+      "method": "assets.dependencies",
+      "source": "GameSprout/Tools/Developer/project_access.py",
+      "access": [
+        {
+          "audience": "Internal",
+          "routing": "instance",
+          "permission": "本地 MCP 客户端通过 stdio 连接指定的 gamesprout 进程。启动 mcp_server.py 时须传 --bundle <知识包目录>。再传 --project <工程绝对路径>。Assets 必须是目录，解析后须位于授权工程内。还需 --editor <私有会话文件绝对路径>，编辑器以 --developer-bridge=<同一文件> 打开相同工程。",
+          "example": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"assets.dependencies\",\"arguments\":{\"guid\":\"12345678123456781234567812345678\",\"recursive\":true,\"limit\":1}}}"
+        }
+      ],
+      "timeoutMs": 6000,
+      "request": [
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "defaultValue": "0",
+          "unit": "",
+          "min": "0",
+          "max": "2147483647",
+          "enum": [],
+          "description": "从 0 开始的起始位置。"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "defaultValue": "50",
+          "unit": "项",
+          "min": "1",
+          "max": "200",
+          "enum": [],
+          "description": "单页最多返回的条目数。"
+        },
+        {
+          "name": "guid",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "字符",
+          "min": "32",
+          "max": "32",
+          "enum": [],
+          "description": "资产 GUID，32 位十六进制，不带连字符。编辑器拒绝全零值。"
+        },
+        {
+          "name": "direction",
+          "type": "string",
+          "required": false,
+          "defaultValue": "forward",
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "forward",
+            "reverse"
+          ],
+          "description": "forward 查该资源依赖什么，reverse 查哪些资源依赖它。"
+        },
+        {
+          "name": "recursive",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "默认只展开根的一层。为 true 时继续遍历已发现的节点。"
+        }
+      ],
+      "response": [
+        {
+          "name": "source",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "live-editor"
+          ],
+          "description": "数据来自本次编辑器连接。"
+        },
+        {
+          "name": "result",
+          "type": "object",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "编辑器返回的工具结果。"
+        },
+        {
+          "name": "result.direction",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "forward",
+            "reverse"
+          ],
+          "description": "本次查询方向。"
+        },
+        {
+          "name": "result.recursive",
+          "type": "boolean",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "是否请求递归遍历。"
+        },
+        {
+          "name": "result.root",
+          "type": "object",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "根资源，单独列出，不计入 total。"
+        },
+        {
+          "name": "result.root.key",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "合并节点使用的 guid: 或 path: 键。"
+        },
+        {
+          "name": "result.root.guid",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "资源 GUID，未解析的路径节点可能为空。"
+        },
+        {
+          "name": "result.root.path",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "优先使用注册路径，其次取已知路径或清单路径，可能为空。"
+        },
+        {
+          "name": "result.root.state",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "Pending",
+            "Ready",
+            "Failed",
+            "NotRequired",
+            "Missing",
+            "Unknown"
+          ],
+          "description": "注册表导入状态。Missing 代表没有注册项。"
+        },
+        {
+          "name": "result.root.depth",
+          "type": "integer",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "从根沿查询方向首次发现的层数，根为 0。"
+        },
+        {
+          "name": "result.root.hasManifest",
+          "type": "boolean",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "能否读到发布清单。"
+        },
+        {
+          "name": "result.root.possiblyStale",
+          "type": "boolean",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "已有清单且状态非 Ready 或清单源路径与节点路径不同。为 false 也不证明磁盘制品最新。"
+        },
+        {
+          "name": "result.root.publishedLocalIds",
+          "type": "array",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "清单中前 128 个产物的十进制字符串 ID，不表示边实际引用了哪些子资源。"
+        },
+        {
+          "name": "result.root.localIdsTruncated",
+          "type": "boolean",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "产物 ID 是否未全部列出。"
+        },
+        {
+          "name": "result.root.generation",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "清单代次，可为空。"
+        },
+        {
+          "name": "result.total",
+          "type": "integer",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "已发现的非根节点总数。"
+        },
+        {
+          "name": "result.offset",
+          "type": "integer",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "本页起始位置。"
+        },
+        {
+          "name": "result.items",
+          "type": "array",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "本页的已发现的非根节点。"
+        },
+        {
+          "name": "result.hasMore",
+          "type": "boolean",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "offset 加本页条目数小于 total 时为 true。"
+        },
+        {
+          "name": "result.items[].key",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "合并节点使用的 guid: 或 path: 键。"
+        },
+        {
+          "name": "result.items[].guid",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "资源 GUID，未解析的路径节点可能为空。"
+        },
+        {
+          "name": "result.items[].path",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "优先使用注册路径，其次取已知路径或清单路径，可能为空。"
+        },
+        {
+          "name": "result.items[].state",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "Pending",
+            "Ready",
+            "Failed",
+            "NotRequired",
+            "Missing",
+            "Unknown"
+          ],
+          "description": "注册表导入状态。Missing 代表没有注册项。"
+        },
+        {
+          "name": "result.items[].depth",
+          "type": "integer",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "从根沿查询方向首次发现的层数，根为 0。"
+        },
+        {
+          "name": "result.items[].hasManifest",
+          "type": "boolean",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "能否读到发布清单。"
+        },
+        {
+          "name": "result.items[].possiblyStale",
+          "type": "boolean",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "已有清单且状态非 Ready 或清单源路径与节点路径不同。为 false 也不证明磁盘制品最新。"
+        },
+        {
+          "name": "result.items[].publishedLocalIds",
+          "type": "array",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "清单中前 128 个产物的十进制字符串 ID，不表示边实际引用了哪些子资源。"
+        },
+        {
+          "name": "result.items[].localIdsTruncated",
+          "type": "boolean",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "产物 ID 是否未全部列出。"
+        },
+        {
+          "name": "result.items[].generation",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "清单代次，可为空。"
+        },
+        {
+          "name": "result.edges",
+          "type": "array",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "当前页相关的边，正查按目标、反查按使用者归页。回到根的边随第一页返回。"
+        },
+        {
+          "name": "result.edges[].from",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "使用者的节点 key。"
+        },
+        {
+          "name": "result.edges[].to",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "被依赖资源的节点 key。"
+        },
+        {
+          "name": "result.edges[].kind",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "reference",
+            "path",
+            "pathIndex",
+            "sourceDeclaration"
+          ],
+          "description": "依次代表清单 GUID 引用、正向路径、反向失效索引和反向源声明索引。失效索引可含候选路径。"
+        },
+        {
+          "name": "result.truncated",
+          "type": "boolean",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "遍历、数据有效性或单页编码预算导致结果可能不完整。"
+        },
+        {
+          "name": "result.sourceDeclarationIndex",
+          "type": "boolean",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "是否存在可用于反查源声明的管线服务。"
+        },
+        {
+          "name": "result.localIdScope",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "manifestArtifacts"
+          ],
+          "description": "产物 ID 的来源。"
+        }
+      ],
+      "event": [],
+      "errors": [],
+      "idempotency": "只读，每次重新读取对应数据。现场可能在两次请求间变化。",
+      "retry": "先核对连接、工程和当前身份。现场已变化时重新读取上游数据，分页从头开始。",
+      "cancel": "没有独立的取消工具。结束等待不保证对端处理已经停止。",
+      "usage": "从 tools/list 确认已授权此工具。按 key 合并节点和边，反查时也保留从使用者指向依赖的边方向。单次上限含根 256 个节点、1024 条边、4096 次候选访问，解析路径最多扫描 10 万条注册记录。节点和边单页约有 760 KiB 预算。以实际返回条数推进 offset。遇到 truncated 或空页无法前进时，减小 limit 或分段查询直接依赖。hasMore=false 只说明当前图已到末页。示例取自隔离编辑器测试宿主，使用时应重新取得本次工程的标识。\n\n示例通过 tools/call 调用。请求表对应 params.arguments，拒绝额外参数。响应表对应成功返回的 result.structuredContent。失败先查 result.isError 和 content[0].text。GUID、方向或页参数不合法，或依赖服务不可用时失败。查询成功也可能看到 Missing 节点。本地通道交换的等待上限为 6 秒，断线或工程不符时不会退回磁盘查询。",
+      "exampleRequest": "{\"guid\":\"12345678123456781234567812345678\",\"recursive\":true,\"limit\":1}",
+      "exampleResponse": "{\"source\":\"live-editor\",\"result\":{\"direction\":\"forward\",\"edges\":[{\"from\":\"guid:12345678123456781234567812345678\",\"kind\":\"reference\",\"to\":\"guid:20000000000000000000000000000000\"},{\"from\":\"guid:20000000000000000000000000000000\",\"kind\":\"path\",\"to\":\"guid:12345678123456781234567812345678\"}],\"hasMore\":true,\"items\":[{\"depth\":1,\"generation\":\"\",\"guid\":\"20000000000000000000000000000000\",\"hasManifest\":true,\"key\":\"guid:20000000000000000000000000000000\",\"localIdsTruncated\":false,\"path\":\"\",\"possiblyStale\":true,\"publishedLocalIds\":[],\"state\":\"Missing\"}],\"localIdScope\":\"manifestArtifacts\",\"offset\":0,\"recursive\":true,\"root\":{\"depth\":0,\"generation\":\"\",\"guid\":\"12345678123456781234567812345678\",\"hasManifest\":true,\"key\":\"guid:12345678123456781234567812345678\",\"localIdsTruncated\":false,\"path\":\"Leaf.mat\",\"possiblyStale\":true,\"publishedLocalIds\":[\"9007199254740993\"],\"state\":\"Failed\"},\"sourceDeclarationIndex\":false,\"total\":3,\"truncated\":false}}",
+      "exampleEvent": ""
+    }
+  }
+}

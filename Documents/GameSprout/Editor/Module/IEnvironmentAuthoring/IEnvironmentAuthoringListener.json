@@ -1,0 +1,29 @@
+{
+  "id": "edmod-207cc91fc11508545a55",
+  "name": "IEnvironmentAuthoringListener",
+  "description": "接收环境参数、天空和调色的事件。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IEnvironmentAuthoringListener",
+      "header": "IEnvironmentAuthoring.h",
+      "source": "GameSprout/Module/Interface/IEnvironmentAuthoring.h",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "class IEnvironmentAuthoringListener",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "实现OnEnvironmentChanged，由订阅方在服务可用时登记。读取当前场景快照并检查Editable。界面切换场景后重新获取SceneID和环境设置，避免向旧场景写入。",
+      "example": "if (!service.RegisterEnvironmentListener(&listener)) return;\n// 展示结束时解除订阅。\nservice.UnregisterEnvironmentListener(&listener);"
+    }
+  }
+}

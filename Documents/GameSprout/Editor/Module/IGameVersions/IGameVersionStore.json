@@ -1,0 +1,29 @@
+{
+  "id": "edmod-13cf3cd6e2388b3232b1",
+  "name": "IGameVersionStore",
+  "description": "可由工作任务独立持有的双端版本捕获和恢复服务。",
+  "order": 37,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IGameVersionStore",
+      "header": "IGameVersions.h",
+      "source": "GameSprout/Module/Interface/IGameVersions.h",
+      "signatures": [
+        {
+          "line": 37,
+          "condition": "",
+          "declaration": "class IGameVersionStore",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "接口支持跨线程使用。由会话工作任务发起操作，主线程不阻塞等待。",
+      "lifetime": "独立共享服务不借用模块对象。成功返回的GameVersionInfo持有Lease，最后一个副本释放后才解除占用。",
+      "usage": "版本ID使用完整的64位小写十六进制摘要。调用方持有租约期间不要删除该版，保留标记不能替代外部归档。",
+      "example": "void example(IGameVersionStore& service, const std::string& stagingRoot, const std::function<bool ()>& cancelled, GameVersionInfo& out) {\n    std::string error;\n    if (!service.Capture(stagingRoot, cancelled, out, error)) return;\n}"
+    }
+  }
+}

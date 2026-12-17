@@ -1,0 +1,48 @@
+{
+  "id": "edmod-adc501bf4d7cedf86ab4",
+  "name": "HarmonySigningMode",
+  "description": "决定鸿蒙构建读取哪一套签名配置。",
+  "order": 58,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "HarmonySigningMode",
+      "header": "IBuildSetting.h",
+      "source": "GameSprout/Module/Interface/IBuildSetting.h",
+      "signatures": [
+        {
+          "line": 58,
+          "condition": "",
+          "declaration": "enum class HarmonySigningMode { ProjectLocal, Unsigned, ConfigurationFile };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "ProjectLocal",
+          "type": "HarmonySigningMode",
+          "value": "0",
+          "description": "工程本机配置。"
+        },
+        {
+          "name": "Unsigned",
+          "type": "HarmonySigningMode",
+          "value": "1",
+          "description": "不签名。"
+        },
+        {
+          "name": "ConfigurationFile",
+          "type": "HarmonySigningMode",
+          "value": "2",
+          "description": "指定签名配置文件。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "区分选中的方案与已激活方案。普通构建通过监听状态观察完成，联调准备函数仅冻结构建输入。",
+      "example": "constexpr HarmonySigningMode selected = HarmonySigningMode::ProjectLocal;"
+    }
+  }
+}

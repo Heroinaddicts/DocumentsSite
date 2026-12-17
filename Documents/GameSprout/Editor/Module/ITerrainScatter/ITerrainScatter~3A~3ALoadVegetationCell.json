@@ -1,0 +1,74 @@
+{
+  "id": "edmod-a050ea92d56817c50093",
+  "name": "ITerrainScatter::LoadVegetationCell",
+  "description": "按资源引用读取外置植被块内容。",
+  "order": 146,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ITerrainScatter::LoadVegetationCell",
+      "header": "ITerrainScatter.h",
+      "source": "GameSprout/Module/Interface/ITerrainScatter.h",
+      "signatures": [
+        {
+          "line": 146,
+          "condition": "",
+          "declaration": "virtual bool LoadVegetationCell(const GameSproutRuntime::ResourceReference&,TerrainVegetationCellDraft&,std::string& error) const;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const GameSproutRuntime::ResourceReference&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "资源GUID与LocalID组合。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "TerrainVegetationCellDraft&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "写入植被块草稿及共享原型引用。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true时写入植被块草稿及共享原型引用。false时检查错误，不能使用未完成的输出。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "操作未能完成，返回false。",
+          "effect": "检查错误文本及当前编辑目标，成功前不使用输出结果。"
+        }
+      ],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "按地形放置、来源和用途区分归属。成功提交的非空笔触进入场景历史，跨块移动按元素重映射更新选择。",
+      "example": "void example(ITerrainScatter& service, const GameSproutRuntime::ResourceReference& arg1, TerrainVegetationCellDraft& arg2) {\n    std::string error;\n    if (!service.LoadVegetationCell(arg1, arg2, error)) return;\n}"
+    }
+  }
+}

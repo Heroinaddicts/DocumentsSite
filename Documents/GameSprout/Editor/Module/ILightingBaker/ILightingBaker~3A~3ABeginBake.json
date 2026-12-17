@@ -1,0 +1,63 @@
+{
+  "id": "edmod-612544e53c862f5a2656",
+  "name": "ILightingBaker::BeginBake",
+  "description": "提交指定反射探针或间接光体积的烘焙。",
+  "order": 42,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ILightingBaker::BeginBake",
+      "header": "ILightingBaker.h",
+      "source": "GameSprout/Module/Interface/ILightingBaker.h",
+      "signatures": [
+        {
+          "line": 42,
+          "condition": "",
+          "declaration": "virtual bool BeginBake(const LightingBakeRequest&,std::string&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const LightingBakeRequest&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "指定场景内的烘焙目标与采样精度。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败时写入的原因。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true只表示已受理，在OnLightingBakeChanged中检查后续采集、导入和应用进度。false表示当前请求未获受理。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "请求未被接受。",
+          "effect": "返回false，不将操作显示为已完成。核对当前状态与目标是否仍有效。"
+        }
+      ],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "采集、过滤、导入分别报告进度。烘焙生成独立资产并通过一次可撤销编辑赋给目标，采集结束仍需等待导入。",
+      "example": "void example(ILightingBaker& service, const LightingBakeRequest& arg1, std::string& arg2) {\n    if (!service.BeginBake(arg1, arg2)) return;\n}"
+    }
+  }
+}

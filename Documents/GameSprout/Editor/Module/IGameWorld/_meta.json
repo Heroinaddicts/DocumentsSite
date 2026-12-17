@@ -1,0 +1,6 @@
+{
+  "id": "edmod-684e4416ed8d92a65fbe",
+  "name": "IGameWorld",
+  "description": "编辑器世界接口。该接口提供插件身份和生命周期，具体场景操作由ISceneManager提供。",
+  "order": 170
+}

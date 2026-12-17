@@ -1,0 +1,41 @@
+{
+  "id": "edview-47d9bb792e76218f8f78",
+  "name": "IModelAnimationEditor",
+  "description": "封装模型动画片段导入设置的 QWidget 协议。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IModelAnimationEditor",
+      "header": "IModelAnimationEditor.h",
+      "source": "GameSprout/View/Interface/IModelAnimationEditor.h",
+      "signatures": [
+        {
+          "line": 8,
+          "condition": "",
+          "declaration": "class IModelAnimationEditor : public QWidget",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Changed",
+          "type": "std::function<void()>",
+          "value": "",
+          "description": "用户增删片段或修改片段选项时通知宿主。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "当前行编辑值无效",
+          "effect": "Read 返回 false 并填写错误。不能把输出数组当作新配置提交。"
+        }
+      ],
+      "threading": "在 Qt 主线程回填数据。用户更改片段设置后通过 Changed 通知宿主。",
+      "lifetime": "嵌入控件由 Qt 父页面管理。宿主销毁 Changed 捕获的对象前须断开回调。",
+      "usage": "由 IAnimationUI::CreateModelAnimationEditor 创建，派生实现通过 IModelAnimationEditor(QWidget* parent) 指定父控件。SetSources 填入候选项，Load 替换草稿，应用前用 Read 校验。",
+      "example": "void Example(IAnimationUI& view, QWidget& parent) {\n    IModelAnimationEditor* page = view.CreateModelAnimationEditor(&parent);\n    if (page) page->SetSources({\"Idle\"}, {\"Root\"});\n}"
+    }
+  }
+}

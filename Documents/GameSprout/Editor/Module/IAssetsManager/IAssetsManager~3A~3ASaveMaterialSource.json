@@ -1,0 +1,85 @@
+{
+  "id": "edmod-ff812fffa836b5000d44",
+  "name": "IAssetsManager::SaveMaterialSource",
+  "description": "比较原始快照后写入独立材质，写入成功后仍需观察导入。",
+  "order": 593,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAssetsManager::SaveMaterialSource",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 593,
+          "condition": "",
+          "declaration": "virtual bool SaveMaterialSource(const Guid & guid, const std::string & json, const std::string & expectedJson, std::string & error) = 0;",
+          "parameters": [
+            {
+              "name": "guid",
+              "type": "const Guid&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "源资源GUID。",
+              "constraints": []
+            },
+            {
+              "name": "json",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前编辑数据的JSON表示。",
+              "constraints": []
+            },
+            {
+              "name": "expectedJson",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "加载时的原始JSON，用于冲突检测。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示材质源已保存，另由资源事件报告导入。false时读取error，发生外部冲突应重新加载。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "源已变化、路径或内容不合法，或写入失败。",
+          "effect": "重新读取原始数据并检查error。若源已落盘而后续导入失败，修复依赖后重新导入。"
+        }
+      ],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "元数据和设置由资产管理器持有，删除源或释放模块前停止借用。跨事件保存GUID，重新查询后再使用。",
+      "usage": "使用源GUID查询元数据，使用GUID与LocalID引用产物。先订阅事件再读快照，源写入后还需检查导入状态。",
+      "example": "bool editMaterial(IAssetsManager& assets, const Guid& id,\n                  const std::function<void(std::string&)>& edit,\n                  std::string& error) {\n    std::string original;\n    if (!assets.LoadMaterialSource(id, original, error)) return false;\n    auto draft = original;\n    edit(draft);\n    // 只报告源文件保存结果，后续导入通过资产事件确认。\n    return assets.SaveMaterialSource(id, draft, original, error);\n}"
+    }
+  }
+}

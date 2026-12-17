@@ -1,0 +1,29 @@
+{
+  "id": "edmod-3fafd79f70c7e1d77a81",
+  "name": "IProjectSettingsAsync",
+  "description": "后台预检引用并按修订号提交项目设置的可选接口。",
+  "order": 30,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IProjectSettingsAsync",
+      "header": "IProjectSettings.h",
+      "source": "GameSprout/Module/Interface/IProjectSettings.h",
+      "signatures": [
+        {
+          "line": 30,
+          "condition": "",
+          "declaration": "class IProjectSettingsAsync",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "从同一次编辑会话保存设置和修订号，使用原修订号提交。冲突后重读并重新合并，禁止盲目覆盖。",
+      "example": "void save(IProjectSettings& project, const GameSproutRuntime::RuntimeProjectSettings& draft,\n          std::uint64_t originalRevision) {\n    auto* async = dynamic_cast<IProjectSettingsAsync*>(&project);\n    if (!async) return;\n    std::string error;\n    const auto request = async->SaveSettingsAsync(draft, originalRevision,\n        [](std::uint64_t id, bool saved, const std::string& why) {\n            if (!saved) qWarning() << id << QString::fromStdString(why);\n        }, error);\n    if (!request) qWarning() << QString::fromStdString(error);\n}"
+    }
+  }
+}

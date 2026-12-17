@@ -1,0 +1,96 @@
+{
+  "id": "edmod-085a8fe005e5af0895e5",
+  "name": "ShaderCompileRequest",
+  "description": "传递冻结的HLSL输入与编译选项。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ShaderCompileRequest",
+      "header": "IShaderCompiler.h",
+      "source": "GameSprout/Module/Interface/IShaderCompiler.h",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "struct ShaderCompileRequest {\n    std::string SourceRoot;\n    std::string SourcePath;\n    std::string Source;\n    std::string WorkDirectory;\n    eShaderStage Stage = eShaderStage::Vertex;\n    std::string EntryPoint = \"main\";\n    std::vector<std::string> Defines;\n    bool Optimize = true;\n    bool GenerateDebugInfo = false;\n    std::vector<ShaderCompileTarget> Targets = { {eShaderCodeFormat::SPIRV,eShaderPlatform::Vulkan}, {eShaderCodeFormat::MSL,eShaderPlatform::Apple}};\n    std::function<bool()> IsCancellationRequested;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "SourceRoot",
+          "type": "std::string",
+          "value": "",
+          "description": "包含文件允许访问的根目录。"
+        },
+        {
+          "name": "SourcePath",
+          "type": "std::string",
+          "value": "",
+          "description": "诊断使用的相对路径。"
+        },
+        {
+          "name": "Source",
+          "type": "std::string",
+          "value": "",
+          "description": "UTF-8源码快照。"
+        },
+        {
+          "name": "WorkDirectory",
+          "type": "std::string",
+          "value": "",
+          "description": "调用方提供的临时目录，避开正式产物目录。"
+        },
+        {
+          "name": "Stage",
+          "type": "eShaderStage",
+          "value": "eShaderStage::Vertex",
+          "description": "编译阶段。"
+        },
+        {
+          "name": "EntryPoint",
+          "type": "std::string",
+          "value": "\"main\"",
+          "description": "入口函数名。"
+        },
+        {
+          "name": "Defines",
+          "type": "std::vector<std::string>",
+          "value": "",
+          "description": "宏定义。"
+        },
+        {
+          "name": "Optimize",
+          "type": "bool",
+          "value": "true",
+          "description": "是否启用优化。"
+        },
+        {
+          "name": "GenerateDebugInfo",
+          "type": "bool",
+          "value": "false",
+          "description": "是否保留调试信息。"
+        },
+        {
+          "name": "Targets",
+          "type": "std::vector<ShaderCompileTarget>",
+          "value": "{\r\n        {eShaderCodeFormat::SPIRV,eShaderPlatform::Vulkan},\r\n        {eShaderCodeFormat::MSL,eShaderPlatform::Apple}}",
+          "description": "所需格式与平台列表。"
+        },
+        {
+          "name": "IsCancellationRequested",
+          "type": "std::function<bool ()>",
+          "value": "",
+          "description": "编译线程同步执行的取消检查。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "使用受控包含目录和独立工作目录。编译后分别处理代码、反射和依赖摘要，诊断可能包含警告。",
+      "example": "void inspect(const ShaderCompileRequest& data) {\n    const auto& field1 = data.SourceRoot;\n    const auto& field2 = data.SourcePath;\n    const auto& field3 = data.Source;\n}"
+    }
+  }
+}

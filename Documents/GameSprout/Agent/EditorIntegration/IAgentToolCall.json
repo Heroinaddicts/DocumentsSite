@@ -1,0 +1,34 @@
+{
+  "id": "agenteditor-iagenttoolcall",
+  "name": "IAgentToolCall",
+  "description": "预留的工具调用对象。调用方拿到已配置的实例后，可以通过无参 Call() 请求结果。",
+  "order": 70,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IAgentToolCall",
+      "header": "IAgentContextCreator.h",
+      "source": "GameSprout/Module/Interface/IAgentContextCreator.h",
+      "signatures": [
+        {
+          "line": 30,
+          "condition": "",
+          "declaration": "class IAgentToolCall {\npublic:\n    virtual ~IAgentToolCall() {}\n\n    virtual IAgentToolCallResult * Call() = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有可用的调用实例。",
+          "effect": "此接口不能自行创建或绑定命令。应等提供方交付可用实例后再调用。"
+        }
+      ],
+      "threading": "调用方按实现约定选择执行线程。接口没有任务调度、进度或取消入口，耗时调用应由所属模块安排。",
+      "lifetime": "调用期间保持实例有效。头文件未说明结果是否由调用实例持有，使用结果前需确认其有效期。",
+      "usage": "具体实现应另行提供调用实例与配置方式。IAgentContext 只声明创建定义和创建结果的方法，不能从中直接取得调用对象。示例由上层传入调用实例，在需要执行时调用一次。",
+      "example": "#include \"IAgentContextCreator.h\"\n\nvoid InvokeIfPresent(IAgentToolCall* call,\n                     void (&consume)(IAgentToolCallResult&)) {\n    if (!call) return;\n    if (auto* result = call->Call()) consume(*result);\n}"
+    }
+  }
+}

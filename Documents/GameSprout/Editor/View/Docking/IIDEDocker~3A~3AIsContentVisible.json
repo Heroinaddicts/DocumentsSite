@@ -1,0 +1,35 @@
+{
+  "id": "edview-69373ed193ea0ffb3e18",
+  "name": "IIDEDocker::IsContentVisible",
+  "description": "判断内容是否在当前标签组中展示。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEDocker::IsContentVisible",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 96,
+          "condition": "",
+          "declaration": "virtual bool IsContentVisible() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "当前内容可见返回 true，非活动标签或面板隐藏返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "停靠面板归主窗。内容菜单和子控件由面板管理，移除内容前先断开相关回调，窗口释放后所有借用失效。",
+      "usage": "安装可见性通知后读取一次。普通 QWidget 可见属性不足以判断停靠组的选中页。",
+      "example": "void Example(IIDEDocker& ui) {\n    if (ui.IsContentVisible()) qDebug() << \"当前标签可见\";\n}"
+    }
+  }
+}

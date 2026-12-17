@@ -1,0 +1,42 @@
+{
+  "id": "edmod-743308304fd86467679f",
+  "name": "BuiltinMaterialPreset",
+  "description": "指定创建材质时的内置着色器预设。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "BuiltinMaterialPreset",
+      "header": "IShaderAuthoring.h",
+      "source": "GameSprout/Module/Interface/IShaderAuthoring.h",
+      "signatures": [
+        {
+          "line": 7,
+          "condition": "",
+          "declaration": "enum class BuiltinMaterialPreset : std::uint8_t { Preview, Lit };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Preview",
+          "type": "BuiltinMaterialPreset",
+          "value": "0",
+          "description": "预览材质。"
+        },
+        {
+          "name": "Lit",
+          "type": "BuiltinMaterialPreset",
+          "value": "1",
+          "description": "受光材质。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "在有效的Assets子目录中选择不冲突的名称。创建后以资产事件确认导入及依赖状态。",
+      "example": "constexpr BuiltinMaterialPreset selected = BuiltinMaterialPreset::Preview;"
+    }
+  }
+}

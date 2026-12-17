@@ -1,0 +1,29 @@
+{
+  "id": "edcore-172ecf03a9fe1ee0722d",
+  "name": "IGameSproutModule",
+  "description": "编辑器业务插件的公共基类，宿主分阶段注入模块上下文。",
+  "order": 133,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutEditor::IGameSproutModule",
+      "header": "GameSproutEditorApi.h",
+      "source": "GameSprout/GameSproutEditor/Api/GameSproutEditorApi.h",
+      "signatures": [
+        {
+          "line": 133,
+          "condition": "",
+          "declaration": "class IGameSproutModule : public IGameSproutEditorT<GameSproutModuleApi>",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由编辑器主线程装配和调度，不能跨线程调用界面或在更新钩子里轮询业务模块。",
+      "lifetime": "接口和上下文由宿主持有，插件仅在自身有效阶段借用。Release中先解绑监听与扩展。",
+      "usage": "宿主传入GameSproutModuleApi，先初始化，再启动。待依赖可用时登记监听。Release必须能处理启动中途失败，先移除监听，再释放对象。",
+      "example": "void inspect(GameSproutEditor::GameSproutModuleApi& api) {\n    if (!api._EditorApi) return;\n    auto* project = api._EditorApi->GetGameSproutModule<IProject>(\"Project\");\n    if (!project) return;\n    const auto root = project->GetProjectRoot();\n}"
+    }
+  }
+}

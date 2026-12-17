@@ -1,0 +1,35 @@
+{
+  "id": "edview-8616182d484c7d94ee7f",
+  "name": "InspectorPanel::Describe",
+  "description": "生成检查器公共标题与操作区的展示数据。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "InspectorPanel::Describe",
+      "header": "InspectorPanel.h",
+      "source": "GameSprout/View/Interface/InspectorPanel.h",
+      "signatures": [
+        {
+          "line": 59,
+          "condition": "",
+          "declaration": "virtual InspectorPresentation Describe() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "InspectorPresentation",
+              "description": "按值返回 InspectorPresentation。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由检查器在 Qt 主线程调用或接收。选择变更可能导致页面刷新，回调结束后重新确认目标。",
+      "lifetime": "扩展实例由功能 View 持有，页面由 Qt 父控件持有。先注销扩展再销毁实现。切换目标或 Deactivate 后不保留资源或运行节点指针。",
+      "usage": "刷新按钮和展示时可能多次调用，应只读已有状态。不要在此重新导入或扫描资源。",
+      "example": "void Example(InspectorPanel& ui) {\n    const auto info = ui.Describe();\n    qDebug() << info.Name << info.State;\n}"
+    }
+  }
+}

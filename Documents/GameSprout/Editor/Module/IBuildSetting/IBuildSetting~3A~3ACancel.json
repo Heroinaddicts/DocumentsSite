@@ -1,0 +1,35 @@
+{
+  "id": "edmod-cfde72f8b5cd175b35e1",
+  "name": "IBuildSetting::Cancel",
+  "description": "申请取消当前操作，已发布的结果不因迟到的取消而撤回。",
+  "order": 214,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IBuildSetting::Cancel",
+      "header": "IBuildSetting.h",
+      "source": "GameSprout/Module/Interface/IBuildSetting.h",
+      "signatures": [
+        {
+          "line": 214,
+          "condition": "",
+          "declaration": "virtual void Cancel() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。申请取消当前操作，已发布的结果不因迟到的取消而撤回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "区分选中的方案与已激活方案。普通构建通过监听状态观察完成，联调准备函数仅冻结构建输入。",
+      "example": "void example(IBuildSetting& service) {\n    service.Cancel();\n}"
+    }
+  }
+}

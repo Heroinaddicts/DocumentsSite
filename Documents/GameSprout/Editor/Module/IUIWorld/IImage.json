@@ -1,0 +1,29 @@
+{
+  "id": "edmod-15ccf8a0c9688a808e99",
+  "name": "IImage",
+  "description": "标识界面图像组件。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IImage",
+      "header": "IUIWorld.h",
+      "source": "GameSprout/Module/Interface/IUIWorld.h",
+      "signatures": [
+        {
+          "line": 16,
+          "condition": "",
+          "declaration": "class IImage : public IComponent",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "这些接口标识界面组件类别，创建游戏界面控件请使用IUIAuthoring。",
+      "example": "auto* selected = dynamic_cast<IImage*>(&component);\nif (!selected) return;"
+    }
+  }
+}

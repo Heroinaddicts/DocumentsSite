@@ -1,0 +1,294 @@
+{
+  "id": "agenttools-vegetation-instances",
+  "name": "vegetation.instances",
+  "description": "现场查询。按植被宿主的文档身份读取一页植被实例、原型和世界变换。",
+  "order": 39,
+  "api": {
+    "RPC": {
+      "kind": "request",
+      "service": "gamesprout",
+      "method": "vegetation.instances",
+      "source": "GameSprout/Tools/Developer/project_access.py",
+      "access": [
+        {
+          "audience": "Internal",
+          "routing": "instance",
+          "permission": "本地 MCP 客户端通过 stdio 连接指定的 gamesprout 进程。启动 mcp_server.py 时须传 --bundle <知识包目录>。再传 --project <工程绝对路径>。Assets 必须是目录，解析后须位于授权工程内。还需 --editor <私有会话文件绝对路径>，编辑器以 --developer-bridge=<同一文件> 打开相同工程。",
+          "example": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"vegetation.instances\",\"arguments\":{\"sceneId\":\"7\",\"fileId\":\"9\",\"limit\":1,\"offset\":1}}}"
+        }
+      ],
+      "timeoutMs": 6000,
+      "request": [
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "defaultValue": "0",
+          "unit": "",
+          "min": "0",
+          "max": "2147483647",
+          "enum": [],
+          "description": "从 0 开始的起始位置。"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "defaultValue": "50",
+          "unit": "项",
+          "min": "1",
+          "max": "200",
+          "enum": [],
+          "description": "单页最多返回的条目数。"
+        },
+        {
+          "name": "sceneId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "字符",
+          "min": "1",
+          "max": "20",
+          "enum": [],
+          "description": "使用 editor.status 或 scene.hierarchy 返回的当前场景身份。按非零 uint64 的十进制字符串传递，不带前导零。"
+        },
+        {
+          "name": "fileId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "字符",
+          "min": "1",
+          "max": "20",
+          "enum": [],
+          "description": "从 vegetation.hosts 取宿主的文件身份，不可传 objectId。按非零 uint64 的十进制字符串传递，不带前导零。"
+        }
+      ],
+      "response": [
+        {
+          "name": "source",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "live-editor"
+          ],
+          "description": "数据来自本次编辑器连接。"
+        },
+        {
+          "name": "result",
+          "type": "object",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "编辑器返回的工具结果。"
+        },
+        {
+          "name": "result.sceneId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "当前场景的运行时身份，十进制字符串。"
+        },
+        {
+          "name": "result.objectId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "当前对象的运行时身份，十进制字符串。"
+        },
+        {
+          "name": "result.fileId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "复核通过的宿主文档身份。"
+        },
+        {
+          "name": "result.cell",
+          "type": "object",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "外部块资源引用。"
+        },
+        {
+          "name": "result.cell.guid",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "资源 GUID，未指定时可为空。"
+        },
+        {
+          "name": "result.cell.localId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "本地子资源身份，十进制字符串。"
+        },
+        {
+          "name": "result.prototype",
+          "type": "object",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "实例实际使用的原型资源引用。"
+        },
+        {
+          "name": "result.prototype.guid",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "资源 GUID，未指定时可为空。"
+        },
+        {
+          "name": "result.prototype.localId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "本地子资源身份，十进制字符串。"
+        },
+        {
+          "name": "result.origin",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "inline",
+            "cellSource"
+          ],
+          "description": "inline 读取组件内联实例，cellSource 通过 TerrainScatter 读取外部块源。"
+        },
+        {
+          "name": "result.total",
+          "type": "integer",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "植被实例总数。"
+        },
+        {
+          "name": "result.offset",
+          "type": "integer",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "本页起始位置。"
+        },
+        {
+          "name": "result.items",
+          "type": "array",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "本页的植被实例。"
+        },
+        {
+          "name": "result.hasMore",
+          "type": "boolean",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "offset 加本页条目数小于 total 时为 true。"
+        },
+        {
+          "name": "result.items[].instanceId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "仅在宿主内有效的十进制实例 ID，避免转换成浮点数。"
+        },
+        {
+          "name": "result.items[].position",
+          "type": "array",
+          "required": true,
+          "defaultValue": null,
+          "unit": "米",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "按 X、Y、Z 排列的世界位置。"
+        },
+        {
+          "name": "result.items[].worldTransform",
+          "type": "array",
+          "required": true,
+          "defaultValue": null,
+          "unit": "元素",
+          "min": "16",
+          "max": "16",
+          "enum": [],
+          "description": "列主序的 4 × 4 世界矩阵，平移量位于从 0 开始的下标 12 到 14。"
+        }
+      ],
+      "event": [],
+      "errors": [],
+      "idempotency": "只读，每次重新读取对应数据。现场可能在两次请求间变化。",
+      "retry": "先核对连接、工程和当前身份。现场已变化时重新读取上游数据，分页从头开始。",
+      "cancel": "没有独立的取消工具。结束等待不保证对端处理已经停止。",
+      "usage": "从 tools/list 确认已授权此工具。用 offset 加上本页 items 的实际长度读取下一页。每页单独查询，场景改变时从头读取。世界变换由宿主世界矩阵乘实例局部矩阵得到。外部数据来自当前块源文件，可能和已发布数据或 GPU 驻留数据不同。示例取自隔离编辑器测试宿主，使用时应重新取得本次工程的标识。\n\n示例通过 tools/call 调用。请求表对应 params.arguments，拒绝额外参数。响应表对应成功返回的 result.structuredContent。失败先查 result.isError 和 content[0].text。文件身份改变、目标不含植被组件、外部块无法读取或所需的 TerrainScatter 服务不可用时拒绝。本地通道交换的等待上限为 6 秒，断线或工程不符时不会退回磁盘查询。",
+      "exampleRequest": "{\"sceneId\":\"7\",\"fileId\":\"9\",\"limit\":1,\"offset\":1}",
+      "exampleResponse": "{\"source\":\"live-editor\",\"result\":{\"cell\":{\"guid\":\"\",\"localId\":\"0\"},\"fileId\":\"9\",\"hasMore\":false,\"items\":[{\"instanceId\":\"9007199254740993\",\"position\":[100002.0005,0,3],\"worldTransform\":[1,0,0,0,0,1,0,0,0,0,1,0,100002.0005,0,3,1]}],\"objectId\":\"10\",\"offset\":1,\"origin\":\"inline\",\"prototype\":{\"guid\":\"12345678123456781234567812345678\",\"localId\":\"9007199254740993\"},\"sceneId\":\"7\",\"total\":2}}",
+      "exampleEvent": ""
+    }
+  }
+}

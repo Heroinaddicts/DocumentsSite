@@ -1,0 +1,60 @@
+{
+  "id": "edmod-67927d07e1e6d1d510aa",
+  "name": "TerrainVegetationTypeDraft",
+  "description": "保存可复用的多部件植被原型草稿。",
+  "order": 60,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "TerrainVegetationTypeDraft",
+      "header": "ITerrainScatter.h",
+      "source": "GameSprout/Module/Interface/ITerrainScatter.h",
+      "signatures": [
+        {
+          "line": 60,
+          "condition": "",
+          "declaration": "struct TerrainVegetationTypeDraft {\n    GameSproutRuntime::ResourceReference Asset,Source;\n    std::string Path,SourceHash;\n    std::vector<GameSproutRuntime::TerrainVegetationPart> Parts;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Asset",
+          "type": "GameSproutRuntime::ResourceReference",
+          "value": "",
+          "description": "原型自身引用，创建时为空。"
+        },
+        {
+          "name": "Source",
+          "type": "GameSproutRuntime::ResourceReference",
+          "value": "",
+          "description": "展平所用的源网格或预制体。"
+        },
+        {
+          "name": "Path",
+          "type": "std::string",
+          "value": "",
+          "description": "相对Assets路径。"
+        },
+        {
+          "name": "SourceHash",
+          "type": "std::string",
+          "value": "",
+          "description": "并发编辑检查所需的原始摘要。"
+        },
+        {
+          "name": "Parts",
+          "type": "std::vector<GameSproutRuntime::TerrainVegetationPart>",
+          "value": "",
+          "description": "带材质和距离区间的绘制部件。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "按地形放置、来源和用途区分归属。成功提交的非空笔触进入场景历史，跨块移动按元素重映射更新选择。",
+      "example": "void inspect(const TerrainVegetationTypeDraft& data) {\n    const auto& field1 = data.Asset;\n    const auto& field2 = data.Source;\n    const auto& field3 = data.Path;\n}"
+    }
+  }
+}

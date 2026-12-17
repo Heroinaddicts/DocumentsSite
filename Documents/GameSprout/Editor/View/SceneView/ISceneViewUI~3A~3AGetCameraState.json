@@ -1,0 +1,35 @@
+{
+  "id": "edview-514c3fc0f7184933df0e",
+  "name": "ISceneViewUI::GetCameraState",
+  "description": "读取 Scene 视口的编辑相机参数。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneViewUI::GetCameraState",
+      "header": "ISceneViewUI.h",
+      "source": "GameSprout/View/Interface/ISceneViewUI.h",
+      "signatures": [
+        {
+          "line": 25,
+          "condition": "",
+          "declaration": "virtual SceneViewCameraState GetCameraState() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "SceneViewCameraState",
+              "description": "返回当前相机状态值，视口未创建时返回默认构造值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "Scene 仅借用工具，销毁前按 owner 注销。回调中的帧、指针及绘制列表只在本次调用内借用，跨帧仅留身份和值。",
+      "usage": "在定位或保存临时导航状态前读取一次。若要基于已呈现帧拾取，请用工具上下文中的 Frame。",
+      "example": "void Example(ISceneViewUI& ui) {\n    const auto state = ui.GetCameraState();\n    qDebug() << state.Position.Y;\n}"
+    }
+  }
+}

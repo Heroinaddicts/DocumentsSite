@@ -1,0 +1,96 @@
+{
+  "id": "edmod-7a4b4333f642f0ec6a29",
+  "name": "ScriptCompileResult",
+  "description": "返回脚本构建的可加载库、字段模式和诊断。",
+  "order": 31,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ScriptCompileResult",
+      "header": "IScriptCompiler.h",
+      "source": "GameSprout/Module/Interface/IScriptCompiler.h",
+      "signatures": [
+        {
+          "line": 31,
+          "condition": "",
+          "declaration": "struct ScriptCompileResult {\n    std::string LibraryPath;\n    std::string LibraryHash;\n    std::string Fingerprint;\n    std::string Diagnostics;\n    std::string ReflectionWarnings;\n    std::vector<GameSproutRuntime::ScriptTypeInfo> Types;\n    std::vector<GameSproutRuntime::GameModuleTypeInfo> Modules;\n    std::string SchemaPath;\n    std::string SchemaHash;\n    bool CacheHit = false;\n    std::string SourcesDirectory;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "LibraryPath",
+          "type": "std::string",
+          "value": "",
+          "description": "候选动态库路径。"
+        },
+        {
+          "name": "LibraryHash",
+          "type": "std::string",
+          "value": "",
+          "description": "供加载前复核的库SHA256。"
+        },
+        {
+          "name": "Fingerprint",
+          "type": "std::string",
+          "value": "",
+          "description": "编译输入指纹。"
+        },
+        {
+          "name": "Diagnostics",
+          "type": "std::string",
+          "value": "",
+          "description": "编译诊断。"
+        },
+        {
+          "name": "ReflectionWarnings",
+          "type": "std::string",
+          "value": "",
+          "description": "反射警告。"
+        },
+        {
+          "name": "Types",
+          "type": "std::vector<GameSproutRuntime::ScriptTypeInfo>",
+          "value": "",
+          "description": "脚本类型描述。"
+        },
+        {
+          "name": "Modules",
+          "type": "std::vector<GameSproutRuntime::GameModuleTypeInfo>",
+          "value": "",
+          "description": "游戏模块描述。"
+        },
+        {
+          "name": "SchemaPath",
+          "type": "std::string",
+          "value": "",
+          "description": "字段模式文件路径。"
+        },
+        {
+          "name": "SchemaHash",
+          "type": "std::string",
+          "value": "",
+          "description": "模式内容摘要。"
+        },
+        {
+          "name": "CacheHit",
+          "type": "bool",
+          "value": "false",
+          "description": "是否命中编译缓存。"
+        },
+        {
+          "name": "SourcesDirectory",
+          "type": "std::string",
+          "value": "",
+          "description": "导出或编译使用的冻结源码目录。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "以完整项目源码、元数据和SDK构建指纹。生成结果按值交付，加载候选库前复核库摘要和字段模式。",
+      "example": "void inspect(const ScriptCompileResult& data) {\n    const auto& field1 = data.LibraryPath;\n    const auto& field2 = data.LibraryHash;\n    const auto& field3 = data.Fingerprint;\n}"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "edview-6f6590d978c1955429db",
+  "name": "IIDEDocker::UnregisterContentVisibilityCallback",
+  "description": "移除指定所有者的内容可见性订阅。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEDocker::UnregisterContentVisibilityCallback",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 100,
+          "condition": "",
+          "declaration": "virtual void UnregisterContentVisibilityCallback(const void* owner) = 0;",
+          "parameters": [
+            {
+              "name": "owner",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "最初注册时使用的地址",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。移除指定所有者的内容可见性订阅。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "停靠面板归主窗。内容菜单和子控件由面板管理，移除内容前先断开相关回调，窗口释放后所有借用失效。",
+      "usage": "在释放回调接收方前调用。未找到对应项不影响其他监听。",
+      "example": "void Example(IIDEDocker& ui, QWidget& owner) {\n    ui.UnregisterContentVisibilityCallback(&owner);\n}"
+    }
+  }
+}

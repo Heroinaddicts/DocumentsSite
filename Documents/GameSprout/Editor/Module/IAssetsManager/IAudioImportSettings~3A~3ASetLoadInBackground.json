@@ -1,0 +1,53 @@
+{
+  "id": "edmod-a28ce3400b188c5dabf0",
+  "name": "IAudioImportSettings::SetLoadInBackground",
+  "description": "设置音频后台加载许可。该选项描述加载策略，不提交编辑器任务。",
+  "order": 132,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAudioImportSettings::SetLoadInBackground",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 132,
+          "condition": "",
+          "declaration": "virtual void SetLoadInBackground(const bool value) = 0;",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "音频后台加载许可。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "该选项描述加载策略，不提交编辑器任务。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。设置音频后台加载许可。该选项描述加载策略，不提交编辑器任务。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "元数据和设置由资产管理器持有，删除源或释放模块前停止借用。跨事件保存GUID，重新查询后再使用。",
+      "usage": "从IAssetMeta取得导入设置并用dynamic_cast核对类型。该选项描述加载策略，不提交编辑器任务。修改设置对象不会自动发布。提交时校验编辑基准并跟踪导入事件。",
+      "example": "void example(IAudioImportSettings& service, const bool value) {\n    service.SetLoadInBackground(value);\n}"
+    }
+  }
+}

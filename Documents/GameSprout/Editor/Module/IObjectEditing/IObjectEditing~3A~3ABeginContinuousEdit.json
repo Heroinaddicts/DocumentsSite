@@ -1,0 +1,80 @@
+{
+  "id": "edmod-d1b8692156432d603e83",
+  "name": "IObjectEditing::BeginContinuousEdit",
+  "description": "锁定属性预览目标并记录原值恢复操作。",
+  "order": 41,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IObjectEditing::BeginContinuousEdit",
+      "header": "IObjectEditing.h",
+      "source": "GameSprout/Module/Interface/IObjectEditing.h",
+      "signatures": [
+        {
+          "line": 41,
+          "condition": "",
+          "declaration": "virtual bool BeginContinuousEdit(const ObjectEditTarget&,const std::string&, const ISceneManager::fSceneEditOperation&,std::string& error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const ObjectEditTarget&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "连续操作的目标。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "历史名称。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const ISceneManager::fSceneEditOperation&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "恢复编辑前状态的操作。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示锁定目标和初始恢复操作，后续必须提交或取消。false时检查目标是否仍可编辑。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "一次性编辑提供执行和撤销操作。连续交互先Begin，再多次Preview，最后Commit或Cancel，失焦时也要结束事务。",
+      "example": "void example(IObjectEditing& service, const ObjectEditTarget& arg1, const std::string& arg2, const ISceneManager::fSceneEditOperation& arg3) {\n    std::string error;\n    if (!service.BeginContinuousEdit(arg1, arg2, arg3, error)) return;\n}"
+    }
+  }
+}

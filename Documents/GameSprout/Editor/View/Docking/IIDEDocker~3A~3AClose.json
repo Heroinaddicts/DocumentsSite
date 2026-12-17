@@ -1,0 +1,35 @@
+{
+  "id": "edview-8ede28e00eb44e59f5e3",
+  "name": "IIDEDocker::Close",
+  "description": "按面板关闭按钮的路径隐藏停靠页。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEDocker::Close",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 107,
+          "condition": "",
+          "declaration": "virtual void Close();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。按面板关闭按钮的路径隐藏停靠页。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "停靠面板归主窗。内容菜单和子控件由面板管理，移除内容前先断开相关回调，窗口释放后所有借用失效。",
+      "usage": "保留附着的内容以便 Activate 再次打开。浮动组没有可见页时一并关闭宿主。默认接口可不处理。",
+      "example": "void Example(IIDEDocker& ui) {\n    ui.Close();\n}"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "edmod-a74170eb5dbeb58fc4d9",
+  "name": "IRuntimeFrameListener::OnRuntimeFrame",
+  "description": "接收实际帧推进事件，按时间增量更新画面。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IRuntimeFrameListener::OnRuntimeFrame",
+      "header": "IRuntimeHost.h",
+      "source": "GameSprout/Module/Interface/IRuntimeHost.h",
+      "signatures": [
+        {
+          "line": 18,
+          "condition": "",
+          "declaration": "virtual void OnRuntimeFrame(const RuntimeFrameEvent&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const RuntimeFrameEvent&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "传递运行时帧进度和模拟状态。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。接收实际帧推进事件，按时间增量更新画面。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "宿主驱动帧事件。区分编辑器模拟和游戏执行会话，在安全点切换执行状态，不能在空闲帧遍历其他模块。先登记监听，再取得初始状态。",
+      "example": "void example(IRuntimeFrameListener& service, const RuntimeFrameEvent& arg1) {\n    service.OnRuntimeFrame(arg1);\n}"
+    }
+  }
+}

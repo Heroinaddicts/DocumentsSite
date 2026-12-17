@@ -1,0 +1,48 @@
+{
+  "id": "edmod-1df255197cd1a55da489",
+  "name": "EditorScriptType",
+  "description": "关联脚本注册信息与作者源文件。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "EditorScriptType",
+      "header": "IScriptEditor.h",
+      "source": "GameSprout/Module/Interface/IScriptEditor.h",
+      "signatures": [
+        {
+          "line": 4,
+          "condition": "",
+          "declaration": "struct EditorScriptType {\n    GameSproutRuntime::ScriptTypeInfo Type;\n    GameSproutRuntime::ResourceReference Source;\n    std::string Path;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Type",
+          "type": "GameSproutRuntime::ScriptTypeInfo",
+          "value": "",
+          "description": "运行时类型说明。"
+        },
+        {
+          "name": "Source",
+          "type": "GameSproutRuntime::ResourceReference",
+          "value": "",
+          "description": "脚本资源引用。"
+        },
+        {
+          "name": "Path",
+          "type": "std::string",
+          "value": "",
+          "description": "相对Assets的源路径。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "选择对象时读取一次快照，再由事件驱动刷新。会话或世界变化后重新定位目标，不能持有旧字段地址。",
+      "example": "void inspect(const EditorScriptType& data) {\n    const auto& field1 = data.Type;\n    const auto& field2 = data.Source;\n    const auto& field3 = data.Path;\n}"
+    }
+  }
+}

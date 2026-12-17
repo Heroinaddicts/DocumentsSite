@@ -1,0 +1,48 @@
+{
+  "id": "edmod-b6394e4aaa076ddd12bd",
+  "name": "eAudioLoadType",
+  "description": "记录音频导入的加载策略。",
+  "order": 86,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "eAudioLoadType",
+      "header": "Define.h",
+      "source": "GameSprout/Module/Interface/Define.h",
+      "signatures": [
+        {
+          "line": 86,
+          "condition": "",
+          "declaration": "enum class eAudioLoadType : uint8_t {\n    DecompressOnLoad,\n    CompressedInMemory,\n    Streaming,\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "DecompressOnLoad",
+          "type": "eAudioLoadType",
+          "value": "0",
+          "description": "加载时解压。"
+        },
+        {
+          "name": "CompressedInMemory",
+          "type": "eAudioLoadType",
+          "value": "1",
+          "description": "压缩数据驻留内存。"
+        },
+        {
+          "name": "Streaming",
+          "type": "eAudioLoadType",
+          "value": "2",
+          "description": "按流读取。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "导入器决定处理流程。查询具体产物时使用GUID、LocalID和eAssetType，不能用枚举数值强转推断资产类型。",
+      "example": "constexpr eAudioLoadType selected = eAudioLoadType::DecompressOnLoad;"
+    }
+  }
+}

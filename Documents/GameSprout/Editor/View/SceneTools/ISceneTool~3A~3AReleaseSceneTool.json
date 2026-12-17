@@ -1,0 +1,58 @@
+{
+  "id": "edview-326a048d8cc2f58be19b",
+  "name": "ISceneTool::ReleaseSceneTool",
+  "description": "转发左键抬起并结束工具自己的交互。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneTool::ReleaseSceneTool",
+      "header": "ISceneTool.h",
+      "source": "GameSprout/View/Interface/ISceneTool.h",
+      "signatures": [
+        {
+          "line": 25,
+          "condition": "",
+          "declaration": "virtual bool ReleaseSceneTool(const SceneToolContext&,const SceneToolPointer&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const SceneToolContext&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前帧及场景身份",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const SceneToolPointer&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "抬起位置，可能与前一次事件相同",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示消费事件并让宿主释放捕获，false 继续尝试内置编辑。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Scene 视口的主线程事件或绘制期间调用。切换工具可同步触发取消和停用。",
+      "lifetime": "Scene 仅借用工具，销毁前按 owner 注销。回调中的帧、指针及绘制列表只在本次调用内借用，跨帧仅留身份和值。",
+      "usage": "返回值表达是否接管事件。事务失败另行报告错误。只补真正移动的末点，避免同一像素重复施加笔刷。",
+      "example": "void Example(ISceneTool& ui, const SceneToolContext& ctx, const SceneToolPointer& p) {\n    if (ui.ReleaseSceneTool(ctx, p)) qDebug() << \"工具已处理抬起\";\n}"
+    }
+  }
+}

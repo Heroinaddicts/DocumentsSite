@@ -1,0 +1,85 @@
+{
+  "id": "edmod-0126f4f2f9be4eaf40ce",
+  "name": "IScriptEditor::CreateModule",
+  "description": "创建游戏模块的头和实现文件，拒绝覆盖已有源或元数据。",
+  "order": 147,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IScriptEditor::CreateModule",
+      "header": "IScriptEditor.h",
+      "source": "GameSprout/Module/Interface/IScriptEditor.h",
+      "signatures": [
+        {
+          "line": 147,
+          "condition": "",
+          "declaration": "virtual bool CreateModule(const std::string& relativeDirectory, const std::string& name, std::string& relativePath, std::string& error);",
+          "parameters": [
+            {
+              "name": "relativeDirectory",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "Assets下的目标相对目录。",
+              "constraints": []
+            },
+            {
+              "name": "name",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "创建或查询使用的名称。",
+              "constraints": []
+            },
+            {
+              "name": "relativePath",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "写入工程内的相对路径。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true时写入工程内的相对路径。false时检查错误，不能使用未完成的输出。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "操作未能完成，返回false。",
+          "effect": "检查错误文本及当前编辑目标，成功前不使用输出结果。"
+        }
+      ],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "选择对象时读取一次快照，再由事件驱动刷新。会话或世界变化后重新定位目标，不能持有旧字段地址。",
+      "example": "void example(IScriptEditor& service, const std::string& relativeDirectory, const std::string& name, std::string& relativePath) {\n    std::string error;\n    if (!service.CreateModule(relativeDirectory, name, relativePath, error)) return;\n}"
+    }
+  }
+}

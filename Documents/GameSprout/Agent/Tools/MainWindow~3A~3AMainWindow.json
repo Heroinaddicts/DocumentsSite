@@ -1,0 +1,57 @@
+{
+  "id": "agenttools-main-window-create",
+  "name": "MainWindow::MainWindow",
+  "description": "初始化窗口、输入事件处理和发送按钮，保存应用程序参数供后续本地查询使用。",
+  "order": 111,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "MainWindow::MainWindow",
+      "header": "MainWindow.h",
+      "source": "GameSprout/GameSproutAgent/MainWindow.h",
+      "signatures": [
+        {
+          "line": 18,
+          "condition": "",
+          "declaration": "explicit MainWindow(QWidget* parent = nullptr,\n                        const QStringList& arguments = QCoreApplication::arguments());",
+          "parameters": [
+            {
+              "name": "parent",
+              "type": "QWidget*",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "nullptr",
+              "nullable": true,
+              "unit": "",
+              "description": "父控件。默认创建独立窗口。",
+              "constraints": []
+            },
+            {
+              "name": "arguments",
+              "type": "const QStringList&",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "QCoreApplication::arguments()",
+              "nullable": null,
+              "unit": "",
+              "description": "启动参数列表。传入自定义列表时可用 --docs-config=<绝对 JSON 文件路径> 指定配置。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "缺少配置文件或配置无效",
+          "effect": "不阻止窗口构造，在发送文档命令时显示错误。"
+        }
+      ],
+      "threading": "在 QApplication 已初始化的 GUI 线程创建、操作和销毁窗口。",
+      "lifetime": "arguments 复制到窗口成员中。子控件和每次查询对象由窗口管理。",
+      "usage": "构造后由调用者决定是否 show。等到发送显式命令时才读取配置。默认读取程序目录里的 GameSproutDocs.json。可传一次 --docs-config=<绝对 JSON 文件路径> 指定配置。文件上限 64 KiB，只接受 python、server、bundle 三个非空路径字符串。相对路径按配置文件目录解析，前两项应为现有文件，最后一项应为知识包目录。",
+      "example": "int main(int argc, char* argv[]) {\n    QApplication app(argc, argv);\n    MainWindow window(nullptr, app.arguments());\n    window.show();\n    return app.exec();\n}"
+    }
+  }
+}

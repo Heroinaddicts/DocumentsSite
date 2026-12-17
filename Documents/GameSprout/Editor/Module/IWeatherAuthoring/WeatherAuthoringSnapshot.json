@@ -1,0 +1,60 @@
+{
+  "id": "edmod-1d3d13b1ebf714bd458e",
+  "name": "WeatherAuthoringSnapshot",
+  "description": "读取当前场景天气和独立预览状态。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "WeatherAuthoringSnapshot",
+      "header": "IWeatherAuthoring.h",
+      "source": "GameSprout/Module/Interface/IWeatherAuthoring.h",
+      "signatures": [
+        {
+          "line": 7,
+          "condition": "",
+          "declaration": "struct WeatherAuthoringSnapshot",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "SceneID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "场景ID。"
+        },
+        {
+          "name": "Editable",
+          "type": "bool",
+          "value": "false",
+          "description": "能否写入作者数据。"
+        },
+        {
+          "name": "PreviewAvailable",
+          "type": "bool",
+          "value": "false",
+          "description": "是否支持预览。"
+        },
+        {
+          "name": "PreviewPlaying",
+          "type": "bool",
+          "value": "false",
+          "description": "预览时钟是否在运行。"
+        },
+        {
+          "name": "Settings",
+          "type": "GameSproutRuntime::WeatherSettings",
+          "value": "",
+          "description": "场景天气设置。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "将预览和作者数据分开。试看外观或时间后明确应用或重置，场景变动后重读预览能力。",
+      "example": "void inspect(const WeatherAuthoringSnapshot& data) {\n    const auto& field1 = data.SceneID;\n    const auto& field2 = data.Editable;\n    const auto& field3 = data.PreviewAvailable;\n}"
+    }
+  }
+}

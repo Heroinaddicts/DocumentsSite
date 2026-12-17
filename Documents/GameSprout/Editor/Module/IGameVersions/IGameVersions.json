@@ -1,0 +1,29 @@
+{
+  "id": "edmod-6d80259390b718083a1b",
+  "name": "IGameVersions",
+  "description": "查询本地双端版本，申请保留、删除或清理，并为后台任务提供捕获与恢复服务。",
+  "order": 60,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IGameVersions",
+      "header": "IGameVersions.h",
+      "source": "GameSprout/Module/Interface/IGameVersions.h",
+      "signatures": [
+        {
+          "line": 60,
+          "condition": "",
+          "declaration": "class IGameVersions : public GameSproutEditor::IGameSproutModule",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "版本ID使用完整的64位小写十六进制摘要。调用方持有租约期间不要删除该版，保留标记不能替代外部归档。",
+      "example": "auto* service = editor.GetGameSproutModule<IGameVersions>(\"GameVersions\");\nif (!service) return;"
+    }
+  }
+}

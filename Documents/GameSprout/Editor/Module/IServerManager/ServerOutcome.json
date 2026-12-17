@@ -1,0 +1,60 @@
+{
+  "id": "edmod-e87f70f9c492c194894f",
+  "name": "ServerOutcome",
+  "description": "区分请求完成与需要用户决定的结果。",
+  "order": 76,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "ServerOutcome",
+      "header": "IServerManager.h",
+      "source": "GameSprout/Module/Interface/IServerManager.h",
+      "signatures": [
+        {
+          "line": 76,
+          "condition": "",
+          "declaration": "enum class ServerOutcome { Success, Failed, NeedPassword, UnknownHost, MissingDirectory };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Success",
+          "type": "ServerOutcome",
+          "value": "0",
+          "description": "操作完成。"
+        },
+        {
+          "name": "Failed",
+          "type": "ServerOutcome",
+          "value": "1",
+          "description": "操作失败。"
+        },
+        {
+          "name": "NeedPassword",
+          "type": "ServerOutcome",
+          "value": "2",
+          "description": "需要补充认证信息。"
+        },
+        {
+          "name": "UnknownHost",
+          "type": "ServerOutcome",
+          "value": "3",
+          "description": "需确认未知主机指纹。"
+        },
+        {
+          "name": "MissingDirectory",
+          "type": "ServerOutcome",
+          "value": "4",
+          "description": "指定目录不存在。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "使用登记ID定位目标。目录操作的请求号关联进度和完成，登录凭据不得写入日志，指纹须用户明确核对。",
+      "example": "constexpr ServerOutcome selected = ServerOutcome::Success;"
+    }
+  }
+}

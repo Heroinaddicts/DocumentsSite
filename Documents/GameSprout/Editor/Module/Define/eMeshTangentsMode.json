@@ -1,0 +1,48 @@
+{
+  "id": "edmod-c87a2bfa0118a0c253fc",
+  "name": "eMeshTangentsMode",
+  "description": "决定网格切线来源。",
+  "order": 112,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "eMeshTangentsMode",
+      "header": "Define.h",
+      "source": "GameSprout/Module/Interface/Define.h",
+      "signatures": [
+        {
+          "line": 112,
+          "condition": "",
+          "declaration": "enum class eMeshTangentsMode : uint8_t {\n    Import,\n    Calculate,\n    None,\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Import",
+          "type": "eMeshTangentsMode",
+          "value": "0",
+          "description": "读取源切线。"
+        },
+        {
+          "name": "Calculate",
+          "type": "eMeshTangentsMode",
+          "value": "1",
+          "description": "重新计算切线。"
+        },
+        {
+          "name": "None",
+          "type": "eMeshTangentsMode",
+          "value": "2",
+          "description": "不生成切线。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "导入器决定处理流程。查询具体产物时使用GUID、LocalID和eAssetType，不能用枚举数值强转推断资产类型。",
+      "example": "constexpr eMeshTangentsMode selected = eMeshTangentsMode::Import;"
+    }
+  }
+}

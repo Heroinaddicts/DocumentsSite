@@ -1,0 +1,29 @@
+{
+  "id": "edmod-6b538643b8e3ec6c5c23",
+  "name": "ILightingBaker",
+  "description": "提交反射探针或间接光照烘焙，跟踪采集、过滤、导入和结果应用。",
+  "order": 37,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ILightingBaker",
+      "header": "ILightingBaker.h",
+      "source": "GameSprout/Module/Interface/ILightingBaker.h",
+      "signatures": [
+        {
+          "line": 37,
+          "condition": "",
+          "declaration": "class ILightingBaker : public GameSproutEditor::IGameSproutModule",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "采集、过滤、导入分别报告进度。烘焙生成独立资产并通过一次可撤销编辑赋给目标，采集结束仍需等待导入。",
+      "example": "auto* service = editor.GetGameSproutModule<ILightingBaker>(\"LightingBaker\");\nif (!service) return;"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "edview-0c9fa143c022eff7e459",
+  "name": "IMultiplayerUI::ShowInstances",
+  "description": "显示多人运行的实例管理窗口。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IMultiplayerUI::ShowInstances",
+      "header": "IMultiplayerUI.h",
+      "source": "GameSprout/View/Interface/IMultiplayerUI.h",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "virtual void ShowInstances() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。显示多人运行的实例管理窗口。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "管理窗口尚未初始化",
+          "effect": "没有可打开的窗口，先完成 View 初始化。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "窗口由 MultiplayerUI 复用，打开窗口不取得实例或会话的所有权。",
+      "usage": "在运行或诊断连接时查看实例、客户端与 Hosting 状态。Show 只恢复顶部控件。Hide 会隐藏实例窗口并取消待确认的停止操作。",
+      "example": "void Example(IMultiplayerUI& ui) {\n    ui.ShowInstances();\n}"
+    }
+  }
+}

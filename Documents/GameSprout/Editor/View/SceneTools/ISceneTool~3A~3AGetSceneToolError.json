@@ -1,0 +1,35 @@
+{
+  "id": "edview-dc3256a8e352b36e4030",
+  "name": "ISceneTool::GetSceneToolError",
+  "description": "向视口提供工具当前可显示的错误。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneTool::GetSceneToolError",
+      "header": "ISceneTool.h",
+      "source": "GameSprout/View/Interface/ISceneTool.h",
+      "signatures": [
+        {
+          "line": 28,
+          "condition": "",
+          "declaration": "virtual std::string GetSceneToolError() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::string",
+              "description": "返回 UTF-8 说明，空串表示没有错误。默认返回空。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Scene 视口的主线程事件或绘制期间调用。切换工具可同步触发取消和停用。",
+      "lifetime": "Scene 仅借用工具，销毁前按 owner 注销。回调中的帧、指针及绘制列表只在本次调用内借用，跨帧仅留身份和值。",
+      "usage": "视口在绘制后且工具仍活动时读取，非空时报告。恢复后清除旧错误，避免持续显示过时说明。",
+      "example": "void Example(ISceneTool& ui) {\n    const auto message = ui.GetSceneToolError();\n    if (!message.empty()) qWarning() << QString::fromStdString(message);\n}"
+    }
+  }
+}

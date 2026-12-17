@@ -1,0 +1,34 @@
+{
+  "id": "edcore-c216766a84fd017988cf",
+  "name": "GameSproutModuleEntryName",
+  "description": "给出动态库加载器查找业务模块入口时使用的C符号名。",
+  "order": 173,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "GameSproutModuleEntryName",
+      "header": "GameSproutEditorApi.h",
+      "source": "GameSprout/GameSproutEditor/Api/GameSproutEditorApi.h",
+      "signatures": [
+        {
+          "line": 173,
+          "condition": "",
+          "declaration": "#define GameSproutModuleEntryName \"GetModule\"",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "导出名称不匹配或符号不可见。",
+          "effect": "宿主找不到约定入口，无法通过该动态库取得插件实例。"
+        }
+      ],
+      "threading": "由编辑器主线程装配和调度，不能跨线程调用界面或在更新钩子里轮询业务模块。",
+      "lifetime": "入口返回动态库的静态对象地址，宿主不直接删除，模块卸载后地址失效。",
+      "usage": "每个动态库只提供一个同类入口。用括号包围导出函数名，避免同名查询宏展开。",
+      "example": "const char* entry = GameSproutModuleEntryName;"
+    }
+  }
+}

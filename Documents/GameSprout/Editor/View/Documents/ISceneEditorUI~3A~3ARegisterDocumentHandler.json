@@ -1,0 +1,85 @@
+{
+  "id": "edview-31ee6551ca408804ca29",
+  "name": "ISceneEditorUI::RegisterDocumentHandler",
+  "description": "把一个功能文档的活动判定、保存和关闭操作接入菜单。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneEditorUI::RegisterDocumentHandler",
+      "header": "ISceneEditorUI.h",
+      "source": "GameSprout/View/Interface/ISceneEditorUI.h",
+      "signatures": [
+        {
+          "line": 17,
+          "condition": "",
+          "declaration": "virtual bool RegisterDocumentHandler(const void*,const fDocumentActive&,const fDocumentSave&,const fDocumentClose&);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "非空且未注册的功能方身份",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const fDocumentActive&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "判定当前活动文档",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const fDocumentSave&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接管保存的函数",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const fDocumentClose&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "处理关闭及后续动作的函数",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "注册成功返回 true 并刷新菜单。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "参数为空或 owner 已注册",
+          "effect": "返回 false，不替换原处理器。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "由编辑器持有。退出时先注销文档处理器。队列操作需检查宿主仍在、目标文档未被替换。",
+      "usage": "在 Launch 注册一组完整函数，文档切换后主动刷新菜单。",
+      "example": "void Example(ISceneEditorUI& ui, QWidget& owner, ISceneEditorUI::fDocumentActive active, ISceneEditorUI::fDocumentSave save, ISceneEditorUI::fDocumentClose close) {\n    if (!ui.RegisterDocumentHandler(&owner, active, save, close)) return;\n}"
+    }
+  }
+}

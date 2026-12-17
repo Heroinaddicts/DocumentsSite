@@ -1,0 +1,47 @@
+{
+  "id": "edmod-3cda27382a1ea093fff7",
+  "name": "IObjectEditing::CancelContinuousEdit",
+  "description": "放弃预览并恢复开始时的属性。",
+  "order": 46,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IObjectEditing::CancelContinuousEdit",
+      "header": "IObjectEditing.h",
+      "source": "GameSprout/Module/Interface/IObjectEditing.h",
+      "signatures": [
+        {
+          "line": 46,
+          "condition": "",
+          "declaration": "virtual bool CancelContinuousEdit(std::string& error);",
+          "parameters": [
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "放弃预览并恢复开始时的属性。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "一次性编辑提供执行和撤销操作。连续交互先Begin，再多次Preview，最后Commit或Cancel，失焦时也要结束事务。",
+      "example": "void example(IObjectEditing& service) {\n    std::string error;\n    auto current = service.CancelContinuousEdit(error);\n}"
+    }
+  }
+}

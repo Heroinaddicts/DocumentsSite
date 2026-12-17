@@ -1,0 +1,80 @@
+{
+  "id": "edview-ff42b3bbf100a26f8735",
+  "name": "IHierarchyUI::SelectTerrainScatterGroup",
+  "description": "按地形与资源高亮虚拟植被行，或清除分组高亮。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IHierarchyUI::SelectTerrainScatterGroup",
+      "header": "IHierarchyUI.h",
+      "source": "GameSprout/View/Interface/IHierarchyUI.h",
+      "signatures": [
+        {
+          "line": 39,
+          "condition": "",
+          "declaration": "virtual bool SelectTerrainScatterGroup(uint64_t sceneID,uint64_t terrainRootObjectID, const GameSproutRuntime::ResourceReference& source);",
+          "parameters": [
+            {
+              "name": "sceneID",
+              "type": "uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前场景实例 ID",
+              "constraints": []
+            },
+            {
+              "name": "terrainRootObjectID",
+              "type": "uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "地形根实例 ID，传 0 走清除路径",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "0",
+                  "description": "与空资源一起使用，清除分组高亮。"
+                }
+              ]
+            },
+            {
+              "name": "source",
+              "type": "const GameSproutRuntime::ResourceReference&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "精确匹配的资源引用，清除时与根 ID 0 一起传空引用",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "有效非空植被组被选择或成功清除返回 true。选中组会清空普通对象和资源选择并展开地形根。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "模型未就绪、场景不匹配、分组为空或对应独立建筑",
+          "effect": "返回 false，不把普通对象当作虚拟组。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "Launch 注册，Release 先按原 owner 注销全组扩展，再销毁捕获对象和页面。上下文只含身份值，执行操作前重新确认目标。",
+      "usage": "组没有独立对象 ID。取消时使用根 ID 为 0 且来源为空的组合，只传空来源而保留原根会走匹配校验。",
+      "example": "void Example(IHierarchyUI& ui, std::uint64_t scene) {\n    if (!ui.SelectTerrainScatterGroup(scene, 0, {})) return;\n}"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": "edmod-16846889c8d14200a99d",
+  "name": "ReusablePlayBuild",
+  "description": "在普通本机构建前允许回调恢复已验证的双端包。",
+  "order": 187,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "ReusablePlayBuild",
+      "header": "IBuildSetting.h",
+      "source": "GameSprout/Module/Interface/IBuildSetting.h",
+      "signatures": [
+        {
+          "line": 187,
+          "condition": "",
+          "declaration": "using ReusablePlayBuild = std::function<bool(const std::string& stagingRoot, const std::function<bool()>& cancelled, const TryReusePlay& reuse, std::string& error)>;",
+          "parameters": [
+            {
+              "name": "stagingRoot",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次独占的空白暂存根，传UTF-8绝对路径。",
+              "constraints": []
+            },
+            {
+              "name": "cancelled",
+              "type": "const std::function<bool ()>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "返回true请求协作式取消的检查函数。",
+              "constraints": []
+            },
+            {
+              "name": "reuse",
+              "type": "const TryReusePlay&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "按输入键尝试恢复已有版本的回调。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示独占目录已有一套通过复用或构建得到的双端包。false时读取本次错误说明。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在Foundation TaskApi工作任务内同步执行，避免阻塞界面。仅使用已冻结输入和允许跨线程持有的服务。",
+      "lifetime": "准备阶段冻结项目输入，生成的组包函数交给一个工作任务使用。完成或取消后由会话清理暂存目录。",
+      "usage": "输入为一次组包任务专用。组包结束前不能释放编译器和导入管线。成果含Server/HostingBuild.json和Client下的本机播放器。复用未命中须保持暂存目录为空。",
+      "example": "void example(const ReusablePlayBuild& handler, const std::string& stagingRoot, const std::function<bool ()>& cancelled, const TryReusePlay& reuse) {\n    if (!handler) return;\n    std::string error;\n    if (!handler(stagingRoot, cancelled, reuse, error)) return;\n}"
+    }
+  }
+}

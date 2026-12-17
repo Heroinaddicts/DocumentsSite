@@ -1,0 +1,108 @@
+{
+  "id": "edmod-da609ae2b4a3f9340b99",
+  "name": "IPrimitiveAuthoring::CanCreate",
+  "description": "检查当前线程、执行状态和父节点是否允许创建几何体。可在打开层级菜单时决定是否启用创建项。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IPrimitiveAuthoring::CanCreate",
+      "header": "IPrimitiveAuthoring.h",
+      "source": "GameSprout/Module/Interface/IPrimitiveAuthoring.h",
+      "signatures": [
+        {
+          "line": 9,
+          "condition": "",
+          "declaration": "virtual bool CanCreate(std::uint64_t sceneID,std::uint64_t parentID,std::string& error) const = 0;",
+          "parameters": [
+            {
+              "name": "sceneID",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "活动场景的运行实例 ID，取自 ISceneManager::GetActiveScene() 返回场景的 GetInstanceID()。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "必须与调用时的活动场景匹配。即使 parentID 为 0，也必须提供正确的 sceneID。"
+                }
+              ]
+            },
+            {
+              "name": "parentID",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收新节点的父对象运行实例 ID。使用当前文档中的运行身份，不传持久化 FileID。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "0",
+                  "description": "使用 ISceneManager::GetDocumentContentRoot() 返回的内容根。"
+                },
+                {
+                  "operator": "special",
+                  "value": "sceneID",
+                  "description": "与传 0 等效。临时文档指定了内容根时，实际父级是该节点。"
+                },
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "其他值必须能解析为活动场景中的内容根或其后代。同场景内位于内容根以外的节点也会被拒绝。"
+                }
+              ]
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "检查前清空。失败时写入首个未满足条件的原因，可用作创建项的禁用提示。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示当前可以向该父级发起创建，error 为空。false 表示检查未通过。此调用不创建对象、不占用编辑事务，也不检查几何体类型。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "模块未就绪、调用线程不符、Runtime 正在执行或宿主帧仍在进行。",
+          "effect": "返回 false。待模块就绪后，在主线程的帧外空闲阶段重试。"
+        },
+        {
+          "when": "播放状态不是 EditorPlayState::Edit，或 IsPlaySessionActive() 为 true。",
+          "effect": "停止游戏并等待返回编辑态。暂停游戏仍不能创建。"
+        },
+        {
+          "when": "ISceneManager::HasTransformEdit() 为 true。",
+          "effect": "先提交或取消变换拖拽。"
+        },
+        {
+          "when": "活动场景缺失或 ID 不匹配，内容根或父节点无法解析，或父节点不在当前文档子树中。",
+          "effect": "重新读取活动文档及其层级上下文，避免沿用旧场景或节点的实例 ID。"
+        }
+      ],
+      "threading": "必须在初始化该模块的编辑器主线程调用。Runtime 的 IsExecuting() 和宿主的 IsFrameActive() 都须为 false。",
+      "lifetime": "检查结果只对当前状态有效。方法不持有父节点，场景切换、节点被删或开始播放后都需重新判断。",
+      "usage": "先确认播放状态为 EditorPlayState::Edit，场景没有活动播放会话和变换编辑。菜单启用后，点击时重新取得当前场景与父节点 ID。CreatePrimitive 会再次执行检查，仍需处理其失败结果。",
+      "example": "#include \"IPrimitiveAuthoring.h\"\n#include \"ISceneManager.h\"\n\nbool canAddChild(IPrimitiveAuthoring& author, ISceneManager& scenes,\n                 std::uint64_t parentID, std::string& reason) {\n    auto* scene = scenes.GetActiveScene();\n    if (!scene) {\n        reason = \"没有活动场景\";\n        return false;\n    }\n    return author.CanCreate(scene->GetInstanceID(), parentID, reason);\n}"
+    }
+  }
+}

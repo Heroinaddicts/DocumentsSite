@@ -1,0 +1,29 @@
+{
+  "id": "edmod-7387449a2194135f55e2",
+  "name": "ILightingAuthoring",
+  "description": "在当前场景创建灯光、编辑光源及环境光照，必要时请求更新阴影。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ILightingAuthoring",
+      "header": "ILightingAuthoring.h",
+      "source": "GameSprout/Module/Interface/ILightingAuthoring.h",
+      "signatures": [
+        {
+          "line": 19,
+          "condition": "",
+          "declaration": "class ILightingAuthoring : public GameSproutEditor::IGameSproutModule",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "创建前核对编辑能力，修改时使用当前对象与组件身份。编辑成功后跟随场景事件更新显示。",
+      "example": "auto* service = editor.GetGameSproutModule<ILightingAuthoring>(\"LightingAuthoring\");\nif (!service) return;"
+    }
+  }
+}

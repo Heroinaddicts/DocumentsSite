@@ -1,0 +1,60 @@
+{
+  "id": "edview-ddda5f8876ab6557e4a7",
+  "name": "SceneToolContext",
+  "description": "描述一次工具调用可用的活动场景、呈现相机与吸附参数。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "SceneToolContext",
+      "header": "ISceneTool.h",
+      "source": "GameSprout/View/Interface/ISceneTool.h",
+      "signatures": [
+        {
+          "line": 5,
+          "condition": "",
+          "declaration": "struct SceneToolContext {\n    GameSproutRuntime::IGameSproutRuntime* Runtime = nullptr;\n    std::uint64_t SceneID = 0;\n    GameSproutRuntime::RenderedCamera Frame;\n    double SnapDistance = 1.0;\n    float PixelRatio = 1.0f;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Runtime",
+          "type": "GameSproutRuntime::IGameSproutRuntime*",
+          "value": "nullptr",
+          "description": "当前 Runtime 借用指针，未建立时可空"
+        },
+        {
+          "name": "SceneID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "当前活动场景实例 ID"
+        },
+        {
+          "name": "Frame",
+          "type": "GameSproutRuntime::RenderedCamera",
+          "value": "",
+          "description": "最近可用的 RenderedCamera，含实际渲染目标尺寸"
+        },
+        {
+          "name": "SnapDistance",
+          "type": "double",
+          "value": "1.0",
+          "description": "工具吸附步距，世界单位米"
+        },
+        {
+          "name": "PixelRatio",
+          "type": "float",
+          "value": "1.0f",
+          "description": "输出宽度与逻辑宽度之比，用于把逻辑尺寸换为物理像素"
+        }
+      ],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "仅供本次回调，不能持有 Runtime 节点指针。跨帧重新读取帧和场景身份。",
+      "usage": "路由器核对呈现帧和活动场景的实例 ID 后才派发。用 Frame.Camera、Width 与 Height 成套投影。",
+      "example": "void Example(const SceneToolContext& ctx) {\n    if (!ctx.Runtime || ctx.Frame.SceneID != ctx.SceneID) return;\n    qDebug() << ctx.Frame.Width << ctx.Frame.Height;\n}"
+    }
+  }
+}

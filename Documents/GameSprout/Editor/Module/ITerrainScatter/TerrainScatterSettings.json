@@ -1,0 +1,96 @@
+{
+  "id": "edmod-aba697aa854f56efea00",
+  "name": "TerrainScatterSettings",
+  "description": "指定本次散布的资源、密度和随机变化。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "TerrainScatterSettings",
+      "header": "ITerrainScatter.h",
+      "source": "GameSprout/Module/Interface/ITerrainScatter.h",
+      "signatures": [
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "struct TerrainScatterSettings {\n    GameSproutRuntime::ResourceReference Source;\n    double Radius=2.;\n    std::uint32_t Density=3;\n    double Spacing=2.;\n    float MinScale=1.f,MaxScale=1.f,MinYaw=0.f,MaxYaw=360.f;\n    std::uint32_t Seed=1;\n    TerrainScatterMode Mode=TerrainScatterMode::Paint;\n    TerrainScatterPurpose Purpose=TerrainScatterPurpose::Vegetation;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Source",
+          "type": "GameSproutRuntime::ResourceReference",
+          "value": "",
+          "description": "来源资源引用。"
+        },
+        {
+          "name": "Radius",
+          "type": "double",
+          "value": "2.",
+          "description": "影响半径，米。"
+        },
+        {
+          "name": "Density",
+          "type": "std::uint32_t",
+          "value": "3",
+          "description": "每次落笔候选数1到64，首个为中心。"
+        },
+        {
+          "name": "Spacing",
+          "type": "double",
+          "value": "2.",
+          "description": "两次落笔的移动间距，米。"
+        },
+        {
+          "name": "MinScale",
+          "type": "float",
+          "value": "1.f",
+          "description": "最小等比缩放。"
+        },
+        {
+          "name": "MaxScale",
+          "type": "float",
+          "value": "1.f",
+          "description": "最大等比缩放。"
+        },
+        {
+          "name": "MinYaw",
+          "type": "float",
+          "value": "0.f",
+          "description": "最小偏航角，度。"
+        },
+        {
+          "name": "MaxYaw",
+          "type": "float",
+          "value": "360.f",
+          "description": "最大偏航角，度。"
+        },
+        {
+          "name": "Seed",
+          "type": "std::uint32_t",
+          "value": "1",
+          "description": "可复现的随机种子。"
+        },
+        {
+          "name": "Mode",
+          "type": "TerrainScatterMode",
+          "value": "TerrainScatterMode::Paint",
+          "description": "增加或擦除。"
+        },
+        {
+          "name": "Purpose",
+          "type": "TerrainScatterPurpose",
+          "value": "TerrainScatterPurpose::Vegetation",
+          "description": "实例归属方式。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "按地形放置、来源和用途区分归属。成功提交的非空笔触进入场景历史，跨块移动按元素重映射更新选择。",
+      "example": "void inspect(const TerrainScatterSettings& data) {\n    const auto& field1 = data.Source;\n    const auto& field2 = data.Radius;\n    const auto& field3 = data.Density;\n}"
+    }
+  }
+}

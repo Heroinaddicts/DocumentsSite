@@ -1,0 +1,96 @@
+{
+  "id": "edmod-f3635b4218d67b1631bf",
+  "name": "IShaderAuthoring::CreateMaterial",
+  "description": "基于选定着色器资源创建材质源。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IShaderAuthoring::CreateMaterial",
+      "header": "IShaderAuthoring.h",
+      "source": "GameSprout/Module/Interface/IShaderAuthoring.h",
+      "signatures": [
+        {
+          "line": 19,
+          "condition": "",
+          "declaration": "virtual bool CreateMaterial(const std::string& directory,const std::string& name, const GameSproutRuntime::ResourceReference& shaderSelection,std::string& path,std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "directory",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "目标目录，相对项目Assets的目录路径。",
+              "constraints": []
+            },
+            {
+              "name": "name",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "创建或查询使用的名称。",
+              "constraints": []
+            },
+            {
+              "name": "shaderSelection",
+              "type": "const GameSproutRuntime::ResourceReference&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "选中的着色器资产。",
+              "constraints": []
+            },
+            {
+              "name": "path",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "写入项目中的资源路径。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true时写入项目中的资源路径。false时检查错误，不能使用未完成的输出。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "操作未能完成，返回false。",
+          "effect": "检查错误文本及当前编辑目标，成功前不使用输出结果。"
+        }
+      ],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "在有效的Assets子目录中选择不冲突的名称。创建后以资产事件确认导入及依赖状态。",
+      "example": "void example(IShaderAuthoring& service, const std::string& directory, const std::string& name, const GameSproutRuntime::ResourceReference& shaderSelection, std::string& path) {\n    std::string error;\n    if (!service.CreateMaterial(directory, name, shaderSelection, path, error)) return;\n}"
+    }
+  }
+}

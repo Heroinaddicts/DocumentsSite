@@ -1,0 +1,47 @@
+{
+  "id": "edmod-730cf9b41e94b90b0152",
+  "name": "MultiplayerSessionState::operator==",
+  "description": "逐字段比较两个MultiplayerSessionState值是否相等。",
+  "order": 54,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "MultiplayerSessionState::operator==",
+      "header": "IMultiplayerSession.h",
+      "source": "GameSprout/Module/Interface/IMultiplayerSession.h",
+      "signatures": [
+        {
+          "line": 54,
+          "condition": "",
+          "declaration": "bool operator==(const MultiplayerSessionState&) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const MultiplayerSessionState&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "同类型的比较对象。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "逐字段比较两个MultiplayerSessionState值是否相等。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "本机Hosting跟随编辑器，远程控制器仅属于一局。状态始终对应所选ServerId，Active清除前不要重复启动。",
+      "example": "bool compare(const MultiplayerSessionState& left, const MultiplayerSessionState& right) {\n    return left == right;\n}"
+    }
+  }
+}

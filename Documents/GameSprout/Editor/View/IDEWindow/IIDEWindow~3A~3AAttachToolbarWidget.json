@@ -1,0 +1,52 @@
+{
+  "id": "edview-248744ff70ab6641c417",
+  "name": "IIDEWindow::AttachToolbarWidget",
+  "description": "挂入并显示主工具条上的独立控件。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEWindow::AttachToolbarWidget",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 142,
+          "condition": "",
+          "declaration": "virtual bool AttachToolbarWidget(QWidget* widget);",
+          "parameters": [
+            {
+              "name": "widget",
+              "type": "QWidget*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "未设父级、没有挂入过的 .ui 根控件",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true 并交给工具条管理，失败返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未初始化、空值、父子循环、已有父控件、重复或不支持",
+          "effect": "不接管控件。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "挂入成功后 QWidgetAction 持有控件，移除工具条项会一同销毁控件。",
+      "usage": "需要独立工具条项时使用。追加到现有单机按钮所在行时优先用 IPlayModeUI 的扩展接口。",
+      "example": "void Example(IIDEWindow& ui, QWidget* widget) {\n    if (!ui.AttachToolbarWidget(widget)) return;\n}"
+    }
+  }
+}

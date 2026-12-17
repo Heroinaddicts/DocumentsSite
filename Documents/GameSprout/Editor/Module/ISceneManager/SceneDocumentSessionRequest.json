@@ -1,0 +1,48 @@
+{
+  "id": "edmod-55e8bfcf141c69355166",
+  "name": "SceneDocumentSessionRequest",
+  "description": "打开单层临时作者文档。",
+  "order": 94,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "SceneDocumentSessionRequest",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 94,
+          "condition": "",
+          "declaration": "struct SceneDocumentSessionRequest {\n    std::string DocumentJson,Name;\n    uint64_t ContentRootFileID=0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "DocumentJson",
+          "type": "std::string",
+          "value": "",
+          "description": "初始文档JSON。"
+        },
+        {
+          "name": "Name",
+          "type": "std::string",
+          "value": "",
+          "description": "临时文档名称。"
+        },
+        {
+          "name": "ContentRootFileID",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "受保护内容根的文件ID。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "使用当前场景运行ID定位活动对象，持久数据使用FileID。一次历史提交完成后再按事件更新界面，事务回调中禁止重入场景编辑。",
+      "example": "void inspect(const SceneDocumentSessionRequest& data) {\n    const auto& field1 = data.DocumentJson;\n    const auto& field2 = data.Name;\n    const auto& field3 = data.ContentRootFileID;\n}"
+    }
+  }
+}

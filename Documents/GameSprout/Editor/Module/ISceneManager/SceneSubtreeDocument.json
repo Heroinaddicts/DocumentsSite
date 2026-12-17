@@ -1,0 +1,54 @@
+{
+  "id": "edmod-80b686a8fbb0d832449d",
+  "name": "SceneSubtreeDocument",
+  "description": "封装单棵可插入或替换的对象子树。",
+  "order": 40,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "SceneSubtreeDocument",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 40,
+          "condition": "",
+          "declaration": "struct SceneSubtreeDocument {\n    uint64_t RootObjectID=0;\n    std::string DocumentJson;\n    std::vector<SceneDocumentObjectID> ObjectIDs;\n    std::vector<uint64_t> ExternalObjectFileIDs;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "RootObjectID",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "运行时根节点标识。"
+        },
+        {
+          "name": "DocumentJson",
+          "type": "std::string",
+          "value": "",
+          "description": "序列化子树JSON。"
+        },
+        {
+          "name": "ObjectIDs",
+          "type": "std::vector<SceneDocumentObjectID>",
+          "value": "",
+          "description": "对象及组件身份映射。"
+        },
+        {
+          "name": "ExternalObjectFileIDs",
+          "type": "std::vector<uint64_t>",
+          "value": "",
+          "description": "子树外部引用的文件ID。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "使用当前场景运行ID定位活动对象，持久数据使用FileID。一次历史提交完成后再按事件更新界面，事务回调中禁止重入场景编辑。",
+      "example": "void inspect(const SceneSubtreeDocument& data) {\n    const auto& field1 = data.RootObjectID;\n    const auto& field2 = data.DocumentJson;\n    const auto& field3 = data.ObjectIDs;\n}"
+    }
+  }
+}

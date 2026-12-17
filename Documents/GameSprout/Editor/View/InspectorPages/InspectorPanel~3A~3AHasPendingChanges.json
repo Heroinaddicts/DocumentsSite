@@ -1,0 +1,35 @@
+{
+  "id": "edview-f9c573f336a4c47416d8",
+  "name": "InspectorPanel::HasPendingChanges",
+  "description": "报告本页尚未应用的编辑。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "InspectorPanel::HasPendingChanges",
+      "header": "InspectorPanel.h",
+      "source": "GameSprout/View/Interface/InspectorPanel.h",
+      "signatures": [
+        {
+          "line": 60,
+          "condition": "",
+          "declaration": "virtual bool HasPendingChanges() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "有待提交草稿时返回 true。基类返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由检查器在 Qt 主线程调用或接收。选择变更可能导致页面刷新，回调结束后重新确认目标。",
+      "lifetime": "扩展实例由功能 View 持有，页面由 Qt 父控件持有。先注销扩展再销毁实现。切换目标或 Deactivate 后不保留资源或运行节点指针。",
+      "usage": "实现时区分用户修改与加载回填，配合 Changed 控制切换提示和操作按钮。",
+      "example": "void Example(InspectorPanel& ui) {\n    if (ui.HasPendingChanges() && ui.Changed) ui.Changed();\n}"
+    }
+  }
+}

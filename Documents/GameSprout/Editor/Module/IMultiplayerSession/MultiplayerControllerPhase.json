@@ -1,0 +1,54 @@
+{
+  "id": "edmod-75df00382cbe56e018ae",
+  "name": "MultiplayerControllerPhase",
+  "description": "表示控制器独立于对局的启动状态。",
+  "order": 17,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "MultiplayerControllerPhase",
+      "header": "IMultiplayerSession.h",
+      "source": "GameSprout/Module/Interface/IMultiplayerSession.h",
+      "signatures": [
+        {
+          "line": 17,
+          "condition": "",
+          "declaration": "enum class MultiplayerControllerPhase { Unavailable, Starting, Ready, Failed };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Unavailable",
+          "type": "MultiplayerControllerPhase",
+          "value": "0",
+          "description": "当前不可用。"
+        },
+        {
+          "name": "Starting",
+          "type": "MultiplayerControllerPhase",
+          "value": "1",
+          "description": "正在启动。"
+        },
+        {
+          "name": "Ready",
+          "type": "MultiplayerControllerPhase",
+          "value": "2",
+          "description": "已可接受请求。"
+        },
+        {
+          "name": "Failed",
+          "type": "MultiplayerControllerPhase",
+          "value": "3",
+          "description": "控制器启动或运行失败。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "本机Hosting跟随编辑器，远程控制器仅属于一局。状态始终对应所选ServerId，Active清除前不要重复启动。",
+      "example": "constexpr MultiplayerControllerPhase selected = MultiplayerControllerPhase::Unavailable;"
+    }
+  }
+}

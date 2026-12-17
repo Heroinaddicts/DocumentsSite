@@ -1,0 +1,85 @@
+{
+  "id": "edview-f2fc8289bd68eb8ea4c1",
+  "name": "IProjectAssetsUI::RegisterAssetShortcut",
+  "description": "注册仅在资源树拥有键盘焦点时匹配的快捷命令。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IProjectAssetsUI::RegisterAssetShortcut",
+      "header": "IProjectAssetsUI.h",
+      "source": "GameSprout/View/Interface/IProjectAssetsUI.h",
+      "signatures": [
+        {
+          "line": 40,
+          "condition": "",
+          "declaration": "virtual bool RegisterAssetShortcut(const void*,const std::string& keySequence, fContextActionCallback,const fContextActionEnabled& = {});",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "功能方非空身份",
+              "constraints": []
+            },
+            {
+              "name": "keySequence",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "来自 .ui 动作的非空 Qt 键序列文本",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "fContextActionCallback",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "命中后调用的无参函数指针",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const fContextActionEnabled&",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "{}",
+              "nullable": true,
+              "unit": "",
+              "description": "可省略的当前选择可用性判定",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "登记成功返回 true。命中键序列后即消费按键，判定为假时不调用命令。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "空 owner、空命令、空键序列、相同序列文本已注册或不支持",
+          "effect": "返回 false，原快捷键保留。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "Launch 注册，Release 先按原 owner 注销全组扩展，再销毁捕获对象和页面。上下文只含身份值，执行操作前重新确认目标。",
+      "usage": "按一次按键组合匹配，执行前清除旧右键目录并取当前选择。适合资源删除等局部操作。",
+      "example": "void Example(IProjectAssetsUI& ui, QWidget& owner, QAction& action, IProjectAssetsUI::fContextActionCallback run) {\n    const auto keys = action.shortcut().toString().toStdString();\n    if (!ui.RegisterAssetShortcut(&owner, keys, run)) return;\n}"
+    }
+  }
+}

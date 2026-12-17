@@ -1,0 +1,35 @@
+{
+  "id": "edmod-6514682a5807a6d71a19",
+  "name": "IAssetMeta::GetImportError",
+  "description": "获取导入失败原因。",
+  "order": 508,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAssetMeta::GetImportError",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 508,
+          "condition": "",
+          "declaration": "virtual std::string GetImportError() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::string",
+              "description": "获取导入失败原因，按值返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "使用源GUID查询元数据，使用GUID与LocalID引用产物。先订阅事件再读快照，源写入后还需检查导入状态。",
+      "example": "void example(IAssetMeta& service) {\n    auto current = service.GetImportError();\n}"
+    }
+  }
+}

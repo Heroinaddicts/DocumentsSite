@@ -1,0 +1,58 @@
+{
+  "id": "edview-c8c5f52a6e9aa68a8d6e",
+  "name": "IHierarchyUI::SetHeaderWidgetVisible",
+  "description": "切换已挂载页眉控件并重新计算页眉区显隐。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IHierarchyUI::SetHeaderWidgetVisible",
+      "header": "IHierarchyUI.h",
+      "source": "GameSprout/View/Interface/IHierarchyUI.h",
+      "signatures": [
+        {
+          "line": 27,
+          "condition": "",
+          "declaration": "virtual bool SetHeaderWidgetVisible(QWidget*,bool);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "QWidget*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "已挂入的页眉控件",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "true 展示，false 隐藏",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "目标已登记返回 true，空值、未知控件或未实现返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "成功挂入后 Hierarchy 持有控件。功能方先解除自身的回调，再移除控件。移除成功后原地址失效。",
+      "usage": "在文档状态事件中切换，保留当前控件和连接以供下次使用。",
+      "example": "void Example(IHierarchyUI& ui, QWidget* header, bool editing) {\n    ui.SetHeaderWidgetVisible(header, editing);\n}"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "edmod-13f088f8bd1e09529f94",
+  "name": "IStaticAuthoring",
+  "description": "列出可编辑的静态标志，按位掩码修改当前对象并可选择同时更新后代。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IStaticAuthoring",
+      "header": "IStaticAuthoring.h",
+      "source": "GameSprout/Module/Interface/IStaticAuthoring.h",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "class IStaticAuthoring : public GameSproutEditor::IGameSproutModule",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "只提交支持的变更位并保留其他标志。是否联动子节点由调用方明确选择。",
+      "example": "auto* service = editor.GetGameSproutModule<IStaticAuthoring>(\"StaticAuthoring\");\nif (!service) return;"
+    }
+  }
+}

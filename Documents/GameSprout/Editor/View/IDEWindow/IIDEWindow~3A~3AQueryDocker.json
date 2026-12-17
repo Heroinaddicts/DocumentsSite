@@ -1,0 +1,47 @@
+{
+  "id": "edview-ee78efe938022e4a29a2",
+  "name": "IIDEWindow::QueryDocker",
+  "description": "按创建时的标识查找已注册面板。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEWindow::QueryDocker",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 151,
+          "condition": "",
+          "declaration": "virtual IIDEDocker * QueryDocker(const QString & name) = 0;",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "const QString &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "创建标识，查找前会去除首尾空白",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IIDEDocker *",
+              "description": "存在则返回借用的面板指针，未找到返回 nullptr，不创建面板。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "查询只借用已注册的面板，主窗释放后不能再访问该地址。",
+      "usage": "用稳定标识定位，不使用翻译后的标题。仅在用户确实需要面板时决定是否创建。",
+      "example": "void Example(IIDEWindow& ui) {\n    if (auto* scene = ui.QueryDocker(QStringLiteral(\"Scene\"))) scene->Activate();\n}"
+    }
+  }
+}

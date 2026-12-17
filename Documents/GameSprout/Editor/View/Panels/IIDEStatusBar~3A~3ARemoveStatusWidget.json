@@ -1,0 +1,47 @@
+{
+  "id": "edview-45b6175b4879fda25f8a",
+  "name": "IIDEStatusBar::RemoveStatusWidget",
+  "description": "撤下并销毁状态栏中的指定控件。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEStatusBar::RemoveStatusWidget",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 121,
+          "condition": "",
+          "declaration": "virtual bool RemoveStatusWidget(QWidget* widget) = 0;",
+          "parameters": [
+            {
+              "name": "widget",
+              "type": "QWidget*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "已挂载的控件原地址",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "找到并销毁返回 true，未登记返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "主窗在 Initialize 后提供接口。由宿主持有，Release 之前注销自己的回调并撤下控件，之后不能再访问。",
+      "usage": "先断开业务通知。最后一个控件移除时状态栏一起隐藏。",
+      "example": "void Example(IIDEStatusBar& ui, QWidget*& status) {\n    if (ui.RemoveStatusWidget(status)) status = nullptr;\n}"
+    }
+  }
+}

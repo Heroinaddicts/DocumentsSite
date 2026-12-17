@@ -1,0 +1,69 @@
+{
+  "id": "edmod-12273033be27ad4b6956",
+  "name": "IAssetsManager::LoadMaterialSource",
+  "description": "读取独立.mat的规范化JSON作为编辑基线。",
+  "order": 590,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAssetsManager::LoadMaterialSource",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 590,
+          "condition": "",
+          "declaration": "virtual bool LoadMaterialSource(const Guid & guid, std::string & json, std::string & error) const = 0;",
+          "parameters": [
+            {
+              "name": "guid",
+              "type": "const Guid&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "源资源GUID。",
+              "constraints": []
+            },
+            {
+              "name": "json",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "写入当前编辑数据的JSON表示。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true时json是独立材质的规范化源快照，保存时将它原样作为expectedJson。false时读取error。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "元数据和设置由资产管理器持有，删除源或释放模块前停止借用。跨事件保存GUID，重新查询后再使用。",
+      "usage": "使用源GUID查询元数据，使用GUID与LocalID引用产物。先订阅事件再读快照，源写入后还需检查导入状态。",
+      "example": "bool editMaterial(IAssetsManager& assets, const Guid& id,\n                  const std::function<void(std::string&)>& edit,\n                  std::string& error) {\n    std::string original;\n    if (!assets.LoadMaterialSource(id, original, error)) return false;\n    auto draft = original;\n    edit(draft);\n    // 只报告源文件保存结果，后续导入通过资产事件确认。\n    return assets.SaveMaterialSource(id, draft, original, error);\n}"
+    }
+  }
+}

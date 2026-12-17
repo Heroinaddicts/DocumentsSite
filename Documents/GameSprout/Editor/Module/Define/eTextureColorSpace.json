@@ -1,0 +1,42 @@
+{
+  "id": "edmod-3c0f73ee1d7d1a4687a3",
+  "name": "eTextureColorSpace",
+  "description": "决定采样纹理时是否做色彩空间转换。",
+  "order": 61,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "eTextureColorSpace",
+      "header": "Define.h",
+      "source": "GameSprout/Module/Interface/Define.h",
+      "signatures": [
+        {
+          "line": 61,
+          "condition": "",
+          "declaration": "enum class eTextureColorSpace : uint8_t {\n    SRGB,\n    Linear\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "SRGB",
+          "type": "eTextureColorSpace",
+          "value": "0",
+          "description": "颜色按sRGB编码。"
+        },
+        {
+          "name": "Linear",
+          "type": "eTextureColorSpace",
+          "value": "1",
+          "description": "数值按线性空间解释。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "导入器决定处理流程。查询具体产物时使用GUID、LocalID和eAssetType，不能用枚举数值强转推断资产类型。",
+      "example": "constexpr eTextureColorSpace selected = eTextureColorSpace::SRGB;"
+    }
+  }
+}

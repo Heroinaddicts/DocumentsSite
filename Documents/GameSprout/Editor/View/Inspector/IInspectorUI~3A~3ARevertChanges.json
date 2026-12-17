@@ -1,0 +1,44 @@
+{
+  "id": "edview-f493e369bc9eccb099d1",
+  "name": "IInspectorUI::RevertChanges",
+  "description": "请求当前页面放弃未应用的编辑。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IInspectorUI::RevertChanges",
+      "header": "IInspectorUI.h",
+      "source": "GameSprout/View/Interface/IInspectorUI.h",
+      "signatures": [
+        {
+          "line": 25,
+          "condition": "",
+          "declaration": "virtual void RevertChanges() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。请求当前页面放弃未应用的编辑。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有活动页面",
+          "effect": "没有操作。"
+        },
+        {
+          "when": "页面返回错误文本",
+          "effect": "交给公共操作区显示。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "扩展实例由功能 View 持有，页面由 Qt 父控件持有。先注销扩展再销毁实现。切换目标或 Deactivate 后不保留资源或运行节点指针。",
+      "usage": "调用活动页的 Revert 后更新错误与按钮并请求刷新。该宿主入口不返回页面的布尔值，不能当作场景撤销。",
+      "example": "void Example(IInspectorUI& ui, bool confirmed) {\n    if (confirmed && ui.HasPendingChanges()) ui.RevertChanges();\n}"
+    }
+  }
+}

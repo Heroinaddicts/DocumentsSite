@@ -1,0 +1,47 @@
+{
+  "id": "edmod-12c89d80482f6aa512ab",
+  "name": "IPrefabStage::Save",
+  "description": "根据信息核对外部修改并保存当前预制体。",
+  "order": 24,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IPrefabStage::Save",
+      "header": "IPrefabStage.h",
+      "source": "GameSprout/Module/Interface/IPrefabStage.h",
+      "signatures": [
+        {
+          "line": 24,
+          "condition": "",
+          "declaration": "virtual bool Save(std::string& error)=0;",
+          "parameters": [
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示已保存当前预制体源并更新编辑基准。false时读取本次错误说明。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "编辑期间主场景挂起。先处理未保存变更及外部冲突，关闭后按场景事件重新取得主场景对象。",
+      "example": "void example(IPrefabStage& service) {\n    std::string error;\n    if (!service.Save(error)) return;\n}"
+    }
+  }
+}

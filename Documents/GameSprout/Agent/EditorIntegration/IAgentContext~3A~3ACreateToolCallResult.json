@@ -1,0 +1,52 @@
+{
+  "id": "agenteditor-iagentcontext-createtoolcallresult",
+  "name": "IAgentContext::CreateToolCallResult",
+  "description": "预留的纯虚方法。按命令名请求 IAgentToolCallResult 对象。",
+  "order": 52,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAgentContext::CreateToolCallResult",
+      "header": "IAgentContextCreator.h",
+      "source": "GameSprout/Module/Interface/IAgentContextCreator.h",
+      "signatures": [
+        {
+          "line": 48,
+          "condition": "",
+          "declaration": "virtual IAgentToolCallResult * CreateToolCallResult(const QString & cmd) = 0;",
+          "parameters": [
+            {
+              "name": "cmd",
+              "type": "const QString &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "结果对应的命令名。接口未规定它与既有定义或某次调用的匹配方式。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IAgentToolCallResult *",
+              "description": "指向结果对象的指针。没有公开的状态或载荷访问方法，也没有非空保证。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "返回 nullptr。",
+          "effect": "不调用结果处理函数。接口未定义失败码，也未说明未知命令是否触发此分支。"
+        }
+      ],
+      "threading": "遵循上下文实现的线程要求。接口没有为结果对象约定跨线程传递方式。",
+      "lifetime": "cmd 在调用期间保持有效。返回对象的所有权、销毁方式及与上下文的存活关系须由实现说明。示例假设提供方负责回收。",
+      "usage": "在已有上下文实现时调用。该方法没有调用参数表或调用实例标识，不能据此认定某次工具执行已完成。若需读取结果，使用与提供方约定的处理函数。示例将结果同步交给该函数。",
+      "example": "#include \"IAgentContextCreator.h\"\n\nvoid WithNewResult(IAgentContext& context, const QString& command,\n                   void (&consume)(IAgentToolCallResult&)) {\n    if (auto* result = context.CreateToolCallResult(command)) {\n        consume(*result);\n    }\n}"
+    }
+  }
+}

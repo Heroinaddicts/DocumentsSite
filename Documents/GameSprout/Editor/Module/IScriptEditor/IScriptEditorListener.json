@@ -1,0 +1,29 @@
+{
+  "id": "edmod-fb71bbdbeb2aed214865",
+  "name": "IScriptEditorListener",
+  "description": "接收脚本热重载与字段编辑的事件。",
+  "order": 73,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IScriptEditorListener",
+      "header": "IScriptEditor.h",
+      "source": "GameSprout/Module/Interface/IScriptEditor.h",
+      "signatures": [
+        {
+          "line": 73,
+          "condition": "",
+          "declaration": "class IScriptEditorListener",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "实现OnScriptBuildStateChanged、OnScriptFieldsChanged、OnScriptTypesChanged，由订阅方在服务可用时登记。选择对象时读取一次快照，再由事件驱动刷新。会话或世界变化后重新定位目标，不能持有旧字段地址。",
+      "example": "if (!service.RegisterScriptListener(&listener)) return;\n// 展示结束时解除订阅。\nservice.UnregisterScriptListener(&listener);"
+    }
+  }
+}

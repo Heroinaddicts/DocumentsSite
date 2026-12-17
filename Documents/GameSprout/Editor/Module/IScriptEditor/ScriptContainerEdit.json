@@ -1,0 +1,48 @@
+{
+  "id": "edmod-a329154a47c281896c32",
+  "name": "ScriptContainerEdit",
+  "description": "描述一次容器结构操作。",
+  "order": 63,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ScriptContainerEdit",
+      "header": "IScriptEditor.h",
+      "source": "GameSprout/Module/Interface/IScriptEditor.h",
+      "signatures": [
+        {
+          "line": 63,
+          "condition": "",
+          "declaration": "struct ScriptContainerEdit {\n    ScriptContainerAction Action=ScriptContainerAction::Insert;\n    std::size_t Index=0, Destination=0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Action",
+          "type": "ScriptContainerAction",
+          "value": "ScriptContainerAction::Insert",
+          "description": "操作种类。"
+        },
+        {
+          "name": "Index",
+          "type": "std::size_t",
+          "value": "0",
+          "description": "操作位置或目标大小。"
+        },
+        {
+          "name": "Destination",
+          "type": "std::size_t",
+          "value": "0",
+          "description": "移动时的新位置。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "选择对象时读取一次快照，再由事件驱动刷新。会话或世界变化后重新定位目标，不能持有旧字段地址。",
+      "example": "void inspect(const ScriptContainerEdit& data) {\n    const auto& field1 = data.Action;\n    const auto& field2 = data.Index;\n    const auto& field3 = data.Destination;\n}"
+    }
+  }
+}

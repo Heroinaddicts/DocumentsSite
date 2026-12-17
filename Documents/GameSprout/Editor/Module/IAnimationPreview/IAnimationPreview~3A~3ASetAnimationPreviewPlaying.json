@@ -1,0 +1,47 @@
+{
+  "id": "edmod-d5f0758016d465bc6cc1",
+  "name": "IAnimationPreview::SetAnimationPreviewPlaying",
+  "description": "开启或暂停场景动画预览。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAnimationPreview::SetAnimationPreviewPlaying",
+      "header": "IAnimationPreview.h",
+      "source": "GameSprout/Module/Interface/IAnimationPreview.h",
+      "signatures": [
+        {
+          "line": 22,
+          "condition": "",
+          "declaration": "virtual void SetAnimationPreviewPlaying(bool playing) = 0;",
+          "parameters": [
+            {
+              "name": "playing",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "是否播放。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。开启或暂停场景动画预览。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "对象预览使用当前场景的运行时ID。预览被重置时丢弃播放位置，不能用旧对象身份驱动新场景。",
+      "example": "void example(IAnimationPreview& service, bool playing) {\n    service.SetAnimationPreviewPlaying(playing);\n}"
+    }
+  }
+}

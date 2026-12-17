@@ -1,0 +1,52 @@
+{
+  "id": "edmod-ab1cb5520bcd1cb57942",
+  "name": "IGameVersions::RegisterListener",
+  "description": "登记本地双端版本管理的变化监听，按监听对象地址识别。",
+  "order": 63,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IGameVersions::RegisterListener",
+      "header": "IGameVersions.h",
+      "source": "GameSprout/Module/Interface/IGameVersions.h",
+      "signatures": [
+        {
+          "line": 63,
+          "condition": "",
+          "declaration": "virtual bool RegisterListener(IGameVersionsListener* listener) = 0;",
+          "parameters": [
+            {
+              "name": "listener",
+              "type": "IGameVersionsListener*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "监听对象地址，解绑时使用原地址。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示监听已登记，false表示本次未能登记。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有登记成功。",
+          "effect": "检查对象地址、重复注册及服务可用性，不依赖本次订阅接收事件。"
+        }
+      ],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "版本ID使用完整的64位小写十六进制摘要。调用方持有租约期间不要删除该版，保留标记不能替代外部归档。先登记监听，再取得初始状态。",
+      "example": "void example(IGameVersions& service, IGameVersionsListener* listener) {\n    if (!service.RegisterListener(listener)) return;\n}"
+    }
+  }
+}

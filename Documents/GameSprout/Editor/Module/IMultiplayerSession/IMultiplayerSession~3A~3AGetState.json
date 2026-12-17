@@ -1,0 +1,35 @@
+{
+  "id": "edmod-fe62689072cbfac3ec8e",
+  "name": "IMultiplayerSession::GetState",
+  "description": "读取本机及远程目标对应的会话快照。",
+  "order": 67,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IMultiplayerSession::GetState",
+      "header": "IMultiplayerSession.h",
+      "source": "GameSprout/Module/Interface/IMultiplayerSession.h",
+      "signatures": [
+        {
+          "line": 67,
+          "condition": "",
+          "declaration": "virtual MultiplayerSessionState GetState() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "MultiplayerSessionState",
+              "description": "读取本机及远程目标对应的会话快照，按值返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "本机Hosting跟随编辑器，远程控制器仅属于一局。状态始终对应所选ServerId，Active清除前不要重复启动。",
+      "example": "void example(IMultiplayerSession& service) {\n    auto current = service.GetState();\n}"
+    }
+  }
+}

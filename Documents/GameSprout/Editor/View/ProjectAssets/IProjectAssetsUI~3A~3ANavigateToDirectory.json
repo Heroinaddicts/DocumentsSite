@@ -1,0 +1,47 @@
+{
+  "id": "edview-3b41c41f89c3c98d5c6a",
+  "name": "IProjectAssetsUI::NavigateToDirectory",
+  "description": "切换资源目录、清空搜索并排队刷新。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IProjectAssetsUI::NavigateToDirectory",
+      "header": "IProjectAssetsUI.h",
+      "source": "GameSprout/View/Interface/IProjectAssetsUI.h",
+      "signatures": [
+        {
+          "line": 22,
+          "condition": "",
+          "declaration": "virtual bool NavigateToDirectory(const std::string & path) = 0;",
+          "parameters": [
+            {
+              "name": "path",
+              "type": "const std::string &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "相对 Assets 的已登记目录路径，空串或点号表示根",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "找到目录并提交导航返回 true，未初始化、服务缺失或目录未登记返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "Launch 注册，Release 先按原 owner 注销全组扩展，再销毁捕获对象和页面。上下文只含身份值，执行操作前重新确认目标。",
+      "usage": "路径经 QDir 清理后与文件夹元数据匹配。切换可能同步目录选择，成功返回时树的刷新仍可在队列中。",
+      "example": "void Example(IProjectAssetsUI& ui) {\n    if (ui.NavigateToDirectory(\"Scenes\")) ui.Show();\n}"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "edmod-98aea15a3ec2525e453f",
+  "name": "ScriptFrameworkUsage::IsStateHeader",
+  "description": "按不区分大小写的.state.h后缀识别状态头。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "ScriptFrameworkUsage::IsStateHeader",
+      "header": "ScriptFrameworkUsage.h",
+      "source": "GameSprout/Module/Interface/ScriptFrameworkUsage.h",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "inline bool IsStateHeader(const QString& relative);",
+          "parameters": [
+            {
+              "name": "relative",
+              "type": "const QString&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "相对脚本源目录的文件名。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "按不区分大小写的.state.h后缀识别状态头。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "编译与工程索引共享轻量词法扫描。支持指令中的完整路径及续行，跳过注释与原始字符串，不执行宏拼接或条件求值。",
+      "example": "void example(const QString& relative) {\n    auto current = ScriptFrameworkUsage::IsStateHeader(relative);\n}"
+    }
+  }
+}

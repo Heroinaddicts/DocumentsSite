@@ -1,0 +1,66 @@
+{
+  "id": "edmod-1925ab6e4123cc8c231e",
+  "name": "GameReleaseState",
+  "description": "报告测试版、稳定版指向及发布操作进度。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameReleaseState",
+      "header": "IGameReleases.h",
+      "source": "GameSprout/Module/Interface/IGameReleases.h",
+      "signatures": [
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "struct GameReleaseState",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Releases",
+          "type": "std::vector<GameReleaseInfo>",
+          "value": "",
+          "description": "版本列表。"
+        },
+        {
+          "name": "TestId",
+          "type": "std::string",
+          "value": "",
+          "description": "当前测试版标识。"
+        },
+        {
+          "name": "StableId",
+          "type": "std::string",
+          "value": "",
+          "description": "当前稳定版标识。"
+        },
+        {
+          "name": "Error",
+          "type": "std::string",
+          "value": "",
+          "description": "最近一次失败原因。"
+        },
+        {
+          "name": "Message",
+          "type": "std::string",
+          "value": "",
+          "description": "当前工作说明。"
+        },
+        {
+          "name": "Busy",
+          "type": "bool",
+          "value": "false",
+          "description": "正在执行操作。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "从IGameVersions做dynamic_cast取得可选扩展。指令只报告受理，等待Busy结束并复核Error和版本指向。",
+      "example": "void inspect(const GameReleaseState& data) {\n    const auto& field1 = data.Releases;\n    const auto& field2 = data.TestId;\n    const auto& field3 = data.StableId;\n}"
+    }
+  }
+}

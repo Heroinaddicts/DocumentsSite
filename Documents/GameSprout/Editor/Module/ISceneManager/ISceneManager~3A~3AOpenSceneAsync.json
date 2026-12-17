@@ -1,0 +1,74 @@
+{
+  "id": "edmod-2757654a99c498f0053b",
+  "name": "ISceneManager::OpenSceneAsync",
+  "description": "异步打开场景，发布候选或拒绝后通知结果。",
+  "order": 206,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneManager::OpenSceneAsync",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 206,
+          "condition": "",
+          "declaration": "virtual bool OpenSceneAsync(const std::string&,fSceneOpenCompleted,std::string& error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要打开的场景路径。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "fSceneOpenCompleted",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "打开完成时在主线程通知结果的回调。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示候选场景开始准备，发布或拒绝后再由回调报告结果。false时不等待完成事件。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "请求未被接受。",
+          "effect": "返回false，不将操作显示为已完成。读取error了解拒绝原因。"
+        }
+      ],
+      "threading": "主线程执行文档事务，编辑回调不重入场景管理器。耗时准备由任务系统处理。",
+      "lifetime": "运行对象指针属于活动世界，切换或重建后重新解析。历史中的函数可能多次执行，捕获稳定身份与值。",
+      "usage": "使用当前场景运行ID定位活动对象，持久数据使用FileID。一次历史提交完成后再按事件更新界面，事务回调中禁止重入场景编辑。",
+      "example": "void open(ISceneManager& scenes, const std::string& path) {\n    std::string error;\n    const auto accepted = scenes.OpenSceneAsync(path, [](bool ok, const std::string& why) {\n        if (!ok) qWarning() << QString::fromStdString(why);\n    }, error);\n    if (!accepted) qWarning() << QString::fromStdString(error);\n}"
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "id": "edmod-921baed1531504b8b26f",
+  "name": "MultiplayerServerInfo",
+  "description": "显示本局服务器的身份、端点和实际玩家数。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "MultiplayerServerInfo",
+      "header": "IMultiplayerSession.h",
+      "source": "GameSprout/Module/Interface/IMultiplayerSession.h",
+      "signatures": [
+        {
+          "line": 22,
+          "condition": "",
+          "declaration": "struct MultiplayerServerInfo",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "InstanceId",
+          "type": "std::string",
+          "value": "",
+          "description": "实例标识。"
+        },
+        {
+          "name": "AllocationId",
+          "type": "std::string",
+          "value": "",
+          "description": "分配标识。"
+        },
+        {
+          "name": "BuildId",
+          "type": "std::string",
+          "value": "",
+          "description": "构建标识。"
+        },
+        {
+          "name": "ProfileId",
+          "type": "std::string",
+          "value": "",
+          "description": "配置标识。"
+        },
+        {
+          "name": "State",
+          "type": "std::string",
+          "value": "",
+          "description": "服务器状态。"
+        },
+        {
+          "name": "Endpoint",
+          "type": "std::string",
+          "value": "",
+          "description": "连接端点。"
+        },
+        {
+          "name": "Transport",
+          "type": "std::string",
+          "value": "",
+          "description": "传输协议。"
+        },
+        {
+          "name": "Error",
+          "type": "std::string",
+          "value": "",
+          "description": "实例错误。"
+        },
+        {
+          "name": "Generation",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "实例代次，停止时须一致。"
+        },
+        {
+          "name": "Players",
+          "type": "int",
+          "value": "-1",
+          "description": "服务器报告的人数，负值为未知。"
+        },
+        {
+          "name": "CanStop",
+          "type": "bool",
+          "value": "false",
+          "description": "当前能否停止。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "本机Hosting跟随编辑器，远程控制器仅属于一局。状态始终对应所选ServerId，Active清除前不要重复启动。",
+      "example": "void inspect(const MultiplayerServerInfo& data) {\n    const auto& field1 = data.InstanceId;\n    const auto& field2 = data.AllocationId;\n    const auto& field3 = data.BuildId;\n}"
+    }
+  }
+}

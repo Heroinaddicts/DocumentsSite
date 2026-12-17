@@ -1,0 +1,29 @@
+{
+  "id": "edmod-be52f3689c1fd3b5c788",
+  "name": "IProject",
+  "description": "提供当前工程的根目录，供模块定位Assets、Library和本机UserSettings。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IProject",
+      "header": "IProject.h",
+      "source": "GameSprout/Module/Interface/IProject.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "class IProject : public GameSproutEditor::IGameSproutModule",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "基于当前项目根构造Assets、Library和UserSettings路径，跨工程重新取得路径。",
+      "example": "auto* service = editor.GetGameSproutModule<IProject>(\"Project\");\nif (!service) return;"
+    }
+  }
+}

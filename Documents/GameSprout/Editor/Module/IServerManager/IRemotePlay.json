@@ -1,0 +1,29 @@
+{
+  "id": "edmod-ab9df5e878916ca1f47a",
+  "name": "IRemotePlay",
+  "description": "一次联调专用的跨线程邮箱，登录目标由登记记录冻结。",
+  "order": 162,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IRemotePlay",
+      "header": "IServerManager.h",
+      "source": "GameSprout/Module/Interface/IServerManager.h",
+      "signatures": [
+        {
+          "line": 162,
+          "condition": "",
+          "declaration": "class IRemotePlay",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "接口支持跨线程使用。由会话工作任务发起操作，主线程不阻塞等待。",
+      "lifetime": "以共享指针保持本局邮箱。停止后等待Released或Failed，再回收本局独占的暂存包。",
+      "usage": "POSIX目标先调用ProbePlatform并等到Idle且Platform为linux-amd64。Windows目标等待端口检查进入Idle。启动后仅在Ready使用DirectIPv4和远端Port，清单保留到终态。",
+      "example": "void example(IRemotePlay& service) {\n    std::string error;\n    if (!service.ProbePlatform(error)) return;\n}"
+    }
+  }
+}

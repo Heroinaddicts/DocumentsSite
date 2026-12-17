@@ -1,0 +1,69 @@
+{
+  "id": "edmod-b5a9c0b68a1f49ac0b2b",
+  "name": "IPrefabManager::CreatePrefab",
+  "description": "创建预制体并在源就绪后将原对象连接为实例。",
+  "order": 36,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IPrefabManager::CreatePrefab",
+      "header": "IPrefabManager.h",
+      "source": "GameSprout/Module/Interface/IPrefabManager.h",
+      "signatures": [
+        {
+          "line": 36,
+          "condition": "",
+          "declaration": "virtual bool CreatePrefab(uint64_t objectID,const std::string& relativePath,std::string& error);",
+          "parameters": [
+            {
+              "name": "objectID",
+              "type": "uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前场景内的运行时对象ID。",
+              "constraints": []
+            },
+            {
+              "name": "relativePath",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "工程内的相对路径。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示已在指定位置创建预制体源。false时读取本次错误说明。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "遍历实例时使用源身份和场景FileID。应用覆盖会影响源，执行前确认目标和外部修改，保留源写入结果并复核导入。",
+      "example": "void example(IPrefabManager& service, uint64_t objectID, const std::string& relativePath) {\n    std::string error;\n    if (!service.CreatePrefab(objectID, relativePath, error)) return;\n}"
+    }
+  }
+}

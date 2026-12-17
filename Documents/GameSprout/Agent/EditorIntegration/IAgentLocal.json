@@ -1,0 +1,34 @@
+{
+  "id": "agenteditor-iagentlocal",
+  "name": "IAgentLocal",
+  "description": "预留的本地 Agent 模块。现有插件可随编辑器加载，尚未公开会话、推理或工具执行方法。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IAgentLocal",
+      "header": "IAgentLocal.h",
+      "source": "GameSprout/Module/Interface/IAgentLocal.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "class IAgentLocal : public GameSproutEditor::IGameSproutModule {\npublic:\n    virtual ~IAgentLocal() {}\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "当前宿主未加载 AgentLocal。",
+          "effect": "GetGameSproutModule<IAgentLocal> 返回 nullptr。跳过依赖该模块的操作。"
+        }
+      ],
+      "threading": "在编辑器线程的初始化或事件回调中查询一次。模块没有公开后台会话或跨线程调用契约。",
+      "lifetime": "实例由插件导出，编辑器驱动启动和释放。调用方只借用指针，结束使用后由宿主管理，不要 delete 或跨卸载保存。",
+      "usage": "在编辑器加载模块后，用注册名 AgentLocal 和类型 IAgentLocal 查询。模板依赖调用方正确配对名称和类型。现有插件在初始化阶段保存模块 API，启动成功仅表示通过了该阶段。若要从外部读取编辑器状态，使用独立启用的 DeveloperBridge。",
+      "example": "#include \"IAgentLocal.h\"\n\nbool HasAgentLocal(GameSproutEditor::GameSproutViewApi& editor) {\n    auto* local = editor.GetGameSproutModule<IAgentLocal>(\"AgentLocal\");\n    return local != nullptr;  // 只检查模块是否已登记\n}"
+    }
+  }
+}

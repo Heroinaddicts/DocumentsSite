@@ -1,0 +1,108 @@
+{
+  "id": "edview-8139bbe48522d7d3c638",
+  "name": "SceneToolProjection::Project",
+  "description": "把双精度世界点转换为目标像素。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "SceneToolProjection::Project",
+      "header": "SceneToolProjection.h",
+      "source": "GameSprout/View/Interface/SceneToolProjection.h",
+      "signatures": [
+        {
+          "line": 61,
+          "condition": "",
+          "declaration": "inline bool Project(const GameSproutRuntime::RenderCamera& camera, std::uint32_t width, std::uint32_t height, GameSproutRuntime::WorldPoint world, GameSproutRuntime::Vector2& pixel);",
+          "parameters": [
+            {
+              "name": "camera",
+              "type": "const GameSproutRuntime::RenderCamera&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "与本帧匹配的相机、世界眼点及视图矩阵",
+              "constraints": []
+            },
+            {
+              "name": "width",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "物理像素",
+              "description": "实际目标宽度，非零",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "渲染目标对应边的像素数必须为正。"
+                }
+              ]
+            },
+            {
+              "name": "height",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "物理像素",
+              "description": "实际目标高度，非零",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "渲染目标对应边的像素数必须为正。"
+                }
+              ]
+            },
+            {
+              "name": "world",
+              "type": "GameSproutRuntime::WorldPoint",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "米",
+              "description": "世界空间位置，先减相机位置再转到视图空间",
+              "constraints": []
+            },
+            {
+              "name": "pixel",
+              "type": "GameSproutRuntime::Vector2&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "物理像素",
+              "description": "左上原点的目标像素，可能位于画面外",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "点在含两端的几何深度区间且投影可表示时返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "无效投影、深度越界、齐次 W 非正或非有限、像素无法表示",
+          "effect": "返回 false，保留原输出。"
+        }
+      ],
+      "threading": "纯数学计算，不访问 Qt 或场景。可并行使用各自的输出变量和只读相机快照。",
+      "lifetime": "输入相机及坐标按调用借用，输出归调用方。仅在成功后使用输出，并匹配同一帧及同一渲染尺寸。",
+      "usage": "深度按视图空间负 Z 判断，不依据舍入后的 NDC 深度剔除端点。成功不保证 XY 在画面内或没有遮挡。",
+      "example": "void Example(const GameSproutRuntime::RenderedCamera& frame, GameSproutRuntime::WorldPoint point) {\n    GameSproutRuntime::Vector2 p;\n    if (!SceneToolProjection::Project(frame.Camera, frame.Width, frame.Height, point, p)) return;\n    if (p.X < 0 || p.X >= frame.Width || p.Y < 0 || p.Y >= frame.Height) return;\n}"
+    }
+  }
+}

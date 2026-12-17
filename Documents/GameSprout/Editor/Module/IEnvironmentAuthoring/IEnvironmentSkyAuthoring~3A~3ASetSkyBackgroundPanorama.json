@@ -1,0 +1,69 @@
+{
+  "id": "edmod-0dc146468a45941250d4",
+  "name": "IEnvironmentSkyAuthoring::SetSkyBackgroundPanorama",
+  "description": "更新场景天空背景的全景图资源。",
+  "order": 39,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IEnvironmentSkyAuthoring::SetSkyBackgroundPanorama",
+      "header": "IEnvironmentAuthoring.h",
+      "source": "GameSprout/Module/Interface/IEnvironmentAuthoring.h",
+      "signatures": [
+        {
+          "line": 39,
+          "condition": "",
+          "declaration": "virtual bool SetSkyBackgroundPanorama(std::uint64_t sceneID,const GameSproutRuntime::ResourceReference&, std::string& error)=0;",
+          "parameters": [
+            {
+              "name": "sceneID",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前场景运行ID，提交前核对是否仍活动。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const GameSproutRuntime::ResourceReference&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "资源GUID与LocalID组合。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示场景全景天空引用已更新。false时读取本次错误说明。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "读取当前场景快照并检查Editable。界面切换场景后重新获取SceneID和环境设置，避免向旧场景写入。",
+      "example": "void example(IEnvironmentSkyAuthoring& service, std::uint64_t sceneID, const GameSproutRuntime::ResourceReference& arg2) {\n    std::string error;\n    if (!service.SetSkyBackgroundPanorama(sceneID, arg2, error)) return;\n}"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "edmod-2dc95c85cffb3f646e52",
+  "name": "eShaderCodeFormat",
+  "description": "区分编译结果中的代码表达形式。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "eShaderCodeFormat",
+      "header": "IShaderCompiler.h",
+      "source": "GameSprout/Module/Interface/IShaderCompiler.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "enum class eShaderCodeFormat : uint8_t { SPIRV, MSL, DXIL, Metallib };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "SPIRV",
+          "type": "eShaderCodeFormat",
+          "value": "0",
+          "description": "SPIR-V字节码。"
+        },
+        {
+          "name": "MSL",
+          "type": "eShaderCodeFormat",
+          "value": "1",
+          "description": "Metal着色语言源码。"
+        },
+        {
+          "name": "DXIL",
+          "type": "eShaderCodeFormat",
+          "value": "2",
+          "description": "DirectX中间表示。"
+        },
+        {
+          "name": "Metallib",
+          "type": "eShaderCodeFormat",
+          "value": "3",
+          "description": "Metal编译库。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "使用受控包含目录和独立工作目录。编译后分别处理代码、反射和依赖摘要，诊断可能包含警告。",
+      "example": "constexpr eShaderCodeFormat selected = eShaderCodeFormat::SPIRV;"
+    }
+  }
+}

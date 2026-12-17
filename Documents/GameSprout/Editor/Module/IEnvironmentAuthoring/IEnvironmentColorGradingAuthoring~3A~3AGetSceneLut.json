@@ -1,0 +1,47 @@
+{
+  "id": "edmod-9b387a69fd99331f68e6",
+  "name": "IEnvironmentColorGradingAuthoring::GetSceneLut",
+  "description": "从环境快照提取场景调色查找表引用。",
+  "order": 46,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IEnvironmentColorGradingAuthoring::GetSceneLut",
+      "header": "IEnvironmentAuthoring.h",
+      "source": "GameSprout/Module/Interface/IEnvironmentAuthoring.h",
+      "signatures": [
+        {
+          "line": 46,
+          "condition": "",
+          "declaration": "virtual GameSproutRuntime::ResourceReference GetSceneLut(const EnvironmentAuthoringSnapshot&) const=0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const EnvironmentAuthoringSnapshot&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "取得当前场景的环境编辑条件和参数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "GameSproutRuntime::ResourceReference",
+              "description": "从环境快照提取场景调色查找表引用，按值返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "读取当前场景快照并检查Editable。界面切换场景后重新获取SceneID和环境设置，避免向旧场景写入。",
+      "example": "void example(IEnvironmentColorGradingAuthoring& service, const EnvironmentAuthoringSnapshot& arg1) {\n    auto current = service.GetSceneLut(arg1);\n}"
+    }
+  }
+}

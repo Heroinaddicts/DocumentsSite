@@ -1,0 +1,6 @@
+{
+  "id": "edmod-48b91a9f7dc946f34c4f",
+  "name": "AnimationImportSettings",
+  "description": "动画片段导入。事件时间相对片段起点。模型中的片段按源Take名匹配，独立动画没有Take选择。",
+  "order": 10
+}

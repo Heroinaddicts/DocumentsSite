@@ -1,0 +1,52 @@
+{
+  "id": "edview-48756dda13fbd7228801",
+  "name": "IIDEDocker::AttachWidget",
+  "description": "挂入内容控件，接通右键菜单并显示面板。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEDocker::AttachWidget",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 73,
+          "condition": "",
+          "declaration": "virtual bool AttachWidget(QWidget * const widget) = 0;",
+          "parameters": [
+            {
+              "name": "widget",
+              "type": "QWidget * const",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "待挂载的 .ui 内容控件，不能引入父子循环或占用其他停靠位",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功或重复挂入同一控件返回 true。失败返回 false，不接管新控件。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "空指针、其他面板已管理、存在不同内容或产生循环",
+          "effect": "拒绝挂入，原内容不变。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "成功后由面板持有内容控件。Close 只隐藏，RemoveWidget 会销毁控件。",
+      "usage": "一个面板只有一份内容。替换时先断开旧页监听并显式移除，成功后不能自行 delete。",
+      "example": "void Example(IIDEDocker& ui, QWidget* page) {\n    if (!ui.AttachWidget(page)) return;\n    ui.Activate();\n}"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "edmod-c05d452cfa34ff3d9698",
+  "name": "IAnimationPreviewListener",
+  "description": "接收动画模拟与片段预览的事件。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IAnimationPreviewListener",
+      "header": "IAnimationPreview.h",
+      "source": "GameSprout/Module/Interface/IAnimationPreview.h",
+      "signatures": [
+        {
+          "line": 5,
+          "condition": "",
+          "declaration": "class IAnimationPreviewListener",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "实现OnAnimationPreviewReset、OnAnimationPreviewStateChanged、OnClipPreviewStateChanged，由订阅方在服务可用时登记。对象预览使用当前场景的运行时ID。预览被重置时丢弃播放位置，不能用旧对象身份驱动新场景。",
+      "example": "if (!service.RegisterPreviewListener(&listener)) return;\n// 展示结束时解除订阅。\nservice.UnregisterPreviewListener(&listener);"
+    }
+  }
+}

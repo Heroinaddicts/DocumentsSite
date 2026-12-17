@@ -1,0 +1,170 @@
+{
+  "id": "agenttools-tools-list",
+  "name": "MCP 工具列表",
+  "description": "MCP 工具发现。读取当前进程注册的工具名称、输入 JSON Schema 和只读提示。",
+  "order": 1,
+  "api": {
+    "RPC": {
+      "kind": "request",
+      "service": "gamesprout",
+      "method": "tools/list",
+      "source": "GameSprout/Tools/Developer/mcp_server.py",
+      "access": [
+        {
+          "audience": "Internal",
+          "routing": "instance",
+          "permission": "本地 MCP 客户端通过 stdio 连接指定的 gamesprout 进程。启动 mcp_server.py 时须传 --bundle <知识包目录>。",
+          "example": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\",\"params\":{}}"
+        }
+      ],
+      "timeoutMs": null,
+      "request": [
+        {
+          "name": "cursor",
+          "type": "string",
+          "required": false,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "协议可带游标。当前处理函数一次返回全部条目，不生成 nextCursor，调用时省略。"
+        }
+      ],
+      "response": [
+        {
+          "name": "tools",
+          "type": "array",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "本次进程已启用的全部工具，按注册顺序给出。"
+        },
+        {
+          "name": "tools[].name",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "可原样交给 tools/call 的工具名。"
+        },
+        {
+          "name": "tools[].description",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "注册时写入的英文功能说明。"
+        },
+        {
+          "name": "tools[].inputSchema",
+          "type": "object",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "工具 arguments 的 JSON Schema。"
+        },
+        {
+          "name": "tools[].inputSchema.type",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "object"
+          ],
+          "description": "所有工具都接受对象。"
+        },
+        {
+          "name": "tools[].inputSchema.properties",
+          "type": "object",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "逐字段约束，包含各自适用的默认值、边界、格式或枚举。"
+        },
+        {
+          "name": "tools[].inputSchema.required",
+          "type": "array",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "必须提供的参数名，无必填项则为空数组。"
+        },
+        {
+          "name": "tools[].inputSchema.additionalProperties",
+          "type": "boolean",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "固定为 false，未声明的参数会导致校验错误。"
+        },
+        {
+          "name": "tools[].annotations",
+          "type": "object",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "本服务声明的行为提示。"
+        },
+        {
+          "name": "tools[].annotations.readOnlyHint",
+          "type": "boolean",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "scene.rename、script.compile 和 test.run 为 false，其余为 true。"
+        },
+        {
+          "name": "tools[].annotations.openWorldHint",
+          "type": "boolean",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "本服务统一设为 false，仍需自行审核会执行的本地命令。"
+        }
+      ],
+      "event": [],
+      "errors": [],
+      "idempotency": "只读，同一进程使用启动时载入的知识包和读者范围。相同输入的结果稳定。",
+      "retry": "核对参数和当前读者范围后可重查。更换知识包或启动参数后需重启服务。",
+      "cancel": "不提供独立的取消工具。调用端可停止等待，服务端可能已完成查询。",
+      "usage": "启动服务并完成 initialize 和 notifications/initialized，随后发送 tools/list。默认只列 7 项，示例为该模式。工程工具需要 --project，编译、测试和编辑器工具还要分别启用。变更权限后重启服务并重新枚举，避免沿用旧会话的参数约束。\n\n示例给出初始化后的 JSON-RPC 请求，字段表对应 params 和 result。",
+      "exampleRequest": "{}",
+      "exampleResponse": "{\"tools\":[{\"name\":\"sdk.version\",\"description\":\"Return offline header digest and ABI versions, not live DLL state.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false,\"required\":[]},\"annotations\":{\"readOnlyHint\":true,\"openWorldHint\":false}},{\"name\":\"sdk.capabilities\",\"description\":\"List enabled tools and the current documentation audience.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false,\"required\":[]},\"annotations\":{\"readOnlyHint\":true,\"openWorldHint\":false}},{\"name\":\"docs.read\",\"description\":\"Read a complete reviewed article by its ID.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":160,\"pattern\":\"\\\\S\"}},\"additionalProperties\":false,\"required\":[\"id\"]},\"annotations\":{\"readOnlyHint\":true,\"openWorldHint\":false}},{\"name\":\"docs.search\",\"description\":\"Search Chinese or English article text by keywords. Returns document IDs.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":160,\"pattern\":\"\\\\S\"},\"limit\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":25,\"default\":6}},\"additionalProperties\":false,\"required\":[\"query\"]},\"annotations\":{\"readOnlyHint\":true,\"openWorldHint\":false}},{\"name\":\"api.search\",\"description\":\"Find API names and Chinese descriptions. Prefer exact names and then semantic matches.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":160,\"pattern\":\"\\\\S\"},\"limit\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":25,\"default\":6}},\"additionalProperties\":false,\"required\":[\"query\"]},\"annotations\":{\"readOnlyHint\":true,\"openWorldHint\":false}},{\"name\":\"api.describe\",\"description\":\"Look up a name or qualified name. Includes overloads, parameter meanings in declaration order, result, thread, lifetime, error behavior and source locations.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":160,\"pattern\":\"\\\\S\"},\"limit\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":25,\"default\":6}},\"additionalProperties\":false,\"required\":[\"query\"]},\"annotations\":{\"readOnlyHint\":true,\"openWorldHint\":false}},{\"name\":\"api.find_examples\",\"description\":\"Find unqualified symbol occurrences in ThirdPerson sources and syntax-checked C++ tutorial blocks. Use docs.read with document for tutorial context.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":160,\"pattern\":\"\\\\S\"},\"limit\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":25,\"default\":6}},\"additionalProperties\":false,\"required\":[\"query\"]},\"annotations\":{\"readOnlyHint\":true,\"openWorldHint\":false}}]}",
+      "exampleEvent": ""
+    }
+  }
+}

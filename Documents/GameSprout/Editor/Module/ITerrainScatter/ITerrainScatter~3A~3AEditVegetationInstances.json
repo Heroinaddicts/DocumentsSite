@@ -1,0 +1,58 @@
+{
+  "id": "edmod-8fcac3284abd2163dd6a",
+  "name": "ITerrainScatter::EditVegetationInstances",
+  "description": "以未改动的Before快照校验单株或多株编辑，在同一历史中移动或删除。",
+  "order": 131,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ITerrainScatter::EditVegetationInstances",
+      "header": "ITerrainScatter.h",
+      "source": "GameSprout/Module/Interface/ITerrainScatter.h",
+      "signatures": [
+        {
+          "line": 131,
+          "condition": "",
+          "declaration": "virtual bool EditVegetationInstances(const std::vector<TerrainVegetationEdit>&,std::string& error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const std::vector<TerrainVegetationEdit>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "在同一历史操作内提交的一组植被修改。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示已按编辑前快照提交整批操作，跨块后需应用实例键重映射。false时读取本次错误说明。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "按地形放置、来源和用途区分归属。成功提交的非空笔触进入场景历史，跨块移动按元素重映射更新选择。",
+      "example": "void example(ITerrainScatter& service, const std::vector<TerrainVegetationEdit>& arg1) {\n    std::string error;\n    if (!service.EditVegetationInstances(arg1, error)) return;\n}"
+    }
+  }
+}

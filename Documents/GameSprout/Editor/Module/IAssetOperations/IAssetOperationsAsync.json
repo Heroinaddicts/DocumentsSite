@@ -1,0 +1,29 @@
+{
+  "id": "edmod-80a00af3af614e42f441",
+  "name": "IAssetOperationsAsync",
+  "description": "资源删除异步扩展，在用户确认后提交预检和删除。",
+  "order": 27,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IAssetOperationsAsync",
+      "header": "IAssetOperations.h",
+      "source": "GameSprout/Module/Interface/IAssetOperations.h",
+      "signatures": [
+        {
+          "line": 27,
+          "condition": "",
+          "declaration": "class IAssetOperationsAsync",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "先取得去重计划并让用户确认，再提交同一计划。多源删除可能部分成功，失败时刷新源清单和选择。",
+      "example": "void example(IAssetOperationsAsync& service, const AssetDeletePlan& confirmed, std::function<void (bool, const std::string&)> completed) {\n    std::string error;\n    if (!service.DeleteAsync(confirmed, completed, error)) return;\n}"
+    }
+  }
+}

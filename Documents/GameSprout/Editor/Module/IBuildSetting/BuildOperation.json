@@ -1,0 +1,48 @@
+{
+  "id": "edmod-908156282d239be9f712",
+  "name": "BuildOperation",
+  "description": "表示当前构建设置操作阶段。",
+  "order": 48,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "BuildOperation",
+      "header": "IBuildSetting.h",
+      "source": "GameSprout/Module/Interface/IBuildSetting.h",
+      "signatures": [
+        {
+          "line": 48,
+          "condition": "",
+          "declaration": "enum class BuildOperation { Idle, Switching, Building };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Idle",
+          "type": "BuildOperation",
+          "value": "0",
+          "description": "空闲。"
+        },
+        {
+          "name": "Switching",
+          "type": "BuildOperation",
+          "value": "1",
+          "description": "切换目标中。"
+        },
+        {
+          "name": "Building",
+          "type": "BuildOperation",
+          "value": "2",
+          "description": "正在构建。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "区分选中的方案与已激活方案。普通构建通过监听状态观察完成，联调准备函数仅冻结构建输入。",
+      "example": "constexpr BuildOperation selected = BuildOperation::Idle;"
+    }
+  }
+}

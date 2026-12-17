@@ -1,0 +1,36 @@
+{
+  "id": "edmod-e43b3ad125e89443d438",
+  "name": "ModelRigImportSettings",
+  "description": "为模型选定动画骨架模式，继承人形骨映射与姿态。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ModelRigImportSettings",
+      "header": "HumanoidImportSettings.h",
+      "source": "GameSprout/Module/Interface/HumanoidImportSettings.h",
+      "signatures": [
+        {
+          "line": 16,
+          "condition": "",
+          "declaration": "struct ModelRigImportSettings : public ModelHumanoidImportSettings {\n    eModelAnimationType AnimationType=eModelAnimationType::Generic;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "AnimationType",
+          "type": "eModelAnimationType",
+          "value": "eModelAnimationType::Generic",
+          "description": "骨架模式，默认通用。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "骨骼映射和参考姿态使用稳定路径。再次导入模型后重新校验路径与父子关系。",
+      "example": "void inspect(const ModelRigImportSettings& data) {\n    const auto& field1 = data.AnimationType;\n}"
+    }
+  }
+}

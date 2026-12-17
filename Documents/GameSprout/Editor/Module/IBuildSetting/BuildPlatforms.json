@@ -1,0 +1,29 @@
+{
+  "id": "edmod-0433888cf825d956b397",
+  "name": "BuildPlatforms",
+  "description": "枚举构建面板可选目标，用CanBuildPlatform另查当前宿主是否可构建。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "BuildPlatforms",
+      "header": "IBuildSetting.h",
+      "source": "GameSprout/Module/Interface/IBuildSetting.h",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "inline constexpr std::array BuildPlatforms{BuildPlatform::MacOS, BuildPlatform::Android, BuildPlatform::HarmonyOS, BuildPlatform::IOS, BuildPlatform::Linux, BuildPlatform::MacOSServer, BuildPlatform::LinuxServer, BuildPlatform::Windows};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "编译期常量，可在包含该头的翻译单元直接使用。",
+      "usage": "区分选中的方案与已激活方案。普通构建通过监听状态观察完成，联调准备函数仅冻结构建输入。",
+      "example": "for (auto platform : BuildPlatforms) {\n    if (!CanBuildPlatform(platform)) continue;\n    const auto* name = BuildPlatformName(platform);\n}"
+    }
+  }
+}

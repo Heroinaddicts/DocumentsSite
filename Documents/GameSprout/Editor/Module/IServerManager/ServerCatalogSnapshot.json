@@ -1,0 +1,42 @@
+{
+  "id": "edmod-c5ea2ba34449bee7f98c",
+  "name": "ServerCatalogSnapshot",
+  "description": "汇集已登记服务器，不返回凭据内容。",
+  "order": 48,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ServerCatalogSnapshot",
+      "header": "IServerManager.h",
+      "source": "GameSprout/Module/Interface/IServerManager.h",
+      "signatures": [
+        {
+          "line": 48,
+          "condition": "",
+          "declaration": "struct ServerCatalogSnapshot {\n    std::vector<ServerProfile> Servers;\n    std::string Error;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Servers",
+          "type": "std::vector<ServerProfile>",
+          "value": "",
+          "description": "服务器配置记录。"
+        },
+        {
+          "name": "Error",
+          "type": "std::string",
+          "value": "",
+          "description": "目录读取错误。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "使用登记ID定位目标。目录操作的请求号关联进度和完成，登录凭据不得写入日志，指纹须用户明确核对。",
+      "example": "void inspect(const ServerCatalogSnapshot& data) {\n    const auto& field1 = data.Servers;\n    const auto& field2 = data.Error;\n}"
+    }
+  }
+}

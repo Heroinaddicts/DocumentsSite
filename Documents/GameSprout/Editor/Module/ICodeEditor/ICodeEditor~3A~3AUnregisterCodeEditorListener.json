@@ -1,0 +1,47 @@
+{
+  "id": "edmod-9dc547f758736a2769da",
+  "name": "ICodeEditor::UnregisterCodeEditorListener",
+  "description": "移除外部代码工程的变化监听，按监听对象地址识别。",
+  "order": 24,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ICodeEditor::UnregisterCodeEditorListener",
+      "header": "ICodeEditor.h",
+      "source": "GameSprout/Module/Interface/ICodeEditor.h",
+      "signatures": [
+        {
+          "line": 24,
+          "condition": "",
+          "declaration": "virtual void UnregisterCodeEditorListener(ICodeEditorListener*);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "ICodeEditorListener*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "监听对象地址，解绑时使用原地址。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。移除外部代码工程的变化监听，按监听对象地址识别。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "打开脚本前确保源仍在项目内。工程准备与实际唤起会分阶段完成，后续跟踪CodeEditorState。先登记监听，再取得初始状态。",
+      "example": "void example(ICodeEditor& service, ICodeEditorListener* arg1) {\n    service.UnregisterCodeEditorListener(arg1);\n}"
+    }
+  }
+}

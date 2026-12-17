@@ -1,0 +1,34 @@
+{
+  "id": "edview-9c328dd8afef5debbe6f",
+  "name": "ISceneViewUI",
+  "description": "控制 Scene 自由相机、功能工具和临时网格预览。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ISceneViewUI",
+      "header": "ISceneViewUI.h",
+      "source": "GameSprout/View/Interface/ISceneViewUI.h",
+      "signatures": [
+        {
+          "line": 22,
+          "condition": "",
+          "declaration": "class ISceneViewUI : public GameSproutEditor::IGameSproutView",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "视口尚未初始化",
+          "effect": "相机读取返回默认状态，写入或注册工具失败。可通过 GetRenderError 查看诊断。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程操作界面。",
+      "lifetime": "注销同一 owner 的工具会同时移除其网格预览。必须先注销，再销毁工具对象。",
+      "usage": "读写 Scene 私有观察相机。功能工具先注册、再激活，网格预览按场景发布。导航仍可使用，工具激活会屏蔽内置变换手柄。",
+      "example": "void Example(GameSproutEditor::GameSproutViewApi& editor) {\n    auto* view = editor.GetGameSproutView<ISceneViewUI>(\"SceneViewUI\");\n    if (!view) return;\n    if (view->IsRenderingAvailable()) view->Show();\n}"
+    }
+  }
+}

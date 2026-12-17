@@ -1,0 +1,47 @@
+{
+  "id": "edview-ed7e9785367bb7e460e4",
+  "name": "IHierarchyUI::fAssetDropProbe",
+  "description": "预判能否接受资源投放到层级父节点。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "IHierarchyUI::fAssetDropProbe",
+      "header": "IHierarchyUI.h",
+      "source": "GameSprout/View/Interface/IHierarchyUI.h",
+      "signatures": [
+        {
+          "line": 29,
+          "condition": "",
+          "declaration": "using fAssetDropProbe=std::function<bool(const HierarchyAssetDropContext&)>;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const HierarchyAssetDropContext&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "拖动过程中的目标与来源身份值",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示愿意处理，false 继续检查下一个处理器。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "Launch 注册，Release 先按原 owner 注销全组扩展，再销毁捕获对象和页面。上下文只含身份值，执行操作前重新确认目标。",
+      "usage": "拖动时可重复调用，不能写入业务数据。虚拟组不能用作真实父节点。示例仅演示初筛，实际需对照所属模块的许可判断。",
+      "example": "void Example(const HierarchyAssetDropContext& target) {\n    IHierarchyUI::fAssetDropProbe probe = [](const auto& c) { return c.SceneID && c.Assets.size() == 1; };\n    if (!probe(target)) return;\n}"
+    }
+  }
+}

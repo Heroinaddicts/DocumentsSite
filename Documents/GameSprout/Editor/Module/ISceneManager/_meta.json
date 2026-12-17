@@ -1,0 +1,6 @@
+{
+  "id": "edmod-c015fc11f6b472a7bfcf",
+  "name": "ISceneManager",
+  "description": "场景、文档身份与编辑历史。使用当前场景运行ID定位活动对象，持久数据使用FileID。一次历史提交完成后再按事件更新界面，事务回调中禁止重入场景编辑。",
+  "order": 350
+}

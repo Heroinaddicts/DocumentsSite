@@ -1,0 +1,78 @@
+{
+  "id": "edmod-eb6562b958fe634d0d5a",
+  "name": "PrefabOverrideInfo",
+  "description": "描述一处可应用或还原的预制体覆盖。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "PrefabOverrideInfo",
+      "header": "IPrefabManager.h",
+      "source": "GameSprout/Module/Interface/IPrefabManager.h",
+      "signatures": [
+        {
+          "line": 9,
+          "condition": "",
+          "declaration": "struct PrefabOverrideInfo {\n    PrefabOverrideKind Kind=PrefabOverrideKind::Property;\n    uint64_t SourceObjectID=0,ComponentID=0;\n    std::string PropertyPath;\n    std::string ObjectName,ComponentType;\n    std::string SourceValueJson,InstanceValueJson;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Kind",
+          "type": "PrefabOverrideKind",
+          "value": "PrefabOverrideKind::Property",
+          "description": "差异类别。"
+        },
+        {
+          "name": "SourceObjectID",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "源对象身份。"
+        },
+        {
+          "name": "ComponentID",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "涉及的组件身份。"
+        },
+        {
+          "name": "PropertyPath",
+          "type": "std::string",
+          "value": "",
+          "description": "属性位置。"
+        },
+        {
+          "name": "ObjectName",
+          "type": "std::string",
+          "value": "",
+          "description": "节点显示名。"
+        },
+        {
+          "name": "ComponentType",
+          "type": "std::string",
+          "value": "",
+          "description": "组件类型。"
+        },
+        {
+          "name": "SourceValueJson",
+          "type": "std::string",
+          "value": "",
+          "description": "源属性JSON。"
+        },
+        {
+          "name": "InstanceValueJson",
+          "type": "std::string",
+          "value": "",
+          "description": "实例属性JSON。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "遍历实例时使用源身份和场景FileID。应用覆盖会影响源，执行前确认目标和外部修改，保留源写入结果并复核导入。",
+      "example": "void inspect(const PrefabOverrideInfo& data) {\n    const auto& field1 = data.Kind;\n    const auto& field2 = data.SourceObjectID;\n    const auto& field3 = data.ComponentID;\n}"
+    }
+  }
+}

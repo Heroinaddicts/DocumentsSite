@@ -1,0 +1,54 @@
+{
+  "id": "edmod-bf7c6aaf9788e0cb3223",
+  "name": "EnvironmentLightingSnapshot",
+  "description": "表示场景环境光照的可读写状态。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "EnvironmentLightingSnapshot",
+      "header": "ILightingAuthoring.h",
+      "source": "GameSprout/Module/Interface/ILightingAuthoring.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "struct EnvironmentLightingSnapshot {\n    std::uint64_t SceneID = 0;\n    bool Available = false;\n    bool Editable = false;\n    GameSproutRuntime::EnvironmentLightingSettings Settings;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "SceneID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "运行时场景ID。"
+        },
+        {
+          "name": "Available",
+          "type": "bool",
+          "value": "false",
+          "description": "环境光照是否存在。"
+        },
+        {
+          "name": "Editable",
+          "type": "bool",
+          "value": "false",
+          "description": "能否提交编辑。"
+        },
+        {
+          "name": "Settings",
+          "type": "GameSproutRuntime::EnvironmentLightingSettings",
+          "value": "",
+          "description": "当前环境光照设置。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "创建前核对编辑能力，修改时使用当前对象与组件身份。编辑成功后跟随场景事件更新显示。",
+      "example": "void inspect(const EnvironmentLightingSnapshot& data) {\n    const auto& field1 = data.SceneID;\n    const auto& field2 = data.Available;\n    const auto& field3 = data.Editable;\n}"
+    }
+  }
+}

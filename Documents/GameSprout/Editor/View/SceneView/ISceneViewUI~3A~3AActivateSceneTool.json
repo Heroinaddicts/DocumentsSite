@@ -1,0 +1,52 @@
+{
+  "id": "edview-aac271dfcdd50f6ab5cd",
+  "name": "ISceneViewUI::ActivateSceneTool",
+  "description": "把已登记的工具设为当前功能工具。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneViewUI::ActivateSceneTool",
+      "header": "ISceneViewUI.h",
+      "source": "GameSprout/View/Interface/ISceneViewUI.h",
+      "signatures": [
+        {
+          "line": 34,
+          "condition": "",
+          "declaration": "virtual bool ActivateSceneTool(ISceneTool*);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "ISceneTool*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "已经注册的非空工具",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "激活成功或已经是当前工具返回 true，并请求绘制。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未注册、指针为空、视口缺失或不支持",
+          "effect": "返回 false，不切换工具。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "Scene 仅借用工具，销毁前按 owner 注销。回调中的帧、指针及绘制列表只在本次调用内借用，跨帧仅留身份和值。",
+      "usage": "切换时先停用旧工具，取消内置变换，屏蔽变换手柄但保留导航。重复激活不会重复派发激活回调。",
+      "example": "void Example(ISceneViewUI& ui, ISceneTool& tool) {\n    if (ui.ActivateSceneTool(&tool)) ui.Show();\n}"
+    }
+  }
+}

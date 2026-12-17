@@ -1,0 +1,29 @@
+{
+  "id": "edmod-d3b1c1d882d8f6beb400",
+  "name": "HarmonyDevEcoProjectMarker",
+  "description": "鸿蒙DevEco工程的归属标记文件名，输出前须同时核对正文。",
+  "order": 59,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "HarmonyDevEcoProjectMarker",
+      "header": "IBuildSetting.h",
+      "source": "GameSprout/Module/Interface/IBuildSetting.h",
+      "signatures": [
+        {
+          "line": 59,
+          "condition": "",
+          "declaration": "inline constexpr const char* HarmonyDevEcoProjectMarker = \".gamesprout-deveco\";",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "编译期常量，可在包含该头的翻译单元直接使用。",
+      "usage": "区分选中的方案与已激活方案。普通构建通过监听状态观察完成，联调准备函数仅冻结构建输入。",
+      "example": "const std::string_view marker = HarmonyDevEcoProjectMarker;"
+    }
+  }
+}

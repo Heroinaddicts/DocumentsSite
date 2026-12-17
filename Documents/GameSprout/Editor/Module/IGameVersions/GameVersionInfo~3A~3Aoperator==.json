@@ -1,0 +1,47 @@
+{
+  "id": "edmod-df28137a11420ae21baa",
+  "name": "GameVersionInfo::operator==",
+  "description": "逐字段比较两个GameVersionInfo值是否相等。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameVersionInfo::operator==",
+      "header": "IGameVersions.h",
+      "source": "GameSprout/Module/Interface/IGameVersions.h",
+      "signatures": [
+        {
+          "line": 19,
+          "condition": "",
+          "declaration": "bool operator==(const GameVersionInfo&) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const GameVersionInfo&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "同类型的比较对象。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "逐字段比较两个GameVersionInfo值是否相等。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "捕获和恢复后将Lease持有至本局结束。目录快照不携带租约，默认比较也会比较共享指针。",
+      "usage": "版本ID使用完整的64位小写十六进制摘要。调用方持有租约期间不要删除该版，保留标记不能替代外部归档。",
+      "example": "bool compare(const GameVersionInfo& left, const GameVersionInfo& right) {\n    return left == right;\n}"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "agenteditor-iagenttoolcallresult",
+  "name": "IAgentToolCallResult",
+  "description": "预留的工具结果基类。当前只定义了虚析构函数，未公开结果字段、成功标志或读取方法。",
+  "order": 72,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IAgentToolCallResult",
+      "header": "IAgentContextCreator.h",
+      "source": "GameSprout/Module/Interface/IAgentContextCreator.h",
+      "signatures": [
+        {
+          "line": 37,
+          "condition": "",
+          "declaration": "class IAgentToolCallResult {\npublic:\n    virtual ~IAgentToolCallResult() {}\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "指针为空或调用方仅了解基类。",
+          "effect": "空指针不可解引用。只有基类信息时可以转交对象，无法提取结果内容。"
+        }
+      ],
+      "threading": "基类没有同步或复制结果的约定。跨线程传递前确认具体对象允许这样使用。",
+      "lifetime": "虚析构函数支持多态析构，但不会授予调用方对象所有权。遵守返回该对象的实现所规定的释放方式，示例不保存指针。",
+      "usage": "IAgentToolCall::Call 与 IAgentContext::CreateToolCallResult 都返回此类型的指针。前者请求调用，后者按命令名请求结果对象。需要解析载荷时，应交给了解具体实现的处理函数。不能从相同的指针类型推断对象来源或业务状态。",
+      "example": "#include \"IAgentContextCreator.h\"\n\nvoid ForwardResult(IAgentToolCallResult* result,\n                   void (&consume)(IAgentToolCallResult&)) {\n    if (result) consume(*result);\n}"
+    }
+  }
+}

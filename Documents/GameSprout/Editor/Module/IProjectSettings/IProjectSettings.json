@@ -1,0 +1,29 @@
+{
+  "id": "edmod-cab028ccb79d38a756f7",
+  "name": "IProjectSettings",
+  "description": "读取项目设置及修订号，按编辑基准原子保存并通知监听者。删除已保存标签需使用异步扩展。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IProjectSettings",
+      "header": "IProjectSettings.h",
+      "source": "GameSprout/Module/Interface/IProjectSettings.h",
+      "signatures": [
+        {
+          "line": 14,
+          "condition": "",
+          "declaration": "class IProjectSettings : public GameSproutEditor::IGameSproutModule",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "从同一次编辑会话保存设置和修订号，使用原修订号提交。冲突后重读并重新合并，禁止盲目覆盖。",
+      "example": "auto* service = editor.GetGameSproutModule<IProjectSettings>(\"ProjectSettings\");\nif (!service) return;"
+    }
+  }
+}

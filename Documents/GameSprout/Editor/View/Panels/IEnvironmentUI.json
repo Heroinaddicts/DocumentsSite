@@ -1,0 +1,34 @@
+{
+  "id": "edview-2a609c192ee52c313c7f",
+  "name": "IEnvironmentUI",
+  "description": "打开场景环境编辑页面。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IEnvironmentUI",
+      "header": "IEnvironmentUI.h",
+      "source": "GameSprout/View/Interface/IEnvironmentUI.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "class IEnvironmentUI : public GameSproutEditor::IGameSproutView",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "窗口尚未创建或当前没有可编辑场景",
+          "effect": "未创建时 Show 无操作。已有窗口会提示先打开场景或停止运行。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程操作界面。",
+      "lifetime": "Hide 或对话框结束时注销环境监听。再次打开时重新对齐当前场景。",
+      "usage": "Show 在需要时订阅环境变更，读取当前环境并刷新可选资源。打开窗口不会自动应用草稿。",
+      "example": "void Example(GameSproutEditor::GameSproutViewApi& editor) {\n    auto* view = editor.GetGameSproutView<IEnvironmentUI>(\"EnvironmentUI\");\n    if (!view) return;\n    view->Show();\n}"
+    }
+  }
+}

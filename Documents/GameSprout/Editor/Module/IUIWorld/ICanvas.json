@@ -1,0 +1,29 @@
+{
+  "id": "edmod-52856e5207a2c5f4ccba",
+  "name": "ICanvas",
+  "description": "标识界面画布组件。",
+  "order": 36,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ICanvas",
+      "header": "IUIWorld.h",
+      "source": "GameSprout/Module/Interface/IUIWorld.h",
+      "signatures": [
+        {
+          "line": 36,
+          "condition": "",
+          "declaration": "class ICanvas : public IComponent",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "这些接口标识界面组件类别，创建游戏界面控件请使用IUIAuthoring。",
+      "example": "auto* selected = dynamic_cast<ICanvas*>(&component);\nif (!selected) return;"
+    }
+  }
+}

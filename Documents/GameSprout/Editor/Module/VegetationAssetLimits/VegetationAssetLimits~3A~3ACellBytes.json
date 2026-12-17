@@ -1,0 +1,29 @@
+{
+  "id": "edmod-ed2f570874c07b2f9540",
+  "name": "VegetationAssetLimits::CellBytes",
+  "description": "植被块JSON源的读取上限为32MiB。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "VegetationAssetLimits::CellBytes",
+      "header": "VegetationAssetLimits.h",
+      "source": "GameSprout/Module/Interface/VegetationAssetLimits.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "inline constexpr std::uint64_t CellBytes=32ull*1024*1024;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "编译期常量，可在包含该头的翻译单元直接使用。",
+      "usage": "作者服务与导入器读取JSON源前使用相同的字节上限，避免读入过大的源。",
+      "example": "constexpr auto limit = VegetationAssetLimits::CellBytes;"
+    }
+  }
+}

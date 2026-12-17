@@ -1,0 +1,42 @@
+{
+  "id": "edmod-67af27668838bacc47d8",
+  "name": "IAssetMeta",
+  "description": "一个源资源的导入设置、身份、状态和子资源关联。",
+  "order": 494,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IAssetMeta",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 494,
+          "condition": "",
+          "declaration": "class IAssetMeta",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_ImporterType",
+          "type": "const eAssetImporterType",
+          "value": "",
+          "description": "选择导入流程的类别。"
+        },
+        {
+          "name": "_Guid",
+          "type": "const Guid",
+          "value": "",
+          "description": "跨重命名跟踪的源标识。"
+        }
+      ],
+      "errors": [],
+      "threading": "编辑器主线程访问资产元数据，不把地址交给后台任务。",
+      "lifetime": "元数据由资产管理器持有。移除源或释放服务时指针失效。",
+      "usage": "构造时指定导入器类型和源GUID。先用GetImportState核对当前状态，再读取有效子资源。元数据重载或应用导入设置后须重新取得设置指针。",
+      "example": "void inspect(const IAssetMeta& source) {\n    const auto guid = source._Guid.GetGuidString();\n    const auto path = source.GetPath();\n    const auto count = source.GetSubAssets().size();\n}"
+    }
+  }
+}

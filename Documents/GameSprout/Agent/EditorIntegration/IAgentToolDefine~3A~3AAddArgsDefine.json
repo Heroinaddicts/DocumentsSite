@@ -1,0 +1,80 @@
+{
+  "id": "agenteditor-iagenttooldefine-addargsdefine",
+  "name": "IAgentToolDefine::AddArgsDefine",
+  "description": "预留的纯虚方法。向一项工具定义添加一个参数的元数据。",
+  "order": 61,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAgentToolDefine::AddArgsDefine",
+      "header": "IAgentContextCreator.h",
+      "source": "GameSprout/Module/Interface/IAgentContextCreator.h",
+      "signatures": [
+        {
+          "line": 27,
+          "condition": "",
+          "declaration": "virtual void AddArgsDefine(const QString & name, const eAgentValue argsType, const QString & desc) = 0;",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "const QString &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "参数名称。接口未指定命名规则或重名处理策略。",
+              "constraints": []
+            },
+            {
+              "name": "argsType",
+              "type": "const eAgentValue",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "参数的类型标签，按值传入。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "eAgentValue",
+                  "description": "按语义选用已声明的枚举项。没有为未知数值规定兜底类型。"
+                }
+              ]
+            },
+            {
+              "name": "desc",
+              "type": "const QString &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "参数含义的文字说明。这里可写单位等信息，接口没有独立的约束字段。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "不返回登记结果或参数索引。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "名称为空、重复或标签不受实现支持。",
+          "effect": "声明未规定拒绝、覆盖或追加的行为，调用方不能从 void 返回值推断处理结果。"
+        }
+      ],
+      "threading": "在定义所属线程调用，除非实现另行保证并发安全。",
+      "lifetime": "name 和 desc 通过常量引用传入。实现若需长期使用，应自行保留字符串值。argsType 按值传递。",
+      "usage": "使用提供方交付的工具定义对象，逐个参数调用。下例描述了一个以米计的半径。它没有传入半径值，也不会自动校验范围。当前接口未声明必填、默认值、可空性或嵌套结构选项。",
+      "example": "#include \"IAgentContextCreator.h\"\n\nvoid DescribeRadius(IAgentToolDefine& tool) {\n    tool.AddArgsDefine(QStringLiteral(\"radius\"), eAgentValue::Float,\n                       QStringLiteral(\"半径，单位为米\"));\n}"
+    }
+  }
+}

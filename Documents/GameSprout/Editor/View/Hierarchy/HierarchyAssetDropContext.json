@@ -1,0 +1,48 @@
+{
+  "id": "edview-4151cadebd8d5d2b77bd",
+  "name": "HierarchyAssetDropContext",
+  "description": "从 Project 拖到 Hierarchy 的目标父级和源资源列表。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "HierarchyAssetDropContext",
+      "header": "IHierarchyUI.h",
+      "source": "GameSprout/View/Interface/IHierarchyUI.h",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "struct HierarchyAssetDropContext {\n    uint64_t SceneID=0,ParentObjectID=0;\n    std::vector<ProjectAssetSelection> Assets;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "SceneID",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "目标运行场景 ID"
+        },
+        {
+          "name": "ParentObjectID",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "目标父节点实例 ID，零表示没有指定具体父对象"
+        },
+        {
+          "name": "Assets",
+          "type": "std::vector<ProjectAssetSelection>",
+          "value": "",
+          "description": "源资源及子资源选择的身份快照"
+        }
+      ],
+      "errors": [],
+      "threading": "值本身不调度线程。宿主在编辑器主线程读取或传递，跨调用使用需核对当前上下文。",
+      "lifetime": "按值保存。身份只对相应上下文有效，目标变化后应重新解析，不持有资源对象。",
+      "usage": "在 probe 与 execute 中分别核验场景有效性。文档内容根可成为默认父级，虚拟分组行不能作为普通节点接收投放。",
+      "example": "void Example(const HierarchyAssetDropContext& drop) {\n    if (!drop.SceneID || drop.Assets.size() != 1) return;\n    const auto asset = drop.Assets.front();\n}"
+    }
+  }
+}

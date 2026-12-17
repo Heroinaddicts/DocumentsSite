@@ -1,0 +1,6 @@
+{
+  "id": "edview-group-scenetools",
+  "name": "SceneTools",
+  "description": "工具输入、绘制、物理像素投影与拾取。",
+  "order": 80
+}

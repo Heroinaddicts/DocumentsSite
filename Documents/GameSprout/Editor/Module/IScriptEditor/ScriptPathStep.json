@@ -1,0 +1,48 @@
+{
+  "id": "edmod-43d984f4b6fe26526168",
+  "name": "ScriptPathStep",
+  "description": "从根字段按成员或下标逐层定位嵌套值。",
+  "order": 55,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ScriptPathStep",
+      "header": "IScriptEditor.h",
+      "source": "GameSprout/Module/Interface/IScriptEditor.h",
+      "signatures": [
+        {
+          "line": 55,
+          "condition": "",
+          "declaration": "struct ScriptPathStep",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Kind",
+          "type": "ScriptPathKind",
+          "value": "ScriptPathKind::Member",
+          "description": "寻址方式。"
+        },
+        {
+          "name": "Member",
+          "type": "std::string",
+          "value": "",
+          "description": "成员名。"
+        },
+        {
+          "name": "Index",
+          "type": "std::size_t",
+          "value": "0",
+          "description": "元素或字典条目下标。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "选择对象时读取一次快照，再由事件驱动刷新。会话或世界变化后重新定位目标，不能持有旧字段地址。",
+      "example": "void inspect(const ScriptPathStep& data) {\n    const auto& field1 = data.Kind;\n    const auto& field2 = data.Member;\n    const auto& field3 = data.Index;\n}"
+    }
+  }
+}

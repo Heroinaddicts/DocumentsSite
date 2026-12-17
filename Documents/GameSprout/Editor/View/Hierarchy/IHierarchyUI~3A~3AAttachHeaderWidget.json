@@ -1,0 +1,52 @@
+{
+  "id": "edview-b06d18c94f7010285000",
+  "name": "IHierarchyUI::AttachHeaderWidget",
+  "description": "向层级树上方追加功能方的 .ui 控件。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IHierarchyUI::AttachHeaderWidget",
+      "header": "IHierarchyUI.h",
+      "source": "GameSprout/View/Interface/IHierarchyUI.h",
+      "signatures": [
+        {
+          "line": 26,
+          "condition": "",
+          "declaration": "virtual bool AttachHeaderWidget(QWidget*);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "QWidget*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "无父级的独立控件，不能是宿主或宿主祖先",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功插入并展示返回 true，此后由 Hierarchy 持有。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "空值、已有父级、循环关系、未初始化或不支持",
+          "effect": "返回 false，不接管控件。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "成功挂入后 Hierarchy 持有控件。功能方先解除自身的回调，再移除控件。移除成功后原地址失效。",
+      "usage": "预制体编辑等功能可挂入导航控件，按状态调整显隐。注销扩展不会代为移除此控件。",
+      "example": "void Example(IHierarchyUI& ui, QWidget* header) {\n    if (!ui.AttachHeaderWidget(header)) return;\n}"
+    }
+  }
+}

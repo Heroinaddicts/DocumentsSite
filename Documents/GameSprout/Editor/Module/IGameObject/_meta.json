@@ -1,0 +1,6 @@
+{
+  "id": "edmod-292ef08ac15accc7a636",
+  "name": "IGameObject",
+  "description": "编辑器对象与脚本抽象。模板按类型信息查找对象实现提供的组件和脚本。这里的IScript属于编辑器对象模型，与Runtime脚本实例分开。",
+  "order": 140
+}

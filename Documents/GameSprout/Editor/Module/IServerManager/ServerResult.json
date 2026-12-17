@@ -1,0 +1,96 @@
+{
+  "id": "edmod-46942cbea1d11871247a",
+  "name": "ServerResult",
+  "description": "返回已完成的操作结果以及可继续处理的提示。",
+  "order": 77,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ServerResult",
+      "header": "IServerManager.h",
+      "source": "GameSprout/Module/Interface/IServerManager.h",
+      "signatures": [
+        {
+          "line": 77,
+          "condition": "",
+          "declaration": "struct ServerResult {\n    std::uint64_t RequestId = 0;\n    ServerOperation Operation = ServerOperation::Test;\n    ServerOutcome Outcome = ServerOutcome::Failed;\n    std::string ServerId, Path, Message;\n    std::string PromptId, PromptName, Fingerprint;\n    std::vector<std::string> Directories;\n    std::optional<std::uint64_t> AvailableBytes = std::nullopt;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "RequestId",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "请求编号。"
+        },
+        {
+          "name": "Operation",
+          "type": "ServerOperation",
+          "value": "ServerOperation::Test",
+          "description": "操作种类。"
+        },
+        {
+          "name": "Outcome",
+          "type": "ServerOutcome",
+          "value": "ServerOutcome::Failed",
+          "description": "完成类别。"
+        },
+        {
+          "name": "ServerId",
+          "type": "std::string",
+          "value": "",
+          "description": "目标ID。"
+        },
+        {
+          "name": "Path",
+          "type": "std::string",
+          "value": "",
+          "description": "部署成功时的新版本路径，其他操作按请求解释。"
+        },
+        {
+          "name": "Message",
+          "type": "std::string",
+          "value": "",
+          "description": "结果或错误说明。"
+        },
+        {
+          "name": "PromptId",
+          "type": "std::string",
+          "value": "",
+          "description": "需处理的目标或跳板ID。"
+        },
+        {
+          "name": "PromptName",
+          "type": "std::string",
+          "value": "",
+          "description": "需处理的机器显示名。"
+        },
+        {
+          "name": "Fingerprint",
+          "type": "std::string",
+          "value": "",
+          "description": "需用户核对的指纹。"
+        },
+        {
+          "name": "Directories",
+          "type": "std::vector<std::string>",
+          "value": "",
+          "description": "列表操作返回的直接子目录名。"
+        },
+        {
+          "name": "AvailableBytes",
+          "type": "std::optional<std::uint64_t>",
+          "value": "std::nullopt",
+          "description": "可查询到的剩余容量，字节。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "使用登记ID定位目标。目录操作的请求号关联进度和完成，登录凭据不得写入日志，指纹须用户明确核对。",
+      "example": "void inspect(const ServerResult& data) {\n    const auto& field1 = data.RequestId;\n    const auto& field2 = data.Operation;\n    const auto& field3 = data.Outcome;\n}"
+    }
+  }
+}

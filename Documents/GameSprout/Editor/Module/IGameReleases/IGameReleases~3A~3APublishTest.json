@@ -1,0 +1,85 @@
+{
+  "id": "edmod-28349566e298869e2fa4",
+  "name": "IGameReleases::PublishTest",
+  "description": "将已有构建以唯一名称提交为测试版本。",
+  "order": 37,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IGameReleases::PublishTest",
+      "header": "IGameReleases.h",
+      "source": "GameSprout/Module/Interface/IGameReleases.h",
+      "signatures": [
+        {
+          "line": 37,
+          "condition": "",
+          "declaration": "virtual bool PublishTest(const std::string& id, const std::string& name, const std::string& notes, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "id",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "原始构建的完整小写摘要。",
+              "constraints": []
+            },
+            {
+              "name": "name",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "创建或查询使用的名称。",
+              "constraints": []
+            },
+            {
+              "name": "notes",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "随该版本记录的说明。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true只表示已受理，等Busy清除，再检查Error及版本指向。false表示当前请求未获受理。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "请求未被接受。",
+          "effect": "返回false，不将操作显示为已完成。读取error了解拒绝原因。"
+        }
+      ],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "发布名称唯一，ASCII长度1至48字节，首字符为字母或数字，后续还允许点、下划线、减号。说明为可选UTF-8文本，最多1024字节。",
+      "example": "void example(IGameReleases& service, const std::string& id, const std::string& name, const std::string& notes) {\n    std::string error;\n    if (!service.PublishTest(id, name, notes, error)) return;\n}"
+    }
+  }
+}

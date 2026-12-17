@@ -1,0 +1,69 @@
+{
+  "id": "edmod-95bd9088b0e13a0e1cd5",
+  "name": "ISceneManager::AddBuiltinComponent",
+  "description": "向对象添加指定类型的内建组件。",
+  "order": 150,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneManager::AddBuiltinComponent",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 150,
+          "condition": "",
+          "declaration": "virtual bool AddBuiltinComponent(uint64_t, const std::string&, std::string& error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "对象运行ID。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "内置组件类型名。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示指定节点已添加内建组件。false时读取本次错误说明。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "主线程执行文档事务，编辑回调不重入场景管理器。耗时准备由任务系统处理。",
+      "lifetime": "运行对象指针属于活动世界，切换或重建后重新解析。历史中的函数可能多次执行，捕获稳定身份与值。",
+      "usage": "使用当前场景运行ID定位活动对象，持久数据使用FileID。一次历史提交完成后再按事件更新界面，事务回调中禁止重入场景编辑。",
+      "example": "void example(ISceneManager& service, uint64_t arg1, const std::string& arg2) {\n    std::string error;\n    if (!service.AddBuiltinComponent(arg1, arg2, error)) return;\n}"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "edmod-1da278fb245f9a723100",
+  "name": "IServerManagerListener::OnServerCatalogChanged",
+  "description": "接收服务器目录变化并按ID复核选择。",
+  "order": 90,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IServerManagerListener::OnServerCatalogChanged",
+      "header": "IServerManager.h",
+      "source": "GameSprout/Module/Interface/IServerManager.h",
+      "signatures": [
+        {
+          "line": 90,
+          "condition": "",
+          "declaration": "virtual void OnServerCatalogChanged(const ServerCatalogSnapshot& snapshot) = 0;",
+          "parameters": [
+            {
+              "name": "snapshot",
+              "type": "const ServerCatalogSnapshot&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前可读的状态快照。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。接收服务器目录变化并按ID复核选择。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "使用登记ID定位目标。目录操作的请求号关联进度和完成，登录凭据不得写入日志，指纹须用户明确核对。先登记监听，再取得初始状态。",
+      "example": "void example(IServerManagerListener& service, const ServerCatalogSnapshot& snapshot) {\n    service.OnServerCatalogChanged(snapshot);\n}"
+    }
+  }
+}

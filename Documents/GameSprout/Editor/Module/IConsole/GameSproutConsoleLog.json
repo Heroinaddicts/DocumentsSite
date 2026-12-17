@@ -1,0 +1,63 @@
+{
+  "id": "edmod-7b290aeb7b57e3379f1c",
+  "name": "GameSproutConsoleLog",
+  "description": "非空目标才格式化日志，附上源文件和行号后调用IConsole。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "GameSproutConsoleLog",
+      "header": "IConsole.h",
+      "source": "GameSprout/Module/Interface/IConsole.h",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "#define GameSproutConsoleLog(console, e, ...) do { \\\n        IConsole* const gameSproutConsoleTarget = (console); \\\n        if (gameSproutConsoleTarget != nullptr) { \\\n            gameSproutConsoleTarget->ConsoleLog(__FILE__, __LINE__, (e), std::format(__VA_ARGS__)); \\\n    } \\\n} while (false)",
+          "parameters": [
+            {
+              "name": "console",
+              "type": "IConsole*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": true,
+              "unit": "",
+              "description": "允许为空的控制台入口，只求值一次。",
+              "constraints": []
+            },
+            {
+              "name": "e",
+              "type": "eConsoleLog",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "日志级别。",
+              "constraints": []
+            },
+            {
+              "name": "...",
+              "type": "format, args...",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "必含std::format格式串，后续实参按占位符提供。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "先完成控制台初始化。工作线程调用时，界面显示派发到界面线程，调用期间须保证服务仍存活。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "日志级别见Editor/View/Panels中的eConsoleLog。控制台为空时不会求值日志格式参数。避免输出凭据。",
+      "example": "GameSproutConsoleLog(console, eConsoleLog::Warning, \"导入失败 {}\", path);"
+    }
+  }
+}

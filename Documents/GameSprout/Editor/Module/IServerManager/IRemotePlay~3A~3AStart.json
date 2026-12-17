@@ -1,0 +1,63 @@
+{
+  "id": "edmod-32fc63d509cee49f1ff0",
+  "name": "IRemotePlay::Start",
+  "description": "向单局邮箱提交已验证服务器包和预期玩家数。",
+  "order": 172,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IRemotePlay::Start",
+      "header": "IServerManager.h",
+      "source": "GameSprout/Module/Interface/IServerManager.h",
+      "signatures": [
+        {
+          "line": 172,
+          "condition": "",
+          "declaration": "virtual bool Start(RemotePlayRequest request, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "request",
+              "type": "RemotePlayRequest",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "按当前上下文组装的操作请求。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true只表示已受理，从Read取得本局阶段与错误。false表示当前请求未获受理。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "请求未被接受。",
+          "effect": "返回false，不将操作显示为已完成。读取error了解拒绝原因。"
+        }
+      ],
+      "threading": "接口支持跨线程使用。由会话工作任务发起操作，主线程不阻塞等待。",
+      "lifetime": "以共享指针保持本局邮箱。停止后等待Released或Failed，再回收本局独占的暂存包。",
+      "usage": "POSIX目标先调用ProbePlatform并等到Idle且Platform为linux-amd64。Windows目标等待端口检查进入Idle。启动后仅在Ready使用DirectIPv4和远端Port，清单保留到终态。",
+      "example": "void example(IRemotePlay& service, RemotePlayRequest request) {\n    std::string error;\n    if (!service.Start(request, error)) return;\n}"
+    }
+  }
+}

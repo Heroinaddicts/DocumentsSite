@@ -1,0 +1,47 @@
+{
+  "id": "edview-2bea500b6dbb5b59963f",
+  "name": "IProjectAssetsUI::fAssetOpenHandler",
+  "description": "判断并接管一次资源打开动作。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "IProjectAssetsUI::fAssetOpenHandler",
+      "header": "IProjectAssetsUI.h",
+      "source": "GameSprout/View/Interface/IProjectAssetsUI.h",
+      "signatures": [
+        {
+          "line": 23,
+          "condition": "",
+          "declaration": "using fAssetOpenHandler = std::function<bool(const ProjectAssetSelection&)>;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const ProjectAssetSelection&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "资源 GUID、子资源标记及 LocalID 身份快照",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "返回 true 终止后续打开分派，false 表示未处理。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "Launch 注册，Release 先按原 owner 注销全组扩展，再销毁捕获对象和页面。上下文只含身份值，执行操作前重新确认目标。",
+      "usage": "只接管本功能支持的目标。如果已负责提示错误也要考虑是否应终止后续处理，避免源文件又被系统打开。",
+      "example": "void Example(IProjectAssetsUI& project, QWidget& owner, IProjectAssetsUI::fAssetOpenHandler open) {\n    if (!project.RegisterAssetOpenHandler(&owner, open)) return;\n}"
+    }
+  }
+}

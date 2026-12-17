@@ -1,0 +1,29 @@
+{
+  "id": "edmod-928f318e2df2af6687f4",
+  "name": "IPrimitiveAuthoring",
+  "description": "在活动场景或预制体编辑文档中插入内置几何体。创建操作进入场景撤销历史，并选中新节点。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IPrimitiveAuthoring",
+      "header": "IPrimitiveAuthoring.h",
+      "source": "GameSprout/Module/Interface/IPrimitiveAuthoring.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "class IPrimitiveAuthoring : public GameSproutEditor::IGameSproutModule",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程、Runtime 未执行且宿主帧已结束时调用。只在编辑态创建，先结束当前的变换拖拽。",
+      "lifetime": "从编辑器借用 PrimitiveAuthoring 服务，模块释放后停止使用。场景和父节点用当前运行实例 ID 指定，切换文档后重新获取。",
+      "usage": "在层级菜单中，把当前上下文的 SceneID 和 ObjectID 作为创建目标。要在文档顶层添加物体，parentID 传 0 或当前场景的实例 ID，两者都指向文档内容根。普通场景的内容根是场景本身，指定了内容根的临时文档则使用该节点。创建成功时选择管理器会更新选择，调用方无需再次选中。",
+      "example": "#include \"IPrimitiveAuthoring.h\"\n#include \"ISceneManager.h\"\n\nbool addCube(GameSproutEditor::GameSproutViewApi& editor,\n             std::uint64_t& objectID, std::string& error) {\n    objectID = 0;\n    auto* author = editor.GetGameSproutModule<IPrimitiveAuthoring>(\"PrimitiveAuthoring\");\n    auto* scenes = editor.GetGameSproutModule<ISceneManager>(\"SceneManager\");\n    auto* scene = scenes ? scenes->GetActiveScene() : nullptr;\n    if (!author || !scene) {\n        error = \"创建服务或活动场景不可用\";\n        return false;\n    }\n    return author->CreatePrimitive(scene->GetInstanceID(), 0,\n        GameSproutRuntime::PrimitiveType::Cube, objectID, error);\n}"
+    }
+  }
+}

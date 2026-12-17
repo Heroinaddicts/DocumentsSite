@@ -1,0 +1,74 @@
+{
+  "id": "edmod-bfe473593c5973b8321c",
+  "name": "IPhysicsAuthoring::ReadCollider",
+  "description": "读取目标碰撞体的通用与形状参数。",
+  "order": 26,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IPhysicsAuthoring::ReadCollider",
+      "header": "IPhysicsAuthoring.h",
+      "source": "GameSprout/Module/Interface/IPhysicsAuthoring.h",
+      "signatures": [
+        {
+          "line": 26,
+          "condition": "",
+          "declaration": "virtual bool ReadCollider(const ColliderEditTarget&,ColliderEditState&,std::string& error) const;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const ColliderEditTarget&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "锁定即将编辑的碰撞体。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "ColliderEditState&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "写入碰撞体通用属性和具体形状数据。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true时写入碰撞体通用属性和具体形状数据。false时检查错误，不能使用未完成的输出。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "操作未能完成，返回false。",
+          "effect": "检查错误文本及当前编辑目标，成功前不使用输出结果。"
+        }
+      ],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "按场景、对象和组件实例定位形状。预览结束后提交或取消，独立物理材质源另走快照保存。",
+      "example": "void example(IPhysicsAuthoring& service, const ColliderEditTarget& arg1, ColliderEditState& arg2) {\n    std::string error;\n    if (!service.ReadCollider(arg1, arg2, error)) return;\n}"
+    }
+  }
+}

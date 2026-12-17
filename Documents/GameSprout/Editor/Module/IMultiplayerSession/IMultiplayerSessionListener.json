@@ -1,0 +1,29 @@
+{
+  "id": "edmod-e34a95b29c7fa510aeb3",
+  "name": "IMultiplayerSessionListener",
+  "description": "接收多人运行会话的事件。",
+  "order": 57,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IMultiplayerSessionListener",
+      "header": "IMultiplayerSession.h",
+      "source": "GameSprout/Module/Interface/IMultiplayerSession.h",
+      "signatures": [
+        {
+          "line": 57,
+          "condition": "",
+          "declaration": "class IMultiplayerSessionListener",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "实现OnMultiplayerSessionChanged，由订阅方在服务可用时登记。本机Hosting跟随编辑器，远程控制器仅属于一局。状态始终对应所选ServerId，Active清除前不要重复启动。",
+      "example": "if (!service.RegisterListener(&listener)) return;\n// 展示结束时解除订阅。\nservice.UnregisterListener(&listener);"
+    }
+  }
+}

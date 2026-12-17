@@ -1,0 +1,91 @@
+{
+  "id": "edmod-3ec331ec3d8e76d59081",
+  "name": "IObjectEditing::EditObject",
+  "description": "提交一次属性修改，播放或暂停时仅作用于临时世界。",
+  "order": 36,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IObjectEditing::EditObject",
+      "header": "IObjectEditing.h",
+      "source": "GameSprout/Module/Interface/IObjectEditing.h",
+      "signatures": [
+        {
+          "line": 36,
+          "condition": "",
+          "declaration": "virtual bool EditObject(const ObjectEditTarget&, const std::string& label, const ISceneManager::fSceneEditOperation& apply, const ISceneManager::fSceneEditOperation& revert, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const ObjectEditTarget&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "定位本次属性编辑的场景、对象与组件。",
+              "constraints": []
+            },
+            {
+              "name": "label",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "供编辑历史显示的操作名称。",
+              "constraints": []
+            },
+            {
+              "name": "apply",
+              "type": "const ISceneManager::fSceneEditOperation&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "执行或重做时调用的操作。",
+              "constraints": []
+            },
+            {
+              "name": "revert",
+              "type": "const ISceneManager::fSceneEditOperation&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "撤销时恢复原值的操作。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示变更已应用。播放或暂停时只修改临时世界，不写作者历史。false时读取error。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "用值捕获稳定标识和前后数据，按传入对象重新解析组件。撤销重做可能再次调用，不得捕获运行对象或界面指针。",
+      "usage": "一次性编辑提供执行和撤销操作。连续交互先Begin，再多次Preview，最后Commit或Cancel，失焦时也要结束事务。",
+      "example": "void example(IObjectEditing& service, const ObjectEditTarget& arg1, const std::string& label, const ISceneManager::fSceneEditOperation& apply, const ISceneManager::fSceneEditOperation& revert) {\n    std::string error;\n    if (!service.EditObject(arg1, label, apply, revert, error)) return;\n}"
+    }
+  }
+}

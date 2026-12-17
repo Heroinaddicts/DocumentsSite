@@ -1,0 +1,40 @@
+{
+  "id": "edview-a3c2934d4047091b175f",
+  "name": "IModelAnimationEditor::Changed",
+  "description": "向嵌入页宿主报告片段配置发生编辑。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "IModelAnimationEditor::Changed",
+      "header": "IModelAnimationEditor.h",
+      "source": "GameSprout/View/Interface/IModelAnimationEditor.h",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "std::function<void()> Changed;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。向嵌入页宿主报告片段配置发生编辑。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有安装回调",
+          "effect": "编辑仍可发生，不派发通知。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "编辑对话框由 AnimationUI 管理，嵌入式片段编辑器由调用方提供的 Qt 父控件持有。关闭前断开捕获外部对象的回调。",
+      "usage": "宿主设置此单个函数槽。收到通知后标记脏状态，实际应用仍须 Read。加载期间抑制内部编辑信号。",
+      "example": "void Example(IModelAnimationEditor& ui) {\n    ui.Changed = [] { qDebug() << \"片段配置待校验\"; };\n}"
+    }
+  }
+}

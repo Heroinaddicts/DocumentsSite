@@ -1,0 +1,48 @@
+{
+  "id": "edview-bf78c41b84c5e912f5ea",
+  "name": "InspectorViewState",
+  "description": "保存检查器的锁定开关与当前展示的身份。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "InspectorViewState",
+      "header": "IInspectorUI.h",
+      "source": "GameSprout/View/Interface/IInspectorUI.h",
+      "signatures": [
+        {
+          "line": 14,
+          "condition": "",
+          "declaration": "struct InspectorViewState {\n    bool Locked=false;\n    SceneObjectSelection Scene;\n    std::vector<ProjectAssetSelection> Assets;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Locked",
+          "type": "bool",
+          "value": "false",
+          "description": "捕获时的锁定状态"
+        },
+        {
+          "name": "Scene",
+          "type": "SceneObjectSelection",
+          "value": "",
+          "description": "当时检查的场景与对象身份"
+        },
+        {
+          "name": "Assets",
+          "type": "std::vector<ProjectAssetSelection>",
+          "value": "",
+          "description": "当时检查的资源身份列表"
+        }
+      ],
+      "errors": [],
+      "threading": "值本身不调度线程。宿主在编辑器主线程读取或传递，跨调用使用需核对当前上下文。",
+      "lifetime": "按值保存。身份只对相应上下文有效，目标变化后应重新解析，不持有资源对象。",
+      "usage": "预制体编辑切换场景前捕获，返回后交给 RestoreViewState。锁定目标可能与全局选择不同，不保存组件内容或编辑草稿。",
+      "example": "void Example(IInspectorUI& inspector) {\n    const InspectorViewState state = inspector.CaptureViewState();\n    if (state.Locked) qDebug() << state.Scene.ObjectID;\n}"
+    }
+  }
+}

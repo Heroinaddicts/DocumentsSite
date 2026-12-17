@@ -1,0 +1,56 @@
+{
+  "id": "edview-27d4b43b92c329b08229",
+  "name": "ISceneEditorUI::OpenSceneAsset",
+  "description": "从资源相对路径发起带未保存检查的场景切换。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneEditorUI::OpenSceneAsset",
+      "header": "ISceneEditorUI.h",
+      "source": "GameSprout/View/Interface/ISceneEditorUI.h",
+      "signatures": [
+        {
+          "line": 11,
+          "condition": "",
+          "declaration": "virtual void OpenSceneAsset(const std::string& relativePath) = 0;",
+          "parameters": [
+            {
+              "name": "relativePath",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "相对 Assets 的场景路径，含 .scene 扩展名",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。从资源相对路径发起带未保存检查的场景切换。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "忙碌、非编辑态、已有保存确认或用户取消",
+          "effect": "不继续打开。"
+        },
+        {
+          "when": "服务失败",
+          "effect": "显示错误，不能从命令返回判断成功。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "由编辑器持有。退出时先注销文档处理器。队列操作需检查宿主仍在、目标文档未被替换。",
+      "usage": "先请求关闭活动外部文档。场景有修改时提供保存、放弃和取消，保存成功后再核验并继续。",
+      "example": "void Example(ISceneEditorUI& ui) {\n    ui.OpenSceneAsset(\"Scenes/Main.scene\");\n}"
+    }
+  }
+}

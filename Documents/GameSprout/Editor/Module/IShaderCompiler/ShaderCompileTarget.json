@@ -1,0 +1,42 @@
+{
+  "id": "edmod-d8d56863fbd98b071770",
+  "name": "ShaderCompileTarget",
+  "description": "选择一组目标代码格式和运行平台。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ShaderCompileTarget",
+      "header": "IShaderCompiler.h",
+      "source": "GameSprout/Module/Interface/IShaderCompiler.h",
+      "signatures": [
+        {
+          "line": 9,
+          "condition": "",
+          "declaration": "struct ShaderCompileTarget {\n    eShaderCodeFormat Format = eShaderCodeFormat::SPIRV;\n    eShaderPlatform Platform = eShaderPlatform::Vulkan;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Format",
+          "type": "eShaderCodeFormat",
+          "value": "eShaderCodeFormat::SPIRV",
+          "description": "输出格式。"
+        },
+        {
+          "name": "Platform",
+          "type": "eShaderPlatform",
+          "value": "eShaderPlatform::Vulkan",
+          "description": "目标平台。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "使用受控包含目录和独立工作目录。编译后分别处理代码、反射和依赖摘要，诊断可能包含警告。",
+      "example": "void inspect(const ShaderCompileTarget& data) {\n    const auto& field1 = data.Format;\n    const auto& field2 = data.Platform;\n}"
+    }
+  }
+}

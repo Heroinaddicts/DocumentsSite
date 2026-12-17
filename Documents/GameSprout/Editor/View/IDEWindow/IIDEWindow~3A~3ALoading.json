@@ -1,0 +1,63 @@
+{
+  "id": "edview-b3bc8115e643310c79ce",
+  "name": "IIDEWindow::Loading",
+  "description": "增加一份加载引用并显示阻止输入的遮罩。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEWindow::Loading",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 162,
+          "condition": "",
+          "declaration": "virtual void Loading(const std::string & title, const std::string & desc) = 0;",
+          "parameters": [
+            {
+              "name": "title",
+              "type": "const std::string &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "UTF-8 阶段标题",
+              "constraints": []
+            },
+            {
+              "name": "desc",
+              "type": "const std::string &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "UTF-8 当前工作说明",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。增加一份加载引用并显示阻止输入的遮罩。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未建立遮罩",
+          "effect": "请求被忽略。"
+        }
+      ],
+      "threading": "在主窗初始化后由 Qt 主线程处理。工作线程通过模块事件报告进展，不直接更新遮罩。",
+      "lifetime": "每次进入对应一次退出。引用数独立于资源批次总数和完成数。",
+      "usage": "首份引用启用遮罩并通知监听者。长任务交给 Module 的 TaskApi，界面线程返回事件循环。成功、失败和取消出口各自保证精确配对一次 Unloading。",
+      "example": "void Example(IIDEWindow& ui, bool& ownsLoading) {\n    if (ownsLoading) return;\n    ui.Loading(\"资源初始化\", \"准备导入\");\n    ownsLoading = true;\n}\nvoid Finished(IIDEWindow& ui, bool& ownsLoading) {\n    // 模块成功、失败和取消都进入此出口。\n    if (!ownsLoading) return;\n    ownsLoading = false;\n    ui.Unloading();\n}"
+    }
+  }
+}

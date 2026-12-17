@@ -1,0 +1,47 @@
+{
+  "id": "edmod-98b2671bc24af52c520f",
+  "name": "ISelectionListener::OnAssetSelectionChanged",
+  "description": "接收资源选择集合变化。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISelectionListener::OnAssetSelectionChanged",
+      "header": "ISelectionManager.h",
+      "source": "GameSprout/Module/Interface/ISelectionManager.h",
+      "signatures": [
+        {
+          "line": 22,
+          "condition": "",
+          "declaration": "virtual void OnAssetSelectionChanged(const std::vector<ProjectAssetSelection> & selection) = 0;",
+          "parameters": [
+            {
+              "name": "selection",
+              "type": "const std::vector<ProjectAssetSelection>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前选择的值快照。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。接收资源选择集合变化。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "先注册再读取当前选择。场景身份不可跨世界使用，源资源与子资源按GUID、LocalID区分。先登记监听，再取得初始状态。",
+      "example": "void example(ISelectionListener& service, const std::vector<ProjectAssetSelection>& selection) {\n    service.OnAssetSelectionChanged(selection);\n}"
+    }
+  }
+}

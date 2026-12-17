@@ -1,0 +1,34 @@
+{
+  "id": "edview-1419b51488d3a2d0558b",
+  "name": "IStaticUI",
+  "description": "在对象检查器添加静态标记区。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IStaticUI",
+      "header": "IStaticUI.h",
+      "source": "GameSprout/View/Interface/IStaticUI.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "class IStaticUI : public GameSproutEditor::IGameSproutView",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有检查器或静态编辑服务",
+          "effect": "Launch 返回 false，不创建静态标记区。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程操作界面。",
+      "lifetime": "StaticUI 仅注册附加区工厂，Qt 父控件持有页面。释放前从 Inspector 注销。",
+      "usage": "在 Inspector 中向当前对象添加静态标记区。附加区沿用检查器的实际目标，锁定时不随其他选择变化。",
+      "example": "void Example(GameSproutEditor::GameSproutViewApi& editor) {\n    auto* view = editor.GetGameSproutView<IStaticUI>(\"StaticUI\");\n    if (!view) return;\n    view->Show();\n}"
+    }
+  }
+}

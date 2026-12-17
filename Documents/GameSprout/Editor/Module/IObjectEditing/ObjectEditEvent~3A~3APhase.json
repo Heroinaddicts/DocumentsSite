@@ -1,0 +1,48 @@
+{
+  "id": "edmod-fe545537e04f603e4c24",
+  "name": "ObjectEditEvent::Phase",
+  "description": "区分正式变动和变换预览通知。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "ObjectEditEvent::Phase",
+      "header": "IObjectEditing.h",
+      "source": "GameSprout/Module/Interface/IObjectEditing.h",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "enum class Phase { Changed, TransformPreview, TransformPreviewFinished };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Changed",
+          "type": "ObjectEditEvent::Phase",
+          "value": "0",
+          "description": "已提交或恢复的属性变化。"
+        },
+        {
+          "name": "TransformPreview",
+          "type": "ObjectEditEvent::Phase",
+          "value": "1",
+          "description": "预览中的变换。"
+        },
+        {
+          "name": "TransformPreviewFinished",
+          "type": "ObjectEditEvent::Phase",
+          "value": "2",
+          "description": "预览已结束，重新读取正式值。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "一次性编辑提供执行和撤销操作。连续交互先Begin，再多次Preview，最后Commit或Cancel，失焦时也要结束事务。",
+      "example": "constexpr ObjectEditEvent::Phase selected = ObjectEditEvent::Phase::Changed;"
+    }
+  }
+}

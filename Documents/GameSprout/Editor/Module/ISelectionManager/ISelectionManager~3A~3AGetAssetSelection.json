@@ -1,0 +1,35 @@
+{
+  "id": "edmod-979df31bdb3d0ee0297f",
+  "name": "ISelectionManager::GetAssetSelection",
+  "description": "读取当前源和子资产选择集合。",
+  "order": 30,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISelectionManager::GetAssetSelection",
+      "header": "ISelectionManager.h",
+      "source": "GameSprout/Module/Interface/ISelectionManager.h",
+      "signatures": [
+        {
+          "line": 30,
+          "condition": "",
+          "declaration": "virtual std::vector<ProjectAssetSelection> GetAssetSelection() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::vector<ProjectAssetSelection>",
+              "description": "读取当前源和子资产选择集合，按值返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "先注册再读取当前选择。场景身份不可跨世界使用，源资源与子资源按GUID、LocalID区分。",
+      "example": "void example(ISelectionManager& service) {\n    auto current = service.GetAssetSelection();\n}"
+    }
+  }
+}

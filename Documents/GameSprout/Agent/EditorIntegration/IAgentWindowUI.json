@@ -1,0 +1,38 @@
+{
+  "id": "agenteditor-iagentwindowui",
+  "name": "IAgentWindowUI",
+  "description": "预留的 Agent 窗口视图。可以查询插件实例，当前 Show() 和 Hide() 均为空实现。",
+  "order": 30,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IAgentWindowUI",
+      "header": "IAgentWindowUI.h",
+      "source": "GameSprout/View/Interface/IAgentWindowUI.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "class IAgentWindowUI : public GameSproutEditor::IGameSproutView {\npublic:\n    virtual ~IAgentWindowUI() {}\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "视图未注册。",
+          "effect": "GetGameSproutView<IAgentWindowUI> 返回 nullptr。"
+        },
+        {
+          "when": "调用 Show() 后没有窗口出现。",
+          "effect": "现有实现直接返回 void，无法从调用结果判断可见性。"
+        }
+      ],
+      "threading": "在编辑器 UI 线程响应用户操作时使用。无需逐帧检查窗口。",
+      "lifetime": "宿主管理插件实例。只在视图有效期内使用借用指针，释放前结束相关事件处理，不要自行销毁视图。",
+      "usage": "通过视图注册名 AgentWindowUI 查找。Show() 和 Hide() 继承自 GameSproutEditor::IGameSproutView。现有视图初始化前取得 IDEWindow，尚未在这两个方法中创建、显示或隐藏面板。接口也未提供可见性、会话状态或提交消息的入口。",
+      "example": "#include \"IAgentWindowUI.h\"\n\nvoid OnAgentWindowRequested(GameSproutEditor::GameSproutViewApi& editor) {\n    if (auto* view = editor.GetGameSproutView<IAgentWindowUI>(\"AgentWindowUI\")) {\n        view->Show();  // 当前不会打开面板\n    }\n}"
+    }
+  }
+}

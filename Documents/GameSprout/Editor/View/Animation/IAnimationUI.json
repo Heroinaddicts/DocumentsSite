@@ -1,0 +1,34 @@
+{
+  "id": "edview-3c11eded5aa3ea84d639",
+  "name": "IAnimationUI",
+  "description": "打开动画控制器、模型骨架或遮罩编辑器，提供可嵌入的片段设置页。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IAnimationUI",
+      "header": "IAnimationUI.h",
+      "source": "GameSprout/View/Interface/IAnimationUI.h",
+      "signatures": [
+        {
+          "line": 8,
+          "condition": "",
+          "declaration": "class IAnimationUI : public GameSproutEditor::IGameSproutView",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "引用缺少 Guid，或切换资源时原窗口拒绝关闭",
+          "effect": "Edit 方法返回 false，原窗口仍可继续编辑。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程操作界面。",
+      "lifetime": "对话框由 AnimationUI 管理，片段编辑器跟随传入的 Qt 父控件。",
+      "usage": "用对应的 Edit 方法指定资源。Show 只唤回已有窗口，依次优先显示控制器、模型骨架、Avatar 遮罩中的第一项。Hide 隐藏全部三类窗口。",
+      "example": "void Example(GameSproutEditor::GameSproutViewApi& editor,\n             const GameSproutRuntime::ResourceReference& controller) {\n    auto* view = editor.GetGameSproutView<IAnimationUI>(\"AnimationUI\");\n    if (view && !view->EditAnimatorController(controller))\n        qWarning() << \"无法切换动画控制器\";\n}"
+    }
+  }
+}

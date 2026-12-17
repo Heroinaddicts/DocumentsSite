@@ -1,0 +1,58 @@
+{
+  "id": "edmod-8fa5cd46c33e9993a7e6",
+  "name": "ITerrainAuthoring::BeginStroke",
+  "description": "开始一笔地形雕刻或权重绘制。",
+  "order": 104,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ITerrainAuthoring::BeginStroke",
+      "header": "ITerrainAuthoring.h",
+      "source": "GameSprout/Module/Interface/ITerrainAuthoring.h",
+      "signatures": [
+        {
+          "line": 104,
+          "condition": "",
+          "declaration": "virtual bool BeginStroke(const TerrainBrushSettings&,std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const TerrainBrushSettings&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "描述一笔雕刻或图层绘制的参数。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示开始一笔地形编辑，随后调用MoveStroke。false时检查CanBrush和活动笔触状态。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "地形源有独立历史。笔触提交后仍需保存源，源已保存但导入失败时使用RetryImport，避免重复编辑。",
+      "example": "bool flatten(ITerrainAuthoring& terrain, const TerrainBrushHit& hit, std::string& error) {\n    TerrainBrushSettings brush;\n    brush.Mode = TerrainBrushMode::Flatten;\n    brush.TargetHeight = hit.Position.Y;\n    if (!terrain.BeginStroke(brush, error)) return false;\n    if (!terrain.MoveStroke(hit.Position, error)) {\n        terrain.CancelStroke();\n        return false;\n    }\n    return terrain.CommitStroke(error);\n}"
+    }
+  }
+}

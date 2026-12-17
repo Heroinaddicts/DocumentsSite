@@ -1,0 +1,96 @@
+{
+  "id": "edmod-e42619cd489c1bca3f4e",
+  "name": "IAnimationEditor::LoadModelRigSource",
+  "description": "一并读取模型骨架、绑定设置及基准快照。",
+  "order": 28,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAnimationEditor::LoadModelRigSource",
+      "header": "IAnimationEditor.h",
+      "source": "GameSprout/Module/Interface/IAnimationEditor.h",
+      "signatures": [
+        {
+          "line": 28,
+          "condition": "",
+          "declaration": "virtual bool LoadModelRigSource(const GameSproutRuntime::ResourceReference& reference, ModelRigImportSettings& settings,GameSproutRuntime::SkeletonData& skeleton, std::string& sourceSnapshot,std::string& error) const = 0;",
+          "parameters": [
+            {
+              "name": "reference",
+              "type": "const GameSproutRuntime::ResourceReference&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "资源引用，含源GUID和子资源LocalID。",
+              "constraints": []
+            },
+            {
+              "name": "settings",
+              "type": "ModelRigImportSettings&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "写入该对象的设置值。",
+              "constraints": []
+            },
+            {
+              "name": "skeleton",
+              "type": "GameSproutRuntime::SkeletonData&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "写入角色骨架数据。",
+              "constraints": []
+            },
+            {
+              "name": "sourceSnapshot",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "写入读取时的原始源快照，提交时原样传回。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true时写入该对象的设置值，并写入角色骨架数据，并写入读取时的原始源快照，提交时原样传回。false时检查错误，不能使用未完成的输出。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "操作未能完成，返回false。",
+          "effect": "检查错误文本及当前编辑目标，成功前不使用输出结果。"
+        }
+      ],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "加载后保留原始快照，修改副本并连同快照保存。发生外部冲突时重新读取源，导入结果另查资产状态。",
+      "example": "void example(IAnimationEditor& service, const GameSproutRuntime::ResourceReference& reference, ModelRigImportSettings& settings, GameSproutRuntime::SkeletonData& skeleton, std::string& sourceSnapshot) {\n    std::string error;\n    if (!service.LoadModelRigSource(reference, settings, skeleton, sourceSnapshot, error)) return;\n}"
+    }
+  }
+}

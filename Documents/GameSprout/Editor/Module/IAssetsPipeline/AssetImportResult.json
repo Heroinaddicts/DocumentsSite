@@ -1,0 +1,72 @@
+{
+  "id": "edmod-f700abd460acbdaddf13",
+  "name": "AssetImportResult",
+  "description": "区分导入终态、缓存命中、旧请求失效和重试。",
+  "order": 76,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "AssetImportResult",
+      "header": "IAssetsPipeline.h",
+      "source": "GameSprout/Module/Interface/IAssetsPipeline.h",
+      "signatures": [
+        {
+          "line": 76,
+          "condition": "",
+          "declaration": "struct AssetImportResult {\n    bool Success = false;\n    bool Cached = false;\n    bool Superseded = false;\n    bool Retry = false;\n    std::string Error;\n    std::string Diagnostics;\n    AssetImportManifest Manifest;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Success",
+          "type": "bool",
+          "value": "false",
+          "description": "实际导入是否成功。"
+        },
+        {
+          "name": "Cached",
+          "type": "bool",
+          "value": "false",
+          "description": "是否复用现成产物。"
+        },
+        {
+          "name": "Superseded",
+          "type": "bool",
+          "value": "false",
+          "description": "是否被更新请求替代。"
+        },
+        {
+          "name": "Retry",
+          "type": "bool",
+          "value": "false",
+          "description": "是否需要按新输入重试。"
+        },
+        {
+          "name": "Error",
+          "type": "std::string",
+          "value": "",
+          "description": "失败原因。"
+        },
+        {
+          "name": "Diagnostics",
+          "type": "std::string",
+          "value": "",
+          "description": "非致命导入诊断。"
+        },
+        {
+          "name": "Manifest",
+          "type": "AssetImportManifest",
+          "value": "",
+          "description": "成功产物的清单。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "从元数据冻结输入并经任务系统处理。主线程完成回调要区分失效、重试和实际导入成功，按已发布代次取用产物。",
+      "example": "void request(IAssetsPipeline& pipeline, IAssetMeta& meta) {\n    pipeline.ImportAsset(&meta, [](const AssetImportResult& result) {\n        if (result.Superseded || result.Retry) return;\n        if (!result.Success) qWarning() << QString::fromStdString(result.Error);\n    });\n}"
+    }
+  }
+}

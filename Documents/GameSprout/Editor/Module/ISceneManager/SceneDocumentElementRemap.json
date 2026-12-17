@@ -1,0 +1,54 @@
+{
+  "id": "edmod-5bb67663d2b09901fe6d",
+  "name": "SceneDocumentElementRemap",
+  "description": "记录一次场景事务中的元素身份变换，撤销时反向通知。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "SceneDocumentElementRemap",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "struct SceneDocumentElementRemap {\n    uint64_t FromFileID=0,FromElementID=0,ToFileID=0,ToElementID=0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "FromFileID",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "原宿主FileID。"
+        },
+        {
+          "name": "FromElementID",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "原元素局部ID。"
+        },
+        {
+          "name": "ToFileID",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "新宿主FileID。"
+        },
+        {
+          "name": "ToElementID",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "新元素局部ID。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "使用当前场景运行ID定位活动对象，持久数据使用FileID。一次历史提交完成后再按事件更新界面，事务回调中禁止重入场景编辑。",
+      "example": "void inspect(const SceneDocumentElementRemap& data) {\n    const auto& field1 = data.FromFileID;\n    const auto& field2 = data.FromElementID;\n    const auto& field3 = data.ToFileID;\n}"
+    }
+  }
+}

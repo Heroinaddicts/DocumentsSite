@@ -1,0 +1,53 @@
+{
+  "id": "edmod-84817d09cb1f0da932f8",
+  "name": "IMeshImportSettings::SetWeldVertices",
+  "description": "设置重复顶点焊接开关。仅合并满足条件的顶点。",
+  "order": 170,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IMeshImportSettings::SetWeldVertices",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 170,
+          "condition": "",
+          "declaration": "virtual void SetWeldVertices(const bool value) = 0;",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "重复顶点焊接开关。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "仅合并满足条件的顶点。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。设置重复顶点焊接开关。仅合并满足条件的顶点。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "元数据和设置由资产管理器持有，删除源或释放模块前停止借用。跨事件保存GUID，重新查询后再使用。",
+      "usage": "从IAssetMeta取得导入设置并用dynamic_cast核对类型。仅合并满足条件的顶点。修改设置对象不会自动发布。提交时校验编辑基准并跟踪导入事件。",
+      "example": "void example(IMeshImportSettings& service, const bool value) {\n    service.SetWeldVertices(value);\n}"
+    }
+  }
+}

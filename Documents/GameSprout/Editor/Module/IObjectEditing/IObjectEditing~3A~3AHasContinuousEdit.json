@@ -1,0 +1,35 @@
+{
+  "id": "edmod-dc86a3dc9947e8b86cbe",
+  "name": "IObjectEditing::HasContinuousEdit",
+  "description": "判断是否有未完成的连续编辑。",
+  "order": 47,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IObjectEditing::HasContinuousEdit",
+      "header": "IObjectEditing.h",
+      "source": "GameSprout/Module/Interface/IObjectEditing.h",
+      "signatures": [
+        {
+          "line": 47,
+          "condition": "",
+          "declaration": "virtual bool HasContinuousEdit() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "判断是否有未完成的连续编辑。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "一次性编辑提供执行和撤销操作。连续交互先Begin，再多次Preview，最后Commit或Cancel，失焦时也要结束事务。",
+      "example": "void example(IObjectEditing& service) {\n    auto current = service.HasContinuousEdit();\n}"
+    }
+  }
+}

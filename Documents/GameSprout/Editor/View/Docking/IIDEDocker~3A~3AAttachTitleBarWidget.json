@@ -1,0 +1,52 @@
+{
+  "id": "edview-1ec5a56f50f166acca08",
+  "name": "IIDEDocker::AttachTitleBarWidget",
+  "description": "在活动标签组右端或浮动标题栏放置功能控件。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEDocker::AttachTitleBarWidget",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 104,
+          "condition": "",
+          "declaration": "virtual bool AttachTitleBarWidget(QWidget* widget);",
+          "parameters": [
+            {
+              "name": "widget",
+              "type": "QWidget*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "独立的标题控件，不得构成父子循环",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "首次成功或重复挂入同一控件返回 true，成功后控件归面板。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "已有另一控件、空值、循环关系或无此能力",
+          "effect": "返回 false，不替换标题控件。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "停靠面板归主窗。内容菜单和子控件由面板管理，移除内容前先断开相关回调，窗口释放后所有借用失效。",
+      "usage": "仅有一个标题位置。功能方保留借用地址以供移除，切换标签时宿主管理显示位置。",
+      "example": "void Example(IIDEDocker& ui, QWidget* tools) {\n    if (!ui.AttachTitleBarWidget(tools)) return;\n}"
+    }
+  }
+}

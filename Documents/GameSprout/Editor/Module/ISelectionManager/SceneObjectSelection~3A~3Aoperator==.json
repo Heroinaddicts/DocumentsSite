@@ -1,0 +1,47 @@
+{
+  "id": "edmod-aae6ed2fd2c77e62ddcf",
+  "name": "SceneObjectSelection::operator==",
+  "description": "逐字段比较两个SceneObjectSelection值是否相等。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "SceneObjectSelection::operator==",
+      "header": "ISelectionManager.h",
+      "source": "GameSprout/Module/Interface/ISelectionManager.h",
+      "signatures": [
+        {
+          "line": 16,
+          "condition": "",
+          "declaration": "bool operator==(const SceneObjectSelection &) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const SceneObjectSelection&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "同类型的比较对象。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "逐字段比较两个SceneObjectSelection值是否相等。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "先注册再读取当前选择。场景身份不可跨世界使用，源资源与子资源按GUID、LocalID区分。",
+      "example": "bool compare(const SceneObjectSelection& left, const SceneObjectSelection& right) {\n    return left == right;\n}"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "edmod-63fb5c68c86e5bd477f7",
+  "name": "BuildScene::operator==",
+  "description": "逐字段比较两个BuildScene值是否相等。",
+  "order": 54,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "BuildScene::operator==",
+      "header": "IBuildSetting.h",
+      "source": "GameSprout/Module/Interface/IBuildSetting.h",
+      "signatures": [
+        {
+          "line": 54,
+          "condition": "",
+          "declaration": "bool operator==(const BuildScene&) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const BuildScene&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "同类型的比较对象。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "逐字段比较两个BuildScene值是否相等。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "区分选中的方案与已激活方案。普通构建通过监听状态观察完成，联调准备函数仅冻结构建输入。",
+      "example": "bool compare(const BuildScene& left, const BuildScene& right) {\n    return left == right;\n}"
+    }
+  }
+}

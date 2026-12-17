@@ -1,0 +1,52 @@
+{
+  "id": "edview-74ae2d1b9b11222401a7",
+  "name": "IIDEMenu::CreateChildMenu",
+  "description": "在当前节点下追加一个叶子命令。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEMenu::CreateChildMenu",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 24,
+          "condition": "",
+          "declaration": "virtual IIDEMenu * CreateChildMenu(const QString & name) = 0;",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "const QString &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "非空白的子项显示文字",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IIDEMenu *",
+              "description": "返回由宿主管理的子项，纯空白或空标题返回 nullptr。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "创建过程中抛出异常",
+          "effect": "实现清理本次临时对象，原为叶子时恢复叶子状态，异常继续传播。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "菜单由窗口或面板持有。卸载功能前清空叶子回调并禁用菜单，不自行 delete。",
+      "usage": "首次添加时，原叶子变成只展开的子菜单。普通子项会追加，同名不会自动合并，按插件生命周期注册一次。",
+      "example": "void Example(IIDEMenu& ui, QAction& action) {\n    if (auto* item = ui.CreateChildMenu(action.text())) item->SetEnabled(action.isEnabled());\n}"
+    }
+  }
+}

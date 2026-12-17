@@ -1,0 +1,60 @@
+{
+  "id": "edmod-0898fc78e2aa9e88aebd",
+  "name": "TipStatus",
+  "description": "标识后台任务的实际阶段或终态。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "TipStatus",
+      "header": "ITips.h",
+      "source": "GameSprout/Module/Interface/ITips.h",
+      "signatures": [
+        {
+          "line": 8,
+          "condition": "",
+          "declaration": "enum class TipStatus { Running, Cancelling, Succeeded, Failed, Cancelled };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Running",
+          "type": "TipStatus",
+          "value": "0",
+          "description": "运行中。"
+        },
+        {
+          "name": "Cancelling",
+          "type": "TipStatus",
+          "value": "1",
+          "description": "已请求取消，尚未终结。"
+        },
+        {
+          "name": "Succeeded",
+          "type": "TipStatus",
+          "value": "2",
+          "description": "已成功。"
+        },
+        {
+          "name": "Failed",
+          "type": "TipStatus",
+          "value": "3",
+          "description": "已失败。"
+        },
+        {
+          "name": "Cancelled",
+          "type": "TipStatus",
+          "value": "4",
+          "description": "已确认取消。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "在主线程发布进度和终态。取消请求只改变处理阶段，实际结束时再提交成功、失败或已取消。",
+      "example": "constexpr TipStatus selected = TipStatus::Running;"
+    }
+  }
+}

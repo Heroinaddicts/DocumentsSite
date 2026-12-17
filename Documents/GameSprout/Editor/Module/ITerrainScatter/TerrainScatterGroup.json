@@ -1,0 +1,78 @@
+{
+  "id": "edmod-f4451d9eae85b7bda740",
+  "name": "TerrainScatterGroup",
+  "description": "按地形放置、资源与用途分组，跨笔触聚合。",
+  "order": 39,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "TerrainScatterGroup",
+      "header": "ITerrainScatter.h",
+      "source": "GameSprout/Module/Interface/ITerrainScatter.h",
+      "signatures": [
+        {
+          "line": 39,
+          "condition": "",
+          "declaration": "struct TerrainScatterGroup",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "TerrainRootFileID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "地形根FileID。"
+        },
+        {
+          "name": "TerrainRootObjectID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "地形根运行对象ID。"
+        },
+        {
+          "name": "TerrainGuid",
+          "type": "std::string",
+          "value": "",
+          "description": "地形源GUID。"
+        },
+        {
+          "name": "Source",
+          "type": "GameSproutRuntime::ResourceReference",
+          "value": "",
+          "description": "来源资源引用。"
+        },
+        {
+          "name": "Purpose",
+          "type": "TerrainScatterPurpose",
+          "value": "TerrainScatterPurpose::Vegetation",
+          "description": "实例用途。"
+        },
+        {
+          "name": "Instances",
+          "type": "std::vector<TerrainScatterInstance>",
+          "value": "",
+          "description": "独立实例根列表。"
+        },
+        {
+          "name": "InstanceCount",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "独立根数或批内植株总数。"
+        },
+        {
+          "name": "Batches",
+          "type": "std::vector<TerrainScatterBatch>",
+          "value": "",
+          "description": "植被宿主批列表。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "按地形放置、来源和用途区分归属。成功提交的非空笔触进入场景历史，跨块移动按元素重映射更新选择。",
+      "example": "void inspect(const TerrainScatterGroup& data) {\n    const auto& field1 = data.TerrainRootFileID;\n    const auto& field2 = data.TerrainRootObjectID;\n    const auto& field3 = data.TerrainGuid;\n}"
+    }
+  }
+}

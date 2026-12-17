@@ -1,0 +1,80 @@
+{
+  "id": "edmod-3fb71b9e3991af9c6d05",
+  "name": "ISceneManager::fInsertAnnotations",
+  "description": "由已重映射的插入结果生成新注解，运行ID此时为零。",
+  "order": 222,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "ISceneManager::fInsertAnnotations",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 222,
+          "condition": "",
+          "declaration": "using fInsertAnnotations=std::function<bool(const std::vector<SceneSubtreeDocument>&,const std::string&,std::string&,std::string&)>;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const std::vector<SceneSubtreeDocument>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "新插入的各子树文档。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "原注解JSON。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "写回的注解JSON。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "写入失败原因。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true时提交与新身份对应的注解。false时写出错误并拒绝本次插入。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "主线程执行文档事务，编辑回调不重入场景管理器。耗时准备由任务系统处理。",
+      "lifetime": "运行对象指针属于活动世界，切换或重建后重新解析。历史中的函数可能多次执行，捕获稳定身份与值。",
+      "usage": "使用当前场景运行ID定位活动对象，持久数据使用FileID。一次历史提交完成后再按事件更新界面，事务回调中禁止重入场景编辑。回调中不要保留当前对象或文档引用。",
+      "example": "void example(const ISceneManager::fInsertAnnotations& handler, const std::vector<SceneSubtreeDocument>& arg1, const std::string& arg2, std::string& arg3, std::string& arg4) {\n    if (!handler) return;\n    if (!handler(arg1, arg2, arg3, arg4)) return;\n}"
+    }
+  }
+}

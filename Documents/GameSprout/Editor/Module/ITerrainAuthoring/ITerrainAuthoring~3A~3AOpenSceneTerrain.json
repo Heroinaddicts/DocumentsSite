@@ -1,0 +1,47 @@
+{
+  "id": "edmod-2d97e05b89ed291c6d3f",
+  "name": "ITerrainAuthoring::OpenSceneTerrain",
+  "description": "打开当前场景的地形源，无放置时保留已开源。",
+  "order": 102,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ITerrainAuthoring::OpenSceneTerrain",
+      "header": "ITerrainAuthoring.h",
+      "source": "GameSprout/Module/Interface/ITerrainAuthoring.h",
+      "signatures": [
+        {
+          "line": 102,
+          "condition": "",
+          "declaration": "virtual bool OpenSceneTerrain(std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true时已处理当前场景的地形选择。无放置时保留已打开源。失败返回false并填写error。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "地形源有独立历史。笔触提交后仍需保存源，源已保存但导入失败时使用RetryImport，避免重复编辑。",
+      "example": "void example(ITerrainAuthoring& service) {\n    std::string error;\n    if (!service.OpenSceneTerrain(error)) return;\n}"
+    }
+  }
+}

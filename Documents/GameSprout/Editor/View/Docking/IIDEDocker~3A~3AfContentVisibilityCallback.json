@@ -1,0 +1,47 @@
+{
+  "id": "edview-43440d53f6802f03255a",
+  "name": "IIDEDocker::fContentVisibilityCallback",
+  "description": "接收面板实际内容页的显隐变化。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "IIDEDocker::fContentVisibilityCallback",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 95,
+          "condition": "",
+          "declaration": "using fContentVisibilityCallback = std::function<void(bool visible)>;",
+          "parameters": [
+            {
+              "name": "visible",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前标签页显示时为 true，切出或隐藏时为 false",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。接收面板实际内容页的显隐变化。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "停靠面板归主窗。内容菜单和子控件由面板管理，移除内容前先断开相关回调，窗口释放后所有借用失效。",
+      "usage": "可据此暂停无用绘制。首次状态自行读取，该值不反映其他应用遮挡。",
+      "example": "void Example(IIDEDocker& dock, QWidget& owner) {\n    IIDEDocker::fContentVisibilityCallback onPage = [](bool visible) { qDebug() << visible; };\n    if (dock.RegisterContentVisibilityCallback(&owner, onPage)) onPage(dock.IsContentVisible());\n}"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "edmod-397eff63264d633cfb6a",
+  "name": "IProjectSettingsListener",
+  "description": "接收项目公共设置的事件。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IProjectSettingsListener",
+      "header": "IProjectSettings.h",
+      "source": "GameSprout/Module/Interface/IProjectSettings.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "class IProjectSettingsListener",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "实现OnProjectSettingsChanged，由订阅方在服务可用时登记。从同一次编辑会话保存设置和修订号，使用原修订号提交。冲突后重读并重新合并，禁止盲目覆盖。",
+      "example": "if (!service.RegisterSettingsListener(&listener)) return;\n// 展示结束时解除订阅。\nservice.UnregisterSettingsListener(&listener);"
+    }
+  }
+}

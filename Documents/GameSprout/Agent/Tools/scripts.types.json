@@ -1,0 +1,127 @@
+{
+  "id": "agenttools-scripts-types",
+  "name": "scripts.types",
+  "description": "工程工具。校验磁盘构建记录和脚本模式文件，列出上次构建记录对应的脚本类型与字段名。",
+  "order": 22,
+  "api": {
+    "RPC": {
+      "kind": "request",
+      "service": "gamesprout",
+      "method": "scripts.types",
+      "source": "GameSprout/Tools/Developer/project_access.py",
+      "access": [
+        {
+          "audience": "Internal",
+          "routing": "instance",
+          "permission": "本地 MCP 客户端通过 stdio 连接指定的 gamesprout 进程。启动 mcp_server.py 时须传 --bundle <知识包目录>。再传 --project <工程绝对路径>。Assets 必须是目录，解析后须位于授权工程内。",
+          "example": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"scripts.types\",\"arguments\":{}}}"
+        }
+      ],
+      "timeoutMs": null,
+      "request": [],
+      "response": [
+        {
+          "name": "source",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "last-build"
+          ],
+          "description": "构建记录来源。"
+        },
+        {
+          "name": "build",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "GameLogic.schema.json 的 BuildID，与 ScriptBuildState.json 的非空 Fingerprint 相等。"
+        },
+        {
+          "name": "types",
+          "type": "array",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "来自 Types 数组，按原顺序列出。仅包含模块的构建可返回空数组。"
+        },
+        {
+          "name": "types[].name",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "类型的 Name。"
+        },
+        {
+          "name": "types[].source",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "模式文件中记录的 SourceFile。"
+        },
+        {
+          "name": "types[].fields",
+          "type": "array",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "该类型 Fields 中的 Name 列表，无字段类型或实例值。"
+        },
+        {
+          "name": "current_source_verified",
+          "type": "boolean",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "固定为 false，本工具不重新核验当前源码。"
+        },
+        {
+          "name": "loaded_in_editor",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "unknown"
+          ],
+          "description": "固定为 unknown，本工具不探测编辑器已加载的脚本。"
+        }
+      ],
+      "event": [],
+      "errors": [],
+      "idempotency": "只读，每次重新读取对应数据。磁盘内容改变会影响结果。",
+      "retry": "等待正在进行的构建结束后重查。记录不一致时在可信工程重新构建，避免手工改写摘要。",
+      "cancel": "没有配套的取消工具。停止等待不保证后台读取已经结束。",
+      "usage": "从 tools/list 确认已授权此工具。读取 Library/ScriptBuild/Build/ScriptBuildState.json 和同目录下 Output/GameLogic.schema.json。前者要求 Version 2，SchemaHash 须等于后者原始字节的 SHA-256。后者要求 Version 5 且 Types、Modules 均为数组。只列出 Types，不展开 Modules。若要判断现场编译和待处理更改，另查 scripts.build_status。\n\n示例通过 tools/call 调用。请求表对应 params.arguments，拒绝额外参数。响应表对应成功返回的 result.structuredContent。失败先查 result.isError 和 content[0].text。缺少文件、文件超出工程或超过 16 MiB、摘要不一致、构建身份不符或类型字段无法读取时失败。首次构建前不能把读取错误解释成类型数为零。",
+      "exampleRequest": "{}",
+      "exampleResponse": "{\"build\":\"2c81025cce850a78e7173509a57fc89481ae3a772fd9c1ec2fe5bed790d6e9b5\",\"types\":[{\"name\":\"ThirdPersonCamera\",\"source\":\"Scripts/ThirdPersonCamera.h\",\"fields\":[\"Target\",\"Distance\",\"Height\",\"FollowSharpness\",\"MouseSensitivity\",\"Yaw\",\"Pitch\",\"MinPitch\",\"MaxPitch\",\"MinDistance\",\"CollisionPadding\",\"ObstacleMask\"]},{\"name\":\"ThirdPersonCharacter\",\"source\":\"Scripts/ThirdPersonCharacter.h\",\"fields\":[\"Body\",\"Collider\",\"ViewCamera\",\"Visual\",\"Animator\",\"IdleClip\",\"WalkClip\",\"RunClip\",\"JumpClip\",\"WalkSpeed\",\"RunSpeed\",\"JumpSpeed\",\"GroundProbe\",\"MaxSlopeDegrees\",\"TurnSharpness\",\"GroundMask\"]}],\"source\":\"last-build\",\"current_source_verified\":false,\"loaded_in_editor\":\"unknown\"}",
+      "exampleEvent": ""
+    }
+  }
+}

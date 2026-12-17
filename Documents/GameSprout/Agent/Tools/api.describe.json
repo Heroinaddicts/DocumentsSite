@@ -1,0 +1,409 @@
+{
+  "id": "agenttools-api-describe",
+  "name": "api.describe",
+  "description": "基础工具。按短名、完整限定名或限定名后缀精确查找 SDK 声明，逐个返回同名重载的调用约定。",
+  "order": 15,
+  "api": {
+    "RPC": {
+      "kind": "request",
+      "service": "gamesprout",
+      "method": "api.describe",
+      "source": "GameSprout/Tools/Developer/mcp_server.py",
+      "access": [
+        {
+          "audience": "Internal",
+          "routing": "instance",
+          "permission": "本地 MCP 客户端通过 stdio 连接指定的 gamesprout 进程。启动 mcp_server.py 时须传 --bundle <知识包目录>。",
+          "example": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"api.describe\",\"arguments\":{\"query\":\"IGameSproutRuntime::Raycast\",\"limit\":1}}}"
+        }
+      ],
+      "timeoutMs": null,
+      "request": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "字符",
+          "min": "1",
+          "max": "160",
+          "enum": [],
+          "description": "去掉首尾空白，忽略大小写。可以省略前面的命名空间，后缀必须在 :: 处分隔。至少包含一个非空白字符。"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "defaultValue": "6",
+          "unit": "项",
+          "min": "1",
+          "max": "25",
+          "enum": [],
+          "description": "最多返回的匹配项数。"
+        }
+      ],
+      "response": [
+        {
+          "name": "content_hash",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "生成包内容的 SHA-256，计算时排除 content_hash 字段。"
+        },
+        {
+          "name": "audience",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "game",
+            "editor",
+            "engine"
+          ],
+          "description": "启动时选择的读者范围。默认 game，editor 也能阅读游戏手册，engine 可读全部章节。"
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "offline-sdk"
+          ],
+          "description": "数据来自加载的离线知识包。"
+        },
+        {
+          "name": "sdk_hash",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "Runtime 和 Player 两个 Api 目录下头文件的 SHA-256，包含相对路径及统一为 LF 的文件内容。"
+        },
+        {
+          "name": "runtime_abi",
+          "type": "integer",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "生成知识包时索引到的 RuntimeABIVersion。"
+        },
+        {
+          "name": "script_abi",
+          "type": "integer",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "生成知识包时索引到的 ScriptModuleABIVersion。"
+        },
+        {
+          "name": "items",
+          "type": "array",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "按匹配顺序排列的 SDK 声明。重载各占一项，无结果时为空数组。"
+        },
+        {
+          "name": "items[].name",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "短名。"
+        },
+        {
+          "name": "items[].qualified",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "包含命名空间与所属类型的名称，宏使用原名。"
+        },
+        {
+          "name": "items[].kind",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "class",
+            "struct",
+            "union",
+            "enum",
+            "enumerator",
+            "method",
+            "function",
+            "constructor",
+            "callback",
+            "field",
+            "variable",
+            "constant",
+            "alias",
+            "macro"
+          ],
+          "description": "索引分类，区分数据、可调用声明、宏和类型。"
+        },
+        {
+          "name": "items[].path",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "相对源码仓库根目录的头文件路径。"
+        },
+        {
+          "name": "items[].line",
+          "type": "integer",
+          "required": true,
+          "defaultValue": null,
+          "unit": "行",
+          "min": "1",
+          "max": "",
+          "enum": [],
+          "description": "该版本头文件内的声明位置，从 1 开始。"
+        },
+        {
+          "name": "items[].signature",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "索引保留的声明文本，不含实现体。与限定名一起区分重载。"
+        },
+        {
+          "name": "items[].description",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "中文用途说明。对可调用项使用已绑定契约的 summary。"
+        },
+        {
+          "name": "items[].type",
+          "type": "string",
+          "required": false,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "字段、变量、常量或别名的类型。"
+        },
+        {
+          "name": "items[].value",
+          "type": "integer",
+          "required": false,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "枚举值或成功解析的整数常量值。"
+        },
+        {
+          "name": "items[].bases",
+          "type": "array",
+          "required": false,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "类、结构体或联合体的公开基类类型名列表。"
+        },
+        {
+          "name": "items[].comment",
+          "type": "string",
+          "required": false,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "头文件中提取的相邻行注释或行尾注释。"
+        },
+        {
+          "name": "items[].access",
+          "type": "string",
+          "required": false,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "纳入索引的受保护回调标为 protected。"
+        },
+        {
+          "name": "items[].parameters",
+          "type": "array",
+          "required": false,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "可调用声明的形参，按声明顺序排列。无参时为空数组。"
+        },
+        {
+          "name": "items[].parameters[].name",
+          "type": "string",
+          "required": false,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "参数名，匿名参数保留空字符串。"
+        },
+        {
+          "name": "items[].parameters[].type",
+          "type": "string",
+          "required": false,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "Clang 提供的参数类型，保留引用或指针。"
+        },
+        {
+          "name": "items[].contract",
+          "type": "object",
+          "required": false,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "方法、函数、构造函数和回调按重载绑定的说明。"
+        },
+        {
+          "name": "items[].contract.summary",
+          "type": "string",
+          "required": false,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "功能概要。"
+        },
+        {
+          "name": "items[].contract.params",
+          "type": "array",
+          "required": false,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "每个参数一条中文说明，与 parameters 同长度且同序。"
+        },
+        {
+          "name": "items[].contract.returns",
+          "type": "string",
+          "required": false,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "返回值与副作用。"
+        },
+        {
+          "name": "items[].contract.errors",
+          "type": "string",
+          "required": false,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "失败结果与恢复办法。"
+        },
+        {
+          "name": "items[].contract.thread",
+          "type": "string",
+          "required": false,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "调用线程与重入限制。"
+        },
+        {
+          "name": "items[].contract.lifetime",
+          "type": "string",
+          "required": false,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "对象归属、借用范围与有效期。"
+        },
+        {
+          "name": "hasMore",
+          "type": "boolean",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "匹配数超过 limit 时为 true。没有 offset 或游标，需增大 limit 或缩小查询范围。"
+        }
+      ],
+      "event": [],
+      "errors": [],
+      "idempotency": "只读，同一进程使用启动时载入的知识包和读者范围。相同输入的结果稳定。",
+      "retry": "核对参数和当前读者范围后可重查。更换知识包或启动参数后需重启服务。",
+      "cancel": "不提供独立的取消工具。调用端可停止等待，服务端可能已完成查询。",
+      "usage": "传 Raycast 会同时匹配渲染拾取和物理查询。限定为 IGameSproutRuntime::Raycast 可以缩小范围。用 qualified 与 signature 确认目标重载，再按下标对应 parameters 和 contract.params。对于函数指针字段应查看 type、signature 和 description。此工具不检索用途文本。\n\n示例通过 tools/call 调用。请求表对应 params.arguments，拒绝额外参数。响应表对应成功返回的 result.structuredContent。失败先查 result.isError 和 content[0].text。",
+      "exampleRequest": "{\"query\":\"IGameSproutRuntime::Raycast\",\"limit\":1}",
+      "exampleResponse": "{\"content_hash\":\"f7f3f5df1de5a05304ab2013383bb99fd0c5db3458ec840505a73b99e2ebecc2\",\"audience\":\"game\",\"source\":\"offline-sdk\",\"sdk_hash\":\"6097b100c6421774fcb212317355340f660b8080d87a4454a16d1b5792f1a6b9\",\"runtime_abi\":7,\"script_abi\":18,\"items\":[{\"name\":\"Raycast\",\"qualified\":\"GameSproutRuntime::IGameSproutRuntime::Raycast\",\"kind\":\"method\",\"path\":\"GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h\",\"line\":720,\"signature\":\"virtual bool Raycast(IScene*,const WorldRay&,double maxDistance,PhysicsRaycastHit&, const PhysicsQuerySettings&,std::string& error)\",\"parameters\":[{\"name\":\"\",\"type\":\"IScene *\"},{\"name\":\"\",\"type\":\"const WorldRay &\"},{\"name\":\"maxDistance\",\"type\":\"double\"},{\"name\":\"\",\"type\":\"PhysicsRaycastHit &\"},{\"name\":\"\",\"type\":\"const PhysicsQuerySettings &\"},{\"name\":\"error\",\"type\":\"std::string &\"}],\"comment\":\"Owner-thread physics query. Synchronizes pending author transforms\\nwithout advancing time; succeeds only when a Collider is hit.\",\"description\":\"在物理世界投射有限长度的射线，按查询过滤条件寻找碰撞器。\",\"contract\":{\"summary\":\"在物理世界投射有限长度的射线，按查询过滤条件寻找碰撞器。\",\"params\":[\"输入本 Runtime 中仍存活的目标场景。\",\"输入双精度世界起点和非零方向，分量须有限，方向内部归一化。\",\"输入最大距离，单位米，须有限且大于 0，终点不能溢出。\",\"输出命中碰撞器身份、世界位置、法线与距离，调用开始时清空。\",\"输入层掩码、触发器开关和忽略的对象实例 ID，默认排除 Ignore Raycast 层和触发器。\",\"输出错误说明，正常未命中时为空。\"],\"returns\":\"同步待处理几何但不推进时间，找到可解析的命中才返回 true。\",\"thread\":\"宿主线程调用，可用于游戏回调，不可在构建或关闭期间查询。\",\"lifetime\":\"结果按值写入，命中身份仅用于当前 Runtime，后续使用前应确认对象仍存活。\",\"errors\":\"false 且错误为空表示没有可用命中，错误非空则检查场景、射线、距离或物理同步。\"}}],\"hasMore\":false}",
+      "exampleEvent": ""
+    }
+  }
+}

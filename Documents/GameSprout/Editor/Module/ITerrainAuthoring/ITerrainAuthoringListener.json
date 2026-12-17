@@ -1,0 +1,29 @@
+{
+  "id": "edmod-bbd9df219c99fbb0073f",
+  "name": "ITerrainAuthoringListener",
+  "description": "接收地形源、放置和雕刻的事件。",
+  "order": 88,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ITerrainAuthoringListener",
+      "header": "ITerrainAuthoring.h",
+      "source": "GameSprout/Module/Interface/ITerrainAuthoring.h",
+      "signatures": [
+        {
+          "line": 88,
+          "condition": "",
+          "declaration": "class ITerrainAuthoringListener",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "实现OnTerrainChanged，由订阅方在服务可用时登记。地形源有独立历史。笔触提交后仍需保存源，源已保存但导入失败时使用RetryImport，避免重复编辑。",
+      "example": "if (!service.RegisterTerrainListener(&listener)) return;\n// 展示结束时解除订阅。\nservice.UnregisterTerrainListener(&listener);"
+    }
+  }
+}

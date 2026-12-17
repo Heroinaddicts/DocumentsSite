@@ -1,0 +1,42 @@
+{
+  "id": "edmod-e485f22a92ded135edd7",
+  "name": "LightingBakeKind",
+  "description": "选择光照烘焙对象。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "LightingBakeKind",
+      "header": "ILightingBaker.h",
+      "source": "GameSprout/Module/Interface/ILightingBaker.h",
+      "signatures": [
+        {
+          "line": 8,
+          "condition": "",
+          "declaration": "enum class LightingBakeKind : std::uint8_t { ReflectionProbe, IndirectVolume };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "ReflectionProbe",
+          "type": "LightingBakeKind",
+          "value": "0",
+          "description": "反射探针。"
+        },
+        {
+          "name": "IndirectVolume",
+          "type": "LightingBakeKind",
+          "value": "1",
+          "description": "间接光体积。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "采集、过滤、导入分别报告进度。烘焙生成独立资产并通过一次可撤销编辑赋给目标，采集结束仍需等待导入。",
+      "example": "constexpr LightingBakeKind selected = LightingBakeKind::ReflectionProbe;"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "edmod-bfd22162ad0212ddf806",
+  "name": "ITextureImportSettings::SetPreserveAlphaCoverage",
+  "description": "设置透明覆盖率保持。开启后在RGBA8缩小层中尽量保留裁切轮廓。",
+  "order": 88,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ITextureImportSettings::SetPreserveAlphaCoverage",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 88,
+          "condition": "",
+          "declaration": "virtual void SetPreserveAlphaCoverage(bool enabled) = 0;",
+          "parameters": [
+            {
+              "name": "enabled",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "透明覆盖率保持。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "开启后在RGBA8缩小层中尽量保留裁切轮廓。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。设置透明覆盖率保持。开启后在RGBA8缩小层中尽量保留裁切轮廓。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "元数据和设置由资产管理器持有，删除源或释放模块前停止借用。跨事件保存GUID，重新查询后再使用。",
+      "usage": "从IAssetMeta取得导入设置并用dynamic_cast核对类型。开启后在RGBA8缩小层中尽量保留裁切轮廓。修改设置对象不会自动发布。提交时校验编辑基准并跟踪导入事件。",
+      "example": "void example(ITextureImportSettings& service, bool enabled) {\n    service.SetPreserveAlphaCoverage(enabled);\n}"
+    }
+  }
+}

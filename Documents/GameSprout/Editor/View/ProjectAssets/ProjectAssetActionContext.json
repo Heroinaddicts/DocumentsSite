@@ -1,0 +1,42 @@
+{
+  "id": "edview-a9f7a673a0f57a55a063",
+  "name": "ProjectAssetActionContext",
+  "description": "Project 菜单或快捷键使用的目录与选择快照。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ProjectAssetActionContext",
+      "header": "IProjectAssetsUI.h",
+      "source": "GameSprout/View/Interface/IProjectAssetsUI.h",
+      "signatures": [
+        {
+          "line": 8,
+          "condition": "",
+          "declaration": "struct ProjectAssetActionContext {\n    std::string Directory;\n    std::vector<ProjectAssetSelection> Selection;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Directory",
+          "type": "std::string",
+          "value": "",
+          "description": "相对 Assets 的操作目录，空串表示根"
+        },
+        {
+          "name": "Selection",
+          "type": "std::vector<ProjectAssetSelection>",
+          "value": "",
+          "description": "本次右键目标或当前选择的资源身份"
+        }
+      ],
+      "errors": [],
+      "threading": "值本身不调度线程。宿主在编辑器主线程读取或传递，跨调用使用需核对当前上下文。",
+      "lifetime": "按值保存。身份只对相应上下文有效，目标变化后应重新解析，不持有资源对象。",
+      "usage": "命令触发时重新读取，优先采用捕获的右键上下文。处理某个对象时同时检查子资源标志和 LocalID。",
+      "example": "void Example(IProjectAssetsUI& project) {\n    const auto target = project.GetActionContext();\n    if (target.Selection.size() != 1) return;\n}"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "edmod-1e7d12e2b556e00c62ba",
+  "name": "IAssetListener::OnAssetCreate",
+  "description": "接收新源登记事件。",
+  "order": 539,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAssetListener::OnAssetCreate",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 539,
+          "condition": "",
+          "declaration": "virtual void OnAssetCreate(const AssetEvent & event) = 0;",
+          "parameters": [
+            {
+              "name": "event",
+              "type": "const AssetEvent&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次变更事件。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。接收新源登记事件。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "使用源GUID查询元数据，使用GUID与LocalID引用产物。先订阅事件再读快照，源写入后还需检查导入状态。先登记监听，再取得初始状态。",
+      "example": "void example(IAssetListener& service, const AssetEvent& event) {\n    service.OnAssetCreate(event);\n}"
+    }
+  }
+}

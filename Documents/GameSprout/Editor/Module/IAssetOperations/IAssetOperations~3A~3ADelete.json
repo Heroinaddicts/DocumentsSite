@@ -1,0 +1,63 @@
+{
+  "id": "edmod-e4312f83dcedfc1c6f06",
+  "name": "IAssetOperations::Delete",
+  "description": "复核确认过的源身份并逐项删除，后续失败时先前删除可能已经完成。",
+  "order": 23,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAssetOperations::Delete",
+      "header": "IAssetOperations.h",
+      "source": "GameSprout/Module/Interface/IAssetOperations.h",
+      "signatures": [
+        {
+          "line": 23,
+          "condition": "",
+          "declaration": "virtual bool Delete(const AssetDeletePlan&,std::string& error)=0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const AssetDeletePlan&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "汇集用户将要确认删除的完整源资源。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示本批删除完成。false时检查error并刷新资产列表，先前成功的源可能已移除。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "身份、目录或引用发生变化，或删除过程中失败。",
+          "effect": "复查错误和剩余源，不能按整批回滚处理。重新生成计划并取得确认后再试。"
+        }
+      ],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "先取得去重计划并让用户确认，再提交同一计划。多源删除可能部分成功，失败时刷新源清单和选择。",
+      "example": "void example(IAssetOperations& service, const AssetDeletePlan& arg1) {\n    std::string error;\n    if (!service.Delete(arg1, error)) return;\n}"
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "edmod-2d81d6b0785d4da75487",
+  "name": "ISceneManager::CreateSceneAsset",
+  "description": "在现有目录下创建新的场景源并返回相对路径。",
+  "order": 198,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneManager::CreateSceneAsset",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 198,
+          "condition": "",
+          "declaration": "virtual bool CreateSceneAsset(const std::string& directory, const std::string& name, std::string& outPath, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "directory",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "目标目录，相对项目Assets的目录路径。",
+              "constraints": []
+            },
+            {
+              "name": "name",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "创建或查询使用的名称。",
+              "constraints": []
+            },
+            {
+              "name": "outPath",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "实际写入的文件路径。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true时实际写入的文件路径。false时检查错误，不能使用未完成的输出。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "操作未能完成，返回false。",
+          "effect": "检查错误文本及当前编辑目标，成功前不使用输出结果。"
+        }
+      ],
+      "threading": "主线程执行文档事务，编辑回调不重入场景管理器。耗时准备由任务系统处理。",
+      "lifetime": "运行对象指针属于活动世界，切换或重建后重新解析。历史中的函数可能多次执行，捕获稳定身份与值。",
+      "usage": "使用当前场景运行ID定位活动对象，持久数据使用FileID。一次历史提交完成后再按事件更新界面，事务回调中禁止重入场景编辑。",
+      "example": "void example(ISceneManager& service, const std::string& directory, const std::string& name, std::string& outPath) {\n    std::string error;\n    if (!service.CreateSceneAsset(directory, name, outPath, error)) return;\n}"
+    }
+  }
+}

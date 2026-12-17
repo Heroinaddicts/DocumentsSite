@@ -1,0 +1,6 @@
+{
+  "id": "edmod-29d53895eb1c6d91011a",
+  "name": "IAnimationPreview",
+  "description": "动画模拟与片段预览。对象预览使用当前场景的运行时ID。预览被重置时丢弃播放位置，不能用旧对象身份驱动新场景。",
+  "order": 50
+}

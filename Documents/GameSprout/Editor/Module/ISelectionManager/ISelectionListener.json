@@ -1,0 +1,29 @@
+{
+  "id": "edmod-95b60e2597369a8dfe36",
+  "name": "ISelectionListener",
+  "description": "接收资源与场景对象选择的事件。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ISelectionListener",
+      "header": "ISelectionManager.h",
+      "source": "GameSprout/Module/Interface/ISelectionManager.h",
+      "signatures": [
+        {
+          "line": 19,
+          "condition": "",
+          "declaration": "class ISelectionListener",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "实现OnAssetSelectionChanged、OnSceneObjectSelectionChanged，由订阅方在服务可用时登记。先注册再读取当前选择。场景身份不可跨世界使用，源资源与子资源按GUID、LocalID区分。",
+      "example": "if (!service.RegisterSelectionListener(&listener)) return;\n// 展示结束时解除订阅。\nservice.UnregisterSelectionListener(&listener);"
+    }
+  }
+}

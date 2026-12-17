@@ -1,0 +1,72 @@
+{
+  "id": "edmod-a88bb9582b63b0ef2e54",
+  "name": "HarmonyBuildSettings",
+  "description": "保存鸿蒙构建的项目级元数据。",
+  "order": 85,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "HarmonyBuildSettings",
+      "header": "IBuildSetting.h",
+      "source": "GameSprout/Module/Interface/IBuildSetting.h",
+      "signatures": [
+        {
+          "line": 85,
+          "condition": "",
+          "declaration": "struct HarmonyBuildSettings",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "ApplicationId",
+          "type": "std::string",
+          "value": "\"org.gamesprout.player\"",
+          "description": "应用标识。"
+        },
+        {
+          "name": "AppName",
+          "type": "std::string",
+          "value": "\"GameSprout Player\"",
+          "description": "应用名。"
+        },
+        {
+          "name": "VersionName",
+          "type": "std::string",
+          "value": "\"1.0.0\"",
+          "description": "版本显示名。"
+        },
+        {
+          "name": "VersionCode",
+          "type": "int",
+          "value": "1000000",
+          "description": "版本号。"
+        },
+        {
+          "name": "CompatibleApi",
+          "type": "int",
+          "value": "16",
+          "description": "最低兼容API级别。"
+        },
+        {
+          "name": "TargetApi",
+          "type": "int",
+          "value": "16",
+          "description": "目标API级别。"
+        },
+        {
+          "name": "Output",
+          "type": "HarmonyBuildOutput",
+          "value": "HarmonyBuildOutput::Hap",
+          "description": "输出形式。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "区分选中的方案与已激活方案。普通构建通过监听状态观察完成，联调准备函数仅冻结构建输入。",
+      "example": "void inspect(const HarmonyBuildSettings& data) {\n    const auto& field1 = data.ApplicationId;\n    const auto& field2 = data.AppName;\n    const auto& field3 = data.VersionName;\n}"
+    }
+  }
+}

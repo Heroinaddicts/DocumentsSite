@@ -1,0 +1,58 @@
+{
+  "id": "edmod-f32b11c54acb5f184bce",
+  "name": "ISceneManager::EditSuspendedDocument",
+  "description": "仅在安全点短暂对挂起主文档执行编辑，不广播假切换。",
+  "order": 117,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneManager::EditSuspendedDocument",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 117,
+          "condition": "",
+          "declaration": "virtual bool EditSuspendedDocument(const std::function<bool(std::string&)>&,std::string& error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const std::function<bool (std::string&)>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "临时在挂起文档上执行的操作。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示已在挂起文档的安全点执行操作。false时读取本次错误说明。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "主线程执行文档事务，编辑回调不重入场景管理器。耗时准备由任务系统处理。",
+      "lifetime": "运行对象指针属于活动世界，切换或重建后重新解析。历史中的函数可能多次执行，捕获稳定身份与值。",
+      "usage": "使用当前场景运行ID定位活动对象，持久数据使用FileID。一次历史提交完成后再按事件更新界面，事务回调中禁止重入场景编辑。",
+      "example": "void example(ISceneManager& service, const std::function<bool (std::string&)>& arg1) {\n    std::string error;\n    if (!service.EditSuspendedDocument(arg1, error)) return;\n}"
+    }
+  }
+}

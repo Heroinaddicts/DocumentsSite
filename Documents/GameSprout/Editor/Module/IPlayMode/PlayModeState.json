@@ -1,0 +1,42 @@
+{
+  "id": "edmod-09a7b30eb9751dd85fa1",
+  "name": "PlayModeState",
+  "description": "描述播放模式及最近失败原因。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "PlayModeState",
+      "header": "IPlayMode.h",
+      "source": "GameSprout/Module/Interface/IPlayMode.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "struct PlayModeState {\n    EditorPlayState State = EditorPlayState::Edit;\n    std::string Error;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "State",
+          "type": "EditorPlayState",
+          "value": "EditorPlayState::Edit",
+          "description": "当前播放状态。"
+        },
+        {
+          "name": "Error",
+          "type": "std::string",
+          "value": "",
+          "description": "进入、单步或退出时的错误。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "主线程提交控制请求，以状态事件区分进入中、运行、暂停和退出。切换世界时释放旧运行对象引用。",
+      "example": "void inspect(const PlayModeState& data) {\n    const auto& field1 = data.State;\n    const auto& field2 = data.Error;\n}"
+    }
+  }
+}

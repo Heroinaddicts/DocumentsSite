@@ -1,0 +1,52 @@
+{
+  "id": "edview-02241a2689d7e9e6e608",
+  "name": "InspectorPanel::RefreshObjectProperties",
+  "description": "尝试按变化集合局部更新场景对象页面。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "InspectorPanel::RefreshObjectProperties",
+      "header": "InspectorPanel.h",
+      "source": "GameSprout/View/Interface/InspectorPanel.h",
+      "signatures": [
+        {
+          "line": 70,
+          "condition": "",
+          "declaration": "virtual bool RefreshObjectProperties(const InspectorObjectChanges&);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const InspectorObjectChanges&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前批次的头部及组件变化集合",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "已完整更新返回 true，需要重新加载返回 false。基类返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "无法局部处理",
+          "effect": "宿主按同一目标调用 Load，changed 为 false。"
+        }
+      ],
+      "threading": "由检查器在 Qt 主线程调用或接收。选择变更可能导致页面刷新，回调结束后重新确认目标。",
+      "lifetime": "扩展实例由功能 View 持有，页面由 Qt 父控件持有。先注销扩展再销毁实现。切换目标或 Deactivate 后不保留资源或运行节点指针。",
+      "usage": "只更新受影响控件，保留其他编辑状态。宿主可因对象观察事件直接走重新加载。",
+      "example": "void Example(InspectorPanel& ui, const InspectorObjectChanges& changes, const InspectorTarget& target) {\n    std::string error;\n    if (!changes.Empty() && !ui.RefreshObjectProperties(changes)) ui.Load(target, false, error);\n}"
+    }
+  }
+}

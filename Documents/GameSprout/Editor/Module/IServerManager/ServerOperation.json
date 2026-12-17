@@ -1,0 +1,54 @@
+{
+  "id": "edmod-2febf7603379bb477317",
+  "name": "ServerOperation",
+  "description": "标记目录服务执行的操作。",
+  "order": 53,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "ServerOperation",
+      "header": "IServerManager.h",
+      "source": "GameSprout/Module/Interface/IServerManager.h",
+      "signatures": [
+        {
+          "line": 53,
+          "condition": "",
+          "declaration": "enum class ServerOperation { Test, List, Create, Deploy };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Test",
+          "type": "ServerOperation",
+          "value": "0",
+          "description": "测试工作目录。"
+        },
+        {
+          "name": "List",
+          "type": "ServerOperation",
+          "value": "1",
+          "description": "列出直接子目录。"
+        },
+        {
+          "name": "Create",
+          "type": "ServerOperation",
+          "value": "2",
+          "description": "新建目录。"
+        },
+        {
+          "name": "Deploy",
+          "type": "ServerOperation",
+          "value": "3",
+          "description": "向新版本目录发布文件。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "使用登记ID定位目标。目录操作的请求号关联进度和完成，登录凭据不得写入日志，指纹须用户明确核对。",
+      "example": "constexpr ServerOperation selected = ServerOperation::Test;"
+    }
+  }
+}

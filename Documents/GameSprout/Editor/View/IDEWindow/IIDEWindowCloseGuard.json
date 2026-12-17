@@ -1,0 +1,34 @@
+{
+  "id": "edview-54f30147a152200c389f",
+  "name": "IIDEWindowCloseGuard",
+  "description": "允许主窗关闭前等待未保存编辑处理的可选扩展。",
+  "order": 29,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IIDEWindowCloseGuard",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 126,
+          "condition": "",
+          "declaration": "class IIDEWindowCloseGuard",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "宿主没有此能力",
+          "effect": "dynamic_cast 返回 nullptr，不可依赖主窗拦截。"
+        }
+      ],
+      "threading": "主窗关闭事件在 Qt 主线程同步判定。等待保存时先拒绝本次关闭，完成后再请求关闭。",
+      "lifetime": "主窗借用 owner 并保存判定函数。销毁 owner 前调用 UnregisterCloseGuard，注销后的 RetryClose 不再生效。",
+      "usage": "由 IIDEWindow 动态查询。一个宿主仅允许一个拦截者。当下不能关闭时立即返回 false，在异步操作成功后重新请求关闭。",
+      "example": "void Example(IIDEWindow& host, QWidget& owner, std::function<bool()> ready) {\n    auto* close = dynamic_cast<IIDEWindowCloseGuard*>(&host);\n    if (close && !close->RegisterCloseGuard(&owner, ready)) return;\n}"
+    }
+  }
+}

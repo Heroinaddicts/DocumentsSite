@@ -1,0 +1,6 @@
+{
+  "id": "edview-group-idewindow",
+  "name": "IDEWindow",
+  "description": "主窗口、菜单与关闭拦截。",
+  "order": 10
+}

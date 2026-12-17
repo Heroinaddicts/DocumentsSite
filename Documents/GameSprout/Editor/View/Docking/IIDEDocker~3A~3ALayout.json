@@ -1,0 +1,52 @@
+{
+  "id": "edview-f32bc45a8160275ac38c",
+  "name": "IIDEDocker::Layout",
+  "description": "将面板重新停靠到主窗指定边缘并显示。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEDocker::Layout",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 76,
+          "condition": "",
+          "declaration": "virtual void Layout(const eDockerLayout layout) = 0;",
+          "parameters": [
+            {
+              "name": "layout",
+              "type": "const eDockerLayout",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "主窗口四个可停靠边缘之一",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。将面板重新停靠到主窗指定边缘并显示。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "无效枚举",
+          "effect": "忽略，不改布局。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "停靠面板归主窗。内容菜单和子控件由面板管理，移除内容前先断开相关回调，窗口释放后所有借用失效。",
+      "usage": "脱离原浮动容器或标签组，恢复停靠状态。只想展示面板时调用 Activate。",
+      "example": "void Example(IIDEDocker& ui) {\n    ui.Layout(eDockerLayout::Bottom);\n}"
+    }
+  }
+}

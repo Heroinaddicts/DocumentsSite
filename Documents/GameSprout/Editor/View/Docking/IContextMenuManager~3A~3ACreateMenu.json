@@ -1,0 +1,47 @@
+{
+  "id": "edview-874d7a54dceed05386b5",
+  "name": "IContextMenuManager::CreateMenu",
+  "description": "加入内容区右键菜单的顶层条目。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IContextMenuManager::CreateMenu",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 64,
+          "condition": "",
+          "declaration": "virtual IContextMenu * CreateMenu(const std::string & name) = 0;",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "const std::string &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "UTF-8 名称，空串插入分隔线，非空名称不能全为空白",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IContextMenu *",
+              "description": "返回宿主持有的新项或同名已有项，纯空白名称返回 nullptr。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "停靠面板归主窗。内容菜单和子控件由面板管理，移除内容前先断开相关回调，窗口释放后所有借用失效。",
+      "usage": "先获取当前面板的菜单管理器。使用 .ui 中的命令文本，分隔线每次单独创建。",
+      "example": "void Example(IContextMenuManager& ui, QAction& action) {\n    if (auto* entry = ui.CreateMenu(action.text().toStdString())) entry->SetClickCalback([] { qDebug() << \"内容操作\"; });\n}"
+    }
+  }
+}

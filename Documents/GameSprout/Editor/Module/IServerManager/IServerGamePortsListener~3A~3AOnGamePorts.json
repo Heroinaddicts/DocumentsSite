@@ -1,0 +1,80 @@
+{
+  "id": "edmod-752c723389fa0bf5ce51",
+  "name": "IServerGamePortsListener::OnGamePorts",
+  "description": "接收端口读写结果，按请求号和服务器ID匹配，错误为空表示成功。",
+  "order": 122,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IServerGamePortsListener::OnGamePorts",
+      "header": "IServerManager.h",
+      "source": "GameSprout/Module/Interface/IServerManager.h",
+      "signatures": [
+        {
+          "line": 122,
+          "condition": "",
+          "declaration": "virtual void OnGamePorts(std::uint64_t requestId, const std::string& serverId, const ServerGamePorts& value, const std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "requestId",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "受理时分配的请求编号。",
+              "constraints": []
+            },
+            {
+              "name": "serverId",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "已登记的服务器标识。",
+              "constraints": []
+            },
+            {
+              "name": "value",
+              "type": "const ServerGamePorts&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "游戏端口范围、排除项和读取时返回的修订令牌。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "实际失败的诊断，成功时通常为空。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。接收端口读写结果，按请求号和服务器ID匹配，错误为空表示成功。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "从IServerManager动态取得端口扩展。监听者须公开继承两个监听接口，并通过IServerManager登记与解绑。保存时传回上次读取的Revision。",
+      "example": "void example(IServerGamePortsListener& service, std::uint64_t requestId, const std::string& serverId, const ServerGamePorts& value, const std::string& error) {\n    service.OnGamePorts(requestId, serverId, value, error);\n}"
+    }
+  }
+}

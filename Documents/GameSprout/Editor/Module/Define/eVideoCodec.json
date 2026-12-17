@@ -1,0 +1,54 @@
+{
+  "id": "edmod-5ac2835f2f3e85b36289",
+  "name": "eVideoCodec",
+  "description": "选择视频转码目标编码器。",
+  "order": 147,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "eVideoCodec",
+      "header": "Define.h",
+      "source": "GameSprout/Module/Interface/Define.h",
+      "signatures": [
+        {
+          "line": 147,
+          "condition": "",
+          "declaration": "enum class eVideoCodec : uint8_t {\n    Auto,\n    H264,\n    H265,\n    VP8,\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Auto",
+          "type": "eVideoCodec",
+          "value": "0",
+          "description": "自动选择。"
+        },
+        {
+          "name": "H264",
+          "type": "eVideoCodec",
+          "value": "1",
+          "description": "H.264编码。"
+        },
+        {
+          "name": "H265",
+          "type": "eVideoCodec",
+          "value": "2",
+          "description": "H.265编码。"
+        },
+        {
+          "name": "VP8",
+          "type": "eVideoCodec",
+          "value": "3",
+          "description": "VP8编码。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "导入器决定处理流程。查询具体产物时使用GUID、LocalID和eAssetType，不能用枚举数值强转推断资产类型。",
+      "example": "constexpr eVideoCodec selected = eVideoCodec::Auto;"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "edmod-2631548ea43fb3dafa17",
+  "name": "ITextureImportSettings::GetFilterMode",
+  "description": "读取纹理过滤方式。三线性会考虑相邻Mip层。",
+  "order": 73,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ITextureImportSettings::GetFilterMode",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 73,
+          "condition": "",
+          "declaration": "virtual eTextureFilterMode GetFilterMode() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "eTextureFilterMode",
+              "description": "读取纹理过滤方式。三线性会考虑相邻Mip层，按值返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "元数据和设置由资产管理器持有，删除源或释放模块前停止借用。跨事件保存GUID，重新查询后再使用。",
+      "usage": "从IAssetMeta取得导入设置并用dynamic_cast核对类型。三线性会考虑相邻Mip层。修改设置对象不会自动发布。提交时校验编辑基准并跟踪导入事件。",
+      "example": "void example(ITextureImportSettings& service) {\n    auto current = service.GetFilterMode();\n}"
+    }
+  }
+}

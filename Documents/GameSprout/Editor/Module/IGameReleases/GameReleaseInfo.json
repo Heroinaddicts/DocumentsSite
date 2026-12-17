@@ -1,0 +1,66 @@
+{
+  "id": "edmod-63209f1102f396ab52b5",
+  "name": "GameReleaseInfo",
+  "description": "记录可验证并晋升的测试版本。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameReleaseInfo",
+      "header": "IGameReleases.h",
+      "source": "GameSprout/Module/Interface/IGameReleases.h",
+      "signatures": [
+        {
+          "line": 4,
+          "condition": "",
+          "declaration": "struct GameReleaseInfo",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Build",
+          "type": "GameVersionInfo",
+          "value": "",
+          "description": "对应双端构建信息。"
+        },
+        {
+          "name": "Name",
+          "type": "std::string",
+          "value": "",
+          "description": "版本名称。"
+        },
+        {
+          "name": "Notes",
+          "type": "std::string",
+          "value": "",
+          "description": "发布说明。"
+        },
+        {
+          "name": "PublishedUtcMs",
+          "type": "std::int64_t",
+          "value": "0",
+          "description": "发布时间，UTC毫秒。"
+        },
+        {
+          "name": "Verified",
+          "type": "bool",
+          "value": "false",
+          "description": "是否已验证。"
+        },
+        {
+          "name": "WasStable",
+          "type": "bool",
+          "value": "false",
+          "description": "是否曾为稳定版。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "从IGameVersions做dynamic_cast取得可选扩展。指令只报告受理，等待Busy结束并复核Error和版本指向。",
+      "example": "void inspect(const GameReleaseInfo& data) {\n    const auto& field1 = data.Build;\n    const auto& field2 = data.Name;\n    const auto& field3 = data.Notes;\n}"
+    }
+  }
+}

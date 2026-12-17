@@ -1,0 +1,6 @@
+{
+  "id": "edview-group-animation",
+  "name": "Animation",
+  "description": "动画编辑窗口与模型片段设置。",
+  "order": 100
+}

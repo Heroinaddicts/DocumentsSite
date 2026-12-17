@@ -1,0 +1,6 @@
+{
+  "id": "edmod-a3cd71157a5a4beb9b64",
+  "name": "IAssetOperations",
+  "description": "源资源删除。先取得去重计划并让用户确认，再提交同一计划。多源删除可能部分成功，失败时刷新源清单和选择。",
+  "order": 60
+}

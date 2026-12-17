@@ -1,0 +1,48 @@
+{
+  "id": "edmod-3631ec8c99d5e24d0d0f",
+  "name": "eShaderStage",
+  "description": "标识着色器入口所在阶段。",
+  "order": 132,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "eShaderStage",
+      "header": "Define.h",
+      "source": "GameSprout/Module/Interface/Define.h",
+      "signatures": [
+        {
+          "line": 132,
+          "condition": "",
+          "declaration": "enum class eShaderStage : uint8_t {\n    Vertex,\n    Fragment,\n    Compute\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Vertex",
+          "type": "eShaderStage",
+          "value": "0",
+          "description": "顶点处理。"
+        },
+        {
+          "name": "Fragment",
+          "type": "eShaderStage",
+          "value": "1",
+          "description": "片元处理。"
+        },
+        {
+          "name": "Compute",
+          "type": "eShaderStage",
+          "value": "2",
+          "description": "计算任务。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "导入器决定处理流程。查询具体产物时使用GUID、LocalID和eAssetType，不能用枚举数值强转推断资产类型。",
+      "example": "constexpr eShaderStage selected = eShaderStage::Vertex;"
+    }
+  }
+}

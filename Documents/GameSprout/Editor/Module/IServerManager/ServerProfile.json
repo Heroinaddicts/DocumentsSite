@@ -1,0 +1,114 @@
+{
+  "id": "edmod-f15519382ec8cfcb2b8c",
+  "name": "ServerProfile",
+  "description": "登记服务器连接路由与独立的游戏直连地址。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ServerProfile",
+      "header": "IServerManager.h",
+      "source": "GameSprout/Module/Interface/IServerManager.h",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "struct ServerProfile",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Id",
+          "type": "std::string",
+          "value": "",
+          "description": "服务ID，新增时空，内建本机为local。"
+        },
+        {
+          "name": "Name",
+          "type": "std::string",
+          "value": "",
+          "description": "显示名。"
+        },
+        {
+          "name": "Host",
+          "type": "std::string",
+          "value": "",
+          "description": "SSH主机或地址。"
+        },
+        {
+          "name": "User",
+          "type": "std::string",
+          "value": "",
+          "description": "登录用户。"
+        },
+        {
+          "name": "WorkDir",
+          "type": "std::string",
+          "value": "",
+          "description": "工作目录，部署和调试均受此目录约束。"
+        },
+        {
+          "name": "JumpId",
+          "type": "std::string",
+          "value": "",
+          "description": "跳板服务器ID，可空。"
+        },
+        {
+          "name": "GameHost",
+          "type": "std::string",
+          "value": "",
+          "description": "客户端直连IPv4，留空沿用Host。"
+        },
+        {
+          "name": "GameBind",
+          "type": "std::string",
+          "value": "",
+          "description": "游戏监听地址，远程留空使用0.0.0.0。"
+        },
+        {
+          "name": "Port",
+          "type": "std::uint16_t",
+          "value": "22",
+          "description": "SSH端口，默认22。"
+        },
+        {
+          "name": "Auth",
+          "type": "ServerAuth",
+          "value": "ServerAuth::Password",
+          "description": "登录认证方式。"
+        },
+        {
+          "name": "PrivateKeyPath",
+          "type": "std::string",
+          "value": "",
+          "description": "私钥文件路径。"
+        },
+        {
+          "name": "PublicKeyPath",
+          "type": "std::string",
+          "value": "",
+          "description": "公钥文件路径。"
+        },
+        {
+          "name": "Remember",
+          "type": "bool",
+          "value": "false",
+          "description": "是否记住凭据。"
+        },
+        {
+          "name": "HasSecret",
+          "type": "bool",
+          "value": "false",
+          "description": "计算出的凭据可用性，含仅会话有效的凭据。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "客户端取GameHost，留空回退Host。远程服务器GameBind留空时监听0.0.0.0，本机保留GameBind。不要把全接口监听地址作为直连目的地址。配置中不保存明文秘密。登录身份未变时才可用std::nullopt沿用已存凭据。",
+      "example": "void example(const ServerProfile& server) {\n    if (server.IsLocal()) return;\n    auto destination = server.GameAddress();\n    auto bind = server.GameListenAddress();\n    if (!ServerProfile::ValidDirectIPv4(destination)) return;\n    if (!ServerProfile::ValidListenIPv4(bind)) return;\n    // 客户端使用destination，只有服务端使用bind。\n}"
+    }
+  }
+}

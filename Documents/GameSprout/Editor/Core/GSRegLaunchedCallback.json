@@ -1,0 +1,57 @@
+{
+  "id": "edcore-7db3f68d71e5eb7bba6c",
+  "name": "GSRegLaunchedCallback",
+  "description": "在插件上登记启动完成钩子，自动附加注册文件和行号。",
+  "order": 67,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "GSRegLaunchedCallback",
+      "header": "GameSproutEditorApi.h",
+      "source": "GameSprout/GameSproutEditor/Api/GameSproutEditorApi.h",
+      "signatures": [
+        {
+          "line": 67,
+          "condition": "",
+          "declaration": "#define GSRegLaunchedCallback(v, callback) v->RegistLaunchedCallback(callback, __FILE__, __LINE__);",
+          "parameters": [
+            {
+              "name": "v",
+              "type": "IGameSproutEditorT<T>*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "目标插件对象指针。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "std::function<bool(T*)>",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "返回假会中止后续启动流程。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "某个钩子返回false。",
+          "effect": "记录登记文件名和行号，停止执行本阶段剩余钩子并向宿主报告失败。"
+        }
+      ],
+      "threading": "由编辑器主线程装配和调度，不能跨线程调用界面或在更新钩子里轮询业务模块。",
+      "lifetime": "插件以值保存回调和行号，仅借用文件名。回调捕获和文件名必须至少存活到相应阶段结束。",
+      "usage": "在相应触发点之前登记非空回调。触发时按登记顺序同步执行，不要在遍历中追加回调。",
+      "example": "GSRegLaunchedCallback(plugin, [](GameSproutEditor::GameSproutModuleApi* api) {\n    return api && api->_EditorApi;\n});"
+    }
+  }
+}

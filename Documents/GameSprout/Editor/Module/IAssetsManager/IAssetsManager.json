@@ -1,0 +1,29 @@
+{
+  "id": "edmod-8b96f3693c11295158da",
+  "name": "IAssetsManager",
+  "description": "按源GUID查询元数据、保存导入设置或材质源，并通过资源事件跟踪导入和移除。",
+  "order": 570,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IAssetsManager",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 570,
+          "condition": "",
+          "declaration": "class IAssetsManager : public GameSproutEditor::IGameSproutModule",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "元数据和设置由资产管理器持有，删除源或释放模块前停止借用。跨事件保存GUID，重新查询后再使用。",
+      "usage": "先登记资源监听，再调用QueryAsset或GetAssetMetas。修改源或导入设置时传入编辑开始时的快照。保存成功后仍须观察导入状态。",
+      "example": "void inspect(IAssetsManager& assets, const Guid& guid) {\n    const auto* meta = assets.QueryAsset(guid);\n    if (!meta) return;\n    if (meta->GetImportState() == eAssetImportState::Failed)\n        qWarning() << QString::fromStdString(meta->GetImportError());\n}"
+    }
+  }
+}

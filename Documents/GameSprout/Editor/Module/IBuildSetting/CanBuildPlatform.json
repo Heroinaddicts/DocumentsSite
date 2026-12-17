@@ -1,0 +1,47 @@
+{
+  "id": "edmod-b86e92388954ff465d02",
+  "name": "CanBuildPlatform",
+  "description": "判断当前宿主能否构建该目标，Windows宿主仅支持Windows普通构建。",
+  "order": 27,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "CanBuildPlatform",
+      "header": "IBuildSetting.h",
+      "source": "GameSprout/Module/Interface/IBuildSetting.h",
+      "signatures": [
+        {
+          "line": 27,
+          "condition": "",
+          "declaration": "inline constexpr bool CanBuildPlatform(BuildPlatform platform);",
+          "parameters": [
+            {
+              "name": "platform",
+              "type": "BuildPlatform",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "目标平台。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "判断当前宿主能否构建该目标，Windows宿主仅支持Windows普通构建。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "区分选中的方案与已激活方案。普通构建通过监听状态观察完成，联调准备函数仅冻结构建输入。",
+      "example": "void example(BuildPlatform platform) {\n    auto current = CanBuildPlatform(platform);\n}"
+    }
+  }
+}

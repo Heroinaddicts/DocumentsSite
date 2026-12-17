@@ -1,0 +1,47 @@
+{
+  "id": "edmod-b045461e0b7c47cb0d66",
+  "name": "IGameVersionsListener::OnGameVersionsChanged",
+  "description": "接收本地版本目录及错误变更。",
+  "order": 31,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IGameVersionsListener::OnGameVersionsChanged",
+      "header": "IGameVersions.h",
+      "source": "GameSprout/Module/Interface/IGameVersions.h",
+      "signatures": [
+        {
+          "line": 31,
+          "condition": "",
+          "declaration": "virtual void OnGameVersionsChanged(const GameVersionState& state) = 0;",
+          "parameters": [
+            {
+              "name": "state",
+              "type": "const GameVersionState&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次操作对应的状态快照。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。接收本地版本目录及错误变更。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "版本ID使用完整的64位小写十六进制摘要。调用方持有租约期间不要删除该版，保留标记不能替代外部归档。先登记监听，再取得初始状态。",
+      "example": "void example(IGameVersionsListener& service, const GameVersionState& state) {\n    service.OnGameVersionsChanged(state);\n}"
+    }
+  }
+}

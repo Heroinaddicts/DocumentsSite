@@ -1,0 +1,47 @@
+{
+  "id": "edmod-c56edd398351623378f1",
+  "name": "IRuntimeHost::SetSimulationPlaying",
+  "description": "切换编辑器模拟推进开关。",
+  "order": 28,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IRuntimeHost::SetSimulationPlaying",
+      "header": "IRuntimeHost.h",
+      "source": "GameSprout/Module/Interface/IRuntimeHost.h",
+      "signatures": [
+        {
+          "line": 28,
+          "condition": "",
+          "declaration": "virtual void SetSimulationPlaying(bool playing) = 0;",
+          "parameters": [
+            {
+              "name": "playing",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "是否播放。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。切换编辑器模拟推进开关。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "宿主驱动帧事件。区分编辑器模拟和游戏执行会话，在安全点切换执行状态，不能在空闲帧遍历其他模块。",
+      "example": "void example(IRuntimeHost& service, bool playing) {\n    service.SetSimulationPlaying(playing);\n}"
+    }
+  }
+}

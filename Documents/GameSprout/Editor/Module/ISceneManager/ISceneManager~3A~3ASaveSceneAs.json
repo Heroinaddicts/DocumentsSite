@@ -1,0 +1,58 @@
+{
+  "id": "edmod-05f9eef4965c3d86c749",
+  "name": "ISceneManager::SaveSceneAs",
+  "description": "在Assets内将场景保存到新路径，拒绝覆盖其他场景。",
+  "order": 192,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneManager::SaveSceneAs",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 192,
+          "condition": "",
+          "declaration": "virtual bool SaveSceneAs(const std::string& relativePath, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "relativePath",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "工程内的相对路径。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true时当前文档保存到指定相对路径。false时先检查路径、冲突和活动事务，不覆盖其他场景。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "主线程执行文档事务，编辑回调不重入场景管理器。耗时准备由任务系统处理。",
+      "lifetime": "运行对象指针属于活动世界，切换或重建后重新解析。历史中的函数可能多次执行，捕获稳定身份与值。",
+      "usage": "使用当前场景运行ID定位活动对象，持久数据使用FileID。一次历史提交完成后再按事件更新界面，事务回调中禁止重入场景编辑。",
+      "example": "void example(ISceneManager& service, const std::string& relativePath) {\n    std::string error;\n    if (!service.SaveSceneAs(relativePath, error)) return;\n}"
+    }
+  }
+}

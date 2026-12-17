@@ -1,0 +1,40 @@
+{
+  "id": "edmod-efd34c8c6a85a34422dd",
+  "name": "ILibraryManager::GetLDBSession",
+  "description": "借用库管理器持有的本地会话。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ILibraryManager::GetLDBSession",
+      "header": "ILibraryManager.h",
+      "source": "GameSprout/Module/Interface/ILibraryManager.h",
+      "signatures": [
+        {
+          "line": 21,
+          "condition": "",
+          "declaration": "virtual ILDBSession * GetLDBSession() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "ILDBSession*",
+              "description": "成功时返回借用指针，不可用时返回空。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有对应目标或服务无法提供该对象。",
+          "effect": "检查空指针后停止使用。"
+        }
+      ],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "主线程查询已发布清单。后台打包应先取得不可变清单快照，不能把数据库会话或借用产物指针送到工作线程。",
+      "example": "void example(ILibraryManager& service) {\n    auto current = service.GetLDBSession();\n    if (!current) return;\n}"
+    }
+  }
+}

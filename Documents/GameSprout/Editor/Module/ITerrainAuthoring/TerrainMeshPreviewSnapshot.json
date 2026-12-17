@@ -1,0 +1,48 @@
+{
+  "id": "edmod-0fc7ed8d3c638a177fb0",
+  "name": "TerrainMeshPreviewSnapshot",
+  "description": "提供指定场景的一代预览网格。",
+  "order": 62,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "TerrainMeshPreviewSnapshot",
+      "header": "ITerrainAuthoring.h",
+      "source": "GameSprout/Module/Interface/ITerrainAuthoring.h",
+      "signatures": [
+        {
+          "line": 62,
+          "condition": "",
+          "declaration": "struct TerrainMeshPreviewSnapshot {\n    std::uint64_t SceneID=0,Revision=0;\n    std::vector<GameSproutRuntime::RenderMeshPreview> Meshes;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "SceneID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "所属场景ID。"
+        },
+        {
+          "name": "Revision",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "网格修订号。"
+        },
+        {
+          "name": "Meshes",
+          "type": "std::vector<GameSproutRuntime::RenderMeshPreview>",
+          "value": "",
+          "description": "网格预览值列表。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "地形源有独立历史。笔触提交后仍需保存源，源已保存但导入失败时使用RetryImport，避免重复编辑。",
+      "example": "void inspect(const TerrainMeshPreviewSnapshot& data) {\n    const auto& field1 = data.SceneID;\n    const auto& field2 = data.Revision;\n    const auto& field3 = data.Meshes;\n}"
+    }
+  }
+}

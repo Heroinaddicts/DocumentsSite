@@ -1,0 +1,29 @@
+{
+  "id": "edmod-436e8a35c812bb2a493e",
+  "name": "ILightingBakeListener",
+  "description": "接收反射探针与间接光烘焙的事件。",
+  "order": 30,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ILightingBakeListener",
+      "header": "ILightingBaker.h",
+      "source": "GameSprout/Module/Interface/ILightingBaker.h",
+      "signatures": [
+        {
+          "line": 30,
+          "condition": "",
+          "declaration": "class ILightingBakeListener",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "实现OnLightingBakeChanged，由订阅方在服务可用时登记。采集、过滤、导入分别报告进度。烘焙生成独立资产并通过一次可撤销编辑赋给目标，采集结束仍需等待导入。",
+      "example": "if (!service.RegisterBakeListener(&listener)) return;\n// 展示结束时解除订阅。\nservice.UnregisterBakeListener(&listener);"
+    }
+  }
+}

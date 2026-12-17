@@ -1,0 +1,52 @@
+{
+  "id": "edview-5fb909321d996532f83b",
+  "name": "IIDEStatusBar::AttachStatusWidget",
+  "description": "将控件加入常驻状态区并显示状态栏。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEStatusBar::AttachStatusWidget",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 120,
+          "condition": "",
+          "declaration": "virtual bool AttachStatusWidget(QWidget* widget) = 0;",
+          "parameters": [
+            {
+              "name": "widget",
+              "type": "QWidget*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "尚无父控件的独立 .ui 页面或控件",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "挂入成功返回 true，此后状态栏拥有控件。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未初始化、空值、重复挂入、控件已有父级或会形成循环",
+          "effect": "返回 false，不转移所有权。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "主窗在 Initialize 后提供接口。由宿主持有，Release 之前注销自己的回调并撤下控件，之后不能再访问。",
+      "usage": "像任务入口一样只挂入一次，后续以事件更新同一控件。",
+      "example": "void Example(IIDEStatusBar& ui, QWidget* status) {\n    if (!ui.AttachStatusWidget(status)) return;\n}"
+    }
+  }
+}

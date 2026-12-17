@@ -1,0 +1,6 @@
+{
+  "id": "edmod-96864c6e2cd85c352cda",
+  "name": "IGuidCreator",
+  "description": "资源身份分配。保存或交换时使用32位十六进制文本。全零值无效，不能据此发布资源或覆盖已有身份。",
+  "order": 180
+}

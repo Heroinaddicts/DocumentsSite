@@ -1,0 +1,47 @@
+{
+  "id": "edview-f3d40c533a3fb4edecf0",
+  "name": "IIDEWindow::CreateDocker",
+  "description": "用稳定名称取得或创建一个初始靠左的面板。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEWindow::CreateDocker",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 149,
+          "condition": "",
+          "declaration": "virtual IIDEDocker * CreateDocker(const QString & name) = 0;",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "const QString &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "去除首尾空白后的唯一面板标识",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IIDEDocker *",
+              "description": "返回借用的新面板或同名已有面板。空名、主窗未就绪时返回 nullptr。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "返回值由主窗持有。关闭面板后仍可按原标识取得，主窗释放后失效。",
+      "usage": "复用前确认内容没有被另一功能占用。显示文字由 SetTitle 独立控制。",
+      "example": "void Example(IIDEWindow& ui) {\n    if (auto* dock = ui.CreateDocker(QStringLiteral(\"Terrain\"))) dock->Activate();\n}"
+    }
+  }
+}

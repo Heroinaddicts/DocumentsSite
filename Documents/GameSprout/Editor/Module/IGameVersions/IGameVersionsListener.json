@@ -1,0 +1,29 @@
+{
+  "id": "edmod-bc440aed922d76a6a863",
+  "name": "IGameVersionsListener",
+  "description": "接收本地双端版本管理的事件。",
+  "order": 28,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IGameVersionsListener",
+      "header": "IGameVersions.h",
+      "source": "GameSprout/Module/Interface/IGameVersions.h",
+      "signatures": [
+        {
+          "line": 28,
+          "condition": "",
+          "declaration": "class IGameVersionsListener",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "实现OnGameVersionsChanged，由订阅方在服务可用时登记。版本ID使用完整的64位小写十六进制摘要。调用方持有租约期间不要删除该版，保留标记不能替代外部归档。",
+      "example": "if (!service.RegisterListener(&listener)) return;\n// 展示结束时解除订阅。\nservice.UnregisterListener(&listener);"
+    }
+  }
+}

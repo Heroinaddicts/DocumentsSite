@@ -1,0 +1,29 @@
+{
+  "id": "edmod-255a7339ef9f6d7e753b",
+  "name": "IAudioMixerImportSettings",
+  "description": "混音器导入设置接口，按源的导入器类型从元数据取得。",
+  "order": 415,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IAudioMixerImportSettings",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 415,
+          "condition": "",
+          "declaration": "class IAudioMixerImportSettings : public INativeAssetImportSettings",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "元数据和设置由资产管理器持有，删除源或释放模块前停止借用。跨事件保存GUID，重新查询后再使用。",
+      "usage": "从IAssetMeta取得导入设置并用dynamic_cast核对类型。修改设置对象不会自动发布。提交时校验编辑基准并跟踪导入事件。",
+      "example": "auto* settings = dynamic_cast<IAudioMixerImportSettings*>(meta.GetImportSettings());\nif (!settings) return;"
+    }
+  }
+}

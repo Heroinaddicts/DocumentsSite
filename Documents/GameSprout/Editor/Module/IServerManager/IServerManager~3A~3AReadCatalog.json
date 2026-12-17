@@ -1,0 +1,35 @@
+{
+  "id": "edmod-36ab34012d35202ee481",
+  "name": "IServerManager::ReadCatalog",
+  "description": "查询已登记且不含明文凭据的机器列表。",
+  "order": 180,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IServerManager::ReadCatalog",
+      "header": "IServerManager.h",
+      "source": "GameSprout/Module/Interface/IServerManager.h",
+      "signatures": [
+        {
+          "line": 180,
+          "condition": "",
+          "declaration": "virtual ServerCatalogSnapshot ReadCatalog() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "ServerCatalogSnapshot",
+              "description": "查询已登记且不含明文凭据的机器列表，按值返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "使用登记ID定位目标。目录操作的请求号关联进度和完成，登录凭据不得写入日志，指纹须用户明确核对。",
+      "example": "void example(IServerManager& service) {\n    auto current = service.ReadCatalog();\n}"
+    }
+  }
+}

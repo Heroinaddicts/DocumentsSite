@@ -1,0 +1,48 @@
+{
+  "id": "edmod-d44834ed4fd1d4cddbfd",
+  "name": "eTextureFilterMode",
+  "description": "选择贴图缩放时的过滤方式。",
+  "order": 73,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "eTextureFilterMode",
+      "header": "Define.h",
+      "source": "GameSprout/Module/Interface/Define.h",
+      "signatures": [
+        {
+          "line": 73,
+          "condition": "",
+          "declaration": "enum class eTextureFilterMode : uint8_t {\n    Point,       // 最近像素，适合清晰的像素风。\n    Bilinear,    // 混合邻近像素。\n    Trilinear    // 同时平滑相邻 Mip 层之间的过渡。\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Point",
+          "type": "eTextureFilterMode",
+          "value": "0",
+          "description": "最近像素。"
+        },
+        {
+          "name": "Bilinear",
+          "type": "eTextureFilterMode",
+          "value": "1",
+          "description": "同层邻近像素插值。"
+        },
+        {
+          "name": "Trilinear",
+          "type": "eTextureFilterMode",
+          "value": "2",
+          "description": "相邻Mip层间插值。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "导入器决定处理流程。查询具体产物时使用GUID、LocalID和eAssetType，不能用枚举数值强转推断资产类型。",
+      "example": "constexpr eTextureFilterMode selected = eTextureFilterMode::Point;"
+    }
+  }
+}

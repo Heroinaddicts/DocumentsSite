@@ -1,0 +1,72 @@
+{
+  "id": "edmod-4e74b810471e651cc818",
+  "name": "ScriptCompileRequest",
+  "description": "冻结原生脚本构建目录、身份和输入范围。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ScriptCompileRequest",
+      "header": "IScriptCompiler.h",
+      "source": "GameSprout/Module/Interface/IScriptCompiler.h",
+      "signatures": [
+        {
+          "line": 8,
+          "condition": "",
+          "declaration": "struct ScriptCompileRequest {\n    std::string AssetsRoot;\n    std::string BuildRoot;\n    std::string ArtifactRoot;\n    std::string AssemblyGuid;\n    std::vector<ScriptCompileSource> Sources;\n    int LockWaitMilliseconds = 0;\n    bool PrepareSourcesOnly = false;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "AssetsRoot",
+          "type": "std::string",
+          "value": "",
+          "description": "项目Assets目录。"
+        },
+        {
+          "name": "BuildRoot",
+          "type": "std::string",
+          "value": "",
+          "description": "固定编译缓存目录。"
+        },
+        {
+          "name": "ArtifactRoot",
+          "type": "std::string",
+          "value": "",
+          "description": "产物根目录。"
+        },
+        {
+          "name": "AssemblyGuid",
+          "type": "std::string",
+          "value": "",
+          "description": "程序集GUID。"
+        },
+        {
+          "name": "Sources",
+          "type": "std::vector<ScriptCompileSource>",
+          "value": "",
+          "description": "本次全部脚本输入。"
+        },
+        {
+          "name": "LockWaitMilliseconds",
+          "type": "int",
+          "value": "0",
+          "description": "等待项目编译锁的毫秒数，零立即返回。"
+        },
+        {
+          "name": "PrepareSourcesOnly",
+          "type": "bool",
+          "value": "false",
+          "description": "只生成经反射验证的可导出源码。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "以完整项目源码、元数据和SDK构建指纹。生成结果按值交付，加载候选库前复核库摘要和字段模式。",
+      "example": "bool prepareSources(IScriptCompiler& compiler, ScriptCompileRequest request,\n                    const std::function<bool()>& cancelled, std::string& directory) {\n    request.PrepareSourcesOnly = true;\n    ScriptCompileResult result;\n    if (!compiler.Compile(request, result, cancelled)) return false;\n    directory = result.SourcesDirectory;\n    return true;\n}"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "edmod-1ffb3a875a91b7036be6",
+  "name": "Guid",
+  "description": "保存不可变的128位源资源身份。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Guid",
+      "header": "IGuidCreator.h",
+      "source": "GameSprout/Module/Interface/IGuidCreator.h",
+      "signatures": [
+        {
+          "line": 8,
+          "condition": "",
+          "declaration": "struct Guid",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Part",
+          "type": "const uint32_t[4]",
+          "value": "",
+          "description": "四个32位分量，每个分量以低半字节在前的顺序写出。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "构造字符串的长度不是32，或含非十六进制字符。",
+          "effect": "构造为全零无效身份。调用IsValid检查后再用于查询。"
+        }
+      ],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "每个32位分段以低位在前的十六进制格式输出。使用GetGuidString取得32位小写文本。",
+      "example": "void example(const std::string& text) {\n    const Guid id(text);\n    if (!id.IsValid()) return;\n    const std::string canonical = id.GetGuidString();\n}"
+    }
+  }
+}

@@ -1,0 +1,322 @@
+[
+  {
+    "project": "GameSprout",
+    "language": "C++",
+    "symbol": "DocumentationQuery",
+    "source": "GameSprout/GameSproutAgent/DocumentationQuery.h",
+    "kind": "type",
+    "signatures": [
+      {
+        "condition": "",
+        "declaration": "class DocumentationQuery final : public QObject {\n    Q_OBJECT\npublic:\n    explicit DocumentationQuery(QObject* parent);\n    ~DocumentationQuery() override;\n    void start(bool api, const QString& query, const QStringList& arguments);\n\nsignals:\n    void completed(bool success, const QString& message);\n};"
+      }
+    ]
+  },
+  {
+    "project": "GameSprout",
+    "language": "C++",
+    "symbol": "DocumentationQuery::DocumentationQuery",
+    "source": "GameSprout/GameSproutAgent/DocumentationQuery.h",
+    "kind": "method",
+    "signatures": [
+      {
+        "condition": "",
+        "declaration": "explicit DocumentationQuery(QObject* parent);"
+      }
+    ]
+  },
+  {
+    "project": "GameSprout",
+    "language": "C++",
+    "symbol": "DocumentationQuery::completed",
+    "source": "GameSprout/GameSproutAgent/DocumentationQuery.h",
+    "kind": "callback",
+    "signatures": [
+      {
+        "condition": "",
+        "declaration": "void completed(bool success, const QString& message);"
+      }
+    ]
+  },
+  {
+    "project": "GameSprout",
+    "language": "C++",
+    "symbol": "DocumentationQuery::start",
+    "source": "GameSprout/GameSproutAgent/DocumentationQuery.h",
+    "kind": "method",
+    "signatures": [
+      {
+        "condition": "",
+        "declaration": "void start(bool api, const QString& query, const QStringList& arguments);"
+      }
+    ]
+  },
+  {
+    "project": "GameSprout",
+    "language": "C++",
+    "symbol": "DocumentationQuery::~DocumentationQuery",
+    "source": "GameSprout/GameSproutAgent/DocumentationQuery.h",
+    "kind": "method",
+    "signatures": [
+      {
+        "condition": "",
+        "declaration": "~DocumentationQuery() override;"
+      }
+    ]
+  },
+  {
+    "project": "GameSprout",
+    "language": "C++",
+    "symbol": "MainWindow",
+    "source": "GameSprout/GameSproutAgent/MainWindow.h",
+    "kind": "type",
+    "signatures": [
+      {
+        "condition": "",
+        "declaration": "class MainWindow : public QMainWindow {\n    Q_OBJECT\n\npublic:\n    explicit MainWindow(QWidget* parent = nullptr,\n                        const QStringList& arguments = QCoreApplication::arguments());\n    ~MainWindow() override;\n};"
+      }
+    ]
+  },
+  {
+    "project": "GameSprout",
+    "language": "C++",
+    "symbol": "MainWindow::MainWindow",
+    "source": "GameSprout/GameSproutAgent/MainWindow.h",
+    "kind": "method",
+    "signatures": [
+      {
+        "condition": "",
+        "declaration": "explicit MainWindow(QWidget* parent = nullptr,\n                        const QStringList& arguments = QCoreApplication::arguments());"
+      }
+    ]
+  },
+  {
+    "project": "GameSprout",
+    "language": "C++",
+    "symbol": "MainWindow::~MainWindow",
+    "source": "GameSprout/GameSproutAgent/MainWindow.h",
+    "kind": "method",
+    "signatures": [
+      {
+        "condition": "",
+        "declaration": "~MainWindow() override;"
+      }
+    ]
+  },
+  {
+    "project": "GameSprout",
+    "language": "RPC",
+    "symbol": "gamesprout.api.describe",
+    "source": "GameSprout/Tools/Developer/mcp_server.py",
+    "kind": "request",
+    "signatures": []
+  },
+  {
+    "project": "GameSprout",
+    "language": "RPC",
+    "symbol": "gamesprout.api.find_examples",
+    "source": "GameSprout/Tools/Developer/mcp_server.py",
+    "kind": "request",
+    "signatures": []
+  },
+  {
+    "project": "GameSprout",
+    "language": "RPC",
+    "symbol": "gamesprout.api.search",
+    "source": "GameSprout/Tools/Developer/mcp_server.py",
+    "kind": "request",
+    "signatures": []
+  },
+  {
+    "project": "GameSprout",
+    "language": "RPC",
+    "symbol": "gamesprout.docs.read",
+    "source": "GameSprout/Tools/Developer/mcp_server.py",
+    "kind": "request",
+    "signatures": []
+  },
+  {
+    "project": "GameSprout",
+    "language": "RPC",
+    "symbol": "gamesprout.docs.search",
+    "source": "GameSprout/Tools/Developer/mcp_server.py",
+    "kind": "request",
+    "signatures": []
+  },
+  {
+    "project": "GameSprout",
+    "language": "RPC",
+    "symbol": "gamesprout.resources/list",
+    "source": "GameSprout/Tools/Developer/mcp_server.py",
+    "kind": "request",
+    "signatures": []
+  },
+  {
+    "project": "GameSprout",
+    "language": "RPC",
+    "symbol": "gamesprout.resources/read",
+    "source": "GameSprout/Tools/Developer/mcp_server.py",
+    "kind": "request",
+    "signatures": []
+  },
+  {
+    "project": "GameSprout",
+    "language": "RPC",
+    "symbol": "gamesprout.sdk.capabilities",
+    "source": "GameSprout/Tools/Developer/mcp_server.py",
+    "kind": "request",
+    "signatures": []
+  },
+  {
+    "project": "GameSprout",
+    "language": "RPC",
+    "symbol": "gamesprout.sdk.version",
+    "source": "GameSprout/Tools/Developer/mcp_server.py",
+    "kind": "request",
+    "signatures": []
+  },
+  {
+    "project": "GameSprout",
+    "language": "RPC",
+    "symbol": "gamesprout.tools/call",
+    "source": "GameSprout/Tools/Developer/mcp_server.py",
+    "kind": "request",
+    "signatures": []
+  },
+  {
+    "project": "GameSprout",
+    "language": "RPC",
+    "symbol": "gamesprout.tools/list",
+    "source": "GameSprout/Tools/Developer/mcp_server.py",
+    "kind": "request",
+    "signatures": []
+  },
+  {
+    "project": "GameSprout",
+    "language": "RPC",
+    "symbol": "gamesprout.assets.dependencies",
+    "source": "GameSprout/Tools/Developer/project_access.py",
+    "kind": "request",
+    "signatures": []
+  },
+  {
+    "project": "GameSprout",
+    "language": "RPC",
+    "symbol": "gamesprout.assets.import_status",
+    "source": "GameSprout/Tools/Developer/project_access.py",
+    "kind": "request",
+    "signatures": []
+  },
+  {
+    "project": "GameSprout",
+    "language": "RPC",
+    "symbol": "gamesprout.assets.search",
+    "source": "GameSprout/Tools/Developer/project_access.py",
+    "kind": "request",
+    "signatures": []
+  },
+  {
+    "project": "GameSprout",
+    "language": "RPC",
+    "symbol": "gamesprout.component.inspect",
+    "source": "GameSprout/Tools/Developer/project_access.py",
+    "kind": "request",
+    "signatures": []
+  },
+  {
+    "project": "GameSprout",
+    "language": "RPC",
+    "symbol": "gamesprout.editor.selection",
+    "source": "GameSprout/Tools/Developer/project_access.py",
+    "kind": "request",
+    "signatures": []
+  },
+  {
+    "project": "GameSprout",
+    "language": "RPC",
+    "symbol": "gamesprout.editor.status",
+    "source": "GameSprout/Tools/Developer/project_access.py",
+    "kind": "request",
+    "signatures": []
+  },
+  {
+    "project": "GameSprout",
+    "language": "RPC",
+    "symbol": "gamesprout.prefab.inspect",
+    "source": "GameSprout/Tools/Developer/project_access.py",
+    "kind": "request",
+    "signatures": []
+  },
+  {
+    "project": "GameSprout",
+    "language": "RPC",
+    "symbol": "gamesprout.project.info",
+    "source": "GameSprout/Tools/Developer/project_access.py",
+    "kind": "request",
+    "signatures": []
+  },
+  {
+    "project": "GameSprout",
+    "language": "RPC",
+    "symbol": "gamesprout.scene.hierarchy",
+    "source": "GameSprout/Tools/Developer/project_access.py",
+    "kind": "request",
+    "signatures": []
+  },
+  {
+    "project": "GameSprout",
+    "language": "RPC",
+    "symbol": "gamesprout.scene.rename",
+    "source": "GameSprout/Tools/Developer/project_access.py",
+    "kind": "request",
+    "signatures": []
+  },
+  {
+    "project": "GameSprout",
+    "language": "RPC",
+    "symbol": "gamesprout.script.compile",
+    "source": "GameSprout/Tools/Developer/project_access.py",
+    "kind": "request",
+    "signatures": []
+  },
+  {
+    "project": "GameSprout",
+    "language": "RPC",
+    "symbol": "gamesprout.scripts.build_status",
+    "source": "GameSprout/Tools/Developer/project_access.py",
+    "kind": "request",
+    "signatures": []
+  },
+  {
+    "project": "GameSprout",
+    "language": "RPC",
+    "symbol": "gamesprout.scripts.types",
+    "source": "GameSprout/Tools/Developer/project_access.py",
+    "kind": "request",
+    "signatures": []
+  },
+  {
+    "project": "GameSprout",
+    "language": "RPC",
+    "symbol": "gamesprout.test.run",
+    "source": "GameSprout/Tools/Developer/project_access.py",
+    "kind": "request",
+    "signatures": []
+  },
+  {
+    "project": "GameSprout",
+    "language": "RPC",
+    "symbol": "gamesprout.vegetation.hosts",
+    "source": "GameSprout/Tools/Developer/project_access.py",
+    "kind": "request",
+    "signatures": []
+  },
+  {
+    "project": "GameSprout",
+    "language": "RPC",
+    "symbol": "gamesprout.vegetation.instances",
+    "source": "GameSprout/Tools/Developer/project_access.py",
+    "kind": "request",
+    "signatures": []
+  }
+]

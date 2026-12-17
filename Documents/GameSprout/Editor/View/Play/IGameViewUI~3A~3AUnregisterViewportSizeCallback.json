@@ -1,0 +1,47 @@
+{
+  "id": "edview-a87f2490c65106ed3047",
+  "name": "IGameViewUI::UnregisterViewportSizeCallback",
+  "description": "断开指定订阅者的游戏尺寸信号。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IGameViewUI::UnregisterViewportSizeCallback",
+      "header": "IGameViewUI.h",
+      "source": "GameSprout/View/Interface/IGameViewUI.h",
+      "signatures": [
+        {
+          "line": 14,
+          "condition": "",
+          "declaration": "virtual void UnregisterViewportSizeCallback(const void* owner) = 0;",
+          "parameters": [
+            {
+              "name": "owner",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "注册时的原始地址",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。断开指定订阅者的游戏尺寸信号。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "视口归 GameViewUI。尺寸按值传递，释放监听者或卸载视口前以原 owner 注销。",
+      "usage": "在销毁接收对象之前调用。地址不匹配不影响其他连接。",
+      "example": "void Example(IGameViewUI& ui, QWidget& owner) {\n    ui.UnregisterViewportSizeCallback(&owner);\n}"
+    }
+  }
+}

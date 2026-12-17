@@ -1,0 +1,69 @@
+{
+  "id": "edmod-f5574b6f4fcb10df325e",
+  "name": "IUIAuthoring::CanCreate",
+  "description": "检查场景和父级是否允许创建界面节点。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IUIAuthoring::CanCreate",
+      "header": "IUIAuthoring.h",
+      "source": "GameSprout/Module/Interface/IUIAuthoring.h",
+      "signatures": [
+        {
+          "line": 25,
+          "condition": "",
+          "declaration": "virtual bool CanCreate(std::uint64_t sceneID,std::uint64_t parentID,std::string& error) const = 0;",
+          "parameters": [
+            {
+              "name": "sceneID",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前场景运行ID，提交前核对是否仍活动。",
+              "constraints": []
+            },
+            {
+              "name": "parentID",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "放置目标的父级对象运行ID。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "检查场景和父级是否允许创建界面节点。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "先校验可编辑场景和父级。矩形拖动使用连续预览，结束时一次提交或取消。",
+      "example": "void example(IUIAuthoring& service, std::uint64_t sceneID, std::uint64_t parentID) {\n    std::string error;\n    auto current = service.CanCreate(sceneID, parentID, error);\n}"
+    }
+  }
+}

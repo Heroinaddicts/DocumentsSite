@@ -1,0 +1,47 @@
+{
+  "id": "edmod-1c407699a4aeeccd10e6",
+  "name": "IGameVersions::UnregisterListener",
+  "description": "移除本地双端版本管理的变化监听，按监听对象地址识别。",
+  "order": 64,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IGameVersions::UnregisterListener",
+      "header": "IGameVersions.h",
+      "source": "GameSprout/Module/Interface/IGameVersions.h",
+      "signatures": [
+        {
+          "line": 64,
+          "condition": "",
+          "declaration": "virtual void UnregisterListener(IGameVersionsListener* listener) = 0;",
+          "parameters": [
+            {
+              "name": "listener",
+              "type": "IGameVersionsListener*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "监听对象地址，解绑时使用原地址。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。移除本地双端版本管理的变化监听，按监听对象地址识别。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "版本ID使用完整的64位小写十六进制摘要。调用方持有租约期间不要删除该版，保留标记不能替代外部归档。先登记监听，再取得初始状态。",
+      "example": "void example(IGameVersions& service, IGameVersionsListener* listener) {\n    service.UnregisterListener(listener);\n}"
+    }
+  }
+}

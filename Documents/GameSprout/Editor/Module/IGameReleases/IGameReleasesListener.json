@@ -1,0 +1,29 @@
+{
+  "id": "edmod-c2fa0a8c41b619d26b5d",
+  "name": "IGameReleasesListener",
+  "description": "接收测试版本与稳定版本的事件。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IGameReleasesListener",
+      "header": "IGameReleases.h",
+      "source": "GameSprout/Module/Interface/IGameReleases.h",
+      "signatures": [
+        {
+          "line": 19,
+          "condition": "",
+          "declaration": "class IGameReleasesListener",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "实现OnGameReleasesChanged，由订阅方在服务可用时登记。从IGameVersions做dynamic_cast取得可选扩展。指令只报告受理，等待Busy结束并复核Error和版本指向。",
+      "example": "if (!service.RegisterReleaseListener(&listener)) return;\n// 展示结束时解除订阅。\nservice.UnregisterReleaseListener(&listener);"
+    }
+  }
+}

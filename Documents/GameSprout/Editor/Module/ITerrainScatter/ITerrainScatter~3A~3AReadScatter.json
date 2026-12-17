@@ -1,0 +1,35 @@
+{
+  "id": "edmod-879beb14da0afc72c5be",
+  "name": "ITerrainScatter::ReadScatter",
+  "description": "读取当前地形散布可用性、总数和预览点。",
+  "order": 113,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ITerrainScatter::ReadScatter",
+      "header": "ITerrainScatter.h",
+      "source": "GameSprout/Module/Interface/ITerrainScatter.h",
+      "signatures": [
+        {
+          "line": 113,
+          "condition": "",
+          "declaration": "virtual TerrainScatterSnapshot ReadScatter() const=0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "TerrainScatterSnapshot",
+              "description": "读取当前地形散布可用性、总数和预览点，按值返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "按地形放置、来源和用途区分归属。成功提交的非空笔触进入场景历史，跨块移动按元素重映射更新选择。",
+      "example": "void example(ITerrainScatter& service) {\n    auto current = service.ReadScatter();\n}"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "edmod-aa101a8d3fcb114d9994",
+  "name": "eShaderSourceLanguage",
+  "description": "标识导入器接受的着色器源语言。",
+  "order": 138,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "eShaderSourceLanguage",
+      "header": "Define.h",
+      "source": "GameSprout/Module/Interface/Define.h",
+      "signatures": [
+        {
+          "line": 138,
+          "condition": "",
+          "declaration": "enum class eShaderSourceLanguage : uint8_t {\n    HLSL\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "HLSL",
+          "type": "eShaderSourceLanguage",
+          "value": "0",
+          "description": "使用HLSL编写。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "导入器决定处理流程。查询具体产物时使用GUID、LocalID和eAssetType，不能用枚举数值强转推断资产类型。",
+      "example": "constexpr eShaderSourceLanguage selected = eShaderSourceLanguage::HLSL;"
+    }
+  }
+}

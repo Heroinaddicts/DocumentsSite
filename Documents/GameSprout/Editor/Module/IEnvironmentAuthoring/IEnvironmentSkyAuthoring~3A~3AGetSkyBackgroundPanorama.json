@@ -1,0 +1,47 @@
+{
+  "id": "edmod-b4842b1d9586b6b42c1c",
+  "name": "IEnvironmentSkyAuthoring::GetSkyBackgroundPanorama",
+  "description": "从环境快照提取天空背景全景图引用。",
+  "order": 38,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IEnvironmentSkyAuthoring::GetSkyBackgroundPanorama",
+      "header": "IEnvironmentAuthoring.h",
+      "source": "GameSprout/Module/Interface/IEnvironmentAuthoring.h",
+      "signatures": [
+        {
+          "line": 38,
+          "condition": "",
+          "declaration": "virtual GameSproutRuntime::ResourceReference GetSkyBackgroundPanorama(const EnvironmentAuthoringSnapshot&) const=0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const EnvironmentAuthoringSnapshot&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "取得当前场景的环境编辑条件和参数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "GameSproutRuntime::ResourceReference",
+              "description": "从环境快照提取天空背景全景图引用，按值返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "读取当前场景快照并检查Editable。界面切换场景后重新获取SceneID和环境设置，避免向旧场景写入。",
+      "example": "void example(IEnvironmentSkyAuthoring& service, const EnvironmentAuthoringSnapshot& arg1) {\n    auto current = service.GetSkyBackgroundPanorama(arg1);\n}"
+    }
+  }
+}

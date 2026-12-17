@@ -1,0 +1,48 @@
+{
+  "id": "edmod-5526d0e40d35265ac30f",
+  "name": "AnimationImportEvent",
+  "description": "指定导入片段内的动画事件。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "AnimationImportEvent",
+      "header": "AnimationImportSettings.h",
+      "source": "GameSprout/Module/Interface/AnimationImportSettings.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "struct AnimationImportEvent {\n    float Time=0;\n    std::string Name;\n    std::string Payload;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Time",
+          "type": "float",
+          "value": "0",
+          "description": "相对片段起点的秒数。"
+        },
+        {
+          "name": "Name",
+          "type": "std::string",
+          "value": "",
+          "description": "事件名。"
+        },
+        {
+          "name": "Payload",
+          "type": "std::string",
+          "value": "",
+          "description": "随事件传递的文本。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "事件时间相对片段起点。模型中的片段按源Take名匹配，独立动画没有Take选择。",
+      "example": "void inspect(const AnimationImportEvent& data) {\n    const auto& field1 = data.Time;\n    const auto& field2 = data.Name;\n    const auto& field3 = data.Payload;\n}"
+    }
+  }
+}

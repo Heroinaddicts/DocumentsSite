@@ -1,0 +1,69 @@
+{
+  "id": "edmod-6f83d5200e26ba17061c",
+  "name": "IAssetsPipeline::PrepareBuildArtifact",
+  "description": "从已发布产物快照生成目标变体，使用独立缓存。",
+  "order": 123,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAssetsPipeline::PrepareBuildArtifact",
+      "header": "IAssetsPipeline.h",
+      "source": "GameSprout/Module/Interface/IAssetsPipeline.h",
+      "signatures": [
+        {
+          "line": 123,
+          "condition": "",
+          "declaration": "virtual bool PrepareBuildArtifact(const AssetBuildArtifactRequest&, AssetBuildArtifactResult&, std::string& error) const;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const AssetBuildArtifactRequest&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "描述单个产物的目标平台构建输入。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "AssetBuildArtifactResult&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "写入转换后的产物描述与可打包文件路径。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true时输出可打包的目标产物和文件路径。false时读取error，不能替换编辑器的原始产物。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在Foundation TaskApi工作任务内同步执行，避免阻塞界面。仅使用已冻结输入和允许跨线程持有的服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "从元数据冻结输入并经任务系统处理。主线程完成回调要区分失效、重试和实际导入成功，按已发布代次取用产物。",
+      "example": "void example(IAssetsPipeline& service, const AssetBuildArtifactRequest& arg1, AssetBuildArtifactResult& arg2) {\n    std::string error;\n    if (!service.PrepareBuildArtifact(arg1, arg2, error)) return;\n}"
+    }
+  }
+}

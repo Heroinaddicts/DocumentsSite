@@ -1,0 +1,58 @@
+{
+  "id": "edmod-887950e0214f80612efe",
+  "name": "ITerrainAuthoring::SetBaseMaterial",
+  "description": "更新整片地形的基础材质引用。",
+  "order": 129,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ITerrainAuthoring::SetBaseMaterial",
+      "header": "ITerrainAuthoring.h",
+      "source": "GameSprout/Module/Interface/ITerrainAuthoring.h",
+      "signatures": [
+        {
+          "line": 129,
+          "condition": "",
+          "declaration": "virtual bool SetBaseMaterial(const GameSproutRuntime::ResourceReference&,std::string& error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const GameSproutRuntime::ResourceReference&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "资源GUID与LocalID组合。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示基础材质绑定已更新。false时读取本次错误说明。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "绑定材质源的主资源。清空引用仅解除绑定，保留已经绘制的样本。地形源有独立历史。笔触提交后仍需保存源，源已保存但导入失败时使用RetryImport，避免重复编辑。",
+      "example": "void example(ITerrainAuthoring& service, const GameSproutRuntime::ResourceReference& arg1) {\n    std::string error;\n    if (!service.SetBaseMaterial(arg1, error)) return;\n}"
+    }
+  }
+}

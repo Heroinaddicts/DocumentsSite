@@ -1,0 +1,69 @@
+{
+  "id": "edmod-e1eff4e842b78bfcd4d1",
+  "name": "IEnvironmentAuthoring::ApplySettings",
+  "description": "向指定场景提交环境设置。",
+  "order": 23,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IEnvironmentAuthoring::ApplySettings",
+      "header": "IEnvironmentAuthoring.h",
+      "source": "GameSprout/Module/Interface/IEnvironmentAuthoring.h",
+      "signatures": [
+        {
+          "line": 23,
+          "condition": "",
+          "declaration": "virtual bool ApplySettings(std::uint64_t sceneID,const GameSproutRuntime::EnvironmentSettings&,std::string& error)=0;",
+          "parameters": [
+            {
+              "name": "sceneID",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前场景运行ID，提交前核对是否仍活动。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const GameSproutRuntime::EnvironmentSettings&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "场景的完整环境设置。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示已向指定场景提交环境设置。false时读取本次错误说明。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "读取当前场景快照并检查Editable。界面切换场景后重新获取SceneID和环境设置，避免向旧场景写入。",
+      "example": "void example(IEnvironmentAuthoring& service, std::uint64_t sceneID, const GameSproutRuntime::EnvironmentSettings& arg2) {\n    std::string error;\n    if (!service.ApplySettings(sceneID, arg2, error)) return;\n}"
+    }
+  }
+}

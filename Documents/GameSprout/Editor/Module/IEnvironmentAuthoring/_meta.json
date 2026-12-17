@@ -1,0 +1,6 @@
+{
+  "id": "edmod-14049b9fb90fbadb4f81",
+  "name": "IEnvironmentAuthoring",
+  "description": "环境参数、天空和调色。读取当前场景快照并检查Editable。界面切换场景后重新获取SceneID和环境设置，避免向旧场景写入。",
+  "order": 130
+}

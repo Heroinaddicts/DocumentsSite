@@ -1,0 +1,53 @@
+{
+  "id": "edmod-b7315f0cbc7da0c86f68",
+  "name": "IVideoImportSettings::SetFlipVertical",
+  "description": "设置垂直翻转开关。控制画面上下方向。",
+  "order": 341,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IVideoImportSettings::SetFlipVertical",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 341,
+          "condition": "",
+          "declaration": "virtual void SetFlipVertical(const bool value) = 0;",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "垂直翻转开关。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "控制画面上下方向。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。设置垂直翻转开关。控制画面上下方向。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "元数据和设置由资产管理器持有，删除源或释放模块前停止借用。跨事件保存GUID，重新查询后再使用。",
+      "usage": "从IAssetMeta取得导入设置并用dynamic_cast核对类型。控制画面上下方向。修改设置对象不会自动发布。提交时校验编辑基准并跟踪导入事件。",
+      "example": "void example(IVideoImportSettings& service, const bool value) {\n    service.SetFlipVertical(value);\n}"
+    }
+  }
+}

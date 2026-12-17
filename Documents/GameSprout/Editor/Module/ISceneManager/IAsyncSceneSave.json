@@ -1,0 +1,29 @@
+{
+  "id": "edmod-e515594b6c892daefef8",
+  "name": "IAsyncSceneSave",
+  "description": "异步保存场景并在主线程复核编辑状态。",
+  "order": 245,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IAsyncSceneSave",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 245,
+          "condition": "",
+          "declaration": "class IAsyncSceneSave",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "主线程执行文档事务，编辑回调不重入场景管理器。耗时准备由任务系统处理。",
+      "lifetime": "运行对象指针属于活动世界，切换或重建后重新解析。历史中的函数可能多次执行，捕获稳定身份与值。",
+      "usage": "使用当前场景运行ID定位活动对象，持久数据使用FileID。一次历史提交完成后再按事件更新界面，事务回调中禁止重入场景编辑。",
+      "example": "void example(IAsyncSceneSave& service, const std::string& relativePath, ISceneManager::fSceneOpenCompleted completed) {\n    std::string error;\n    if (!service.SaveSceneAsync(relativePath, completed, error)) return;\n}"
+    }
+  }
+}

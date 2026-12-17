@@ -1,0 +1,52 @@
+{
+  "id": "edmod-f3f184b02eae554d73f7",
+  "name": "ILocalDatabase::OpenLDB",
+  "description": "打开已有LMDB目录会话，不创建缺失的数据库。",
+  "order": 62,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ILocalDatabase::OpenLDB",
+      "header": "ILocalDatabase.h",
+      "source": "GameSprout/Module/Interface/ILocalDatabase.h",
+      "signatures": [
+        {
+          "line": 62,
+          "condition": "",
+          "declaration": "virtual ILDBSession * OpenLDB(const std::string &path) = 0;",
+          "parameters": [
+            {
+              "name": "path",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "LMDB数据库目录路径。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "ILDBSession*",
+              "description": "成功时返回新会话的所有权，不可用时返回空。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有对应目标或服务无法提供该对象。",
+          "effect": "检查空指针后停止使用。"
+        }
+      ],
+      "threading": "在主线程串行访问会话。遍历回调中不得再次操作所属会话。",
+      "lifetime": "成功返回的会话归调用方所有，推荐立即用std::unique_ptr接管，结束访问后关闭并销毁。",
+      "usage": "在主线程同步访问。会话负责表包装对象，关闭后表拒绝读写。调用方负责销毁自行创建或打开的会话。",
+      "example": "void example(ILocalDatabase& service, const std::string& path) {\n    std::unique_ptr<ILDBSession> session(service.OpenLDB(path));\n    if (!session) return;\n}"
+    }
+  }
+}

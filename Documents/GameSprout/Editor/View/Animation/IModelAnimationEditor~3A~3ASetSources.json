@@ -1,0 +1,58 @@
+{
+  "id": "edview-0496379cf09f44793781",
+  "name": "IModelAnimationEditor::SetSources",
+  "description": "替换可选源片段名称与根运动节点路径。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IModelAnimationEditor::SetSources",
+      "header": "IModelAnimationEditor.h",
+      "source": "GameSprout/View/Interface/IModelAnimationEditor.h",
+      "signatures": [
+        {
+          "line": 14,
+          "condition": "",
+          "declaration": "virtual void SetSources(const std::vector<std::string>& clips, const std::vector<std::string>& nodes) = 0;",
+          "parameters": [
+            {
+              "name": "clips",
+              "type": "const std::vector<std::string>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "模型中可选片段名称列表",
+              "constraints": []
+            },
+            {
+              "name": "nodes",
+              "type": "const std::vector<std::string>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "可绑定的模型节点路径列表",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。替换可选源片段名称与根运动节点路径。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "编辑对话框由 AnimationUI 管理，嵌入式片段编辑器由调用方提供的 Qt 父控件持有。关闭前断开捕获外部对象的回调。",
+      "usage": "更新候选时暂时屏蔽组合框信号，尝试恢复此前输入的名称。该调用不替换配置数组。",
+      "example": "void Example(IModelAnimationEditor& ui) {\n    ui.SetSources({\"Idle\", \"Walk\"}, {\"Root\", \"Root/Hips\"});\n}"
+    }
+  }
+}

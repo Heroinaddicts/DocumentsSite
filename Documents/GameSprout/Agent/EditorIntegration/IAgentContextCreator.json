@@ -1,0 +1,34 @@
+{
+  "id": "agenteditor-iagentcontextcreator",
+  "name": "IAgentContextCreator",
+  "description": "预留的上下文创建模块。当前公开类只有析构函数，尚无取得 IAgentContext 的工厂方法。",
+  "order": 40,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IAgentContextCreator",
+      "header": "IAgentContextCreator.h",
+      "source": "GameSprout/Module/Interface/IAgentContextCreator.h",
+      "signatures": [
+        {
+          "line": 53,
+          "condition": "",
+          "declaration": "class IAgentContextCreator : public GameSproutEditor::IGameSproutModule {\npublic:\n    virtual ~IAgentContextCreator() {}\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "宿主没有传入视图 API，或未加载 AgentContextCreator。",
+          "effect": "无法取得模块。即便模块存在，也不能通过本接口创建上下文。"
+        }
+      ],
+      "threading": "在编辑器线程使用宿主传入的 API。当前模块没有异步构建任务或完成通知。",
+      "lifetime": "编辑器管理模块的启动和释放。查询得到的指针只供借用，不代表宿主持有任何上下文或结果对象。",
+      "usage": "在模块回调中从 GameSproutModuleApi::_EditorApi 查找 AgentContextCreator。它与 IAgentContext 是两个独立类型，不能把模块指针转换成上下文。调用 CreateToolDefine 等方法前需由具体实现另行提供 IAgentContext 实例。",
+      "example": "#include \"IAgentContextCreator.h\"\n\nbool HasAgentContextCreator(const GameSproutEditor::GameSproutModuleApi& api) {\n    auto* editor = api._EditorApi;\n    return editor && editor->GetGameSproutModule<IAgentContextCreator>(\n        \"AgentContextCreator\") != nullptr;\n}"
+    }
+  }
+}

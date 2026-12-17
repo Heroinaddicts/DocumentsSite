@@ -1,0 +1,52 @@
+{
+  "id": "edview-8b73d0bfee8500bf839b",
+  "name": "IIDEDocker::Tabify",
+  "description": "将另一块面板移入当前面板的标签组。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEDocker::Tabify",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 81,
+          "condition": "",
+          "declaration": "virtual bool Tabify(IIDEDocker* docker) = 0;",
+          "parameters": [
+            {
+              "name": "docker",
+              "type": "IIDEDocker*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "同一主窗内的另一面板",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功加入标签组返回 true，面板无效或布局操作失败返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "当前面板浮动或传入自身、外部面板、空指针",
+          "effect": "拒绝合并。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "停靠面板归主窗。内容菜单和子控件由面板管理，移除内容前先断开相关回调，窗口释放后所有借用失效。",
+      "usage": "以停靠面板为锚点。若要主动展示新页，成功后再调用其 Activate。",
+      "example": "void Example(IIDEDocker& ui, IIDEDocker& game) {\n    if (ui.Tabify(&game)) game.Activate();\n}"
+    }
+  }
+}

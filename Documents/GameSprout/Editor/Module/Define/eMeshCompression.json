@@ -1,0 +1,54 @@
+{
+  "id": "edmod-a56bd80696f9929fb7cd",
+  "name": "eMeshCompression",
+  "description": "记录网格压缩级别。",
+  "order": 118,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "eMeshCompression",
+      "header": "Define.h",
+      "source": "GameSprout/Module/Interface/Define.h",
+      "signatures": [
+        {
+          "line": 118,
+          "condition": "",
+          "declaration": "enum class eMeshCompression : uint8_t {\n    Off,\n    Low,\n    Medium,\n    High,\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Off",
+          "type": "eMeshCompression",
+          "value": "0",
+          "description": "禁用压缩。"
+        },
+        {
+          "name": "Low",
+          "type": "eMeshCompression",
+          "value": "1",
+          "description": "轻度压缩。"
+        },
+        {
+          "name": "Medium",
+          "type": "eMeshCompression",
+          "value": "2",
+          "description": "中度压缩。"
+        },
+        {
+          "name": "High",
+          "type": "eMeshCompression",
+          "value": "3",
+          "description": "高度压缩。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "导入器决定处理流程。查询具体产物时使用GUID、LocalID和eAssetType，不能用枚举数值强转推断资产类型。",
+      "example": "constexpr eMeshCompression selected = eMeshCompression::Off;"
+    }
+  }
+}

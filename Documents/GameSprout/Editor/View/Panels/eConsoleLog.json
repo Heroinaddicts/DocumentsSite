@@ -1,0 +1,54 @@
+{
+  "id": "edview-d310aa7d9363d7b48605",
+  "name": "eConsoleLog",
+  "description": "标识控制台记录的显示级别。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "eConsoleLog",
+      "header": "IConsoleUI.h",
+      "source": "GameSprout/View/Interface/IConsoleUI.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "enum class eConsoleLog : uint8_t {\n    Debug,\n    Trace,\n    Warning,\n    Error\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Debug",
+          "type": "",
+          "value": "",
+          "description": "调试信息"
+        },
+        {
+          "name": "Trace",
+          "type": "",
+          "value": "",
+          "description": "跟踪执行过程"
+        },
+        {
+          "name": "Warning",
+          "type": "",
+          "value": "",
+          "description": "可恢复的警告"
+        },
+        {
+          "name": "Error",
+          "type": "",
+          "value": "",
+          "description": "需要处理的错误"
+        }
+      ],
+      "errors": [],
+      "threading": "可构造后随消息投递，界面显示在主线程完成。",
+      "lifetime": "枚举值随日志复制，不持有控制台对象。",
+      "usage": "通过 ConsoleLog 传给控制台。Qt 调试输出与面板的级别显示分开处理。",
+      "example": "void Example(IConsoleUI& console) {\n    console.ConsoleLog(\"\", 0, eConsoleLog::Warning, \"未选择资源\");\n}"
+    }
+  }
+}

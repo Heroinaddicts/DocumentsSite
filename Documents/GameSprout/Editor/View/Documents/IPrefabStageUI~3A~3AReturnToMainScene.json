@@ -1,0 +1,40 @@
+{
+  "id": "edview-c99b145e39e74e671f52",
+  "name": "IPrefabStageUI::ReturnToMainScene",
+  "description": "请求退出预制体文档并回到主场景。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IPrefabStageUI::ReturnToMainScene",
+      "header": "IPrefabStageUI.h",
+      "source": "GameSprout/View/Interface/IPrefabStageUI.h",
+      "signatures": [
+        {
+          "line": 9,
+          "condition": "",
+          "declaration": "virtual void ReturnToMainScene()=0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。请求退出预制体文档并回到主场景。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "用户取消或关闭失败",
+          "effect": "不能视作已回到主场景。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "由编辑器持有。退出时先注销文档处理器。队列操作需检查宿主仍在、目标文档未被替换。",
+      "usage": "走文档关闭流程，给未保存编辑保留决策机会。监听文档状态确认已离开后再执行主场景操作。",
+      "example": "void Example(IPrefabStageUI& ui) {\n    ui.ReturnToMainScene();\n}"
+    }
+  }
+}

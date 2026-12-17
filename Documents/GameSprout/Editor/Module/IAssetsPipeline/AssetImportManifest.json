@@ -1,0 +1,126 @@
+{
+  "id": "edmod-83206959c64de9d99212",
+  "name": "AssetImportManifest",
+  "description": "标识单个源的已生成产物、依赖及可复用输入。",
+  "order": 55,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "AssetImportManifest",
+      "header": "IAssetsPipeline.h",
+      "source": "GameSprout/Module/Interface/IAssetsPipeline.h",
+      "signatures": [
+        {
+          "line": 55,
+          "condition": "",
+          "declaration": "struct AssetImportManifest {\n    std::string GuidString;\n    std::string SourcePath;\n    std::string SourceHash;\n    std::string SettingsHash;\n    std::string ToolchainHash;\n    std::string Target = \"Portable\";\n    uint32_t ImporterVersion = 2;\n    std::string Directory = \"Artifact\";\n    std::string Generation;\n    std::string SubAssetsJson = \"[]\";\n    std::vector<AssetArtifact> Assets;\n    std::vector<AssetDependency> Dependencies;\n    std::vector<std::string> ReferencedGuids;\n    std::map<std::string,std::string> GuidSourcePaths;\n    std::vector<AssetTextureSearch> TextureSearches;\n    std::string Diagnostics;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "GuidString",
+          "type": "std::string",
+          "value": "",
+          "description": "源GUID文本。"
+        },
+        {
+          "name": "SourcePath",
+          "type": "std::string",
+          "value": "",
+          "description": "源文件路径。"
+        },
+        {
+          "name": "SourceHash",
+          "type": "std::string",
+          "value": "",
+          "description": "源内容摘要。"
+        },
+        {
+          "name": "SettingsHash",
+          "type": "std::string",
+          "value": "",
+          "description": "导入设置摘要。"
+        },
+        {
+          "name": "ToolchainHash",
+          "type": "std::string",
+          "value": "",
+          "description": "工具链摘要。"
+        },
+        {
+          "name": "Target",
+          "type": "std::string",
+          "value": "\"Portable\"",
+          "description": "目标环境。"
+        },
+        {
+          "name": "ImporterVersion",
+          "type": "uint32_t",
+          "value": "2",
+          "description": "导入器版本。"
+        },
+        {
+          "name": "Directory",
+          "type": "std::string",
+          "value": "\"Artifact\"",
+          "description": "产物目录。"
+        },
+        {
+          "name": "Generation",
+          "type": "std::string",
+          "value": "",
+          "description": "产物代次。"
+        },
+        {
+          "name": "SubAssetsJson",
+          "type": "std::string",
+          "value": "\"[]\"",
+          "description": "子资源身份映射JSON。"
+        },
+        {
+          "name": "Assets",
+          "type": "std::vector<AssetArtifact>",
+          "value": "",
+          "description": "本次产出的对象列表。"
+        },
+        {
+          "name": "Dependencies",
+          "type": "std::vector<AssetDependency>",
+          "value": "",
+          "description": "文件依赖及摘要。"
+        },
+        {
+          "name": "ReferencedGuids",
+          "type": "std::vector<std::string>",
+          "value": "",
+          "description": "引用到的源GUID集合。"
+        },
+        {
+          "name": "GuidSourcePaths",
+          "type": "std::map<std::string, std::string>",
+          "value": "",
+          "description": "GUID对应的源路径。"
+        },
+        {
+          "name": "TextureSearches",
+          "type": "std::vector<AssetTextureSearch>",
+          "value": "",
+          "description": "纹理定位记录。"
+        },
+        {
+          "name": "Diagnostics",
+          "type": "std::string",
+          "value": "",
+          "description": "导入警告与说明。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "从元数据冻结输入并经任务系统处理。主线程完成回调要区分失效、重试和实际导入成功，按已发布代次取用产物。",
+      "example": "void inspect(const AssetImportManifest& data) {\n    const auto& field1 = data.GuidString;\n    const auto& field2 = data.SourcePath;\n    const auto& field3 = data.SourceHash;\n}"
+    }
+  }
+}

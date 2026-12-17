@@ -1,0 +1,69 @@
+{
+  "id": "edmod-b6067c3c6dc14b7a3ad7",
+  "name": "ILibraryManager::RemoveAsset",
+  "description": "清除该源的产物与依赖索引，并原子提交附加数据库写。",
+  "order": 30,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ILibraryManager::RemoveAsset",
+      "header": "ILibraryManager.h",
+      "source": "GameSprout/Module/Interface/ILibraryManager.h",
+      "signatures": [
+        {
+          "line": 30,
+          "condition": "",
+          "declaration": "virtual bool RemoveAsset(const Guid & guid, std::string & error, const std::vector<LDBWriteOperation> & additionalWrites = {}) = 0;",
+          "parameters": [
+            {
+              "name": "guid",
+              "type": "const Guid&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "源资源GUID。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            },
+            {
+              "name": "additionalWrites",
+              "type": "const std::vector<LDBWriteOperation>&",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "{}",
+              "nullable": null,
+              "unit": "",
+              "description": "同批提交的额外记录。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示附加写入和产物、依赖索引删除一并提交。false时检查error。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "主线程查询已发布清单。后台打包应先取得不可变清单快照，不能把数据库会话或借用产物指针送到工作线程。",
+      "example": "void example(ILibraryManager& service, const Guid& guid, const std::vector<LDBWriteOperation>& additionalWrites) {\n    std::string error;\n    if (!service.RemoveAsset(guid, error, additionalWrites)) return;\n}"
+    }
+  }
+}

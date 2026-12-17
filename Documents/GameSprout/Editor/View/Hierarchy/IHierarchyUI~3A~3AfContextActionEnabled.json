@@ -1,0 +1,47 @@
+{
+  "id": "edview-b020d0d6619f4665a974",
+  "name": "IHierarchyUI::fContextActionEnabled",
+  "description": "判定层级菜单操作是否可执行。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "IHierarchyUI::fContextActionEnabled",
+      "header": "IHierarchyUI.h",
+      "source": "GameSprout/View/Interface/IHierarchyUI.h",
+      "signatures": [
+        {
+          "line": 32,
+          "condition": "",
+          "declaration": "using fContextActionEnabled=std::function<bool(const HierarchyActionContext&)>;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const HierarchyActionContext&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次层级操作的只读上下文",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "返回 true 允许触发，false 禁用该命令。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "Launch 注册，Release 先按原 owner 注销全组扩展，再销毁捕获对象和页面。上下文只含身份值，执行操作前重新确认目标。",
+      "usage": "根据当前身份和已知业务状态判断，保持无副作用。可在弹出或刷新菜单时多次调用，缺省不另加条件。",
+      "example": "void Example(const HierarchyActionContext& context) {\n    IHierarchyUI::fContextActionEnabled enabled = [](const auto& c) { return c.SceneID && c.ObjectID; };\n    if (!enabled(context)) return;\n}"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "edview-2f275168caaa28797516",
+  "name": "ISceneViewUI::FocusSelection",
+  "description": "根据当前选中实例或对象范围调整编辑相机。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneViewUI::FocusSelection",
+      "header": "ISceneViewUI.h",
+      "source": "GameSprout/View/Interface/ISceneViewUI.h",
+      "signatures": [
+        {
+          "line": 28,
+          "condition": "",
+          "declaration": "virtual bool FocusSelection() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "能处理选中目标返回 true，缺少必要服务、目标越界失效或无法聚焦返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "对象不在当前活动场景或查询失败",
+          "effect": "不能聚焦原对象，先重新确认当前选择。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "Scene 仅借用工具，销毁前按 owner 注销。回调中的帧、指针及绘制列表只在本次调用内借用，跨帧仅留身份和值。",
+      "usage": "先取消变换和工具拖动，优先使用选中植被范围，否则解析对象及后代。屏幕画布只请求刷新，也可能成功返回。",
+      "example": "void Example(ISceneViewUI& ui) {\n    if (ui.FocusSelection()) ui.Show();\n}"
+    }
+  }
+}

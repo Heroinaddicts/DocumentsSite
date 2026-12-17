@@ -1,0 +1,34 @@
+{
+  "id": "edview-cc248a922e920d446a18",
+  "name": "IContextMenu",
+  "description": "面板内容区右键菜单中的子菜单、叶子命令或分隔线。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IContextMenu",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 48,
+          "condition": "",
+          "declaration": "class IContextMenu",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "在分隔线上创建子项",
+          "effect": "返回 nullptr，不修改菜单。"
+        }
+      ],
+      "threading": "只有叶子命令在 Qt 主线程触发。",
+      "lifetime": "同名子项可复用。卸载功能前对叶子调用 SetClickCalback(nullptr)，避免保存失效的函数地址。",
+      "usage": "非空名称可在同级复用，空串产生分隔线。叶子使用 SetClickCalback 绑定静态命令。",
+      "example": "void Example(IContextMenuManager& manager, const std::string& label) {\n    if (auto* entry = manager.CreateMenu(label)) entry->SetClickCalback(nullptr);\n}"
+    }
+  }
+}

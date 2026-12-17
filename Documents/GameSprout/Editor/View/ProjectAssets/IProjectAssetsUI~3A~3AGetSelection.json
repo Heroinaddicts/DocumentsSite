@@ -1,0 +1,35 @@
+{
+  "id": "edview-1a47db89ef9807e504a3",
+  "name": "IProjectAssetsUI::GetSelection",
+  "description": "按当前资源行读取选择身份。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IProjectAssetsUI::GetSelection",
+      "header": "IProjectAssetsUI.h",
+      "source": "GameSprout/View/Interface/IProjectAssetsUI.h",
+      "signatures": [
+        {
+          "line": 21,
+          "condition": "",
+          "declaration": "virtual std::vector<ProjectAssetSelection> GetSelection() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::vector<ProjectAssetSelection>",
+              "description": "返回有效 GUID 对应的资源与子资源身份。没有资源行时可返回已选文件夹的身份，否则为空列表。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "Launch 注册，Release 先按原 owner 注销全组扩展，再销毁捕获对象和页面。上下文只含身份值，执行操作前重新确认目标。",
+      "usage": "结果是值副本。窗口未就绪或选择重置期间不要假定存在资源，操作前核对列表长度。",
+      "example": "void Example(IProjectAssetsUI& ui) {\n    const auto selected = ui.GetSelection();\n    if (selected.size() == 1 && !selected.front().IsSubAsset) ui.Show();\n}"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "edmod-214587602b706f57d01b",
+  "name": "BuildPlatformName",
+  "description": "返回平台的显示名称，未识别值返回空串。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "BuildPlatformName",
+      "header": "IBuildSetting.h",
+      "source": "GameSprout/Module/Interface/IBuildSetting.h",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "inline constexpr const char* BuildPlatformName(BuildPlatform platform);",
+          "parameters": [
+            {
+              "name": "platform",
+              "type": "BuildPlatform",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "目标平台。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "const char*",
+              "description": "返回只读字符串常量。返回平台的显示名称，未识别值返回空串。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "区分选中的方案与已激活方案。普通构建通过监听状态观察完成，联调准备函数仅冻结构建输入。",
+      "example": "void example(BuildPlatform platform) {\n    auto current = BuildPlatformName(platform);\n    if (!current) return;\n}"
+    }
+  }
+}

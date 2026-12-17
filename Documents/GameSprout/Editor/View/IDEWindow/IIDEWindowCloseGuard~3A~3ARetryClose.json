@@ -1,0 +1,52 @@
+{
+  "id": "edview-a5c06891eb702a892006",
+  "name": "IIDEWindowCloseGuard::RetryClose",
+  "description": "重新发起受拦截的主窗关闭。",
+  "order": 32,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEWindowCloseGuard::RetryClose",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 131,
+          "condition": "",
+          "declaration": "virtual void RetryClose(const void* owner) = 0;",
+          "parameters": [
+            {
+              "name": "owner",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "仍然注册的原所有者地址",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。重新发起受拦截的主窗关闭。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "所有者不同或已经注销",
+          "effect": "忽略请求。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "主窗在 Initialize 后提供接口。由宿主持有，Release 之前注销自己的回调并撤下控件，之后不能再访问。",
+      "usage": "异步保存成功且关闭条件已更新后调用。仍会经过关闭判定，不要在判定函数内部递归调用。",
+      "example": "void Example(IIDEWindowCloseGuard& ui, QWidget& owner, bool saved) {\n    if (saved) ui.RetryClose(&owner);\n}"
+    }
+  }
+}

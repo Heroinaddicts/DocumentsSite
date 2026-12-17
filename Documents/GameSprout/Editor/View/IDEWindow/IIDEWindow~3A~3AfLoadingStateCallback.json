@@ -1,0 +1,47 @@
+{
+  "id": "edview-c67b1bce83ecf3c1bebd",
+  "name": "IIDEWindow::fLoadingStateCallback",
+  "description": "通知全局加载遮罩开始和结束。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "IIDEWindow::fLoadingStateCallback",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 168,
+          "condition": "",
+          "declaration": "using fLoadingStateCallback = std::function<void(bool)>;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "首份引用进入时为 true，最后一份退出时为 false",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。通知全局加载遮罩开始和结束。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在主窗初始化后由 Qt 主线程处理。工作线程通过模块事件报告进展，不直接更新遮罩。",
+      "lifetime": "主窗在 Initialize 后提供接口。由宿主持有，Release 之前注销自己的回调并撤下控件，之后不能再访问。",
+      "usage": "只接收布尔状态切换，不提供每个批次进度。回调内可以注销自己，避免再触发循环加载。派发中新增的监听不接收本轮事件。",
+      "example": "void Example(IIDEWindow& host, QWidget& owner) {\n    IIDEWindow::fLoadingStateCallback change = [](bool busy) { qDebug() << busy; };\n    if (host.RegisterLoadingStateCallback(&owner, change)) change(host.IsLoading());\n}"
+    }
+  }
+}

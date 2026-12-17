@@ -1,0 +1,6 @@
+{
+  "id": "edmod-84ff1e1a8a4189a9a4fd",
+  "name": "IAssetsManager",
+  "description": "资源登记、导入设置与源文件事务。使用源GUID查询元数据，使用GUID与LocalID引用产物。先订阅事件再读快照，源写入后还需检查导入状态。",
+  "order": 70
+}

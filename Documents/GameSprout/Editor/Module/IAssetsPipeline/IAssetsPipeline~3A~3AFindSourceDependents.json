@@ -1,0 +1,47 @@
+{
+  "id": "edmod-26d128b6469aea8eecb7",
+  "name": "IAssetsPipeline::FindSourceDependents",
+  "description": "读取源声明的反向依赖，包括首次未成功生成清单的依赖者。",
+  "order": 118,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAssetsPipeline::FindSourceDependents",
+      "header": "IAssetsPipeline.h",
+      "source": "GameSprout/Module/Interface/IAssetsPipeline.h",
+      "signatures": [
+        {
+          "line": 118,
+          "condition": "",
+          "declaration": "virtual std::vector<std::string> FindSourceDependents(const std::string&) const;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "来源文件路径。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::vector<std::string>",
+              "description": "读取源声明的反向依赖，包括首次未成功生成清单的依赖者，按值返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "从元数据冻结输入并经任务系统处理。主线程完成回调要区分失效、重试和实际导入成功，按已发布代次取用产物。",
+      "example": "void example(IAssetsPipeline& service, const std::string& arg1) {\n    auto current = service.FindSourceDependents(arg1);\n}"
+    }
+  }
+}

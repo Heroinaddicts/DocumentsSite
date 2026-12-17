@@ -1,0 +1,44 @@
+{
+  "id": "edview-a3d596c9709ff0fe6263",
+  "name": "IDockerLayoutManager::ResetDefaultLayout",
+  "description": "恢复六个标准面板的三列与上下标签布局。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IDockerLayoutManager::ResetDefaultLayout",
+      "header": "IDockerLayoutManager.h",
+      "source": "GameSprout/View/Interface/IDockerLayoutManager.h",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "virtual bool ResetDefaultLayout() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功排列返回 true，未就绪或拆分、分组操作失败返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "Hierarchy、Scene、Game、Inspector、ProjectAssets 或 Console 尚未注册",
+          "effect": "前置检查失败，原布局不变。"
+        },
+        {
+          "when": "布局操作中途失败",
+          "effect": "不要假定全部步骤已回滚。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "只操作已注册面板，不接管内容控件。",
+      "usage": "通常在 LaunchFinished 或用户要求重置时调用。Scene 与 Game、ProjectAssets 与 Console 分组，默认显示 Scene 和 ProjectAssets。横向权重为 19、57、24，上下为 60、40。",
+      "example": "void Example(IDockerLayoutManager& ui) {\n    if (!ui.ResetDefaultLayout()) qWarning() << \"默认面板未就绪\";\n}"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "edview-d6eb7a17337ddab8d208",
+  "name": "IIDEStatusBar",
+  "description": "主窗口可选的常驻状态栏控件接口。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IIDEStatusBar",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 117,
+          "condition": "",
+          "declaration": "class IIDEStatusBar",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "宿主未实现状态栏扩展",
+          "effect": "dynamic_cast 返回空指针，不要强制转换。"
+        }
+      ],
+      "threading": "在主窗完成 Initialize 后从 Qt 主线程挂入或撤下状态控件。",
+      "lifetime": "成功挂入后控件归主窗。先断开任务等业务通知，RemoveStatusWidget 会销毁控件。",
+      "usage": "从 IIDEWindow 动态查询。成功挂载即移交所有权，功能退出前按原控件地址移除。",
+      "example": "void Example(IIDEWindow& host, QWidget* status) {\n    auto* bar = dynamic_cast<IIDEStatusBar*>(&host);\n    if (bar && status) bar->AttachStatusWidget(status);\n}"
+    }
+  }
+}

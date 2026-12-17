@@ -1,0 +1,47 @@
+{
+  "id": "edmod-3d4e4be05f67631f44fc",
+  "name": "IBuildSettingListener::OnBuildSettingsChanged",
+  "description": "接收方案、平台切换、构建进度或终态快照。",
+  "order": 172,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IBuildSettingListener::OnBuildSettingsChanged",
+      "header": "IBuildSetting.h",
+      "source": "GameSprout/Module/Interface/IBuildSetting.h",
+      "signatures": [
+        {
+          "line": 172,
+          "condition": "",
+          "declaration": "virtual void OnBuildSettingsChanged(const BuildSettingsState&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const BuildSettingsState&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "同时报告所选方案、已激活方案和最近一次构建结果。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。接收方案、平台切换、构建进度或终态快照。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "区分选中的方案与已激活方案。普通构建通过监听状态观察完成，联调准备函数仅冻结构建输入。先登记监听，再取得初始状态。",
+      "example": "void example(IBuildSettingListener& service, const BuildSettingsState& arg1) {\n    service.OnBuildSettingsChanged(arg1);\n}"
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "id": "edmod-7d6ac47c5d59d04fb3ee",
+  "name": "AssetArtifact",
+  "description": "描述某一代导入产物中的单个可引用对象。",
+  "order": 28,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "AssetArtifact",
+      "header": "IAssetsPipeline.h",
+      "source": "GameSprout/Module/Interface/IAssetsPipeline.h",
+      "signatures": [
+        {
+          "line": 28,
+          "condition": "",
+          "declaration": "struct AssetArtifact {\n    uint64_t LocalID = 0;\n    eAssetType Type = eAssetType::Unknown;\n    std::string Name;\n    std::string SourceKey;\n    std::string Path;\n    std::string Hash;\n    uint32_t DataVersion = 2;\n    uint64_t DataSize = 0;\n    std::string DescriptorJson = \"{}\";\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "LocalID",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "源内对象编号。"
+        },
+        {
+          "name": "Type",
+          "type": "eAssetType",
+          "value": "eAssetType::Unknown",
+          "description": "产物类别。"
+        },
+        {
+          "name": "Name",
+          "type": "std::string",
+          "value": "",
+          "description": "对象显示名。"
+        },
+        {
+          "name": "SourceKey",
+          "type": "std::string",
+          "value": "",
+          "description": "导入器用来保持对象身份的稳定键。"
+        },
+        {
+          "name": "Path",
+          "type": "std::string",
+          "value": "",
+          "description": "产物相对路径。"
+        },
+        {
+          "name": "Hash",
+          "type": "std::string",
+          "value": "",
+          "description": "产物内容摘要。"
+        },
+        {
+          "name": "DataVersion",
+          "type": "uint32_t",
+          "value": "2",
+          "description": "产物数据格式版本。"
+        },
+        {
+          "name": "DataSize",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "数据大小，字节。"
+        },
+        {
+          "name": "DescriptorJson",
+          "type": "std::string",
+          "value": "\"{}\"",
+          "description": "对象描述器JSON。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "从元数据冻结输入并经任务系统处理。主线程完成回调要区分失效、重试和实际导入成功，按已发布代次取用产物。",
+      "example": "void inspect(const AssetArtifact& data) {\n    const auto& field1 = data.LocalID;\n    const auto& field2 = data.Type;\n    const auto& field3 = data.Name;\n}"
+    }
+  }
+}

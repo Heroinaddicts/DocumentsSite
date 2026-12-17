@@ -1,0 +1,58 @@
+{
+  "id": "edmod-22fab5e8f3b281f2131a",
+  "name": "ISceneManager::fSceneEditOperation",
+  "description": "以执行时解析到的对象作为参数执行一次编辑，失败填写诊断。",
+  "order": 127,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "ISceneManager::fSceneEditOperation",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 127,
+          "condition": "",
+          "declaration": "using fSceneEditOperation = std::function<bool(GameSproutRuntime::IGameObject&,std::string&)>;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "GameSproutRuntime::IGameObject&",
+              "direction": "inout",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前事务允许修改的对象。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "操作拒绝时填写的错误。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示当前对象上的操作成功。false时写出失败原因，交给事务调用方处理。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "主线程执行文档事务，编辑回调不重入场景管理器。耗时准备由任务系统处理。",
+      "lifetime": "用值捕获稳定标识和前后数据，按传入对象重新解析组件。撤销重做可能再次调用，不得捕获运行对象或界面指针。",
+      "usage": "使用当前场景运行ID定位活动对象，持久数据使用FileID。一次历史提交完成后再按事件更新界面，事务回调中禁止重入场景编辑。回调中不要保留当前对象或文档引用。",
+      "example": "void example(const ISceneManager::fSceneEditOperation& handler, GameSproutRuntime::IGameObject& arg1, std::string& arg2) {\n    if (!handler) return;\n    if (!handler(arg1, arg2)) return;\n}"
+    }
+  }
+}

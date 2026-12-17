@@ -1,0 +1,42 @@
+{
+  "id": "edmod-07b2c83e02d57976e014",
+  "name": "AssetDependency",
+  "description": "记录导入时读取的文件及其内容摘要。",
+  "order": 43,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "AssetDependency",
+      "header": "IAssetsPipeline.h",
+      "source": "GameSprout/Module/Interface/IAssetsPipeline.h",
+      "signatures": [
+        {
+          "line": 43,
+          "condition": "",
+          "declaration": "struct AssetDependency {\n    std::string Path;\n    std::string Hash;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Path",
+          "type": "std::string",
+          "value": "",
+          "description": "依赖文件路径。"
+        },
+        {
+          "name": "Hash",
+          "type": "std::string",
+          "value": "",
+          "description": "读取时的内容摘要。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "从元数据冻结输入并经任务系统处理。主线程完成回调要区分失效、重试和实际导入成功，按已发布代次取用产物。",
+      "example": "void inspect(const AssetDependency& data) {\n    const auto& field1 = data.Path;\n    const auto& field2 = data.Hash;\n}"
+    }
+  }
+}

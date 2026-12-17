@@ -1,0 +1,35 @@
+{
+  "id": "edmod-d50bd725a5758853ae38",
+  "name": "IAudioImportSettings::GetLoadType",
+  "description": "读取音频加载方式。区分解压、压缩驻留与流式读取。",
+  "order": 107,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAudioImportSettings::GetLoadType",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 107,
+          "condition": "",
+          "declaration": "virtual eAudioLoadType GetLoadType() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "eAudioLoadType",
+              "description": "读取音频加载方式。区分解压、压缩驻留与流式读取，按值返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "元数据和设置由资产管理器持有，删除源或释放模块前停止借用。跨事件保存GUID，重新查询后再使用。",
+      "usage": "从IAssetMeta取得导入设置并用dynamic_cast核对类型。区分解压、压缩驻留与流式读取。修改设置对象不会自动发布。提交时校验编辑基准并跟踪导入事件。",
+      "example": "void example(IAudioImportSettings& service) {\n    auto current = service.GetLoadType();\n}"
+    }
+  }
+}

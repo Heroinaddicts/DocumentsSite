@@ -1,0 +1,42 @@
+{
+  "id": "edmod-1986189383cae7e61cfa",
+  "name": "TerrainScatterPurpose",
+  "description": "决定预制体或网格如何成为场景实例。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "TerrainScatterPurpose",
+      "header": "ITerrainScatter.h",
+      "source": "GameSprout/Module/Interface/ITerrainScatter.h",
+      "signatures": [
+        {
+          "line": 7,
+          "condition": "",
+          "declaration": "enum class TerrainScatterPurpose { Vegetation, StandalonePrefab };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Vegetation",
+          "type": "TerrainScatterPurpose",
+          "value": "0",
+          "description": "按块批量保存植株。"
+        },
+        {
+          "name": "StandalonePrefab",
+          "type": "TerrainScatterPurpose",
+          "value": "1",
+          "description": "保留独立可选的预制体根。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "按地形放置、来源和用途区分归属。成功提交的非空笔触进入场景历史，跨块移动按元素重映射更新选择。",
+      "example": "constexpr TerrainScatterPurpose selected = TerrainScatterPurpose::Vegetation;"
+    }
+  }
+}

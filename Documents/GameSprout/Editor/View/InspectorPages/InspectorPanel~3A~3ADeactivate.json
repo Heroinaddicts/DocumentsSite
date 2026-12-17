@@ -1,0 +1,35 @@
+{
+  "id": "edview-ed20d04ecd4840722f11",
+  "name": "InspectorPanel::Deactivate",
+  "description": "停用主页面并释放针对当前目标的临时状态。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "InspectorPanel::Deactivate",
+      "header": "InspectorPanel.h",
+      "source": "GameSprout/View/Interface/InspectorPanel.h",
+      "signatures": [
+        {
+          "line": 64,
+          "condition": "",
+          "declaration": "virtual void Deactivate();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。停用主页面并释放针对当前目标的临时状态。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由检查器在 Qt 主线程调用或接收。选择变更可能导致页面刷新，回调结束后重新确认目标。",
+      "lifetime": "扩展实例由功能 View 持有，页面由 Qt 父控件持有。先注销扩展再销毁实现。切换目标或 Deactivate 后不保留资源或运行节点指针。",
+      "usage": "切换扩展、清空选择或注销时可能重复调用。取消目标订阅、释放预览，不自行销毁页面。默认无动作。",
+      "example": "void Example(InspectorPanel& ui) {\n    ui.Deactivate();\n    ui.hide();\n}"
+    }
+  }
+}

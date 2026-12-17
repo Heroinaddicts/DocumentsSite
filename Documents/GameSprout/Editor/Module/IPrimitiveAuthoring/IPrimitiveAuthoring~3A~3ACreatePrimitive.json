@@ -1,0 +1,136 @@
+{
+  "id": "edmod-a675932d7f9ce18369f9",
+  "name": "IPrimitiveAuthoring::CreatePrimitive",
+  "description": "在指定父级下创建带内置网格、渲染器和碰撞体的节点。提交成功后返回新节点的运行实例 ID 并选中它。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IPrimitiveAuthoring::CreatePrimitive",
+      "header": "IPrimitiveAuthoring.h",
+      "source": "GameSprout/Module/Interface/IPrimitiveAuthoring.h",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "virtual bool CreatePrimitive(std::uint64_t sceneID,std::uint64_t parentID, GameSproutRuntime::PrimitiveType type,std::uint64_t& createdObjectID,std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "sceneID",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "活动场景的运行实例 ID，取自 ISceneManager::GetActiveScene() 返回场景的 GetInstanceID()。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "必须与调用时的活动场景匹配。即使 parentID 为 0，也必须提供正确的 sceneID。"
+                }
+              ]
+            },
+            {
+              "name": "parentID",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收新节点的父对象运行实例 ID。使用当前文档中的运行身份，不传持久化 FileID。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "0",
+                  "description": "使用 ISceneManager::GetDocumentContentRoot() 返回的内容根。"
+                },
+                {
+                  "operator": "special",
+                  "value": "sceneID",
+                  "description": "与传 0 等效。临时文档指定了内容根时，实际父级是该节点。"
+                },
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "其他值必须能解析为活动场景中的内容根或其后代。同场景内位于内容根以外的节点也会被拒绝。"
+                }
+              ]
+            },
+            {
+              "name": "type",
+              "type": "GameSproutRuntime::PrimitiveType",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "RuntimeBuiltinResources.h 中的 GameSproutRuntime::PrimitiveType。类型决定默认名称、内置网格及碰撞体。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "可选 Cube、Sphere、Capsule、Cylinder、Plane、Quad。PrimitiveName 无法识别的值会被拒绝。"
+                }
+              ]
+            },
+            {
+              "name": "createdObjectID",
+              "type": "std::uint64_t&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "调用一开始即写入 0。场景事务成功后写入新子树根节点的运行实例 ID，失败时保持 0。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "预检先清空此字符串。失败时写入创建条件、类型、命名或场景文档提交的错误原因。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示插入已提交，createdObjectID 为新节点的实例 ID，并已请求选中该节点。false 时 createdObjectID 为 0，读取 error 查因。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "CanCreate 返回 false。",
+          "effect": "保留预检错误，未进入创建流程。先核对线程、编辑状态和文档归属。"
+        },
+        {
+          "when": "PrimitiveName(type) 返回空指针。",
+          "effect": "返回 false 并报告“未知基础物体类型”。请传入已定义的 PrimitiveType 枚举值。"
+        },
+        {
+          "when": "同级名称冲突且可用后缀耗尽。",
+          "effect": "返回 false 并报告“基础物体名称已耗尽”。"
+        },
+        {
+          "when": "场景服务拒绝文档编辑或插入失败。",
+          "effect": "原样传回场景服务的错误，不执行选中新节点的操作。检查活动事务和文档状态后再试。"
+        }
+      ],
+      "threading": "在编辑器主线程同步提交场景编辑。入口重新执行 CanCreate，要求 Runtime 空闲、宿主帧结束、处于编辑态且没有播放会话或变换拖拽。",
+      "lifetime": "只返回运行实例 ID。删除、撤销或切换场景后不能假定该实例仍然存在。需要持久定位时，使用 ISceneManager::GetObjectFileID 获取文档内的 FileID。",
+      "usage": "同级重名时依次尝试 Cube (1)、Cube (2) 这样的名称。新节点的局部位置为零，旋转为单位四元数，缩放为一。Cube 使用盒碰撞体，Sphere 使用球碰撞体，Capsule 和 Cylinder 使用胶囊碰撞体，Plane 和 Quad 使用非凸网格碰撞体。\n\n模块通过 ISceneManager::EditObjectDocument 提交一次可撤销的插入。成功后调用 ISelectionManager::SetSceneObjectSelection({sceneID, createdObjectID})，有效的节点选择会清空资源选择。监听者在后续更新中收到合并通知。",
+      "example": "#include \"IPrimitiveAuthoring.h\"\n\nbool addSphere(IPrimitiveAuthoring& author, std::uint64_t sceneID,\n               std::uint64_t parentID, std::uint64_t& sphereID) {\n    std::string error;\n    if (!author.CreatePrimitive(sceneID, parentID,\n            GameSproutRuntime::PrimitiveType::Sphere, sphereID, error)) {\n        qWarning() << QString::fromStdString(error);\n        return false;  // sphereID 已清零\n    }\n    // 新球体已选中，无需重复设置选择。\n    return true;\n}"
+    }
+  }
+}

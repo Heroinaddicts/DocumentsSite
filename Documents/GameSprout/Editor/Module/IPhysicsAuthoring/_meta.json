@@ -1,0 +1,6 @@
+{
+  "id": "edmod-4a6d4172c42ce0d031c9",
+  "name": "IPhysicsAuthoring",
+  "description": "碰撞体和物理材质。按场景、对象和组件实例定位形状。预览结束后提交或取消，独立物理材质源另走快照保存。",
+  "order": 260
+}

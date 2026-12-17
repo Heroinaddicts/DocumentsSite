@@ -1,0 +1,210 @@
+{
+  "id": "agenttools-api-find-examples",
+  "name": "api.find_examples",
+  "description": "基础工具。按符号短名查找 ThirdPerson 示例源码及游戏教程 C++ 代码段，返回命中行和上下文。",
+  "order": 16,
+  "api": {
+    "RPC": {
+      "kind": "request",
+      "service": "gamesprout",
+      "method": "api.find_examples",
+      "source": "GameSprout/Tools/Developer/mcp_server.py",
+      "access": [
+        {
+          "audience": "Internal",
+          "routing": "instance",
+          "permission": "本地 MCP 客户端通过 stdio 连接指定的 gamesprout 进程。启动 mcp_server.py 时须传 --bundle <知识包目录>。",
+          "example": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"api.find_examples\",\"arguments\":{\"query\":\"LiftSpeed\",\"limit\":1}}}"
+        }
+      ],
+      "timeoutMs": null,
+      "request": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "字符",
+          "min": "1",
+          "max": "160",
+          "enum": [],
+          "description": "去除首尾空白后只取最后一个 :: 后的名称。按完整词边界忽略大小写匹配，末尾不能只有 ::。至少包含一个非空白字符。"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "defaultValue": "6",
+          "unit": "项",
+          "min": "1",
+          "max": "25",
+          "enum": [],
+          "description": "最多返回的匹配项数。"
+        }
+      ],
+      "response": [
+        {
+          "name": "content_hash",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "生成包内容的 SHA-256，计算时排除 content_hash 字段。"
+        },
+        {
+          "name": "audience",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "game",
+            "editor",
+            "engine"
+          ],
+          "description": "启动时选择的读者范围。默认 game，editor 也能阅读游戏手册，engine 可读全部章节。"
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "offline-sdk"
+          ],
+          "description": "数据来自加载的离线知识包。"
+        },
+        {
+          "name": "sdk_hash",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "Runtime 和 Player 两个 Api 目录下头文件的 SHA-256，包含相对路径及统一为 LF 的文件内容。"
+        },
+        {
+          "name": "runtime_abi",
+          "type": "integer",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "生成知识包时索引到的 RuntimeABIVersion。"
+        },
+        {
+          "name": "script_abi",
+          "type": "integer",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "生成知识包时索引到的 ScriptModuleABIVersion。"
+        },
+        {
+          "name": "items",
+          "type": "array",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "先列源码，再列教程。没有更多结果标识或翻页参数。"
+        },
+        {
+          "name": "items[].origin",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "source",
+            "tutorial"
+          ],
+          "description": "source 表示示例源码，tutorial 表示教程代码块。"
+        },
+        {
+          "name": "items[].path",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "相对仓库根目录的源码或 Markdown 文件路径。"
+        },
+        {
+          "name": "items[].line",
+          "type": "integer",
+          "required": true,
+          "defaultValue": null,
+          "unit": "行",
+          "min": "1",
+          "max": "",
+          "enum": [],
+          "description": "命中的文件行号，从 1 开始。"
+        },
+        {
+          "name": "items[].start",
+          "type": "integer",
+          "required": true,
+          "defaultValue": null,
+          "unit": "行",
+          "min": "1",
+          "max": "",
+          "enum": [],
+          "description": "code 的首行在原文件中的行号，从 1 开始。"
+        },
+        {
+          "name": "items[].code",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "最多包含命中行之前 5 行和之后 7 行。教程片段不跨代码块。"
+        },
+        {
+          "name": "items[].document",
+          "type": "string",
+          "required": false,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "仅 tutorial 返回，可交给 docs.read 获取完整上下文。"
+        }
+      ],
+      "event": [],
+      "errors": [],
+      "idempotency": "只读，同一进程使用启动时载入的知识包和读者范围。相同输入的结果稳定。",
+      "retry": "核对参数和当前读者范围后可重查。更换知识包或启动参数后需重启服务。",
+      "cancel": "不提供独立的取消工具。调用端可停止等待，服务端可能已完成查询。",
+      "usage": "源码按行取命中，每个游戏教程 cpp 代码块只返回第一处。按 line − start 定位片段内从 0 开始的行下标。匹配没有进行类型解析，注释和其他类的同名方法也可能命中，需核对接收对象的类型。\n\n示例通过 tools/call 调用。请求表对应 params.arguments，拒绝额外参数。响应表对应成功返回的 result.structuredContent。失败先查 result.isError 和 content[0].text。最后一个 :: 后没有名称时返回 Empty example query。",
+      "exampleRequest": "{\"query\":\"LiftSpeed\",\"limit\":1}",
+      "exampleResponse": "{\"content_hash\":\"f7f3f5df1de5a05304ab2013383bb99fd0c5db3458ec840505a73b99e2ebecc2\",\"audience\":\"game\",\"source\":\"offline-sdk\",\"sdk_hash\":\"6097b100c6421774fcb212317355340f660b8080d87a4454a16d1b5792f1a6b9\",\"runtime_abi\":7,\"script_abi\":18,\"items\":[{\"path\":\"DeveloperDocs/Scripting/FirstScript.md\",\"origin\":\"tutorial\",\"document\":\"Scripting/FirstScript\",\"line\":21,\"start\":16,\"code\":\"#define PRACTICE_LIFT_MARKER_H\\n#include \\\"RuntimeScriptModule.h\\\"\\n\\nclass LiftMarker final : public GameSproutRuntime::ScriptBehaviour {\\npublic:\\n    float LiftSpeed = 0.5f;\\n\\nprotected:\\n    void OnCreate(GameSproutRuntime::IGameSproutRuntime* runtime) override {\\n        GS_DEBUG(runtime, \\\"LiftMarker created\\\");\\n    }\\n\\n    void OnInitialized(GameSproutRuntime::IGameSproutRuntime* runtime) override {\"}]}",
+      "exampleEvent": ""
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": "edmod-a80bbf3fd132df109c13",
+  "name": "IGameVersionStore::Capture",
+  "description": "校验双端包并按内容捕获或复用版本，保留原有保留标记。",
+  "order": 40,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IGameVersionStore::Capture",
+      "header": "IGameVersions.h",
+      "source": "GameSprout/Module/Interface/IGameVersions.h",
+      "signatures": [
+        {
+          "line": 40,
+          "condition": "",
+          "declaration": "virtual bool Capture(const std::string& stagingRoot, const std::function<bool()>& cancelled, GameVersionInfo& out, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "stagingRoot",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "已有本机客户端和服务端包的独占根目录，使用UTF-8绝对路径。",
+              "constraints": []
+            },
+            {
+              "name": "cancelled",
+              "type": "const std::function<bool ()>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "返回true请求协作式取消的检查函数。",
+              "constraints": []
+            },
+            {
+              "name": "out",
+              "type": "GameVersionInfo&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "成功时取得版本元数据及运行租约。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true时out携带版本信息与租约，重复捕获保留已有保留标记。false时检查取消或校验错误。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "接口支持跨线程使用。由会话工作任务发起操作，主线程不阻塞等待。",
+      "lifetime": "独立共享服务不借用模块对象。成功返回的GameVersionInfo持有Lease，最后一个副本释放后才解除占用。",
+      "usage": "版本ID使用完整的64位小写十六进制摘要。调用方持有租约期间不要删除该版，保留标记不能替代外部归档。",
+      "example": "void example(IGameVersionStore& service, const std::string& stagingRoot, const std::function<bool ()>& cancelled, GameVersionInfo& out) {\n    std::string error;\n    if (!service.Capture(stagingRoot, cancelled, out, error)) return;\n}"
+    }
+  }
+}

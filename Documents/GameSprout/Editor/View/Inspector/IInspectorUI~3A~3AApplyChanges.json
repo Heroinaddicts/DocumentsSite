@@ -1,0 +1,40 @@
+{
+  "id": "edview-68e278926842654e44d8",
+  "name": "IInspectorUI::ApplyChanges",
+  "description": "请当前主页面提交修改并更新公共操作区。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IInspectorUI::ApplyChanges",
+      "header": "IInspectorUI.h",
+      "source": "GameSprout/View/Interface/IInspectorUI.h",
+      "signatures": [
+        {
+          "line": 24,
+          "condition": "",
+          "declaration": "virtual bool ApplyChanges() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "无页面返回 false，否则透传 Apply 结果。成功后请求刷新。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "页面报告失败",
+          "effect": "显示返回的说明，不进入成功刷新分支。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "扩展实例由功能 View 持有，页面由 Qt 父控件持有。先注销扩展再销毁实现。切换目标或 Deactivate 后不保留资源或运行节点指针。",
+      "usage": "界面依据 Validate 控制按钮，直接调用此入口仍由页面负责提交校验。异步业务的完成情况由相应服务报告。",
+      "example": "void Example(IInspectorUI& ui) {\n    if (ui.HasPendingChanges() && !ui.ApplyChanges()) ui.Show();\n}"
+    }
+  }
+}

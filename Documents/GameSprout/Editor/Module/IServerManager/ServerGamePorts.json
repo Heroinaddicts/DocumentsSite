@@ -1,0 +1,54 @@
+{
+  "id": "edmod-75805b372e08edea9b7f",
+  "name": "ServerGamePorts",
+  "description": "配置远端游戏可分配的闭区间及排除项。",
+  "order": 100,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ServerGamePorts",
+      "header": "IServerManager.h",
+      "source": "GameSprout/Module/Interface/IServerManager.h",
+      "signatures": [
+        {
+          "line": 100,
+          "condition": "",
+          "declaration": "struct ServerGamePorts {\n    std::uint16_t First = 0, Last = 0;\n    std::string Excluded;\n    std::string Revision;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "First",
+          "type": "std::uint16_t",
+          "value": "0",
+          "description": "首个端口，零表示尚未配置。"
+        },
+        {
+          "name": "Last",
+          "type": "std::uint16_t",
+          "value": "0",
+          "description": "最后端口，包含该值。"
+        },
+        {
+          "name": "Excluded",
+          "type": "std::string",
+          "value": "",
+          "description": "排除的端口集合。"
+        },
+        {
+          "name": "Revision",
+          "type": "std::string",
+          "value": "",
+          "description": "读取时获得的修订令牌，保存时原样回传。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "使用登记ID定位目标。目录操作的请求号关联进度和完成，登录凭据不得写入日志，指纹须用户明确核对。",
+      "example": "void inspect(const ServerGamePorts& data) {\n    const auto& field1 = data.First;\n    const auto& field2 = data.Last;\n    const auto& field3 = data.Excluded;\n}"
+    }
+  }
+}

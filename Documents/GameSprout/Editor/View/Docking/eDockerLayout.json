@@ -1,0 +1,54 @@
+{
+  "id": "edview-926fe9426be2b364aa5e",
+  "name": "eDockerLayout",
+  "description": "指定面板重新停靠时采用的主窗边缘。",
+  "order": 26,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "eDockerLayout",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 41,
+          "condition": "",
+          "declaration": "enum class eDockerLayout {\n    Left,\n    Right,\n    Top,\n    Bottom,\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Left",
+          "type": "",
+          "value": "",
+          "description": "主窗左侧"
+        },
+        {
+          "name": "Right",
+          "type": "",
+          "value": "",
+          "description": "主窗右侧"
+        },
+        {
+          "name": "Top",
+          "type": "",
+          "value": "",
+          "description": "主窗上侧"
+        },
+        {
+          "name": "Bottom",
+          "type": "",
+          "value": "",
+          "description": "主窗下侧"
+        }
+      ],
+      "errors": [],
+      "threading": "值本身不调度线程。宿主在编辑器主线程读取或传递，跨调用使用需核对当前上下文。",
+      "lifetime": "枚举按值传入，面板位置由主窗布局管理。",
+      "usage": "Layout 会解除原标签关系。要在现有面板旁边增加一列或一行，用 Split。",
+      "example": "void Example(IIDEDocker& dock) {\n    dock.Layout(eDockerLayout::Right);\n}"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "edview-ed87c51fbb0d1fc5fc1f",
+  "name": "IPrefabStageUI",
+  "description": "在预制体文档与主场景间进行交互式导航。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IPrefabStageUI",
+      "header": "IPrefabStageUI.h",
+      "source": "GameSprout/View/Interface/IPrefabStageUI.h",
+      "signatures": [
+        {
+          "line": 4,
+          "condition": "",
+          "declaration": "class IPrefabStageUI : public GameSproutEditor::IGameSproutView",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "用户取消关闭，或后一个导航请求先到达",
+          "effect": "前一次导航不会继续。根据文档事件确认实际目标。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程操作界面。",
+      "lifetime": "进入前记录主场景 Inspector 状态。释放时注销文档处理器，使未执行的导航请求失效。",
+      "usage": "OpenPrefab 接收源 GUID。文档切换先处理未保存内容，再从队列执行。返回主场景调用 ReturnToMainScene。",
+      "example": "void Example(GameSproutEditor::GameSproutViewApi& editor) {\n    auto* view = editor.GetGameSproutView<IPrefabStageUI>(\"PrefabStageUI\");\n    if (!view) return;\n    view->ReturnToMainScene();\n}"
+    }
+  }
+}

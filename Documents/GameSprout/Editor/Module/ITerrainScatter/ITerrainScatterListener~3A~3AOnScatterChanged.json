@@ -1,0 +1,47 @@
+{
+  "id": "edmod-1e5fdd2d4ab3421b6e8e",
+  "name": "ITerrainScatterListener::OnScatterChanged",
+  "description": "接收散布预览和层级版本变化。",
+  "order": 104,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ITerrainScatterListener::OnScatterChanged",
+      "header": "ITerrainScatter.h",
+      "source": "GameSprout/Module/Interface/ITerrainScatter.h",
+      "signatures": [
+        {
+          "line": 104,
+          "condition": "",
+          "declaration": "virtual void OnScatterChanged(const TerrainScatterSnapshot&)=0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const TerrainScatterSnapshot&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "显示当前地形的散布能力和笔触预览。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。接收散布预览和层级版本变化。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "按地形放置、来源和用途区分归属。成功提交的非空笔触进入场景历史，跨块移动按元素重映射更新选择。先登记监听，再取得初始状态。",
+      "example": "void example(ITerrainScatterListener& service, const TerrainScatterSnapshot& arg1) {\n    service.OnScatterChanged(arg1);\n}"
+    }
+  }
+}

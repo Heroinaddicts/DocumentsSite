@@ -1,0 +1,91 @@
+{
+  "id": "edmod-1461e4f71f609a486a8d",
+  "name": "IGameVersionStore::Restore",
+  "description": "校验清单和文件摘要，在独占空目录重建双端包并取得租约。",
+  "order": 42,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IGameVersionStore::Restore",
+      "header": "IGameVersions.h",
+      "source": "GameSprout/Module/Interface/IGameVersions.h",
+      "signatures": [
+        {
+          "line": 42,
+          "condition": "",
+          "declaration": "virtual bool Restore(const std::string& id, const std::string& emptyRoot, const std::function<bool()>& cancelled, GameVersionInfo& out, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "id",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "完整的64位小写十六进制版本ID。",
+              "constraints": []
+            },
+            {
+              "name": "emptyRoot",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次恢复所独占的空目录绝对路径。",
+              "constraints": []
+            },
+            {
+              "name": "cancelled",
+              "type": "const std::function<bool ()>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "返回true请求协作式取消的检查函数。",
+              "constraints": []
+            },
+            {
+              "name": "out",
+              "type": "GameVersionInfo&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "成功时取得版本元数据及运行租约。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true时空目录中已有独立双端包，out携带运行租约。false时读取error并弃用未完成的目录。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "接口支持跨线程使用。由会话工作任务发起操作，主线程不阻塞等待。",
+      "lifetime": "独立共享服务不借用模块对象。成功返回的GameVersionInfo持有Lease，最后一个副本释放后才解除占用。",
+      "usage": "版本ID使用完整的64位小写十六进制摘要。调用方持有租约期间不要删除该版，保留标记不能替代外部归档。",
+      "example": "bool restore(IGameVersionStore& store, const std::string& id,\n             const std::string& emptyRoot, const std::function<bool()>& cancelled,\n             GameVersionInfo& active, std::string& error) {\n    // 工作任务在已独占的空目录中还原，保留active直至本局退出。\n    return store.Restore(id, emptyRoot, cancelled, active, error);\n}"
+    }
+  }
+}

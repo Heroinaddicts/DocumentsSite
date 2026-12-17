@@ -1,0 +1,35 @@
+{
+  "id": "edmod-5f2b96b67a65b1d4be32",
+  "name": "IRemotePlayProgress::ReadRemoteProgress",
+  "description": "取得当前远程操作阶段及可选上传百分比。",
+  "order": 155,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IRemotePlayProgress::ReadRemoteProgress",
+      "header": "IServerManager.h",
+      "source": "GameSprout/Module/Interface/IServerManager.h",
+      "signatures": [
+        {
+          "line": 155,
+          "condition": "",
+          "declaration": "virtual RemotePlayProgress ReadRemoteProgress() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "RemotePlayProgress",
+              "description": "取得当前远程操作阶段及可选上传百分比，按值返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "从IRemotePlay获取的扩展支持跨线程读取。从IMultiplayerSession获取的扩展仅在编辑器主线程读取。",
+      "lifetime": "扩展接口借用自原始服务或邮箱。按值取得的进度与修订号可以保留。",
+      "usage": "随会话状态变更读取，按Message匹配同一次快照。仅上传总量已知时使用Percent，CleanupRevision只因新的清理工作递增。",
+      "example": "void example(IRemotePlayProgress& service) {\n    auto current = service.ReadRemoteProgress();\n}"
+    }
+  }
+}

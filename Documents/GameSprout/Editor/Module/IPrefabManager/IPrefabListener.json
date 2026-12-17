@@ -1,0 +1,29 @@
+{
+  "id": "edmod-41be8f2d5da0f352118a",
+  "name": "IPrefabListener",
+  "description": "接收预制体资源、实例和覆盖的事件。",
+  "order": 23,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IPrefabListener",
+      "header": "IPrefabManager.h",
+      "source": "GameSprout/Module/Interface/IPrefabManager.h",
+      "signatures": [
+        {
+          "line": 23,
+          "condition": "",
+          "declaration": "class IPrefabListener",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "实现OnPrefabStateChanged，由订阅方在服务可用时登记。遍历实例时使用源身份和场景FileID。应用覆盖会影响源，执行前确认目标和外部修改，保留源写入结果并复核导入。",
+      "example": "if (!service.RegisterPrefabListener(&listener)) return;\n// 展示结束时解除订阅。\nservice.UnregisterPrefabListener(&listener);"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "edmod-49b1818a2eb758f1fc69",
+  "name": "TerrainVegetationEdit",
+  "description": "描述一次移动、变换或删除。",
+  "order": 85,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "TerrainVegetationEdit",
+      "header": "ITerrainScatter.h",
+      "source": "GameSprout/Module/Interface/ITerrainScatter.h",
+      "signatures": [
+        {
+          "line": 85,
+          "condition": "",
+          "declaration": "struct TerrainVegetationEdit {\n    TerrainVegetationPlant Before;\n    GameSproutRuntime::Mat4d WorldTransform;\n    std::uint64_t TargetFileID=0;\n    bool Delete=false;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Before",
+          "type": "TerrainVegetationPlant",
+          "value": "",
+          "description": "提交前的完整实例快照。"
+        },
+        {
+          "name": "WorldTransform",
+          "type": "GameSproutRuntime::Mat4d",
+          "value": "",
+          "description": "期望的绝对世界变换。"
+        },
+        {
+          "name": "TargetFileID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "显式目标宿主FileID，零表示按网格选择。"
+        },
+        {
+          "name": "Delete",
+          "type": "bool",
+          "value": "false",
+          "description": "是否删除。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "按地形放置、来源和用途区分归属。成功提交的非空笔触进入场景历史，跨块移动按元素重映射更新选择。",
+      "example": "void inspect(const TerrainVegetationEdit& data) {\n    const auto& field1 = data.Before;\n    const auto& field2 = data.WorldTransform;\n    const auto& field3 = data.TargetFileID;\n}"
+    }
+  }
+}

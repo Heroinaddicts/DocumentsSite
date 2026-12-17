@@ -1,0 +1,34 @@
+{
+  "id": "agenttools-documentation-query-destroy",
+  "name": "DocumentationQuery::~DocumentationQuery",
+  "description": "在所属对象销毁时断开进程到查询对象的连接，并回收仍在运行或启动中的 MCP 子进程。",
+  "order": 104,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "DocumentationQuery::~DocumentationQuery",
+      "header": "DocumentationQuery.h",
+      "source": "GameSprout/GameSproutAgent/DocumentationQuery.h",
+      "signatures": [
+        {
+          "line": 11,
+          "condition": "",
+          "declaration": "~DocumentationQuery() override;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "父对象在请求处理中销毁",
+          "effect": "清理过程不主动发出 completed，调用方不能依赖完成信号回收自身资源。"
+        }
+      ],
+      "threading": "在对象所属线程按 Qt 对象树规则释放。析构体对未停止的子进程调用 kill，再调用 waitForFinished(1000)。",
+      "lifetime": "查询完成后 Qt 会处理延迟删除。提前释放父对象也会销毁其查询子对象，外部只能保留受保护的观察指针。",
+      "usage": "正常结束无需手动析构。析构体中的等待参数为 1000 毫秒，不能用它推断整个析构过程的时长。",
+      "example": "// 假定 Qt 应用已经创建。\nQPointer<DocumentationQuery> active;\n{\n    QObject owner;\n    active = new DocumentationQuery(&owner);\n    active->start(false, QStringLiteral(\"物理\"), QCoreApplication::arguments());\n} // owner 在本线程结束，连带回收查询。\nQ_ASSERT(active.isNull());"
+    }
+  }
+}

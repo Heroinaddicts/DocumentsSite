@@ -1,0 +1,40 @@
+{
+  "id": "edview-ee98c28cef5fd8f8aef1",
+  "name": "InspectorPanel::Changed",
+  "description": "通知宿主重新计算主页面展示、校验和按钮状态。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "InspectorPanel::Changed",
+      "header": "InspectorPanel.h",
+      "source": "GameSprout/View/Interface/InspectorPanel.h",
+      "signatures": [
+        {
+          "line": 72,
+          "condition": "",
+          "declaration": "std::function<void()> Changed;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。通知宿主重新计算主页面展示、校验和按钮状态。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "函数槽尚未安装或已解除",
+          "effect": "先判断可调用性。不要直接调用空的 std::function。"
+        }
+      ],
+      "threading": "由检查器在 Qt 主线程调用或接收。选择变更可能导致页面刷新，回调结束后重新确认目标。",
+      "lifetime": "扩展实例由功能 View 持有，页面由 Qt 父控件持有。先注销扩展再销毁实现。切换目标或 Deactivate 后不保留资源或运行节点指针。",
+      "usage": "用户编辑草稿后调用。宿主清除旧操作错误并刷新按钮，不会自动提交。加载回填时避免递归触发。",
+      "example": "void Example(InspectorPanel& ui) {\n    if (ui.Changed) ui.Changed();\n}"
+    }
+  }
+}

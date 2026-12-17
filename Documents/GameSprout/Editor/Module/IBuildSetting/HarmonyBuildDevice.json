@@ -1,0 +1,54 @@
+{
+  "id": "edmod-d3ff399e8ab0631bb1e8",
+  "name": "HarmonyBuildDevice",
+  "description": "表示鸿蒙运行目标及其连接状态。",
+  "order": 104,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "HarmonyBuildDevice",
+      "header": "IBuildSetting.h",
+      "source": "GameSprout/Module/Interface/IBuildSetting.h",
+      "signatures": [
+        {
+          "line": 104,
+          "condition": "",
+          "declaration": "struct HarmonyBuildDevice",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Id",
+          "type": "std::string",
+          "value": "",
+          "description": "设备标识。"
+        },
+        {
+          "name": "Name",
+          "type": "std::string",
+          "value": "",
+          "description": "设备显示名。"
+        },
+        {
+          "name": "Status",
+          "type": "std::string",
+          "value": "",
+          "description": "设备状态说明。"
+        },
+        {
+          "name": "Connected",
+          "type": "bool",
+          "value": "false",
+          "description": "是否已连接。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "区分选中的方案与已激活方案。普通构建通过监听状态观察完成，联调准备函数仅冻结构建输入。",
+      "example": "void inspect(const HarmonyBuildDevice& data) {\n    const auto& field1 = data.Id;\n    const auto& field2 = data.Name;\n    const auto& field3 = data.Status;\n}"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "edmod-2fd4b820d44eac3ca43a",
+  "name": "IConsole",
+  "description": "向编辑器控制台投递带有日志级别、源文件和行号的UTF-8文本。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IConsole",
+      "header": "IConsole.h",
+      "source": "GameSprout/Module/Interface/IConsole.h",
+      "signatures": [
+        {
+          "line": 8,
+          "condition": "",
+          "declaration": "class IConsole : public GameSproutEditor::IGameSproutModule",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "先完成控制台初始化。工作线程调用时，界面显示派发到界面线程，调用期间须保证服务仍存活。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "日志按UTF-8纯文本展示。勿输出凭据或不必要的用户数据。",
+      "example": "auto* service = editor.GetGameSproutModule<IConsole>(\"Console\");\nif (!service) return;"
+    }
+  }
+}

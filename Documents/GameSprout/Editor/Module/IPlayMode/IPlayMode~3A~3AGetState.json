@@ -1,0 +1,35 @@
+{
+  "id": "edmod-d7077cc53ab2c56c44a4",
+  "name": "IPlayMode::GetState",
+  "description": "读取当前播放阶段与错误。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IPlayMode::GetState",
+      "header": "IPlayMode.h",
+      "source": "GameSprout/Module/Interface/IPlayMode.h",
+      "signatures": [
+        {
+          "line": 21,
+          "condition": "",
+          "declaration": "virtual PlayModeState GetState() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "PlayModeState",
+              "description": "读取当前播放阶段与错误，按值返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "主线程提交控制请求，以状态事件区分进入中、运行、暂停和退出。切换世界时释放旧运行对象引用。",
+      "example": "void example(IPlayMode& service) {\n    auto current = service.GetState();\n}"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "edcore-8d5b0427d4e971d534a9",
+  "name": "IGameSproutEditorT::CallbackInfo",
+  "description": "记录一个初始化或启动钩子及其来源。",
+  "order": 73,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutEditor::IGameSproutEditorT::CallbackInfo",
+      "header": "GameSproutEditorApi.h",
+      "source": "GameSprout/GameSproutEditor/Api/GameSproutEditorApi.h",
+      "signatures": [
+        {
+          "line": 73,
+          "condition": "",
+          "declaration": "struct CallbackInfo",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Initialize",
+          "type": "const fOnInitializeCallback",
+          "value": "",
+          "description": "初始化回调，启动项为空。"
+        },
+        {
+          "name": "_Launch",
+          "type": "const fOnLaunchedCallback",
+          "value": "",
+          "description": "启动回调，初始化项为空。"
+        },
+        {
+          "name": "_FILE",
+          "type": "const char*",
+          "value": "",
+          "description": "注册处源文件名，需长期有效。"
+        },
+        {
+          "name": "_LINE",
+          "type": "const int",
+          "value": "",
+          "description": "注册处行号。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "某个钩子返回false。",
+          "effect": "记录登记文件名和行号，停止执行本阶段剩余钩子并向宿主报告失败。"
+        }
+      ],
+      "threading": "由编辑器主线程装配和调度，不能跨线程调用界面或在更新钩子里轮询业务模块。",
+      "lifetime": "插件以值保存回调和行号，仅借用文件名。回调捕获和文件名必须至少存活到相应阶段结束。",
+      "usage": "派生类可见。构造时按顺序传初始化回调、启动回调、注册文件名和行号。按当前阶段仅传入一个有效回调。",
+      "example": "CallbackInfo info([](auto* api) { return api != nullptr; }, nullptr, __FILE__, __LINE__);\nif (!info._Initialize(api)) return false;"
+    }
+  }
+}

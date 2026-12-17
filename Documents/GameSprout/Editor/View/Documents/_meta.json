@@ -1,0 +1,6 @@
+{
+  "id": "edview-group-documents",
+  "name": "Documents",
+  "description": "场景文档及预制体编辑导航。",
+  "order": 90
+}

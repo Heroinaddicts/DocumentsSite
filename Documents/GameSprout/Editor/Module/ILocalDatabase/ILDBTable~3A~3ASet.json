@@ -1,0 +1,75 @@
+{
+  "id": "edmod-747a58fa4746824df6fd",
+  "name": "ILDBTable::Set",
+  "description": "插入或覆盖指定键，空指针仅可配合零长度。",
+  "order": 27,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ILDBTable::Set",
+      "header": "ILocalDatabase.h",
+      "source": "GameSprout/Module/Interface/ILocalDatabase.h",
+      "signatures": [
+        {
+          "line": 27,
+          "condition": "",
+          "declaration": "virtual bool Set(const std::string & key, void * const data, const int len) = 0;",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次查找使用的键。",
+              "constraints": []
+            },
+            {
+              "name": "data",
+              "type": "void* const",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": true,
+              "unit": "",
+              "description": "待写入的字节，长度为0时可传空指针。",
+              "constraints": [
+                {
+                  "operator": "lengthFrom",
+                  "value": "len",
+                  "description": "按len指定的字节数读数据。"
+                }
+              ]
+            },
+            {
+              "name": "len",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "字节",
+              "description": "数据长度。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "插入或覆盖完成时返回true。会话已关闭、键无效或缓冲区与长度不匹配时返回false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在主线程串行访问会话。遍历回调中不得再次操作所属会话。",
+      "lifetime": "表随会话销毁，关闭后拒绝操作。访问回调借用数据指针，返回前复制需要保留的内容。",
+      "usage": "在主线程同步访问。会话负责表包装对象，关闭后表拒绝读写。调用方负责销毁自行创建或打开的会话。",
+      "example": "void example(ILDBTable& service, const std::string& key, void* const data, const int len) {\n    if (!service.Set(key, data, len)) return;\n}"
+    }
+  }
+}

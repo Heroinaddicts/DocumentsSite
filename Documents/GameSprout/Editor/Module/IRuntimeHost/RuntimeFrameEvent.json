@@ -1,0 +1,60 @@
+{
+  "id": "edmod-da9f47c4c5da4108aee2",
+  "name": "RuntimeFrameEvent",
+  "description": "传递运行时帧进度和模拟状态。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "RuntimeFrameEvent",
+      "header": "IRuntimeHost.h",
+      "source": "GameSprout/Module/Interface/IRuntimeHost.h",
+      "signatures": [
+        {
+          "line": 5,
+          "condition": "",
+          "declaration": "struct RuntimeFrameEvent {\n    uint64_t FrameNumber = 0;\n    float DeltaSeconds = 0;\n    bool SimulationPlaying = false;\n    bool GameplayActive = false;\n    bool GameplayPaused = false;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "FrameNumber",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "宿主帧序号。"
+        },
+        {
+          "name": "DeltaSeconds",
+          "type": "float",
+          "value": "0",
+          "description": "本帧经过的秒数。"
+        },
+        {
+          "name": "SimulationPlaying",
+          "type": "bool",
+          "value": "false",
+          "description": "模拟开关状态。"
+        },
+        {
+          "name": "GameplayActive",
+          "type": "bool",
+          "value": "false",
+          "description": "游戏执行会话是否活动。"
+        },
+        {
+          "name": "GameplayPaused",
+          "type": "bool",
+          "value": "false",
+          "description": "游戏逻辑是否暂停。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "宿主驱动帧事件。区分编辑器模拟和游戏执行会话，在安全点切换执行状态，不能在空闲帧遍历其他模块。",
+      "example": "void inspect(const RuntimeFrameEvent& data) {\n    const auto& field1 = data.FrameNumber;\n    const auto& field2 = data.DeltaSeconds;\n    const auto& field3 = data.SimulationPlaying;\n}"
+    }
+  }
+}

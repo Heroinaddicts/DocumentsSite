@@ -1,0 +1,69 @@
+{
+  "id": "edmod-21bc83723f4d20cfe529",
+  "name": "IAssetsPipeline::ImportAsset",
+  "description": "在主线程冻结元数据并提交导入，管线配对管理加载进度。",
+  "order": 109,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAssetsPipeline::ImportAsset",
+      "header": "IAssetsPipeline.h",
+      "source": "GameSprout/Module/Interface/IAssetsPipeline.h",
+      "signatures": [
+        {
+          "line": 109,
+          "condition": "",
+          "declaration": "virtual void ImportAsset(IAssetMeta * meta, const fImportCallback & callback, bool force = false) = 0;",
+          "parameters": [
+            {
+              "name": "meta",
+              "type": "IAssetMeta*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "已登记源的元数据。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "const fImportCallback&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收本次操作结果的回调。",
+              "constraints": []
+            },
+            {
+              "name": "force",
+              "type": "bool",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "false",
+              "nullable": null,
+              "unit": "",
+              "description": "是否强制重新处理。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。在主线程冻结元数据并提交导入，管线配对管理加载进度。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程提交。回调在Foundation::Update所在线程交付，不能在提交后阻塞等待。",
+      "lifetime": "提交时冻结元数据，工作任务不持有Meta地址。结果仅在回调期间借用。",
+      "usage": "加载计数由管线配对管理，调用方不要重复登记。先检查Superseded和Retry，再依据Success处理清单或错误。",
+      "example": "void request(IAssetsPipeline& pipeline, IAssetMeta& meta) {\n    pipeline.ImportAsset(&meta, [](const AssetImportResult& result) {\n        if (result.Superseded || result.Retry) return;\n        if (!result.Success) qWarning() << QString::fromStdString(result.Error);\n    });\n}"
+    }
+  }
+}

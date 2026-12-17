@@ -1,0 +1,35 @@
+{
+  "id": "edview-c4f5ca3f08885ce72734",
+  "name": "ISceneEditorUI::fDocumentSave",
+  "description": "接管当前外部文档的保存命令。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "ISceneEditorUI::fDocumentSave",
+      "header": "ISceneEditorUI.h",
+      "source": "GameSprout/View/Interface/ISceneEditorUI.h",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "using fDocumentSave=std::function<void()>;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。接管当前外部文档的保存命令。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "由编辑器持有。退出时先注销文档处理器。队列操作需检查宿主仍在、目标文档未被替换。",
+      "usage": "回调自行协调草稿、错误与服务结果。宿主调用后直接返回，不再保存底层主场景。预制体编辑器会先排队，在主线程安全点才调用文档服务。",
+      "example": "#include \"IPrefabStage.h\"\nvoid Example(IPrefabStage& stage) {\n    ISceneEditorUI::fDocumentSave save = [&stage] {\n        std::string error;\n        if (!stage.Save(error)) qWarning() << QString::fromStdString(error);\n    };\n    // 在主线程安全点执行，先核实文档仍活动。\n    if (stage.GetState().Active) save();\n}"
+    }
+  }
+}

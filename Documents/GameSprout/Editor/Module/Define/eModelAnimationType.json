@@ -1,0 +1,48 @@
+{
+  "id": "edmod-a8268574c98a6fb2edc6",
+  "name": "eModelAnimationType",
+  "description": "决定模型动画骨架的解释方式。",
+  "order": 126,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "eModelAnimationType",
+      "header": "Define.h",
+      "source": "GameSprout/Module/Interface/Define.h",
+      "signatures": [
+        {
+          "line": 126,
+          "condition": "",
+          "declaration": "enum class eModelAnimationType : uint8_t {\n    None,\n    Generic,\n    Humanoid,\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "None",
+          "type": "eModelAnimationType",
+          "value": "0",
+          "description": "不使用动画。"
+        },
+        {
+          "name": "Generic",
+          "type": "eModelAnimationType",
+          "value": "1",
+          "description": "通用骨架。"
+        },
+        {
+          "name": "Humanoid",
+          "type": "eModelAnimationType",
+          "value": "2",
+          "description": "人形骨架，需有效映射。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "导入器决定处理流程。查询具体产物时使用GUID、LocalID和eAssetType，不能用枚举数值强转推断资产类型。",
+      "example": "constexpr eModelAnimationType selected = eModelAnimationType::Generic;"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "edview-928c82af8e368e6296c1",
+  "name": "InspectorSection",
+  "description": "不取代对象主页面的附加属性区域。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "InspectorSection",
+      "header": "InspectorPanel.h",
+      "source": "GameSprout/View/Interface/InspectorPanel.h",
+      "signatures": [
+        {
+          "line": 84,
+          "condition": "",
+          "declaration": "class InspectorSection : public QWidget",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "ReportError",
+          "type": "std::function<void(const std::string&)>",
+          "value": "",
+          "description": "向公共操作区报告错误"
+        },
+        {
+          "name": "RequestRefresh",
+          "type": "std::function<void()>",
+          "value": "",
+          "description": "通知宿主重新加载当前扩展的附加区域"
+        },
+        {
+          "name": "RequestSelection",
+          "type": "std::function<void(const ProjectAssetSelection&)>",
+          "value": "",
+          "description": "选择资源时保留检查器锁定状态"
+        }
+      ],
+      "errors": [
+        {
+          "when": "目标不适用，或对象头未提供所需布局",
+          "effect": "隐藏或跳过本区，其他区域和对象主页面仍可使用。"
+        }
+      ],
+      "threading": "在 Qt 主线程接收目标更新。RequestRefresh 由宿主排队合并。",
+      "lifetime": "宿主按扩展和父容器复用附加区。父容器变化时会停用并销毁旧实例。",
+      "usage": "派生类通过 InspectorSection(const InspectorServices& services, QWidget* parent) 接收宿主服务与容器。Load 根据检查器解析的目标决定是否展示，RequestRefresh 仅刷新该附加区。",
+      "example": "void Example(InspectorSection& section, const InspectorTarget& target) {\n    std::string error;\n    section.setVisible(section.Load(target, true, error));\n}"
+    }
+  }
+}

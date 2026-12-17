@@ -1,0 +1,85 @@
+{
+  "id": "edview-1f2fad428d5dd3e24e28",
+  "name": "IHierarchyUI::RegisterContextAction",
+  "description": "按层级路径注册层级右键命令。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IHierarchyUI::RegisterContextAction",
+      "header": "IHierarchyUI.h",
+      "source": "GameSprout/View/Interface/IHierarchyUI.h",
+      "signatures": [
+        {
+          "line": 35,
+          "condition": "",
+          "declaration": "virtual bool RegisterContextAction(const void*,const std::vector<std::string>&,fContextActionCallback,const fContextActionEnabled& = {});",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "功能方非空地址，可用同一地址登记不同路径",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const std::vector<std::string>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "来自功能 .ui 的逐级 UTF-8 菜单文本，至少一级且各级非空",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "fContextActionCallback",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "实际执行命令的非空函数指针",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const fContextActionEnabled&",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "{}",
+              "nullable": true,
+              "unit": "",
+              "description": "可省略的可用性判定，空函数表示不另加限制",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "注册成功返回 true，挂载面板尚未就绪时实际菜单可稍后创建。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "所有者或命令为空、路径不完整或完整路径重复",
+          "effect": "拒绝注册，不替换原处理器。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "Launch 注册，Release 先按原 owner 注销全组扩展，再销毁捕获对象和页面。上下文只含身份值，执行操作前重新确认目标。",
+      "usage": "同一完整路径只注册一次。取当前上下文判断可用性，卸载前通过 UnregisterExtensions 解除。",
+      "example": "void Example(IHierarchyUI& ui, QWidget& owner, QAction& act, IHierarchyUI::fContextActionCallback run) {\n    if (!ui.RegisterContextAction(&owner, {act.text().toStdString()}, run, [](const auto& c) { return c.SceneID && c.ObjectID; })) return;\n}"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "edmod-85696a935ea46e670ce3",
+  "name": "ITextureImportSettings::SetAnisotropy",
+  "description": "设置各向异性采样数量。与过滤方式一并选择。",
+  "order": 76,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ITextureImportSettings::SetAnisotropy",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 76,
+          "condition": "",
+          "declaration": "virtual bool SetAnisotropy(uint32_t samples) = 0;",
+          "parameters": [
+            {
+              "name": "samples",
+              "type": "uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "各向异性采样数量。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "与过滤方式一并选择。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "设置各向异性采样数量。与过滤方式一并选择。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "元数据和设置由资产管理器持有，删除源或释放模块前停止借用。跨事件保存GUID，重新查询后再使用。",
+      "usage": "从IAssetMeta取得导入设置并用dynamic_cast核对类型。与过滤方式一并选择。修改设置对象不会自动发布。提交时校验编辑基准并跟踪导入事件。",
+      "example": "void example(ITextureImportSettings& service, uint32_t samples) {\n    auto current = service.SetAnisotropy(samples);\n}"
+    }
+  }
+}

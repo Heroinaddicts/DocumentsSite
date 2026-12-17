@@ -1,0 +1,29 @@
+{
+  "id": "edmod-08fd13cf786e02a4d3c7",
+  "name": "IRuntimeFrameListener",
+  "description": "接收运行时帧与游戏执行的事件。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IRuntimeFrameListener",
+      "header": "IRuntimeHost.h",
+      "source": "GameSprout/Module/Interface/IRuntimeHost.h",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "class IRuntimeFrameListener",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "实现OnRuntimeFrame、OnSimulationPlayingChanged，由订阅方在服务可用时登记。宿主驱动帧事件。区分编辑器模拟和游戏执行会话，在安全点切换执行状态，不能在空闲帧遍历其他模块。",
+      "example": "if (!service.RegisterFrameListener(&listener)) return;\n// 展示结束时解除订阅。\nservice.UnregisterFrameListener(&listener);"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "edview-28b227e584e10821a362",
+  "name": "IProjectAssetsUI::GetActionContext",
+  "description": "取得资源操作的目标目录和选择集合。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IProjectAssetsUI::GetActionContext",
+      "header": "IProjectAssetsUI.h",
+      "source": "GameSprout/View/Interface/IProjectAssetsUI.h",
+      "signatures": [
+        {
+          "line": 43,
+          "condition": "",
+          "declaration": "virtual ProjectAssetActionContext GetActionContext() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "ProjectAssetActionContext",
+              "description": "返回按值构造的目标快照，包含 Assets 相对目录和身份列表。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "Launch 注册，Release 先按原 owner 注销全组扩展，再销毁捕获对象和页面。上下文只含身份值，执行操作前重新确认目标。",
+      "usage": "右键目标可能不同于普通选择。右键命中多选集合中的成员时保留整组，命中其他资源时只返回该资源。创建命令先取 Directory，资源命令再检查 Selection。",
+      "example": "void Example(IProjectAssetsUI& ui) {\n    const auto context = ui.GetActionContext();\n    qDebug() << QString::fromStdString(context.Directory);\n}"
+    }
+  }
+}

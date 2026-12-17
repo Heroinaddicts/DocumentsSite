@@ -1,0 +1,6 @@
+{
+  "id": "edmod-a46b0f784c439e7d9bf0",
+  "name": "IShaderCompiler",
+  "description": "着色器离线编译。使用受控包含目录和独立工作目录。编译后分别处理代码、反射和依赖摘要，诊断可能包含警告。",
+  "order": 410
+}

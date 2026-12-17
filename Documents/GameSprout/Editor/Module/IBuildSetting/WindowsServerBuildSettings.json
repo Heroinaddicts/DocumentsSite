@@ -1,0 +1,78 @@
+{
+  "id": "edmod-c0014993668632d0b29d",
+  "name": "WindowsServerBuildSettings",
+  "description": "为Windows配置单独指定托管服务器包参数。",
+  "order": 73,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "WindowsServerBuildSettings",
+      "header": "IBuildSetting.h",
+      "source": "GameSprout/Module/Interface/IBuildSetting.h",
+      "signatures": [
+        {
+          "line": 73,
+          "condition": "",
+          "declaration": "struct WindowsServerBuildSettings",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Enabled",
+          "type": "bool",
+          "value": "false",
+          "description": "是否使用服务器模板。"
+        },
+        {
+          "name": "BuildId",
+          "type": "std::string",
+          "value": "\"server-1\"",
+          "description": "构建标识。"
+        },
+        {
+          "name": "ProfileId",
+          "type": "std::string",
+          "value": "\"default\"",
+          "description": "托管配置标识。"
+        },
+        {
+          "name": "MaxPlayers",
+          "type": "int",
+          "value": "16",
+          "description": "每实例玩家上限。"
+        },
+        {
+          "name": "CpuMillis",
+          "type": "int",
+          "value": "1000",
+          "description": "申请的CPU毫核数。"
+        },
+        {
+          "name": "MemoryMiB",
+          "type": "int",
+          "value": "1024",
+          "description": "申请的内存MiB。"
+        },
+        {
+          "name": "Transport",
+          "type": "std::string",
+          "value": "\"udp\"",
+          "description": "传输协议udp或tcp。"
+        },
+        {
+          "name": "ContextKeys",
+          "type": "std::vector<std::string>",
+          "value": "",
+          "description": "允许传入的业务上下文键。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "区分选中的方案与已激活方案。普通构建通过监听状态观察完成，联调准备函数仅冻结构建输入。",
+      "example": "void inspect(const WindowsServerBuildSettings& data) {\n    const auto& field1 = data.Enabled;\n    const auto& field2 = data.BuildId;\n    const auto& field3 = data.ProfileId;\n}"
+    }
+  }
+}

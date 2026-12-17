@@ -1,0 +1,34 @@
+{
+  "id": "agenttools-main-window",
+  "name": "MainWindow",
+  "description": "GameSproutAgent 的 Qt 窗口，在发送消息时识别 /docs 与 /api，单独处理本地查询。",
+  "order": 110,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "MainWindow",
+      "header": "MainWindow.h",
+      "source": "GameSprout/GameSproutAgent/MainWindow.h",
+      "signatures": [
+        {
+          "line": 14,
+          "condition": "",
+          "declaration": "class MainWindow : public QMainWindow {\n    Q_OBJECT\n\npublic:\n    explicit MainWindow(QWidget* parent = nullptr,\n                        const QStringList& arguments = QCoreApplication::arguments());\n    ~MainWindow() override;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "本地命令缺少关键词或查询出错",
+          "effect": "显示失败原因并恢复发送按钮。该命令及结果不进入普通聊天。"
+        }
+      ],
+      "threading": "在 QApplication 已初始化的 GUI 线程创建、操作和销毁窗口。",
+      "lifetime": "主窗口持有启动参数副本，作为每次 DocumentationQuery 的父对象。程序入口使用栈上窗口并保持到事件循环返回。",
+      "usage": "在输入框中单独输入 /docs Raycast 或 /api Raycast。命令开头忽略大小写，命令词后须有空白或到达文本末尾。其它文本进入普通聊天。发送期间禁用重复发送。",
+      "example": "int main(int argc, char* argv[]) {\n    QApplication app(argc, argv);\n    MainWindow window(nullptr, app.arguments());\n    window.show();\n    return app.exec();\n}"
+    }
+  }
+}

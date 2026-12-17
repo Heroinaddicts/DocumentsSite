@@ -1,0 +1,35 @@
+{
+  "id": "edmod-1211508a2801f9c1f203",
+  "name": "LightingBakeState::IsActive",
+  "description": "判断是否处于采集、过滤或导入阶段。",
+  "order": 26,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "LightingBakeState::IsActive",
+      "header": "ILightingBaker.h",
+      "source": "GameSprout/Module/Interface/ILightingBaker.h",
+      "signatures": [
+        {
+          "line": 26,
+          "condition": "",
+          "declaration": "bool IsActive() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "判断是否处于采集、过滤或导入阶段。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "采集、过滤、导入分别报告进度。烘焙生成独立资产并通过一次可撤销编辑赋给目标，采集结束仍需等待导入。",
+      "example": "void example(LightingBakeState& service) {\n    auto current = service.IsActive();\n}"
+    }
+  }
+}

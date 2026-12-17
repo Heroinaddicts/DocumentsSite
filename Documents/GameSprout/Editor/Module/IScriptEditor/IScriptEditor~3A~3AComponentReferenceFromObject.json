@@ -1,0 +1,96 @@
+{
+  "id": "edmod-5d23a3b0a203dabcced8",
+  "name": "IScriptEditor::ComponentReferenceFromObject",
+  "description": "仅当对象恰有一个兼容组件时生成其引用。",
+  "order": 135,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IScriptEditor::ComponentReferenceFromObject",
+      "header": "IScriptEditor.h",
+      "source": "GameSprout/Module/Interface/IScriptEditor.h",
+      "signatures": [
+        {
+          "line": 135,
+          "condition": "",
+          "declaration": "virtual bool ComponentReferenceFromObject(const ScriptFieldTarget&,const ScriptObjectTarget&, const std::string& requiredType,GameSproutRuntime::ScriptValue&,std::string& error) const;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const ScriptFieldTarget&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "在特定世界和会话中定位脚本实例。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const ScriptObjectTarget&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "标记一个仅在当前脚本字段会话有效的对象。",
+              "constraints": []
+            },
+            {
+              "name": "requiredType",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "目标要求的类型。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "GameSproutRuntime::ScriptValue&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "写入与字段要求相符的脚本引用值。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true时写入与字段要求相符的脚本引用值。false时检查错误，不能使用未完成的输出。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "对象上没有兼容组件或存在多个匹配组件。",
+          "effect": "返回false并报告原因。需要调用方明确组件身份后改用ReferenceFromComponent。"
+        }
+      ],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "选择对象时读取一次快照，再由事件驱动刷新。会话或世界变化后重新定位目标，不能持有旧字段地址。",
+      "example": "void example(IScriptEditor& service, const ScriptFieldTarget& arg1, const ScriptObjectTarget& arg2, const std::string& requiredType, GameSproutRuntime::ScriptValue& arg4) {\n    std::string error;\n    if (!service.ComponentReferenceFromObject(arg1, arg2, requiredType, arg4, error)) return;\n}"
+    }
+  }
+}

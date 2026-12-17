@@ -1,0 +1,35 @@
+{
+  "id": "edview-6a62ec8972f9d623cbea",
+  "name": "IInspectorExtension::Priority",
+  "description": "给检查器提供扩展匹配顺序。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IInspectorExtension::Priority",
+      "header": "InspectorPanel.h",
+      "source": "GameSprout/View/Interface/InspectorPanel.h",
+      "signatures": [
+        {
+          "line": 105,
+          "condition": "",
+          "declaration": "virtual int Priority() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "int",
+              "description": "返回整数，越大越靠前。默认 0，同值维持注册顺序。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由检查器在 Qt 主线程调用或接收。选择变更可能导致页面刷新，回调结束后重新确认目标。",
+      "lifetime": "扩展实例由功能 View 持有，页面由 Qt 父控件持有。先注销扩展再销毁实现。切换目标或 Deactivate 后不保留资源或运行节点指针。",
+      "usage": "宿主注册时稳定排序。让专门类型排在宽泛匹配前，避免依靠插件发现顺序。",
+      "example": "void Example(IInspectorExtension& ui) {\n    qDebug() << ui.Priority();\n}"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "edmod-f0a6a97740dad2282f6f",
+  "name": "ServerAuth",
+  "description": "指定服务器登录认证方式。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "ServerAuth",
+      "header": "IServerManager.h",
+      "source": "GameSprout/Module/Interface/IServerManager.h",
+      "signatures": [
+        {
+          "line": 11,
+          "condition": "",
+          "declaration": "enum class ServerAuth { Password, Key };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Password",
+          "type": "ServerAuth",
+          "value": "0",
+          "description": "密码认证。"
+        },
+        {
+          "name": "Key",
+          "type": "ServerAuth",
+          "value": "1",
+          "description": "密钥认证。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "使用登记ID定位目标。目录操作的请求号关联进度和完成，登录凭据不得写入日志，指纹须用户明确核对。",
+      "example": "constexpr ServerAuth selected = ServerAuth::Password;"
+    }
+  }
+}

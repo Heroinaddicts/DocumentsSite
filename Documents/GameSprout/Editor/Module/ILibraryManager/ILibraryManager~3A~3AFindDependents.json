@@ -1,0 +1,47 @@
+{
+  "id": "edmod-8b81e8640f119f54eb3c",
+  "name": "ILibraryManager::FindDependents",
+  "description": "按文件路径反查依赖该文件的资产。",
+  "order": 31,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ILibraryManager::FindDependents",
+      "header": "ILibraryManager.h",
+      "source": "GameSprout/Module/Interface/ILibraryManager.h",
+      "signatures": [
+        {
+          "line": 31,
+          "condition": "",
+          "declaration": "virtual std::vector<std::string> FindDependents(const std::string & sourcePath) const = 0;",
+          "parameters": [
+            {
+              "name": "sourcePath",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "受查询的源文件路径。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::vector<std::string>",
+              "description": "按文件路径反查依赖该文件的资产，按值返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "主线程查询已发布清单。后台打包应先取得不可变清单快照，不能把数据库会话或借用产物指针送到工作线程。",
+      "example": "void example(ILibraryManager& service, const std::string& sourcePath) {\n    auto current = service.FindDependents(sourcePath);\n}"
+    }
+  }
+}

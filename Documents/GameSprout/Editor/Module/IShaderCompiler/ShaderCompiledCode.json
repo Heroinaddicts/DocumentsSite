@@ -1,0 +1,54 @@
+{
+  "id": "edmod-5d0eebe35d2a58cfca15",
+  "name": "ShaderCompiledCode",
+  "description": "存放一份目标代码及其入口。",
+  "order": 28,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ShaderCompiledCode",
+      "header": "IShaderCompiler.h",
+      "source": "GameSprout/Module/Interface/IShaderCompiler.h",
+      "signatures": [
+        {
+          "line": 28,
+          "condition": "",
+          "declaration": "struct ShaderCompiledCode {\n    eShaderCodeFormat Format = eShaderCodeFormat::SPIRV;\n    eShaderPlatform Platform = eShaderPlatform::Vulkan;\n    std::string EntryPoint;\n    std::vector<uint8_t> Data;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Format",
+          "type": "eShaderCodeFormat",
+          "value": "eShaderCodeFormat::SPIRV",
+          "description": "代码格式。"
+        },
+        {
+          "name": "Platform",
+          "type": "eShaderPlatform",
+          "value": "eShaderPlatform::Vulkan",
+          "description": "目标平台。"
+        },
+        {
+          "name": "EntryPoint",
+          "type": "std::string",
+          "value": "",
+          "description": "入口名称。"
+        },
+        {
+          "name": "Data",
+          "type": "std::vector<uint8_t>",
+          "value": "",
+          "description": "编译字节，MSL含末尾空字符。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "使用受控包含目录和独立工作目录。编译后分别处理代码、反射和依赖摘要，诊断可能包含警告。",
+      "example": "void inspect(const ShaderCompiledCode& data) {\n    const auto& field1 = data.Format;\n    const auto& field2 = data.Platform;\n    const auto& field3 = data.EntryPoint;\n}"
+    }
+  }
+}

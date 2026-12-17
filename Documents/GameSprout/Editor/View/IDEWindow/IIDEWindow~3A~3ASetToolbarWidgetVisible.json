@@ -1,0 +1,58 @@
+{
+  "id": "edview-62778b57c088a54edfeb",
+  "name": "IIDEWindow::SetToolbarWidgetVisible",
+  "description": "设置控件对应动作的可见性并重算工具条占位。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEWindow::SetToolbarWidgetVisible",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 145,
+          "condition": "",
+          "declaration": "virtual bool SetToolbarWidgetVisible(QWidget* widget, bool visible);",
+          "parameters": [
+            {
+              "name": "widget",
+              "type": "QWidget*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "已挂入的控件原地址",
+              "constraints": []
+            },
+            {
+              "name": "visible",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "是否展示该项",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "找到目标并设置可见性返回 true，缺失或不支持返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "只切换动作的可见性，不改变工具条对控件的所有权。",
+      "usage": "最后一项隐藏时整条工具条让出高度。需要保留控件时走此接口，不要只对控件本身调用 hide。",
+      "example": "void Example(IIDEWindow& ui, QWidget* tools) {\n    ui.SetToolbarWidgetVisible(tools, false);\n}"
+    }
+  }
+}

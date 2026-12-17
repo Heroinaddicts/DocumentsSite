@@ -1,0 +1,74 @@
+{
+  "id": "edmod-e4ef2d842d99ed35c0e1",
+  "name": "IPrefabManager::PreparePrefabInstance",
+  "description": "准备预制体子树和注解构建器以便批量插入。",
+  "order": 55,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IPrefabManager::PreparePrefabInstance",
+      "header": "IPrefabManager.h",
+      "source": "GameSprout/Module/Interface/IPrefabManager.h",
+      "signatures": [
+        {
+          "line": 55,
+          "condition": "",
+          "declaration": "virtual bool PreparePrefabInstance(const GameSproutRuntime::ResourceReference&,SceneDocumentEditRequest&, std::string& error) const;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const GameSproutRuntime::ResourceReference&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "资源GUID与LocalID组合。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "SceneDocumentEditRequest&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "写入带实例注解的文档编辑请求，准备阶段不修改场景。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true时写入带实例注解的文档编辑请求，准备阶段不修改场景。false时检查错误，不能使用未完成的输出。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "操作未能完成，返回false。",
+          "effect": "检查错误文本及当前编辑目标，成功前不使用输出结果。"
+        }
+      ],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "遍历实例时使用源身份和场景FileID。应用覆盖会影响源，执行前确认目标和外部修改，保留源写入结果并复核导入。",
+      "example": "void example(IPrefabManager& service, const GameSproutRuntime::ResourceReference& arg1, SceneDocumentEditRequest& arg2) {\n    std::string error;\n    if (!service.PreparePrefabInstance(arg1, arg2, error)) return;\n}"
+    }
+  }
+}

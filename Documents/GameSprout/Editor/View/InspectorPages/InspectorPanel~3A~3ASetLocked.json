@@ -1,0 +1,47 @@
+{
+  "id": "edview-993ef413fb67036e2e98",
+  "name": "InspectorPanel::SetLocked",
+  "description": "把检查器的锁定状态同步给页面。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "InspectorPanel::SetLocked",
+      "header": "InspectorPanel.h",
+      "source": "GameSprout/View/Interface/InspectorPanel.h",
+      "signatures": [
+        {
+          "line": 66,
+          "condition": "",
+          "declaration": "virtual void SetLocked(bool);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "true 表示当前检查器目标被锁定",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。把检查器的锁定状态同步给页面。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由检查器在 Qt 主线程调用或接收。选择变更可能导致页面刷新，回调结束后重新确认目标。",
+      "lifetime": "扩展实例由功能 View 持有，页面由 Qt 父控件持有。先注销扩展再销毁实现。切换目标或 Deactivate 后不保留资源或运行节点指针。",
+      "usage": "供页面更新交互。要反向请求改变锁定状态请调用 RequestLock。默认不处理。",
+      "example": "void Example(InspectorPanel& ui, const InspectorViewState& state) {\n    ui.SetLocked(state.Locked);\n}"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "edmod-46a2334da958adf71eb1",
+  "name": "IAssetMeta::GetImportSettings",
+  "description": "借用该源实际导入类型的设置对象。",
+  "order": 503,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAssetMeta::GetImportSettings",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 503,
+          "condition": "",
+          "declaration": "virtual IAssetImportSettings * GetImportSettings() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "IAssetImportSettings*",
+              "description": "成功时返回借用指针，不可用时返回空。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有对应目标或服务无法提供该对象。",
+          "effect": "检查空指针后停止使用。"
+        }
+      ],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "元数据借出设置对象。元数据重载、成功应用新设置或源移除时，旧地址失效。",
+      "usage": "使用源GUID查询元数据，使用GUID与LocalID引用产物。先订阅事件再读快照，源写入后还需检查导入状态。",
+      "example": "void example(IAssetMeta& service) {\n    auto current = service.GetImportSettings();\n    if (!current) return;\n}"
+    }
+  }
+}

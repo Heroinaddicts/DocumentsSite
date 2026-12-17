@@ -1,0 +1,80 @@
+{
+  "id": "edview-b80b6587a23d99ad8eb1",
+  "name": "IIDEWindow::UpdateImportProgress",
+  "description": "按批次上报绝对已结算数量与当前说明。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEWindow::UpdateImportProgress",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 185,
+          "condition": "",
+          "declaration": "virtual bool UpdateImportProgress(uint64_t token, uint64_t completed, const std::string& path);",
+          "parameters": [
+            {
+              "name": "token",
+              "type": "uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "BeginImportProgress 返回的有效令牌",
+              "constraints": []
+            },
+            {
+              "name": "completed",
+              "type": "uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "项",
+              "description": "从零到总量，只允许持平或增加",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "必须在上次已结算数与批次总数之间，含两端。"
+                }
+              ]
+            },
+            {
+              "name": "path",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次展示的路径或说明，UTF-8",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功更新返回 true。允许仅替换路径，不要求每次递增。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "令牌过期、计数倒退、超出总量或不支持",
+          "effect": "返回 false，原进度不变。"
+        }
+      ],
+      "threading": "在主窗初始化后由 Qt 主线程处理。工作线程通过模块事件报告进展，不直接更新遮罩。",
+      "lifetime": "主窗在 Initialize 后提供接口。由宿主持有，Release 之前注销自己的回调并撤下控件，之后不能再访问。",
+      "usage": "失败、拒绝和取消也算结算。画面路径只表示当前说明，不应把它解释为完成序号，百分比按队首批次的绝对计数计算。",
+      "example": "void Example(IIDEWindow& ui, std::uint64_t token, std::uint64_t settled, const std::string& path) {\n    if (!ui.UpdateImportProgress(token, settled, path)) return;\n}"
+    }
+  }
+}

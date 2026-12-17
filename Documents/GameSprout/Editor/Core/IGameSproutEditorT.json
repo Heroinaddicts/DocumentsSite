@@ -1,0 +1,29 @@
+{
+  "id": "edcore-ee32b3b931602058d1c5",
+  "name": "IGameSproutEditorT",
+  "description": "以模块或界面上下文类型为模板参数，依次调度插件的阶段回调。",
+  "order": 54,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutEditor::IGameSproutEditorT",
+      "header": "GameSproutEditorApi.h",
+      "source": "GameSprout/GameSproutEditor/Api/GameSproutEditorApi.h",
+      "signatures": [
+        {
+          "line": 54,
+          "condition": "",
+          "declaration": "template<typename T>\nclass IGameSproutEditorT",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由编辑器主线程装配和调度，不能跨线程调用界面或在更新钩子里轮询业务模块。",
+      "lifetime": "接口和上下文由宿主持有，插件仅在自身有效阶段借用。Release中先解绑监听与扩展。",
+      "usage": "T取GameSproutViewApi或GameSproutModuleApi。在宿主触发前登记回调，任一回调返回false时不再执行后续回调。",
+      "example": "using Hooks = GameSproutEditor::IGameSproutEditorT<GameSproutEditor::GameSproutModuleApi>;\nHooks& hooks = plugin;\nhooks.RegistLaunchedCallback([](auto* api) { return api != nullptr; }, __FILE__, __LINE__);"
+    }
+  }
+}

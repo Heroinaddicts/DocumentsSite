@@ -1,0 +1,42 @@
+{
+  "id": "edcore-b0591c146bc6e88df0e6",
+  "name": "GameSproutModuleApi",
+  "description": "模块初始化与工作提交所用的宿主上下文。",
+  "order": 45,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutEditor::GameSproutModuleApi",
+      "header": "GameSproutEditorApi.h",
+      "source": "GameSprout/GameSproutEditor/Api/GameSproutEditorApi.h",
+      "signatures": [
+        {
+          "line": 45,
+          "condition": "",
+          "declaration": "class GameSproutModuleApi",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_EditorApi",
+          "type": "GameSproutViewApi* const",
+          "value": "",
+          "description": "借用界面查询入口。"
+        },
+        {
+          "name": "_Foundation",
+          "type": "FoundationApi* const",
+          "value": "",
+          "description": "Foundation服务入口，释放任务所有者后再解绑。"
+        }
+      ],
+      "errors": [],
+      "threading": "由编辑器主线程装配和调度，不能跨线程调用界面或在更新钩子里轮询业务模块。",
+      "lifetime": "接口和上下文由宿主持有，插件仅在自身有效阶段借用。Release中先解绑监听与扩展。",
+      "usage": "宿主构造时依次传入FoundationApi与GameSproutViewApi指针。模块用_Foundation提交后台工作，用_EditorApi查询公开服务。",
+      "example": "auto* query = api._EditorApi;\nif (!query) return;"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "edmod-6f2ee7a5d0a8610ea0e0",
+  "name": "ISelectionManager::SetAssetSelection",
+  "description": "提交新的资源选择集合。",
+  "order": 31,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISelectionManager::SetAssetSelection",
+      "header": "ISelectionManager.h",
+      "source": "GameSprout/Module/Interface/ISelectionManager.h",
+      "signatures": [
+        {
+          "line": 31,
+          "condition": "",
+          "declaration": "virtual void SetAssetSelection(const std::vector<ProjectAssetSelection> & selection) = 0;",
+          "parameters": [
+            {
+              "name": "selection",
+              "type": "const std::vector<ProjectAssetSelection>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前选择的值快照。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。提交新的资源选择集合。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "先注册再读取当前选择。场景身份不可跨世界使用，源资源与子资源按GUID、LocalID区分。",
+      "example": "void example(ISelectionManager& service, const std::vector<ProjectAssetSelection>& selection) {\n    service.SetAssetSelection(selection);\n}"
+    }
+  }
+}

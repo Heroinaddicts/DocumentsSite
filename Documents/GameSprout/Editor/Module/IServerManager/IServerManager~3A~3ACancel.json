@@ -1,0 +1,47 @@
+{
+  "id": "edmod-8b50f76d9a6216c0305c",
+  "name": "IServerManager::Cancel",
+  "description": "申请取消指定请求并停止结果与进度投递，已提交部署不会删除。",
+  "order": 190,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IServerManager::Cancel",
+      "header": "IServerManager.h",
+      "source": "GameSprout/Module/Interface/IServerManager.h",
+      "signatures": [
+        {
+          "line": 190,
+          "condition": "",
+          "declaration": "virtual void Cancel(std::uint64_t requestId) = 0;",
+          "parameters": [
+            {
+              "name": "requestId",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "受理时分配的请求编号。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。申请取消指定请求并停止结果与进度投递，已提交部署不会删除。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "一次只处理一个请求。部署忽略草稿字段，使用已登记ID及保存的WorkDir。请求槽释放后报告取消，已提交的版本不会回滚。Linux联调走IRemotePlay。",
+      "example": "void example(IServerManager& service, std::uint64_t requestId) {\n    service.Cancel(requestId);\n}"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "id": "edmod-2caa58564c5a0ad8067e",
+  "name": "ISceneManager::EditObjectDocuments",
+  "description": "一次提交节点编辑、删除、插入、注解和关联源变更。",
+  "order": 226,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneManager::EditObjectDocuments",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 226,
+          "condition": "",
+          "declaration": "virtual bool EditObjectDocuments(const SceneDocumentBatchEdit&,std::string& error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const SceneDocumentBatchEdit&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "用场景FileID组织批量更新、删除和插入。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示整批节点、注解与关联源变更已提交到同一历史。false时按error排查文档或源冲突。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "关联源不再是已登记的植被块或原型，或当前字节与基准不一致。",
+          "effect": "拒绝冲突的提交或历史重放。同步重导入受理后仍须通过资源事件确认实际发布。"
+        }
+      ],
+      "threading": "主线程执行文档事务，编辑回调不重入场景管理器。耗时准备由任务系统处理。",
+      "lifetime": "运行对象指针属于活动世界，切换或重建后重新解析。历史中的函数可能多次执行，捕获稳定身份与值。",
+      "usage": "现有节点用场景FileID，插入子树使用独立文档ID。注解和节点回调只处理值数据，不重入场景服务或操作运行时对象。",
+      "example": "void example(ISceneManager& service, const SceneDocumentBatchEdit& arg1) {\n    std::string error;\n    if (!service.EditObjectDocuments(arg1, error)) return;\n}"
+    }
+  }
+}

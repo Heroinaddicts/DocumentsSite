@@ -1,0 +1,35 @@
+{
+  "id": "edmod-e337580b56865c23f761",
+  "name": "IRemotePlay::Read",
+  "description": "按值读取本局状态，只有Ready才使用直连端点。",
+  "order": 174,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IRemotePlay::Read",
+      "header": "IServerManager.h",
+      "source": "GameSprout/Module/Interface/IServerManager.h",
+      "signatures": [
+        {
+          "line": 174,
+          "condition": "",
+          "declaration": "virtual RemotePlaySnapshot Read() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "RemotePlaySnapshot",
+              "description": "按值读取本局状态，只有Ready才使用直连端点，按值返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "接口支持跨线程使用。由会话工作任务发起操作，主线程不阻塞等待。",
+      "lifetime": "以共享指针保持本局邮箱。停止后等待Released或Failed，再回收本局独占的暂存包。",
+      "usage": "POSIX目标先调用ProbePlatform并等到Idle且Platform为linux-amd64。Windows目标等待端口检查进入Idle。启动后仅在Ready使用DirectIPv4和远端Port，清单保留到终态。",
+      "example": "void onSessionChange(IRemotePlay& remote) {\n    const auto state = remote.Read();\n    if (state.Phase != RemotePlayPhase::Ready || !state.Port) return;\n    if (!ServerProfile::ValidDirectIPv4(state.DirectIPv4)) return;\n    const auto host = state.DirectIPv4;\n    const auto gamePort = state.Port;\n}"
+    }
+  }
+}

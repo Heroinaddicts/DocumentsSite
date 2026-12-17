@@ -1,0 +1,52 @@
+{
+  "id": "edview-bea52fb98ebffe8f9766",
+  "name": "InspectorPanel::Validate",
+  "description": "校验草稿以更新应用按钮与错误说明。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "InspectorPanel::Validate",
+      "header": "InspectorPanel.h",
+      "source": "GameSprout/View/Interface/InspectorPanel.h",
+      "signatures": [
+        {
+          "line": 61,
+          "condition": "",
+          "declaration": "virtual bool Validate(std::string& error) const;",
+          "parameters": [
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "不通过原因，成功时应清空",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "通过返回 true，失败返回 false。默认清空错误并通过。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "校验不通过",
+          "effect": "禁用应用并优先展示校验说明。"
+        }
+      ],
+      "threading": "由检查器在 Qt 主线程调用或接收。选择变更可能导致页面刷新，回调结束后重新确认目标。",
+      "lifetime": "错误字符串由调用方持有，不在异步任务中保存其引用。草稿随当前面板管理。",
+      "usage": "可以多次触发，保持只读。应用时仍应校验身份及业务约束。",
+      "example": "void Example(InspectorPanel& ui) {\n    std::string error;\n    if (!ui.Validate(error)) qWarning() << QString::fromStdString(error);\n}"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "edmod-c273ddc0d8a27812aa21",
+  "name": "TerrainScatterMode",
+  "description": "选择散布笔触操作。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "TerrainScatterMode",
+      "header": "ITerrainScatter.h",
+      "source": "GameSprout/Module/Interface/ITerrainScatter.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "enum class TerrainScatterMode { Paint, Erase };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Paint",
+          "type": "TerrainScatterMode",
+          "value": "0",
+          "description": "创建候选实例。"
+        },
+        {
+          "name": "Erase",
+          "type": "TerrainScatterMode",
+          "value": "1",
+          "description": "按同一地形、来源和用途擦除。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "按地形放置、来源和用途区分归属。成功提交的非空笔触进入场景历史，跨块移动按元素重映射更新选择。",
+      "example": "constexpr TerrainScatterMode selected = TerrainScatterMode::Paint;"
+    }
+  }
+}

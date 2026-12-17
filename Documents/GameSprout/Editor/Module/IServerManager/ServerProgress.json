@@ -1,0 +1,54 @@
+{
+  "id": "edmod-9ae01c768f4993f1ac64",
+  "name": "ServerProgress",
+  "description": "按请求标识关联文件传输进度。",
+  "order": 71,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ServerProgress",
+      "header": "IServerManager.h",
+      "source": "GameSprout/Module/Interface/IServerManager.h",
+      "signatures": [
+        {
+          "line": 71,
+          "condition": "",
+          "declaration": "struct ServerProgress {\n    std::uint64_t RequestId = 0, CompletedBytes = 0, TotalBytes = 0;\n    std::string Message;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "RequestId",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "发起时返回的请求编号。"
+        },
+        {
+          "name": "CompletedBytes",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "已完成字节数。"
+        },
+        {
+          "name": "TotalBytes",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "总字节数，检查输入时可为零。"
+        },
+        {
+          "name": "Message",
+          "type": "std::string",
+          "value": "",
+          "description": "当前阶段说明。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "使用登记ID定位目标。目录操作的请求号关联进度和完成，登录凭据不得写入日志，指纹须用户明确核对。",
+      "example": "void inspect(const ServerProgress& data) {\n    const auto& field1 = data.RequestId;\n    const auto& field2 = data.CompletedBytes;\n    const auto& field3 = data.TotalBytes;\n}"
+    }
+  }
+}

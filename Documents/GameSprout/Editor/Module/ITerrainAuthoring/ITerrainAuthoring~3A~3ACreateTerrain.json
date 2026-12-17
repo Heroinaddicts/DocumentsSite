@@ -1,0 +1,193 @@
+{
+  "id": "edmod-1e3322cabf29c7821d2a",
+  "name": "ITerrainAuthoring::CreateTerrain",
+  "description": "在Assets内创建指定X和Z块数的地形，可选基础材质。",
+  "order": 123,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ITerrainAuthoring::CreateTerrain",
+      "header": "ITerrainAuthoring.h",
+      "source": "GameSprout/Module/Interface/ITerrainAuthoring.h",
+      "signatures": [
+        {
+          "line": 123,
+          "condition": "",
+          "declaration": "virtual bool CreateTerrain(const std::string& assetPath,std::uint32_t cellsPerChunk,float cellSize, std::uint32_t chunksX,std::uint32_t chunksZ,std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "assetPath",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "目标地形源路径。",
+              "constraints": []
+            },
+            {
+              "name": "cellsPerChunk",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "每块单轴网格单元数量。",
+              "constraints": []
+            },
+            {
+              "name": "cellSize",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "米",
+              "description": "相邻采样点的间距。",
+              "constraints": []
+            },
+            {
+              "name": "chunksX",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "块",
+              "description": "沿X方向的块数。",
+              "constraints": []
+            },
+            {
+              "name": "chunksZ",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "块",
+              "description": "沿Z方向的块数。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示已创建指定分块尺寸的地形源。放置前检查导入及CanPlace。false时读取error。"
+            }
+          ]
+        },
+        {
+          "line": 127,
+          "condition": "",
+          "declaration": "virtual bool CreateTerrain(const std::string& assetPath,std::uint32_t cellsPerChunk,float cellSize, std::uint32_t chunksX,std::uint32_t chunksZ,const GameSproutRuntime::ResourceReference& baseMaterial,std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "assetPath",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "目标地形源路径。",
+              "constraints": []
+            },
+            {
+              "name": "cellsPerChunk",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "每块单轴网格单元数量。",
+              "constraints": []
+            },
+            {
+              "name": "cellSize",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "米",
+              "description": "相邻采样点的间距。",
+              "constraints": []
+            },
+            {
+              "name": "chunksX",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "块",
+              "description": "沿X方向的块数。",
+              "constraints": []
+            },
+            {
+              "name": "chunksZ",
+              "type": "std::uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "块",
+              "description": "沿Z方向的块数。",
+              "constraints": []
+            },
+            {
+              "name": "baseMaterial",
+              "type": "const GameSproutRuntime::ResourceReference&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "作为基础层的材质资源引用。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示已创建指定分块尺寸的地形源。放置前检查导入及CanPlace。false时读取error。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "地形源有独立历史。笔触提交后仍需保存源，源已保存但导入失败时使用RetryImport，避免重复编辑。",
+      "example": "bool create(ITerrainAuthoring& terrain, const std::string& path,\n            const GameSproutRuntime::ResourceReference* material,\n            std::string& error) {\n    if (material) return terrain.CreateTerrain(path, 32, 1.0f, 5, 3, *material, error);\n    return terrain.CreateTerrain(path, 32, 1.0f, 5, 3, error);\n}"
+    }
+  }
+}

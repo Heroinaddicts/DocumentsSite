@@ -1,0 +1,35 @@
+{
+  "id": "edview-3e7237a79a3e9404b2d6",
+  "name": "IInspectorUI::HasPendingChanges",
+  "description": "查询当前主页面是否报告未应用改动。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IInspectorUI::HasPendingChanges",
+      "header": "IInspectorUI.h",
+      "source": "GameSprout/View/Interface/IInspectorUI.h",
+      "signatures": [
+        {
+          "line": 23,
+          "condition": "",
+          "declaration": "virtual bool HasPendingChanges() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "活动页存在且其 HasPendingChanges 为真时返回 true，无页面返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "扩展实例由功能 View 持有，页面由 Qt 父控件持有。先注销扩展再销毁实现。切换目标或 Deactivate 后不保留资源或运行节点指针。",
+      "usage": "用于判断切换目标是否需要确认。只反映该面板草稿，不等于场景整体的保存状态。",
+      "example": "void Example(IInspectorUI& ui) {\n    if (ui.HasPendingChanges()) ui.Show();\n}"
+    }
+  }
+}

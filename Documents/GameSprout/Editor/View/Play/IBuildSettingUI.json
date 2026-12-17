@@ -1,0 +1,34 @@
+{
+  "id": "edview-69f3e06268b4fba02fb5",
+  "name": "IBuildSettingUI",
+  "description": "显示构建配置、发布操作和进度。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IBuildSettingUI",
+      "header": "IBuildSettingUI.h",
+      "source": "GameSprout/View/Interface/IBuildSettingUI.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "class IBuildSettingUI : public GameSproutEditor::IGameSproutView",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "界面尚未初始化",
+          "effect": "Show 无操作。构建终态应从服务事件获取。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程操作界面。",
+      "lifetime": "主界面由 BuildSettingUI 持有。Hide 会关闭输出目录、配置和工程输出相关的子对话框。",
+      "usage": "Show 打开构建设置。窗口从隐藏转为显示时还会刷新鸿蒙环境状态。独立服务器配置只能构建，不能构建后启动客户端。",
+      "example": "void Example(GameSproutEditor::GameSproutViewApi& editor) {\n    auto* view = editor.GetGameSproutView<IBuildSettingUI>(\"BuildSettingUI\");\n    if (!view) return;\n    view->Show();\n}"
+    }
+  }
+}

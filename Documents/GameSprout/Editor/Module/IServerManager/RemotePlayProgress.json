@@ -1,0 +1,48 @@
+{
+  "id": "edmod-aed056316672526c8e64",
+  "name": "RemotePlayProgress",
+  "description": "补充远程会话的传输阶段与可选进度。",
+  "order": 147,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "RemotePlayProgress",
+      "header": "IServerManager.h",
+      "source": "GameSprout/Module/Interface/IServerManager.h",
+      "signatures": [
+        {
+          "line": 147,
+          "condition": "",
+          "declaration": "struct RemotePlayProgress {\n    std::string Stage, Message;\n    std::optional<unsigned> Percent;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Stage",
+          "type": "std::string",
+          "value": "",
+          "description": "阶段标识。"
+        },
+        {
+          "name": "Message",
+          "type": "std::string",
+          "value": "",
+          "description": "与会话快照匹配的消息。"
+        },
+        {
+          "name": "Percent",
+          "type": "std::optional<unsigned int>",
+          "value": "",
+          "description": "总量已知时的上传百分比。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "使用登记ID定位目标。目录操作的请求号关联进度和完成，登录凭据不得写入日志，指纹须用户明确核对。",
+      "example": "void inspect(const RemotePlayProgress& data) {\n    const auto& field1 = data.Stage;\n    const auto& field2 = data.Message;\n    const auto& field3 = data.Percent;\n}"
+    }
+  }
+}

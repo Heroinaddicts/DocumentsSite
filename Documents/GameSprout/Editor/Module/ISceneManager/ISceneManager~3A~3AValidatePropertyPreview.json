@@ -1,0 +1,47 @@
+{
+  "id": "edmod-46527b577de110d18cc7",
+  "name": "ISceneManager::ValidatePropertyPreview",
+  "description": "校验属性预览的文档状态。",
+  "order": 184,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneManager::ValidatePropertyPreview",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 184,
+          "condition": "",
+          "declaration": "virtual bool ValidatePropertyPreview(std::string& error) const;",
+          "parameters": [
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "校验属性预览的文档状态。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "主线程执行文档事务，编辑回调不重入场景管理器。耗时准备由任务系统处理。",
+      "lifetime": "运行对象指针属于活动世界，切换或重建后重新解析。历史中的函数可能多次执行，捕获稳定身份与值。",
+      "usage": "使用当前场景运行ID定位活动对象，持久数据使用FileID。一次历史提交完成后再按事件更新界面，事务回调中禁止重入场景编辑。",
+      "example": "void example(ISceneManager& service) {\n    std::string error;\n    auto current = service.ValidatePropertyPreview(error);\n}"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "edmod-09c4da6481799a53667c",
+  "name": "ITerrainAuthoring::SampleTerrainHeight",
+  "description": "在世界X和Z坐标按拾取三角面采样高度，包含未提交修改。",
+  "order": 146,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ITerrainAuthoring::SampleTerrainHeight",
+      "header": "ITerrainAuthoring.h",
+      "source": "GameSprout/Module/Interface/ITerrainAuthoring.h",
+      "signatures": [
+        {
+          "line": 146,
+          "condition": "",
+          "declaration": "virtual bool SampleTerrainHeight(double worldX,double worldZ,double& worldY) const;",
+          "parameters": [
+            {
+              "name": "worldX",
+              "type": "double",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "米",
+              "description": "世界空间X坐标。",
+              "constraints": []
+            },
+            {
+              "name": "worldZ",
+              "type": "double",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "米",
+              "description": "世界空间Z坐标。",
+              "constraints": []
+            },
+            {
+              "name": "worldY",
+              "type": "double&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "米",
+              "description": "写入取样得到的世界高度。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true时worldY是当前三角地表的世界高度，包含未提交笔触。超出地形范围返回false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "地形源有独立历史。笔触提交后仍需保存源，源已保存但导入失败时使用RetryImport，避免重复编辑。",
+      "example": "void example(ITerrainAuthoring& service, double worldX, double worldZ, double& worldY) {\n    if (!service.SampleTerrainHeight(worldX, worldZ, worldY)) return;\n}"
+    }
+  }
+}

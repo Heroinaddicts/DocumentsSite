@@ -1,0 +1,47 @@
+{
+  "id": "edview-e57d6c3a031dbcc3f938",
+  "name": "IProjectAssetsUI::fDropProbe",
+  "description": "预判能否接受场景对象投放到资源目录。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "IProjectAssetsUI::fDropProbe",
+      "header": "IProjectAssetsUI.h",
+      "source": "GameSprout/View/Interface/IProjectAssetsUI.h",
+      "signatures": [
+        {
+          "line": 26,
+          "condition": "",
+          "declaration": "using fDropProbe = std::function<bool(const SceneObjectDropContext&)>;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const SceneObjectDropContext&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "拖动过程中的目标与来源身份值",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示愿意处理，false 继续检查下一个处理器。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "Launch 注册，Release 先按原 owner 注销全组扩展，再销毁捕获对象和页面。上下文只含身份值，执行操作前重新确认目标。",
+      "usage": "拖动时可重复调用，不能写入业务数据。投放前确认源会话仍然有效。示例仅演示初筛，实际需对照所属模块的许可判断。",
+      "example": "void Example(const SceneObjectDropContext& target) {\n    IProjectAssetsUI::fDropProbe probe = [](const auto& c) { return c.ObjectID != 0; };\n    if (!probe(target)) return;\n}"
+    }
+  }
+}

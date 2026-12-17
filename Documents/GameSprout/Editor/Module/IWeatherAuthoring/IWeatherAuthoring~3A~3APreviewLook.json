@@ -1,0 +1,80 @@
+{
+  "id": "edmod-2c79e3efa73f2cb1ba08",
+  "name": "IWeatherAuthoring::PreviewLook",
+  "description": "在给定过渡时间内预览天气外观。",
+  "order": 27,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IWeatherAuthoring::PreviewLook",
+      "header": "IWeatherAuthoring.h",
+      "source": "GameSprout/Module/Interface/IWeatherAuthoring.h",
+      "signatures": [
+        {
+          "line": 27,
+          "condition": "",
+          "declaration": "virtual bool PreviewLook(std::uint64_t,WeatherLook,float seconds,std::string&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "活动场景ID。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "WeatherLook",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "选择应用或预览的天气外观。",
+              "constraints": []
+            },
+            {
+              "name": "seconds",
+              "type": "float",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "秒",
+              "description": "天气外观过渡所用时间。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败时写入的原因。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示已请求天气外观预览，未写入作者配置。false时读取本次错误说明。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "将预览和作者数据分开。试看外观或时间后明确应用或重置，场景变动后重读预览能力。",
+      "example": "void example(IWeatherAuthoring& service, std::uint64_t arg1, WeatherLook arg2, float seconds, std::string& arg4) {\n    if (!service.PreviewLook(arg1, arg2, seconds, arg4)) return;\n}"
+    }
+  }
+}

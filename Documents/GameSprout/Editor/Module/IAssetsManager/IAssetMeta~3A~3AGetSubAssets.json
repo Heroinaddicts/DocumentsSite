@@ -1,0 +1,35 @@
+{
+  "id": "edmod-5b09eabfdc584cd4da68",
+  "name": "IAssetMeta::GetSubAssets",
+  "description": "列出此源已发布的子对象。",
+  "order": 506,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAssetMeta::GetSubAssets",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 506,
+          "condition": "",
+          "declaration": "virtual std::vector<IAsset *> GetSubAssets() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::vector<IAsset*>",
+              "description": "列出此源已发布的子对象，按值返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "返回的向量归调用方所有，内部指针仅供借用。源被移除、子资产重新发布或模块释放后重新查询。",
+      "usage": "只列出最近一次成功导入的有效子资源，排除主资源和历史身份记录。持续引用时保存GUID与LocalID。",
+      "example": "void example(IAssetMeta& service) {\n    auto current = service.GetSubAssets();\n}"
+    }
+  }
+}

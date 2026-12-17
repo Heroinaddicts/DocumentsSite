@@ -1,0 +1,29 @@
+{
+  "id": "edmod-62f2bda9e98ea3bc4a9b",
+  "name": "ILibraryBuildSnapshot",
+  "description": "为组包冻结每份资源对应的已发布清单。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ILibraryBuildSnapshot",
+      "header": "ILibraryManager.h",
+      "source": "GameSprout/Module/Interface/ILibraryManager.h",
+      "signatures": [
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "class ILibraryBuildSnapshot",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "主线程查询已发布清单。后台打包应先取得不可变清单快照，不能把数据库会话或借用产物指针送到工作线程。",
+      "example": "void example(ILibraryBuildSnapshot& library) {\n    const auto manifests = library.SnapshotManifests();\n    for (const auto& manifest : manifests) {\n        if (!manifest) continue;\n        const auto generation = manifest->Generation;\n        const auto files = manifest->Assets.size();\n    }\n}"
+    }
+  }
+}

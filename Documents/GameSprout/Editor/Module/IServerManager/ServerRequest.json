@@ -1,0 +1,72 @@
+{
+  "id": "edmod-c57a9751ce267ec389c6",
+  "name": "ServerRequest",
+  "description": "冻结一次测试、目录操作或独立部署请求。",
+  "order": 59,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ServerRequest",
+      "header": "IServerManager.h",
+      "source": "GameSprout/Module/Interface/IServerManager.h",
+      "signatures": [
+        {
+          "line": 59,
+          "condition": "",
+          "declaration": "struct ServerRequest {\n    ServerProfile Profile;\n    ServerOperation Operation = ServerOperation::Test;\n    std::string Path;\n    std::vector<ServerSecret> Secrets;\n    std::string ConfirmFingerprint;\n    std::string ConfirmId;\n    std::string BuildManifest;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Profile",
+          "type": "ServerProfile",
+          "value": "",
+          "description": "目标资料，部署仅使用已登记ID。"
+        },
+        {
+          "name": "Operation",
+          "type": "ServerOperation",
+          "value": "ServerOperation::Test",
+          "description": "操作类型。"
+        },
+        {
+          "name": "Path",
+          "type": "std::string",
+          "value": "",
+          "description": "列表或创建所用路径。"
+        },
+        {
+          "name": "Secrets",
+          "type": "std::vector<ServerSecret>",
+          "value": "",
+          "description": "临时凭据覆盖，缺省沿用已保存值。"
+        },
+        {
+          "name": "ConfirmFingerprint",
+          "type": "std::string",
+          "value": "",
+          "description": "用户明确确认后重试的指纹。"
+        },
+        {
+          "name": "ConfirmId",
+          "type": "std::string",
+          "value": "",
+          "description": "指纹所属的目标或跳板ID。"
+        },
+        {
+          "name": "BuildManifest",
+          "type": "std::string",
+          "value": "",
+          "description": "部署时可选的本机HostingBuild.json绝对路径，留空仅部署Hosting。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "一次只处理一个请求。部署忽略草稿字段，使用已登记ID及保存的WorkDir。请求槽释放后报告取消，已提交的版本不会回滚。Linux联调走IRemotePlay。",
+      "example": "void deploy(IServerManager& servers, const std::string& registeredId,\n            const std::string& absoluteManifest) {\n    ServerRequest req;\n    req.Profile.Id = registeredId;\n    req.Operation = ServerOperation::Deploy;\n    req.BuildManifest = absoluteManifest;\n    std::string error;\n    const auto id = servers.Start(req, error);\n    if (!id) return;\n    // 监听者按id匹配OnServerResult，成功路径在result.Path。\n}"
+    }
+  }
+}

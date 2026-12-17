@@ -1,0 +1,66 @@
+{
+  "id": "edmod-2845e3f808a0fa269d6d",
+  "name": "TerrainVegetationPlant",
+  "description": "用宿主和局部株号定位单株。",
+  "order": 80,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "TerrainVegetationPlant",
+      "header": "ITerrainScatter.h",
+      "source": "GameSprout/Module/Interface/ITerrainScatter.h",
+      "signatures": [
+        {
+          "line": 80,
+          "condition": "",
+          "declaration": "struct TerrainVegetationPlant {\n    std::uint64_t SceneID=0,FileID=0,InstanceID=0;\n    GameSproutRuntime::Mat4d WorldTransform;\n    GameSproutRuntime::ResourceReference Cell,Prototype;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "SceneID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "场景ID。"
+        },
+        {
+          "name": "FileID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "宿主文件ID。"
+        },
+        {
+          "name": "InstanceID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "宿主内唯一株号。"
+        },
+        {
+          "name": "WorldTransform",
+          "type": "GameSproutRuntime::Mat4d",
+          "value": "",
+          "description": "双精度世界变换。"
+        },
+        {
+          "name": "Cell",
+          "type": "GameSproutRuntime::ResourceReference",
+          "value": "",
+          "description": "所属外置块。"
+        },
+        {
+          "name": "Prototype",
+          "type": "GameSproutRuntime::ResourceReference",
+          "value": "",
+          "description": "共享原型引用。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "按地形放置、来源和用途区分归属。成功提交的非空笔触进入场景历史，跨块移动按元素重映射更新选择。",
+      "example": "void inspect(const TerrainVegetationPlant& data) {\n    const auto& field1 = data.SceneID;\n    const auto& field2 = data.FileID;\n    const auto& field3 = data.InstanceID;\n}"
+    }
+  }
+}

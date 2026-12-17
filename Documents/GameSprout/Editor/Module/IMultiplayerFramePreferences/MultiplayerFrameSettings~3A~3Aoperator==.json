@@ -1,0 +1,47 @@
+{
+  "id": "edmod-0e5c209117f6fbd5957b",
+  "name": "MultiplayerFrameSettings::operator==",
+  "description": "逐字段比较两个MultiplayerFrameSettings值是否相等。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "MultiplayerFrameSettings::operator==",
+      "header": "IMultiplayerFramePreferences.h",
+      "source": "GameSprout/Module/Interface/IMultiplayerFramePreferences.h",
+      "signatures": [
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "bool operator==(const MultiplayerFrameSettings&) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const MultiplayerFrameSettings&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "同类型的比较对象。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "逐字段比较两个MultiplayerFrameSettings值是否相等。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "从IMultiplayerSession获取可选扩展。保存失败保留之前的设置，Invalid时需先明确保存有效设置再启动窗口客户端。",
+      "example": "bool compare(const MultiplayerFrameSettings& left, const MultiplayerFrameSettings& right) {\n    return left == right;\n}"
+    }
+  }
+}

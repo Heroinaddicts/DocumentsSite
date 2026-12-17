@@ -1,0 +1,48 @@
+{
+  "id": "edmod-b3151a30e723202ed371",
+  "name": "UIRectAuthoringValues",
+  "description": "记录界面矩形变换的预览值。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "UIRectAuthoringValues",
+      "header": "IUIAuthoring.h",
+      "source": "GameSprout/Module/Interface/IUIAuthoring.h",
+      "signatures": [
+        {
+          "line": 16,
+          "condition": "",
+          "declaration": "struct UIRectAuthoringValues {\n    GameSproutRuntime::Vector2 AnchoredPosition;\n    GameSproutRuntime::Vector2 SizeDelta;\n    GameSproutRuntime::Quaternion LocalRotation;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "AnchoredPosition",
+          "type": "GameSproutRuntime::Vector2",
+          "value": "",
+          "description": "相对锚点的位置。"
+        },
+        {
+          "name": "SizeDelta",
+          "type": "GameSproutRuntime::Vector2",
+          "value": "",
+          "description": "相对锚点的尺寸差。"
+        },
+        {
+          "name": "LocalRotation",
+          "type": "GameSproutRuntime::Quaternion",
+          "value": "",
+          "description": "本地旋转。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "先校验可编辑场景和父级。矩形拖动使用连续预览，结束时一次提交或取消。",
+      "example": "void inspect(const UIRectAuthoringValues& data) {\n    const auto& field1 = data.AnchoredPosition;\n    const auto& field2 = data.SizeDelta;\n    const auto& field3 = data.LocalRotation;\n}"
+    }
+  }
+}

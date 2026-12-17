@@ -1,0 +1,47 @@
+{
+  "id": "edview-d1b5f3e381c8080416db",
+  "name": "IIDEMenu::SetEnabled",
+  "description": "设置菜单操作当前是否可用。",
+  "order": 24,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEMenu::SetEnabled",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 28,
+          "condition": "",
+          "declaration": "virtual void SetEnabled(bool enabled);",
+          "parameters": [
+            {
+              "name": "enabled",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "true 允许触发，false 灰显",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。设置菜单操作当前是否可用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "菜单由窗口或面板持有。卸载功能前清空叶子回调并禁用菜单，不自行 delete。",
+      "usage": "依据业务状态事件更新。禁用并未释放函数指针，卸载时还需清空回调。接口默认实现不处理。",
+      "example": "void Example(IIDEMenu& ui, bool canSave) {\n    ui.SetEnabled(canSave);\n}"
+    }
+  }
+}

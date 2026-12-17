@@ -1,0 +1,52 @@
+{
+  "id": "agenteditor-iagentcontext-createtooldefine",
+  "name": "IAgentContext::CreateToolDefine",
+  "description": "预留的纯虚方法。按命令名请求一个可继续填写参数说明的工具定义。",
+  "order": 51,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAgentContext::CreateToolDefine",
+      "header": "IAgentContextCreator.h",
+      "source": "GameSprout/Module/Interface/IAgentContextCreator.h",
+      "signatures": [
+        {
+          "line": 46,
+          "condition": "",
+          "declaration": "virtual IAgentToolDefine * CreateToolDefine(const QString & cmd) = 0;",
+          "parameters": [
+            {
+              "name": "cmd",
+              "type": "const QString &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "工具命令名。具体实现决定可用名称、大小写规则和重复名称的处理方式。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IAgentToolDefine *",
+              "description": "工具定义指针，供调用 AddArgsDefine。未声明非空保证或所有权转移。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "返回 nullptr。",
+          "effect": "没有可供后续调用的定义。不要解引用，失败原因由实现说明。"
+        }
+      ],
+      "threading": "方法可以修改上下文。创建和填写定义时遵循上下文实现的线程约定。",
+      "lifetime": "cmd 在调用期间须有效。头文件没有规定字符串是否被复制、工具定义由谁释放或可保留多久。示例按提供方持有对象的约定使用。",
+      "usage": "由外部提供 IAgentContext 实现和有效命令名。先检查返回指针，再登记参数。工具定义接口只描述参数，没有公开注册编辑器 IPC 命令或执行工具的入口。",
+      "example": "#include \"IAgentContextCreator.h\"\n\nvoid DefinePageSize(IAgentContext& context, const QString& command) {\n    if (auto* def = context.CreateToolDefine(command)) {\n        def->AddArgsDefine(QStringLiteral(\"limit\"), eAgentValue::UInt32,\n                           QStringLiteral(\"每页条数\"));\n    }\n}"
+    }
+  }
+}

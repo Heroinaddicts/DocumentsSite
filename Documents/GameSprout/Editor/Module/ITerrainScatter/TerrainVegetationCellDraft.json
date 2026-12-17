@@ -1,0 +1,60 @@
+{
+  "id": "edmod-4a9e13866713247da22b",
+  "name": "TerrainVegetationCellDraft",
+  "description": "维护外置植被块与共享原型的关联。",
+  "order": 65,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "TerrainVegetationCellDraft",
+      "header": "ITerrainScatter.h",
+      "source": "GameSprout/Module/Interface/ITerrainScatter.h",
+      "signatures": [
+        {
+          "line": 65,
+          "condition": "",
+          "declaration": "struct TerrainVegetationCellDraft {\n    GameSproutRuntime::ResourceReference Asset,Prototype;\n    std::string Path,SourceHash;\n    std::vector<GameSproutRuntime::TerrainVegetationInstance> Instances;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Asset",
+          "type": "GameSproutRuntime::ResourceReference",
+          "value": "",
+          "description": "块资源引用。"
+        },
+        {
+          "name": "Prototype",
+          "type": "GameSproutRuntime::ResourceReference",
+          "value": "",
+          "description": "所用原型引用。"
+        },
+        {
+          "name": "Path",
+          "type": "std::string",
+          "value": "",
+          "description": "相对Assets路径。"
+        },
+        {
+          "name": "SourceHash",
+          "type": "std::string",
+          "value": "",
+          "description": "编辑前的内容摘要。"
+        },
+        {
+          "name": "Instances",
+          "type": "std::vector<GameSproutRuntime::TerrainVegetationInstance>",
+          "value": "",
+          "description": "含局部身份及变换的实例列表。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "按地形放置、来源和用途区分归属。成功提交的非空笔触进入场景历史，跨块移动按元素重映射更新选择。",
+      "example": "void inspect(const TerrainVegetationCellDraft& data) {\n    const auto& field1 = data.Asset;\n    const auto& field2 = data.Prototype;\n    const auto& field3 = data.Path;\n}"
+    }
+  }
+}

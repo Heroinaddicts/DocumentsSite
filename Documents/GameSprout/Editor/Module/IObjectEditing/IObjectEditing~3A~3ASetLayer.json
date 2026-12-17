@@ -1,0 +1,80 @@
+{
+  "id": "edmod-eee6291b1636a620dd2c",
+  "name": "IObjectEditing::SetLayer",
+  "description": "对对象及可选后代应用层编号。",
+  "order": 49,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IObjectEditing::SetLayer",
+      "header": "IObjectEditing.h",
+      "source": "GameSprout/Module/Interface/IObjectEditing.h",
+      "signatures": [
+        {
+          "line": 49,
+          "condition": "",
+          "declaration": "virtual bool SetLayer(const ObjectEditTarget&, std::uint8_t layer, bool includeChildren, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const ObjectEditTarget&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "定位本次属性编辑的场景、对象与组件。",
+              "constraints": []
+            },
+            {
+              "name": "layer",
+              "type": "std::uint8_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "对象层编号。",
+              "constraints": []
+            },
+            {
+              "name": "includeChildren",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "是否同时处理子对象。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示目标层已更新，是否联动后代由includeChildren决定。false时读取本次错误说明。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "一次性编辑提供执行和撤销操作。连续交互先Begin，再多次Preview，最后Commit或Cancel，失焦时也要结束事务。",
+      "example": "void example(IObjectEditing& service, const ObjectEditTarget& arg1, std::uint8_t layer, bool includeChildren) {\n    std::string error;\n    if (!service.SetLayer(arg1, layer, includeChildren, error)) return;\n}"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "edview-fd6f4a460a0626845111",
+  "name": "IIDEWindow::UnregisterLoadingStateCallback",
+  "description": "解除指定所有者的加载通知。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEWindow::UnregisterLoadingStateCallback",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 173,
+          "condition": "",
+          "declaration": "virtual void UnregisterLoadingStateCallback(const void* owner);",
+          "parameters": [
+            {
+              "name": "owner",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "原订阅者地址",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。解除指定所有者的加载通知。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在主窗初始化后由 Qt 主线程处理。工作线程通过模块事件报告进展，不直接更新遮罩。",
+      "lifetime": "主窗在 Initialize 后提供接口。由宿主持有，Release 之前注销自己的回调并撤下控件，之后不能再访问。",
+      "usage": "释放 owner 之前注销。未命中时不影响其他监听者，不改变加载引用数。",
+      "example": "void Example(IIDEWindow& ui, QWidget& owner) {\n    ui.UnregisterLoadingStateCallback(&owner);\n}"
+    }
+  }
+}

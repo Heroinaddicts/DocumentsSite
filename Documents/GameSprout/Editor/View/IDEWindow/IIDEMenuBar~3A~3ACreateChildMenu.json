@@ -1,0 +1,47 @@
+{
+  "id": "edview-f0c9ed6363fd2e6d84d7",
+  "name": "IIDEMenuBar::CreateChildMenu",
+  "description": "建立或复用顶层菜单。",
+  "order": 27,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEMenuBar::CreateChildMenu",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 38,
+          "condition": "",
+          "declaration": "virtual IIDEMenu * CreateChildMenu(const QString & name) = 0;",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "const QString &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "来自 .ui 的非空菜单标题",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IIDEMenu *",
+              "description": "返回借用的顶级菜单指针，空白标题返回 nullptr。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "菜单由窗口或面板持有。卸载功能前清空叶子回调并禁用菜单，不自行 delete。",
+      "usage": "可复用主窗内已有的菜单。同名功能集中到同一顶层，再在其下创建命令。",
+      "example": "void Example(IIDEMenuBar& ui, const QString& title) {\n    auto* root = ui.CreateChildMenu(title);\n    if (!root) return;\n}"
+    }
+  }
+}

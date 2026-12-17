@@ -1,0 +1,47 @@
+{
+  "id": "edmod-83a685e516f962b2eb36",
+  "name": "TerrainScatterGroup::operator==",
+  "description": "逐字段比较两个TerrainScatterGroup值是否相等。",
+  "order": 49,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "TerrainScatterGroup::operator==",
+      "header": "ITerrainScatter.h",
+      "source": "GameSprout/Module/Interface/ITerrainScatter.h",
+      "signatures": [
+        {
+          "line": 49,
+          "condition": "",
+          "declaration": "bool operator==(const TerrainScatterGroup&) const=default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const TerrainScatterGroup&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "同类型的比较对象。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "逐字段比较两个TerrainScatterGroup值是否相等。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "按地形放置、来源和用途区分归属。成功提交的非空笔触进入场景历史，跨块移动按元素重映射更新选择。",
+      "example": "bool compare(const TerrainScatterGroup& left, const TerrainScatterGroup& right) {\n    return left == right;\n}"
+    }
+  }
+}

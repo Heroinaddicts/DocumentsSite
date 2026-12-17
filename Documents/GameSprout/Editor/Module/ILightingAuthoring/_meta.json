@@ -1,0 +1,6 @@
+{
+  "id": "edmod-f5624367eda77eba3568",
+  "name": "ILightingAuthoring",
+  "description": "灯光和环境光照。创建前核对编辑能力，修改时使用当前对象与组件身份。编辑成功后跟随场景事件更新显示。",
+  "order": 200
+}

@@ -1,0 +1,47 @@
+{
+  "id": "edmod-70cbdd98cf307b16928b",
+  "name": "IPlayModeListener::OnPlayModeStateChanged",
+  "description": "接收编辑、进入播放、运行、暂停和退出状态变化。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IPlayModeListener::OnPlayModeStateChanged",
+      "header": "IPlayMode.h",
+      "source": "GameSprout/Module/Interface/IPlayMode.h",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "virtual void OnPlayModeStateChanged(const PlayModeState&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const PlayModeState&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "描述播放模式及最近失败原因。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。接收编辑、进入播放、运行、暂停和退出状态变化。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "主线程提交控制请求，以状态事件区分进入中、运行、暂停和退出。切换世界时释放旧运行对象引用。先登记监听，再取得初始状态。",
+      "example": "void example(IPlayModeListener& service, const PlayModeState& arg1) {\n    service.OnPlayModeStateChanged(arg1);\n}"
+    }
+  }
+}

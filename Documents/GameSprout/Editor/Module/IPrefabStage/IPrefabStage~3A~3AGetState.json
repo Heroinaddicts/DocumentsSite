@@ -1,0 +1,35 @@
+{
+  "id": "edmod-c4e1fec51e79cee50afa",
+  "name": "IPrefabStage::GetState",
+  "description": "读取当前临时文档状态。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IPrefabStage::GetState",
+      "header": "IPrefabStage.h",
+      "source": "GameSprout/Module/Interface/IPrefabStage.h",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "virtual PrefabStageState GetState() const=0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "PrefabStageState",
+              "description": "读取当前临时文档状态，按值返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "编辑期间主场景挂起。先处理未保存变更及外部冲突，关闭后按场景事件重新取得主场景对象。",
+      "example": "void example(IPrefabStage& service) {\n    auto current = service.GetState();\n}"
+    }
+  }
+}

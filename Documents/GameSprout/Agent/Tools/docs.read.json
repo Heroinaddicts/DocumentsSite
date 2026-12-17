@@ -1,0 +1,152 @@
+{
+  "id": "agenttools-docs-read",
+  "name": "docs.read",
+  "description": "基础工具。按文章 ID 读取一个可见章节的完整 Markdown，并附带知识包版本信息。",
+  "order": 13,
+  "api": {
+    "RPC": {
+      "kind": "request",
+      "service": "gamesprout",
+      "method": "docs.read",
+      "source": "GameSprout/Tools/Developer/mcp_server.py",
+      "access": [
+        {
+          "audience": "Internal",
+          "routing": "instance",
+          "permission": "本地 MCP 客户端通过 stdio 连接指定的 gamesprout 进程。启动 mcp_server.py 时须传 --bundle <知识包目录>。",
+          "example": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"docs.read\",\"arguments\":{\"id\":\"Scripting/Component\"}}}"
+        }
+      ],
+      "timeoutMs": null,
+      "request": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "字符",
+          "min": "1",
+          "max": "160",
+          "enum": [],
+          "description": "原样传入 docs.search 的 items[].id，省略 .md。区分大小写。至少包含一个非空白字符。"
+        }
+      ],
+      "response": [
+        {
+          "name": "content_hash",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "生成包内容的 SHA-256，计算时排除 content_hash 字段。"
+        },
+        {
+          "name": "audience",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "game",
+            "editor",
+            "engine"
+          ],
+          "description": "所读文章自身的读者分区。editor 或 engine 客户端读取游戏手册时这里仍为 game。"
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "offline-sdk"
+          ],
+          "description": "数据来自加载的离线知识包。"
+        },
+        {
+          "name": "sdk_hash",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "Runtime 和 Player 两个 Api 目录下头文件的 SHA-256，包含相对路径及统一为 LF 的文件内容。"
+        },
+        {
+          "name": "runtime_abi",
+          "type": "integer",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "生成知识包时索引到的 RuntimeABIVersion。"
+        },
+        {
+          "name": "script_abi",
+          "type": "integer",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "生成知识包时索引到的 ScriptModuleABIVersion。"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "命中的文章 ID，使用正斜杠分隔子目录。"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "文章首行去除标题标记后的标题。"
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "含首行标题及代码块的完整 Markdown 文本。"
+        }
+      ],
+      "event": [],
+      "errors": [],
+      "idempotency": "只读，同一进程使用启动时载入的知识包和读者范围。相同输入的结果稳定。",
+      "retry": "核对参数和当前读者范围后可重查。更换知识包或启动参数后需重启服务。",
+      "cancel": "不提供独立的取消工具。调用端可停止等待，服务端可能已完成查询。",
+      "usage": "先从 docs.search 或 api.find_examples 的 document 字段取 ID。这里不接受资源 URI 或任意文件路径。请用 sdk.version 查询进程读者范围，当前响应的 audience 由具体文章覆盖。\n\n示例通过 tools/call 调用。请求表对应 params.arguments，拒绝额外参数。响应表对应成功返回的 result.structuredContent。失败先查 result.isError 和 content[0].text。ID 不存在或文章对当前读者不可见时均返回 Unknown or unavailable document ID for this audience。",
+      "exampleRequest": "{\"id\":\"Scripting/Component\"}",
+      "exampleResponse": "{\"content_hash\":\"f7f3f5df1de5a05304ab2013383bb99fd0c5db3458ec840505a73b99e2ebecc2\",\"audience\":\"game\",\"source\":\"offline-sdk\",\"sdk_hash\":\"6097b100c6421774fcb212317355340f660b8080d87a4454a16d1b5792f1a6b9\",\"runtime_abi\":7,\"script_abi\":18,\"id\":\"Scripting/Component\",\"title\":\"编写并验证 C++ 组件\",\"body\":\"# 编写并验证 C++ 组件\\n\\n从[第三人称工程](../GettingStarted/Playground.md)开始，在 Project 的 Create → Script → Script 创建一个组件。编辑器生成同名头文件、实现文件和资源身份。保留生成的构造函数、工厂友元和类后的 `GAMESPROUT_SCRIPT` 标记。要创建跨对象共享的游戏服务时，选 Module，并使用模板生成的 `GAMESPROUT_REGIST_MODULE`。这两种类型都由 GameLogic 提供。\\n\\n## 跟着实际组件读一次\\n\\n打开 [ThirdPersonCharacter.h](../../GameSprout/Examples/ThirdPerson/Assets/Scripts/ThirdPersonCharacter.h) 和[实现](../../GameSprout/Examples/ThirdPerson/Assets/Scripts/ThirdPersonCharacter.cpp)。先看 Body、Collider 和 Visual，再看 WalkSpeed、RunSpeed 和 JumpSpeed。一个字段是运行时对象引用还是一个资源引用，决定了它需要从场景还是 Project 赋值。\\n\\n| 阶段 | 角色脚本的处理 | 容易忽略的情况 |\\n| --- | --- | --- |\\n| OnCreate、OnInitialized | 建立本次脚本状态并检查组件引用 | 组件可能没有赋值，先检查再使用 |\\n| EarlyUpdate | 记录输入方向和跳跃按键边沿 | 显示帧与固定步不是一一对应的 |\\n| FixedUpdate | 应用水平速度，检查地面并消费跳跃请求 | 不能每步覆盖重力形成的竖直速度 |\\n| Update | 更新可见姿态与动画 | 物理根与 Visual 的朝向可以独立 |\\n| OnRelease | 清理本次运行状态 | 不跨 Play 会话保存借用指针 |\\n\\n## 做一次小改动\\n\\n停止播放，在 Player 实例的角色组件把 RunSpeed 调低到接近 WalkSpeed，保存编辑场景。重新运行，比较按住 Shift 前后的移动速度。如果只修改头文件默认值，已经序列化的场景字段可能仍使用保存值。初次添加新类型时，在编译成功后选中对象，在添加组件中查找对应名称，再绑定必需引用。\\n\\n## 组件没有出现时\\n\\n1. 检查类名、头文件后的注册宏以及 .h.meta 的 GUID 是否唯一。不要手填生成的类型表。\\n2. 查看编译诊断和候选库的 `GameLogic.schema.json`。成功记录的版本和摘要应与候选文件匹配。\\n3. 查询正在运行的 Editor 的 `scripts.build_status`。上次成功、仍有改动、正在编译及重载被阻塞可能同时出现。停止播放后再确认加载结果。\\n4. 若仍失败，保留第一条编译错误、项目路径和 SDK 版本。去[脚本工作流](../../GameSprout/Module/ScriptEditor/README.md)检查加载槽、ABI 和类型登记。\\n\"}",
+      "exampleEvent": ""
+    }
+  }
+}

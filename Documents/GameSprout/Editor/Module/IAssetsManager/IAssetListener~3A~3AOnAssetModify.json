@@ -1,0 +1,47 @@
+{
+  "id": "edmod-3f7293f6965fa1dad416",
+  "name": "IAssetListener::OnAssetModify",
+  "description": "接收源移动、导入状态或子资源变化，移动时检查OldPath。",
+  "order": 540,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAssetListener::OnAssetModify",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 540,
+          "condition": "",
+          "declaration": "virtual void OnAssetModify(const AssetEvent & event) = 0;",
+          "parameters": [
+            {
+              "name": "event",
+              "type": "const AssetEvent&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次变更事件。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。接收源移动、导入状态或子资源变化，移动时检查OldPath。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "监听事件不回放历史。在主线程Update派发时，查询得到最新状态。仅移动或重命名时OldPath非空，删除时按事件快照清除旧选择。",
+      "example": "void example(IAssetListener& service, const AssetEvent& event) {\n    service.OnAssetModify(event);\n}"
+    }
+  }
+}

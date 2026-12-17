@@ -1,0 +1,6 @@
+{
+  "id": "edview-group-docking",
+  "name": "Docking",
+  "description": "停靠布局、可见性与右键菜单。",
+  "order": 20
+}

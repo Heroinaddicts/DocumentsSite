@@ -1,0 +1,115 @@
+{
+  "id": "agenttools-assets-search",
+  "name": "assets.search",
+  "description": "工程工具。按不含 .meta 后缀的相对资源路径搜索，返回磁盘元数据记录的 GUID 和导入器。",
+  "order": 21,
+  "api": {
+    "RPC": {
+      "kind": "request",
+      "service": "gamesprout",
+      "method": "assets.search",
+      "source": "GameSprout/Tools/Developer/project_access.py",
+      "access": [
+        {
+          "audience": "Internal",
+          "routing": "instance",
+          "permission": "本地 MCP 客户端通过 stdio 连接指定的 gamesprout 进程。启动 mcp_server.py 时须传 --bundle <知识包目录>。再传 --project <工程绝对路径>。Assets 必须是目录，解析后须位于授权工程内。",
+          "example": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"assets.search\",\"arguments\":{\"query\":\"ThirdPersonCamera.h\"}}}"
+        }
+      ],
+      "timeoutMs": null,
+      "request": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "字符",
+          "min": "1",
+          "max": "160",
+          "enum": [],
+          "description": "对包含 Assets/ 前缀的正斜杠路径执行不区分大小写的整串子串匹配。空格参与匹配。至少包含一个非空白字符。"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "defaultValue": "6",
+          "unit": "项",
+          "min": "1",
+          "max": "25",
+          "enum": [],
+          "description": "最多返回的匹配项数。"
+        }
+      ],
+      "response": [
+        {
+          "name": "source",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "disk"
+          ],
+          "description": "读取授权工程的磁盘信息。"
+        },
+        {
+          "name": "items",
+          "type": "array",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "按目录遍历顺序返回，当前目录内文件与子目录分别排序。无匹配时为空。"
+        },
+        {
+          "name": "items[].path",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "相对于工程根的资源路径，已移除末尾 .meta。"
+        },
+        {
+          "name": "items[].guid",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "字符",
+          "min": "32",
+          "max": "32",
+          "enum": [],
+          "description": "读取 Guid 原文。查询只校验 32 位十六进制字符，未检查全零值。"
+        },
+        {
+          "name": "items[].importer",
+          "type": "JSON",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "原样返回 ImporterType，通常为字符串，字段缺失时为 null。"
+        }
+      ],
+      "event": [],
+      "errors": [],
+      "idempotency": "只读，每次重新读取对应数据。磁盘内容改变会影响结果。",
+      "retry": "先确认工程、授权和数据状态。修正原因后可重新查询。",
+      "cancel": "没有配套的取消工具。停止等待不保证后台读取已经结束。",
+      "usage": "从 tools/list 确认已授权此工具。只遍历 Assets 内文件名以 .meta 结尾的记录。路径命中后才读取内容，要求 Version 为 1。单文件上限 16 MiB，解析后的路径必须在工程内。达到 limit 后停止，没有翻页或总数。结果无法证明源文件仍存在或已导入，现场导入状态需另查 assets.import_status。\n\n示例通过 tools/call 调用。请求表对应 params.arguments，拒绝额外参数。响应表对应成功返回的 result.structuredContent。失败先查 result.isError 和 content[0].text。命中的文件读取失败、JSON 无效、版本或 Guid 不符会使本次工具出错，之前已收集的部分结果不会返回。",
+      "exampleRequest": "{\"query\":\"ThirdPersonCamera.h\"}",
+      "exampleResponse": "{\"source\":\"disk\",\"items\":[{\"path\":\"Assets/Scripts/ThirdPersonCamera.h\",\"guid\":\"1349119f706a432ea716f963a18c2002\",\"importer\":\"Script\"}]}",
+      "exampleEvent": ""
+    }
+  }
+}

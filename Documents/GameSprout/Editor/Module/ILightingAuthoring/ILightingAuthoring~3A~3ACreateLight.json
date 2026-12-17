@@ -1,0 +1,96 @@
+{
+  "id": "edmod-a4af3133bbdee7cd6674",
+  "name": "ILightingAuthoring::CreateLight",
+  "description": "在指定父级创建相应类型灯光。",
+  "order": 23,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ILightingAuthoring::CreateLight",
+      "header": "ILightingAuthoring.h",
+      "source": "GameSprout/Module/Interface/ILightingAuthoring.h",
+      "signatures": [
+        {
+          "line": 23,
+          "condition": "",
+          "declaration": "virtual bool CreateLight(std::uint64_t sceneID,std::uint64_t parentID,GameSproutRuntime::LightType, std::uint64_t& createdObjectID,std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "sceneID",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前场景运行ID，提交前核对是否仍活动。",
+              "constraints": []
+            },
+            {
+              "name": "parentID",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "放置目标的父级对象运行ID。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "GameSproutRuntime::LightType",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "创建的灯光类型。",
+              "constraints": []
+            },
+            {
+              "name": "createdObjectID",
+              "type": "std::uint64_t&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "写入新对象在当前世界的运行ID。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true时写入新对象在当前世界的运行ID。false时检查错误，不能使用未完成的输出。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "操作未能完成，返回false。",
+          "effect": "检查错误文本及当前编辑目标，成功前不使用输出结果。"
+        }
+      ],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "创建前核对编辑能力，修改时使用当前对象与组件身份。编辑成功后跟随场景事件更新显示。",
+      "example": "void example(ILightingAuthoring& service, std::uint64_t sceneID, std::uint64_t parentID, GameSproutRuntime::LightType arg3, std::uint64_t& createdObjectID) {\n    std::string error;\n    if (!service.CreateLight(sceneID, parentID, arg3, createdObjectID, error)) return;\n}"
+    }
+  }
+}

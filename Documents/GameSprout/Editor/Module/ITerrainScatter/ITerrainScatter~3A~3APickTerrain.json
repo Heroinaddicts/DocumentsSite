@@ -1,0 +1,80 @@
+{
+  "id": "edmod-c29f66951247ded92f69",
+  "name": "ITerrainScatter::PickTerrain",
+  "description": "以世界射线确定散布所用地表位置。",
+  "order": 114,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ITerrainScatter::PickTerrain",
+      "header": "ITerrainScatter.h",
+      "source": "GameSprout/Module/Interface/ITerrainScatter.h",
+      "signatures": [
+        {
+          "line": 114,
+          "condition": "",
+          "declaration": "virtual bool PickTerrain(GameSproutRuntime::WorldPoint origin,GameSproutRuntime::Vector3d direction, double maxDistance,TerrainBrushHit&) const=0;",
+          "parameters": [
+            {
+              "name": "origin",
+              "type": "GameSproutRuntime::WorldPoint",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "米",
+              "description": "世界空间起点。",
+              "constraints": []
+            },
+            {
+              "name": "direction",
+              "type": "GameSproutRuntime::Vector3d",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "世界空间射线方向。",
+              "constraints": []
+            },
+            {
+              "name": "maxDistance",
+              "type": "double",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "米",
+              "description": "射线最大检测距离。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "TerrainBrushHit&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "命中时写入世界空间位置、法线和距离。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "以世界射线确定散布所用地表位置。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "按地形放置、来源和用途区分归属。成功提交的非空笔触进入场景历史，跨块移动按元素重映射更新选择。",
+      "example": "void example(ITerrainScatter& service, GameSproutRuntime::WorldPoint origin, GameSproutRuntime::Vector3d direction, double maxDistance, TerrainBrushHit& arg4) {\n    if (!service.PickTerrain(origin, direction, maxDistance, arg4)) return;\n}"
+    }
+  }
+}

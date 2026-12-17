@@ -1,0 +1,29 @@
+{
+  "id": "edcore-ed2bec5cd59c29589f9a",
+  "name": "UsingGameSprout",
+  "description": "在当前作用域引入GameSproutEditor命名空间。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "UsingGameSprout",
+      "header": "GameSproutEditorApi.h",
+      "source": "GameSprout/GameSproutEditor/Api/GameSproutEditorApi.h",
+      "signatures": [
+        {
+          "line": 11,
+          "condition": "",
+          "declaration": "#define UsingGameSprout using namespace GameSproutEditor;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由预处理器展开，无运行时线程要求。",
+      "lifetime": "仅影响当前C++作用域的名称查找。",
+      "usage": "在实现文件的窄作用域内展开，避免在公共头文件中扩大未限定名字查找范围。",
+      "example": "UsingGameSprout\nIGameSproutModule* service = nullptr;"
+    }
+  }
+}

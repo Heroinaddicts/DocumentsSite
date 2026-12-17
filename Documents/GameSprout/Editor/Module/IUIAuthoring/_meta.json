@@ -1,0 +1,6 @@
+{
+  "id": "edmod-57a76cf2fbc3d1ba49f8",
+  "name": "IUIAuthoring",
+  "description": "界面控件作者数据。先校验可编辑场景和父级。矩形拖动使用连续预览，结束时一次提交或取消。",
+  "order": 460
+}

@@ -1,0 +1,34 @@
+{
+  "id": "edview-3989fc6a0c3104e53f80",
+  "name": "IContextMenuManager",
+  "description": "管理一个停靠面板内容区的右键菜单。",
+  "order": 24,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IContextMenuManager",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 59,
+          "condition": "",
+          "declaration": "class IContextMenuManager",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "名称非空但只含空白字符",
+          "effect": "创建失败。需要分隔线时传空字符串。"
+        }
+      ],
+      "threading": "在 Qt 主线程通过停靠面板取得管理器并登记菜单。",
+      "lifetime": "随停靠面板存活。管理器借出菜单指针，控件移除后应解除相关功能回调。",
+      "usage": "通过面板获取管理器。此处注册的内容命令与标签栏面板操作互相独立。",
+      "example": "void Example(IIDEDocker& dock, QAction& action) {\n    if (auto* menus = dock.GetContextMenuManager()) menus->CreateMenu(action.text().toStdString());\n}"
+    }
+  }
+}

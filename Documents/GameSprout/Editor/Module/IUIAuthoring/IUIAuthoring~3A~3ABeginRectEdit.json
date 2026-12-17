@@ -1,0 +1,58 @@
+{
+  "id": "edmod-98eb3f2f7169dbe613be",
+  "name": "IUIAuthoring::BeginRectEdit",
+  "description": "开始矩形变换连续编辑。",
+  "order": 31,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IUIAuthoring::BeginRectEdit",
+      "header": "IUIAuthoring.h",
+      "source": "GameSprout/Module/Interface/IUIAuthoring.h",
+      "signatures": [
+        {
+          "line": 31,
+          "condition": "",
+          "declaration": "virtual bool BeginRectEdit(const ObjectEditTarget&,std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const ObjectEditTarget&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "定位本次属性编辑的场景、对象与组件。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示已锁定控件矩形的编辑目标。false时读取本次错误说明。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "先校验可编辑场景和父级。矩形拖动使用连续预览，结束时一次提交或取消。",
+      "example": "void example(IUIAuthoring& service, const ObjectEditTarget& arg1) {\n    std::string error;\n    if (!service.BeginRectEdit(arg1, error)) return;\n}"
+    }
+  }
+}

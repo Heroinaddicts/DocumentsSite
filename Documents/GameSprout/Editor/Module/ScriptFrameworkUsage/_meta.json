@@ -1,0 +1,6 @@
+{
+  "id": "edmod-c0e8189a02aba04c8226",
+  "name": "ScriptFrameworkUsage",
+  "description": "脚本SDK依赖识别。编译与工程索引共享轻量词法扫描。支持指令中的完整路径及续行，跳过注释与原始字符串，不执行宏拼接或条件求值。",
+  "order": 490
+}

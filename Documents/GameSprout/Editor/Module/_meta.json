@@ -1,0 +1,6 @@
+{
+  "id": "edmod-bf6ad437672089c532f1",
+  "name": "Module",
+  "description": "编辑器各业务模块的公开契约、值快照、通知监听与异步操作。",
+  "order": 20
+}

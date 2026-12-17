@@ -1,0 +1,29 @@
+{
+  "id": "edmod-ef94b577a3bcd1784505",
+  "name": "ISceneManager",
+  "description": "管理主场景、临时文档与播放世界，转换运行ID和FileID，并将场景编辑提交到撤销历史。",
+  "order": 100,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ISceneManager",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 100,
+          "condition": "",
+          "declaration": "class ISceneManager : public GameSproutEditor::IGameSproutModule",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "主线程执行文档事务，编辑回调不重入场景管理器。耗时准备由任务系统处理。",
+      "lifetime": "运行对象指针属于活动世界，切换或重建后重新解析。历史中的函数可能多次执行，捕获稳定身份与值。",
+      "usage": "按场景文档保存FileID，世界切换后重新解析运行对象。一次拖动配对BeginTransformEdit与CommitTransformEdit或CancelTransformEdit，期间不插入其他编辑。",
+      "example": "void inspect(ISceneManager& scenes, std::uint64_t objectID) {\n    const auto fileID = scenes.GetObjectFileID(objectID);\n    if (!fileID) return;\n    // 在同一文档中按持久身份重新取得节点。\n    auto* node = scenes.QueryObjectByFileID(fileID);\n    if (!node) return;\n}"
+    }
+  }
+}

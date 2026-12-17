@@ -1,0 +1,80 @@
+{
+  "id": "edview-18c76332a5982db5f36d",
+  "name": "IIDEWindow::ResizeDockers",
+  "description": "按相对权重分配多块面板的宽度或高度。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEWindow::ResizeDockers",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 154,
+          "condition": "",
+          "declaration": "virtual bool ResizeDockers(const QList<IIDEDocker*>& dockers, const QList<int>& sizes, Qt::Orientation orientation) = 0;",
+          "parameters": [
+            {
+              "name": "dockers",
+              "type": "const QList<IIDEDocker*>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "非空列表，每个停靠标签组只选一个代表",
+              "constraints": []
+            },
+            {
+              "name": "sizes",
+              "type": "const QList<int>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "每个代表对应一个正整数权重，数量一致",
+              "constraints": [
+                {
+                  "operator": "lengthFrom",
+                  "value": "dockers",
+                  "description": "每个标签组的代表对应一个正权重。"
+                }
+              ]
+            },
+            {
+              "name": "orientation",
+              "type": "Qt::Orientation",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "Horizontal 调整宽度，Vertical 调整高度",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "通过校验并向 Qt 提交布局返回 true。实际像素受最小尺寸等约束。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "非法方向、重复或同组代表、浮动或非当前窗口面板、尺寸不合法",
+          "effect": "返回 false，不应用本次比例。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "主窗在 Initialize 后提供接口。由宿主持有，Release 之前注销自己的回调并撤下控件，之后不能再访问。",
+      "usage": "先完成分组，再设比例。实现按当前窗口的相应边长把权重换算为像素。",
+      "example": "void Example(IIDEWindow& ui, IIDEDocker& left, IIDEDocker& scene, IIDEDocker& right) {\n    if (!ui.ResizeDockers({&left, &scene, &right}, {19, 57, 24}, Qt::Horizontal)) return;\n}"
+    }
+  }
+}

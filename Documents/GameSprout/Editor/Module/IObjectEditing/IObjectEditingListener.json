@@ -1,0 +1,29 @@
+{
+  "id": "edmod-5803dc4e0b4fe24a5b42",
+  "name": "IObjectEditingListener",
+  "description": "接收场景对象属性事务的事件。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IObjectEditingListener",
+      "header": "IObjectEditing.h",
+      "source": "GameSprout/Module/Interface/IObjectEditing.h",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "class IObjectEditingListener",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "实现OnObjectPropertiesChanged，由订阅方在服务可用时登记。一次性编辑提供执行和撤销操作。连续交互先Begin，再多次Preview，最后Commit或Cancel，失焦时也要结束事务。",
+      "example": "if (!service.RegisterEditingListener(&listener)) return;\n// 展示结束时解除订阅。\nservice.UnregisterEditingListener(&listener);"
+    }
+  }
+}

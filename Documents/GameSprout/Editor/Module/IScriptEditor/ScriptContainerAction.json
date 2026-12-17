@@ -1,0 +1,54 @@
+{
+  "id": "edmod-c14ea7c91baa3cb0f70a",
+  "name": "ScriptContainerAction",
+  "description": "区分容器的结构变更。",
+  "order": 62,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "ScriptContainerAction",
+      "header": "IScriptEditor.h",
+      "source": "GameSprout/Module/Interface/IScriptEditor.h",
+      "signatures": [
+        {
+          "line": 62,
+          "condition": "",
+          "declaration": "enum class ScriptContainerAction : uint8_t { Resize, Insert, Remove, Move };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Resize",
+          "type": "ScriptContainerAction",
+          "value": "0",
+          "description": "改变大小。"
+        },
+        {
+          "name": "Insert",
+          "type": "ScriptContainerAction",
+          "value": "1",
+          "description": "插入新项。"
+        },
+        {
+          "name": "Remove",
+          "type": "ScriptContainerAction",
+          "value": "2",
+          "description": "移除条目。"
+        },
+        {
+          "name": "Move",
+          "type": "ScriptContainerAction",
+          "value": "3",
+          "description": "移动条目。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "选择对象时读取一次快照，再由事件驱动刷新。会话或世界变化后重新定位目标，不能持有旧字段地址。",
+      "example": "constexpr ScriptContainerAction selected = ScriptContainerAction::Resize;"
+    }
+  }
+}

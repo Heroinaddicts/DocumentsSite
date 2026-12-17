@@ -1,0 +1,80 @@
+{
+  "id": "edmod-2785b6c26208932d9135",
+  "name": "IConsole::ConsoleLog",
+  "description": "将带源码位置和级别的UTF-8日志交给编辑器控制台。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IConsole::ConsoleLog",
+      "header": "IConsole.h",
+      "source": "GameSprout/Module/Interface/IConsole.h",
+      "signatures": [
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "virtual void ConsoleLog(const char * file, const int line, const eConsoleLog e, const std::string & log) = 0;",
+          "parameters": [
+            {
+              "name": "file",
+              "type": "const char*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "调用源文件路径。",
+              "constraints": []
+            },
+            {
+              "name": "line",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "调用处行号。",
+              "constraints": []
+            },
+            {
+              "name": "e",
+              "type": "const eConsoleLog",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "日志级别。",
+              "constraints": []
+            },
+            {
+              "name": "log",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "UTF-8日志正文。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。将带源码位置和级别的UTF-8日志交给编辑器控制台。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "先完成控制台初始化。工作线程调用时，界面显示派发到界面线程，调用期间须保证服务仍存活。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "日志按UTF-8纯文本展示。勿输出凭据或不必要的用户数据。",
+      "example": "void example(IConsole& service, const char* file, const int line, const eConsoleLog e, const std::string& log) {\n    service.ConsoleLog(file, line, e, log);\n}"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "edmod-433d888c4594a6fa63f1",
+  "name": "ScriptBuildState",
+  "description": "记录原生脚本编译和热重载状态。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ScriptBuildState",
+      "header": "IScriptEditor.h",
+      "source": "GameSprout/Module/Interface/IScriptEditor.h",
+      "signatures": [
+        {
+          "line": 9,
+          "condition": "",
+          "declaration": "struct ScriptBuildState {\n    bool Compiling = false;\n    bool HasSuccessfulBuild = false;\n    bool PendingChanges = false;\n    bool ReloadBlocked = false;\n    std::string Error;\n    uint64_t SourceRevision = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Compiling",
+          "type": "bool",
+          "value": "false",
+          "description": "编译进行中。"
+        },
+        {
+          "name": "HasSuccessfulBuild",
+          "type": "bool",
+          "value": "false",
+          "description": "已有成功构建。"
+        },
+        {
+          "name": "PendingChanges",
+          "type": "bool",
+          "value": "false",
+          "description": "有待处理源变更。"
+        },
+        {
+          "name": "ReloadBlocked",
+          "type": "bool",
+          "value": "false",
+          "description": "执行期禁止替换模块。"
+        },
+        {
+          "name": "Error",
+          "type": "std::string",
+          "value": "",
+          "description": "失败诊断。"
+        },
+        {
+          "name": "SourceRevision",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "仅在源事件后增长的修订号。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "选择对象时读取一次快照，再由事件驱动刷新。会话或世界变化后重新定位目标，不能持有旧字段地址。",
+      "example": "void inspect(const ScriptBuildState& data) {\n    const auto& field1 = data.Compiling;\n    const auto& field2 = data.HasSuccessfulBuild;\n    const auto& field3 = data.PendingChanges;\n}"
+    }
+  }
+}

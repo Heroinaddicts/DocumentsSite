@@ -1,0 +1,52 @@
+{
+  "id": "edmod-687b7bc810ee51b19732",
+  "name": "TipCancel",
+  "description": "由任务管理器把取消请求转交给业务生产者，返回值只说明是否接受。",
+  "order": 28,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "TipCancel",
+      "header": "ITips.h",
+      "source": "GameSprout/Module/Interface/ITips.h",
+      "signatures": [
+        {
+          "line": 28,
+          "condition": "",
+          "declaration": "using TipCancel = std::function<bool(std::string& error)>;",
+          "parameters": [
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true只表示已受理，等生产者处理取消后再提交终态。false表示当前请求未获受理。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "请求未被接受。",
+          "effect": "返回false，不将操作显示为已完成。读取error了解拒绝原因。"
+        }
+      ],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "Tips保留取消函数到终态。先Finish，再释放被取消回调借用的对象。",
+      "usage": "在主线程发布进度和终态。取消请求只改变处理阶段，实际结束时再提交成功、失败或已取消。",
+      "example": "void example(const TipCancel& handler) {\n    if (!handler) return;\n    std::string error;\n    if (!handler(error)) return;\n}"
+    }
+  }
+}

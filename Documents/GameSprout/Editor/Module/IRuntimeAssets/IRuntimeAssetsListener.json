@@ -1,0 +1,29 @@
+{
+  "id": "edmod-5682976dd24733926d44",
+  "name": "IRuntimeAssetsListener",
+  "description": "接收运行时资源提供器的事件。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IRuntimeAssetsListener",
+      "header": "IRuntimeAssets.h",
+      "source": "GameSprout/Module/Interface/IRuntimeAssets.h",
+      "signatures": [
+        {
+          "line": 5,
+          "condition": "",
+          "declaration": "class IRuntimeAssetsListener",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "实现OnRuntimeResourcesChanged，由订阅方在服务可用时登记。资源发布后按事件刷新依赖目标。持久引用使用资源身份，旧加载结果不能代替新一代资源。",
+      "example": "if (!service.RegisterResourceListener(&listener)) return;\n// 展示结束时解除订阅。\nservice.UnregisterResourceListener(&listener);"
+    }
+  }
+}

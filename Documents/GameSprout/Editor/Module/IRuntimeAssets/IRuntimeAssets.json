@@ -1,0 +1,29 @@
+{
+  "id": "edmod-f11bb471e809890307e5",
+  "name": "IRuntimeAssets",
+  "description": "向宿主提供运行时资源加载入口，并通知依赖方哪些资源已变化。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IRuntimeAssets",
+      "header": "IRuntimeAssets.h",
+      "source": "GameSprout/Module/Interface/IRuntimeAssets.h",
+      "signatures": [
+        {
+          "line": 14,
+          "condition": "",
+          "declaration": "class IRuntimeAssets : public GameSproutEditor::IGameSproutModule",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "资源发布后按事件刷新依赖目标。持久引用使用资源身份，旧加载结果不能代替新一代资源。",
+      "example": "auto* service = editor.GetGameSproutModule<IRuntimeAssets>(\"RuntimeAssets\");\nif (!service) return;"
+    }
+  }
+}

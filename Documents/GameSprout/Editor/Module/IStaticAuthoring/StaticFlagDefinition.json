@@ -1,0 +1,54 @@
+{
+  "id": "edmod-fec7261a00bc0f935541",
+  "name": "StaticFlagDefinition",
+  "description": "描述静态标志在编辑器中的可用性。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "StaticFlagDefinition",
+      "header": "IStaticAuthoring.h",
+      "source": "GameSprout/Module/Interface/IStaticAuthoring.h",
+      "signatures": [
+        {
+          "line": 5,
+          "condition": "",
+          "declaration": "struct StaticFlagDefinition {\n    GameSproutRuntime::StaticFlags Flag = GameSproutRuntime::StaticFlags::None;\n    std::string Name;\n    std::string Description;\n    bool Supported = false;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Flag",
+          "type": "GameSproutRuntime::StaticFlags",
+          "value": "GameSproutRuntime::StaticFlags::None",
+          "description": "单个静态标志。"
+        },
+        {
+          "name": "Name",
+          "type": "std::string",
+          "value": "",
+          "description": "显示名。"
+        },
+        {
+          "name": "Description",
+          "type": "std::string",
+          "value": "",
+          "description": "用途说明。"
+        },
+        {
+          "name": "Supported",
+          "type": "bool",
+          "value": "false",
+          "description": "当前是否支持。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "只提交支持的变更位并保留其他标志。是否联动子节点由调用方明确选择。",
+      "example": "void inspect(const StaticFlagDefinition& data) {\n    const auto& field1 = data.Flag;\n    const auto& field2 = data.Name;\n    const auto& field3 = data.Description;\n}"
+    }
+  }
+}

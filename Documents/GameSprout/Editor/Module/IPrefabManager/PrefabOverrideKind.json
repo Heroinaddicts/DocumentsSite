@@ -1,0 +1,60 @@
+{
+  "id": "edmod-20e878ad80d3f2c84e2c",
+  "name": "PrefabOverrideKind",
+  "description": "区分预制体实例与源的差异。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "PrefabOverrideKind",
+      "header": "IPrefabManager.h",
+      "source": "GameSprout/Module/Interface/IPrefabManager.h",
+      "signatures": [
+        {
+          "line": 8,
+          "condition": "",
+          "declaration": "enum class PrefabOverrideKind : uint8_t { Property, AddedObject, RemovedObject, AddedComponent, RemovedComponent };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Property",
+          "type": "PrefabOverrideKind",
+          "value": "0",
+          "description": "属性变更。"
+        },
+        {
+          "name": "AddedObject",
+          "type": "PrefabOverrideKind",
+          "value": "1",
+          "description": "新增节点。"
+        },
+        {
+          "name": "RemovedObject",
+          "type": "PrefabOverrideKind",
+          "value": "2",
+          "description": "删除节点。"
+        },
+        {
+          "name": "AddedComponent",
+          "type": "PrefabOverrideKind",
+          "value": "3",
+          "description": "新增组件。"
+        },
+        {
+          "name": "RemovedComponent",
+          "type": "PrefabOverrideKind",
+          "value": "4",
+          "description": "删除组件。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "遍历实例时使用源身份和场景FileID。应用覆盖会影响源，执行前确认目标和外部修改，保留源写入结果并复核导入。",
+      "example": "constexpr PrefabOverrideKind selected = PrefabOverrideKind::Property;"
+    }
+  }
+}

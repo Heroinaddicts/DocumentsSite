@@ -1,0 +1,53 @@
+{
+  "id": "edmod-8f8259a3f060ccf5dfe5",
+  "name": "IModelImportSettings::SetAnimationClips",
+  "description": "设置模型动画片段规则。片段按源Take名称匹配。",
+  "order": 195,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IModelImportSettings::SetAnimationClips",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 195,
+          "condition": "",
+          "declaration": "virtual bool SetAnimationClips(const std::vector<AnimationClipImportOptions>& clips) = 0;",
+          "parameters": [
+            {
+              "name": "clips",
+              "type": "const std::vector<AnimationClipImportOptions>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "模型动画片段规则。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "片段按源Take名称匹配。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "设置模型动画片段规则。片段按源Take名称匹配。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "元数据和设置由资产管理器持有，删除源或释放模块前停止借用。跨事件保存GUID，重新查询后再使用。",
+      "usage": "从IAssetMeta取得导入设置并用dynamic_cast核对类型。片段按源Take名称匹配。修改设置对象不会自动发布。提交时校验编辑基准并跟踪导入事件。",
+      "example": "void example(IModelImportSettings& service, const std::vector<AnimationClipImportOptions>& clips) {\n    auto current = service.SetAnimationClips(clips);\n}"
+    }
+  }
+}

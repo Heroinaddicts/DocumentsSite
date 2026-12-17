@@ -1,0 +1,47 @@
+{
+  "id": "edmod-45786494be9f4efae14d",
+  "name": "ColliderEditTarget::operator==",
+  "description": "逐字段比较两个ColliderEditTarget值是否相等。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ColliderEditTarget::operator==",
+      "header": "IPhysicsAuthoring.h",
+      "source": "GameSprout/Module/Interface/IPhysicsAuthoring.h",
+      "signatures": [
+        {
+          "line": 8,
+          "condition": "",
+          "declaration": "bool operator==(const ColliderEditTarget&) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const ColliderEditTarget&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "同类型的比较对象。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "逐字段比较两个ColliderEditTarget值是否相等。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "按场景、对象和组件实例定位形状。预览结束后提交或取消，独立物理材质源另走快照保存。",
+      "example": "bool compare(const ColliderEditTarget& left, const ColliderEditTarget& right) {\n    return left == right;\n}"
+    }
+  }
+}

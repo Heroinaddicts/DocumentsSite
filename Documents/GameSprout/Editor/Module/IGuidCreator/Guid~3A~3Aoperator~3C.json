@@ -1,0 +1,47 @@
+{
+  "id": "edmod-03ac3c43bee4ab517ce1",
+  "name": "Guid::operator<",
+  "description": "按四个无符号分量的顺序比较，用于有序容器。",
+  "order": 48,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Guid::operator<",
+      "header": "IGuidCreator.h",
+      "source": "GameSprout/Module/Interface/IGuidCreator.h",
+      "signatures": [
+        {
+          "line": 48,
+          "condition": "",
+          "declaration": "constexpr bool operator<(const Guid & rhs) const;",
+          "parameters": [
+            {
+              "name": "rhs",
+              "type": "const Guid&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "同类型的比较对象。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "按四个无符号分量的顺序比较，用于有序容器。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "保存或交换时使用32位十六进制文本。全零值无效，不能据此发布资源或覆盖已有身份。",
+      "example": "bool compare(const Guid& left, const Guid& right) {\n    return left < right;\n}"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "edview-bd7d14643d11d1ca149d",
+  "name": "IModelAnimationEditor::Load",
+  "description": "用片段设置数组替换当前草稿并重建列表。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IModelAnimationEditor::Load",
+      "header": "IModelAnimationEditor.h",
+      "source": "GameSprout/View/Interface/IModelAnimationEditor.h",
+      "signatures": [
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "virtual void Load(const Json::Value& clips) = 0;",
+          "parameters": [
+            {
+              "name": "clips",
+              "type": "const Json::Value&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "JSON 数组，元素包含 Name、根运动选项及 Events 等片段数据",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。用片段设置数组替换当前草稿并重建列表。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "输入不是数组",
+          "effect": "按空数组重建，不保留原草稿。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "编辑对话框由 AnimationUI 管理，嵌入式片段编辑器由调用方提供的 Qt 父控件持有。关闭前断开捕获外部对象的回调。",
+      "usage": "非空数组选中第一项，空数组禁用选项编辑。重新载入前先处理未提交编辑。",
+      "example": "void Example(IModelAnimationEditor& ui, const Json::Value& settings) {\n    ui.Load(settings[\"Clips\"]);\n}"
+    }
+  }
+}

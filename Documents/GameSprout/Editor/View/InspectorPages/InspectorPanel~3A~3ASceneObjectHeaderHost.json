@@ -1,0 +1,40 @@
+{
+  "id": "edview-dd468733a8654ee24207",
+  "name": "InspectorPanel::SceneObjectHeaderHost",
+  "description": "向宿主提供可容纳对象头附加区的容器。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "InspectorPanel::SceneObjectHeaderHost",
+      "header": "InspectorPanel.h",
+      "source": "GameSprout/View/Interface/InspectorPanel.h",
+      "signatures": [
+        {
+          "line": 68,
+          "condition": "",
+          "declaration": "virtual QWidget* SceneObjectHeaderHost() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "QWidget*",
+              "description": "返回页面 .ui 中已有布局的借用 QWidget，默认 nullptr。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有容器或容器无布局",
+          "effect": "宿主跳过对象头附加区。"
+        }
+      ],
+      "threading": "由检查器在 Qt 主线程调用或接收。选择变更可能导致页面刷新，回调结束后重新确认目标。",
+      "lifetime": "扩展实例由功能 View 持有，页面由 Qt 父控件持有。先注销扩展再销毁实现。切换目标或 Deactivate 后不保留资源或运行节点指针。",
+      "usage": "由宿主将 ObjectHeader 类型附加区插入该布局。容器随页面失效，功能方不接管附加区。",
+      "example": "void Example(InspectorPanel& ui) {\n    auto* header = ui.SceneObjectHeaderHost();\n    if (!header || !header->layout()) return;\n}"
+    }
+  }
+}

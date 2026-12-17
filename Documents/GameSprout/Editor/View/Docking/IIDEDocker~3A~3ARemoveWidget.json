@@ -1,0 +1,47 @@
+{
+  "id": "edview-4798b66f0d9b27da0ecb",
+  "name": "IIDEDocker::RemoveWidget",
+  "description": "关闭面板、解除内容菜单绑定并销毁当前内容。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEDocker::RemoveWidget",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 109,
+          "condition": "",
+          "declaration": "virtual bool RemoveWidget(QWidget* widget);",
+          "parameters": [
+            {
+              "name": "widget",
+              "type": "QWidget*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "本面板所持有的内容根控件",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "正确匹配并移除返回 true，空值、不匹配或不支持返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "停靠面板归主窗。内容菜单和子控件由面板管理，移除内容前先断开相关回调，窗口释放后所有借用失效。",
+      "usage": "先取消业务订阅。成功后控件地址失效，面板仍可通过原名称查询并挂入新页面。",
+      "example": "void Example(IIDEDocker& ui, QWidget*& page) {\n    if (ui.RemoveWidget(page)) page = nullptr;\n}"
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "id": "agenttools-sdk-version",
+  "name": "sdk.version",
+  "description": "基础工具。读取离线知识包的 SDK 指纹、内容摘要、Runtime ABI、脚本 ABI 和读者范围。",
+  "order": 10,
+  "api": {
+    "RPC": {
+      "kind": "request",
+      "service": "gamesprout",
+      "method": "sdk.version",
+      "source": "GameSprout/Tools/Developer/mcp_server.py",
+      "access": [
+        {
+          "audience": "Internal",
+          "routing": "instance",
+          "permission": "本地 MCP 客户端通过 stdio 连接指定的 gamesprout 进程。启动 mcp_server.py 时须传 --bundle <知识包目录>。",
+          "example": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"sdk.version\",\"arguments\":{}}}"
+        }
+      ],
+      "timeoutMs": null,
+      "request": [],
+      "response": [
+        {
+          "name": "content_hash",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "生成包内容的 SHA-256，计算时排除 content_hash 字段。"
+        },
+        {
+          "name": "audience",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "game",
+            "editor",
+            "engine"
+          ],
+          "description": "启动时选择的读者范围。默认 game，editor 也能阅读游戏手册，engine 可读全部章节。"
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "offline-sdk"
+          ],
+          "description": "数据来自加载的离线知识包。"
+        },
+        {
+          "name": "sdk_hash",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "Runtime 和 Player 两个 Api 目录下头文件的 SHA-256，包含相对路径及统一为 LF 的文件内容。"
+        },
+        {
+          "name": "runtime_abi",
+          "type": "integer",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "生成知识包时索引到的 RuntimeABIVersion。"
+        },
+        {
+          "name": "script_abi",
+          "type": "integer",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "生成知识包时索引到的 ScriptModuleABIVersion。"
+        }
+      ],
+      "event": [],
+      "errors": [],
+      "idempotency": "只读，同一进程使用启动时载入的知识包和读者范围。相同输入的结果稳定。",
+      "retry": "核对参数和当前读者范围后可重查。更换知识包或启动参数后需重启服务。",
+      "cancel": "不提供独立的取消工具。调用端可停止等待，服务端可能已完成查询。",
+      "usage": "传空对象。启动示例为 python -B mcp_server.py --bundle <知识包目录> --audience game。启动时可传 --expected-sdk <已核实的头文件 SHA-256> 固定版本。摘要不一致、kit.json 版本非 2 或内容校验失败时，进程在提供工具前退出。核对文档版本用 content_hash，核对公开头对应的 SDK 用 sdk_hash。运行中 DLL 的版本仍需另行确认。\n\n示例通过 tools/call 调用。请求表对应 params.arguments，拒绝额外参数。响应表对应成功返回的 result.structuredContent。失败先查 result.isError 和 content[0].text。",
+      "exampleRequest": "{}",
+      "exampleResponse": "{\"content_hash\":\"f7f3f5df1de5a05304ab2013383bb99fd0c5db3458ec840505a73b99e2ebecc2\",\"audience\":\"game\",\"source\":\"offline-sdk\",\"sdk_hash\":\"6097b100c6421774fcb212317355340f660b8080d87a4454a16d1b5792f1a6b9\",\"runtime_abi\":7,\"script_abi\":18}",
+      "exampleEvent": ""
+    }
+  }
+}

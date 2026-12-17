@@ -1,0 +1,29 @@
+{
+  "id": "edmod-5e983153f6eb62484d66",
+  "name": "ITerrainScatterListener",
+  "description": "接收植被分块、独立预制体与实例编辑的事件。",
+  "order": 101,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ITerrainScatterListener",
+      "header": "ITerrainScatter.h",
+      "source": "GameSprout/Module/Interface/ITerrainScatter.h",
+      "signatures": [
+        {
+          "line": 101,
+          "condition": "",
+          "declaration": "class ITerrainScatterListener",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "实现OnScatterChanged，由订阅方在服务可用时登记。按地形放置、来源和用途区分归属。成功提交的非空笔触进入场景历史，跨块移动按元素重映射更新选择。",
+      "example": "if (!service.RegisterScatterListener(&listener)) return;\n// 展示结束时解除订阅。\nservice.UnregisterScatterListener(&listener);"
+    }
+  }
+}

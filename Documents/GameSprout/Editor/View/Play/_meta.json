@@ -1,0 +1,6 @@
+{
+  "id": "edview-group-play",
+  "name": "Play",
+  "description": "游戏视口、运行工具栏与联机管理。",
+  "order": 110
+}

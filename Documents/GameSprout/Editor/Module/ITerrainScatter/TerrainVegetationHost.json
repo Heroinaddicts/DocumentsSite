@@ -1,0 +1,90 @@
+{
+  "id": "edmod-9bd7dffc37b3d86bb615",
+  "name": "TerrainVegetationHost",
+  "description": "描述一个宿主的边界和来源，列出时无需展开所有植株。",
+  "order": 72,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "TerrainVegetationHost",
+      "header": "ITerrainScatter.h",
+      "source": "GameSprout/Module/Interface/ITerrainScatter.h",
+      "signatures": [
+        {
+          "line": 72,
+          "condition": "",
+          "declaration": "struct TerrainVegetationHost {\n    std::uint64_t SceneID=0,FileID=0,ObjectID=0;\n    std::string Name;\n    GameSproutRuntime::ResourceReference Cell,Source;\n    GameSproutRuntime::Mat4d WorldTransform;\n    GameSproutRuntime::Vector3 BoundsMin{},BoundsMax{};\n    float StreamDistance=0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "SceneID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "场景ID。"
+        },
+        {
+          "name": "FileID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "宿主文件ID。"
+        },
+        {
+          "name": "ObjectID",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "当前运行对象ID。"
+        },
+        {
+          "name": "Name",
+          "type": "std::string",
+          "value": "",
+          "description": "显示名。"
+        },
+        {
+          "name": "Cell",
+          "type": "GameSproutRuntime::ResourceReference",
+          "value": "",
+          "description": "外置块引用。"
+        },
+        {
+          "name": "Source",
+          "type": "GameSproutRuntime::ResourceReference",
+          "value": "",
+          "description": "内生组来源。"
+        },
+        {
+          "name": "WorldTransform",
+          "type": "GameSproutRuntime::Mat4d",
+          "value": "",
+          "description": "世界变换。"
+        },
+        {
+          "name": "BoundsMin",
+          "type": "GameSproutRuntime::Vector3",
+          "value": "{}",
+          "description": "宿主局部下界。"
+        },
+        {
+          "name": "BoundsMax",
+          "type": "GameSproutRuntime::Vector3",
+          "value": "{}",
+          "description": "宿主局部上界。"
+        },
+        {
+          "name": "StreamDistance",
+          "type": "float",
+          "value": "0",
+          "description": "流式距离，零表示无限制。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "按地形放置、来源和用途区分归属。成功提交的非空笔触进入场景历史，跨块移动按元素重映射更新选择。",
+      "example": "void inspect(const TerrainVegetationHost& data) {\n    const auto& field1 = data.SceneID;\n    const auto& field2 = data.FileID;\n    const auto& field3 = data.ObjectID;\n}"
+    }
+  }
+}

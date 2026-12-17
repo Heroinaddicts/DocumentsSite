@@ -1,0 +1,246 @@
+{
+  "id": "edmod-c7aa7365e9c71f29469e",
+  "name": "eAssetImporterType",
+  "description": "决定源文件使用的导入流程，与产物eAssetType分开解析。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "eAssetImporterType",
+      "header": "Define.h",
+      "source": "GameSprout/Module/Interface/Define.h",
+      "signatures": [
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "enum class eAssetImporterType : uint16_t {\n    Unknown = 0,\n\n    // 图片、音频、模型等外部源数据。\n    Texture = 1,\n    Audio = 2,\n    Model = 4,\n    Font = 9,\n    Video = 10,\n    Text = 11,\n\n    // Shader、依赖文件和脚本的处理规则。\n    Shader = 6,\n    ComputeShader = 7,\n    ShaderInclude = 8,\n    Script = 12,\n\n    // 已按引擎格式保存的资源文件，也需要相应的读取和预处理规则。\n    Mesh = 3,\n    Material = 5,\n    Scene = 13,\n    AnimationClip = 14,\n    AnimatorController = 15,\n    AnimatorOverrideController = 16,\n    AvatarMask = 17,\n    AudioMixer = 18,\n    PhysicsMaterial = 19,\n    PhysicsMaterial2D = 20,\n    RenderTexture = 21,\n    Cubemap = 22,\n    SpriteAtlas = 23,\n    TerrainData = 24,\n    TerrainLayer = 25,\n    ShaderVariantCollection = 26,\n    DataAsset = 27,\n    LightingSettings = 28,\n    LightmapParameters = 29,\n    Environment = 33,\n    Irradiance = 34,\n    VegetationCell = 35,\n    VegetationType = 36,\n\n    Folder = 254, // 目录的身份和 Meta 管理，不生成可渲染的模型等产物。\n    Prefab = 255  // 单根模板；Nested/Variant组合字段预留。\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Unknown",
+          "type": "eAssetImporterType",
+          "value": "0",
+          "description": "未归类。"
+        },
+        {
+          "name": "Texture",
+          "type": "eAssetImporterType",
+          "value": "1",
+          "description": "纹理。"
+        },
+        {
+          "name": "Audio",
+          "type": "eAssetImporterType",
+          "value": "2",
+          "description": "音频。"
+        },
+        {
+          "name": "Model",
+          "type": "eAssetImporterType",
+          "value": "4",
+          "description": "模型。"
+        },
+        {
+          "name": "Font",
+          "type": "eAssetImporterType",
+          "value": "9",
+          "description": "字体。"
+        },
+        {
+          "name": "Video",
+          "type": "eAssetImporterType",
+          "value": "10",
+          "description": "视频。"
+        },
+        {
+          "name": "Text",
+          "type": "eAssetImporterType",
+          "value": "11",
+          "description": "文本。"
+        },
+        {
+          "name": "Shader",
+          "type": "eAssetImporterType",
+          "value": "6",
+          "description": "着色器。"
+        },
+        {
+          "name": "ComputeShader",
+          "type": "eAssetImporterType",
+          "value": "7",
+          "description": "计算着色器。"
+        },
+        {
+          "name": "ShaderInclude",
+          "type": "eAssetImporterType",
+          "value": "8",
+          "description": "着色器包含文件。"
+        },
+        {
+          "name": "Script",
+          "type": "eAssetImporterType",
+          "value": "12",
+          "description": "原生脚本。"
+        },
+        {
+          "name": "Mesh",
+          "type": "eAssetImporterType",
+          "value": "3",
+          "description": "网格。"
+        },
+        {
+          "name": "Material",
+          "type": "eAssetImporterType",
+          "value": "5",
+          "description": "材质。"
+        },
+        {
+          "name": "Scene",
+          "type": "eAssetImporterType",
+          "value": "13",
+          "description": "场景。"
+        },
+        {
+          "name": "AnimationClip",
+          "type": "eAssetImporterType",
+          "value": "14",
+          "description": "动画片段。"
+        },
+        {
+          "name": "AnimatorController",
+          "type": "eAssetImporterType",
+          "value": "15",
+          "description": "动画控制器。"
+        },
+        {
+          "name": "AnimatorOverrideController",
+          "type": "eAssetImporterType",
+          "value": "16",
+          "description": "动画替换控制器。"
+        },
+        {
+          "name": "AvatarMask",
+          "type": "eAssetImporterType",
+          "value": "17",
+          "description": "骨骼遮罩。"
+        },
+        {
+          "name": "AudioMixer",
+          "type": "eAssetImporterType",
+          "value": "18",
+          "description": "混音器。"
+        },
+        {
+          "name": "PhysicsMaterial",
+          "type": "eAssetImporterType",
+          "value": "19",
+          "description": "物理材质。"
+        },
+        {
+          "name": "PhysicsMaterial2D",
+          "type": "eAssetImporterType",
+          "value": "20",
+          "description": "二维物理材质。"
+        },
+        {
+          "name": "RenderTexture",
+          "type": "eAssetImporterType",
+          "value": "21",
+          "description": "渲染纹理。"
+        },
+        {
+          "name": "Cubemap",
+          "type": "eAssetImporterType",
+          "value": "22",
+          "description": "立方体贴图。"
+        },
+        {
+          "name": "SpriteAtlas",
+          "type": "eAssetImporterType",
+          "value": "23",
+          "description": "精灵图集。"
+        },
+        {
+          "name": "TerrainData",
+          "type": "eAssetImporterType",
+          "value": "24",
+          "description": "地形高度数据。"
+        },
+        {
+          "name": "TerrainLayer",
+          "type": "eAssetImporterType",
+          "value": "25",
+          "description": "地形图层。"
+        },
+        {
+          "name": "ShaderVariantCollection",
+          "type": "eAssetImporterType",
+          "value": "26",
+          "description": "着色器变体集合。"
+        },
+        {
+          "name": "DataAsset",
+          "type": "eAssetImporterType",
+          "value": "27",
+          "description": "数据资产。"
+        },
+        {
+          "name": "LightingSettings",
+          "type": "eAssetImporterType",
+          "value": "28",
+          "description": "光照设置。"
+        },
+        {
+          "name": "LightmapParameters",
+          "type": "eAssetImporterType",
+          "value": "29",
+          "description": "光照贴图参数。"
+        },
+        {
+          "name": "Environment",
+          "type": "eAssetImporterType",
+          "value": "33",
+          "description": "环境资源。"
+        },
+        {
+          "name": "Irradiance",
+          "type": "eAssetImporterType",
+          "value": "34",
+          "description": "间接光照。"
+        },
+        {
+          "name": "VegetationCell",
+          "type": "eAssetImporterType",
+          "value": "35",
+          "description": "植被实例块。"
+        },
+        {
+          "name": "VegetationType",
+          "type": "eAssetImporterType",
+          "value": "36",
+          "description": "植被原型。"
+        },
+        {
+          "name": "Folder",
+          "type": "eAssetImporterType",
+          "value": "254",
+          "description": "目录。"
+        },
+        {
+          "name": "Prefab",
+          "type": "eAssetImporterType",
+          "value": "255",
+          "description": "预制体。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "导入器决定处理流程。查询具体产物时使用GUID、LocalID和eAssetType，不能用枚举数值强转推断资产类型。",
+      "example": "constexpr eAssetImporterType selected = eAssetImporterType::Texture;"
+    }
+  }
+}

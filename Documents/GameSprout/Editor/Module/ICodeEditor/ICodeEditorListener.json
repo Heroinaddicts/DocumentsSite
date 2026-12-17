@@ -1,0 +1,29 @@
+{
+  "id": "edmod-3cbefd2375e03f6271d3",
+  "name": "ICodeEditorListener",
+  "description": "接收外部代码工程的事件。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ICodeEditorListener",
+      "header": "ICodeEditor.h",
+      "source": "GameSprout/Module/Interface/ICodeEditor.h",
+      "signatures": [
+        {
+          "line": 9,
+          "condition": "",
+          "declaration": "class ICodeEditorListener",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "实现OnCodeEditorStateChanged，由订阅方在服务可用时登记。打开脚本前确保源仍在项目内。工程准备与实际唤起会分阶段完成，后续跟踪CodeEditorState。",
+      "example": "if (!service.RegisterCodeEditorListener(&listener)) return;\n// 展示结束时解除订阅。\nservice.UnregisterCodeEditorListener(&listener);"
+    }
+  }
+}

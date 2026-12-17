@@ -1,0 +1,29 @@
+{
+  "id": "edmod-5eae76c3f5f0d90d68e8",
+  "name": "IEnvironmentColorGradingAuthoring",
+  "description": "场景颜色分级查找表的读写扩展。",
+  "order": 43,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IEnvironmentColorGradingAuthoring",
+      "header": "IEnvironmentAuthoring.h",
+      "source": "GameSprout/Module/Interface/IEnvironmentAuthoring.h",
+      "signatures": [
+        {
+          "line": 43,
+          "condition": "",
+          "declaration": "class IEnvironmentColorGradingAuthoring",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "读取当前场景快照并检查Editable。界面切换场景后重新获取SceneID和环境设置，避免向旧场景写入。",
+      "example": "void example(IEnvironmentColorGradingAuthoring& service, const EnvironmentAuthoringSnapshot& arg1) {\n    auto current = service.GetSceneLut(arg1);\n}"
+    }
+  }
+}

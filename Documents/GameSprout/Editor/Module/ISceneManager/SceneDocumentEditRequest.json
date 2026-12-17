@@ -1,0 +1,72 @@
+{
+  "id": "edmod-52260b3a6bfba994a369",
+  "name": "SceneDocumentEditRequest",
+  "description": "在一条历史内插入或替换文档并关联注解。",
+  "order": 46,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "SceneDocumentEditRequest",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 46,
+          "condition": "",
+          "declaration": "struct SceneDocumentEditRequest {\n    uint64_t RootObjectID=0;\n    uint64_t ParentObjectID=0;\n    std::string DocumentJson;\n    std::string AnnotationsJson;\n    std::string Label;\n    bool RemapDocumentIDs=false;\n    std::function<bool(const SceneSubtreeDocument&,const std::string&,std::string&,std::string&)> BuildAnnotations;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "RootObjectID",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "零表示插入，非零为被替换根。"
+        },
+        {
+          "name": "ParentObjectID",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "插入时零指向场景根，替换时零保持原父级。"
+        },
+        {
+          "name": "DocumentJson",
+          "type": "std::string",
+          "value": "",
+          "description": "子树JSON，空时仅更新注解。"
+        },
+        {
+          "name": "AnnotationsJson",
+          "type": "std::string",
+          "value": "",
+          "description": "JSON对象文本，空则保留当前注解。"
+        },
+        {
+          "name": "Label",
+          "type": "std::string",
+          "value": "",
+          "description": "撤销记录名称。"
+        },
+        {
+          "name": "RemapDocumentIDs",
+          "type": "bool",
+          "value": "false",
+          "description": "是否重分配文档ID并重写内部引用。"
+        },
+        {
+          "name": "BuildAnnotations",
+          "type": "std::function<bool (const SceneSubtreeDocument&, const std::string&, std::string&, std::string&)>",
+          "value": "",
+          "description": "在候选身份确定后执行一次的纯值注解转换。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "现有节点用场景FileID，插入子树使用独立文档ID。注解和节点回调只处理值数据，不重入场景服务或操作运行时对象。",
+      "example": "void inspect(const SceneDocumentEditRequest& data) {\n    const auto& field1 = data.RootObjectID;\n    const auto& field2 = data.ParentObjectID;\n    const auto& field3 = data.DocumentJson;\n}"
+    }
+  }
+}

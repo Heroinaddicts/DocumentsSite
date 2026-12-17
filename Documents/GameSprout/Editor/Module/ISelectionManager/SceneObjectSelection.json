@@ -1,0 +1,42 @@
+{
+  "id": "edmod-98c6740e5f7f737279c6",
+  "name": "SceneObjectSelection",
+  "description": "用场景与对象的运行时身份表达层级选择。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "SceneObjectSelection",
+      "header": "ISelectionManager.h",
+      "source": "GameSprout/Module/Interface/ISelectionManager.h",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "struct SceneObjectSelection",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "SceneID",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "运行场景ID。"
+        },
+        {
+          "name": "ObjectID",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "运行对象ID。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "先注册再读取当前选择。场景身份不可跨世界使用，源资源与子资源按GUID、LocalID区分。",
+      "example": "void inspect(const SceneObjectSelection& data) {\n    const auto& field1 = data.SceneID;\n    const auto& field2 = data.ObjectID;\n}"
+    }
+  }
+}

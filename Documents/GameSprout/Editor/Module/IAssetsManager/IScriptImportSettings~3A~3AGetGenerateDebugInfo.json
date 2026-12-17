@@ -1,0 +1,35 @@
+{
+  "id": "edmod-551e509f0663dc5b6d74",
+  "name": "IScriptImportSettings::GetGenerateDebugInfo",
+  "description": "读取调试信息生成请求。仅表达导入意图，需由具体编译器支持。",
+  "order": 372,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IScriptImportSettings::GetGenerateDebugInfo",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 372,
+          "condition": "",
+          "declaration": "virtual bool GetGenerateDebugInfo() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "读取调试信息生成请求。仅表达导入意图，需由具体编译器支持。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "元数据和设置由资产管理器持有，删除源或释放模块前停止借用。跨事件保存GUID，重新查询后再使用。",
+      "usage": "从IAssetMeta取得导入设置并用dynamic_cast核对类型。仅表达导入意图，需由具体编译器支持。修改设置对象不会自动发布。提交时校验编辑基准并跟踪导入事件。",
+      "example": "void example(IScriptImportSettings& service) {\n    auto current = service.GetGenerateDebugInfo();\n}"
+    }
+  }
+}

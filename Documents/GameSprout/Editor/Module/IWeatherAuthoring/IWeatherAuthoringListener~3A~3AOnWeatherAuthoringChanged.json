@@ -1,0 +1,47 @@
+{
+  "id": "edmod-177edab6db8ff73f9d91",
+  "name": "IWeatherAuthoringListener::OnWeatherAuthoringChanged",
+  "description": "接收天气作者数据或预览状态变化。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IWeatherAuthoringListener::OnWeatherAuthoringChanged",
+      "header": "IWeatherAuthoring.h",
+      "source": "GameSprout/Module/Interface/IWeatherAuthoring.h",
+      "signatures": [
+        {
+          "line": 19,
+          "condition": "",
+          "declaration": "virtual void OnWeatherAuthoringChanged(const WeatherAuthoringSnapshot&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const WeatherAuthoringSnapshot&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "读取当前场景天气和独立预览状态。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。接收天气作者数据或预览状态变化。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "将预览和作者数据分开。试看外观或时间后明确应用或重置，场景变动后重读预览能力。先登记监听，再取得初始状态。",
+      "example": "void example(IWeatherAuthoringListener& service, const WeatherAuthoringSnapshot& arg1) {\n    service.OnWeatherAuthoringChanged(arg1);\n}"
+    }
+  }
+}

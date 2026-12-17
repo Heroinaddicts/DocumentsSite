@@ -1,0 +1,69 @@
+{
+  "id": "edmod-ac1b9993f29dea9135d2",
+  "name": "ITerrainAuthoring::AddTargetLayer",
+  "description": "新增可绘制目标图层，最多四个。",
+  "order": 132,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ITerrainAuthoring::AddTargetLayer",
+      "header": "ITerrainAuthoring.h",
+      "source": "GameSprout/Module/Interface/ITerrainAuthoring.h",
+      "signatures": [
+        {
+          "line": 132,
+          "condition": "",
+          "declaration": "virtual bool AddTargetLayer(const std::string& name,const GameSproutRuntime::ResourceReference&,std::string& error);",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "创建或查询使用的名称。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const GameSproutRuntime::ResourceReference&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "资源GUID与LocalID组合。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示已追加一个目标层，原有图层索引保持不变。false时读取本次错误说明。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "绑定材质源的主资源。清空引用仅解除绑定，保留已经绘制的样本。地形源有独立历史。笔触提交后仍需保存源，源已保存但导入失败时使用RetryImport，避免重复编辑。",
+      "example": "void example(ITerrainAuthoring& service, const std::string& name, const GameSproutRuntime::ResourceReference& arg2) {\n    std::string error;\n    if (!service.AddTargetLayer(name, arg2, error)) return;\n}"
+    }
+  }
+}

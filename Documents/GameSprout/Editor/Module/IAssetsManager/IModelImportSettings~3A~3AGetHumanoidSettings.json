@@ -1,0 +1,35 @@
+{
+  "id": "edmod-02f934067209eed1c3e1",
+  "name": "IModelImportSettings::GetHumanoidSettings",
+  "description": "读取人形骨架设置。保存骨骼路径映射、参考姿态和人体倍率。",
+  "order": 200,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IModelImportSettings::GetHumanoidSettings",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 200,
+          "condition": "",
+          "declaration": "virtual const ModelHumanoidImportSettings& GetHumanoidSettings() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const ModelHumanoidImportSettings&",
+              "description": "返回借用的只读引用。读取人形骨架设置。保存骨骼路径映射、参考姿态和人体倍率。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "元数据和设置由资产管理器持有，删除源或释放模块前停止借用。跨事件保存GUID，重新查询后再使用。",
+      "usage": "从IAssetMeta取得导入设置并用dynamic_cast核对类型。保存骨骼路径映射、参考姿态和人体倍率。修改设置对象不会自动发布。提交时校验编辑基准并跟踪导入事件。",
+      "example": "void example(IModelImportSettings& service) {\n    const auto& current = service.GetHumanoidSettings();\n}"
+    }
+  }
+}

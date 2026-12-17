@@ -1,0 +1,48 @@
+{
+  "id": "edmod-13ea2275b9e983845c3a",
+  "name": "ObjectEditEvent",
+  "description": "将属性变动范围和播放状态一起交给观察者。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ObjectEditEvent",
+      "header": "IObjectEditing.h",
+      "source": "GameSprout/Module/Interface/IObjectEditing.h",
+      "signatures": [
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "struct ObjectEditEvent {\n    ObjectEditTarget Target;\n    bool Playing = false;\n    Phase EditPhase = Phase::Changed;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Target",
+          "type": "ObjectEditTarget",
+          "value": "",
+          "description": "修改对象。"
+        },
+        {
+          "name": "Playing",
+          "type": "bool",
+          "value": "false",
+          "description": "所在世界是否处于播放状态。"
+        },
+        {
+          "name": "EditPhase",
+          "type": "Phase",
+          "value": "Phase::Changed",
+          "description": "预览或提交阶段。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "一次性编辑提供执行和撤销操作。连续交互先Begin，再多次Preview，最后Commit或Cancel，失焦时也要结束事务。",
+      "example": "void inspect(const ObjectEditEvent& data) {\n    const auto& field1 = data.Target;\n    const auto& field2 = data.Playing;\n    const auto& field3 = data.EditPhase;\n}"
+    }
+  }
+}

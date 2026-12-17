@@ -1,0 +1,90 @@
+{
+  "id": "edview-7bd7751baa7845b8db52",
+  "name": "InspectorPresentation",
+  "description": "描述面板标题、诊断信息和公共编辑按钮。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "InspectorPresentation",
+      "header": "InspectorPanel.h",
+      "source": "GameSprout/View/Interface/InspectorPanel.h",
+      "signatures": [
+        {
+          "line": 39,
+          "condition": "",
+          "declaration": "struct InspectorPresentation {\n    QString Name;\n    QString Type;\n    QString State;\n    QString Path;\n    QString Guid;\n    QString LocalID;\n    Json::Value Diagnostics{Json::objectValue};\n    bool SceneObject = false;\n    bool Editable = false;\n    QString ApplyText = QStringLiteral(\"应用并重新导入\");\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Name",
+          "type": "QString",
+          "value": "",
+          "description": "显示名称"
+        },
+        {
+          "name": "Type",
+          "type": "QString",
+          "value": "",
+          "description": "目标类型显示文本"
+        },
+        {
+          "name": "State",
+          "type": "QString",
+          "value": "",
+          "description": "当前状态文本"
+        },
+        {
+          "name": "Path",
+          "type": "QString",
+          "value": "",
+          "description": "资源或节点路径及提示"
+        },
+        {
+          "name": "Guid",
+          "type": "QString",
+          "value": "",
+          "description": "资源 GUID 或场景实例 ID 的显示文本"
+        },
+        {
+          "name": "LocalID",
+          "type": "QString",
+          "value": "",
+          "description": "资源 LocalID 或节点实例 ID 的显示文本"
+        },
+        {
+          "name": "Diagnostics",
+          "type": "Json::Value",
+          "value": "{Json::objectValue}",
+          "description": "调试模式下的资源诊断 JSON"
+        },
+        {
+          "name": "SceneObject",
+          "type": "bool",
+          "value": "false",
+          "description": "是否按场景对象呈现，影响标题与标识标签"
+        },
+        {
+          "name": "Editable",
+          "type": "bool",
+          "value": "false",
+          "description": "是否显示公共应用和还原按钮"
+        },
+        {
+          "name": "ApplyText",
+          "type": "QString",
+          "value": "QStringLiteral(\"应用并重新导入\")",
+          "description": "应用按钮文本，默认“应用并重新导入”"
+        }
+      ],
+      "errors": [],
+      "threading": "值本身不调度线程。宿主在编辑器主线程读取或传递，跨调用使用需核对当前上下文。",
+      "lifetime": "作为展示值复制。后续刷新可能替换全部字段。",
+      "usage": "由 Describe 按值返回。Editable 控制应用与还原是否可见，实际可点击性还取决于待改动状态、校验与错误。",
+      "example": "void Example(InspectorPanel& page) {\n    const auto info = page.Describe();\n    if (info.Editable) qDebug() << info.ApplyText;\n}"
+    }
+  }
+}

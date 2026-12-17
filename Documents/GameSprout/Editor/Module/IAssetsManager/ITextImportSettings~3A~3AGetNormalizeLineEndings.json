@@ -1,0 +1,35 @@
+{
+  "id": "edmod-81eb51655eb79aa3a415",
+  "name": "ITextImportSettings::GetNormalizeLineEndings",
+  "description": "读取换行规范化开关。文本模式统一为LF，二进制模式跳过。",
+  "order": 354,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ITextImportSettings::GetNormalizeLineEndings",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 354,
+          "condition": "",
+          "declaration": "virtual bool GetNormalizeLineEndings() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "读取换行规范化开关。文本模式统一为LF，二进制模式跳过。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "元数据和设置由资产管理器持有，删除源或释放模块前停止借用。跨事件保存GUID，重新查询后再使用。",
+      "usage": "从IAssetMeta取得导入设置并用dynamic_cast核对类型。文本模式统一为LF，二进制模式跳过。修改设置对象不会自动发布。提交时校验编辑基准并跟踪导入事件。",
+      "example": "void example(ITextImportSettings& service) {\n    auto current = service.GetNormalizeLineEndings();\n}"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "edmod-b32e90ffc8f7bea936f3",
+  "name": "GameVersionState::operator==",
+  "description": "逐字段比较两个GameVersionState值是否相等。",
+  "order": 25,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameVersionState::operator==",
+      "header": "IGameVersions.h",
+      "source": "GameSprout/Module/Interface/IGameVersions.h",
+      "signatures": [
+        {
+          "line": 25,
+          "condition": "",
+          "declaration": "bool operator==(const GameVersionState&) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const GameVersionState&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "同类型的比较对象。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "逐字段比较两个GameVersionState值是否相等。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "版本ID使用完整的64位小写十六进制摘要。调用方持有租约期间不要删除该版，保留标记不能替代外部归档。",
+      "example": "bool compare(const GameVersionState& left, const GameVersionState& right) {\n    return left == right;\n}"
+    }
+  }
+}

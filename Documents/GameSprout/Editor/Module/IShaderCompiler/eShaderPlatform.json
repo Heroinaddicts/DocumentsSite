@@ -1,0 +1,66 @@
+{
+  "id": "edmod-39b95516f46e1cbb12f9",
+  "name": "eShaderPlatform",
+  "description": "指定着色器目标运行平台。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "eShaderPlatform",
+      "header": "IShaderCompiler.h",
+      "source": "GameSprout/Module/Interface/IShaderCompiler.h",
+      "signatures": [
+        {
+          "line": 7,
+          "condition": "",
+          "declaration": "enum class eShaderPlatform : uint8_t { Vulkan, Direct3D12, Apple, MacOS, IOS, IOSSimulator };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Vulkan",
+          "type": "eShaderPlatform",
+          "value": "0",
+          "description": "Vulkan后端。"
+        },
+        {
+          "name": "Direct3D12",
+          "type": "eShaderPlatform",
+          "value": "1",
+          "description": "Direct3D12后端。"
+        },
+        {
+          "name": "Apple",
+          "type": "eShaderPlatform",
+          "value": "2",
+          "description": "Apple通用源码。"
+        },
+        {
+          "name": "MacOS",
+          "type": "eShaderPlatform",
+          "value": "3",
+          "description": "macOS设备。"
+        },
+        {
+          "name": "IOS",
+          "type": "eShaderPlatform",
+          "value": "4",
+          "description": "iOS真机。"
+        },
+        {
+          "name": "IOSSimulator",
+          "type": "eShaderPlatform",
+          "value": "5",
+          "description": "iOS模拟器。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "使用受控包含目录和独立工作目录。编译后分别处理代码、反射和依赖摘要，诊断可能包含警告。",
+      "example": "constexpr eShaderPlatform selected = eShaderPlatform::Vulkan;"
+    }
+  }
+}

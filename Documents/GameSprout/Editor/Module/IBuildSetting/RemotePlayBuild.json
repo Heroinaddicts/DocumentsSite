@@ -1,0 +1,80 @@
+{
+  "id": "edmod-904374f33545a0a7a133",
+  "name": "RemotePlayBuild",
+  "description": "用探测得到的linux-amd64目标生成Linux服务器和本机客户端。",
+  "order": 197,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "RemotePlayBuild",
+      "header": "IBuildSetting.h",
+      "source": "GameSprout/Module/Interface/IBuildSetting.h",
+      "signatures": [
+        {
+          "line": 197,
+          "condition": "",
+          "declaration": "using RemotePlayBuild = std::function<bool(const std::string& platform, const std::string& stagingRoot, const std::function<bool()>& cancelled, std::string& error)>;",
+          "parameters": [
+            {
+              "name": "platform",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "远程探测得到的平台字符串，当前只接受linux-amd64。",
+              "constraints": []
+            },
+            {
+              "name": "stagingRoot",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次独占的空白暂存根，传UTF-8绝对路径。",
+              "constraints": []
+            },
+            {
+              "name": "cancelled",
+              "type": "const std::function<bool ()>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "返回true请求协作式取消的检查函数。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示已生成探测平台的服务器包和本机客户端。false时读取本次错误说明。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在Foundation TaskApi工作任务内同步执行，避免阻塞界面。仅使用已冻结输入和允许跨线程持有的服务。",
+      "lifetime": "准备阶段冻结项目输入，生成的组包函数交给一个工作任务使用。完成或取消后由会话清理暂存目录。",
+      "usage": "输入为一次组包任务专用。组包结束前不能释放编译器和导入管线。成果含Server/HostingBuild.json和Client下的本机播放器。",
+      "example": "void example(const RemotePlayBuild& handler, const std::string& platform, const std::string& stagingRoot, const std::function<bool ()>& cancelled) {\n    if (!handler) return;\n    std::string error;\n    if (!handler(platform, stagingRoot, cancelled, error)) return;\n}"
+    }
+  }
+}

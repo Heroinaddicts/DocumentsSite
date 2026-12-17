@@ -1,0 +1,42 @@
+{
+  "id": "edview-849568a5913f7234fe69",
+  "name": "InspectorSectionPlacement",
+  "description": "选择附加区在对象主页面前或对象头内显示。",
+  "order": 23,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "InspectorSectionPlacement",
+      "header": "InspectorPanel.h",
+      "source": "GameSprout/View/Interface/InspectorPanel.h",
+      "signatures": [
+        {
+          "line": 99,
+          "condition": "",
+          "declaration": "enum class InspectorSectionPlacement {BeforeObject,ObjectHeader};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "BeforeObject",
+          "type": "",
+          "value": "",
+          "description": "在场景对象主页面前的公共区域排列"
+        },
+        {
+          "name": "ObjectHeader",
+          "type": "",
+          "value": "",
+          "description": "插入主页面提供的对象头布局"
+        }
+      ],
+      "errors": [],
+      "threading": "值本身不调度线程。宿主在编辑器主线程读取或传递，跨调用使用需核对当前上下文。",
+      "lifetime": "按值传递，宿主依据当前容器决定是否实例化附加区。",
+      "usage": "由扩展在 SceneObjectSectionPlacement 指定，默认 BeforeObject。对象头位置需要主页面提供已有布局的容器。",
+      "example": "void Example(IInspectorExtension& extension) {\n    if (extension.SceneObjectSectionPlacement() == InspectorSectionPlacement::ObjectHeader) qDebug() << \"对象头扩展\";\n}"
+    }
+  }
+}

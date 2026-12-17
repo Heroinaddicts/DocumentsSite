@@ -1,0 +1,29 @@
+{
+  "id": "edmod-3315ac833ecd1103d10d",
+  "name": "ITipsListener",
+  "description": "接收后台任务通知与取消的事件。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ITipsListener",
+      "header": "ITips.h",
+      "source": "GameSprout/Module/Interface/ITips.h",
+      "signatures": [
+        {
+          "line": 22,
+          "condition": "",
+          "declaration": "class ITipsListener",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "实现OnTipsChanged，由订阅方在服务可用时登记。在主线程发布进度和终态。取消请求只改变处理阶段，实际结束时再提交成功、失败或已取消。",
+      "example": "if (!service.RegisterListener(&listener)) return;\n// 展示结束时解除订阅。\nservice.UnregisterListener(&listener);"
+    }
+  }
+}

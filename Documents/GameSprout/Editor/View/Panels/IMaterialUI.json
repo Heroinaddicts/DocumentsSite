@@ -1,0 +1,34 @@
+{
+  "id": "edview-83255f14aa0d22b24c3c",
+  "name": "IMaterialUI",
+  "description": "为材质资源提供 Inspector 编辑扩展。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IMaterialUI",
+      "header": "IMaterialUI.h",
+      "source": "GameSprout/View/Interface/IMaterialUI.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "class IMaterialUI : public GameSproutEditor::IGameSproutView",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "元数据缺失、子资源没有有效材质产物或当前为多选",
+          "effect": "该扩展不接管本次检查。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程操作界面。",
+      "lifetime": "检查器负责材质页面，扩展按目标身份查询源元数据和导入产物。",
+      "usage": "在 Project 单选材质源文件，或选择库中类型为 Material 的子资源。Show 定位 Inspector 并保留当前选择。",
+      "example": "void Example(GameSproutEditor::GameSproutViewApi& editor) {\n    auto* view = editor.GetGameSproutView<IMaterialUI>(\"MaterialUI\");\n    if (!view) return;\n    view->Show();\n}"
+    }
+  }
+}

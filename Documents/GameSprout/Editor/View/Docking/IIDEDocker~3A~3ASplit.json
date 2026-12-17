@@ -1,0 +1,63 @@
+{
+  "id": "edview-2034b7cc1b596624d6c8",
+  "name": "IIDEDocker::Split",
+  "description": "以当前面板为基准，在右边或下方安排另一面板。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEDocker::Split",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 80,
+          "condition": "",
+          "declaration": "virtual bool Split(IIDEDocker* docker, Qt::Orientation orientation) = 0;",
+          "parameters": [
+            {
+              "name": "docker",
+              "type": "IIDEDocker*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "同一主窗内不同的待移动面板",
+              "constraints": []
+            },
+            {
+              "name": "orientation",
+              "type": "Qt::Orientation",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "Horizontal 放右边，Vertical 放下方",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "完成布局返回 true，参数不合规或布局管理器拒绝返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "锚点浮动、对象相同、跨主窗、方向非法或空指针",
+          "effect": "拒绝拆分。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "停靠面板归主窗。内容菜单和子控件由面板管理，移除内容前先断开相关回调，窗口释放后所有借用失效。",
+      "usage": "当前面板必须已停靠。原标签组留在原侧，移入者独占另一侧。",
+      "example": "void Example(IIDEDocker& ui, IIDEDocker& project) {\n    if (!ui.Split(&project, Qt::Vertical)) return;\n}"
+    }
+  }
+}

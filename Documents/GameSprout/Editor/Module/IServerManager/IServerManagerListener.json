@@ -1,0 +1,29 @@
+{
+  "id": "edmod-0589b94295c0e7e748f5",
+  "name": "IServerManagerListener",
+  "description": "接收服务器登记、工作目录与远程联调的事件。",
+  "order": 87,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IServerManagerListener",
+      "header": "IServerManager.h",
+      "source": "GameSprout/Module/Interface/IServerManager.h",
+      "signatures": [
+        {
+          "line": 87,
+          "condition": "",
+          "declaration": "class IServerManagerListener",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "实现OnServerCancelled、OnServerCatalogChanged、OnServerProgress等通知，由订阅方在服务可用时登记。使用登记ID定位目标。目录操作的请求号关联进度和完成，登录凭据不得写入日志，指纹须用户明确核对。",
+      "example": "if (!service.RegisterListener(&listener)) return;\n// 展示结束时解除订阅。\nservice.UnregisterListener(&listener);"
+    }
+  }
+}

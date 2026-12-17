@@ -1,0 +1,52 @@
+{
+  "id": "edmod-0660ee1f77601f5d8c2b",
+  "name": "IRemotePlay::ProbePlatform",
+  "description": "提交POSIX平台探测，等待Idle且Platform有效后再组包。",
+  "order": 168,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IRemotePlay::ProbePlatform",
+      "header": "IServerManager.h",
+      "source": "GameSprout/Module/Interface/IServerManager.h",
+      "signatures": [
+        {
+          "line": 168,
+          "condition": "",
+          "declaration": "virtual bool ProbePlatform(std::string& error);",
+          "parameters": [
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true只表示已受理，从Read取得本局阶段与错误。false表示当前请求未获受理。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "请求未被接受。",
+          "effect": "返回false，不将操作显示为已完成。读取error了解拒绝原因。"
+        }
+      ],
+      "threading": "接口支持跨线程使用。由会话工作任务发起操作，主线程不阻塞等待。",
+      "lifetime": "以共享指针保持本局邮箱。停止后等待Released或Failed，再回收本局独占的暂存包。",
+      "usage": "POSIX目标先调用ProbePlatform并等到Idle且Platform为linux-amd64。Windows目标等待端口检查进入Idle。启动后仅在Ready使用DirectIPv4和远端Port，清单保留到终态。",
+      "example": "void example(IRemotePlay& service) {\n    std::string error;\n    if (!service.ProbePlatform(error)) return;\n}"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "edmod-13f6f4baeacfa381c083",
+  "name": "IPrefabStageListener",
+  "description": "接收预制体临时编辑场景的事件。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IPrefabStageListener",
+      "header": "IPrefabStage.h",
+      "source": "GameSprout/Module/Interface/IPrefabStage.h",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "class IPrefabStageListener",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "实现OnPrefabStageChanged，由订阅方在服务可用时登记。编辑期间主场景挂起。先处理未保存变更及外部冲突，关闭后按场景事件重新取得主场景对象。",
+      "example": "if (!service.RegisterStageListener(&listener)) return;\n// 展示结束时解除订阅。\nservice.UnregisterStageListener(&listener);"
+    }
+  }
+}

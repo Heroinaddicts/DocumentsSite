@@ -1,0 +1,84 @@
+{
+  "id": "edmod-4db750d99909ccce6c42",
+  "name": "ScriptCompilerToolchain",
+  "description": "供代码工程生成器读取当前工具链配置。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ScriptCompilerToolchain",
+      "header": "IScriptCompiler.h",
+      "source": "GameSprout/Module/Interface/IScriptCompiler.h",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "struct ScriptCompilerToolchain {\n    std::string RuntimeSDKDirectory;\n    std::string CMakeProgram;\n    std::string CompilerProgram;\n    std::string Configuration;\n    std::string Architectures;\n    std::string Sysroot;\n    std::string DeploymentTarget;\n    std::string BaseFlags;\n    std::string ConfigurationFlags;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "RuntimeSDKDirectory",
+          "type": "std::string",
+          "value": "",
+          "description": "Runtime公开头目录。"
+        },
+        {
+          "name": "CMakeProgram",
+          "type": "std::string",
+          "value": "",
+          "description": "CMake程序。"
+        },
+        {
+          "name": "CompilerProgram",
+          "type": "std::string",
+          "value": "",
+          "description": "编译器路径。"
+        },
+        {
+          "name": "Configuration",
+          "type": "std::string",
+          "value": "",
+          "description": "编译配置。"
+        },
+        {
+          "name": "Architectures",
+          "type": "std::string",
+          "value": "",
+          "description": "目标架构。"
+        },
+        {
+          "name": "Sysroot",
+          "type": "std::string",
+          "value": "",
+          "description": "系统根目录。"
+        },
+        {
+          "name": "DeploymentTarget",
+          "type": "std::string",
+          "value": "",
+          "description": "最低部署目标。"
+        },
+        {
+          "name": "BaseFlags",
+          "type": "std::string",
+          "value": "",
+          "description": "通用编译选项。"
+        },
+        {
+          "name": "ConfigurationFlags",
+          "type": "std::string",
+          "value": "",
+          "description": "当前配置选项。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "以完整项目源码、元数据和SDK构建指纹。生成结果按值交付，加载候选库前复核库摘要和字段模式。",
+      "example": "void inspect(const ScriptCompilerToolchain& data) {\n    const auto& field1 = data.RuntimeSDKDirectory;\n    const auto& field2 = data.CMakeProgram;\n    const auto& field3 = data.CompilerProgram;\n}"
+    }
+  }
+}

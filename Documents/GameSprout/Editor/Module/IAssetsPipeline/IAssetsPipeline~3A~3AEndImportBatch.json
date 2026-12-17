@@ -1,0 +1,47 @@
+{
+  "id": "edmod-ce676c0ae9f1682ad353",
+  "name": "IAssetsPipeline::EndImportBatch",
+  "description": "结束当前批次的进度登记，不同步等待导入。",
+  "order": 115,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAssetsPipeline::EndImportBatch",
+      "header": "IAssetsPipeline.h",
+      "source": "GameSprout/Module/Interface/IAssetsPipeline.h",
+      "signatures": [
+        {
+          "line": 115,
+          "condition": "",
+          "declaration": "virtual void EndImportBatch(uint64_t batch);",
+          "parameters": [
+            {
+              "name": "batch",
+              "type": "uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "先前取得的批次标识。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。结束当前批次的进度登记，不同步等待导入。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "从元数据冻结输入并经任务系统处理。主线程完成回调要区分失效、重试和实际导入成功，按已发布代次取用产物。",
+      "example": "void example(IAssetsPipeline& service, uint64_t batch) {\n    service.EndImportBatch(batch);\n}"
+    }
+  }
+}

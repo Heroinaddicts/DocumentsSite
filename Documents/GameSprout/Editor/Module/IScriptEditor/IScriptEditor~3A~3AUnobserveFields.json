@@ -1,0 +1,47 @@
+{
+  "id": "edmod-140fd539af51b4aff30d",
+  "name": "IScriptEditor::UnobserveFields",
+  "description": "停止该监听者对当前字段目标的观察。",
+  "order": 101,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IScriptEditor::UnobserveFields",
+      "header": "IScriptEditor.h",
+      "source": "GameSprout/Module/Interface/IScriptEditor.h",
+      "signatures": [
+        {
+          "line": 101,
+          "condition": "",
+          "declaration": "virtual void UnobserveFields(IScriptEditorListener*);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "IScriptEditorListener*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "监听对象地址，解绑时使用原地址。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。停止该监听者对当前字段目标的观察。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "选择对象时读取一次快照，再由事件驱动刷新。会话或世界变化后重新定位目标，不能持有旧字段地址。先登记监听，再取得初始状态。",
+      "example": "void example(IScriptEditor& service, IScriptEditorListener* arg1) {\n    service.UnobserveFields(arg1);\n}"
+    }
+  }
+}

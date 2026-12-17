@@ -1,0 +1,40 @@
+{
+  "id": "edview-143cc5de29790d00a5da",
+  "name": "IIDEWindow::Unloading",
+  "description": "归还一份加载引用。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEWindow::Unloading",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 163,
+          "condition": "",
+          "declaration": "virtual void Unloading() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。归还一份加载引用。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "计数已为零",
+          "effect": "额外调用不改变状态。"
+        }
+      ],
+      "threading": "在主窗初始化后由 Qt 主线程处理。工作线程通过模块事件报告进展，不直接更新遮罩。",
+      "lifetime": "最后一次退出后，所有仍在队列中的导入令牌失效。",
+      "usage": "最后一份退出时隐藏遮罩、恢复任务回调预算、清空导入批次并通知空闲。嵌套方不能替其他操作多次归还。",
+      "example": "void Example(IIDEWindow& ui, bool& ownsLoading) {\n    if (!ownsLoading) return;\n    ownsLoading = false;\n    ui.Unloading();\n}"
+    }
+  }
+}

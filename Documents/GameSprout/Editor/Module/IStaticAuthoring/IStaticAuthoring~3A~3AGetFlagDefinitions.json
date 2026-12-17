@@ -1,0 +1,35 @@
+{
+  "id": "edmod-f50afa05a8a9ec16c575",
+  "name": "IStaticAuthoring::GetFlagDefinitions",
+  "description": "读取界面可展示的静态标志定义。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IStaticAuthoring::GetFlagDefinitions",
+      "header": "IStaticAuthoring.h",
+      "source": "GameSprout/Module/Interface/IStaticAuthoring.h",
+      "signatures": [
+        {
+          "line": 16,
+          "condition": "",
+          "declaration": "virtual std::vector<StaticFlagDefinition> GetFlagDefinitions() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::vector<StaticFlagDefinition>",
+              "description": "读取界面可展示的静态标志定义，按值返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "只提交支持的变更位并保留其他标志。是否联动子节点由调用方明确选择。",
+      "example": "void example(IStaticAuthoring& service) {\n    auto current = service.GetFlagDefinitions();\n}"
+    }
+  }
+}

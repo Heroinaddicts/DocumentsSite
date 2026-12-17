@@ -1,0 +1,48 @@
+{
+  "id": "edview-ca0ea2b6b0958af5f867",
+  "name": "InspectorObjectChanges",
+  "description": "合并一轮场景对象界面所需的局部刷新范围。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "InspectorObjectChanges",
+      "header": "InspectorPanel.h",
+      "source": "GameSprout/View/Interface/InspectorPanel.h",
+      "signatures": [
+        {
+          "line": 32,
+          "condition": "",
+          "declaration": "struct InspectorObjectChanges",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Header",
+          "type": "bool",
+          "value": "false",
+          "description": "对象头信息发生变化"
+        },
+        {
+          "name": "ComponentIDs",
+          "type": "std::set<std::uint64_t>",
+          "value": "",
+          "description": "发生变化的组件实例 ID 集合"
+        },
+        {
+          "name": "ComponentTypes",
+          "type": "std::set<std::string>",
+          "value": "",
+          "description": "需要处理的组件类型名称集合"
+        }
+      ],
+      "errors": [],
+      "threading": "检查器在主线程合并对象事件，Empty 仅检查当前批次的三个标记来源。",
+      "lifetime": "刷新批次持有值集合，消费后重新累积。标识不能充当长期组件指针。",
+      "usage": "面板按对象头、组件 ID 或类型决定更新哪些控件。无法完整处理时返回 false，让宿主按同一目标重载。",
+      "example": "void Example(InspectorPanel& page) {\n    InspectorObjectChanges changes;\n    changes.Header = true;\n    if (!page.RefreshObjectProperties(changes)) qDebug() << \"需要重载当前对象\";\n}"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "id": "agent-root",
+  "name": "Agent",
+  "description": "Agent 各子系统提供的公开接口与调用约定。",
+  "order": 90
+}

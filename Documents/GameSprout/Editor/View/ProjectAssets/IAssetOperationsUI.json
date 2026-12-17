@@ -1,0 +1,34 @@
+{
+  "id": "edview-686ff56e4d1c62479785",
+  "name": "IAssetOperationsUI",
+  "description": "把 Project 资源删除入口与确认对话框接入编辑器。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IAssetOperationsUI",
+      "header": "IAssetOperationsUI.h",
+      "source": "GameSprout/View/Interface/IAssetOperationsUI.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "class IAssetOperationsUI : public GameSproutEditor::IGameSproutView",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有选择、包含子资源或空 GUID，或上一次删除仍在处理",
+          "effect": "删除命令禁用。业务层拒绝的原因由确认界面另行说明。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程操作界面。",
+      "lifetime": "退出时先移除浏览器菜单与快捷键，销毁接收异步结果的分派对象，再清理确认框。",
+      "usage": "在 Project 中用删除菜单、Delete 或 Backspace 发起确认。Show 只能恢复已创建的确认框，不能直接指定要删除的文件。",
+      "example": "void Example(GameSproutEditor::GameSproutViewApi& editor) {\n    auto* view = editor.GetGameSproutView<IAssetOperationsUI>(\"AssetOperationsUI\");\n    if (!view) return;\n    view->Show();\n}"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "edmod-0c182167c983a4499fa3",
+  "name": "IAssetsPipeline",
+  "description": "将源的元数据快照提交给导入任务，判断旧产物能否复用，并为目标平台生成独立变体。",
+  "order": 101,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IAssetsPipeline",
+      "header": "IAssetsPipeline.h",
+      "source": "GameSprout/Module/Interface/IAssetsPipeline.h",
+      "signatures": [
+        {
+          "line": 101,
+          "condition": "",
+          "declaration": "class IAssetsPipeline : public GameSproutEditor::IGameSproutModule",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "从元数据冻结输入并经任务系统处理。主线程完成回调要区分失效、重试和实际导入成功，按已发布代次取用产物。",
+      "example": "auto* service = editor.GetGameSproutModule<IAssetsPipeline>(\"AssetsPipeline\");\nif (!service) return;"
+    }
+  }
+}

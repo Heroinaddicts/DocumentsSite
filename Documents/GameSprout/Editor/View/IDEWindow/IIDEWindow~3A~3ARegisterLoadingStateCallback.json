@@ -1,0 +1,63 @@
+{
+  "id": "edview-0650884eb219fd1d36d9",
+  "name": "IIDEWindow::RegisterLoadingStateCallback",
+  "description": "监听加载引用从零到非零及回到零的变化。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEWindow::RegisterLoadingStateCallback",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 170,
+          "condition": "",
+          "declaration": "virtual bool RegisterLoadingStateCallback(const void* owner, const fLoadingStateCallback& callback);",
+          "parameters": [
+            {
+              "name": "owner",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "唯一且非空的订阅者身份",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "const fLoadingStateCallback&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收全局加载状态的非空函数",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功保存订阅返回 true，不立即通知。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未初始化、参数为空、地址重复、序号耗尽或不支持",
+          "effect": "返回 false，旧订阅不受影响。"
+        }
+      ],
+      "threading": "在主窗初始化后由 Qt 主线程处理。工作线程通过模块事件报告进展，不直接更新遮罩。",
+      "lifetime": "主窗保存回调，不接管 owner。释放接收对象之前以原地址注销，回调内也可以注销自身。",
+      "usage": "在 Launch 安装，成功后立即读取一次 IsLoading。后续由引用边界事件驱动。",
+      "example": "void Example(IIDEWindow& ui, QWidget& owner, IIDEWindow::fLoadingStateCallback update) {\n    if (ui.RegisterLoadingStateCallback(&owner, update)) update(ui.IsLoading());\n}"
+    }
+  }
+}

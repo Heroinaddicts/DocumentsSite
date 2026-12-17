@@ -1,0 +1,54 @@
+{
+  "id": "edmod-a0289cb89c8a198562dc",
+  "name": "AnimationClipImportOptions",
+  "description": "保存一个动画片段的根运动与事件规则。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "AnimationClipImportOptions",
+      "header": "AnimationImportSettings.h",
+      "source": "GameSprout/Module/Interface/AnimationImportSettings.h",
+      "signatures": [
+        {
+          "line": 11,
+          "condition": "",
+          "declaration": "struct AnimationClipImportOptions {\n    std::string Name;\n    bool ExtractRootMotion=false;\n    std::string RootMotionNode;\n    std::vector<AnimationImportEvent> Events;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Name",
+          "type": "std::string",
+          "value": "",
+          "description": "模型中使用准确的Take名，单独.anim留空。"
+        },
+        {
+          "name": "ExtractRootMotion",
+          "type": "bool",
+          "value": "false",
+          "description": "是否提取根运动。"
+        },
+        {
+          "name": "RootMotionNode",
+          "type": "std::string",
+          "value": "",
+          "description": "源节点稳定路径，不使用显示名猜测。"
+        },
+        {
+          "name": "Events",
+          "type": "std::vector<AnimationImportEvent>",
+          "value": "",
+          "description": "按片段相对时间配置的事件。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "事件时间相对片段起点。模型中的片段按源Take名匹配，独立动画没有Take选择。",
+      "example": "void inspect(const AnimationClipImportOptions& data) {\n    const auto& field1 = data.Name;\n    const auto& field2 = data.ExtractRootMotion;\n    const auto& field3 = data.RootMotionNode;\n}"
+    }
+  }
+}

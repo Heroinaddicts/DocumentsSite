@@ -1,0 +1,29 @@
+{
+  "id": "edmod-dea00a2b68b4d568db78",
+  "name": "IServerGamePorts",
+  "description": "分请求查询和更新登记服务器的游戏端口配置。",
+  "order": 108,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IServerGamePorts",
+      "header": "IServerManager.h",
+      "source": "GameSprout/Module/Interface/IServerManager.h",
+      "signatures": [
+        {
+          "line": 108,
+          "condition": "",
+          "declaration": "class IServerGamePorts",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "从IServerManager动态取得端口扩展。监听者须公开继承两个监听接口，并通过IServerManager登记与解绑。保存时传回上次读取的Revision。",
+      "example": "void load(IServerManager& servers, const std::string& registeredId) {\n    auto* ports = dynamic_cast<IServerGamePorts*>(&servers);\n    if (!ports) return;\n    std::string error;\n    const auto request = ports->LoadGamePorts(registeredId, error);\n    if (!request) qWarning() << QString::fromStdString(error);\n}"
+    }
+  }
+}

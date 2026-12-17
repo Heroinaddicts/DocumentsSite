@@ -1,0 +1,69 @@
+{
+  "id": "edmod-0586a21bb9dde09a774f",
+  "name": "ILibraryManager::SaveImportValidation",
+  "description": "为当前发布代次保存校验记录，相同内容不重复写入。",
+  "order": 45,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ILibraryManager::SaveImportValidation",
+      "header": "ILibraryManager.h",
+      "source": "GameSprout/Module/Interface/ILibraryManager.h",
+      "signatures": [
+        {
+          "line": 45,
+          "condition": "",
+          "declaration": "virtual bool SaveImportValidation(const Guid &, const std::string &, const std::string &);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const Guid&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "源GUID。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "清单代次。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "校验JSON。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示已保存或内容无需重复写入。false时先复核清单代次，不能用旧结果覆盖当前记录。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "主线程查询已发布清单。后台打包应先取得不可变清单快照，不能把数据库会话或借用产物指针送到工作线程。",
+      "example": "void example(ILibraryManager& service, const Guid& arg1, const std::string& arg2, const std::string& arg3) {\n    if (!service.SaveImportValidation(arg1, arg2, arg3)) return;\n}"
+    }
+  }
+}

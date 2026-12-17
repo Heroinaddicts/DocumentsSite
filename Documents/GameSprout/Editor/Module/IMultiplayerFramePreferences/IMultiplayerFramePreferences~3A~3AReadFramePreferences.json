@@ -1,0 +1,35 @@
+{
+  "id": "edmod-3a3b18354ae121fbaf01",
+  "name": "IMultiplayerFramePreferences::ReadFramePreferences",
+  "description": "读取本机多人客户端帧偏好及校验结果。",
+  "order": 28,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IMultiplayerFramePreferences::ReadFramePreferences",
+      "header": "IMultiplayerFramePreferences.h",
+      "source": "GameSprout/Module/Interface/IMultiplayerFramePreferences.h",
+      "signatures": [
+        {
+          "line": 28,
+          "condition": "",
+          "declaration": "virtual MultiplayerFramePreferences ReadFramePreferences() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "MultiplayerFramePreferences",
+              "description": "读取本机多人客户端帧偏好及校验结果，按值返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "从IMultiplayerSession获取可选扩展。保存失败保留之前的设置，Invalid时需先明确保存有效设置再启动窗口客户端。",
+      "example": "void example(IMultiplayerFramePreferences& service) {\n    auto current = service.ReadFramePreferences();\n}"
+    }
+  }
+}

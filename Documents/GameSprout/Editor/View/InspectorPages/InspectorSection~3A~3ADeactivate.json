@@ -1,0 +1,35 @@
+{
+  "id": "edview-fa5aff700730c81ce436",
+  "name": "InspectorSection::Deactivate",
+  "description": "停用附加区域、清理当前对象相关的观察与缓存。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "InspectorSection::Deactivate",
+      "header": "InspectorPanel.h",
+      "source": "GameSprout/View/Interface/InspectorPanel.h",
+      "signatures": [
+        {
+          "line": 90,
+          "condition": "",
+          "declaration": "virtual void Deactivate();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。停用附加区域、清理当前对象相关的观察与缓存。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由检查器在 Qt 主线程调用或接收。选择变更可能导致页面刷新，回调结束后重新确认目标。",
+      "lifetime": "扩展实例由功能 View 持有，页面由 Qt 父控件持有。先注销扩展再销毁实现。切换目标或 Deactivate 后不保留资源或运行节点指针。",
+      "usage": "对象上下文消失、容器替换或扩展注销时调用，默认无操作。实现应能重复执行，页面可能被复用。",
+      "example": "void Example(InspectorSection& ui) {\n    ui.Deactivate();\n    ui.hide();\n}"
+    }
+  }
+}

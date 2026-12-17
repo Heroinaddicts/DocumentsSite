@@ -1,0 +1,52 @@
+{
+  "id": "edview-46dcb6cff67afa9f4bd7",
+  "name": "InspectorSection::ReportError",
+  "description": "将当前操作错误送到检查器公共提示区。",
+  "order": 23,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "InspectorSection::ReportError",
+      "header": "InspectorPanel.h",
+      "source": "GameSprout/View/Interface/InspectorPanel.h",
+      "signatures": [
+        {
+          "line": 91,
+          "condition": "",
+          "declaration": "std::function<void(const std::string&)> ReportError;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "UTF-8 提示文本，空串清除操作错误",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。将当前操作错误送到检查器公共提示区。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "函数槽尚未安装或已解除",
+          "effect": "先判断可调用性。不要直接调用空的 std::function。"
+        }
+      ],
+      "threading": "由检查器在 Qt 主线程调用或接收。选择变更可能导致页面刷新，回调结束后重新确认目标。",
+      "lifetime": "扩展实例由功能 View 持有，页面由 Qt 父控件持有。先注销扩展再销毁实现。切换目标或 Deactivate 后不保留资源或运行节点指针。",
+      "usage": "宿主重新评估按钮，草稿验证失败时优先展示验证信息。调用前检查函数槽是否已绑定。",
+      "example": "void Example(InspectorSection& ui, const std::string& error) {\n    if (ui.ReportError && !error.empty()) ui.ReportError(error);\n}"
+    }
+  }
+}

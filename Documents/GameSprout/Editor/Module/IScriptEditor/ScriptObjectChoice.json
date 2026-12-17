@@ -1,0 +1,60 @@
+{
+  "id": "edmod-ee0babdbb02479802cfe",
+  "name": "ScriptObjectChoice",
+  "description": "将界面候选对象关联至持久文件标识。",
+  "order": 45,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ScriptObjectChoice",
+      "header": "IScriptEditor.h",
+      "source": "GameSprout/Module/Interface/IScriptEditor.h",
+      "signatures": [
+        {
+          "line": 45,
+          "condition": "",
+          "declaration": "struct ScriptObjectChoice {\n    uint64_t ObjectFileID = 0;\n    std::string Name;\n    std::string Path;\n    uint64_t RuntimeObjectID = 0;\n    uint64_t RuntimeSceneID = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "ObjectFileID",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "场景根使用零，零并非空引用。"
+        },
+        {
+          "name": "Name",
+          "type": "std::string",
+          "value": "",
+          "description": "显示名。"
+        },
+        {
+          "name": "Path",
+          "type": "std::string",
+          "value": "",
+          "description": "层级路径。"
+        },
+        {
+          "name": "RuntimeObjectID",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "当前会话的对象ID。"
+        },
+        {
+          "name": "RuntimeSceneID",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "临时场景ID。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "选择对象时读取一次快照，再由事件驱动刷新。会话或世界变化后重新定位目标，不能持有旧字段地址。",
+      "example": "void inspect(const ScriptObjectChoice& data) {\n    const auto& field1 = data.ObjectFileID;\n    const auto& field2 = data.Name;\n    const auto& field3 = data.Path;\n}"
+    }
+  }
+}

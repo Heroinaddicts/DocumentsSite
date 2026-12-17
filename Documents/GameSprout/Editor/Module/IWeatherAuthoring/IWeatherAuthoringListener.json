@@ -1,0 +1,29 @@
+{
+  "id": "edmod-281bf9b9d3df758534d5",
+  "name": "IWeatherAuthoringListener",
+  "description": "接收天气配置和时间预览的事件。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IWeatherAuthoringListener",
+      "header": "IWeatherAuthoring.h",
+      "source": "GameSprout/Module/Interface/IWeatherAuthoring.h",
+      "signatures": [
+        {
+          "line": 16,
+          "condition": "",
+          "declaration": "class IWeatherAuthoringListener",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "实现OnWeatherAuthoringChanged，由订阅方在服务可用时登记。将预览和作者数据分开。试看外观或时间后明确应用或重置，场景变动后重读预览能力。",
+      "example": "if (!service.RegisterWeatherListener(&listener)) return;\n// 展示结束时解除订阅。\nservice.UnregisterWeatherListener(&listener);"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "edmod-3b50b492e143fdd4db3d",
+  "name": "IWeatherAuthoring::UnregisterWeatherListener",
+  "description": "移除天气配置和时间预览的变化监听，按监听对象地址识别。",
+  "order": 36,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IWeatherAuthoring::UnregisterWeatherListener",
+      "header": "IWeatherAuthoring.h",
+      "source": "GameSprout/Module/Interface/IWeatherAuthoring.h",
+      "signatures": [
+        {
+          "line": 36,
+          "condition": "",
+          "declaration": "virtual void UnregisterWeatherListener(IWeatherAuthoringListener*) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "IWeatherAuthoringListener*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "监听对象地址，解绑时使用原地址。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。移除天气配置和时间预览的变化监听，按监听对象地址识别。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "将预览和作者数据分开。试看外观或时间后明确应用或重置，场景变动后重读预览能力。先登记监听，再取得初始状态。",
+      "example": "void example(IWeatherAuthoring& service, IWeatherAuthoringListener* arg1) {\n    service.UnregisterWeatherListener(arg1);\n}"
+    }
+  }
+}

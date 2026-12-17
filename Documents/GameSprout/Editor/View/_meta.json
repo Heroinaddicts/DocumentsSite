@@ -1,0 +1,6 @@
+{
+  "id": "edview-root",
+  "name": "View",
+  "description": "编辑器界面、停靠布局与功能扩展。通用基类及启动阶段见 Editor/Core 的 GameSproutEditor::IGameSproutView。按注册名取得借用接口，Launch 先订阅再读取状态，后续由事件刷新。Release 先注销监听、菜单和扩展，再释放页面。",
+  "order": 30
+}

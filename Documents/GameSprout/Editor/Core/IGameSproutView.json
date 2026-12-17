@@ -1,0 +1,29 @@
+{
+  "id": "edcore-7cc1a6e4de0c59aae650",
+  "name": "IGameSproutView",
+  "description": "编辑器界面插件基类，包含显隐操作和宿主生命周期钩子。",
+  "order": 112,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutEditor::IGameSproutView",
+      "header": "GameSproutEditorApi.h",
+      "source": "GameSprout/GameSproutEditor/Api/GameSproutEditorApi.h",
+      "signatures": [
+        {
+          "line": 112,
+          "condition": "",
+          "declaration": "class IGameSproutView : public IGameSproutEditorT<GameSproutViewApi>",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由编辑器主线程装配和调度，不能跨线程调用界面或在更新钩子里轮询业务模块。",
+      "lifetime": "接口和上下文由宿主持有，插件仅在自身有效阶段借用。Release中先解绑监听与扩展。",
+      "usage": "在派生类覆写Initialize、Launch与Release。需要跨模块取服务时使用GameSproutViewApi。Show和Hide可由其他插件调用，基类默认无动作。",
+      "example": "void showConsole(GameSproutEditor::GameSproutViewApi& editor) {\n    if (auto* view = editor.FindGameSproutView(\"ConsoleUI\"))\n        view->Show();\n}"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "edmod-8c726d0867c20f3c151b",
+  "name": "eFontRenderMode",
+  "description": "选择字形栅格化模式。",
+  "order": 142,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "eFontRenderMode",
+      "header": "Define.h",
+      "source": "GameSprout/Module/Interface/Define.h",
+      "signatures": [
+        {
+          "line": 142,
+          "condition": "",
+          "declaration": "enum class eFontRenderMode : uint8_t {\n    Smooth,\n    Raster,\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Smooth",
+          "type": "eFontRenderMode",
+          "value": "0",
+          "description": "平滑边缘。"
+        },
+        {
+          "name": "Raster",
+          "type": "eFontRenderMode",
+          "value": "1",
+          "description": "栅格字形。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "导入器决定处理流程。查询具体产物时使用GUID、LocalID和eAssetType，不能用枚举数值强转推断资产类型。",
+      "example": "constexpr eFontRenderMode selected = eFontRenderMode::Smooth;"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "edmod-577f05d5ebcbf0b46480",
+  "name": "ILabel",
+  "description": "标识界面文本标签组件。",
+  "order": 26,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ILabel",
+      "header": "IUIWorld.h",
+      "source": "GameSprout/Module/Interface/IUIWorld.h",
+      "signatures": [
+        {
+          "line": 26,
+          "condition": "",
+          "declaration": "class ILabel : public IComponent",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "这些接口标识界面组件类别，创建游戏界面控件请使用IUIAuthoring。",
+      "example": "auto* selected = dynamic_cast<ILabel*>(&component);\nif (!selected) return;"
+    }
+  }
+}

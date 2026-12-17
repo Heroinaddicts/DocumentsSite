@@ -1,0 +1,6 @@
+{
+  "id": "edmod-82bc08dbf6cf9e8caa54",
+  "name": "IMultiplayerSession",
+  "description": "多人运行会话。本机Hosting跟随编辑器，远程控制器仅属于一局。状态始终对应所选ServerId，Active清除前不要重复启动。",
+  "order": 240
+}

@@ -1,0 +1,47 @@
+{
+  "id": "edmod-ed268453f605d19bc879",
+  "name": "ScriptFrameworkUsage::IncludesHost",
+  "description": "判断脚本是否需要GameSproutHost宿主头快照。",
+  "order": 87,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "ScriptFrameworkUsage::IncludesHost",
+      "header": "ScriptFrameworkUsage.h",
+      "source": "GameSprout/Module/Interface/ScriptFrameworkUsage.h",
+      "signatures": [
+        {
+          "line": 87,
+          "condition": "",
+          "declaration": "inline bool IncludesHost(const QByteArray& bytes);",
+          "parameters": [
+            {
+              "name": "bytes",
+              "type": "const QByteArray&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "扫描的源码字节。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "判断脚本是否需要GameSproutHost宿主头快照。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "编译与工程索引共享轻量词法扫描。支持指令中的完整路径及续行，跳过注释与原始字符串，不执行宏拼接或条件求值。",
+      "example": "void example(const QByteArray& bytes) {\n    if (!ScriptFrameworkUsage::IncludesHost(bytes)) return;\n}"
+    }
+  }
+}

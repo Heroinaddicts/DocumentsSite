@@ -1,0 +1,78 @@
+{
+  "id": "edmod-ec2c493cf493a5edd82b",
+  "name": "MultiplayerSessionPhase",
+  "description": "描述从临时组包到对局释放的生命周期。",
+  "order": 18,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "MultiplayerSessionPhase",
+      "header": "IMultiplayerSession.h",
+      "source": "GameSprout/Module/Interface/IMultiplayerSession.h",
+      "signatures": [
+        {
+          "line": 18,
+          "condition": "",
+          "declaration": "enum class MultiplayerSessionPhase {\n    Idle, Preparing, Allocating, WaitingReady, Connecting, Running, Stopping, Failed\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Idle",
+          "type": "MultiplayerSessionPhase",
+          "value": "0",
+          "description": "没有活动对局。"
+        },
+        {
+          "name": "Preparing",
+          "type": "MultiplayerSessionPhase",
+          "value": "1",
+          "description": "正在准备版本及运行环境。"
+        },
+        {
+          "name": "Allocating",
+          "type": "MultiplayerSessionPhase",
+          "value": "2",
+          "description": "申请实例。"
+        },
+        {
+          "name": "WaitingReady",
+          "type": "MultiplayerSessionPhase",
+          "value": "3",
+          "description": "等待服务器就绪。"
+        },
+        {
+          "name": "Connecting",
+          "type": "MultiplayerSessionPhase",
+          "value": "4",
+          "description": "正在连接本机玩家。"
+        },
+        {
+          "name": "Running",
+          "type": "MultiplayerSessionPhase",
+          "value": "5",
+          "description": "客户端与实例完成连接。"
+        },
+        {
+          "name": "Stopping",
+          "type": "MultiplayerSessionPhase",
+          "value": "6",
+          "description": "正在退出及回收。"
+        },
+        {
+          "name": "Failed",
+          "type": "MultiplayerSessionPhase",
+          "value": "7",
+          "description": "会话失败。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "本机Hosting跟随编辑器，远程控制器仅属于一局。状态始终对应所选ServerId，Active清除前不要重复启动。",
+      "example": "constexpr MultiplayerSessionPhase selected = MultiplayerSessionPhase::Idle;"
+    }
+  }
+}

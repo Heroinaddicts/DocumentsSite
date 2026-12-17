@@ -1,0 +1,47 @@
+{
+  "id": "edmod-a24b80e82d8e63a27ec3",
+  "name": "ISceneListener::OnSceneElementsRemapped",
+  "description": "历史游标移动后一次应用全部元素身份变换，撤销时映射反向。",
+  "order": 23,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneListener::OnSceneElementsRemapped",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 23,
+          "condition": "",
+          "declaration": "virtual void OnSceneElementsRemapped(const std::vector<SceneDocumentElementRemap>&);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const std::vector<SceneDocumentElementRemap>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "文档元素旧键和新键的对应关系。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。历史游标移动后一次应用全部元素身份变换，撤销时映射反向。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "历史游标移动后、OnSceneStateChanged之前一次性更新元素键，撤销时使用相反方向。不要把同一批映射当作顺序替换链。",
+      "example": "void example(ISceneListener& service, const std::vector<SceneDocumentElementRemap>& arg1) {\n    service.OnSceneElementsRemapped(arg1);\n}"
+    }
+  }
+}

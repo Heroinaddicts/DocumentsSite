@@ -1,0 +1,80 @@
+{
+  "id": "edmod-a664d9081d42062c818d",
+  "name": "ISceneManager::InsertObjectDocuments",
+  "description": "按输入顺序将独立文档插入场景根并统一提交。",
+  "order": 223,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneManager::InsertObjectDocuments",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 223,
+          "condition": "",
+          "declaration": "virtual bool InsertObjectDocuments(const std::vector<std::string>&,const std::string&,const fInsertAnnotations&,std::string& error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const std::vector<std::string>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待插入的子树JSON集合。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "历史名称。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const fInsertAnnotations&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "同步补入文档注解的回调。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示按输入次序插入并完成身份重映射。false时检查各子树文档及注解回调的错误。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "主线程执行文档事务，编辑回调不重入场景管理器。耗时准备由任务系统处理。",
+      "lifetime": "运行对象指针属于活动世界，切换或重建后重新解析。历史中的函数可能多次执行，捕获稳定身份与值。",
+      "usage": "使用当前场景运行ID定位活动对象，持久数据使用FileID。一次历史提交完成后再按事件更新界面，事务回调中禁止重入场景编辑。",
+      "example": "void example(ISceneManager& service, const std::vector<std::string>& arg1, const std::string& arg2, const ISceneManager::fInsertAnnotations& arg3) {\n    std::string error;\n    if (!service.InsertObjectDocuments(arg1, arg2, arg3, error)) return;\n}"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "edmod-fcab82d699b950e89c67",
+  "name": "IEnvironmentAuthoring::ReadEvents",
+  "description": "枚举环境事件描述。",
+  "order": 28,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IEnvironmentAuthoring::ReadEvents",
+      "header": "IEnvironmentAuthoring.h",
+      "source": "GameSprout/Module/Interface/IEnvironmentAuthoring.h",
+      "signatures": [
+        {
+          "line": 28,
+          "condition": "",
+          "declaration": "virtual std::vector<GameSproutRuntime::EnvironmentEventDescriptor> ReadEvents() const=0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::vector<GameSproutRuntime::EnvironmentEventDescriptor>",
+              "description": "枚举环境事件描述，按值返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "读取当前场景快照并检查Editable。界面切换场景后重新获取SceneID和环境设置，避免向旧场景写入。",
+      "example": "void example(IEnvironmentAuthoring& service) {\n    auto current = service.ReadEvents();\n}"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "agenteditor-iagenttoolcall-call",
+  "name": "IAgentToolCall::Call",
+  "description": "预留的纯虚方法。调用已准备的工具对象并返回结果指针。",
+  "order": 71,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAgentToolCall::Call",
+      "header": "IAgentContextCreator.h",
+      "source": "GameSprout/Module/Interface/IAgentContextCreator.h",
+      "signatures": [
+        {
+          "line": 34,
+          "condition": "",
+          "declaration": "virtual IAgentToolCallResult * Call() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "IAgentToolCallResult *",
+              "description": "结果对象指针。接口未声明非空保证，也未规定非空就表示命令成功。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "结果指针为空。",
+          "effect": "停止访问结果。接口没有区分执行失败、未产生结果或其他原因。"
+        }
+      ],
+      "threading": "接口直接返回指针，没有定义是否阻塞、是否允许重入或可否并发调用。编辑器中可由后台处理的耗时调用应通过所属模块的 Foundation TaskApi 调度。",
+      "lifetime": "调用者应先确认结果由谁释放、能否跨下一次 Call 保留。示例按提供方管理结果的约定，在本次调用内消费对象。",
+      "usage": "方法不接受命令名或参数，调用前由具体实现配置对象。示例中的布尔值只表示是否将对象交给处理函数。接口没有规定调用是否幂等，遇到失败不要据此自动重试。",
+      "example": "#include \"IAgentContextCreator.h\"\n\nbool DeliverResult(IAgentToolCall& call,\n                   void (&consume)(IAgentToolCallResult&)) {\n    auto* result = call.Call();\n    if (!result) return false;\n    consume(*result);\n    return true;\n}"
+    }
+  }
+}

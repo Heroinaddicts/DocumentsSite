@@ -1,0 +1,35 @@
+{
+  "id": "edmod-5420eabfdeec110f7bfc",
+  "name": "ISceneManager::GetActiveScenePath",
+  "description": "读取当前场景的Assets相对路径，未保存默认场景为空。",
+  "order": 105,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneManager::GetActiveScenePath",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 105,
+          "condition": "",
+          "declaration": "virtual const std::string& GetActiveScenePath() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const std::string&",
+              "description": "返回借用的只读引用。读取当前场景的Assets相对路径，未保存默认场景为空。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "主线程执行文档事务，编辑回调不重入场景管理器。耗时准备由任务系统处理。",
+      "lifetime": "只读引用由服务持有。更新、切换或释放之前复制需要保留的值。",
+      "usage": "使用当前场景运行ID定位活动对象，持久数据使用FileID。一次历史提交完成后再按事件更新界面，事务回调中禁止重入场景编辑。",
+      "example": "void example(ISceneManager& service) {\n    const auto& current = service.GetActiveScenePath();\n}"
+    }
+  }
+}

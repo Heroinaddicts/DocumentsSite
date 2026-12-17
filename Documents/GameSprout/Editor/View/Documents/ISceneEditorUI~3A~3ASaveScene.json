@@ -1,0 +1,44 @@
+{
+  "id": "edview-4d33eeb36147649fe3ef",
+  "name": "ISceneEditorUI::SaveScene",
+  "description": "执行交互式保存，优先交给活动外部文档。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneEditorUI::SaveScene",
+      "header": "ISceneEditorUI.h",
+      "source": "GameSprout/View/Interface/ISceneEditorUI.h",
+      "signatures": [
+        {
+          "line": 8,
+          "condition": "",
+          "declaration": "virtual void SaveScene() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。执行交互式保存，优先交给活动外部文档。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "非编辑态、忙碌、缺场景、进行变换或已有待决对话框",
+          "effect": "不提交新的保存。"
+        },
+        {
+          "when": "异步保存不受支持或保存失败",
+          "effect": "界面报告错误。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "由编辑器持有。退出时先注销文档处理器。队列操作需检查宿主仍在、目标文档未被替换。",
+      "usage": "先结束当前控件的输入。未命名场景进入保存对话框，已有路径则请求模块异步保存。等待完成事件，不在调用栈内继续关窗。",
+      "example": "void Example(ISceneEditorUI& ui) {\n    ui.SaveScene();\n}"
+    }
+  }
+}

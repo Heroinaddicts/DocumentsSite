@@ -1,0 +1,29 @@
+{
+  "id": "edmod-3fdfd9a34e8838cede53",
+  "name": "IPrefabManager",
+  "description": "创建预制体源、实例化对象、读取来源和覆盖，并将覆盖写回源或还原到源值。",
+  "order": 30,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IPrefabManager",
+      "header": "IPrefabManager.h",
+      "source": "GameSprout/Module/Interface/IPrefabManager.h",
+      "signatures": [
+        {
+          "line": 30,
+          "condition": "",
+          "declaration": "class IPrefabManager : public GameSproutEditor::IGameSproutModule",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "遍历实例时使用源身份和场景FileID。应用覆盖会影响源，执行前确认目标和外部修改，保留源写入结果并复核导入。",
+      "example": "auto* service = editor.GetGameSproutModule<IPrefabManager>(\"PrefabManager\");\nif (!service) return;"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "edmod-9108f9ba51699da6edb8",
+  "name": "IAssetsPipeline::fImportCallback",
+  "description": "接收一次导入的结果值，分辨成功、缓存、过期和重试。",
+  "order": 106,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "IAssetsPipeline::fImportCallback",
+      "header": "IAssetsPipeline.h",
+      "source": "GameSprout/Module/Interface/IAssetsPipeline.h",
+      "signatures": [
+        {
+          "line": 106,
+          "condition": "",
+          "declaration": "typedef std::function<void(const AssetImportResult &)> fImportCallback;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const AssetImportResult&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "区分导入终态、缓存命中、旧请求失效和重试。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。接收一次导入的结果值，分辨成功、缓存、过期和重试。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程提交。回调在Foundation::Update所在线程交付，不能在提交后阻塞等待。",
+      "lifetime": "提交时冻结元数据，工作任务不持有Meta地址。结果仅在回调期间借用。",
+      "usage": "加载计数由管线配对管理，调用方不要重复登记。先检查Superseded和Retry，再依据Success处理清单或错误。",
+      "example": "void request(IAssetsPipeline& pipeline, IAssetMeta& meta) {\n    pipeline.ImportAsset(&meta, [](const AssetImportResult& result) {\n        if (result.Superseded || result.Retry) return;\n        if (!result.Success) qWarning() << QString::fromStdString(result.Error);\n    });\n}"
+    }
+  }
+}

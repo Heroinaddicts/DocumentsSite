@@ -1,0 +1,42 @@
+{
+  "id": "edmod-2dc2a772d356aa8ac615",
+  "name": "ScriptPropertySnapshot",
+  "description": "描述指定脚本实例的属性面板数据。",
+  "order": 41,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ScriptPropertySnapshot",
+      "header": "IScriptEditor.h",
+      "source": "GameSprout/Module/Interface/IScriptEditor.h",
+      "signatures": [
+        {
+          "line": 41,
+          "condition": "",
+          "declaration": "struct ScriptPropertySnapshot {\n    ScriptFieldTarget Target;\n    std::vector<ScriptFieldSnapshot> Fields;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Target",
+          "type": "ScriptFieldTarget",
+          "value": "",
+          "description": "脚本实例身份。"
+        },
+        {
+          "name": "Fields",
+          "type": "std::vector<ScriptFieldSnapshot>",
+          "value": "",
+          "description": "根字段值列表。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "选择对象时读取一次快照，再由事件驱动刷新。会话或世界变化后重新定位目标，不能持有旧字段地址。",
+      "example": "void inspect(const ScriptPropertySnapshot& data) {\n    const auto& field1 = data.Target;\n    const auto& field2 = data.Fields;\n}"
+    }
+  }
+}

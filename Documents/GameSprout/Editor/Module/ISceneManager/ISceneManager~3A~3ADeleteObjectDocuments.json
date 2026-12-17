@@ -1,0 +1,80 @@
+{
+  "id": "edmod-bf6d6c0f43b207e340f7",
+  "name": "ISceneManager::DeleteObjectDocuments",
+  "description": "按稳定FileID批量删除子树并在同一历史中更新注解。",
+  "order": 212,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneManager::DeleteObjectDocuments",
+      "header": "ISceneManager.h",
+      "source": "GameSprout/Module/Interface/ISceneManager.h",
+      "signatures": [
+        {
+          "line": 212,
+          "condition": "",
+          "declaration": "virtual bool DeleteObjectDocuments(const std::vector<uint64_t>&,const std::string&,const fDeleteAnnotations&,std::string& error);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const std::vector<uint64_t>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要删除的子树根FileID集合。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "历史名称。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const fDeleteAnnotations&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "同步清除受影响注解的回调。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示子树和注解一起提交，可由同一次撤销恢复。false时检查FileID和注解回调报告的错误。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "主线程执行文档事务，编辑回调不重入场景管理器。耗时准备由任务系统处理。",
+      "lifetime": "运行对象指针属于活动世界，切换或重建后重新解析。历史中的函数可能多次执行，捕获稳定身份与值。",
+      "usage": "使用当前场景运行ID定位活动对象，持久数据使用FileID。一次历史提交完成后再按事件更新界面，事务回调中禁止重入场景编辑。",
+      "example": "void example(ISceneManager& service, const std::vector<uint64_t>& arg1, const std::string& arg2, const ISceneManager::fDeleteAnnotations& arg3) {\n    std::string error;\n    if (!service.DeleteObjectDocuments(arg1, arg2, arg3, error)) return;\n}"
+    }
+  }
+}

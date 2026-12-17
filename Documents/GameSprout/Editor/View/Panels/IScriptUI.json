@@ -1,0 +1,34 @@
+{
+  "id": "edview-a79a6e44403d1af115fc",
+  "name": "IScriptUI",
+  "description": "接入脚本创建、源文件打开及脚本组件检查器。",
+  "order": 15,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IScriptUI",
+      "header": "IScriptUI.h",
+      "source": "GameSprout/View/Interface/IScriptUI.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "class IScriptUI : public GameSproutEditor::IGameSproutView",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "还没有发起创建",
+          "effect": "Show 不会自动弹出创建向导，需使用对应的 Project 菜单。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程操作界面。",
+      "lifetime": "先撤销资源命令和检查器扩展，再销毁脚本对话框。",
+      "usage": "在 Project 菜单创建脚本或模块，也可通过已注册的打开处理器定位源文件。Show 只恢复已有创建对话框。",
+      "example": "void Example(GameSproutEditor::GameSproutViewApi& editor) {\n    auto* view = editor.GetGameSproutView<IScriptUI>(\"ScriptUI\");\n    if (!view) return;\n    view->Show();\n}"
+    }
+  }
+}

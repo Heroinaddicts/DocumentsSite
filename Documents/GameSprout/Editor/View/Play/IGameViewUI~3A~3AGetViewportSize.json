@@ -1,0 +1,35 @@
+{
+  "id": "edview-ef49e18328e7bad98922",
+  "name": "IGameViewUI::GetViewportSize",
+  "description": "读取游戏渲染目标最近建立的宽高。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IGameViewUI::GetViewportSize",
+      "header": "IGameViewUI.h",
+      "source": "GameSprout/View/Interface/IGameViewUI.h",
+      "signatures": [
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "virtual GameSproutRuntime::Vector2 GetViewportSize() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "GameSproutRuntime::Vector2",
+              "description": "返回物理像素向量。视口缺失或尚无输出时为零尺寸。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "视口归 GameViewUI。尺寸按值传递，释放监听者或卸载视口前以原 owner 注销。",
+      "usage": "只在注册回调后首读或执行输入换算时查询。不要乘第二次设备像素比。",
+      "example": "void Example(IGameViewUI& ui) {\n    const auto s = ui.GetViewportSize();\n    if (s.X <= 0 || s.Y <= 0) return;\n}"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "edcore-4feda1a3a1901e109272",
+  "name": "IGameSproutView::Hide",
+  "description": "请求隐藏界面，默认不销毁实例。",
+  "order": 117,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutEditor::IGameSproutView::Hide",
+      "header": "GameSproutEditorApi.h",
+      "source": "GameSprout/GameSproutEditor/Api/GameSproutEditorApi.h",
+      "signatures": [
+        {
+          "line": 117,
+          "condition": "",
+          "declaration": "virtual void Hide();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。请求隐藏界面，默认不销毁实例。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由编辑器主线程装配和调度，不能跨线程调用界面或在更新钩子里轮询业务模块。",
+      "lifetime": "接口和上下文由宿主持有，插件仅在自身有效阶段借用。Release中先解绑监听与扩展。",
+      "usage": "通过宿主取得已加载界面。具体可见性行为取决于插件是否覆写了这一入口。",
+      "example": "if (auto* view = editor.FindGameSproutView(\"ConsoleUI\")) view->Hide();"
+    }
+  }
+}

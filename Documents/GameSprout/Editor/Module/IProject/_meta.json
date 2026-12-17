@@ -1,0 +1,6 @@
+{
+  "id": "edmod-d39bec52102bc38cb2f7",
+  "name": "IProject",
+  "description": "当前工程根目录。基于当前项目根构造Assets、Library和UserSettings路径，跨工程重新取得路径。",
+  "order": 310
+}

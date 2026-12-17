@@ -1,0 +1,29 @@
+{
+  "id": "edmod-1da1bbd0f07f4298cb0f",
+  "name": "IAssetListener",
+  "description": "接收资源登记、导入设置与源文件事务的事件。",
+  "order": 536,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IAssetListener",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 536,
+          "condition": "",
+          "declaration": "class IAssetListener",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "实现OnAssetCreate、OnAssetModify、OnAssetRemove，由订阅方在服务可用时登记。使用源GUID查询元数据，使用GUID与LocalID引用产物。先订阅事件再读快照，源写入后还需检查导入状态。",
+      "example": "if (!service.RegisterAssetListener(&listener)) return;\n// 展示结束时解除订阅。\nservice.UnregisterAssetListener(&listener);"
+    }
+  }
+}

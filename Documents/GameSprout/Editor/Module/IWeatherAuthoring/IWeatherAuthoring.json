@@ -1,0 +1,29 @@
+{
+  "id": "edmod-65aae37643300fb29edc",
+  "name": "IWeatherAuthoring",
+  "description": "编辑场景天气设置、导入导出配置，并独立预览天气过渡、时间推进和闪电。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IWeatherAuthoring",
+      "header": "IWeatherAuthoring.h",
+      "source": "GameSprout/Module/Interface/IWeatherAuthoring.h",
+      "signatures": [
+        {
+          "line": 22,
+          "condition": "",
+          "declaration": "class IWeatherAuthoring : public GameSproutEditor::IGameSproutModule",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "将预览和作者数据分开。试看外观或时间后明确应用或重置，场景变动后重读预览能力。",
+      "example": "auto* service = editor.GetGameSproutModule<IWeatherAuthoring>(\"WeatherAuthoring\");\nif (!service) return;"
+    }
+  }
+}

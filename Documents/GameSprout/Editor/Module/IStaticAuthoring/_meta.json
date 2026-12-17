@@ -1,0 +1,6 @@
+{
+  "id": "edmod-471d319ecabd251a0c64",
+  "name": "IStaticAuthoring",
+  "description": "对象静态标志。只提交支持的变更位并保留其他标志。是否联动子节点由调用方明确选择。",
+  "order": 420
+}

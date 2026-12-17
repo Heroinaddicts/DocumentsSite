@@ -1,0 +1,40 @@
+{
+  "id": "agenteditor-iagentcontext-converttoqjsonstring",
+  "name": "IAgentContext::ConvertToQJsonString",
+  "description": "预留的只读方法。向上下文实现请求 QString 形式的 JSON 文本。",
+  "order": 53,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAgentContext::ConvertToQJsonString",
+      "header": "IAgentContextCreator.h",
+      "source": "GameSprout/Module/Interface/IAgentContextCreator.h",
+      "signatures": [
+        {
+          "line": 50,
+          "condition": "",
+          "declaration": "virtual QString ConvertToQJsonString() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "QString",
+              "description": "按值返回的文本。头文件没有定义根节点类型、字段布局或表示失败的特殊值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "文本无法解析，或根类型不符合接收方要求。",
+          "effect": "示例返回 false 并保留原输出对象。这是示例的校验规则，接口本身没有统一错误通道。"
+        }
+      ],
+      "threading": "const 只限制通过本接口修改对象。若具体实现没有同步保证，避免与创建定义、创建结果同时调用。",
+      "lifetime": "调用时上下文必须有效。返回的 QString 是独立的值，调用方可以在上下文释放后保留该值。",
+      "usage": "通过 const IAgentContext 引用调用。当前没有公开的序列化实现或统一格式。若接收方要求 JSON 对象，可以像示例一样先以 UTF-8 解析并检查根类型，再按双方约定校验字段。不要把返回值直接当作 DeveloperBridge 请求。",
+      "example": "#include \"IAgentContextCreator.h\"\n#include <QJsonDocument>\n#include <QJsonObject>\n\nbool ReadContextObject(const IAgentContext& context, QJsonObject& out) {\n    const auto text = context.ConvertToQJsonString();\n    const auto doc = QJsonDocument::fromJson(text.toUtf8());\n    if (!doc.isObject()) return false;\n    out = doc.object();\n    return true;\n}"
+    }
+  }
+}

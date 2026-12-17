@@ -1,0 +1,60 @@
+{
+  "id": "edmod-3c2f9535b052e26da4aa",
+  "name": "EditorPlayState",
+  "description": "标识编辑器游戏播放和世界切换状态。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "EditorPlayState",
+      "header": "IPlayMode.h",
+      "source": "GameSprout/Module/Interface/IPlayMode.h",
+      "signatures": [
+        {
+          "line": 4,
+          "condition": "",
+          "declaration": "enum class EditorPlayState : uint8_t { Edit, EnteringPlay, Playing, Paused, ExitingPlay };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Edit",
+          "type": "EditorPlayState",
+          "value": "0",
+          "description": "编辑作者世界。"
+        },
+        {
+          "name": "EnteringPlay",
+          "type": "EditorPlayState",
+          "value": "1",
+          "description": "正在建立播放世界。"
+        },
+        {
+          "name": "Playing",
+          "type": "EditorPlayState",
+          "value": "2",
+          "description": "播放中。"
+        },
+        {
+          "name": "Paused",
+          "type": "EditorPlayState",
+          "value": "3",
+          "description": "暂停，允许单步。"
+        },
+        {
+          "name": "ExitingPlay",
+          "type": "EditorPlayState",
+          "value": "4",
+          "description": "正在恢复作者世界。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "枚举值可复制，不持有资源。",
+      "usage": "主线程提交控制请求，以状态事件区分进入中、运行、暂停和退出。切换世界时释放旧运行对象引用。",
+      "example": "constexpr EditorPlayState selected = EditorPlayState::Edit;"
+    }
+  }
+}

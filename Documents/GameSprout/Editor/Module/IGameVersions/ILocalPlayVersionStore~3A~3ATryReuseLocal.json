@@ -1,0 +1,102 @@
+{
+  "id": "edmod-1313edddfdafb56d07b9",
+  "name": "ILocalPlayVersionStore::TryReuseLocal",
+  "description": "按已捕获清单复核独占的本机双端包，命中时取得新租约，未命中不改动目录。",
+  "order": 53,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ILocalPlayVersionStore::TryReuseLocal",
+      "header": "IGameVersions.h",
+      "source": "GameSprout/Module/Interface/IGameVersions.h",
+      "signatures": [
+        {
+          "line": 53,
+          "condition": "",
+          "declaration": "virtual bool TryReuseLocal(const std::string& id, const std::string& stagingRoot, const std::function<bool()>& cancelled, GameVersionInfo& out, bool& hit, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "id",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "完整的64位小写十六进制版本ID。",
+              "constraints": []
+            },
+            {
+              "name": "stagingRoot",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "已有本机客户端和服务端包的独占根目录，使用UTF-8绝对路径。",
+              "constraints": []
+            },
+            {
+              "name": "cancelled",
+              "type": "const std::function<bool ()>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "返回true请求协作式取消的检查函数。",
+              "constraints": []
+            },
+            {
+              "name": "out",
+              "type": "GameVersionInfo&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "成功时取得版本元数据及运行租约。",
+              "constraints": []
+            },
+            {
+              "name": "hit",
+              "type": "bool&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "写入是否实际命中可复用版本。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示查询正常完成，另看hit判断是否复用。false表示恢复出错。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "接口支持跨线程使用。由会话工作任务发起操作，主线程不阻塞等待。",
+      "lifetime": "独立共享服务不借用模块对象。成功返回的GameVersionInfo持有Lease，最后一个副本释放后才解除占用。",
+      "usage": "成功但hit为false时，调用方应先丢弃原有内容再重新构建。取消或清单损坏返回false。",
+      "example": "void example(ILocalPlayVersionStore& service, const std::string& id, const std::string& stagingRoot, const std::function<bool ()>& cancelled, GameVersionInfo& out, bool& hit) {\n    std::string error;\n    if (!service.TryReuseLocal(id, stagingRoot, cancelled, out, hit, error)) return;\n}"
+    }
+  }
+}

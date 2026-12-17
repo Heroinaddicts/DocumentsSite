@@ -1,0 +1,47 @@
+{
+  "id": "edmod-e51b8024a6834ff75a17",
+  "name": "IRuntimeFrameListener::OnSimulationPlayingChanged",
+  "description": "接收编辑器模拟开关变化。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IRuntimeFrameListener::OnSimulationPlayingChanged",
+      "header": "IRuntimeHost.h",
+      "source": "GameSprout/Module/Interface/IRuntimeHost.h",
+      "signatures": [
+        {
+          "line": 19,
+          "condition": "",
+          "declaration": "virtual void OnSimulationPlayingChanged(bool);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "模拟是否正在运行。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。接收编辑器模拟开关变化。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "宿主驱动帧事件。区分编辑器模拟和游戏执行会话，在安全点切换执行状态，不能在空闲帧遍历其他模块。先登记监听，再取得初始状态。",
+      "example": "void example(IRuntimeFrameListener& service, bool arg1) {\n    service.OnSimulationPlayingChanged(arg1);\n}"
+    }
+  }
+}

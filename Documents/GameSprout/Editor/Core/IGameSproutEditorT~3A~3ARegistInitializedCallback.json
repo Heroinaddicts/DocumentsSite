@@ -1,0 +1,74 @@
+{
+  "id": "edcore-e3557bb99c834d60b5c7",
+  "name": "IGameSproutEditorT::RegistInitializedCallback",
+  "description": "按登记顺序追加初始化钩子并记录来源位置。",
+  "order": 63,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutEditor::IGameSproutEditorT::RegistInitializedCallback",
+      "header": "GameSproutEditorApi.h",
+      "source": "GameSprout/GameSproutEditor/Api/GameSproutEditorApi.h",
+      "signatures": [
+        {
+          "line": 63,
+          "condition": "",
+          "declaration": "void RegistInitializedCallback(fOnInitializeCallback callback, const char * file, const int line);",
+          "parameters": [
+            {
+              "name": "callback",
+              "type": "fOnInitializeCallback",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "按登记顺序由宿主调用的非空函数，返回false中止当前阶段。",
+              "constraints": []
+            },
+            {
+              "name": "file",
+              "type": "const char*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "登记源文件的位置，建议使用具有静态存储期的__FILE__。",
+              "constraints": []
+            },
+            {
+              "name": "line",
+              "type": "const int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "注册行号，通常传__LINE__。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。按登记顺序追加初始化钩子并记录来源位置。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "某个钩子返回false。",
+          "effect": "记录登记文件名和行号，停止执行本阶段剩余钩子并向宿主报告失败。"
+        }
+      ],
+      "threading": "由编辑器主线程装配和调度，不能跨线程调用界面或在更新钩子里轮询业务模块。",
+      "lifetime": "插件以值保存回调和行号，仅借用文件名。回调捕获和文件名必须至少存活到相应阶段结束。",
+      "usage": "在相应触发点之前登记非空回调。触发时按登记顺序同步执行，不要在遍历中追加回调。",
+      "example": "plugin.RegistInitializedCallback([](auto* api) {\n    return api && api->_EditorApi;\n}, __FILE__, __LINE__);"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "edview-5e2044761c81cd628291",
+  "name": "ISceneEditorUI::fDocumentActive",
+  "description": "判断功能文档当前是否接管场景菜单。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "ISceneEditorUI::fDocumentActive",
+      "header": "ISceneEditorUI.h",
+      "source": "GameSprout/View/Interface/ISceneEditorUI.h",
+      "signatures": [
+        {
+          "line": 14,
+          "condition": "",
+          "declaration": "using fDocumentActive=std::function<bool()>;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "活动返回 true。按注册顺序取首个仍注册且活动的处理器。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "由编辑器持有。退出时先注销文档处理器。队列操作需检查宿主仍在、目标文档未被替换。",
+      "usage": "只读已缓存的文档状态。查询中若注销，宿主会再次检查注册身份。",
+      "example": "#include \"IPrefabStage.h\"\nvoid Example(IPrefabStage& stage) {\n    ISceneEditorUI::fDocumentActive active = [&stage] { return stage.GetState().Active; };\n    if (active()) qDebug() << \"预制体文档已接管保存\";\n}"
+    }
+  }
+}

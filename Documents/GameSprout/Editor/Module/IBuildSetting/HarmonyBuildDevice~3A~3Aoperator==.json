@@ -1,0 +1,47 @@
+{
+  "id": "edmod-90b0b6dde040d1ee7b02",
+  "name": "HarmonyBuildDevice::operator==",
+  "description": "逐字段比较两个HarmonyBuildDevice值是否相等。",
+  "order": 109,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "HarmonyBuildDevice::operator==",
+      "header": "IBuildSetting.h",
+      "source": "GameSprout/Module/Interface/IBuildSetting.h",
+      "signatures": [
+        {
+          "line": 109,
+          "condition": "",
+          "declaration": "bool operator==(const HarmonyBuildDevice&) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const HarmonyBuildDevice&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "同类型的比较对象。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "逐字段比较两个HarmonyBuildDevice值是否相等。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "区分选中的方案与已激活方案。普通构建通过监听状态观察完成，联调准备函数仅冻结构建输入。",
+      "example": "bool compare(const HarmonyBuildDevice& left, const HarmonyBuildDevice& right) {\n    return left == right;\n}"
+    }
+  }
+}

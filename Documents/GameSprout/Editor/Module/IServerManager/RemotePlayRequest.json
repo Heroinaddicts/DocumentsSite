@@ -1,0 +1,60 @@
+{
+  "id": "edmod-bb621e23208009b526e8",
+  "name": "RemotePlayRequest",
+  "description": "运行一局已打包的远程游戏。",
+  "order": 126,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "RemotePlayRequest",
+      "header": "IServerManager.h",
+      "source": "GameSprout/Module/Interface/IServerManager.h",
+      "signatures": [
+        {
+          "line": 126,
+          "condition": "",
+          "declaration": "struct RemotePlayRequest {\n    std::string Manifest;\n    std::string RequestId, BuildId, ProfileId;\n    int Players = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Manifest",
+          "type": "std::string",
+          "value": "",
+          "description": "服务端清单绝对路径，保留到终态。"
+        },
+        {
+          "name": "RequestId",
+          "type": "std::string",
+          "value": "",
+          "description": "本局请求标识。"
+        },
+        {
+          "name": "BuildId",
+          "type": "std::string",
+          "value": "",
+          "description": "清单里的构建ID。"
+        },
+        {
+          "name": "ProfileId",
+          "type": "std::string",
+          "value": "",
+          "description": "选取的托管配置ID。"
+        },
+        {
+          "name": "Players",
+          "type": "int",
+          "value": "0",
+          "description": "计划连接人数。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "使用登记ID定位目标。目录操作的请求号关联进度和完成，登录凭据不得写入日志，指纹须用户明确核对。",
+      "example": "void inspect(const RemotePlayRequest& data) {\n    const auto& field1 = data.Manifest;\n    const auto& field2 = data.RequestId;\n    const auto& field3 = data.BuildId;\n}"
+    }
+  }
+}

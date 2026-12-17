@@ -1,0 +1,52 @@
+{
+  "id": "edmod-0a0e1b80d50d2ce9d44a",
+  "name": "IEnvironmentAuthoring::RegisterEnvironmentListener",
+  "description": "登记环境参数、天空和调色的变化监听，按监听对象地址识别。",
+  "order": 24,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IEnvironmentAuthoring::RegisterEnvironmentListener",
+      "header": "IEnvironmentAuthoring.h",
+      "source": "GameSprout/Module/Interface/IEnvironmentAuthoring.h",
+      "signatures": [
+        {
+          "line": 24,
+          "condition": "",
+          "declaration": "virtual bool RegisterEnvironmentListener(IEnvironmentAuthoringListener*)=0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "IEnvironmentAuthoringListener*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "监听对象地址，解绑时使用原地址。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示监听已登记，false表示本次未能登记。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有登记成功。",
+          "effect": "检查对象地址、重复注册及服务可用性，不依赖本次订阅接收事件。"
+        }
+      ],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "读取当前场景快照并检查Editable。界面切换场景后重新获取SceneID和环境设置，避免向旧场景写入。先登记监听，再取得初始状态。",
+      "example": "void example(IEnvironmentAuthoring& service, IEnvironmentAuthoringListener* arg1) {\n    if (!service.RegisterEnvironmentListener(arg1)) return;\n}"
+    }
+  }
+}

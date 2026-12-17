@@ -1,0 +1,47 @@
+{
+  "id": "edview-6aa205e3687057800ef0",
+  "name": "InspectorPanel::Revert",
+  "description": "要求页面丢弃草稿并恢复当前目标的数据。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "InspectorPanel::Revert",
+      "header": "InspectorPanel.h",
+      "source": "GameSprout/View/Interface/InspectorPanel.h",
+      "signatures": [
+        {
+          "line": 63,
+          "condition": "",
+          "declaration": "virtual bool Revert(std::string& error);",
+          "parameters": [
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "还原失败原因，成功时清空",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "正常恢复返回 true，基类仅清空错误并返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由检查器在 Qt 主线程调用或接收。选择变更可能导致页面刷新，回调结束后重新确认目标。",
+      "lifetime": "错误字符串由调用方持有，不在异步任务中保存其引用。草稿随当前面板管理。",
+      "usage": "可编辑页面需自行实现恢复。宿主的 RevertChanges 不透传返回值，失败时应填写明确错误。",
+      "example": "void Example(InspectorPanel& ui) {\n    std::string error;\n    if (!ui.Revert(error) && ui.ReportError) ui.ReportError(error);\n}"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "edview-71c0272721c0b2505a7f",
+  "name": "IPhysicsUI",
+  "description": "向 Inspector 提供物理组件的编辑入口。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IPhysicsUI",
+      "header": "IPhysicsUI.h",
+      "source": "GameSprout/View/Interface/IPhysicsUI.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "class IPhysicsUI : public GameSproutEditor::IGameSproutView",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未提供 Scene 视口或 Runtime",
+          "effect": "不创建碰撞体视口工具，不能据此判断 Inspector 是否已注册。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程操作界面。",
+      "lifetime": "先注销 Scene 工具并断开碰撞体编辑器，再解除浏览器和检查器扩展，最后销毁工具。",
+      "usage": "在 Inspector 编辑物理组件，Project 可创建和打开物理材质。Scene 与 Runtime 可用时还会注册碰撞体工具。",
+      "example": "void Example(GameSproutEditor::GameSproutViewApi& editor) {\n    auto* view = editor.GetGameSproutView<IPhysicsUI>(\"PhysicsUI\");\n    if (!view) return;\n    view->Show();\n}"
+    }
+  }
+}

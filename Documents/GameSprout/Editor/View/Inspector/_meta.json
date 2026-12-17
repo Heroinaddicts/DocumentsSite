@@ -1,0 +1,6 @@
+{
+  "id": "edview-group-inspector",
+  "name": "Inspector",
+  "description": "目标解析、扩展注册与检查器状态恢复。",
+  "order": 50
+}

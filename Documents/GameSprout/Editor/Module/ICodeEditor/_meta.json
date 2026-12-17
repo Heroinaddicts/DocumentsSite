@@ -1,0 +1,6 @@
+{
+  "id": "edmod-f48bf9bf1d9f407d9ec5",
+  "name": "ICodeEditor",
+  "description": "外部代码工程。打开脚本前确保源仍在项目内。工程准备与实际唤起会分阶段完成，后续跟踪CodeEditorState。",
+  "order": 100
+}

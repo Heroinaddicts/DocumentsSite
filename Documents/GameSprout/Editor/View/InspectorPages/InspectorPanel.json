@@ -1,0 +1,65 @@
+{
+  "id": "edview-62b78650a2201943e34c",
+  "name": "InspectorPanel",
+  "description": "由具体功能 View 实现、检查器按扩展复用的主属性页。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "InspectorPanel",
+      "header": "InspectorPanel.h",
+      "source": "GameSprout/View/Interface/InspectorPanel.h",
+      "signatures": [
+        {
+          "line": 53,
+          "condition": "",
+          "declaration": "class InspectorPanel : public QWidget",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Changed",
+          "type": "std::function<void()>",
+          "value": "",
+          "description": "通知宿主更新展示和待应用状态"
+        },
+        {
+          "name": "ReportError",
+          "type": "std::function<void(const std::string&)>",
+          "value": "",
+          "description": "向检查器报告操作错误"
+        },
+        {
+          "name": "RequestSelection",
+          "type": "std::function<void(const ProjectAssetSelection&)>",
+          "value": "",
+          "description": "解除锁定并选择指定资源"
+        },
+        {
+          "name": "RequestLock",
+          "type": "std::function<void(bool)>",
+          "value": "",
+          "description": "请求切换检查器锁定状态"
+        },
+        {
+          "name": "ResolvePendingChanges",
+          "type": "std::function<bool()>",
+          "value": "",
+          "description": "请求宿主先处理未应用编辑"
+        }
+      ],
+      "errors": [
+        {
+          "when": "Load 返回 false",
+          "effect": "检查器停用该页面并显示错误。若只是局部更新不适用，RefreshObjectProperties 返回 false 可请求完整重载。"
+        }
+      ],
+      "threading": "由检查器在 Qt 主线程调用。选择请求可能触发页面切换，不要在回调后继续使用旧目标。",
+      "lifetime": "Qt 父级持有页面，服务表中的指针均为借用。Deactivate 时结束目标订阅，扩展注销会销毁缓存页。",
+      "usage": "派生类构造时传给基类 InspectorPanel(const InspectorServices& services, QWidget* parent)。宿主按扩展复用同一页，用 Load 切换目标。草稿变化通知 Changed，提交前校验 Validate。",
+      "example": "void Example(InspectorPanel& panel, const InspectorTarget& target) {\n    std::string error;\n    if (!panel.Load(target, true, error)) return;\n    const auto info = panel.Describe();\n}"
+    }
+  }
+}

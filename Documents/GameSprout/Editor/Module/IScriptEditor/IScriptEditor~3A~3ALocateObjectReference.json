@@ -1,0 +1,69 @@
+{
+  "id": "edmod-cbb9b3b70bc9200d1e2c",
+  "name": "IScriptEditor::LocateObjectReference",
+  "description": "解析引用值并在场景中定位对应对象。",
+  "order": 117,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IScriptEditor::LocateObjectReference",
+      "header": "IScriptEditor.h",
+      "source": "GameSprout/Module/Interface/IScriptEditor.h",
+      "signatures": [
+        {
+          "line": 117,
+          "condition": "",
+          "declaration": "virtual bool LocateObjectReference(const ScriptFieldTarget& target, const GameSproutRuntime::ScriptValue& value, std::string& error);",
+          "parameters": [
+            {
+              "name": "target",
+              "type": "const ScriptFieldTarget&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "要编辑或查询的精确目标。",
+              "constraints": []
+            },
+            {
+              "name": "value",
+              "type": "const GameSproutRuntime::ScriptValue&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "符合字段声明类型的脚本值。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示已解析引用并定位场景对象。false时读取本次错误说明。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "选择对象时读取一次快照，再由事件驱动刷新。会话或世界变化后重新定位目标，不能持有旧字段地址。",
+      "example": "void example(IScriptEditor& service, const ScriptFieldTarget& target, const GameSproutRuntime::ScriptValue& value) {\n    std::string error;\n    if (!service.LocateObjectReference(target, value, error)) return;\n}"
+    }
+  }
+}

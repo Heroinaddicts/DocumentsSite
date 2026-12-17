@@ -1,0 +1,69 @@
+{
+  "id": "edmod-28536804702503ba3552",
+  "name": "IAssetOperations::PrepareDelete",
+  "description": "按源GUID准备可供用户确认的去重删除清单，选中目录覆盖其子项。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAssetOperations::PrepareDelete",
+      "header": "IAssetOperations.h",
+      "source": "GameSprout/Module/Interface/IAssetOperations.h",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "virtual bool PrepareDelete(const std::vector<std::string>& guids,AssetDeletePlan&,std::string& error) const=0;",
+          "parameters": [
+            {
+              "name": "guids",
+              "type": "const std::vector<std::string>&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待删除的源资源GUID集合。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "AssetDeletePlan&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "写入供用户确认的源资源删除清单。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true时输出去重后的待确认清单。false时读取error，不能根据不完整的清单执行删除。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "只接收完整源资源的GUID。先生成计划并展示实际覆盖范围，经用户确认后提交同一份计划。",
+      "example": "void example(IAssetOperations& service, const std::vector<std::string>& guids, AssetDeletePlan& arg2) {\n    std::string error;\n    if (!service.PrepareDelete(guids, arg2, error)) return;\n}"
+    }
+  }
+}

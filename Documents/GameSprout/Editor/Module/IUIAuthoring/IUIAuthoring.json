@@ -1,0 +1,29 @@
+{
+  "id": "edmod-43b545aa5dbc2e2f8d7c",
+  "name": "IUIAuthoring",
+  "description": "在可编辑的场景层级中创建控件，编辑文本和按钮，按一次拖动提交矩形变换。",
+  "order": 22,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IUIAuthoring",
+      "header": "IUIAuthoring.h",
+      "source": "GameSprout/Module/Interface/IUIAuthoring.h",
+      "signatures": [
+        {
+          "line": 22,
+          "condition": "",
+          "declaration": "class IUIAuthoring : public GameSproutEditor::IGameSproutModule",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "先校验可编辑场景和父级。矩形拖动使用连续预览，结束时一次提交或取消。",
+      "example": "auto* service = editor.GetGameSproutModule<IUIAuthoring>(\"UIAuthoring\");\nif (!service) return;"
+    }
+  }
+}

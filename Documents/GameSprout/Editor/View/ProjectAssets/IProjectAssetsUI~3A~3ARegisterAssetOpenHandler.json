@@ -1,0 +1,58 @@
+{
+  "id": "edview-2ab56d1ecdbb3deffa5c",
+  "name": "IProjectAssetsUI::RegisterAssetOpenHandler",
+  "description": "把资源打开请求路由给功能 View。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IProjectAssetsUI::RegisterAssetOpenHandler",
+      "header": "IProjectAssetsUI.h",
+      "source": "GameSprout/View/Interface/IProjectAssetsUI.h",
+      "signatures": [
+        {
+          "line": 33,
+          "condition": "",
+          "declaration": "virtual bool RegisterAssetOpenHandler(const void* owner, const fAssetOpenHandler& handler) = 0;",
+          "parameters": [
+            {
+              "name": "owner",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "唯一非空的打开处理器所有者",
+              "constraints": []
+            },
+            {
+              "name": "handler",
+              "type": "const fAssetOpenHandler&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收资源身份、返回是否接管的函数",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功注册返回 true，参数为空或同一所有者已注册打开处理器返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "Launch 注册，Release 先按原 owner 注销全组扩展，再销毁捕获对象和页面。上下文只含身份值，执行操作前重新确认目标。",
+      "usage": "一个 owner 可在同一个函数中按类型分派。没有处理器接管的源文件可交给系统打开。",
+      "example": "void Example(IProjectAssetsUI& ui, QWidget& owner, IProjectAssetsUI::fAssetOpenHandler open) {\n    if (!ui.RegisterAssetOpenHandler(&owner, open)) return;\n}"
+    }
+  }
+}

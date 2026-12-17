@@ -1,0 +1,63 @@
+{
+  "id": "edmod-09ad8f13db199b4821b7",
+  "name": "ILightingAuthoring::ReadEnvironment",
+  "description": "读取当前场景环境光照可用性与设置。",
+  "order": 28,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ILightingAuthoring::ReadEnvironment",
+      "header": "ILightingAuthoring.h",
+      "source": "GameSprout/Module/Interface/ILightingAuthoring.h",
+      "signatures": [
+        {
+          "line": 28,
+          "condition": "",
+          "declaration": "virtual bool ReadEnvironment(EnvironmentLightingSnapshot&,std::string& error) const = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "EnvironmentLightingSnapshot&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "表示场景环境光照的可读写状态。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true时表示场景环境光照的可读写状态。false时检查错误，不能使用未完成的输出。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "操作未能完成，返回false。",
+          "effect": "检查错误文本及当前编辑目标，成功前不使用输出结果。"
+        }
+      ],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "创建前核对编辑能力，修改时使用当前对象与组件身份。编辑成功后跟随场景事件更新显示。",
+      "example": "void example(ILightingAuthoring& service, EnvironmentLightingSnapshot& arg1) {\n    std::string error;\n    if (!service.ReadEnvironment(arg1, error)) return;\n}"
+    }
+  }
+}

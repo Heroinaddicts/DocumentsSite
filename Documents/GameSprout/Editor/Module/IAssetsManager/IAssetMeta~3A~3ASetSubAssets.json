@@ -1,0 +1,47 @@
+{
+  "id": "edmod-6f6142972e627787406f",
+  "name": "IAssetMeta::SetSubAssets",
+  "description": "校验并设置子资产身份映射。",
+  "order": 512,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAssetMeta::SetSubAssets",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 512,
+          "condition": "",
+          "declaration": "virtual bool SetSubAssets(const std::string & json) = 0;",
+          "parameters": [
+            {
+              "name": "json",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前编辑数据的JSON表示。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示子资源身份表通过校验并已更新。false时检查输入JSON中的映射。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "使用源GUID查询元数据，使用GUID与LocalID引用产物。先订阅事件再读快照，源写入后还需检查导入状态。",
+      "example": "void example(IAssetMeta& service, const std::string& json) {\n    if (!service.SetSubAssets(json)) return;\n}"
+    }
+  }
+}

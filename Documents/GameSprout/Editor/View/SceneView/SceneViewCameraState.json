@@ -1,0 +1,89 @@
+{
+  "id": "edview-cf939c83cbfcb5b08f0d",
+  "name": "SceneViewCameraState",
+  "description": "描述 Scene 视口自由相机与轨道观察状态。",
+  "order": 16,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "SceneViewCameraState",
+      "header": "ISceneViewUI.h",
+      "source": "GameSprout/View/Interface/ISceneViewUI.h",
+      "signatures": [
+        {
+          "line": 9,
+          "condition": "",
+          "declaration": "struct SceneViewCameraState {\n    GameSproutRuntime::WorldPoint Position{6,4,8};\n    GameSproutRuntime::WorldPoint OrbitPivot;\n    float YawDegrees=-143.1301f;\n    float PitchDegrees=21.8014f;\n    double OrbitDistance=10.770329614269007;\n    float VerticalFovDegrees=60;\n    float NearPlane=0.05f;\n    float FarPlane=10000;\n    float MoveSpeed=6;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Position",
+          "type": "GameSproutRuntime::WorldPoint",
+          "value": "{6,4,8}",
+          "description": "世界空间眼点，双精度米"
+        },
+        {
+          "name": "OrbitPivot",
+          "type": "GameSproutRuntime::WorldPoint",
+          "value": "",
+          "description": "环绕中心，双精度世界坐标，单位米"
+        },
+        {
+          "name": "YawDegrees",
+          "type": "float",
+          "value": "-143.1301f",
+          "description": "偏航角，单位度，零朝 +Z，设置时对 360 取余"
+        },
+        {
+          "name": "PitchDegrees",
+          "type": "float",
+          "value": "21.8014f",
+          "description": "俯仰角，单位度，正值向下，钳制至负 89 到 89"
+        },
+        {
+          "name": "OrbitDistance",
+          "type": "double",
+          "value": "10.770329614269007",
+          "description": "环绕半径，0.1 至 1000000 米"
+        },
+        {
+          "name": "VerticalFovDegrees",
+          "type": "float",
+          "value": "60",
+          "description": "垂直视场角，1 至 170 度，区别于 Runtime 弧度"
+        },
+        {
+          "name": "NearPlane",
+          "type": "float",
+          "value": "0.05f",
+          "description": "近裁面轴向距离，米，必须大于零"
+        },
+        {
+          "name": "FarPlane",
+          "type": "float",
+          "value": "10000",
+          "description": "远裁面轴向距离，米，大于近裁面"
+        },
+        {
+          "name": "MoveSpeed",
+          "type": "float",
+          "value": "6",
+          "description": "移动基础速度，米每秒，大于零且不超过 100000"
+        }
+      ],
+      "errors": [
+        {
+          "when": "非有限分量或超出可接受的距离、视场、速度范围",
+          "effect": "SetCameraState 返回 false。"
+        }
+      ],
+      "threading": "值本身不调度线程。宿主在编辑器主线程读取或传递，跨调用使用需核对当前上下文。",
+      "lifetime": "按值读取与写入。修改快照本身不会立即影响视口。",
+      "usage": "当前编辑视口独享，设置不会更改场景相机或 Game 视图。初始相机从 (6, 4, 8) 看向原点。直接修改位置时同步维护旋转、轨道中心与距离的一致性。",
+      "example": "void Example(ISceneViewUI& view) {\n    auto state = view.GetCameraState();\n    state.VerticalFovDegrees = 55.0f;\n    if (!view.SetCameraState(state)) return;\n}"
+    }
+  }
+}

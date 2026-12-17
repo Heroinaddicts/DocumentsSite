@@ -1,0 +1,6 @@
+{
+  "id": "edmod-4686d82fa3577a21293f",
+  "name": "HumanoidImportSettings",
+  "description": "人形骨架设置。骨骼映射和参考姿态使用稳定路径。再次导入模型后重新校验路径与父子关系。",
+  "order": 30
+}

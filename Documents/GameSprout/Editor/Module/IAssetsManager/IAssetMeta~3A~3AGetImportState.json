@@ -1,0 +1,35 @@
+{
+  "id": "edmod-cd40e38c6dd0f41028d9",
+  "name": "IAssetMeta::GetImportState",
+  "description": "查询当前导入状态。",
+  "order": 507,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAssetMeta::GetImportState",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 507,
+          "condition": "",
+          "declaration": "virtual eAssetImportState GetImportState() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "eAssetImportState",
+              "description": "查询当前导入状态，按值返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "使用源GUID查询元数据，使用GUID与LocalID引用产物。先订阅事件再读快照，源写入后还需检查导入状态。",
+      "example": "void example(IAssetMeta& service) {\n    auto current = service.GetImportState();\n}"
+    }
+  }
+}

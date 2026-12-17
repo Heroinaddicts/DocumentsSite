@@ -1,0 +1,29 @@
+{
+  "id": "edmod-971c59a0eb29bd4b36a4",
+  "name": "ILDBSession",
+  "description": "管理具名表和跨表批量写入事务。",
+  "order": 39,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "ILDBSession",
+      "header": "ILocalDatabase.h",
+      "source": "GameSprout/Module/Interface/ILocalDatabase.h",
+      "signatures": [
+        {
+          "line": 39,
+          "condition": "",
+          "declaration": "class ILDBSession",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在主线程串行访问会话。遍历回调中不得再次操作所属会话。",
+      "lifetime": "表随会话销毁，关闭后拒绝操作。访问回调借用数据指针，返回前复制需要保留的内容。",
+      "usage": "在主线程同步访问。会话负责表包装对象，关闭后表拒绝读写。调用方负责销毁自行创建或打开的会话。",
+      "example": "void example(ILDBSession& service, const std::string& name) {\n    if (!service.CreateTable(name)) return;\n}"
+    }
+  }
+}

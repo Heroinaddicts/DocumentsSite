@@ -1,0 +1,174 @@
+{
+  "id": "agenttools-docs-search",
+  "name": "docs.search",
+  "description": "基础工具。按中英文关键词搜索可见手册的正文，返回标题、文章 ID 和匹配位置附近的摘要。",
+  "order": 12,
+  "api": {
+    "RPC": {
+      "kind": "request",
+      "service": "gamesprout",
+      "method": "docs.search",
+      "source": "GameSprout/Tools/Developer/mcp_server.py",
+      "access": [
+        {
+          "audience": "Internal",
+          "routing": "instance",
+          "permission": "本地 MCP 客户端通过 stdio 连接指定的 gamesprout 进程。启动 mcp_server.py 时须传 --bundle <知识包目录>。",
+          "example": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"docs.search\",\"arguments\":{\"query\":\"Raycast\",\"limit\":1}}}"
+        }
+      ],
+      "timeoutMs": null,
+      "request": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "字符",
+          "min": "1",
+          "max": "160",
+          "enum": [],
+          "description": "按空白分词，正文必须包含所有词，匹配忽略大小写。至少包含一个非空白字符。"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "defaultValue": "6",
+          "unit": "项",
+          "min": "1",
+          "max": "25",
+          "enum": [],
+          "description": "最多返回的匹配项数。"
+        }
+      ],
+      "response": [
+        {
+          "name": "content_hash",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "生成包内容的 SHA-256，计算时排除 content_hash 字段。"
+        },
+        {
+          "name": "audience",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "game",
+            "editor",
+            "engine"
+          ],
+          "description": "启动时选择的读者范围。默认 game，editor 也能阅读游戏手册，engine 可读全部章节。"
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "offline-sdk"
+          ],
+          "description": "数据来自加载的离线知识包。"
+        },
+        {
+          "name": "sdk_hash",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "Runtime 和 Player 两个 Api 目录下头文件的 SHA-256，包含相对路径及统一为 LF 的文件内容。"
+        },
+        {
+          "name": "runtime_abi",
+          "type": "integer",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "生成知识包时索引到的 RuntimeABIVersion。"
+        },
+        {
+          "name": "script_abi",
+          "type": "integer",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "生成知识包时索引到的 ScriptModuleABIVersion。"
+        },
+        {
+          "name": "items",
+          "type": "array",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "按得分从高到低排列。无匹配时为空数组。"
+        },
+        {
+          "name": "items[].id",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "可交给 docs.read 的文章 ID，保留大小写和目录。"
+        },
+        {
+          "name": "items[].title",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "文章标题，省略首行标题标记。"
+        },
+        {
+          "name": "items[].excerpt",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "字符",
+          "min": "",
+          "max": "215",
+          "enum": [],
+          "description": "从第一个检索词首次出现前最多 55 个字符处开始截取的正文，可能从 Markdown 行中部开始。"
+        }
+      ],
+      "event": [],
+      "errors": [],
+      "idempotency": "只读，同一进程使用启动时载入的知识包和读者范围。相同输入的结果稳定。",
+      "retry": "核对参数和当前读者范围后可重查。更换知识包或启动参数后需重启服务。",
+      "cancel": "不提供独立的取消工具。调用端可停止等待，服务端可能已完成查询。",
+      "usage": "服务按空白分词。每个词在标题中出现加 10 分，正文计次最多加 6 分，同分保持文章顺序。没有 hasMore 或翻页参数，命中较多时增加检索词。GameSproutAgent 的 /docs Raycast 使用此工具并固定 limit=5。\n\n示例通过 tools/call 调用。请求表对应 params.arguments，拒绝额外参数。响应表对应成功返回的 result.structuredContent。失败先查 result.isError 和 content[0].text。",
+      "exampleRequest": "{\"query\":\"Raycast\",\"limit\":1}",
+      "exampleResponse": "{\"content_hash\":\"f7f3f5df1de5a05304ab2013383bb99fd0c5db3458ec840505a73b99e2ebecc2\",\"audience\":\"game\",\"source\":\"offline-sdk\",\"sdk_hash\":\"6097b100c6421774fcb212317355340f660b8080d87a4454a16d1b5792f1a6b9\",\"runtime_abi\":7,\"script_abi\":18,\"items\":[{\"id\":\"Gameplay/Queries\",\"title\":\"射线查询、场景拾取与第三人称相机避障\",\"excerpt\":\"果 |\\n| --- | --- | --- |\\n| 查询碰撞体 | [IGameSproutRuntime::Raycast](../../GameSprout/GameSproutRuntime/Api/GameSproutRuntimeApi.h#L601) 调用 `runtime.Raycast(scene, ray, maxDistance, hit, query, error)` | [PhysicsRaycastH\"}]}",
+      "exampleEvent": ""
+    }
+  }
+}

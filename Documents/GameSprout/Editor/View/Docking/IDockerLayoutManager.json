@@ -1,0 +1,34 @@
+{
+  "id": "edview-a57d76ad1cd32c2824ba",
+  "name": "IDockerLayoutManager",
+  "description": "协调标准停靠面板的初始排列和默认布局恢复。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IDockerLayoutManager",
+      "header": "IDockerLayoutManager.h",
+      "source": "GameSprout/View/Interface/IDockerLayoutManager.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "class IDockerLayoutManager : public GameSproutEditor::IGameSproutView",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "六个标准面板中仍有缺项",
+          "effect": "返回 false，前置检查不会改动现有布局。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程操作界面。",
+      "lifetime": "只调整主窗已持有的停靠面板，不创建或销毁其内容。",
+      "usage": "需要恢复布局时调用 ResetDefaultLayout。启动阶段待各面板注册完毕再排列，Show 和 Hide 不执行重置。",
+      "example": "void Example(GameSproutEditor::GameSproutViewApi& editor) {\n    auto* view = editor.GetGameSproutView<IDockerLayoutManager>(\"DockerLayoutManager\");\n    if (!view) return;\n    if (!view->ResetDefaultLayout()) return;\n}"
+    }
+  }
+}

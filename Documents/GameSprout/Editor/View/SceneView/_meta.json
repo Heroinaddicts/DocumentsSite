@@ -1,0 +1,6 @@
+{
+  "id": "edview-group-sceneview",
+  "name": "SceneView",
+  "description": "编辑相机、工具注册与预览。",
+  "order": 70
+}

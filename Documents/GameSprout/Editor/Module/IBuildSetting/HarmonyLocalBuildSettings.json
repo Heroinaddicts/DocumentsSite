@@ -1,0 +1,54 @@
+{
+  "id": "edmod-aeb32bb4501476493a68",
+  "name": "HarmonyLocalBuildSettings",
+  "description": "记录仅适用于本机的鸿蒙工具、签名和设备选择。",
+  "order": 96,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "HarmonyLocalBuildSettings",
+      "header": "IBuildSetting.h",
+      "source": "GameSprout/Module/Interface/IBuildSetting.h",
+      "signatures": [
+        {
+          "line": 96,
+          "condition": "",
+          "declaration": "struct HarmonyLocalBuildSettings",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "ToolsPath",
+          "type": "std::string",
+          "value": "",
+          "description": "本机工具路径。"
+        },
+        {
+          "name": "SigningConfig",
+          "type": "std::string",
+          "value": "",
+          "description": "签名配置路径。"
+        },
+        {
+          "name": "DeviceId",
+          "type": "std::string",
+          "value": "",
+          "description": "目标设备编号。"
+        },
+        {
+          "name": "SigningMode",
+          "type": "HarmonySigningMode",
+          "value": "HarmonySigningMode::ProjectLocal",
+          "description": "签名方式。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "区分选中的方案与已激活方案。普通构建通过监听状态观察完成，联调准备函数仅冻结构建输入。",
+      "example": "void inspect(const HarmonyLocalBuildSettings& data) {\n    const auto& field1 = data.ToolsPath;\n    const auto& field2 = data.SigningConfig;\n    const auto& field3 = data.DeviceId;\n}"
+    }
+  }
+}

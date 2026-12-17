@@ -1,0 +1,29 @@
+{
+  "id": "edmod-3db8ef4146e01de1e66d",
+  "name": "IGameWorld",
+  "description": "标识编辑器世界插件，继承模块生命周期。活动场景和对象文档由ISceneManager提供。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IGameWorld",
+      "header": "IGameWorld.h",
+      "source": "GameSprout/Module/Interface/IGameWorld.h",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "class IGameWorld : public GameSproutEditor::IGameSproutModule",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "该接口提供插件身份和生命周期，具体场景操作由ISceneManager提供。",
+      "example": "auto* service = editor.GetGameSproutModule<IGameWorld>(\"GameWorld\");\nif (!service) return;"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "edmod-5d08a4c059bd624c9742",
+  "name": "ServerProfile::GameListenAddress",
+  "description": "取服务器监听地址，远程留空使用0.0.0.0，本机保留配置值。",
+  "order": 26,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ServerProfile::GameListenAddress",
+      "header": "IServerManager.h",
+      "source": "GameSprout/Module/Interface/IServerManager.h",
+      "signatures": [
+        {
+          "line": 26,
+          "condition": "",
+          "declaration": "std::string GameListenAddress() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::string",
+              "description": "取服务器监听地址，远程留空使用0.0.0.0，本机保留配置值，按值返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "客户端取GameHost，留空回退Host。远程服务器GameBind留空时监听0.0.0.0，本机保留GameBind。不要把全接口监听地址作为直连目的地址。",
+      "example": "void example(const ServerProfile& server) {\n    if (server.IsLocal()) return;\n    auto destination = server.GameAddress();\n    auto bind = server.GameListenAddress();\n    if (!ServerProfile::ValidDirectIPv4(destination)) return;\n    if (!ServerProfile::ValidListenIPv4(bind)) return;\n    // 客户端使用destination，只有服务端使用bind。\n}"
+    }
+  }
+}

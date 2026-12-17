@@ -1,0 +1,6 @@
+{
+  "id": "edcore-e5ff6e74d1520fa5d947",
+  "name": "Core",
+  "description": "编辑器宿主的插件入口、服务查询、初始化钩子与释放时序。",
+  "order": 10
+}

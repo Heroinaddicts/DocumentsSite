@@ -1,0 +1,58 @@
+{
+  "id": "edmod-fbc1d42ca8e5b37bcb8d",
+  "name": "IScriptEditor::ObserveFields",
+  "description": "为监听者设置唯一的属性观察目标，覆盖旧目标。",
+  "order": 100,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IScriptEditor::ObserveFields",
+      "header": "IScriptEditor.h",
+      "source": "GameSprout/Module/Interface/IScriptEditor.h",
+      "signatures": [
+        {
+          "line": 100,
+          "condition": "",
+          "declaration": "virtual bool ObserveFields(const ScriptFieldTarget&, IScriptEditorListener*);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const ScriptFieldTarget&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "在特定世界和会话中定位脚本实例。",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "IScriptEditorListener*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "监听对象地址，解绑时使用原地址。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示已为此监听者替换观察目标。false时不能依赖收到该字段的通知。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "选择对象时读取一次快照，再由事件驱动刷新。会话或世界变化后重新定位目标，不能持有旧字段地址。先登记监听，再取得初始状态。",
+      "example": "void example(IScriptEditor& service, const ScriptFieldTarget& arg1, IScriptEditorListener* arg2) {\n    if (!service.ObserveFields(arg1, arg2)) return;\n}"
+    }
+  }
+}

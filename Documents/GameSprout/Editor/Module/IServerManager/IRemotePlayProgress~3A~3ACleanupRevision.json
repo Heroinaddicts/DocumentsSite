@@ -1,0 +1,35 @@
+{
+  "id": "edmod-0335fc02b61a5551ab54",
+  "name": "IRemotePlayProgress::CleanupRevision",
+  "description": "读取清理实际推进时才增加的修订号，状态查询本身不推进。",
+  "order": 157,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IRemotePlayProgress::CleanupRevision",
+      "header": "IServerManager.h",
+      "source": "GameSprout/Module/Interface/IServerManager.h",
+      "signatures": [
+        {
+          "line": 157,
+          "condition": "",
+          "declaration": "virtual std::uint64_t CleanupRevision() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "description": "读取清理实际推进时才增加的修订号，状态查询本身不推进，按值返回。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "从IRemotePlay获取的扩展支持跨线程读取。从IMultiplayerSession获取的扩展仅在编辑器主线程读取。",
+      "lifetime": "扩展接口借用自原始服务或邮箱。按值取得的进度与修订号可以保留。",
+      "usage": "随会话状态变更读取，按Message匹配同一次快照。仅上传总量已知时使用Percent，CleanupRevision只因新的清理工作递增。",
+      "example": "void example(IRemotePlayProgress& service) {\n    auto current = service.CleanupRevision();\n}"
+    }
+  }
+}

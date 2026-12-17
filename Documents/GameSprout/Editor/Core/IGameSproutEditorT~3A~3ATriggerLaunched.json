@@ -1,0 +1,52 @@
+{
+  "id": "edcore-3bef5965c07a259af71e",
+  "name": "IGameSproutEditorT::TriggerLaunched",
+  "description": "依次调用启动钩子，首次失败阻止后续启动。",
+  "order": 95,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutEditor::IGameSproutEditorT::TriggerLaunched",
+      "header": "GameSproutEditorApi.h",
+      "source": "GameSprout/GameSproutEditor/Api/GameSproutEditorApi.h",
+      "signatures": [
+        {
+          "line": 95,
+          "condition": "",
+          "declaration": "bool TriggerLaunched(T * const t);",
+          "parameters": [
+            {
+              "name": "t",
+              "type": "T* const",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "对应插件的模块或界面上下文指针。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true允许宿主继续，false中止当前阶段并报告启动失败。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "某个钩子返回false。",
+          "effect": "记录登记文件名和行号，停止执行本阶段剩余钩子并向宿主报告失败。"
+        }
+      ],
+      "threading": "由编辑器主线程装配和调度，不能跨线程调用界面或在更新钩子里轮询业务模块。",
+      "lifetime": "插件以值保存回调和行号，仅借用文件名。回调捕获和文件名必须至少存活到相应阶段结束。",
+      "usage": "在相应触发点之前登记非空回调。触发时按登记顺序同步执行，不要在遍历中追加回调。此保护成员由宿主或派生类调用。",
+      "example": "if (!TriggerLaunched(api)) return false;"
+    }
+  }
+}

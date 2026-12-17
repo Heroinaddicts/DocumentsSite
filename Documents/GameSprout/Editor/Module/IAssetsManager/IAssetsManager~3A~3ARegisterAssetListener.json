@@ -1,0 +1,52 @@
+{
+  "id": "edmod-30e31c3657ef15fe19d4",
+  "name": "IAssetsManager::RegisterAssetListener",
+  "description": "登记资源登记、导入设置与源文件事务的变化监听，按监听对象地址识别。",
+  "order": 608,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAssetsManager::RegisterAssetListener",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 608,
+          "condition": "",
+          "declaration": "virtual bool RegisterAssetListener(IAssetListener * listener) = 0;",
+          "parameters": [
+            {
+              "name": "listener",
+              "type": "IAssetListener*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "监听对象地址，解绑时使用原地址。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示监听已登记，false表示本次未能登记。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有登记成功。",
+          "effect": "检查对象地址、重复注册及服务可用性，不依赖本次订阅接收事件。"
+        }
+      ],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "监听事件不回放历史。在主线程Update派发时，查询得到最新状态。仅移动或重命名时OldPath非空，删除时按事件快照清除旧选择。",
+      "example": "void example(IAssetsManager& service, IAssetListener* listener) {\n    if (!service.RegisterAssetListener(listener)) return;\n}"
+    }
+  }
+}

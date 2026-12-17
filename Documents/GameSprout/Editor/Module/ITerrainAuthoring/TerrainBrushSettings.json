@@ -1,0 +1,60 @@
+{
+  "id": "edmod-e582a223b901f916c1bd",
+  "name": "TerrainBrushSettings",
+  "description": "描述一笔雕刻或图层绘制的参数。",
+  "order": 69,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "TerrainBrushSettings",
+      "header": "ITerrainAuthoring.h",
+      "source": "GameSprout/Module/Interface/ITerrainAuthoring.h",
+      "signatures": [
+        {
+          "line": 69,
+          "condition": "",
+          "declaration": "struct TerrainBrushSettings {\n    double Radius=3.;\n    double Strength=.25;\n    TerrainBrushMode Mode=TerrainBrushMode::Raise;\n    double TargetHeight=0.;\n    std::uint32_t TargetLayer=0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Radius",
+          "type": "double",
+          "value": "3.",
+          "description": "世界半径，米。"
+        },
+        {
+          "name": "Strength",
+          "type": "double",
+          "value": ".25",
+          "description": "增高使用带符号增量，整平与权重使用0到1。"
+        },
+        {
+          "name": "Mode",
+          "type": "TerrainBrushMode",
+          "value": "TerrainBrushMode::Raise",
+          "description": "笔刷模式。"
+        },
+        {
+          "name": "TargetHeight",
+          "type": "double",
+          "value": "0.",
+          "description": "含地形根平移的世界Y，米。"
+        },
+        {
+          "name": "TargetLayer",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "绘制或擦除的零基图层索引。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "地形源有独立历史。笔触提交后仍需保存源，源已保存但导入失败时使用RetryImport，避免重复编辑。",
+      "example": "bool flatten(ITerrainAuthoring& terrain, const TerrainBrushHit& hit, std::string& error) {\n    TerrainBrushSettings brush;\n    brush.Mode = TerrainBrushMode::Flatten;\n    brush.TargetHeight = hit.Position.Y;\n    if (!terrain.BeginStroke(brush, error)) return false;\n    if (!terrain.MoveStroke(hit.Position, error)) {\n        terrain.CancelStroke();\n        return false;\n    }\n    return terrain.CommitStroke(error);\n}"
+    }
+  }
+}

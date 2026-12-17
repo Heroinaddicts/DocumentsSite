@@ -1,0 +1,58 @@
+{
+  "id": "edview-0f933673aeee0b541beb",
+  "name": "ISceneTool::PressSceneTool",
+  "description": "让活动工具处理未被导航接管的左键按下。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneTool::PressSceneTool",
+      "header": "ISceneTool.h",
+      "source": "GameSprout/View/Interface/ISceneTool.h",
+      "signatures": [
+        {
+          "line": 23,
+          "condition": "",
+          "declaration": "virtual bool PressSceneTool(const SceneToolContext&,const SceneToolPointer&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const SceneToolContext&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前帧及场景身份",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const SceneToolPointer&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "已经换算的像素和修饰键",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示消费按下，false 允许继续尝试内置编辑。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 Scene 视口的主线程事件或绘制期间调用。切换工具可同步触发取消和停用。",
+      "lifetime": "Scene 仅借用工具，销毁前按 owner 注销。回调中的帧、指针及绘制列表只在本次调用内借用，跨帧仅留身份和值。",
+      "usage": "命中后按需开始事务并更新拖动状态。右键观察、中键平移和 Alt 加左键环绕优先。",
+      "example": "void Example(ISceneTool& ui, const SceneToolContext& ctx, const SceneToolPointer& p) {\n    if (ui.PressSceneTool(ctx, p) && ui.IsSceneToolDragging()) qDebug() << \"拖动开始\";\n}"
+    }
+  }
+}

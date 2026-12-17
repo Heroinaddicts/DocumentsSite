@@ -1,0 +1,47 @@
+{
+  "id": "edview-4d77cba8b988c71db71a",
+  "name": "IIDEWindow::RemoveToolbarWidget",
+  "description": "移除工具条动作并释放关联控件。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEWindow::RemoveToolbarWidget",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 146,
+          "condition": "",
+          "declaration": "virtual bool RemoveToolbarWidget(QWidget* widget);",
+          "parameters": [
+            {
+              "name": "widget",
+              "type": "QWidget*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "已登记的工具条控件地址",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，未匹配或未实现返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "主窗在 Initialize 后提供接口。由宿主持有，Release 之前注销自己的回调并撤下控件，之后不能再访问。",
+      "usage": "先注销监听和信号回调，再移除。成功后控件失效，不可再次 delete。",
+      "example": "void Example(IIDEWindow& ui, QWidget*& tools) {\n    if (ui.RemoveToolbarWidget(tools)) tools = nullptr;\n}"
+    }
+  }
+}

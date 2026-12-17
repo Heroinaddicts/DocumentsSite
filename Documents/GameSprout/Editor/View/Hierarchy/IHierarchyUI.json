@@ -1,0 +1,34 @@
+{
+  "id": "edview-6bbce1df386ee8dd155c",
+  "name": "IHierarchyUI",
+  "description": "管理层级视图、对象操作菜单、标题扩展及资源投放。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IHierarchyUI",
+      "header": "IHierarchyUI.h",
+      "source": "GameSprout/View/Interface/IHierarchyUI.h",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "class IHierarchyUI : public GameSproutEditor::IGameSproutView",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "当前选中植被虚拟行",
+          "effect": "没有普通对象 ID，不能把组高亮当成可编辑的单个节点。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程操作界面。",
+      "lifetime": "菜单与投放处理器按 owner 成组注销。页眉成功挂入后归层级窗口，需单独移除。",
+      "usage": "右键命令使用 GetActionContext。普通选中节点由 GetSelectedObjectID 读取，植被虚拟行通过地形根和资源身份定位。",
+      "example": "void Example(IHierarchyUI& hierarchy) {\n    const auto target = hierarchy.GetActionContext();\n    if (!target.SceneID || !target.ObjectID) return;\n    qDebug() << target.SceneID << target.ObjectID;\n}"
+    }
+  }
+}

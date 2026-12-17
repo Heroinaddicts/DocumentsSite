@@ -1,0 +1,47 @@
+{
+  "id": "edmod-57f7cb5e824b73120689",
+  "name": "EnvironmentAuthoringSnapshot::operator==",
+  "description": "逐字段比较两个EnvironmentAuthoringSnapshot值是否相等。",
+  "order": 10,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "EnvironmentAuthoringSnapshot::operator==",
+      "header": "IEnvironmentAuthoring.h",
+      "source": "GameSprout/Module/Interface/IEnvironmentAuthoring.h",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "bool operator==(const EnvironmentAuthoringSnapshot&) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const EnvironmentAuthoringSnapshot&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "同类型的比较对象。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "逐字段比较两个EnvironmentAuthoringSnapshot值是否相等。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "读取当前场景快照并检查Editable。界面切换场景后重新获取SceneID和环境设置，避免向旧场景写入。",
+      "example": "bool compare(const EnvironmentAuthoringSnapshot& left, const EnvironmentAuthoringSnapshot& right) {\n    return left == right;\n}"
+    }
+  }
+}

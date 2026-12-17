@@ -1,0 +1,29 @@
+{
+  "id": "edmod-e7cd31593b17c097f6a8",
+  "name": "IBuildSetting",
+  "description": "管理平台、构建方案与场景列表，提交正式构建或为多人调试冻结一次性组包输入。",
+  "order": 200,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IBuildSetting",
+      "header": "IBuildSetting.h",
+      "source": "GameSprout/Module/Interface/IBuildSetting.h",
+      "signatures": [
+        {
+          "line": 200,
+          "condition": "",
+          "declaration": "class IBuildSetting : public GameSproutEditor::IGameSproutModule",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "区分选中的方案与已激活方案。普通构建通过监听状态观察完成，联调准备函数仅冻结构建输入。",
+      "example": "auto* service = editor.GetGameSproutModule<IBuildSetting>(\"BuildSetting\");\nif (!service) return;"
+    }
+  }
+}

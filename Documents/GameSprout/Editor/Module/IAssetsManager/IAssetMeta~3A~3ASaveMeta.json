@@ -1,0 +1,35 @@
+{
+  "id": "edmod-adf7d6ee1d7317e598f8",
+  "name": "IAssetMeta::SaveMeta",
+  "description": "将当前元数据写入对应的.meta文件。",
+  "order": 513,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IAssetMeta::SaveMeta",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 513,
+          "condition": "",
+          "declaration": "virtual bool SaveMeta() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true表示本次元数据已写入.meta文件，false时不得假定修改已持久化。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "使用源GUID查询元数据，使用GUID与LocalID引用产物。先订阅事件再读快照，源写入后还需检查导入状态。",
+      "example": "void example(IAssetMeta& service) {\n    if (!service.SaveMeta()) return;\n}"
+    }
+  }
+}

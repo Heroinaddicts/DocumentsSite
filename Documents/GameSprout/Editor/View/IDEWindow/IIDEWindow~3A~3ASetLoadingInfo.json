@@ -1,0 +1,58 @@
+{
+  "id": "edview-29181b5c2af050cd7342",
+  "name": "IIDEWindow::SetLoadingInfo",
+  "description": "替换普通加载阶段的标题与说明。",
+  "order": 11,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEWindow::SetLoadingInfo",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 164,
+          "condition": "",
+          "declaration": "virtual void SetLoadingInfo(const std::string & title, const std::string & desc) = 0;",
+          "parameters": [
+            {
+              "name": "title",
+              "type": "const std::string &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "UTF-8 标题",
+              "constraints": []
+            },
+            {
+              "name": "desc",
+              "type": "const std::string &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "UTF-8 阶段说明",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。替换普通加载阶段的标题与说明。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在主窗初始化后由 Qt 主线程处理。工作线程通过模块事件报告进展，不直接更新遮罩。",
+      "lifetime": "主窗在 Initialize 后提供接口。由宿主持有，Release 之前注销自己的回调并撤下控件，之后不能再访问。",
+      "usage": "不改变加载引用。处于显式导入批次时以批次内容优先，批次结束但仍在初始化时显示收尾提示。",
+      "example": "void Example(IIDEWindow& ui) {\n    if (ui.IsLoading()) ui.SetLoadingInfo(\"项目初始化\", \"等待资源登记\");\n}"
+    }
+  }
+}

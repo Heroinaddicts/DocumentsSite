@@ -1,0 +1,74 @@
+{
+  "id": "edmod-bb7d55c89cec6d96cf67",
+  "name": "IBuildSetting::Build",
+  "description": "提交当前方案构建，独立服务器包不能作为客户端自动运行。",
+  "order": 213,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IBuildSetting::Build",
+      "header": "IBuildSetting.h",
+      "source": "GameSprout/Module/Interface/IBuildSetting.h",
+      "signatures": [
+        {
+          "line": 213,
+          "condition": "",
+          "declaration": "virtual bool Build(const std::string& output, bool run, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "output",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "用户选定的输出位置。",
+              "constraints": []
+            },
+            {
+              "name": "run",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "是否在构建完成后运行。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因，调用失败时用于诊断。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true只表示已受理，通过OnBuildSettingsChanged确认任务阶段与终态。false表示当前请求未获受理。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "请求未被接受。",
+          "effect": "返回false，不将操作显示为已完成。读取error了解拒绝原因。"
+        }
+      ],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
+      "usage": "区分选中的方案与已激活方案。普通构建通过监听状态观察完成，联调准备函数仅冻结构建输入。",
+      "example": "void example(IBuildSetting& service, const std::string& output, bool run) {\n    std::string error;\n    if (!service.Build(output, run, error)) return;\n}"
+    }
+  }
+}

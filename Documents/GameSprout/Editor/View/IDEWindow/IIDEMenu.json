@@ -1,0 +1,34 @@
+{
+  "id": "edview-a601e0f598f4cc9003e6",
+  "name": "IIDEMenu",
+  "description": "主窗或停靠标签菜单中的命令和子菜单节点。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "IIDEMenu",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 18,
+          "condition": "",
+          "declaration": "class IIDEMenu",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "叶子命令追加了子项",
+          "effect": "父项转为展开菜单，原命令不再触发。"
+        }
+      ],
+      "threading": "由 Qt 主线程同步派发叶子命令。长任务交给业务模块后返回事件循环。",
+      "lifetime": "菜单由窗口或面板持有。卸载功能前清空叶子回调并禁用菜单，不自行 delete。",
+      "usage": "先建立菜单层次，再为叶子设置回调、快捷键和可用状态。添加子项会改变原叶子的触发方式。",
+      "example": "void Example(IIDEMenuBar& bar, const QString& title, QAction& action) {\n    if (auto* menu = bar.CreateChildMenu(title))\n        if (auto* item = menu->CreateChildMenu(action.text())) item->SetEnabled(action.isEnabled());\n}"
+    }
+  }
+}

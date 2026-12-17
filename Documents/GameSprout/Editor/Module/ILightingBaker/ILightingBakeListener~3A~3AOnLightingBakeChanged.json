@@ -1,0 +1,47 @@
+{
+  "id": "edmod-b9c32c66451d431d7dc2",
+  "name": "ILightingBakeListener::OnLightingBakeChanged",
+  "description": "接收烘焙进度、成功或失败状态。",
+  "order": 33,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ILightingBakeListener::OnLightingBakeChanged",
+      "header": "ILightingBaker.h",
+      "source": "GameSprout/Module/Interface/ILightingBaker.h",
+      "signatures": [
+        {
+          "line": 33,
+          "condition": "",
+          "declaration": "virtual void OnLightingBakeChanged(const LightingBakeState&) = 0;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const LightingBakeState&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "将采集进度和后处理阶段一并报告。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。接收烘焙进度、成功或失败状态。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在编辑器主线程订阅和处理事件。回调只做必要更新，避免在通知栈中重入写操作。",
+      "lifetime": "监听者由订阅方持有，销毁前用同一地址解绑。回调中的引用仅在本次通知内有效，需要延后使用时复制值。",
+      "usage": "采集、过滤、导入分别报告进度。烘焙生成独立资产并通过一次可撤销编辑赋给目标，采集结束仍需等待导入。先登记监听，再取得初始状态。",
+      "example": "void example(ILightingBakeListener& service, const LightingBakeState& arg1) {\n    service.OnLightingBakeChanged(arg1);\n}"
+    }
+  }
+}

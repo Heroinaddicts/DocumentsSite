@@ -1,0 +1,6 @@
+{
+  "id": "editor-root",
+  "name": "Editor",
+  "description": "编辑器的业务模块、界面与扩展接口。",
+  "order": 70
+}

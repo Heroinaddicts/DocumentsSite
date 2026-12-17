@@ -1,0 +1,58 @@
+{
+  "id": "edview-f117ffdae7a4895cb9d8",
+  "name": "IInspectorExtension::CanInspect",
+  "description": "判定能否为目标提供主页面。",
+  "order": 12,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IInspectorExtension::CanInspect",
+      "header": "InspectorPanel.h",
+      "source": "GameSprout/View/Interface/InspectorPanel.h",
+      "signatures": [
+        {
+          "line": 106,
+          "condition": "",
+          "declaration": "virtual bool CanInspect(const InspectorServices&, const InspectorTarget&) const;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const InspectorServices&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "公开编辑器服务表，逐项判空",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "const InspectorTarget&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "宿主已解析的单资源或场景对象目标",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "返回 true 表示愿意提供主页面，默认 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由检查器在 Qt 主线程调用或接收。选择变更可能导致页面刷新，回调结束后重新确认目标。",
+      "lifetime": "扩展实例由功能 View 持有，页面由 Qt 父控件持有。先注销扩展再销毁实现。切换目标或 Deactivate 后不保留资源或运行节点指针。",
+      "usage": "首个匹配扩展接管。只提供附加区或组件工厂时无需声明匹配，不要在判定时创建页面。",
+      "example": "void Example(IInspectorExtension& ui, const InspectorServices& services, const InspectorTarget& target) {\n    if (!ui.CanInspect(services, target)) return;\n}"
+    }
+  }
+}

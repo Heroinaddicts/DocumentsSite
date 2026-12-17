@@ -1,0 +1,42 @@
+{
+  "id": "edmod-797b9dd44f9a417ecc00",
+  "name": "AssetBuildArtifactResult",
+  "description": "返回经目标平台处理后可打包的产物。",
+  "order": 96,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "AssetBuildArtifactResult",
+      "header": "IAssetsPipeline.h",
+      "source": "GameSprout/Module/Interface/IAssetsPipeline.h",
+      "signatures": [
+        {
+          "line": 96,
+          "condition": "",
+          "declaration": "struct AssetBuildArtifactResult {\n    AssetArtifact Artifact;\n    std::string ArtifactPath;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Artifact",
+          "type": "AssetArtifact",
+          "value": "",
+          "description": "目标产物信息。"
+        },
+        {
+          "name": "ArtifactPath",
+          "type": "std::string",
+          "value": "",
+          "description": "目标产物实际文件路径。"
+        }
+      ],
+      "errors": [],
+      "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
+      "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
+      "usage": "从元数据冻结输入并经任务系统处理。主线程完成回调要区分失效、重试和实际导入成功，按已发布代次取用产物。",
+      "example": "void inspect(const AssetBuildArtifactResult& data) {\n    const auto& field1 = data.Artifact;\n    const auto& field2 = data.ArtifactPath;\n}"
+    }
+  }
+}

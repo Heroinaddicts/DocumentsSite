@@ -1,0 +1,63 @@
+{
+  "id": "edview-fbd36d6db8632224c260",
+  "name": "IIDEDocker::RegisterContentVisibilityCallback",
+  "description": "监听停靠内容进入或离开当前显示位置。",
+  "order": 14,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IIDEDocker::RegisterContentVisibilityCallback",
+      "header": "IIDEWindow.h",
+      "source": "GameSprout/View/Interface/IIDEWindow.h",
+      "signatures": [
+        {
+          "line": 98,
+          "condition": "",
+          "declaration": "virtual bool RegisterContentVisibilityCallback(const void* owner, const fContentVisibilityCallback& callback) = 0;",
+          "parameters": [
+            {
+              "name": "owner",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "本面板中唯一的非空订阅者地址",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "const fContentVisibilityCallback&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收可见性布尔值的非空函数",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "保存订阅返回 true，不立即发送首份状态。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "重复 owner、空地址或空函数",
+          "effect": "返回 false，原监听保留。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "面板保存回调，不接管 owner。释放接收方前以原地址调用 UnregisterContentVisibilityCallback。",
+      "usage": "注册成功后调用 IsContentVisible 对齐初值，页面销毁之前以同一地址解除。",
+      "example": "void Example(IIDEDocker& ui, QWidget& owner, IIDEDocker::fContentVisibilityCallback apply) {\n    if (ui.RegisterContentVisibilityCallback(&owner, apply)) apply(ui.IsContentVisible());\n}"
+    }
+  }
+}

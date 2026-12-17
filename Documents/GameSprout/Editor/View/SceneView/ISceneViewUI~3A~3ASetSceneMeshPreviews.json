@@ -1,0 +1,80 @@
+{
+  "id": "edview-7461584cd77e41b6edc3",
+  "name": "ISceneViewUI::SetSceneMeshPreviews",
+  "description": "替换指定所有者在一个场景中的临时网格预览。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ISceneViewUI::SetSceneMeshPreviews",
+      "header": "ISceneViewUI.h",
+      "source": "GameSprout/View/Interface/ISceneViewUI.h",
+      "signatures": [
+        {
+          "line": 39,
+          "condition": "",
+          "declaration": "virtual void SetSceneMeshPreviews(const void*,std::uint64_t, std::vector<GameSproutRuntime::RenderMeshPreview>);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "非空发布方身份",
+              "constraints": []
+            },
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "预览所属的运行场景 ID，零用于清除",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "0",
+                  "description": "清除本 owner 的预览。"
+                }
+              ]
+            },
+            {
+              "name": "",
+              "type": "std::vector<GameSproutRuntime::RenderMeshPreview>",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "按值接收的整组预览，空数组移除本方数据",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。替换指定所有者在一个场景中的临时网格预览。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "owner 为空、视口不存在或未实现",
+          "effect": "忽略。"
+        }
+      ],
+      "threading": "在编辑器 Qt 主线程使用。事件内只处理当前状态，耗时操作通过所属 Module 提交。",
+      "lifetime": "宿主持有预览值至下一次覆盖、清空或注销。退出时用相同 owner 和空数组释放。",
+      "usage": "按业务事件推送整组。每个 owner 只有一份记录，按场景合并不同来源并请求刷新。不会创建永久节点。",
+      "example": "void Example(ISceneViewUI& ui, QWidget& owner, std::uint64_t scene, std::vector<GameSproutRuntime::RenderMeshPreview> meshes) {\n    ui.SetSceneMeshPreviews(&owner, scene, std::move(meshes));\n}"
+    }
+  }
+}

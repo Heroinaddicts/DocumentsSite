@@ -1,0 +1,53 @@
+{
+  "id": "edmod-67fe4c76533c0ef8158a",
+  "name": "IMeshImportSettings::SetKeepCPUCopy",
+  "description": "设置上传后保留CPU数据副本。影响运行时CPU访问与驻留成本。",
+  "order": 178,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "IMeshImportSettings::SetKeepCPUCopy",
+      "header": "IAssetsManager.h",
+      "source": "GameSprout/Module/Interface/IAssetsManager.h",
+      "signatures": [
+        {
+          "line": 178,
+          "condition": "",
+          "declaration": "virtual void SetKeepCPUCopy(const bool value) = 0;",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "上传后保留CPU数据副本。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "影响运行时CPU访问与驻留成本。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。设置上传后保留CPU数据副本。影响运行时CPU访问与驻留成本。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "元数据和设置由资产管理器持有，删除源或释放模块前停止借用。跨事件保存GUID，重新查询后再使用。",
+      "usage": "从IAssetMeta取得导入设置并用dynamic_cast核对类型。影响运行时CPU访问与驻留成本。修改设置对象不会自动发布。提交时校验编辑基准并跟踪导入事件。",
+      "example": "void example(IMeshImportSettings& service, const bool value) {\n    service.SetKeepCPUCopy(value);\n}"
+    }
+  }
+}

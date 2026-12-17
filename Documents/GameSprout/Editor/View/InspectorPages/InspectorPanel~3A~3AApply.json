@@ -1,0 +1,52 @@
+{
+  "id": "edview-3f80c82b4e286d4721f8",
+  "name": "InspectorPanel::Apply",
+  "description": "向功能服务提交本页草稿。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "InspectorPanel::Apply",
+      "header": "InspectorPanel.h",
+      "source": "GameSprout/View/Interface/InspectorPanel.h",
+      "signatures": [
+        {
+          "line": 62,
+          "condition": "",
+          "declaration": "virtual bool Apply(std::string&);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败原因或操作说明，使用 UTF-8",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "由实现报告本次提交是否成功，基类返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有覆盖默认实现",
+          "effect": "不会提交，也不会写入错误文本。"
+        }
+      ],
+      "threading": "由检查器在 Qt 主线程调用或接收。选择变更可能导致页面刷新，回调结束后重新确认目标。",
+      "lifetime": "错误字符串由调用方持有，不在异步任务中保存其引用。草稿随当前面板管理。",
+      "usage": "业务校验和事务交给 Module。失败时保留可修正内容，成功后宿主排队刷新，后台任务仍需等待服务终态。",
+      "example": "void Example(InspectorPanel& ui) {\n    std::string error;\n    if (ui.Validate(error) && !ui.Apply(error) && ui.ReportError) ui.ReportError(error);\n}"
+    }
+  }
+}

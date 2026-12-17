@@ -1,0 +1,35 @@
+{
+  "id": "edmod-da0778b71b6f77cff356",
+  "name": "ITerrainAuthoring::ReadMeshPreview",
+  "description": "读取指定修订的场景网格预览。",
+  "order": 115,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "ITerrainAuthoring::ReadMeshPreview",
+      "header": "ITerrainAuthoring.h",
+      "source": "GameSprout/Module/Interface/ITerrainAuthoring.h",
+      "signatures": [
+        {
+          "line": 115,
+          "condition": "",
+          "declaration": "virtual const TerrainMeshPreviewSnapshot& ReadMeshPreview() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "const TerrainMeshPreviewSnapshot&",
+              "description": "返回借用的只读引用。读取指定修订的场景网格预览。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编辑器主线程调用。界面更新由操作或事件触发，不能在帧循环里查询该服务。",
+      "lifetime": "只读引用由服务持有。更新、切换或释放之前复制需要保留的值。",
+      "usage": "监听MeshPreviewRevision变化，按需复制快照。网格数据由共享引用保持。",
+      "example": "void example(ITerrainAuthoring& service) {\n    const auto& current = service.ReadMeshPreview();\n}"
+    }
+  }
+}
