@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 560 246" fill="none">
+  <defs>
+    <linearGradient id="face" x2=".76" y2="1">
+      <stop stop-color="#d8fff0"/><stop offset=".6" stop-color="#86e8c5"/><stop offset="1" stop-color="#49d3aa"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#36bd96"/><stop offset=".48" stop-color="#24af8e"/>
+      <stop offset=".52" stop-color="#078774"/><stop offset="1" stop-color="#11a387"/>
+    </linearGradient>
+    <linearGradient id="back" x2=".3" y2="1">
+      <stop stop-color="#269a81"/><stop offset="1" stop-color="#006451"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".25" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#def8ef"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".8" y2="1">
+      <stop stop-color="#83e7c9"/><stop offset="1" stop-color="#169f86"/>
+    </linearGradient>
+    <radialGradient id="shade">
+      <stop stop-color="#06604f" stop-opacity=".23"/><stop offset="1" stop-color="#0d9f87" stop-opacity="0"/>
+    </radialGradient>
+    <path id="lid" d="M-77 -5 -10 -42Q0 -48 10 -42L77 -5Q86 0 77 5L10 42Q0 48 -10 42L-77 5Q-86 0 -77 -5Z"/>
+    <path id="rim" d="M-81.5 0V12Q-81.5 15 -77 17L-10 54Q0 60 10 54L77 17Q81.5 14 81.5 12V0L0 39Z"/>
+    <g id="tile">
+      <ellipse rx="72" ry="34" cy="19" fill="url(#shade)"/>
+      <g transform="scale(.68)">
+        <use xlink:href="#rim" fill="#9bcabd" stroke="#6fac9e" stroke-width="1.3"/>
+        <use xlink:href="#lid" fill="url(#paper)" stroke="#81baaa" stroke-width="1.5"/>
+      </g>
+    </g>
+    <g id="pin">
+      <circle r="6" fill="#e6fcf3" stroke="#4cb395"/>
+      <circle r="2.2" fill="#0ea983"/>
+    </g>
+  </defs>
+  <g stroke="#82b8a8" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6">
+    <path d="M280 152 178 93q-7-4-14 0L87 137M280 152l102-59q7-4 14 0l77 44"/>
+    <path d="M280 152 157 222l-55-31M280 152l123 70 55-31M280 151 94 46l-42 24M280 151 466 46l42 24" stroke-dasharray="4 6"/>
+    <path d="M216 110 133 63V39M344 110l83-47V39" stroke-dasharray="2 5"/>
+  </g>
+  <use xlink:href="#pin" x="102" y="191"/><use xlink:href="#pin" x="458" y="191"/>
+  <use xlink:href="#pin" x="133" y="39"/><use xlink:href="#pin" x="427" y="39"/>
+  <use xlink:href="#pin" x="52" y="70"/><use xlink:href="#pin" x="508" y="70"/>
+  <ellipse cx="280" cy="169" rx="122" ry="61" fill="url(#shade)"/>
+  <g transform="translate(280 144)" stroke-linejoin="round">
+    <use xlink:href="#rim" fill="url(#back)" stroke="#00614e"/>
+    <use xlink:href="#lid" fill="#30b696" stroke="#0d8b70"/>
+    <path d="M51 26.5 67 18" stroke="#9af2cf" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(280 116)">
+    <use xlink:href="#rim" fill="url(#edge)" stroke="#0d8e75"/>
+    <use xlink:href="#lid" fill="#72dfb9" stroke="#24b18d"/>
+    <path d="M51 26.5 67 18" stroke="#e6fff5" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(280 88)">
+    <use xlink:href="#rim" fill="url(#glass)" stroke="#1caf8a"/>
+    <use xlink:href="#lid" fill="url(#face)" stroke="#24b38d" stroke-width="1.1"/>
+    <use xlink:href="#lid" transform="scale(.96)" stroke="#edfff7" stroke-opacity=".92" stroke-width="1.5"/>
+    <path d="M-27-4 0-19 27-4V5L0 20-27 5Z" fill="#18ac8b" stroke="#0b9879" stroke-linejoin="round"/>
+    <path d="M-27-4 0 11 27-4 0-19Z" fill="#f4fff9" stroke="#16a480" stroke-linejoin="round"/>
+    <path d="M0 11V20L27 5V-4Z" fill="#087b67"/>
+    <path d="M-11-4 0-10 11-4 0 2Z" fill="#35b993"/>
+    <path d="M51 26.5 67 18" stroke="#f1fffa" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(88 139)">
+    <use xlink:href="#tile"/>
+    <g transform="translate(-29 -54) skewY(24)" stroke="#188b72" stroke-linejoin="round">
+      <path d="M0 4Q0 0 4 0H19L24 6H48Q52 6 52 10V42H0Z" fill="url(#glass)"/>
+      <rect x="4" y="9" width="45" height="31" rx="2" fill="#ddfff1"/>
+      <rect x="7" y="13" width="44" height="26" rx="2" fill="white"/>
+      <path d="M0 42 8 21Q9 18 12 18H59Q62 18 61 21L54 42Z" fill="url(#face)"/>
+      <path d="M16 25H34" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g transform="translate(472 139)">
+    <use xlink:href="#tile"/>
+    <g transform="translate(-30 -23) skewY(-25)" stroke-linejoin="round">
+      <rect x="-4" y="-3" width="57" height="44" rx="5" fill="#3ebd9f" stroke="#188b72"/>
+      <rect width="57" height="44" rx="5" fill="url(#paper)" stroke="#188b72"/>
+      <path d="M0 10H57M7 5H8M13 5H14" stroke="#188b72" stroke-linecap="round" stroke-width="1.5"/>
+      <path d="M21 20 14 26 21 32M36 20 43 26 36 32M31 17 26 35" stroke="#0b806c" stroke-linecap="round" stroke-width="2.5"/>
+    </g>
+  </g>
+  <g stroke="#33bc92" stroke-width="1.6" stroke-linecap="round">
+    <path d="M209 33h10m-5-5v10m128 149h10m-5-5v10m27-147h6m-3-3v6M183 156h6m-3-3v6"/>
+  </g>
+</svg>

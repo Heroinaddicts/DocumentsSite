@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="static">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>DocumentsSite · 项目目录</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/site.css">
+  <script defer src="./src/catalog.js"></script>
+  <script defer src="./src/cpp.js"></script>
+  <script defer src="./src/icons.js"></script>
+  <script defer src="./src/storage.js"></script>
+  <script defer src="./src/rpc.js"></script>
+  <script defer src="./src/interface.js"></script>
+  <script defer src="./data/catalog.js"></script>
+  <script defer src="./src/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon mobile" id="drawer" aria-controls="sidebar" aria-expanded="false" aria-label="打开项目目录" hidden><i data-icon="sidebar"></i></button>
+    <a id="brand" href="./index.html"><img width="34" height="34" src="./assets/mark.svg" alt="">DocumentsSite</a>
+    <div id="readonly" class="note" hidden><span class="tag">只读</span> <a id="open-editor" href="http://127.0.0.1:8765/">打开本地编辑器</a></div>
+    <nav class="segmented" id="modes" aria-label="浏览模式" hidden>
+      <a id="manage" href="#/manage"><i data-icon="panels"></i>目录管理</a>
+      <a id="read" href="#/read"><i data-icon="book"></i>阅读预览</a>
+    </nav>
+    <div class="tools">
+      <button type="button" id="help" class="icon" aria-label="使用说明" title="使用说明"><i data-icon="help"></i></button>
+      <button type="button" id="theme" class="icon" aria-label="切换主题" title="切换主题"></button>
+    </div>
+  </header>
+  <div id="notice" role="alert" hidden></div>
+  <div class="shell">
+    <aside id="sidebar" aria-label="项目目录" hidden>
+      <div class="search">
+        <i data-icon="search"></i>
+        <input id="query" type="search" placeholder="搜索目录、接口或参数" aria-label="搜索项目、子集、接口或参数" autocomplete="off">
+        <kbd>/</kbd>
+      </div>
+      <a id="all" href="#/read"><i data-icon="grid"></i>全部项目</a>
+      <div class="side-title">
+        <h2 id="tree-title">项目目录</h2>
+        <button class="icon" id="fold" aria-label="折叠全部"></button>
+        <button class="icon" id="add-project" hidden aria-label="新建项目" title="新建项目"><i data-icon="plus"></i></button>
+      </div>
+      <nav id="tree" aria-labelledby="tree-title"></nav>
+    </aside>
+    <button id="shade" aria-label="收起项目目录" hidden></button>
+    <main id="main">
+      <div id="content"></div>
+      <footer id="local"><i data-icon="monitor"></i><span></span></footer>
+    </main>
+  </div>
+  <template id="welcome">
+    <section class="welcome">
+      <img class="illustration" alt="" width="560" height="246" src="./assets/architecture.svg">
+      <h1>从第一个项目开始</h1>
+      <p>按架构逐层建立子集，<span>每一层都能拥有自己的 API。</span></p>
+      <button class="primary large"><i data-icon="plus"></i>新建项目</button>
+    </section>
+  </template>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="node-form">
+      <header>
+        <h2 id="editor-title"></h2>
+        <button class="icon" type="button" data-close aria-label="关闭"><i data-icon="close"></i></button>
+      </header>
+      <div class="fields">
+        <div id="parent-field">
+          <label for="parent">上级位置</label>
+          <select name="parentId" id="parent" aria-describedby="parent-path"></select>
+          <p id="parent-path" class="note"></p>
+        </div>
+        <label><span id="name-label">名称</span><input id="name" name="name" autocomplete="off" required autofocus></label>
+        <label><span id="summary-label">描述</span> <span class="optional">可选</span>
+          <textarea id="description" rows="3" name="description" placeholder="说明职责范围和适用场景"></textarea>
+        </label>
+        <section id="api-fields" hidden>
+          <div class="row language-tools">
+            <h3>接口格式</h3>
+            <div class="segmented" id="languages" role="group" aria-label="接口格式"></div>
+            <button type="button" id="drop-language" class="quiet" hidden>移除当前版本</button>
+          </div>
+          <div id="api-version"></div>
+        </section>
+        <p role="alert" class="error" hidden></p>
+      </div>
+      <footer>
+        <button type="button" class="danger quiet" id="remove"><i data-icon="trash"></i>删除</button>
+        <button type="button" data-close>取消</button>
+        <button type="submit" class="primary" id="save">保存</button>
+      </footer>
+    </form>
+  </dialog>
+  <dialog id="confirmation" aria-labelledby="delete-title">
+    <header><h2 id="delete-title">删除空目录</h2></header>
+    <div class="fields"><p id="delete-prompt"></p><p role="alert" class="error" hidden></p></div>
+    <footer><button data-close autofocus>取消</button><button id="confirm-delete" class="danger">确认删除</button></footer>
+  </dialog>
+  <template id="api-detail">
+    <article class="api-detail">
+      <div class="row api-toolbar">
+        <div class="api-heading">
+          <h2>接口详情</h2>
+          <span class="tag api-kind"></span>
+          <div class="segmented" role="group" aria-label="接口格式"></div>
+        </div>
+        <div class="api-actions">
+          <button type="button" id="json-toggle" aria-controls="api-json" aria-expanded="false">查看 JSON</button>
+          <button type="button" id="copy-json">复制 JSON</button>
+        </div>
+      </div>
+      <p id="json-status" role="status" hidden></p>
+      <pre class="source" id="api-json" aria-label="完整接口 JSON" tabindex="0" hidden></pre>
+      <div class="version-body"></div>
+    </article>
+  </template>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <header>
+      <h2 id="guide-title">使用说明</h2>
+      <button class="icon" data-close aria-label="关闭"><i data-icon="close"></i></button>
+    </header>
+    <div class="fields">
+      <section><h3><i data-icon="box"></i>项目与子集</h3>
+        <p>新建项目后，选中项目或任一子集即可继续向下创建。名称由你决定，同一层级的不同分支可以使用相同的名字。</p></section>
+      <section><h3><i data-icon="tree"></i>目录和接口</h3>
+        <p>选中项目、接口组或具体模块，点击「新建接口」直接添加到当前层。左侧点击名称，右侧查看说明和下级内容。可按参数名、约束或 RPC 路由搜索，也可复制包含全部格式的 JSON。</p></section>
+      <section><h3><i data-icon="type"></i>C++ 类型和成员</h3>
+        <p>点开类型可筛选方法和回调，并查看自定义数据结构与公共类型。点参数、返回值或字段里的类型链接可查看定义，通过「引用此类型」找到使用方。使用「新建成员」填写短名，系统自动补全所属类型并保存独立文件。同名重载请在原方法中添加签名。</p></section>
+      <section><h3><i data-icon="book"></i>编辑与阅读</h3>
+        <p>点击「编辑」更改名称、说明和上级位置。移动子集时会一并移动其中的接口。删除目录前需先移走下级。接口可按需添加 C++、Go、SQL 和 RPC。使用上下箭头调整字段顺序，在「阅读预览」中切换格式。</p></section>
+      <section><h3><i data-icon="code"></i>RPC 调用与订阅</h3>
+        <p>新建接口时选择 RPC，填写目标服务与方法或事件名。按实际开放范围勾选 SDK 和内部调用。选择「事件订阅」后可分别维护订阅参数、确认响应和事件数据。示例填写对应协议的 JSON 载荷。网站只展示文档，不会发送请求。开放范围仅作说明，完整 JSON 包含所有已录入的内容。</p></section>
+      <section><h3><i data-icon="monitor"></i>本地编辑服务</h3>
+        <p>双击站点根目录的 <code>start.cmd</code>，通过 <a href="http://127.0.0.1:8765/">http://127.0.0.1:8765/</a> 打开编辑器。保存后会直接更新 <code>Documents</code> 中的 JSON 文件。其他已打开的页面需刷新才能看到修改。</p></section>
+    </div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript>请启用 JavaScript 以浏览和管理项目目录。</noscript>
+</body>
+</html>
