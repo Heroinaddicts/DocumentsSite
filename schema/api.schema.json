@@ -1,0 +1,278 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DocumentsSite 单条 API 文档",
+  "description": "适用于 Documents 项目或子集内的单个接口文件。上级目录由文件位置决定。所有接口格式共享接口标识、名称、功能说明和排序序号。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "description", "order", "api"],
+  "properties": {
+    "id": {
+      "description": "全站唯一的稳定标识，首尾无空白。改名或移动时保留。",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+    },
+    "name": {
+      "description": "同级唯一的显示名称，使用转义成文件名之前的原文。不得有首尾空白、路径分隔符或控制字符。",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\S(?:[\\s\\S]*\\S)?$",
+      "not": {
+        "anyOf": [
+          { "enum": [".", ".."] },
+          { "pattern": "[/\\\\\\u0000-\\u001f\\u007f]" }
+        ]
+      }
+    },
+    "description": { "type": "string", "description": "接口的功能摘要。" },
+    "order": { "type": "integer", "minimum": 1, "maximum": 9007199254740991, "description": "同级排序序号，数值小的排在前面。" },
+    "api": {
+      "description": "至少提供一种版本。RPC 可单独记录，也可与 C++、Go 或 SQL 并列。",
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "C++": { "$ref": "#/$defs/Version" },
+        "Go": { "$ref": "#/$defs/Version" },
+        "SQL": { "$ref": "#/$defs/Version" },
+        "RPC": { "$ref": "#/$defs/RPC" }
+      }
+    }
+  },
+  "$defs": {
+    "RPC": {
+      "description": "远程调用约定。服务和方法分别记录，清单中的符号名由程序拼接为 service.method。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind", "service", "method", "source", "access", "timeoutMs", "request", "response", "event",
+        "errors", "idempotency", "retry", "cancel", "usage", "exampleRequest", "exampleResponse", "exampleEvent"
+      ],
+      "properties": {
+        "kind": { "type": "string", "enum": ["request", "subscribe"], "description": "request 为普通请求，subscribe 为订阅。", "examples": ["subscribe"] },
+        "service": { "$ref": "#/$defs/RPCText", "description": "服务名，保留大小写。" },
+        "method": { "$ref": "#/$defs/RPCText", "description": "方法名或订阅事件名，保留大小写。" },
+        "source": { "type": "string", "description": "定义或实现的来源。" },
+        "access": {
+          "description": "至少记录一种访问方式。SDK 和 Internal 各允许一项，若有两项，必须恰好包含一项 SDK。",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": { "$ref": "#/$defs/RPCAccess" },
+          "if": { "minItems": 2 },
+          "then": {
+            "contains": { "properties": { "audience": { "const": "SDK" } } },
+            "minContains": 1,
+            "maxContains": 1
+          }
+        },
+        "timeoutMs": { "type": ["integer", "null"], "minimum": 1, "maximum": 60000, "description": "调用示例中的超时时间，单位为毫秒。未指定时为 null。" },
+        "request": { "$ref": "#/$defs/RPCFields", "description": "请求参数 params 的字段表。" },
+        "response": { "$ref": "#/$defs/RPCFields", "description": "响应数据 data 的字段表。" },
+        "event": { "$ref": "#/$defs/RPCFields", "description": "订阅事件 data 的字段表。普通请求必须为空数组。" },
+        "errors": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/RPCError" },
+          "uniqueItems": true,
+          "description": "可返回的错误及其说明。程序还会按 code 检查唯一性，即使说明不同也不能重复。"
+        },
+        "idempotency": { "type": "string", "description": "重复调用的行为和幂等条件。" },
+        "retry": { "type": "string", "description": "重试条件与限制。" },
+        "cancel": { "type": "string", "description": "取消调用或结束订阅的方式。" },
+        "usage": { "type": "string", "description": "调用流程和注意事项。" },
+        "exampleRequest": {
+          "type": "string",
+          "description": "请求 params 示例。空字符串表示未提供。程序将非空文本解析为 JSON 并要求顶层为对象，不能是 null 或数组。",
+          "examples": ["{}"],
+          "anyOf": [
+            { "const": "" },
+            { "pattern": "^[ \\t\\r\\n]*\\{[\\s\\S]*\\}[ \\t\\r\\n]*$", "contentMediaType": "application/json", "contentSchema": { "type": "object" } }
+          ]
+        },
+        "exampleResponse": { "$ref": "#/$defs/RPCDataExample", "description": "响应 data 示例。" },
+        "exampleEvent": { "$ref": "#/$defs/RPCDataExample", "description": "订阅事件 data 示例。普通请求必须为空字符串。" }
+      },
+      "if": { "properties": { "kind": { "const": "request" } } },
+      "then": { "properties": { "event": { "maxItems": 0 }, "exampleEvent": { "const": "" } } }
+    },
+    "RPCText": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\S(?:[\\s\\S]*\\S)?$",
+      "description": "文本非空，首尾不含空白，允许中间空格。"
+    },
+    "RPCAccess": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["audience", "routing", "permission", "example"],
+      "properties": {
+        "audience": { "type": "string", "enum": ["SDK", "Internal"], "description": "调用方类别。" },
+        "routing": {
+          "type": "string",
+          "enum": ["gateway", "service", "instance", "both"],
+          "description": "SDK 通过 gateway 访问。Internal 按服务、实例或两者均可路由。"
+        },
+        "permission": { "type": "string", "description": "此类调用方需要的权限。" },
+        "example": { "type": "string", "description": "此访问方式的调用示例原文。" }
+      },
+      "if": { "properties": { "audience": { "const": "SDK" } } },
+      "then": { "properties": { "routing": { "const": "gateway" } } },
+      "else": { "properties": { "routing": { "enum": ["service", "instance", "both"] } } }
+    },
+    "RPCFields": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/RPCField" },
+      "uniqueItems": true,
+      "description": "字段表可为空。程序按 name 检查每张表内的路径唯一性，不同表可以使用相同路径。"
+    },
+    "RPCField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type", "required", "defaultValue", "unit", "min", "max", "enum", "description"],
+      "properties": {
+        "name": { "$ref": "#/$defs/RPCText", "description": "字段路径，如 rows[].id。$ 表示根值。" },
+        "type": { "$ref": "#/$defs/RPCText", "description": "字段类型原文。" },
+        "required": { "type": "boolean", "description": "该字段是否必填。" },
+        "defaultValue": { "type": ["string", "null"], "description": "默认值原文，未记录时为 null。" },
+        "unit": { "type": "string", "description": "字段的计量单位。" },
+        "min": { "type": "string", "description": "下界原文，保留数值精度。未注明时为空字符串。" },
+        "max": { "type": "string", "description": "上界原文，保留数值精度。未注明时为空字符串。" },
+        "enum": { "type": "array", "items": { "$ref": "#/$defs/RPCText" }, "uniqueItems": true, "description": "允许的取值列表，空数组表示未列出枚举值。" },
+        "description": { "type": "string", "description": "字段含义和其他约束。" }
+      }
+    },
+    "RPCError": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "description"],
+      "properties": {
+        "code": { "$ref": "#/$defs/RPCText", "not": { "const": "OK" }, "description": "错误码。OK 表示成功，不能列为错误码。" },
+        "description": { "type": "string", "description": "错误发生的条件与处理方式。" }
+      }
+    },
+    "RPCDataExample": {
+      "type": "string",
+      "description": "空字符串表示未提供。程序会解析非空示例，允许任何合法 JSON 值，包括数组、数字和 null。",
+      "examples": ["null", "[{\"id\":1}]"],
+      "anyOf": [
+        { "const": "" },
+        { "minLength": 1, "contentMediaType": "application/json" }
+      ]
+    },
+    "Version": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "symbol", "header", "source", "signatures", "members", "errors", "threading", "lifetime", "usage", "example"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["method", "function", "callback", "macro", "type", "enum", "constant", "alias", "procedure", "query"],
+          "description": "条目类别，依次为方法、函数、回调、宏、类型、枚举、常量、别名、存储过程和查询。"
+        },
+        "symbol": { "type": "string", "description": "源码中的符号名，保留命名空间或所属类型。" },
+        "header": { "type": "string", "description": "C++ 头文件、Go 包路径或 SQL 方言。" },
+        "source": { "type": "string", "description": "定义或声明所在的源码文件路径。行号见各签名。" },
+        "signatures": {
+          "description": "每个重载或条件声明各占一项。类型、常量等也保留至少一项声明。",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/Signature" }
+        },
+        "members": { "type": "array", "items": { "$ref": "#/$defs/Member" }, "description": "字段、枚举项等成员，未列出时为空数组。" },
+        "errors": { "type": "array", "items": { "$ref": "#/$defs/ErrorCase" }, "description": "已知的失败条件及结果。" },
+        "threading": { "type": "string", "description": "允许的调用线程、回调线程及同步要求。" },
+        "lifetime": { "type": "string", "description": "对象或资源的所有权、有效期与释放责任。" },
+        "usage": { "type": "string", "description": "调用顺序、前置条件和使用说明。" },
+        "example": { "type": "string", "description": "当前语言的调用示例原文。" }
+      }
+    },
+    "Signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["line", "condition", "declaration", "parameters", "returns"],
+      "properties": {
+        "line": { "type": ["integer", "null"], "minimum": 1, "maximum": 9007199254740991, "description": "声明起始行，从 1 计数。未知时为 null。" },
+        "condition": { "type": "string", "description": "该签名适用的编译条件或环境，未注明时为空字符串。" },
+        "declaration": { "type": "string", "description": "此签名对应的声明原文。" },
+        "parameters": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Parameter" },
+          "description": "按声明顺序排列。数组下标 0 对应第一个参数，未命名参数也占一个位置。没有参数时为空数组。"
+        },
+        "returns": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ReturnValue" },
+          "description": "按声明顺序列出返回值，支持多个返回值。显式 void 保留一项且 type 为 void，宏等无返回信息时可为空数组。"
+        }
+      }
+    },
+    "Parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type", "direction", "required", "defaultValue", "nullable", "unit", "description", "constraints"],
+      "properties": {
+        "name": { "type": "string", "description": "参数名。未命名时使用空字符串，按数组位置识别。" },
+        "type": { "type": "string", "pattern": "\\S", "description": "参数类型原文，保留指针、引用和修饰符。" },
+        "direction": {
+          "type": "string",
+          "enum": ["in", "out", "inout", "unknown"],
+          "description": "in 为输入，out 为输出，inout 为输入输出，unknown 为未注明。"
+        },
+        "required": { "type": "boolean", "description": "调用方是否必须传入该位置的实参。与是否允许空值分开记录。" },
+        "defaultValue": {
+          "type": ["string", "null"],
+          "description": "默认值表达式原文。null 表示未记录默认值，字符串 nullptr、NULL、0 及空字符串均按原文保留。",
+          "examples": ["0", "nullptr", "DEFAULT_DELAY", null]
+        },
+        "nullable": { "type": ["boolean", "null"], "description": "true 表示允许传空值，false 表示不允许，null 表示未知或不适用。" },
+        "unit": { "type": "string", "description": "实参及其数值约束使用的单位，未注明时为空字符串。", "examples": ["ms", "s", "bytes", ""] },
+        "description": { "type": "string", "description": "参数用途和取值说明。" },
+        "constraints": { "type": "array", "items": { "$ref": "#/$defs/Constraint" }, "description": "逐项列出参数限制、特殊取值和关联关系。空数组表示未记录约束。" }
+      }
+    },
+    "Constraint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operator", "value", "description"],
+      "properties": {
+        "operator": {
+          "type": "string",
+          "enum": ["eq", "ne", "gt", "gte", "lt", "lte", "special", "lengthFrom", "note"],
+          "description": "以当前参数为左操作数。eq、ne、gt、gte、lt、lte 依次表示等于、不等于、大于、大于等于、小于、小于等于。special 说明特殊值，lengthFrom 指明长度来源，note 补充文字规则。"
+        },
+        "value": { "type": "string", "description": "比较值或特殊值的文本。lengthFrom 填提供长度的参数名，note 可留空。" },
+        "description": { "type": "string", "description": "规则适用条件、特殊取值的行为或其他说明。" }
+      }
+    },
+    "ReturnValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type", "description"],
+      "properties": {
+        "name": { "type": "string", "description": "命名返回值的名称，未命名时为空字符串。" },
+        "type": { "type": "string", "pattern": "\\S", "description": "返回类型原文，允许显式 void。" },
+        "description": { "type": "string", "description": "返回值含义及调用方应如何处理。" }
+      }
+    },
+    "Member": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type", "value", "description"],
+      "properties": {
+        "name": { "type": "string", "description": "成员名称。" },
+        "type": { "type": "string", "description": "成员类型，未注明时为空字符串。" },
+        "value": { "type": "string", "description": "枚举值、初值或表达式原文。" },
+        "description": { "type": "string", "description": "成员用途和取值含义。" }
+      }
+    },
+    "ErrorCase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["when", "effect"],
+      "properties": {
+        "when": { "type": "string", "description": "触发错误或失败的条件。" },
+        "effect": { "type": "string", "description": "可观察结果，如错误码、异常或回调。" }
+      }
+    }
+  }
+}

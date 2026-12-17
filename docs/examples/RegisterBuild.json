@@ -1,0 +1,81 @@
+{
+  "id": "example-hosting-deploy-register-build",
+  "name": "RegisterBuild",
+  "description": "校验本机服务器构建包，登记可供调度器使用的不可变快照。",
+  "order": 1,
+  "api": {
+    "RPC": {
+      "kind": "request",
+      "service": "HostingDeploy",
+      "method": "RegisterBuild",
+      "source": "HostingServices/HostingDeploy/BuildRegistry.go",
+      "access": [
+        {
+          "audience": "SDK",
+          "routing": "gateway",
+          "permission": "使用已通过管理入口认证的 SDK 会话。",
+          "example": "auto registration = api->Call(session, \"HostingDeploy\", \"RegisterBuild\",\n    R\"({\"manifest\":\"D:/Builds/round-21/HostingBuild.json\"})\",\n    60000, OnReply, context);"
+        },
+        {
+          "audience": "Internal",
+          "routing": "both",
+          "permission": "需获得内部调用权限。本机部署的实例名为 deploy。",
+          "example": "id, err := rpc.CallInstance(node, \"HostingDeploy\", \"deploy\", \"RegisterBuild\",\n    rpc.Object{\"manifest\": \"D:/Builds/round-21/HostingBuild.json\"},\n    60*time.Second, onReply)"
+        }
+      ],
+      "timeoutMs": 60000,
+      "request": [
+        {
+          "name": "manifest",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "本机 HostingBuild.json 的绝对路径。"
+        }
+      ],
+      "response": [
+        {
+          "name": "buildId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "已成功校验并登记的构建标识。"
+        }
+      ],
+      "event": [],
+      "errors": [
+        {
+          "code": "Conflict",
+          "description": "构建标识已被不同清单占用，需使用新的构建标识。"
+        },
+        {
+          "code": "InvalidBuild",
+          "description": "构建校验失败，检查清单与实际包内容。"
+        },
+        {
+          "code": "Busy",
+          "description": "部署队列已满，稍后再试。"
+        },
+        {
+          "code": "Unavailable",
+          "description": "部署任务暂时无法执行。"
+        }
+      ],
+      "idempotency": "相同标识和清单重复登记时，服务会重新校验源包与已存快照，校验通过后复用已登记的版本。",
+      "retry": "超时或断线后先调用 QueryBuild 核对状态，服务不会自动重放请求。",
+      "cancel": "取消仅结束本地等待，已经执行的登记可能生效。",
+      "usage": "调用方需保持清单和同级 Package 可读且内容稳定，直到收到完成结果。",
+      "exampleRequest": "{\"manifest\":\"D:/Builds/round-21/HostingBuild.json\"}",
+      "exampleResponse": "{\"buildId\":\"sample\"}",
+      "exampleEvent": ""
+    }
+  }
+}
