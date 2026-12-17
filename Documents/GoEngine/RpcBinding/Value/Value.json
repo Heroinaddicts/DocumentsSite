@@ -1,0 +1,29 @@
+{
+  "id": "goengine-rpcbinding-value-value",
+  "name": "Value",
+  "description": "保留整数精度的动态 JSON 值。",
+  "order": 1,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "rpc.Value",
+      "header": "GFoundationUtils/Rpc",
+      "source": "GFoundationUtils/Rpc/Value.go",
+      "signatures": [
+        {
+          "line": 23,
+          "condition": "",
+          "declaration": "type Value struct{ raw any }",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯 JSON 操作。共享映射、数组和指针时由调用者协调读写。",
+      "lifetime": "嵌套映射和切片可共享底层数据，需要独立修改时先复制。",
+      "usage": "从 ParseValue 或 rpc.Result.Data 取得。字段读取需核对第二个布尔返回值。",
+      "example": "value, err := rpc.ParseValue([]byte(`{\"count\":42}`))\nif err == nil { _, _ = value.GetUint64(\"count\") }"
+    }
+  }
+}

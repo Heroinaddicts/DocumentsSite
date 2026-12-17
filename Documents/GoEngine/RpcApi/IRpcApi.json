@@ -1,0 +1,42 @@
+{
+  "id": "goengine-rpcapi-irpcapi",
+  "name": "IRpcApi",
+  "description": "RPC 宿主入口，创建节点和本机注册目录。",
+  "order": 4,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "GFoundationApi.IRpcApi",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IRpcApi.go",
+      "signatures": [
+        {
+          "line": 7,
+          "condition": "",
+          "declaration": "type IRpcApi interface {\n\tCreateNode() IRpcNode\n\tStartDirectory(port uint16, lease time.Duration, verify RpcVerify) (IRpcDirectory, error)\n}",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "CreateNode",
+          "type": "func() IRpcNode",
+          "value": "",
+          "description": "创建尚未启动的服务节点。"
+        },
+        {
+          "name": "StartDirectory",
+          "type": "func(port uint16, lease time.Duration, verify RpcVerify) (IRpcDirectory, error)",
+          "value": "",
+          "description": "在本机启动服务目录并维护注册租约。"
+        }
+      ],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程使用。回调由宿主驱动，异步工作完成后回到主循环操作接口。",
+      "lifetime": "由宿主创建和管理。模块退出时清理本模块的节点与目录。",
+      "usage": "在模块初始化或启动时通过 GetRpcApi 取得。",
+      "example": "runtime := api.GetRpcApi()\nnode := runtime.CreateNode()"
+    }
+  }
+}

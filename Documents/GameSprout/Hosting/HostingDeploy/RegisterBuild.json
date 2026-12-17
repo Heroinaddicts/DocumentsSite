@@ -1,0 +1,93 @@
+{
+  "id": "hosting-hostingdeploy-registerbuild",
+  "name": "RegisterBuild",
+  "description": "校验本机服务器包并发布不可变构建快照。",
+  "order": 1,
+  "api": {
+    "RPC": {
+      "kind": "request",
+      "service": "HostingDeploy",
+      "method": "RegisterBuild",
+      "source": "HostingServices/HostingDeploy/BuildRegistry.go",
+      "access": [
+        {
+          "audience": "SDK",
+          "routing": "gateway",
+          "permission": "通过 HostingManagement 认证，当前会话获准访问 HostingDeploy。用 Pump 接收结果。",
+          "example": "const uint64_t id = api->Call(session, \"HostingDeploy\", \"RegisterBuild\",\n    R\"({\"manifest\":\"D:/Builds/round-21/HostingBuild.json\"})\", 60000, OnReply, context);\nif (!id) return;"
+        },
+        {
+          "audience": "Internal",
+          "routing": "both",
+          "permission": "需取得 Internal 访问权限。本机实例名为 deploy。",
+          "example": "id, err := node.CallInstance(\"HostingDeploy\", \"deploy\", \"RegisterBuild\",\n    []byte(`{\"manifest\":\"D:/Builds/round-21/HostingBuild.json\"}`), 60*time.Second, onReply)\nif err != nil { return }\n_ = id"
+        }
+      ],
+      "timeoutMs": 60000,
+      "request": [
+        {
+          "name": "manifest",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "HostingBuild.json 的本机绝对路径。"
+        }
+      ],
+      "response": [
+        {
+          "name": "buildId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "已登记构建标识。 1 至 96 个 ASCII 字母、数字、点、下划线或连字符。"
+        }
+      ],
+      "event": [],
+      "errors": [
+        {
+          "code": "InvalidParameters",
+          "description": "检查必填字段、大小写、类型、取值范围和多余字段。"
+        },
+        {
+          "code": "Conflict",
+          "description": "构建 ID 已被不同清单占用。原有快照保持不变，另选构建 ID。"
+        },
+        {
+          "code": "InvalidBuild",
+          "description": "元数据、路径、文件访问或包内容校验失败。"
+        },
+        {
+          "code": "Busy",
+          "description": "Deploy 的 16 项有序工作队列已满，稍后重试。"
+        },
+        {
+          "code": "Forbidden",
+          "description": "目标没有向当前身份或入口开放，检查调用范围。"
+        },
+        {
+          "code": "Unavailable",
+          "description": "服务暂不可用或工作任务未能执行，核实原结果后再试。"
+        },
+        {
+          "code": "Timeout",
+          "description": "未在时限内取得结果，远端可能已经执行。"
+        }
+      ],
+      "idempotency": "同一构建 ID 和相同清单会核验源包及已有快照，校验成功后复用。不同内容须换 ID。",
+      "retry": "超时或断开后先 QueryBuild 核对完整清单，确认未登记后再用原清单重试。",
+      "cancel": "取消只停止等待，已经启动的服务端工作可以继续。",
+      "usage": "只传清单路径。保持清单和同级 Package 可读且内容稳定，直至操作完成。确认 OK 后可回收源暂存目录。登记不会分配或启动游戏。",
+      "exampleRequest": "{\"manifest\":\"D:/Builds/round-21/HostingBuild.json\"}",
+      "exampleResponse": "{\"buildId\":\"sample\"}",
+      "exampleEvent": ""
+    }
+  }
+}

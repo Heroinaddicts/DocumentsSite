@@ -1,0 +1,123 @@
+{
+  "id": "goengine-rpcbinding-callinstance",
+  "name": "CallInstance",
+  "description": "通过指定实例提交动态 JSON 请求。",
+  "order": 13,
+  "api": {
+    "Go": {
+      "kind": "function",
+      "symbol": "rpc.CallInstance",
+      "header": "GFoundationUtils/Rpc",
+      "source": "GFoundationUtils/Rpc/Call.go",
+      "signatures": [
+        {
+          "line": 24,
+          "condition": "",
+          "declaration": "func CallInstance(node api.IRpcNode, service, instance, method string, params Object, timeout time.Duration, cb func(Result)) (uint64, error)",
+          "parameters": [
+            {
+              "name": "node",
+              "type": "api.IRpcNode",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "宿主创建的 GFoundationApi.IRpcNode。",
+              "constraints": []
+            },
+            {
+              "name": "service",
+              "type": "string",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "服务名。",
+              "constraints": []
+            },
+            {
+              "name": "instance",
+              "type": "string",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "指定实例名，不能为空。",
+              "constraints": []
+            },
+            {
+              "name": "method",
+              "type": "string",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "已注册的方法名。",
+              "constraints": []
+            },
+            {
+              "name": "params",
+              "type": "Object",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": true,
+              "unit": "",
+              "description": "动态对象，nil 按 {} 处理。",
+              "constraints": []
+            },
+            {
+              "name": "timeout",
+              "type": "time.Duration",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "宿主要求 1 毫秒至 60 秒。",
+              "constraints": []
+            },
+            {
+              "name": "cb",
+              "type": "func(Result)",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "接收异步结果。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "uint64",
+              "description": "成功提交的节点请求号。"
+            },
+            {
+              "name": "",
+              "type": "error",
+              "description": "成功为 nil，失败时检查错误。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "本地参数错误、编码失败或节点拒绝提交",
+          "effect": "返回 0 和错误，不派发回调。"
+        }
+      ],
+      "threading": "在线绑定与回调在 GFoundation 主循环执行。离线元数据读取不依赖宿主，避免并发修改。",
+      "lifetime": "节点由调用者创建并关闭。在线请求由宿主维护，关闭节点时撤销待派发回调。",
+      "usage": "将 Object 编码为 JSON。节点负责路由、超时与回调。用返回的请求号在原节点取消。非空响应解析失败时回调返回 InvalidResponse。",
+      "example": "id, err := rpc.CallInstance(node, \"Echo\", \"one\", \"Echo\", rpc.Object{\"text\":\"hello\"}, 5*time.Second, onReply)\nif err != nil { return }\n_ = id"
+    }
+  }
+}

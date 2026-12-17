@@ -1,0 +1,29 @@
+{
+  "id": "goengine-rpcbinding-catalog-catalog",
+  "name": "Catalog",
+  "description": "保存一个服务的注册处理器与方法文档。",
+  "order": 1,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "rpc.Catalog",
+      "header": "GFoundationUtils/Rpc",
+      "source": "GFoundationUtils/Rpc/Bind.go",
+      "signatures": [
+        {
+          "line": 99,
+          "condition": "",
+          "declaration": "type Catalog struct {\n\tservice string\n\tmethods map[string]methodBinding\n}",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在线绑定与回调在 GFoundation 主循环执行。离线元数据读取不依赖宿主，避免并发修改。",
+      "lifetime": "元数据归当前插件的 Catalog 管理。在线使用期间保持处理器及其依赖有效。",
+      "usage": "NewCatalog 构造，逐项 Register，再于节点 Launch 前 Bind。",
+      "example": "catalog := rpc.NewCatalog(\"Echo\")\nerr := rpc.Register(catalog, \"Echo\", func(ctx rpc.Context, req rpc.Object, reply rpc.Reply[rpc.Object]) {\n    if !ctx.Done() { reply.Success(req) }\n}, rpc.Access(\"Internal\"))\nif err != nil { return false }"
+    }
+  }
+}

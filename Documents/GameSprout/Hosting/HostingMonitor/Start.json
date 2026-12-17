@@ -1,0 +1,437 @@
+{
+  "id": "hosting-hostingmonitor-start",
+  "name": "Start",
+  "description": "持久化启动记录，预留回环端口并异步创建游戏进程。",
+  "order": 1,
+  "api": {
+    "RPC": {
+      "kind": "request",
+      "service": "HostingMonitor",
+      "method": "Start",
+      "source": "HostingServices/HostingMonitor/ProcessMonitor.go",
+      "access": [
+        {
+          "audience": "Internal",
+          "routing": "instance",
+          "permission": "仅允许已认证的 Internal 实例 center 定向调用。本机实例名为 monitor。",
+          "example": "id, err := node.CallInstance(\"HostingMonitor\", \"monitor\", \"Start\",\n    []byte(`{\"requestId\":\"round-21\",\"buildId\":\"sample\",\"profileId\":\"editor-local\",\"requiredPlayers\":2,\"instanceId\":\"bcd1db9e7d5d4a44ba644a9e8f3d2b11\",\"allocationId\":\"045f7eeea2eb46b3a6d6e988c514dd1d\",\"launchId\":\"6cd9b8343b5d435e888dec8ad12b9419\",\"generation\":1,\"root\":\"D:/Hosting/round-21/deploy/af2bdbe1aa9b6ec1e2ade1d694f41fc71a831d0268e9891562113d8a62add1bf/Package\",\"entrypoint\":\"GameSproutServer.exe\",\"arguments\":[\"--hosted\"],\"maxPlayers\":2,\"transport\":\"tcp\",\"packageDigest\":\"sha256:511333c6dd943e24a254162fc1263072eb219cec9115811dce4e686b8d63d072\"}`), 3*time.Second, onReply)\nif err != nil { return }\n_ = id"
+        }
+      ],
+      "timeoutMs": 3000,
+      "request": [
+        {
+          "name": "requestId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "新申请生成的业务幂等键，在本机服务工作目录内唯一。 1 至 96 个 ASCII 字母、数字、点、下划线或连字符。"
+        },
+        {
+          "name": "buildId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "已登记构建标识。 1 至 96 个 ASCII 字母、数字、点、下划线或连字符。"
+        },
+        {
+          "name": "profileId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "清单内唯一的运行配置标识。 1 至 96 个 ASCII 字母、数字、点、下划线或连字符。"
+        },
+        {
+          "name": "requiredPlayers",
+          "type": "int",
+          "required": true,
+          "defaultValue": null,
+          "unit": "人",
+          "min": "1",
+          "max": "1073741824",
+          "enum": [],
+          "description": "申请的玩家数，不得超过所选配置容量。"
+        },
+        {
+          "name": "instanceId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "逻辑实例标识。 取 Center 返回的 32 位小写十六进制原值。"
+        },
+        {
+          "name": "allocationId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "资源分配标识。 取 Center 返回的 32 位小写十六进制原值。"
+        },
+        {
+          "name": "launchId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "一次物理启动的标识。 取 Center 返回的 32 位小写十六进制原值。"
+        },
+        {
+          "name": "generation",
+          "type": "int",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "1",
+          "max": "1",
+          "enum": [],
+          "description": "该实例的代次，必须按原值传递。"
+        },
+        {
+          "name": "root",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "Deploy 私有快照的绝对包目录，取内部 Resolve 的成功结果。"
+        },
+        {
+          "name": "entrypoint",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "GameSproutServer.exe"
+          ],
+          "description": "包根目录中的普通可执行文件。"
+        },
+        {
+          "name": "arguments",
+          "type": "string[]",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "唯一固定参数为 --hosted，不允许调用方追加参数。"
+        },
+        {
+          "name": "maxPlayers",
+          "type": "int",
+          "required": true,
+          "defaultValue": null,
+          "unit": "人",
+          "min": "1",
+          "max": "1073741824",
+          "enum": [],
+          "description": "选定配置的容量上限。"
+        },
+        {
+          "name": "transport",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "tcp",
+            "udp"
+          ],
+          "description": "客户端连接游戏服使用的传输协议。"
+        },
+        {
+          "name": "packageDigest",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "完整包摘要，sha256: 后接 64 位小写十六进制。"
+        }
+      ],
+      "response": [
+        {
+          "name": "requestId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "新申请生成的业务幂等键，在本机服务工作目录内唯一。 1 至 96 个 ASCII 字母、数字、点、下划线或连字符。"
+        },
+        {
+          "name": "buildId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "已登记构建标识。 1 至 96 个 ASCII 字母、数字、点、下划线或连字符。"
+        },
+        {
+          "name": "profileId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "清单内唯一的运行配置标识。 1 至 96 个 ASCII 字母、数字、点、下划线或连字符。"
+        },
+        {
+          "name": "instanceId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "逻辑实例标识。 取 Center 返回的 32 位小写十六进制原值。"
+        },
+        {
+          "name": "allocationId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "资源分配标识。 取 Center 返回的 32 位小写十六进制原值。"
+        },
+        {
+          "name": "launchId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "一次物理启动的标识。 取 Center 返回的 32 位小写十六进制原值。"
+        },
+        {
+          "name": "generation",
+          "type": "int",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "1",
+          "max": "1",
+          "enum": [],
+          "description": "该实例的代次，必须按原值传递。"
+        },
+        {
+          "name": "revision",
+          "type": "uint64",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "1",
+          "max": "",
+          "enum": [],
+          "description": "Monitor 本机记录的版本号，按此来源独立递增，不与另一服务的版本混排。"
+        },
+        {
+          "name": "state",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "Starting",
+            "Initializing",
+            "Ready",
+            "Unreachable",
+            "Stopping",
+            "Draining",
+            "Released"
+          ],
+          "description": "当前生命周期阶段，仅 Released 表示确认终止。"
+        },
+        {
+          "name": "everReady",
+          "type": "bool",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "曾经通过就绪核验，不能据此建立连接。"
+        },
+        {
+          "name": "players",
+          "type": "int",
+          "required": true,
+          "defaultValue": null,
+          "unit": "人",
+          "min": "0",
+          "max": "",
+          "enum": [],
+          "description": "最近一次上报的在线人数。"
+        },
+        {
+          "name": "maxPlayers",
+          "type": "int",
+          "required": true,
+          "defaultValue": null,
+          "unit": "人",
+          "min": "1",
+          "max": "1073741824",
+          "enum": [],
+          "description": "选定配置的容量上限。"
+        },
+        {
+          "name": "connectable",
+          "type": "bool",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "仅 Ready 且租约有效时允许新连接。"
+        },
+        {
+          "name": "host",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "可连接时为 127.0.0.1，其余为空字符串。"
+        },
+        {
+          "name": "port",
+          "type": "int",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "0",
+          "max": "65535",
+          "enum": [],
+          "description": "可连接时返回游戏端口，否则为 0。"
+        },
+        {
+          "name": "transport",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "tcp",
+            "udp"
+          ],
+          "description": "客户端连接游戏服使用的传输协议。"
+        },
+        {
+          "name": "leaseExpiresAtMs",
+          "type": "int64",
+          "required": true,
+          "defaultValue": null,
+          "unit": "ms",
+          "min": "0",
+          "max": "",
+          "enum": [],
+          "description": "租约截止的 Unix 毫秒，地址隐藏时为 0。"
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "故障原因，正常时为空字符串。即使 RPC 成功也要检查。"
+        }
+      ],
+      "event": [],
+      "errors": [
+        {
+          "code": "InvalidParameters",
+          "description": "检查必填字段、大小写、类型、取值范围和多余字段。"
+        },
+        {
+          "code": "Conflict",
+          "description": "申请参数或实例身份不符，不要改用其他实例。"
+        },
+        {
+          "code": "Cancelled",
+          "description": "该物理启动已被提前取消。"
+        },
+        {
+          "code": "InvalidArgument",
+          "description": "启动身份、包路径、固定参数或容量不合法。"
+        },
+        {
+          "code": "NoCapacity",
+          "description": "没有可供本次游戏进程独占的端口。"
+        },
+        {
+          "code": "Forbidden",
+          "description": "目标没有向当前身份或入口开放，检查调用范围。"
+        },
+        {
+          "code": "Unavailable",
+          "description": "服务暂不可用或工作任务未能执行，核实原结果后再试。"
+        },
+        {
+          "code": "Timeout",
+          "description": "未在时限内取得结果，远端可能已经执行。"
+        }
+      ],
+      "idempotency": "同实例同参数只执行一次，包括终态重放。复用启动标识或分配标识会冲突。",
+      "retry": "按原 instanceId、launchId 和 generation 向 monitor 核对。仅从未见过该记录、确认 NotFound 且仍有启动意图时才重新校验并同参重放。",
+      "cancel": "取消 RPC 等待不会撤销进程操作，明确要求回收时发送 Stop。",
+      "usage": "仅使用 Center 分配的身份和 Deploy.Resolve 的配置。收到 Starting 代表已接单。启动期限 120 秒，Ready 租约 20 秒。只有 Ready、connectable 为真且租约晚于当前 Unix 毫秒时才可使用端点。Released 为唯一终态。",
+      "exampleRequest": "{\"requestId\":\"round-21\",\"buildId\":\"sample\",\"profileId\":\"editor-local\",\"requiredPlayers\":2,\"instanceId\":\"bcd1db9e7d5d4a44ba644a9e8f3d2b11\",\"allocationId\":\"045f7eeea2eb46b3a6d6e988c514dd1d\",\"launchId\":\"6cd9b8343b5d435e888dec8ad12b9419\",\"generation\":1,\"root\":\"D:/Hosting/round-21/deploy/af2bdbe1aa9b6ec1e2ade1d694f41fc71a831d0268e9891562113d8a62add1bf/Package\",\"entrypoint\":\"GameSproutServer.exe\",\"arguments\":[\"--hosted\"],\"maxPlayers\":2,\"transport\":\"tcp\",\"packageDigest\":\"sha256:511333c6dd943e24a254162fc1263072eb219cec9115811dce4e686b8d63d072\"}",
+      "exampleResponse": "{\"requestId\":\"round-21\",\"buildId\":\"sample\",\"profileId\":\"editor-local\",\"instanceId\":\"bcd1db9e7d5d4a44ba644a9e8f3d2b11\",\"allocationId\":\"045f7eeea2eb46b3a6d6e988c514dd1d\",\"launchId\":\"6cd9b8343b5d435e888dec8ad12b9419\",\"generation\":1,\"revision\":1,\"state\":\"Starting\",\"everReady\":false,\"players\":0,\"maxPlayers\":2,\"connectable\":false,\"host\":\"\",\"port\":0,\"transport\":\"tcp\",\"leaseExpiresAtMs\":0,\"error\":\"\"}",
+      "exampleEvent": ""
+    }
+  }
+}

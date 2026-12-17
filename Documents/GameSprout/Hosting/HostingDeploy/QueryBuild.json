@@ -1,0 +1,243 @@
+{
+  "id": "hosting-hostingdeploy-querybuild",
+  "name": "QueryBuild",
+  "description": "读取已登记构建清单并核验元数据。",
+  "order": 2,
+  "api": {
+    "RPC": {
+      "kind": "request",
+      "service": "HostingDeploy",
+      "method": "QueryBuild",
+      "source": "HostingServices/HostingDeploy/BuildRegistry.go",
+      "access": [
+        {
+          "audience": "SDK",
+          "routing": "gateway",
+          "permission": "通过 HostingManagement 认证，当前会话获准访问 HostingDeploy。用 Pump 接收结果。",
+          "example": "const uint64_t id = api->Call(session, \"HostingDeploy\", \"QueryBuild\",\n    R\"({\"buildId\":\"sample\"})\", 5000, OnReply, context);\nif (!id) return;"
+        },
+        {
+          "audience": "Internal",
+          "routing": "both",
+          "permission": "需取得 Internal 访问权限。本机实例名为 deploy。",
+          "example": "id, err := node.CallInstance(\"HostingDeploy\", \"deploy\", \"QueryBuild\",\n    []byte(`{\"buildId\":\"sample\"}`), 5*time.Second, onReply)\nif err != nil { return }\n_ = id"
+        }
+      ],
+      "timeoutMs": 5000,
+      "request": [
+        {
+          "name": "buildId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "已登记构建标识。 1 至 96 个 ASCII 字母、数字、点、下划线或连字符。"
+        }
+      ],
+      "response": [
+        {
+          "name": "buildId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "已登记构建标识。 1 至 96 个 ASCII 字母、数字、点、下划线或连字符。"
+        },
+        {
+          "name": "root",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "Package"
+          ],
+          "description": "相对路径，基于清单所在目录。"
+        },
+        {
+          "name": "packageDigest",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "完整包摘要，sha256: 后接 64 位小写十六进制。"
+        },
+        {
+          "name": "entrypoint",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "GameSproutServer.exe"
+          ],
+          "description": "包根目录中的普通可执行文件。"
+        },
+        {
+          "name": "platform",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "必须匹配当前 Windows 宿主与架构，如 windows-arm64。"
+        },
+        {
+          "name": "hostProtocol",
+          "type": "int",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "1",
+          "max": "1",
+          "enum": [],
+          "description": "游戏宿主协议版本。"
+        },
+        {
+          "name": "profiles",
+          "type": "object[]",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "至少一个配置，每个 profileId 在该数组中唯一。"
+        },
+        {
+          "name": "profiles[].profileId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "清单内唯一的运行配置标识。 1 至 96 个 ASCII 字母、数字、点、下划线或连字符。"
+        },
+        {
+          "name": "profiles[].arguments",
+          "type": "string[]",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "唯一固定参数为 --hosted，不允许调用方追加参数。"
+        },
+        {
+          "name": "profiles[].maxPlayers",
+          "type": "int",
+          "required": true,
+          "defaultValue": null,
+          "unit": "人",
+          "min": "1",
+          "max": "1073741824",
+          "enum": [],
+          "description": "选定配置的容量上限。"
+        },
+        {
+          "name": "profiles[].cpuMillis",
+          "type": "int",
+          "required": true,
+          "defaultValue": null,
+          "unit": "mCPU",
+          "min": "1",
+          "max": "1073741824",
+          "enum": [],
+          "description": "CPU 需求声明，当前不隔离配额。"
+        },
+        {
+          "name": "profiles[].memoryMiB",
+          "type": "int",
+          "required": true,
+          "defaultValue": null,
+          "unit": "MiB",
+          "min": "1",
+          "max": "1073741824",
+          "enum": [],
+          "description": "内存需求声明，当前不隔离配额。"
+        },
+        {
+          "name": "profiles[].transport",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "tcp",
+            "udp"
+          ],
+          "description": "客户端连接游戏服使用的传输协议。"
+        },
+        {
+          "name": "profiles[].contextKeys",
+          "type": "string[]",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "允许的上下文键，遵循 ID 格式且不重复，可为空数组。"
+        }
+      ],
+      "event": [],
+      "errors": [
+        {
+          "code": "InvalidParameters",
+          "description": "检查必填字段、大小写、类型、取值范围和多余字段。"
+        },
+        {
+          "code": "NotFound",
+          "description": "版本目录不存在。已存在但清单损坏时返回 InvalidBuild。"
+        },
+        {
+          "code": "InvalidBuild",
+          "description": "元数据、路径、文件访问或包内容校验失败。"
+        },
+        {
+          "code": "Busy",
+          "description": "Deploy 的 16 项有序工作队列已满，稍后重试。"
+        },
+        {
+          "code": "Forbidden",
+          "description": "目标没有向当前身份或入口开放，检查调用范围。"
+        },
+        {
+          "code": "Unavailable",
+          "description": "服务暂不可用或工作任务未能执行，核实原结果后再试。"
+        },
+        {
+          "code": "Timeout",
+          "description": "未在时限内取得结果，远端可能已经执行。"
+        }
+      ],
+      "idempotency": "只读。可按原标识再次读取，结果以当前持久化内容为准。",
+      "retry": "对短暂错误可按原 buildId 重查。损坏、超时与失联均不能当作未登记。",
+      "cancel": "取消只停止等待，已经启动的服务端工作可以继续。",
+      "usage": "对照完整清单确认版本一致。该调用只核对元数据，包内容由 Resolve 复核。只有明确查无版本时才转入登记。",
+      "exampleRequest": "{\"buildId\":\"sample\"}",
+      "exampleResponse": "{\"buildId\":\"sample\",\"root\":\"Package\",\"packageDigest\":\"sha256:511333c6dd943e24a254162fc1263072eb219cec9115811dce4e686b8d63d072\",\"entrypoint\":\"GameSproutServer.exe\",\"platform\":\"windows-arm64\",\"hostProtocol\":1,\"profiles\":[{\"profileId\":\"editor-local\",\"arguments\":[\"--hosted\"],\"maxPlayers\":2,\"cpuMillis\":100,\"memoryMiB\":1024,\"transport\":\"tcp\",\"contextKeys\":[]}]}",
+      "exampleEvent": ""
+    }
+  }
+}

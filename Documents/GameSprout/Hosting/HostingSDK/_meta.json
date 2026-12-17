@@ -1,0 +1,6 @@
+{
+  "id": "hosting-hostingsdk",
+  "name": "HostingSDK",
+  "description": "Windows HostingSDK.dll 的 C ABI。仅导出 HostingGetApi，八项会话操作由函数表提供。",
+  "order": 1
+}

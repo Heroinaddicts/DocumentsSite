@@ -1,0 +1,69 @@
+{
+  "id": "hosting-hostingsdk-cancel",
+  "name": "Cancel",
+  "description": "移除一个尚未结束的操作，停止后续回调。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "HostingApi::Cancel",
+      "header": "SDKExport.h",
+      "source": "HostingSDK/Cpp/SDKExport.h",
+      "signatures": [
+        {
+          "line": 40,
+          "condition": "",
+          "declaration": "int (__cdecl *Cancel)(HostingSession*, uint64_t id);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "HostingSession*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": true,
+              "unit": "",
+              "description": "Create 返回的会话指针，调用方负责在使用结束时 Release。",
+              "constraints": []
+            },
+            {
+              "name": "id",
+              "type": "uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "会话内请求号，关联 Connect、Call 或 Subscribe，不能跨会话使用。",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "零表示提交被拒绝。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "int",
+              "description": "成功返回 1。空会话、未知或已完成的 id 返回 0。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "已收到请求的正常回复并进入回调",
+          "effect": "该单次请求已移除，Cancel 返回 0。"
+        }
+      ],
+      "threading": "所有会话操作在驱动 Foundation 的同一线程进行。回调由 Pump 串行派发。",
+      "lifetime": "成功后该 id 不再收到新回调。如当前回调仍在执行，user 在本次回调结束前仍须有效。",
+      "usage": "可用于未完成的认证、请求或活动订阅。取消认证会停止连接。其他操作尽力通知远端，已经发生的业务副作用不会回滚。",
+      "example": "const bool cancelled = api->Cancel(session, watch) != 0;"
+    }
+  }
+}

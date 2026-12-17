@@ -1,0 +1,29 @@
+{
+  "id": "hosting-hostingsdk-hostingsession",
+  "name": "HostingSession",
+  "description": "代表一条本机连接及其未完成请求的不透明会话。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "HostingSession",
+      "header": "SDKExport.h",
+      "source": "HostingSDK/Cpp/SDKExport.h",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "typedef struct HostingSession HostingSession;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "所有会话操作在驱动 Foundation 的同一线程进行。回调由 Pump 串行派发。",
+      "lifetime": "会话借用 Foundation::INetApi。所有会话 Release 且最后一次 Pump 返回后才可卸载 DLL，再关闭 Foundation。",
+      "usage": "通过 Create 创建，调用一次 Connect。断开或认证失败后释放旧会话并新建会话，不复用旧连接。",
+      "example": "HostingSession* session = api->Create(foundation->NetApi());\nif (session) api->Release(session);"
+    }
+  }
+}

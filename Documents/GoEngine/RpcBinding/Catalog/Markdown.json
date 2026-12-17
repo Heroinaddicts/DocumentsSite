@@ -1,0 +1,57 @@
+{
+  "id": "goengine-rpcbinding-catalog-markdown",
+  "name": "Markdown",
+  "description": "按指定受众离线生成 Markdown 方法说明。",
+  "order": 7,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "rpc.Catalog.Markdown",
+      "header": "GFoundationUtils/Rpc",
+      "source": "GFoundationUtils/Rpc/Docs.go",
+      "signatures": [
+        {
+          "line": 19,
+          "condition": "",
+          "declaration": "func (c *Catalog) Markdown(audience string) (string, error)",
+          "parameters": [
+            {
+              "name": "audience",
+              "type": "string",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "精确匹配的访问范围名。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "string",
+              "description": "所选受众的 Markdown。"
+            },
+            {
+              "name": "",
+              "type": "error",
+              "description": "成功为 nil，失败时检查错误。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "范围为空或全为空白",
+          "effect": "返回错误。"
+        }
+      ],
+      "threading": "在线绑定与回调在 GFoundation 主循环执行。离线元数据读取不依赖宿主，避免并发修改。",
+      "lifetime": "元数据归当前插件的 Catalog 管理。在线使用期间保持处理器及其依赖有效。",
+      "usage": "仅筛选当前受众的方法，导出字段、示例和失败信息，不启动进程和网络监听。",
+      "example": "text, err := catalog.Markdown(\"Internal\")\nif err != nil { return }\n_ = text"
+    }
+  }
+}

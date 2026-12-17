@@ -1,0 +1,29 @@
+{
+  "id": "hosting-hostingsdk-hosting-sdk-abi",
+  "name": "HOSTING_SDK_ABI",
+  "description": "SDK 函数表 ABI 版本，当前为无符号整数 1。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "HOSTING_SDK_ABI",
+      "header": "SDKExport.h",
+      "source": "HostingSDK/Cpp/SDKExport.h",
+      "signatures": [
+        {
+          "line": 8,
+          "condition": "",
+          "declaration": "#define HOSTING_SDK_ABI 1u",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期宏，无线程要求。",
+      "lifetime": "由编译时头文件确定。",
+      "usage": "用于查询表和核对 version。RPC 的传输版本按协议单独管理。",
+      "example": "const HostingApi* api = get(HOSTING_SDK_ABI);"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "id": "goengine-rpcapi",
+  "name": "RpcApi",
+  "description": "通过 GFoundationApi.GetRpcApi 取得服务目录、节点、请求与网关能力。这里的名称和权限由插件指定。",
+  "order": 1
+}

@@ -1,0 +1,47 @@
+{
+  "id": "goengine-rpcbinding-newcatalog",
+  "name": "NewCatalog",
+  "description": "为一个服务创建本地方法目录。",
+  "order": 3,
+  "api": {
+    "Go": {
+      "kind": "function",
+      "symbol": "rpc.NewCatalog",
+      "header": "GFoundationUtils/Rpc",
+      "source": "GFoundationUtils/Rpc/Bind.go",
+      "signatures": [
+        {
+          "line": 104,
+          "condition": "",
+          "declaration": "func NewCatalog(service string) *Catalog",
+          "parameters": [
+            {
+              "name": "service",
+              "type": "string",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "服务名，非空且不超过 256 字节。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "*Catalog",
+              "description": "初始化完成的空目录。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在线绑定与回调在 GFoundation 主循环执行。离线元数据读取不依赖宿主，避免并发修改。",
+      "lifetime": "元数据归当前插件的 Catalog 管理。在线使用期间保持处理器及其依赖有效。",
+      "usage": "使用与节点服务名一致的标签。该步骤不打开网络监听，名称在注册时检查。",
+      "example": "catalog := rpc.NewCatalog(\"Echo\")"
+    }
+  }
+}

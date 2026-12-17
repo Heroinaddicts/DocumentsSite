@@ -1,0 +1,74 @@
+{
+  "id": "goengine-rpcbinding-publish",
+  "name": "Publish",
+  "description": "编码动态值并在节点上发布指定事件。",
+  "order": 14,
+  "api": {
+    "Go": {
+      "kind": "function",
+      "symbol": "rpc.Publish",
+      "header": "GFoundationUtils/Rpc",
+      "source": "GFoundationUtils/Rpc/Call.go",
+      "signatures": [
+        {
+          "line": 60,
+          "condition": "",
+          "declaration": "func Publish(node api.IRpcNode, event string, value any) error",
+          "parameters": [
+            {
+              "name": "node",
+              "type": "api.IRpcNode",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "宿主创建的 GFoundationApi.IRpcNode。",
+              "constraints": []
+            },
+            {
+              "name": "event",
+              "type": "string",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "已声明的事件名。",
+              "constraints": []
+            },
+            {
+              "name": "value",
+              "type": "any",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": true,
+              "unit": "",
+              "description": "可 JSON 编码的正文。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "error",
+              "description": "成功为 nil，失败时检查错误。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "JSON 编码或节点发布失败",
+          "effect": "返回对应错误。"
+        }
+      ],
+      "threading": "在线绑定与回调在 GFoundation 主循环执行。离线元数据读取不依赖宿主，避免并发修改。",
+      "lifetime": "节点由调用者创建并关闭。在线请求由宿主维护，关闭节点时撤销待派发回调。",
+      "usage": "先声明目标事件。使用有效的运行中节点，发布只覆盖该节点上的当前订阅者。",
+      "example": "if err := rpc.Publish(node, \"Changed\", rpc.Object{\"count\":2}); err != nil { return }"
+    }
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "id": "hosting-hostingdeploy-resolve",
+  "name": "Resolve",
+  "description": "为 Center 校验指定构建与配置，返回启动参数。",
+  "order": 3,
+  "api": {
+    "RPC": {
+      "kind": "request",
+      "service": "HostingDeploy",
+      "method": "Resolve",
+      "source": "HostingServices/HostingDeploy/BuildRegistry.go",
+      "access": [
+        {
+          "audience": "Internal",
+          "routing": "instance",
+          "permission": "仅允许已认证的 Internal 实例 center 定向调用。本机实例名为 deploy。",
+          "example": "id, err := node.CallInstance(\"HostingDeploy\", \"deploy\", \"Resolve\",\n    []byte(`{\"buildId\":\"sample\",\"profileId\":\"editor-local\"}`), 45*time.Second, onReply)\nif err != nil { return }\n_ = id"
+        }
+      ],
+      "timeoutMs": 45000,
+      "request": [
+        {
+          "name": "buildId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "已登记构建标识。 1 至 96 个 ASCII 字母、数字、点、下划线或连字符。"
+        },
+        {
+          "name": "profileId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "清单内唯一的运行配置标识。 1 至 96 个 ASCII 字母、数字、点、下划线或连字符。"
+        }
+      ],
+      "response": [
+        {
+          "name": "root",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "Deploy 私有快照的绝对包目录，取内部 Resolve 的成功结果。"
+        },
+        {
+          "name": "entrypoint",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "GameSproutServer.exe"
+          ],
+          "description": "包根目录中的普通可执行文件。"
+        },
+        {
+          "name": "arguments",
+          "type": "string[]",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "唯一固定参数为 --hosted，不允许调用方追加参数。"
+        },
+        {
+          "name": "maxPlayers",
+          "type": "int",
+          "required": true,
+          "defaultValue": null,
+          "unit": "人",
+          "min": "1",
+          "max": "1073741824",
+          "enum": [],
+          "description": "选定配置的容量上限。"
+        },
+        {
+          "name": "transport",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "tcp",
+            "udp"
+          ],
+          "description": "客户端连接游戏服使用的传输协议。"
+        },
+        {
+          "name": "packageDigest",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "完整包摘要，sha256: 后接 64 位小写十六进制。"
+        }
+      ],
+      "event": [],
+      "errors": [
+        {
+          "code": "InvalidParameters",
+          "description": "检查必填字段、大小写、类型、取值范围和多余字段。"
+        },
+        {
+          "code": "NotFound",
+          "description": "没有指定的构建版本或运行配置。"
+        },
+        {
+          "code": "InvalidBuild",
+          "description": "元数据、路径、文件访问或包内容校验失败。"
+        },
+        {
+          "code": "Busy",
+          "description": "Deploy 的 16 项有序工作队列已满，稍后重试。"
+        },
+        {
+          "code": "Forbidden",
+          "description": "目标没有向当前身份或入口开放，检查调用范围。"
+        },
+        {
+          "code": "Unavailable",
+          "description": "服务暂不可用或工作任务未能执行，核实原结果后再试。"
+        },
+        {
+          "code": "Timeout",
+          "description": "未在时限内取得结果，远端可能已经执行。"
+        }
+      ],
+      "idempotency": "只读。可按原标识再次读取，结果以当前持久化内容为准。",
+      "retry": "结果未知时对同一构建和配置重新解析。",
+      "cancel": "取消只停止等待，已经启动的服务端工作可以继续。",
+      "usage": "核验发布快照和包摘要，返回私有绝对路径供 Monitor 使用。不得将私有路径返回 SDK，失败时不切换其他版本。",
+      "exampleRequest": "{\"buildId\":\"sample\",\"profileId\":\"editor-local\"}",
+      "exampleResponse": "{\"root\":\"D:/Hosting/round-21/deploy/af2bdbe1aa9b6ec1e2ade1d694f41fc71a831d0268e9891562113d8a62add1bf/Package\",\"entrypoint\":\"GameSproutServer.exe\",\"arguments\":[\"--hosted\"],\"maxPlayers\":2,\"transport\":\"tcp\",\"packageDigest\":\"sha256:511333c6dd943e24a254162fc1263072eb219cec9115811dce4e686b8d63d072\"}",
+      "exampleEvent": ""
+    }
+  }
+}

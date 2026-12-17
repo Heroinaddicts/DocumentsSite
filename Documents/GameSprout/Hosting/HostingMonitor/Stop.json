@@ -1,0 +1,307 @@
+{
+  "id": "hosting-hostingmonitor-stop",
+  "name": "Stop",
+  "description": "阻止迟到的启动，或对现有进程进行排空和回收。",
+  "order": 3,
+  "api": {
+    "RPC": {
+      "kind": "request",
+      "service": "HostingMonitor",
+      "method": "Stop",
+      "source": "HostingServices/HostingMonitor/ProcessMonitor.go",
+      "access": [
+        {
+          "audience": "Internal",
+          "routing": "instance",
+          "permission": "仅允许已认证的 Internal 实例 center 定向调用。本机实例名为 monitor。",
+          "example": "id, err := node.CallInstance(\"HostingMonitor\", \"monitor\", \"Stop\",\n    []byte(`{\"instanceId\":\"bcd1db9e7d5d4a44ba644a9e8f3d2b11\",\"launchId\":\"6cd9b8343b5d435e888dec8ad12b9419\",\"generation\":1}`), 3*time.Second, onReply)\nif err != nil { return }\n_ = id"
+        }
+      ],
+      "timeoutMs": 3000,
+      "request": [
+        {
+          "name": "instanceId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "逻辑实例标识。 取 Center 返回的 32 位小写十六进制原值。"
+        },
+        {
+          "name": "launchId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "一次物理启动的标识。 取 Center 返回的 32 位小写十六进制原值。"
+        },
+        {
+          "name": "generation",
+          "type": "int",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "1",
+          "max": "1",
+          "enum": [],
+          "description": "该实例的代次，必须按原值传递。"
+        }
+      ],
+      "response": [
+        {
+          "name": "requestId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "新申请生成的业务幂等键，在本机服务工作目录内唯一。 1 至 96 个 ASCII 字母、数字、点、下划线或连字符。"
+        },
+        {
+          "name": "buildId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "已登记构建标识。 1 至 96 个 ASCII 字母、数字、点、下划线或连字符。"
+        },
+        {
+          "name": "profileId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "清单内唯一的运行配置标识。 1 至 96 个 ASCII 字母、数字、点、下划线或连字符。"
+        },
+        {
+          "name": "instanceId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "逻辑实例标识。 取 Center 返回的 32 位小写十六进制原值。"
+        },
+        {
+          "name": "allocationId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "资源分配标识。 取 Center 返回的 32 位小写十六进制原值。"
+        },
+        {
+          "name": "launchId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "一次物理启动的标识。 取 Center 返回的 32 位小写十六进制原值。"
+        },
+        {
+          "name": "generation",
+          "type": "int",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "1",
+          "max": "1",
+          "enum": [],
+          "description": "该实例的代次，必须按原值传递。"
+        },
+        {
+          "name": "revision",
+          "type": "uint64",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "1",
+          "max": "",
+          "enum": [],
+          "description": "Monitor 本机记录的版本号，按此来源独立递增，不与另一服务的版本混排。"
+        },
+        {
+          "name": "state",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "Starting",
+            "Initializing",
+            "Ready",
+            "Unreachable",
+            "Stopping",
+            "Draining",
+            "Released"
+          ],
+          "description": "当前生命周期阶段，仅 Released 表示确认终止。"
+        },
+        {
+          "name": "everReady",
+          "type": "bool",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "曾经通过就绪核验，不能据此建立连接。"
+        },
+        {
+          "name": "players",
+          "type": "int",
+          "required": true,
+          "defaultValue": null,
+          "unit": "人",
+          "min": "0",
+          "max": "",
+          "enum": [],
+          "description": "最近一次上报的在线人数。"
+        },
+        {
+          "name": "maxPlayers",
+          "type": "int",
+          "required": true,
+          "defaultValue": null,
+          "unit": "人",
+          "min": "1",
+          "max": "1073741824",
+          "enum": [],
+          "description": "选定配置的容量上限。"
+        },
+        {
+          "name": "connectable",
+          "type": "bool",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "仅 Ready 且租约有效时允许新连接。"
+        },
+        {
+          "name": "host",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "可连接时为 127.0.0.1，其余为空字符串。"
+        },
+        {
+          "name": "port",
+          "type": "int",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "0",
+          "max": "65535",
+          "enum": [],
+          "description": "可连接时返回游戏端口，否则为 0。"
+        },
+        {
+          "name": "transport",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "tcp",
+            "udp"
+          ],
+          "description": "客户端连接游戏服使用的传输协议。"
+        },
+        {
+          "name": "leaseExpiresAtMs",
+          "type": "int64",
+          "required": true,
+          "defaultValue": null,
+          "unit": "ms",
+          "min": "0",
+          "max": "",
+          "enum": [],
+          "description": "租约截止的 Unix 毫秒，地址隐藏时为 0。"
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "故障原因，正常时为空字符串。即使 RPC 成功也要检查。"
+        }
+      ],
+      "event": [],
+      "errors": [
+        {
+          "code": "InvalidParameters",
+          "description": "检查必填字段、大小写、类型、取值范围和多余字段。"
+        },
+        {
+          "code": "NotFound",
+          "description": "尚无进程记录。有效的提前取消被持久化，迟到的同身份 Start 返回 Cancelled。"
+        },
+        {
+          "code": "Conflict",
+          "description": "申请参数或实例身份不符，不要改用其他实例。"
+        },
+        {
+          "code": "InvalidArgument",
+          "description": "提前取消所给目标的身份不合法。"
+        },
+        {
+          "code": "Forbidden",
+          "description": "目标没有向当前身份或入口开放，检查调用范围。"
+        },
+        {
+          "code": "Unavailable",
+          "description": "服务暂不可用或工作任务未能执行，核实原结果后再试。"
+        },
+        {
+          "code": "Timeout",
+          "description": "未在时限内取得结果，远端可能已经执行。"
+        }
+      ],
+      "idempotency": "同一目标可重复停止。如果 Stop 先于 Start，先记录取消标记，再返回 NotFound。",
+      "retry": "按原 instanceId、launchId 和 generation 向 monitor 核对。有记录时继续 Query，必要时按原身份重试 Stop。",
+      "cancel": "取消 RPC 等待不会撤销进程操作，明确要求回收时发送 Stop。",
+      "usage": "启动期直接停止，Ready 后先撤下端点并给出 10 秒排空期。收到 drained 或 failed 后等待 2 秒自行退出。仅 Released 确认回收。",
+      "exampleRequest": "{\"instanceId\":\"bcd1db9e7d5d4a44ba644a9e8f3d2b11\",\"launchId\":\"6cd9b8343b5d435e888dec8ad12b9419\",\"generation\":1}",
+      "exampleResponse": "{\"requestId\":\"round-21\",\"buildId\":\"sample\",\"profileId\":\"editor-local\",\"instanceId\":\"bcd1db9e7d5d4a44ba644a9e8f3d2b11\",\"allocationId\":\"045f7eeea2eb46b3a6d6e988c514dd1d\",\"launchId\":\"6cd9b8343b5d435e888dec8ad12b9419\",\"generation\":1,\"revision\":5,\"state\":\"Draining\",\"everReady\":true,\"players\":0,\"maxPlayers\":2,\"connectable\":false,\"host\":\"\",\"port\":0,\"transport\":\"tcp\",\"leaseExpiresAtMs\":0,\"error\":\"\"}",
+      "exampleEvent": ""
+    }
+  }
+}

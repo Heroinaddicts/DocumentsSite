@@ -1,0 +1,35 @@
+{
+  "id": "goengine-rpcapi-irpcnode-member",
+  "name": "Member",
+  "description": "读取自身的服务、实例、启动身份和导出信息。",
+  "order": 3,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IRpcNode.Member",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IRpcApi.go",
+      "signatures": [
+        {
+          "line": 70,
+          "condition": "",
+          "declaration": "Member() RpcMember",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "RpcMember",
+              "description": "当前成员副本，包含独立的 Exports 切片。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程使用。回调由宿主驱动，异步工作完成后回到主循环操作接口。",
+      "lifetime": "节点由插件持有，Release 调用 Close。关闭后不能再次 Launch。",
+      "usage": "启动后读取实际绑定的节点端口。用 Ready 单独确认目录租约。",
+      "example": "self := node.Member()\n_ = self.Port"
+    }
+  }
+}

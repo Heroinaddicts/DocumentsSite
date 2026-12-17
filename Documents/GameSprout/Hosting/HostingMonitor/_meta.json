@@ -1,0 +1,6 @@
+{
+  "id": "hosting-hostingmonitor",
+  "name": "HostingMonitor",
+  "description": "仅向内部 center 身份开放的游戏进程启动、观测和停止操作。",
+  "order": 4
+}

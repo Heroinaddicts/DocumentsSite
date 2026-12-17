@@ -1,0 +1,89 @@
+{
+  "id": "hosting-debughost-start",
+  "name": "Start",
+  "description": "发起一局远程调试。只允许一条七字段的首命令。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "gamesprout::hosting::debug_host::Start",
+      "header": "DebugHost.hpp",
+      "source": "Backup/sdk/cpp/include/GameSproutHosting/DebugHost.hpp",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "inline constexpr char Start[] = \"start\"; // op, requestId, buildId, profileId, players, gamePorts, gameDirectIPv4",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "op",
+          "type": "string",
+          "value": "start",
+          "description": "首命令。"
+        },
+        {
+          "name": "requestId",
+          "type": "string",
+          "value": "",
+          "description": "本局请求标识。每局生成新值，字母、数字、下划线、点或连字符共 1 至 96 个 ASCII 字符。"
+        },
+        {
+          "name": "buildId",
+          "type": "string",
+          "value": "",
+          "description": "与已部署清单一致，字符约束同 requestId。"
+        },
+        {
+          "name": "profileId",
+          "type": "string",
+          "value": "",
+          "description": "包内 TCP 游戏服配置标识，字符约束同 requestId。"
+        },
+        {
+          "name": "players",
+          "type": "int",
+          "value": "",
+          "description": "申请人数 1 至 32，不能超过配置上限。"
+        },
+        {
+          "name": "gamePorts",
+          "type": "string",
+          "value": "",
+          "description": "去除排除项与目标 SSH 端口后，升序合并。1 至 65535，至多 128 段，逗号分隔单端口或闭区间。禁止空白、前导零、重复、重叠及相邻区间。"
+        },
+        {
+          "name": "gameDirectIPv4",
+          "type": "string",
+          "value": "",
+          "description": "必传游戏监听地址。远程默认发送 0.0.0.0，亦可填目标机网卡的规范 IPv4。显式直连须指定端口集合。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "INVALID_START 或 INVALID_COMMAND",
+          "effect": "检查首行顺序、拼写、字段数量和类型，禁止额外及重复字段。"
+        },
+        {
+          "when": "INVALID_GAME_PORTS 或 INVALID_GAME_DIRECT_IPV4",
+          "effect": "检查端口集合及监听地址。"
+        },
+        {
+          "when": "GAME_LISTEN_ADDRESS_UNAVAILABLE",
+          "effect": "指定网卡不可绑定，核实目标机地址。"
+        },
+        {
+          "when": "PORTS_EXHAUSTED",
+          "effect": "候选不可用或绑定冲突耗尽最多四次启动。不要向同一进程重发 start。"
+        }
+      ],
+      "threading": "助手运行在独立进程。Editor 后台串行写 stdin，持续读取 stdout，禁用终端分配。",
+      "lifetime": "每次进程只服务一局。控制阶段每行一个紧凑 UTF-8 JSON 对象，以 LF 结束。等待终态和进程退出后，只清理本局独占文件。",
+      "usage": "Windows 就绪或 Linux 返回 PUBLISHED 后发送一次，立即开始保活。远程监听留空时 Editor 发送 0.0.0.0。该值只用于绑定所有 IPv4 网卡，Player 使用独立的可达地址和 Ready.port。游戏流量明文，限定受信网络。包与配置必须匹配，不能混用常驻管理 SDK 请求。",
+      "example": "// 向本局助手重定向的标准输入写一行并刷新。\ninput << R\"({\"op\":\"start\",\"requestId\":\"run-1\",\"buildId\":\"b102\",\"profileId\":\"encounter\",\"players\":2,\"gamePorts\":\"50000-50021,50023-51000\",\"gameDirectIPv4\":\"0.0.0.0\"})\" << '\\n' << std::flush;"
+    }
+  }
+}

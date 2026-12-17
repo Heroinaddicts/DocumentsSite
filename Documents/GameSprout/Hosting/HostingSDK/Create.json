@@ -1,0 +1,52 @@
+{
+  "id": "hosting-hostingsdk-create",
+  "name": "Create",
+  "description": "借用运行中的 Foundation 网络接口创建未连接会话。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "HostingApi::Create",
+      "header": "SDKExport.h",
+      "source": "HostingSDK/Cpp/SDKExport.h",
+      "signatures": [
+        {
+          "line": 29,
+          "condition": "",
+          "declaration": "HostingSession* (__cdecl *Create)(void* netApi);",
+          "parameters": [
+            {
+              "name": "netApi",
+              "type": "void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "有效的 Foundation::INetApi*。必须与 SDK 所用的 Foundation ABI 匹配。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "HostingSession*",
+              "description": "调用方负责 Release，创建失败返回 nullptr。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "传入空指针或分配失败",
+          "effect": "返回 nullptr。"
+        }
+      ],
+      "threading": "所有会话操作在驱动 Foundation 的同一线程进行。回调由 Pump 串行派发。",
+      "lifetime": "会话借用 Foundation::INetApi。所有会话 Release 且最后一次 Pump 返回后才可卸载 DLL，再关闭 Foundation。",
+      "usage": "传入宿主 Foundation::INetApi*，创建成功后另行 Connect。",
+      "example": "HostingSession* session = api->Create(foundation->NetApi());\nif (!session) return;"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "goengine-rpcapi-rpcevent",
+  "name": "RpcEvent",
+  "description": "接收当前订阅的一次事件。",
+  "order": 16,
+  "api": {
+    "Go": {
+      "kind": "callback",
+      "symbol": "GFoundationApi.RpcEvent",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IRpcApi.go",
+      "signatures": [
+        {
+          "line": 50,
+          "condition": "",
+          "declaration": "type RpcEvent func(data []byte)",
+          "parameters": [
+            {
+              "name": "data",
+              "type": "[]byte",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "合法 JSON 值，订阅约定决定具体类型。",
+              "constraints": []
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程使用。回调由宿主驱动，异步工作完成后回到主循环操作接口。",
+      "lifetime": "按声明构造和传递，持有回调的对象应在模块释放前关闭。",
+      "usage": "确认成功后可收到零次或多次推送，正文由发布者定义。断线后重新订阅并补查状态。",
+      "example": "var onEvent GFoundationApi.RpcEvent = func(data []byte) {\n    var state map[string]json.RawMessage\n    if json.Unmarshal(data, &state) != nil { return }\n}"
+    }
+  }
+}

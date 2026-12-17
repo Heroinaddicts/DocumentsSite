@@ -1,0 +1,261 @@
+{
+  "id": "hosting-hostingcenter-changed",
+  "name": "Changed",
+  "description": "订阅 Center 的全量实例快照变化。",
+  "order": 5,
+  "api": {
+    "RPC": {
+      "kind": "subscribe",
+      "service": "HostingCenter",
+      "method": "Changed",
+      "source": "HostingServices/HostingCenter/Allocation.go",
+      "access": [
+        {
+          "audience": "SDK",
+          "routing": "gateway",
+          "permission": "通过 HostingManagement 认证，当前会话获准访问 HostingCenter。用 Pump 接收结果。",
+          "example": "const uint64_t id = api->Subscribe(session, \"HostingCenter\", \"Changed\",\n    R\"({})\", 5000, OnReply, context);\nif (!id) return;"
+        },
+        {
+          "audience": "Internal",
+          "routing": "both",
+          "permission": "需取得 Internal 访问权限。本机实例名为 center。",
+          "example": "id, err := node.Subscribe(\"HostingCenter\", \"center\", \"Changed\", 5*time.Second, onReply, onEvent)\nif err != nil { return }\n_ = id"
+        }
+      ],
+      "timeoutMs": 5000,
+      "request": [],
+      "response": [],
+      "event": [
+        {
+          "name": "requestId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "新申请生成的业务幂等键，在本机服务工作目录内唯一。 1 至 96 个 ASCII 字母、数字、点、下划线或连字符。"
+        },
+        {
+          "name": "buildId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "已登记构建标识。 1 至 96 个 ASCII 字母、数字、点、下划线或连字符。"
+        },
+        {
+          "name": "profileId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "清单内唯一的运行配置标识。 1 至 96 个 ASCII 字母、数字、点、下划线或连字符。"
+        },
+        {
+          "name": "instanceId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "逻辑实例标识。 取 Center 返回的 32 位小写十六进制原值。"
+        },
+        {
+          "name": "allocationId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "资源分配标识。 取 Center 返回的 32 位小写十六进制原值。"
+        },
+        {
+          "name": "launchId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "一次物理启动的标识。 取 Center 返回的 32 位小写十六进制原值。"
+        },
+        {
+          "name": "generation",
+          "type": "int",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "1",
+          "max": "1",
+          "enum": [],
+          "description": "该实例的代次，必须按原值传递。"
+        },
+        {
+          "name": "revision",
+          "type": "uint64",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "1",
+          "max": "",
+          "enum": [],
+          "description": "Center 按申请维护的版本号，按此来源独立递增，不与另一服务的版本混排。"
+        },
+        {
+          "name": "state",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "Pending",
+            "Starting",
+            "Initializing",
+            "Ready",
+            "Unreachable",
+            "Stopping",
+            "Draining",
+            "Released"
+          ],
+          "description": "当前生命周期阶段，仅 Released 表示确认终止。"
+        },
+        {
+          "name": "everReady",
+          "type": "bool",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "曾经通过就绪核验，不能据此建立连接。"
+        },
+        {
+          "name": "players",
+          "type": "int",
+          "required": true,
+          "defaultValue": null,
+          "unit": "人",
+          "min": "0",
+          "max": "",
+          "enum": [],
+          "description": "最近一次上报的在线人数。"
+        },
+        {
+          "name": "maxPlayers",
+          "type": "int",
+          "required": true,
+          "defaultValue": null,
+          "unit": "人",
+          "min": "1",
+          "max": "1073741824",
+          "enum": [],
+          "description": "配置容量。Pending 尚未解析时暂为申请人数。"
+        },
+        {
+          "name": "connectable",
+          "type": "bool",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "仅 Ready 且租约有效时允许新连接。"
+        },
+        {
+          "name": "host",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "可连接时为 127.0.0.1，其余为空字符串。"
+        },
+        {
+          "name": "port",
+          "type": "int",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "0",
+          "max": "65535",
+          "enum": [],
+          "description": "可连接时返回游戏端口，否则为 0。"
+        },
+        {
+          "name": "transport",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "解析后为 tcp 或 udp，尚未解析时为空字符串。"
+        },
+        {
+          "name": "leaseExpiresAtMs",
+          "type": "int64",
+          "required": true,
+          "defaultValue": null,
+          "unit": "ms",
+          "min": "0",
+          "max": "",
+          "enum": [],
+          "description": "租约截止的 Unix 毫秒，地址隐藏时为 0。"
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "故障原因，正常时为空字符串。即使 RPC 成功也要检查。"
+        }
+      ],
+      "errors": [
+        {
+          "code": "Forbidden",
+          "description": "目标没有向当前身份或入口开放，检查调用范围。"
+        },
+        {
+          "code": "Unavailable",
+          "description": "服务暂不可用或工作任务未能执行，核实原结果后再试。"
+        },
+        {
+          "code": "Timeout",
+          "description": "未在时限内取得结果，远端可能已经执行。"
+        }
+      ],
+      "idempotency": "每个订阅号独立，不提供历史重放。订阅成功后 Query 补齐当前状态。",
+      "retry": "失联后重新认证、订阅并按原身份查询，超时只约束订阅确认。",
+      "cancel": "SDK 用同会话 Cancel(id) 退订。内部节点调用 Cancel(id)，停止事件流，不释放实例。",
+      "usage": "传 {}。确认响应为 {}，随后每次事件携带完整快照。用 requestId、instanceId、generation 过滤，再按 revision 去重。只有 Ready、connectable 为真且租约晚于当前 Unix 毫秒时才可使用端点。Released 为唯一终态。",
+      "exampleRequest": "{}",
+      "exampleResponse": "{}",
+      "exampleEvent": "{\"requestId\":\"round-21\",\"buildId\":\"sample\",\"profileId\":\"editor-local\",\"instanceId\":\"bcd1db9e7d5d4a44ba644a9e8f3d2b11\",\"allocationId\":\"045f7eeea2eb46b3a6d6e988c514dd1d\",\"launchId\":\"6cd9b8343b5d435e888dec8ad12b9419\",\"generation\":1,\"revision\":5,\"state\":\"Ready\",\"everReady\":true,\"players\":2,\"maxPlayers\":2,\"connectable\":true,\"host\":\"127.0.0.1\",\"port\":50023,\"transport\":\"tcp\",\"leaseExpiresAtMs\":1893456020000,\"error\":\"\"}"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "id": "hosting-hostingdeploy",
+  "name": "HostingDeploy",
+  "description": "登记本机不可变构建、查询清单，供调度器核验启动配置。",
+  "order": 2
+}

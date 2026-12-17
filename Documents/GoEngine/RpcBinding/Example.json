@@ -1,0 +1,58 @@
+{
+  "id": "goengine-rpcbinding-example",
+  "name": "Example",
+  "description": "记录一组请求和成功响应示例。",
+  "order": 7,
+  "api": {
+    "Go": {
+      "kind": "function",
+      "symbol": "rpc.Example",
+      "header": "GFoundationUtils/Rpc",
+      "source": "GFoundationUtils/Rpc/Bind.go",
+      "signatures": [
+        {
+          "line": 150,
+          "condition": "",
+          "declaration": "func Example(request, response string) Option",
+          "parameters": [
+            {
+              "name": "request",
+              "type": "string",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "请求对象 JSON。",
+              "constraints": []
+            },
+            {
+              "name": "response",
+              "type": "string",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "成功的返回值 JSON。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Option",
+              "description": "交由 Register 处理的配置函数。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在线绑定与回调在 GFoundation 主循环执行。离线元数据读取不依赖宿主，避免并发修改。",
+      "lifetime": "元数据归当前插件的 Catalog 管理。在线使用期间保持处理器及其依赖有效。",
+      "usage": "每个方法最多一组。Register 按实际声明的类型校验两份 JSON。",
+      "example": "option := rpc.Example(`{\"key\":\"demo\"}`, `{\"key\":\"demo\"}`)"
+    }
+  }
+}

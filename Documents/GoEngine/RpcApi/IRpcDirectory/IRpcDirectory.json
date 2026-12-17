@@ -1,0 +1,42 @@
+{
+  "id": "goengine-rpcapi-irpcdirectory-irpcdirectory",
+  "name": "IRpcDirectory",
+  "description": "本机目录的监听句柄。",
+  "order": 3,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "GFoundationApi.IRpcDirectory",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IRpcApi.go",
+      "signatures": [
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "type IRpcDirectory interface {\n\tPort() uint16\n\tClose()\n}",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Port",
+          "type": "func() uint16",
+          "value": "",
+          "description": "读取目录实际监听端口。"
+        },
+        {
+          "name": "Close",
+          "type": "func()",
+          "value": "",
+          "description": "关闭目录监听和当前连接。"
+        }
+      ],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程使用。回调由宿主驱动，异步工作完成后回到主循环操作接口。",
+      "lifetime": "由创建模块持有，在本模块节点关闭后调用 Close。",
+      "usage": "管理插件租约与成员快照。目录停止前先关闭本模块的节点。",
+      "example": "directory, err := api.GetRpcApi().StartDirectory(0, 0, verify)\nif err != nil { return false }"
+    }
+  }
+}

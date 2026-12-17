@@ -1,0 +1,6 @@
+{
+  "id": "goengine-rpcapi-irpccontext",
+  "name": "IRpcContext",
+  "description": "识别调用来源、判断是否仍有效并只回复一次。",
+  "order": 2
+}

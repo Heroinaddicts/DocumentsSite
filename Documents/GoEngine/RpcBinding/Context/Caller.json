@@ -1,0 +1,35 @@
+{
+  "id": "goengine-rpcbinding-context-caller",
+  "name": "Caller",
+  "description": "读取调用主体。",
+  "order": 2,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "rpc.Context.Caller",
+      "header": "GFoundationUtils/Rpc",
+      "source": "GFoundationUtils/Rpc/Bind.go",
+      "signatures": [
+        {
+          "line": 18,
+          "condition": "",
+          "declaration": "Caller() string",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "string",
+              "description": "认证主体名。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在线绑定与回调在 GFoundation 主循环执行。离线元数据读取不依赖宿主，避免并发修改。",
+      "lifetime": "每次请求独有。异步工作回到主循环后再完成，取消、超时或断开后失效。",
+      "usage": "内部请求通常为实例名，委托请求为已认证的外部主体。",
+      "example": "value := ctx.Caller()\n_ = value"
+    }
+  }
+}

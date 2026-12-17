@@ -1,0 +1,98 @@
+{
+  "id": "goengine-rpcapi-rpcallow",
+  "name": "RpcAllow",
+  "description": "在网关转发前检查当前认证主体的访问权限。",
+  "order": 13,
+  "api": {
+    "Go": {
+      "kind": "callback",
+      "symbol": "GFoundationApi.RpcAllow",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IRpcApi.go",
+      "signatures": [
+        {
+          "line": 44,
+          "condition": "",
+          "declaration": "type RpcAllow func(subject, service, method string, params []byte) bool",
+          "parameters": [
+            {
+              "name": "subject",
+              "type": "string",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "已认证调用主体。非空，区分大小写，无首尾空白及 NUL、CR、LF。",
+              "constraints": [
+                {
+                  "operator": "lte",
+                  "value": "256",
+                  "description": "按 UTF-8 编码字节数检查。"
+                }
+              ]
+            },
+            {
+              "name": "service",
+              "type": "string",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "目标服务名。非空，区分大小写，无首尾空白及 NUL、CR、LF。",
+              "constraints": [
+                {
+                  "operator": "lte",
+                  "value": "256",
+                  "description": "按 UTF-8 编码字节数检查。"
+                }
+              ]
+            },
+            {
+              "name": "method",
+              "type": "string",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "目标方法名。非空，区分大小写，无首尾空白及 NUL、CR、LF。",
+              "constraints": [
+                {
+                  "operator": "lte",
+                  "value": "256",
+                  "description": "按 UTF-8 编码字节数检查。"
+                }
+              ]
+            },
+            {
+              "name": "params",
+              "type": "[]byte",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": true,
+              "unit": "",
+              "description": "原始请求正文的副本。先验证结构再据此判断权限。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "false 时返回 Forbidden，不向内部转发。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程使用。回调由宿主驱动，异步工作完成后回到主循环操作接口。",
+      "lifetime": "按声明构造和传递，持有回调的对象应在模块释放前关闭。",
+      "usage": "按服务、方法或事件名和请求内容授权，不从外部请求接收可信身份字段。",
+      "example": "var allow GFoundationApi.RpcAllow = func(subject, service, method string, params []byte) bool {\n    return subject == \"operator\" && service == \"Echo\" && method == \"Echo\"\n}"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "id": "hosting-root",
+  "name": "Hosting",
+  "description": "本机 Hosting SDK、微服务调用与单局远程调试。SDK 通过 HostingManagement 认证，服务之间按目录寻址。",
+  "order": 80
+}

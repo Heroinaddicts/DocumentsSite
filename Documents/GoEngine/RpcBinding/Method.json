@@ -1,0 +1,78 @@
+{
+  "id": "goengine-rpcbinding-method",
+  "name": "Method",
+  "description": "一个方法的访问范围和文档元数据。",
+  "order": 1,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "rpc.Method",
+      "header": "GFoundationUtils/Rpc",
+      "source": "GFoundationUtils/Rpc/Bind.go",
+      "signatures": [
+        {
+          "line": 79,
+          "condition": "",
+          "declaration": "type Method struct {\n\tName                            string\n\tAudience                        []string\n\tDescription                     string\n\tRequest, Response               []Field\n\tExampleRequest, ExampleResponse string\n\tFailures                        []FailureInfo\n}",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Name",
+          "type": "string",
+          "value": "",
+          "description": "方法名。"
+        },
+        {
+          "name": "Audience",
+          "type": "[]string",
+          "value": "",
+          "description": "允许的访问范围，已排序去重。"
+        },
+        {
+          "name": "Description",
+          "type": "string",
+          "value": "",
+          "description": "功能摘要。"
+        },
+        {
+          "name": "Request",
+          "type": "[]Field",
+          "value": "",
+          "description": "参数字段。"
+        },
+        {
+          "name": "Response",
+          "type": "[]Field",
+          "value": "",
+          "description": "结果字段。"
+        },
+        {
+          "name": "ExampleRequest",
+          "type": "string",
+          "value": "",
+          "description": "请求示例。"
+        },
+        {
+          "name": "ExampleResponse",
+          "type": "string",
+          "value": "",
+          "description": "成功回复示例。"
+        },
+        {
+          "name": "Failures",
+          "type": "[]FailureInfo",
+          "value": "",
+          "description": "已声明的错误。"
+        }
+      ],
+      "errors": [],
+      "threading": "在线绑定与回调在 GFoundation 主循环执行。离线元数据读取不依赖宿主，避免并发修改。",
+      "lifetime": "元数据归当前插件的 Catalog 管理。在线使用期间保持处理器及其依赖有效。",
+      "usage": "由 Catalog.Methods 获得，不依赖运行中的服务。",
+      "example": "for _, spec := range catalog.Methods() { _ = spec.Name }"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "goengine-rpcapi-irpcnode-drain",
+  "name": "Drain",
+  "description": "标记排空并通知目录停止新分派。",
+  "order": 7,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IRpcNode.Drain",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IRpcApi.go",
+      "signatures": [
+        {
+          "line": 74,
+          "condition": "",
+          "declaration": "Drain()",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程使用。回调由宿主驱动，异步工作完成后回到主循环操作接口。",
+      "lifetime": "节点由插件持有，Release 调用 Close。关闭后不能再次 Launch。",
+      "usage": "未启动、已关闭或已经排空时无操作。不会主动完成存量请求，也没有恢复接单接口。由调用方决定何时 Close。",
+      "example": "if !node.Draining() { node.Drain() }"
+    }
+  }
+}

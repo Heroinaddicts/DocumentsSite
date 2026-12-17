@@ -1,0 +1,58 @@
+{
+  "id": "hosting-hostingsdk-hostinggetapi",
+  "name": "HostingGetApi",
+  "description": "按 ABI 版本取得唯一 C 导出提供的操作表。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "function",
+      "symbol": "HostingGetApi",
+      "header": "SDKExport.h",
+      "source": "HostingSDK/Cpp/SDKExport.h",
+      "signatures": [
+        {
+          "line": 48,
+          "condition": "",
+          "declaration": "const HostingApi* __cdecl HostingGetApi(uint32_t version);",
+          "parameters": [
+            {
+              "name": "version",
+              "type": "uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "调用方编译时使用的 ABI 版本。",
+              "constraints": [
+                {
+                  "operator": "eq",
+                  "value": "1",
+                  "description": "传 HOSTING_SDK_ABI。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "const HostingApi*",
+              "description": "版本匹配时返回 DLL 内只读静态函数表，否则返回 nullptr。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "版本不匹配",
+          "effect": "返回 nullptr。使用匹配的 SDKExport.h 和 HostingSDK.dll。"
+        }
+      ],
+      "threading": "所有会话操作在驱动 Foundation 的同一线程进行。回调由 Pump 串行派发。",
+      "lifetime": "函数地址和表由 DLL 持有，卸载后全部失效。不要释放或修改该表。",
+      "usage": "用可信绝对路径加载 HostingSDK.dll，检查导出符号、返回指针、version 和 structSize 后再通过表调用。",
+      "example": "auto get = reinterpret_cast<HostingGetApiFn>(GetProcAddress(module, \"HostingGetApi\"));\nconst HostingApi* api = get ? get(HOSTING_SDK_ABI) : nullptr;\nif (!api || api->version != HOSTING_SDK_ABI || api->structSize < sizeof(HostingApi)) return;"
+    }
+  }
+}

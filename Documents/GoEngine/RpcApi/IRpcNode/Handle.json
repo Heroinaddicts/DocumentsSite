@@ -1,0 +1,80 @@
+{
+  "id": "goengine-rpcapi-irpcnode-handle",
+  "name": "Handle",
+  "description": "在启动前注册一个方法和可见范围。",
+  "order": 1,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IRpcNode.Handle",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IRpcApi.go",
+      "signatures": [
+        {
+          "line": 68,
+          "condition": "",
+          "declaration": "Handle(method string, audience []string, handler RpcHandler) error",
+          "parameters": [
+            {
+              "name": "method",
+              "type": "string",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "目标方法名。非空，区分大小写，无首尾空白及 NUL、CR、LF。",
+              "constraints": [
+                {
+                  "operator": "lte",
+                  "value": "256",
+                  "description": "按 UTF-8 编码字节数检查。"
+                }
+              ]
+            },
+            {
+              "name": "audience",
+              "type": "[]string",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": true,
+              "unit": "",
+              "description": "允许的范围，空切片或 nil 仅限 Internal。启动时使用副本。",
+              "constraints": []
+            },
+            {
+              "name": "handler",
+              "type": "RpcHandler",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "处理通过授权的请求。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "error",
+              "description": "成功为 nil，失败时检查错误并停止依赖该操作的后续步骤。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "已启动、已关闭、名称非法、重复注册或处理器为空",
+          "effect": "返回错误，保留先前声明。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程使用。回调由宿主驱动，异步工作完成后回到主循环操作接口。",
+      "lifetime": "节点由插件持有，Release 调用 Close。关闭后不能再次 Launch。",
+      "usage": "同一节点中方法名唯一。未给范围时只允许 Internal。方法回调收到原始 JSON 对象，可延后回复。",
+      "example": "err := node.Handle(\"Echo\", nil, func(ctx GFoundationApi.IRpcContext, params []byte) {\n    ctx.Reply(params, \"OK\", \"\")\n})\nif err != nil { return false }"
+    }
+  }
+}

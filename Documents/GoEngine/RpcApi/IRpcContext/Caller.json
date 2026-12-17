@@ -1,0 +1,35 @@
+{
+  "id": "goengine-rpcapi-irpccontext-caller",
+  "name": "Caller",
+  "description": "读取请求的认证主体。",
+  "order": 1,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IRpcContext.Caller",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IRpcApi.go",
+      "signatures": [
+        {
+          "line": 60,
+          "condition": "",
+          "declaration": "Caller() string",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "string",
+              "description": "框架解析的主体标识。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程使用。回调由宿主驱动，异步工作完成后回到主循环操作接口。",
+      "lifetime": "只对应一个入站请求。可保留到异步完成，取消、超时、断开或回复后失效。",
+      "usage": "直接调用为已验证的实例名，经受信网关转发时为认证后的主体。结合 Audience 判断权限。",
+      "example": "caller := ctx.Caller()\n_ = caller"
+    }
+  }
+}

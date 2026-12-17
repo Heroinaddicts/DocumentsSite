@@ -1,0 +1,6 @@
+{
+  "id": "goengine-rpcapi-irpcgateway",
+  "name": "IRpcGateway",
+  "description": "外部入口的端口与释放。",
+  "order": 4
+}

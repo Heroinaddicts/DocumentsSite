@@ -1,0 +1,35 @@
+{
+  "id": "goengine-rpcapi-irpcnode-ready",
+  "name": "Ready",
+  "description": "判断节点现在是否允许服务。",
+  "order": 5,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IRpcNode.Ready",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IRpcApi.go",
+      "signatures": [
+        {
+          "line": 72,
+          "condition": "",
+          "declaration": "Ready() bool",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "运行中、未排空且目录租约有效时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程使用。回调由宿主驱动，异步工作完成后回到主循环操作接口。",
+      "lifetime": "节点由插件持有，Release 调用 Close。关闭后不能再次 Launch。",
+      "usage": "发起和接收新调用前检查。无法保证其他目标也在线。",
+      "example": "if !node.Ready() { return }"
+    }
+  }
+}

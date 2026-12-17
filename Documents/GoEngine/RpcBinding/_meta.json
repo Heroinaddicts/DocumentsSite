@@ -1,0 +1,6 @@
+{
+  "id": "goengine-rpcbinding",
+  "name": "RpcBinding",
+  "description": "可选 Go 包 GFoundationUtils/Rpc，包名 rpc。按类型绑定方法、处理动态 JSON 值和导出文档。网络、目录和回调仍由宿主运行。",
+  "order": 2
+}

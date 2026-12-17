@@ -1,0 +1,35 @@
+{
+  "id": "goengine-rpcapi-irpcnode-draining",
+  "name": "Draining",
+  "description": "读取自身排空标记。",
+  "order": 6,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IRpcNode.Draining",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IRpcApi.go",
+      "signatures": [
+        {
+          "line": 73,
+          "condition": "",
+          "declaration": "Draining() bool",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "本节点已进入排空时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程使用。回调由宿主驱动，异步工作完成后回到主循环操作接口。",
+      "lifetime": "节点由插件持有，Release 调用 Close。关闭后不能再次 Launch。",
+      "usage": "与 Ready 配合区分主动停止接单和目录失联。",
+      "example": "if node.Draining() { return }"
+    }
+  }
+}

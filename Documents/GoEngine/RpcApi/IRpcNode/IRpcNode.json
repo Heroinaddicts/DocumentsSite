@@ -1,0 +1,114 @@
+{
+  "id": "goengine-rpcapi-irpcnode-irpcnode",
+  "name": "IRpcNode",
+  "description": "一个可注册、发现、调用和发布的服务节点。",
+  "order": 15,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "GFoundationApi.IRpcNode",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IRpcApi.go",
+      "signatures": [
+        {
+          "line": 66,
+          "condition": "",
+          "declaration": "type IRpcNode interface {\n\t// Handle 只在 Launch 前可用。未指定访问范围时只允许 Internal。\n\tHandle(method string, audience []string, handler RpcHandler) error\n\tLaunch(options RpcNodeOptions, verify RpcVerify, delegate RpcDelegate, authorize RpcAuthorize) error\n\tMember() RpcMember\n\tMembers() []RpcMember\n\tReady() bool\n\tDraining() bool\n\tDrain()\n\n\t// Call 在可用实例间轮询，CallInstance 绑定目标。提交失败不触发回调。\n\tCall(service string, method string, params []byte, timeout time.Duration, callback RpcCallback) (uint64, error)\n\tCallInstance(service string, instance string, method string, params []byte, timeout time.Duration, callback RpcCallback) (uint64, error)\n\tSubscribe(service string, instance string, event string, timeout time.Duration, callback RpcCallback, onEvent RpcEvent) (uint64, error)\n\tCancel(id uint64) bool\n\tPublish(event string, data []byte) error\n\n\t// 外部入口需显式开启，并同时提供身份验证与访问检查。\n\tOpenGateway(port uint16, audience string, authenticate RpcAuthenticate, allow RpcAllow) (IRpcGateway, error)\n\tClose()\n}",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Handle",
+          "type": "func(method string, audience []string, handler RpcHandler) error",
+          "value": "",
+          "description": "在启动前注册一个方法和可见范围。"
+        },
+        {
+          "name": "Launch",
+          "type": "func(options RpcNodeOptions, verify RpcVerify, delegate RpcDelegate, authorize RpcAuthorize) error",
+          "value": "",
+          "description": "启动节点监听并异步向目录登记。"
+        },
+        {
+          "name": "Member",
+          "type": "func() RpcMember",
+          "value": "",
+          "description": "读取自身的服务、实例、启动身份和导出信息。"
+        },
+        {
+          "name": "Members",
+          "type": "func() []RpcMember",
+          "value": "",
+          "description": "读取目录最近发布的完整成员快照。"
+        },
+        {
+          "name": "Ready",
+          "type": "func() bool",
+          "value": "",
+          "description": "判断节点现在是否允许服务。"
+        },
+        {
+          "name": "Draining",
+          "type": "func() bool",
+          "value": "",
+          "description": "读取自身排空标记。"
+        },
+        {
+          "name": "Drain",
+          "type": "func()",
+          "value": "",
+          "description": "标记排空并通知目录停止新分派。"
+        },
+        {
+          "name": "Call",
+          "type": "func(service string, method string, params []byte, timeout time.Duration, callback RpcCallback) (uint64, error)",
+          "value": "",
+          "description": "在可用服务实例间轮询并提交一次请求。"
+        },
+        {
+          "name": "CallInstance",
+          "type": "func(service string, instance string, method string, params []byte, timeout time.Duration, callback RpcCallback) (uint64, error)",
+          "value": "",
+          "description": "向指定服务实例提交一次请求。"
+        },
+        {
+          "name": "Subscribe",
+          "type": "func(service string, instance string, event string, timeout time.Duration, callback RpcCallback, onEvent RpcEvent) (uint64, error)",
+          "value": "",
+          "description": "订阅一个实例发布的事件。"
+        },
+        {
+          "name": "Cancel",
+          "type": "func(id uint64) bool",
+          "value": "",
+          "description": "取消本节点上的未完成请求或活动订阅。"
+        },
+        {
+          "name": "Publish",
+          "type": "func(event string, data []byte) error",
+          "value": "",
+          "description": "向本节点已有的事件订阅者发布 JSON 值。"
+        },
+        {
+          "name": "OpenGateway",
+          "type": "func(port uint16, audience string, authenticate RpcAuthenticate, allow RpcAllow) (IRpcGateway, error)",
+          "value": "",
+          "description": "显式开放一个本机认证入口并检查每次转发权限。"
+        },
+        {
+          "name": "Close",
+          "type": "func()",
+          "value": "",
+          "description": "停止节点，撤销未交付回调并关闭附属网关。"
+        }
+      ],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程使用。回调由宿主驱动，异步工作完成后回到主循环操作接口。",
+      "lifetime": "插件持有节点，退出时在 Release 调用 Close。关闭会撤销剩余回调。",
+      "usage": "先 Handle，再 Launch。等待 Ready 后调用，退出时 Drain 和 Close。",
+      "example": "node := api.GetRpcApi().CreateNode()\nif err := node.Handle(\"Echo\", nil, echo); err != nil { return false }"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "hosting-debughost-maxcommandbytes",
+  "name": "MaxCommandBytes",
+  "description": "单条控制命令上限为 4096 字节，不含 LF。",
+  "order": 13,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "gamesprout::hosting::debug_host::MaxCommandBytes",
+      "header": "DebugHost.hpp",
+      "source": "Backup/sdk/cpp/include/GameSproutHosting/DebugHost.hpp",
+      "signatures": [
+        {
+          "line": 23,
+          "condition": "",
+          "declaration": "inline constexpr std::size_t MaxCommandBytes = 4096; // excluding LF",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "助手运行在独立进程。Editor 后台串行写 stdin，持续读取 stdout，禁用终端分配。",
+      "lifetime": "每次进程只服务一局。控制阶段每行一个紧凑 UTF-8 JSON 对象，以 LF 结束。等待终态和进程退出后，只清理本局独占文件。",
+      "usage": "按 UTF-8 编码后的字节数计算。接受 CRLF，额外的 CR 计入长度。超限返回 COMMAND_TOO_LONG。",
+      "example": "if (utf8.size() > gamesprout::hosting::debug_host::MaxCommandBytes) return;"
+    }
+  }
+}

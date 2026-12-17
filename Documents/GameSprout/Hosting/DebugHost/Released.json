@@ -1,0 +1,42 @@
+{
+  "id": "hosting-debughost-released",
+  "name": "Released",
+  "description": "本局正常终态，随后助手以 0 退出。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "gamesprout::hosting::debug_host::Released",
+      "header": "DebugHost.hpp",
+      "source": "Backup/sdk/cpp/include/GameSproutHosting/DebugHost.hpp",
+      "signatures": [
+        {
+          "line": 16,
+          "condition": "",
+          "declaration": "inline constexpr char Released[] = \"Released\"; // state, requestId",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "state",
+          "type": "string",
+          "value": "Released",
+          "description": "正常终态。"
+        },
+        {
+          "name": "requestId",
+          "type": "string",
+          "value": "",
+          "description": "本局请求标识。每局生成新值，字母、数字、下划线、点或连字符共 1 至 96 个 ASCII 字符。"
+        }
+      ],
+      "errors": [],
+      "threading": "助手运行在独立进程。Editor 后台串行写 stdin，持续读取 stdout，禁用终端分配。",
+      "lifetime": "每次进程只服务一局。控制阶段每行一个紧凑 UTF-8 JSON 对象，以 LF 结束。等待终态和进程退出后，只清理本局独占文件。",
+      "usage": "核对 requestId 及退出码。先确认助手退出，再清理本次会话文件。不得跨局接管或删除其他服务。",
+      "example": "// 从助手 stdout 逐行读取的示例，按字段名核对。\nconstexpr char line[] = R\"({\"state\":\"Released\",\"requestId\":\"run-1\"})\";"
+    }
+  }
+}

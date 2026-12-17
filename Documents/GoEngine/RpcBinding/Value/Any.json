@@ -1,0 +1,35 @@
+{
+  "id": "goengine-rpcbinding-value-any",
+  "name": "Any",
+  "description": "取出底层动态值。",
+  "order": 9,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "rpc.Value.Any",
+      "header": "GFoundationUtils/Rpc",
+      "source": "GFoundationUtils/Rpc/Value.go",
+      "signatures": [
+        {
+          "line": 78,
+          "condition": "",
+          "declaration": "func (v Value) Any() any",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "any",
+              "description": "底层值，没有进行深拷贝。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯 JSON 操作。共享映射、数组和指针时由调用者协调读写。",
+      "lifetime": "嵌套映射和切片可共享底层数据，需要独立修改时先复制。",
+      "usage": "按实际类型检查。JSON null 对应 nil，数字对应 json.Number。",
+      "example": "v := value.Any()\n_ = v"
+    }
+  }
+}

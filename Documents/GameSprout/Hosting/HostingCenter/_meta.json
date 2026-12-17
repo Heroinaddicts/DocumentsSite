@@ -1,0 +1,6 @@
+{
+  "id": "hosting-hostingcenter",
+  "name": "HostingCenter",
+  "description": "按请求分配实例、取消、查询、释放和订阅状态变化。",
+  "order": 3
+}

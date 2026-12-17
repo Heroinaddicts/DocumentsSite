@@ -1,0 +1,29 @@
+{
+  "id": "goengine-rpcbinding-object-object",
+  "name": "Object",
+  "description": "字符串键的动态请求对象。",
+  "order": 1,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "rpc.Object",
+      "header": "GFoundationUtils/Rpc",
+      "source": "GFoundationUtils/Rpc/Value.go",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "type Object map[string]any",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯 JSON 操作。共享映射、数组和指针时由调用者协调读写。",
+      "lifetime": "嵌套映射和切片可共享底层数据，需要独立修改时先复制。",
+      "usage": "通过 rpc.Call 提交，无须依赖对端业务类型。使用 ParseValue 解码时数字保留为 json.Number。",
+      "example": "params := rpc.Object{\"text\":\"hello\"}"
+    }
+  }
+}

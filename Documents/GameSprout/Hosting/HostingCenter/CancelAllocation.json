@@ -1,0 +1,318 @@
+{
+  "id": "hosting-hostingcenter-cancelallocation",
+  "name": "CancelAllocation",
+  "description": "按最初分配参数取消申请，允许取消先于分配送达。",
+  "order": 2,
+  "api": {
+    "RPC": {
+      "kind": "request",
+      "service": "HostingCenter",
+      "method": "CancelAllocation",
+      "source": "HostingServices/HostingCenter/Allocation.go",
+      "access": [
+        {
+          "audience": "SDK",
+          "routing": "gateway",
+          "permission": "通过 HostingManagement 认证，当前会话获准访问 HostingCenter。用 Pump 接收结果。",
+          "example": "const uint64_t id = api->Call(session, \"HostingCenter\", \"CancelAllocation\",\n    R\"({\"requestId\":\"round-21\",\"buildId\":\"sample\",\"profileId\":\"editor-local\",\"requiredPlayers\":2})\", 5000, OnReply, context);\nif (!id) return;"
+        },
+        {
+          "audience": "Internal",
+          "routing": "both",
+          "permission": "需取得 Internal 访问权限。本机实例名为 center。",
+          "example": "id, err := node.CallInstance(\"HostingCenter\", \"center\", \"CancelAllocation\",\n    []byte(`{\"requestId\":\"round-21\",\"buildId\":\"sample\",\"profileId\":\"editor-local\",\"requiredPlayers\":2}`), 5*time.Second, onReply)\nif err != nil { return }\n_ = id"
+        }
+      ],
+      "timeoutMs": 5000,
+      "request": [
+        {
+          "name": "requestId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "新申请生成的业务幂等键，在本机服务工作目录内唯一。 1 至 96 个 ASCII 字母、数字、点、下划线或连字符。"
+        },
+        {
+          "name": "buildId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "已登记构建标识。 1 至 96 个 ASCII 字母、数字、点、下划线或连字符。"
+        },
+        {
+          "name": "profileId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "清单内唯一的运行配置标识。 1 至 96 个 ASCII 字母、数字、点、下划线或连字符。"
+        },
+        {
+          "name": "requiredPlayers",
+          "type": "int",
+          "required": true,
+          "defaultValue": null,
+          "unit": "人",
+          "min": "1",
+          "max": "1073741824",
+          "enum": [],
+          "description": "申请的玩家数，不得超过所选配置容量。"
+        }
+      ],
+      "response": [
+        {
+          "name": "requestId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "新申请生成的业务幂等键，在本机服务工作目录内唯一。 1 至 96 个 ASCII 字母、数字、点、下划线或连字符。"
+        },
+        {
+          "name": "buildId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "已登记构建标识。 1 至 96 个 ASCII 字母、数字、点、下划线或连字符。"
+        },
+        {
+          "name": "profileId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "清单内唯一的运行配置标识。 1 至 96 个 ASCII 字母、数字、点、下划线或连字符。"
+        },
+        {
+          "name": "instanceId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "逻辑实例标识。 取 Center 返回的 32 位小写十六进制原值。"
+        },
+        {
+          "name": "allocationId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "资源分配标识。 取 Center 返回的 32 位小写十六进制原值。"
+        },
+        {
+          "name": "launchId",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "一次物理启动的标识。 取 Center 返回的 32 位小写十六进制原值。"
+        },
+        {
+          "name": "generation",
+          "type": "int",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "1",
+          "max": "1",
+          "enum": [],
+          "description": "该实例的代次，必须按原值传递。"
+        },
+        {
+          "name": "revision",
+          "type": "uint64",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "1",
+          "max": "",
+          "enum": [],
+          "description": "Center 按申请维护的版本号，按此来源独立递增，不与另一服务的版本混排。"
+        },
+        {
+          "name": "state",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [
+            "Pending",
+            "Starting",
+            "Initializing",
+            "Ready",
+            "Unreachable",
+            "Stopping",
+            "Draining",
+            "Released"
+          ],
+          "description": "当前生命周期阶段，仅 Released 表示确认终止。"
+        },
+        {
+          "name": "everReady",
+          "type": "bool",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "曾经通过就绪核验，不能据此建立连接。"
+        },
+        {
+          "name": "players",
+          "type": "int",
+          "required": true,
+          "defaultValue": null,
+          "unit": "人",
+          "min": "0",
+          "max": "",
+          "enum": [],
+          "description": "最近一次上报的在线人数。"
+        },
+        {
+          "name": "maxPlayers",
+          "type": "int",
+          "required": true,
+          "defaultValue": null,
+          "unit": "人",
+          "min": "1",
+          "max": "1073741824",
+          "enum": [],
+          "description": "配置容量。Pending 尚未解析时暂为申请人数。"
+        },
+        {
+          "name": "connectable",
+          "type": "bool",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "仅 Ready 且租约有效时允许新连接。"
+        },
+        {
+          "name": "host",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "可连接时为 127.0.0.1，其余为空字符串。"
+        },
+        {
+          "name": "port",
+          "type": "int",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "0",
+          "max": "65535",
+          "enum": [],
+          "description": "可连接时返回游戏端口，否则为 0。"
+        },
+        {
+          "name": "transport",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "解析后为 tcp 或 udp，尚未解析时为空字符串。"
+        },
+        {
+          "name": "leaseExpiresAtMs",
+          "type": "int64",
+          "required": true,
+          "defaultValue": null,
+          "unit": "ms",
+          "min": "0",
+          "max": "",
+          "enum": [],
+          "description": "租约截止的 Unix 毫秒，地址隐藏时为 0。"
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": true,
+          "defaultValue": null,
+          "unit": "",
+          "min": "",
+          "max": "",
+          "enum": [],
+          "description": "故障原因，正常时为空字符串。即使 RPC 成功也要检查。"
+        }
+      ],
+      "event": [],
+      "errors": [
+        {
+          "code": "InvalidParameters",
+          "description": "检查必填字段、大小写、类型、取值范围和多余字段。"
+        },
+        {
+          "code": "Conflict",
+          "description": "申请参数或实例身份不符，不要改用其他实例。"
+        },
+        {
+          "code": "StorageError",
+          "description": "Center 持久化失败，按原身份核实状态。"
+        },
+        {
+          "code": "Forbidden",
+          "description": "目标没有向当前身份或入口开放，检查调用范围。"
+        },
+        {
+          "code": "Unavailable",
+          "description": "服务暂不可用或工作任务未能执行，核实原结果后再试。"
+        },
+        {
+          "code": "Timeout",
+          "description": "未在时限内取得结果，远端可能已经执行。"
+        }
+      ],
+      "idempotency": "相同四项参数共享唯一记录。迟到的 Allocate 保持原终态，Center 重启后仍有效。",
+      "retry": "取消结果未知时原参重发 CancelAllocation，不重发 Allocate。",
+      "cancel": "本地 Cancel 不撤回已经提交的取消意图。",
+      "usage": "没有首份回执时发送。取消先到则直接落盘 Released，不启动游戏。已经分配时沿用 Release 流程，非终态继续查询。",
+      "exampleRequest": "{\"requestId\":\"round-21\",\"buildId\":\"sample\",\"profileId\":\"editor-local\",\"requiredPlayers\":2}",
+      "exampleResponse": "{\"requestId\":\"round-21\",\"buildId\":\"sample\",\"profileId\":\"editor-local\",\"instanceId\":\"bcd1db9e7d5d4a44ba644a9e8f3d2b11\",\"allocationId\":\"045f7eeea2eb46b3a6d6e988c514dd1d\",\"launchId\":\"6cd9b8343b5d435e888dec8ad12b9419\",\"generation\":1,\"revision\":1,\"state\":\"Released\",\"everReady\":false,\"players\":0,\"maxPlayers\":2,\"connectable\":false,\"host\":\"\",\"port\":0,\"transport\":\"\",\"leaseExpiresAtMs\":0,\"error\":\"\"}",
+      "exampleEvent": ""
+    }
+  }
+}

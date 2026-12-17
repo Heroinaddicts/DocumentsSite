@@ -1,0 +1,57 @@
+{
+  "id": "goengine-rpcbinding-parsevalue",
+  "name": "ParseValue",
+  "description": "解析唯一一个 UTF-8 JSON 值。",
+  "order": 11,
+  "api": {
+    "Go": {
+      "kind": "function",
+      "symbol": "rpc.ParseValue",
+      "header": "GFoundationUtils/Rpc",
+      "source": "GFoundationUtils/Rpc/Value.go",
+      "signatures": [
+        {
+          "line": 92,
+          "condition": "",
+          "declaration": "func ParseValue(data []byte) (Value, error)",
+          "parameters": [
+            {
+              "name": "data",
+              "type": "[]byte",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "仅含一个合法 UTF-8 JSON 值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Value",
+              "description": "解析结果。先检查错误再使用。"
+            },
+            {
+              "name": "",
+              "type": "error",
+              "description": "成功为 nil，失败时检查错误。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "无效 UTF-8、重复字段、嵌套深度超过 64 或有额外根值",
+          "effect": "返回错误。"
+        }
+      ],
+      "threading": "纯 JSON 操作。共享映射、数组和指针时由调用者协调读写。",
+      "lifetime": "嵌套映射和切片可共享底层数据，需要独立修改时先复制。",
+      "usage": "用 json.Number 保留大整数。拒绝重复键，包括转义后同名的键。允许任意 JSON 根值。",
+      "example": "value, err := rpc.ParseValue([]byte(`{\"id\":18446744073709551615}`))\nif err != nil { return }\nid, ok := value.GetUint64(\"id\")\n_, _ = id, ok"
+    }
+  }
+}

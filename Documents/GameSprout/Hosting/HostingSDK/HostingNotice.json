@@ -1,0 +1,42 @@
+{
+  "id": "hosting-hostingsdk-hostingnotice",
+  "name": "HostingNotice",
+  "description": "区分请求结果与订阅事件。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "HostingNotice",
+      "header": "SDKExport.h",
+      "source": "HostingSDK/Cpp/SDKExport.h",
+      "signatures": [
+        {
+          "line": 11,
+          "condition": "",
+          "declaration": "typedef enum HostingNotice {\n    HOSTING_RESPONSE = 1,\n    HOSTING_EVENT = 2\n} HostingNotice;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "HOSTING_RESPONSE",
+          "type": "",
+          "value": "1",
+          "description": "认证、普通调用、订阅确认或终止错误。"
+        },
+        {
+          "name": "HOSTING_EVENT",
+          "type": "",
+          "value": "2",
+          "description": "订阅成功后收到的一次推送。"
+        }
+      ],
+      "errors": [],
+      "threading": "所有会话操作在驱动 Foundation 的同一线程进行。回调由 Pump 串行派发。",
+      "lifetime": "枚举按值传递，可复制。",
+      "usage": "先核对 id 和 notice，再检查 code。订阅成功后，同一 id 可收到多个事件。",
+      "example": "if (notice == HOSTING_EVENT) { std::string payload(json); }"
+    }
+  }
+}

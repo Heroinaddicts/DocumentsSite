@@ -1,0 +1,6 @@
+{
+  "id": "goengine-root",
+  "name": "GoEngine",
+  "description": "GoEngine 的 GFoundation 插件开发接口。RPC 由宿主主循环驱动。",
+  "order": 2
+}

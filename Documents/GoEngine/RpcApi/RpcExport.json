@@ -1,0 +1,48 @@
+{
+  "id": "goengine-rpcapi-rpcexport",
+  "name": "RpcExport",
+  "description": "描述一项方法或事件可供哪个范围访问。",
+  "order": 6,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "GFoundationApi.RpcExport",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IRpcApi.go",
+      "signatures": [
+        {
+          "line": 27,
+          "condition": "",
+          "declaration": "type RpcExport struct {\n\tName     string `json:\"name\"`\n\tAudience string `json:\"audience\"`\n\tEvent    bool   `json:\"event,omitempty\"`\n}",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Name",
+          "type": "string",
+          "value": "",
+          "description": "方法或事件名。"
+        },
+        {
+          "name": "Audience",
+          "type": "string",
+          "value": "",
+          "description": "这一条授权对应的范围。"
+        },
+        {
+          "name": "Event",
+          "type": "bool",
+          "value": "",
+          "description": "true 为事件，false 为请求方法。"
+        }
+      ],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程使用。回调由宿主驱动，异步工作完成后回到主循环操作接口。",
+      "lifetime": "按值传递。需要独立保留切片或映射时复制其内容。",
+      "usage": "外部网关按名称、范围和事件标记匹配，目标节点仍执行权限检查。",
+      "example": "for _, item := range node.Member().Exports {\n    if item.Event { _ = item.Name }\n}"
+    }
+  }
+}

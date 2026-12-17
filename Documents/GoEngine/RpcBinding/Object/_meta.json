@@ -1,0 +1,6 @@
+{
+  "id": "goengine-rpcbinding-object",
+  "name": "Object",
+  "description": "JSON 对象和字符串读取。",
+  "order": 5
+}

@@ -1,0 +1,35 @@
+{
+  "id": "goengine-rpcapi-irpcgateway-port",
+  "name": "Port",
+  "description": "读取网关实际监听端口。",
+  "order": 1,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IRpcGateway.Port",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IRpcApi.go",
+      "signatures": [
+        {
+          "line": 89,
+          "condition": "",
+          "declaration": "Port() uint16",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "uint16",
+              "description": "运行中返回监听端口，已关闭时为 0。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程使用。回调由宿主驱动，异步工作完成后回到主循环操作接口。",
+      "lifetime": "网关归所属节点管理，可提前关闭。节点关闭会一并停止网关。",
+      "usage": "传入随机端口时通过这里取得实际值。不能据此推断目标服务已就绪。",
+      "example": "port := gateway.Port()\nif port == 0 { return }"
+    }
+  }
+}

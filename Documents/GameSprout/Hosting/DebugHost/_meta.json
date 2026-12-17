@@ -1,0 +1,6 @@
+{
+  "id": "hosting-debughost",
+  "name": "DebugHost",
+  "description": "远程单局助手的标准输入输出契约。Windows 直接接收 JSON 行，Linux x64 先装配本局包。与常驻 Hosting SDK 会话相互独立。",
+  "order": 5
+}

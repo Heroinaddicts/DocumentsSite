@@ -1,0 +1,90 @@
+{
+  "id": "hosting-hostingsdk-hostingapi",
+  "name": "HostingApi",
+  "description": "带版本和字节数的只读 C 函数指针表。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "HostingApi",
+      "header": "SDKExport.h",
+      "source": "HostingSDK/Cpp/SDKExport.h",
+      "signatures": [
+        {
+          "line": 26,
+          "condition": "",
+          "declaration": "typedef struct HostingApi {\n    uint32_t version;\n    uint32_t structSize;\n    HostingSession* (__cdecl *Create)(void* netApi);\n    void (__cdecl *Release)(HostingSession*);\n    /* One connection per session, loopback only. Zero indicates rejection\n       with no callback. A successful authentication returns code \"OK\". */\n    uint64_t (__cdecl *Connect)(HostingSession*, uint16_t port, const char* token,\n        uint32_t timeoutMs, HostingCallback callback, void* user);\n    void (__cdecl *Disconnect)(HostingSession*);\n    void (__cdecl *Pump)(HostingSession*);\n    HostingRequest Call;\n    HostingRequest Subscribe;\n    /* Successful cancellation suppresses all future callbacks for this id. */\n    int (__cdecl *Cancel)(HostingSession*, uint64_t id);\n} HostingApi;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "version",
+          "type": "uint32_t",
+          "value": "HOSTING_SDK_ABI",
+          "description": "当前表 ABI 版本。"
+        },
+        {
+          "name": "structSize",
+          "type": "uint32_t",
+          "value": "sizeof(HostingApi)",
+          "description": "函数表字节数，按调用方布局检查。"
+        },
+        {
+          "name": "Create",
+          "type": "HostingSession* (__cdecl *)(void*)",
+          "value": "",
+          "description": "创建会话。"
+        },
+        {
+          "name": "Release",
+          "type": "void (__cdecl *)(HostingSession*)",
+          "value": "",
+          "description": "销毁会话。"
+        },
+        {
+          "name": "Connect",
+          "type": "uint64_t (__cdecl *)(HostingSession*, uint16_t, const char*, uint32_t, HostingCallback, void*)",
+          "value": "",
+          "description": "连接回环管理端口并认证。"
+        },
+        {
+          "name": "Disconnect",
+          "type": "void (__cdecl *)(HostingSession*)",
+          "value": "",
+          "description": "关闭连接。"
+        },
+        {
+          "name": "Pump",
+          "type": "void (__cdecl *)(HostingSession*)",
+          "value": "",
+          "description": "派发回调及超时。"
+        },
+        {
+          "name": "Call",
+          "type": "HostingRequest",
+          "value": "",
+          "description": "提交单次请求。"
+        },
+        {
+          "name": "Subscribe",
+          "type": "HostingRequest",
+          "value": "",
+          "description": "订阅事件。"
+        },
+        {
+          "name": "Cancel",
+          "type": "int (__cdecl *)(HostingSession*, uint64_t)",
+          "value": "",
+          "description": "取消等待或订阅。"
+        }
+      ],
+      "errors": [],
+      "threading": "所有会话操作在驱动 Foundation 的同一线程进行。回调由 Pump 串行派发。",
+      "lifetime": "会话借用 Foundation::INetApi。所有会话 Release 且最后一次 Pump 返回后才可卸载 DLL，再关闭 Foundation。",
+      "usage": "仅从 HostingGetApi 获得。先 Create 和 Connect，认证成功后调用业务。持续 Pump，结束时 Release。",
+      "example": "auto get = reinterpret_cast<HostingGetApiFn>(GetProcAddress(module, \"HostingGetApi\"));\nconst HostingApi* api = get ? get(HOSTING_SDK_ABI) : nullptr;\nif (api && api->structSize >= sizeof(HostingApi)) {\n    auto* session = api->Create(foundation->NetApi());\n    if (session) api->Release(session);\n}"
+    }
+  }
+}

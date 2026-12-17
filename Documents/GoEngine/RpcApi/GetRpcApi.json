@@ -1,0 +1,35 @@
+{
+  "id": "goengine-rpcapi-getrpcapi",
+  "name": "GetRpcApi",
+  "description": "从宿主取得 RPC 运行接口。",
+  "order": 1,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.GFoundationApi.GetRpcApi",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/GFoundationApi.go",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "GetRpcApi() IRpcApi",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "IRpcApi",
+              "description": "宿主管理的 RPC 入口。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程使用。回调由宿主驱动，异步工作完成后回到主循环操作接口。",
+      "lifetime": "运行期由宿主提供。插件在 Release 关闭自行创建的资源。",
+      "usage": "在 IModule 生命周期内通过 api 获取。由宿主处理网络、租约和回调。",
+      "example": "runtime := api.GetRpcApi()\nnode := runtime.CreateNode()"
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "id": "hosting-debughost-ready",
+  "name": "Ready",
+  "description": "报告可以接入的游戏端口及最近在线人数。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "gamesprout::hosting::debug_host::Ready",
+      "header": "DebugHost.hpp",
+      "source": "Backup/sdk/cpp/include/GameSproutHosting/DebugHost.hpp",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "inline constexpr char Ready[] = \"Ready\";",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "state",
+          "type": "string",
+          "value": "Ready",
+          "description": "持续上报的状态。"
+        },
+        {
+          "name": "requestId",
+          "type": "string",
+          "value": "",
+          "description": "本局请求标识。每局生成新值，字母、数字、下划线、点或连字符共 1 至 96 个 ASCII 字符。"
+        },
+        {
+          "name": "buildId",
+          "type": "string",
+          "value": "",
+          "description": "与已部署清单一致，字符约束同 requestId。"
+        },
+        {
+          "name": "profileId",
+          "type": "string",
+          "value": "",
+          "description": "包内 TCP 游戏服配置标识，字符约束同 requestId。"
+        },
+        {
+          "name": "instanceId",
+          "type": "string",
+          "value": "",
+          "description": "本局实例 ID。"
+        },
+        {
+          "name": "allocationId",
+          "type": "string",
+          "value": "",
+          "description": "本局分配 ID。"
+        },
+        {
+          "name": "generation",
+          "type": "int",
+          "value": "",
+          "description": "实例代次，按首次值核对。"
+        },
+        {
+          "name": "port",
+          "type": "int",
+          "value": "",
+          "description": "允许集合中的 TCP 游戏端口，绝非管理端口。"
+        },
+        {
+          "name": "players",
+          "type": "int",
+          "value": "",
+          "description": "最近观测人数，首次心跳前为零，不能超过申请值。"
+        },
+        {
+          "name": "controllerPid",
+          "type": "int",
+          "value": "",
+          "description": "Windows 私有控制器进程号。Linux 为助手 PID，不是游戏服 PID。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "身份或端口不符",
+          "effect": "停止接入，核对本局并回收。"
+        }
+      ],
+      "threading": "助手运行在独立进程。Editor 后台串行写 stdin，持续读取 stdout，禁用终端分配。",
+      "lifetime": "每次进程只服务一局。控制阶段每行一个紧凑 UTF-8 JSON 对象，以 LF 结束。等待终态和进程退出后，只清理本局独占文件。",
+      "usage": "首次 Ready 后才允许客户端连接。后续核对申请、配置、实例、代次、端口和控制器 PID，按人数变化更新。人数为零不会停服。",
+      "example": "// 从助手 stdout 逐行读取的示例，按字段名核对。\nconstexpr char line[] = R\"({\"state\":\"Ready\",\"requestId\":\"run-1\",\"buildId\":\"b102\",\"profileId\":\"encounter\",\"instanceId\":\"i-1\",\"allocationId\":\"a-1\",\"generation\":1,\"port\":50023,\"players\":0,\"controllerPid\":123})\";"
+    }
+  }
+}
