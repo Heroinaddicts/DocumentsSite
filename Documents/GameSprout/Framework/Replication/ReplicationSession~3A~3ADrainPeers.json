@@ -1,0 +1,52 @@
+{
+  "id": "fw-a4043d398c59b586",
+  "name": "ReplicationSession::DrainPeers",
+  "description": "正常排空服务器的连接并结束本世界的入席历史。",
+  "order": 142,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::DrainPeers",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 77,
+          "condition": "",
+          "declaration": "bool DrainPeers(std::string& error);",
+          "parameters": [
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收失败原因，依据布尔返回值判断本次结果。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "全部处理成功返回 true。部分清理失败时继续处理并返回 false，error 记录首个错误。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "非服务端调用、派发中重入或移除时发生内部错误",
+          "effect": "核对当前执行阶段和 error，确保在释放游戏模块前重置会话。"
+        }
+      ],
+      "threading": "在拥有本会话的 Runtime 线程调用，避开模拟步和脚本重入。",
+      "lifetime": "宿主持有会话和帧存储。输入跨度仅借用到本次调用返回，释放场景或游戏模块前重置会话。",
+      "usage": "先停止接纳新连接，在脚本可调用且会话空闲时执行。对仍应离线的玩家派发一次 PlayerDisconnected，未首次入席者没有离线事件。排空后 Reset 并释放运行世界。",
+      "example": "const bool drained = session.DrainPeers(error);\nsession.Reset();\nif (!drained) return;"
+    }
+  }
+}

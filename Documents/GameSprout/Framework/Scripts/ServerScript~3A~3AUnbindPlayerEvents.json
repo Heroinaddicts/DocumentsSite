@@ -1,0 +1,35 @@
+{
+  "id": "fw-b582e951578fe063",
+  "name": "ServerScript::UnbindPlayerEvents",
+  "description": "撤销本实例对三个玩家事件的订阅。",
+  "order": 108,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ServerScript::UnbindPlayerEvents",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 448,
+          "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
+          "declaration": "bool UnbindPlayerEvents();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "移除成功返回 true。无绑定或缺少执行上下文返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 线程的有效脚本回调中使用。",
+      "lifetime": "只在当前脚本有效期间使用。脚本销毁时释放该实例持有的订阅。",
+      "usage": "绑定者可在有效脚本调用期间主动解除订阅。重新绑定须由处于 OnCreate 的脚本发起。",
+      "example": "const bool removed = UnbindPlayerEvents();"
+    }
+  }
+}

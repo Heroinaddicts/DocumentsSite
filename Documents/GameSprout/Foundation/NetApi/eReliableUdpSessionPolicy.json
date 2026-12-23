@@ -1,0 +1,42 @@
+{
+  "id": "fd-eba4282194711a3aae9d",
+  "name": "eReliableUdpSessionPolicy",
+  "description": "可靠 UDP 监听的被动会话分配策略。",
+  "order": 86,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "Foundation::eReliableUdpSessionPolicy",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 493,
+          "condition": "",
+          "declaration": "enum class eReliableUdpSessionPolicy : std::uint8_t {\n    Fixed,   // Share the instance's 512 passive session slots.\n    Dynamic  // Allocate on confirmation without consuming fixed slots.\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Fixed",
+          "type": "Foundation::eReliableUdpSessionPolicy",
+          "value": "0",
+          "description": "所有使用 Fixed 的监听共用当前网络实例的 512 个被动会话名额。"
+        },
+        {
+          "name": "Dynamic",
+          "type": "Foundation::eReliableUdpSessionPolicy",
+          "value": "1",
+          "description": "握手确认后按需创建被动会话，受传输与内存预算约束。"
+        }
+      ],
+      "errors": [],
+      "threading": "可在任意线程读取枚举值。监听启动在网络实例所属线程进行。",
+      "lifetime": "枚举值按值传递，监听成功后该次绑定保留所选策略。",
+      "usage": "三参调用和显式 Fixed 共享当前网络实例的 512 个被动会话名额。Dynamic 在握手确认后按需分配，不占固定名额。两种模式均受握手、待交付队列及内存预算约束。 每次监听独立选择，重新绑定不改变已有会话的策略。",
+      "example": "bool Listen(Foundation::INetApi& net, Foundation::IReliableUdpServer& listener) {\n    return net.LaunchReliableUdpServer(&listener, \"127.0.0.1\", 0,\n        Foundation::eReliableUdpSessionPolicy::Dynamic);\n}"
+    }
+  }
+}

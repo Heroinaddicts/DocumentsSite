@@ -67,7 +67,7 @@
       ],
       "threading": "在Foundation TaskApi工作任务内同步执行，避免阻塞界面。仅使用已冻结输入和允许跨线程持有的服务。",
       "lifetime": "模块实例由编辑器持有，调用方只借用公开接口。释放时先停止调用并解除对模块的引用。",
-      "usage": "在TaskApi工作任务内执行。PrepareSourcesOnly只生成通过反射校验的源码和绑定，读取SourcesDirectory。常规编译再按LibraryHash复核动态库。",
+      "usage": "在TaskApi工作任务内执行。PrepareSourcesOnly只生成通过反射校验的源码和绑定，读取SourcesDirectory。常规编译再按LibraryHash复核动态库。Framework 脚本使用的 Messages.h 会随 SDK 一起复制并参与缓存校验，支持自定义消息和玩家事件。",
       "example": "bool prepareSources(IScriptCompiler& compiler, ScriptCompileRequest request,\n                    const std::function<bool()>& cancelled, std::string& directory) {\n    request.PrepareSourcesOnly = true;\n    ScriptCompileResult result;\n    if (!compiler.Compile(request, result, cancelled)) return false;\n    directory = result.SourcesDirectory;\n    return true;\n}"
     }
   }

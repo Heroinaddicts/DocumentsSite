@@ -1,0 +1,6 @@
+{
+  "id": "fw-8e877e3750fece6b",
+  "name": "Events",
+  "order": 12,
+  "description": "服务器提交的一次性有序通知。脚本通过 ServerScript::Events 发送，通过 ClientScript::OnEvent 订阅。"
+}

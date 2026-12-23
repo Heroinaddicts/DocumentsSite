@@ -1,0 +1,78 @@
+{
+  "id": "fw-7256e70a5452c57a",
+  "name": "CommandStream::Read",
+  "description": "读取指定受控对象最近一次已完成模拟的快照副本。",
+  "order": 9,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::CommandStream::Read",
+      "header": "GameSproutFramework/Commands.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Commands.h",
+      "signatures": [
+        {
+          "line": 159,
+          "condition": "",
+          "declaration": "[[nodiscard]] bool Read(const PlayerView& players, ID object, CommandSnapshot<S>& out) const;",
+          "parameters": [
+            {
+              "name": "players",
+              "type": "const PlayerView&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前脚本回调的 Players() 视图。服务器传 ServerPlayers，客户端传 ClientPlayers。",
+              "constraints": []
+            },
+            {
+              "name": "object",
+              "type": "ID",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本端 Runtime 对象实例 ID，类型为 std::uint64_t。传本端受控对象，不能传网络 ID 或席位。",
+              "constraints": []
+            },
+            {
+              "name": "out",
+              "type": "CommandSnapshot<S>&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "成功时写入状态与确认进度副本，失败时保留原值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功取得并解码已提交快照返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "视图已过期、处于释放阶段、调用者或目标不活跃、场景暂停、没有对应控制代或类型不匹配",
+          "effect": "返回 false，不能凭属性 Owner 身份访问这条流。"
+        },
+        {
+          "when": "尚无成功步或状态无法按 S 解码",
+          "effect": "返回 false，不把默认初值当作已提交状态。"
+        }
+      ],
+      "threading": "在所属 Runtime 的脚本回调内同步调用。",
+      "lifetime": "CommandStream 本身无状态，可临时构造。服务按世界、入席与控制代次维护队列。离席、重连或换控后重新开始。 out 副本由调用者持有。",
+      "usage": "同一步的试算不会提前可见。在后续脚本回调读取，服务器也可从 OnStepCommitted 查询。客户端独立收到权威帧时不会立即改变快照，须等随后的成功固定步采纳。",
+      "example": "struct Dial { std::int32_t Direction = 0; };\nstruct Gauge { std::int32_t Value = 0; bool Enabled = false; };\nGSF_REQUEST(Dial, &Dial::Direction)\nGSF_REQUEST(Gauge, &Gauge::Value, &Gauge::Enabled)\nusing Controls = CommandStream<Dial, Gauge>;\nbool Inspect(const PlayerView& players, std::uint64_t object, Gauge& shown) {\n    CommandSnapshot<Gauge> snapshot{};\n    if (!Controls{}.Read(players, object, snapshot)) return false;\n    shown = snapshot.State;\n    return true;\n}"
+    }
+  }
+}

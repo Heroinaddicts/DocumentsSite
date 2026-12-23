@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/ReplicationApi.h",
       "signatures": [
         {
-          "line": 14,
+          "line": 17,
           "condition": "",
           "declaration": "struct ReplicationField {\n    std::uint64_t ID = 0;\n    std::uint8_t Type = 0;\n    std::uint64_t Bits = 0;\n    bool operator==(const ReplicationField&) const = default;\n};",
           "parameters": [],

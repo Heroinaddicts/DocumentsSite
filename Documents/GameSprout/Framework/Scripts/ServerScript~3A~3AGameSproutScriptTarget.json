@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
       "signatures": [
         {
-          "line": 321,
+          "line": 393,
           "condition": "",
           "declaration": "static constexpr auto GameSproutScriptTarget = GameSproutRuntime::ScriptTarget::Server;",
           "parameters": [],

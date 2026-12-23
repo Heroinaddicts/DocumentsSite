@@ -2,7 +2,7 @@
   "id": "edmod-144b31e279f601562789",
   "name": "MultiplayerSessionState",
   "description": "汇总对局、控制器、目标服务器和本机客户端状态。",
-  "order": 39,
+  "order": 42,
   "api": {
     "C++": {
       "kind": "type",
@@ -11,7 +11,7 @@
       "source": "GameSprout/Module/Interface/IMultiplayerSession.h",
       "signatures": [
         {
-          "line": 39,
+          "line": 42,
           "condition": "",
           "declaration": "struct MultiplayerSessionState",
           "parameters": [],
@@ -41,7 +41,7 @@
           "name": "Clients",
           "type": "std::vector<MultiplayerClientInfo>",
           "value": "",
-          "description": "本局客户端列表。"
+          "description": "本局启动的本机进程列表，保留被替换的旧进程记录。在线人数读取 Servers 中的 Players。"
         },
         {
           "name": "Message",

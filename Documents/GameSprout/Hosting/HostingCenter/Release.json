@@ -188,7 +188,7 @@
           "min": "0",
           "max": "",
           "enum": [],
-          "description": "最近一次上报的在线人数。"
+          "description": "最近一次心跳上报的实际在线人数，可超过 requiredPlayers。排空时继续更新，确认 Released 后为 0。"
         },
         {
           "name": "maxPlayers",
@@ -196,10 +196,10 @@
           "required": true,
           "defaultValue": null,
           "unit": "人",
-          "min": "1",
+          "min": "0",
           "max": "1073741824",
           "enum": [],
-          "description": "配置容量。Pending 尚未解析时暂为申请人数。"
+          "description": "显式 0 表示无固定人数上限，正数限制申请人数和实际在线人数。缺失或 null 无效。配置解析前该字段为 0，transport 为空，不能据此连接。"
         },
         {
           "name": "connectable",
@@ -304,7 +304,7 @@
       "cancel": "取消本地等待不会恢复已停止接入的实例。",
       "usage": "未触发启动时可直接 Released。进入 Stopping 或 Draining 仅说明已受理，应继续 Query 至 Released。",
       "exampleRequest": "{\"requestId\":\"round-21\",\"instanceId\":\"bcd1db9e7d5d4a44ba644a9e8f3d2b11\",\"generation\":1}",
-      "exampleResponse": "{\"requestId\":\"round-21\",\"buildId\":\"sample\",\"profileId\":\"editor-local\",\"instanceId\":\"bcd1db9e7d5d4a44ba644a9e8f3d2b11\",\"allocationId\":\"045f7eeea2eb46b3a6d6e988c514dd1d\",\"launchId\":\"6cd9b8343b5d435e888dec8ad12b9419\",\"generation\":1,\"revision\":6,\"state\":\"Stopping\",\"everReady\":true,\"players\":0,\"maxPlayers\":2,\"connectable\":false,\"host\":\"\",\"port\":0,\"transport\":\"tcp\",\"leaseExpiresAtMs\":0,\"error\":\"\"}",
+      "exampleResponse": "{\"requestId\":\"round-21\",\"buildId\":\"sample\",\"profileId\":\"editor-local\",\"instanceId\":\"bcd1db9e7d5d4a44ba644a9e8f3d2b11\",\"allocationId\":\"045f7eeea2eb46b3a6d6e988c514dd1d\",\"launchId\":\"6cd9b8343b5d435e888dec8ad12b9419\",\"generation\":1,\"revision\":6,\"state\":\"Stopping\",\"everReady\":true,\"players\":513,\"maxPlayers\":0,\"connectable\":false,\"host\":\"\",\"port\":0,\"transport\":\"udp\",\"leaseExpiresAtMs\":0,\"error\":\"\"}",
       "exampleEvent": ""
     }
   }

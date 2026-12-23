@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
       "signatures": [
         {
-          "line": 316,
+          "line": 388,
           "condition": "",
           "declaration": "template<class T, class F> bool HandleControlled(F handler);",
           "parameters": [

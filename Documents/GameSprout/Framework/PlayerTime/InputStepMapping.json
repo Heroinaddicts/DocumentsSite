@@ -1,0 +1,54 @@
+{
+  "id": "fw-9f2a9885782ae7b0",
+  "name": "InputStepMapping",
+  "description": "服务器将客户端声明的输入时刻限制在可验证的成功步区间内。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutFramework::InputStepMapping",
+      "header": "GameSproutFramework/PlayerTime.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/PlayerTime.h",
+      "signatures": [
+        {
+          "line": 27,
+          "condition": "",
+          "declaration": "struct InputStepMapping",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "ReceivedStep",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "调用映射时服务器最近一个成功步。延后调用不会恢复网络包最初到达的时刻。"
+        },
+        {
+          "name": "EstimatedStep",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "按往返耗时的一半回看，在已保留成功步中得到的最早允许步。"
+        },
+        {
+          "name": "MappedStep",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "最终选出的服务器成功步。输入声明为 0 时采用 EstimatedStep。"
+        },
+        {
+          "name": "Clamped",
+          "type": "bool",
+          "value": "false",
+          "description": "声明非零且结果与声明不同时为 true，包括过早、未来和缺失的步号。"
+        }
+      ],
+      "errors": [],
+      "threading": "在所属 Runtime 的脚本回调内同步调用。",
+      "lifetime": "按值保存，不持有场景或连接。重连后重新取得当前连接的样本。",
+      "usage": "取自 ServerPlayers::MapInputStep。三项步号均来自服务器成功模拟记录，满足 EstimatedStep ≤ MappedStep ≤ ReceivedStep。服务器仍须检查实际控制者和操作资格。",
+      "example": "bool ResolveStep(const ServerPlayers& players, PlayerHandle sender,\n                 std::uint64_t claimed, std::uint64_t& resolved) {\n    InputStepMapping hit{};\n    if (!players.MapInputStep(sender, claimed, hit)) return false;\n    resolved = hit.MappedStep;\n    return true;\n}"
+    }
+  }
+}

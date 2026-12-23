@@ -8,7 +8,7 @@
       "kind": "callback",
       "symbol": "GameSproutHost::fGetClientHost",
       "header": "GameSproutHost/ClientHostApi.h",
-      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ClientHostApi.h",
+      "source": "GameSprout/GPlayer/Api/GameSproutHost/ClientHostApi.h",
       "signatures": [
         {
           "line": 89,

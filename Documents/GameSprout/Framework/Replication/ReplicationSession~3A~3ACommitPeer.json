@@ -1,0 +1,63 @@
+{
+  "id": "fw-497f463f40fa3a5b",
+  "name": "ReplicationSession::CommitPeer",
+  "description": "服务器在 READY 成功入队后提交显式入席。",
+  "order": 140,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::CommitPeer",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 75,
+          "condition": "",
+          "declaration": "bool CommitPeer(PeerTicket ticket, std::string& error);",
+          "parameters": [
+            {
+              "name": "ticket",
+              "type": "PeerTicket",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次登录获得的完整票据，不能只使用席位号替代。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收失败原因，依据布尔返回值判断本次结果。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "提交成功返回 true，角色授控可稍后完成。脚本拒绝事务不会重放已提交的身份转换。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "票据无效、尚未准备、重复提交或无法建立玩家状态",
+          "effect": "返回 false 并填写 error。按票据移除，不能重复提交同一入席。"
+        }
+      ],
+      "threading": "在拥有本会话的 Runtime 线程调用，避开模拟步和脚本重入。",
+      "lifetime": "宿主持有会话和帧存储。输入跨度仅借用到本次调用返回，释放场景或游戏模块前重置会话。",
+      "usage": "必须先 AdmitPeer(ticket, error)。提交后发布身份并建立事件和消息队列，按本世界首次或再次入席派发 PlayerConnected 或 PlayerReconnected。回调可立即暂存定向回复，可靠传输须先发送完整首批名册。",
+      "example": "if (!session.AdmitPeer(ticket, error)) {\n    std::string cleanup;\n    session.RemovePeer(ticket, cleanup);\n    return;\n}\n// 宿主在这里将本次 READY 排入可靠发送队列，得到 readyQueued。\nif (!readyQueued || !session.CommitPeer(ticket, error)) {\n    std::string cleanup;\n    session.RemovePeer(ticket, cleanup);\n}"
+    }
+  }
+}

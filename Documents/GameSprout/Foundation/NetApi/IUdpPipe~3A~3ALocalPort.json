@@ -1,0 +1,35 @@
+{
+  "id": "fd-94a4d0748955b253ac98",
+  "name": "IUdpPipe::LocalPort",
+  "description": "读取本地绑定端口，采用主机字节序。",
+  "order": 45,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IUdpPipe::LocalPort",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 380,
+          "condition": "",
+          "declaration": "virtual UInt16 LocalPort() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "UInt16",
+              "description": "本地端口号。仅在管道已绑定时查询。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在网络实例所属线程调用。常规通知由该线程驱动 Update 时派发。",
+      "lifetime": "管道由 Foundation 管理，仅在绑定有效时借用。应用通过对应套接字调用，不缓存或删除 _Pipe。",
+      "usage": "传 0 绑定后可读取系统实际分配的本地端口。",
+      "example": "UInt16 Example(Foundation::IUdpPipe& endpoint) { return endpoint.LocalPort(); }"
+    }
+  }
+}

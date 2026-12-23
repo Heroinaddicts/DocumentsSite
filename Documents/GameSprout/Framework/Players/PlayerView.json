@@ -11,9 +11,9 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 307,
-          "condition": "",
-          "declaration": "class PlayerView {\npublic:\n    explicit PlayerView(const std::shared_ptr<Detail::PlayerCall>& call);\n    explicit operator bool() const;\n    NetworkIdentity Identity(std::uint64_t object) const;\n    bool BindLocal(std::uint64_t object) const;\n    bool UnbindLocal(std::uint64_t object) const;\n    InputDispatchResult DispatchInput(std::uint64_t object, PlayerInput input, const std::function<void(const PlayerInput&)>& execute = {}) const;\n    PlayerHandle Find(std::uint64_t seat) const;\n    bool HasControl(PlayerHandle player) const;\n    std::uint64_t ControlGeneration(PlayerHandle player) const;\n    bool Sample(PlayerHandle player, PlayerMotion& out) const;\n    bool Latest(PlayerHandle player, PlayerMotion& out) const;\n};",
+          "line": 308,
+          "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
+          "declaration": "class PlayerView",
           "parameters": [],
           "returns": []
         }

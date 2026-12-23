@@ -8,12 +8,12 @@
       "kind": "type",
       "symbol": "GameSproutHost::FrameSettings",
       "header": "GameSproutHost/ClientHostApi.h",
-      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ClientHostApi.h",
+      "source": "GameSprout/GPlayer/Api/GameSproutHost/ClientHostApi.h",
       "signatures": [
         {
           "line": 19,
           "condition": "",
-          "declaration": "struct FrameSettings {\n    int TargetFrameRate = 60;\n    int BackgroundFrameRate = -1;\n    bool RunInBackground = true;\n    int VSyncCount = 1;\n};",
+          "declaration": "struct FrameSettings",
           "parameters": [],
           "returns": []
         }
@@ -53,7 +53,7 @@
       "threading": "在当前 Runtime 所属线程的脚本回调内访问窗口服务。保存的值副本不依赖查询线程。",
       "lifetime": "按值返回，可以在回调结束后读取快照。宿主后续设置不会改写已取得的值。",
       "usage": "从 GetSettings 取得请求值。修改快照只会改变副本。要使目标帧率成为前台调度依据，需另行设 VSyncCount 为 0。四项设置均不改变游戏固定步长。",
-      "example": "#include <GameSproutHost/ClientHostApi.h>\nbool ReadWindow(GameSproutRuntime::IGameSproutRuntime* runtime,\n                GameSproutHost::FrameSettings& snapshot) {\n    auto* app = GameSproutHost::Application::Find(runtime);\n    if (!app) return false;\n    snapshot = app->GetSettings();\n    return true;\n}"
+      "example": "#include <GameSproutHost/ClientHostApi.h>\nbool ReadWindow(GRuntime::IGRuntime* runtime,\n                GameSproutHost::FrameSettings& snapshot) {\n    auto* app = GameSproutHost::Application::Find(runtime);\n    if (!app) return false;\n    snapshot = app->GetSettings();\n    return true;\n}"
     }
   }
 }

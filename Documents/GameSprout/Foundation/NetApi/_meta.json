@@ -1,6 +1,6 @@
 {
   "id": "fd-2ea47e146745163bb443",
   "name": "NetApi",
-  "description": "TCP 连接、监听、数据收发及会话事件。",
+  "description": "TCP、普通 UDP 与可靠有序 UDP 的启动、监听、收发、暂停和关闭。",
   "order": 2
 }

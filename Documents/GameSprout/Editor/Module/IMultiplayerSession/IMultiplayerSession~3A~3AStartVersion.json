@@ -2,7 +2,7 @@
   "id": "edmod-ba7432ebf414e7467346",
   "name": "IMultiplayerSession::StartVersion",
   "description": "在保存的目标上恢复指定版本运行一局，不改变下次默认启动方式。",
-  "order": 82,
+  "order": 85,
   "api": {
     "C++": {
       "kind": "method",
@@ -11,7 +11,7 @@
       "source": "GameSprout/Module/Interface/IMultiplayerSession.h",
       "signatures": [
         {
-          "line": 82,
+          "line": 85,
           "condition": "",
           "declaration": "virtual bool StartVersion(const std::string&, std::string& error);",
           "parameters": [

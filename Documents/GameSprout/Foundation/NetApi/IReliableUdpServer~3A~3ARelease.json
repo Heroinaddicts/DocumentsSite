@@ -1,0 +1,35 @@
+{
+  "id": "fd-44160e005b681331d7cc",
+  "name": "IReliableUdpServer::Release",
+  "description": "立即解除监听绑定，停止接收新连接。",
+  "order": 84,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IReliableUdpServer::Release",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 490,
+          "condition": "",
+          "declaration": "virtual void Release();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在网络实例所属线程调用。常规通知由该线程驱动 Update 时派发。",
+      "lifetime": "调用方持有监听对象，绑定期间保持地址稳定。Foundation 持有监听代理。显式 Release 或析构解除监听，已绑定会话由各自所有者继续管理。",
+      "usage": "原有已绑定会话继续收发。旧监听未派发的接入不会转交给下一次绑定。显式释放不触发 OnRelease。",
+      "example": "void Example(Foundation::IReliableUdpServer& endpoint) { endpoint.Release(); }"
+    }
+  }
+}

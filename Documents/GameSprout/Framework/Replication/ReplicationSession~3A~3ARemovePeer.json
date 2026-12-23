@@ -1,7 +1,7 @@
 {
   "id": "fw-cbfa0fb34f7a8334",
   "name": "ReplicationSession::RemovePeer",
-  "description": "服务端移除连接并立即终止其玩家身份。",
+  "description": "按票据结束服务端登录尝试或移除同进程连接。",
   "order": 9,
   "api": {
     "C++": {
@@ -11,7 +11,43 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
       "signatures": [
         {
-          "line": 36,
+          "line": 76,
+          "condition": "",
+          "declaration": "bool RemovePeer(PeerTicket ticket, std::string& error);",
+          "parameters": [
+            {
+              "name": "ticket",
+              "type": "PeerTicket",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次登录获得的完整票据，不能只使用席位号替代。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收失败原因，依据布尔返回值判断本次结果。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "移除成功或票据已失效返回 true。内部处理失败返回 false。"
+            }
+          ]
+        },
+        {
+          "line": 80,
           "condition": "",
           "declaration": "void RemovePeer(std::uint64_t peer);",
           "parameters": [
@@ -23,17 +59,12 @@
               "defaultValue": null,
               "nullable": null,
               "unit": "",
-              "description": "从 1 开始的席位编号。",
+              "description": "同进程便捷重载的非零编号，同时作为席位和玩家 ID。",
               "constraints": [
                 {
-                  "operator": "gte",
-                  "value": "1",
-                  "description": "0 表示无席位。"
-                },
-                {
-                  "operator": "lte",
-                  "value": "MaxPlayers",
-                  "description": "当前上限为 32。"
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "零不能标识服务器上的玩家。"
                 }
               ]
             }
@@ -42,17 +73,22 @@
             {
               "name": "",
               "type": "void",
-              "description": "无返回值。会话尚未启动、客户端或不存在的席位直接忽略。"
+              "description": "无返回值，对未知席位或显式登录不执行移除。"
             }
           ]
         }
       ],
       "members": [],
-      "errors": [],
+      "errors": [
+        {
+          "when": "离线通知基础服务异常",
+          "effect": "检查 error，已退休的连接不能恢复。"
+        }
+      ],
       "threading": "仅宿主在 Runtime 所属线程的模拟外安全点调用，依次处理完整帧。",
-      "lifetime": "每个世界持有一个会话，释放场景和游戏模块前 Reset。传输缓冲由宿主持有，返回后不保留输入跨度。",
-      "usage": "断线时调用，移除待确认帧、答复队列、控制和私有授权。派发内移除后旧回复不会交给同席新连接。",
-      "example": "session.RemovePeer(peer);"
+      "lifetime": "按值使用本次连接的票据。待确认帧、控制、输入与消息记录随移除失效。宿主自行关闭传输。",
+      "usage": "断线、入场失败或取消时按原票据移除。旧票据无操作地成功，不能清掉重连玩家。移除时撤销旧控制与消息，在线玩家或替换最终失败时通知离线。只有编号的重载只处理同进程便捷连接，会忽略显式登录。",
+      "example": "if (!session.RemovePeer(ticket, error)) return;\n// 同时由宿主关闭本次对应的传输。"
     }
   }
 }

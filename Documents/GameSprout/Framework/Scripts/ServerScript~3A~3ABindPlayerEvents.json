@@ -1,0 +1,40 @@
+{
+  "id": "fw-00112ed20e826201",
+  "name": "ServerScript::BindPlayerEvents",
+  "description": "指定本实例为服务器世界中唯一的玩家事件接收者。",
+  "order": 107,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ServerScript::BindPlayerEvents",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 447,
+          "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
+          "declaration": "bool BindPlayerEvents();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "绑定成功返回 true。返回 false 时上一位接收者仍有效。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "非 OnCreate、服务不可用或已有接收者",
+          "effect": "返回 false。让一个长期存活的服务器脚本负责绑定。"
+        }
+      ],
+      "threading": "在所属 Runtime 线程的有效脚本回调中使用。",
+      "lifetime": "只在当前脚本有效期间使用。脚本销毁时释放该实例持有的订阅。",
+      "usage": "只在 OnCreate 调用一次。重写三个虚函数即可处理后续入席、离线和重连。对已过去的事件不补发。",
+      "example": "void OnCreate(GRuntime::IGRuntime*) override {\n    if (!BindPlayerEvents()) return;\n}"
+    }
+  }
+}

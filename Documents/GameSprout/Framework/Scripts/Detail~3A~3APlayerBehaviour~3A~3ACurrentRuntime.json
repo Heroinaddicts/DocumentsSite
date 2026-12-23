@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
       "signatures": [
         {
-          "line": 205,
+          "line": 207,
           "condition": "",
           "declaration": "GameSproutRuntime::IGameSproutRuntime* CurrentRuntime() const;",
           "parameters": [],

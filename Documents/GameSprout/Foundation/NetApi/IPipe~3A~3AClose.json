@@ -26,9 +26,9 @@
       ],
       "members": [],
       "errors": [],
-      "threading": "",
-      "lifetime": "",
-      "usage": "关闭不转移对象所有权，也不保证未发出的数据送达。会话持有者应按终态事件清理关联。",
+      "threading": "在网络实例所属线程调用，避免跨线程操作借用的管道。",
+      "lifetime": "管道由传输层持有。调用可能触发回调并解绑，后续操作前重新检查绑定。",
+      "usage": "关闭不转移对象所有权，也不保证未发出的数据送达。会话持有者应按终态事件清理关联。对 UDP，关闭后不再受理新发送或派发新数据。继续驱动 Update 收取终态通知。",
       "example": "using CloseFn = decltype(&Foundation::IPipe::Close);"
     }
   }

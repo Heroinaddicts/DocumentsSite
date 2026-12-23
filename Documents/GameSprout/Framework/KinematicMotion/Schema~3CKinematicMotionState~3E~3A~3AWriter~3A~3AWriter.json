@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
       "signatures": [
         {
-          "line": 68,
+          "line": 70,
           "condition": "",
           "declaration": "explicit Writer(Detail::Draft<T>& draft);",
           "parameters": [

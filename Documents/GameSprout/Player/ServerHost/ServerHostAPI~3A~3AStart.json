@@ -8,16 +8,16 @@
       "kind": "callback",
       "symbol": "GameSproutHost::ServerHostAPI::Start",
       "header": "GameSproutHost/ServerHostApi.h",
-      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ServerHostApi.h",
+      "source": "GameSprout/GPlayer/Api/GameSproutHost/ServerHostApi.h",
       "signatures": [
         {
           "line": 72,
           "condition": "",
-          "declaration": "void (*Start)(GameSproutRuntime::IGameSproutRuntime*, const ServerHostLaunch&, void*& state, ServerHostStatus&) noexcept = nullptr;",
+          "declaration": "void (*Start)(GRuntime::IGRuntime*, const ServerHostLaunch&, void*& state, ServerHostStatus&) noexcept = nullptr;",
           "parameters": [
             {
               "name": "",
-              "type": "GameSproutRuntime::IGameSproutRuntime*",
+              "type": "GRuntime::IGRuntime*",
               "direction": "in",
               "required": true,
               "defaultValue": null,
@@ -85,7 +85,7 @@
       "threading": "宿主在 Runtime 所属线程串行调用，避开 Runtime 内部回调。项目应及时返回，不能让异常越过动态库边界。",
       "lifetime": "启动数据由宿主持有，只在 Start 调用期间有效。需要跨帧使用时复制字符串内容，单独复制视图不会延长有效期。项目负责分配和释放 state。每次进入 Start 后，宿主都会在 EndExecution 和卸载动态库前调用一次 Stop，包括启动失败或 state 为空的情况。",
       "usage": "BeginExecution 成功后调用一次，state 初值为空。按分配的地址、端口与传输协议绑定。完成前返回 Starting，绑定和初始化均成功后可返回 Ready，人数保持 0。等待 Serving 再接纳新玩家。",
-      "example": "#include <GameSproutHost/ServerHostApi.h>\n\nusing namespace GameSproutHost;\n// 宿主片段，已校验表并完成 BeginExecution。\nvoid Begin(const ServerHostAPI& table, GameSproutRuntime::IGameSproutRuntime& runtime,\n           const ServerHostLaunch& launch, void*& project, ServerHostStatus& first) {\n    project = nullptr;\n    first = ServerHostStatus{};\n    table.Start(&runtime, launch, project, first);\n    // 调用方检查 first，保留 project，所有退出路径均配对 Stop。\n}"
+      "example": "#include <GameSproutHost/ServerHostApi.h>\n\nusing namespace GameSproutHost;\n// 宿主片段，已校验表并完成 BeginExecution。\nvoid Begin(const ServerHostAPI& table, GRuntime::IGRuntime& runtime,\n           const ServerHostLaunch& launch, void*& project, ServerHostStatus& first) {\n    project = nullptr;\n    first = ServerHostStatus{};\n    table.Start(&runtime, launch, project, first);\n    // 调用方检查 first，保留 project，所有退出路径均配对 Stop。\n}"
     }
   }
 }

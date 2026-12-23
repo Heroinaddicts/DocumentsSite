@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
       "signatures": [
         {
-          "line": 376,
+          "line": 491,
           "condition": "",
           "declaration": "template<class T, class F> [[nodiscard]] PendingRequest Request(const T& value, F callback);",
           "parameters": [

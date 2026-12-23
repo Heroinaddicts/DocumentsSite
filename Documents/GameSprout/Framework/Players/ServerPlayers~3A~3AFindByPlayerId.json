@@ -1,0 +1,53 @@
+{
+  "id": "fw-ee39dcc48e502091",
+  "name": "ServerPlayers::FindByPlayerId",
+  "description": "按稳定玩家 ID 取得当前入席句柄。",
+  "order": 127,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ServerPlayers::FindByPlayerId",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 412,
+          "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
+          "declaration": "PlayerHandle FindByPlayerId(std::uint64_t playerId) const;",
+          "parameters": [
+            {
+              "name": "playerId",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次操作对应的非零稳定玩家 ID。它可以跨连接保持不变。",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "零表示无效身份。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "PlayerHandle",
+              "description": "成功取得含席位和代次的 PlayerHandle。身份未知、未入席或服务不可用时返回空句柄。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 线程的有效脚本回调中使用。",
+      "lifetime": "返回值不持有玩家。跨帧使用先核对原句柄，重入后重新获取。",
+      "usage": "仅服务器规则可查。在同 ID 重登录后重新查询，替换尚未完成时无法获得有效句柄。",
+      "example": "const auto player = Players().FindByPlayerId(playerId);\nif (!player) return;"
+    }
+  }
+}

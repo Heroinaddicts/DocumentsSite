@@ -1,7 +1,7 @@
 {
   "id": "fd-bee28b5273a05cacbe7e",
   "name": "IAccepter",
-  "description": "表示已绑定到 TCP 服务的监听对象。",
+  "description": "表示已绑定到 TCP 或可靠 UDP 服务的监听对象。",
   "order": 35,
   "api": {
     "C++": {

@@ -7,12 +7,12 @@
     "C++": {
       "kind": "constant",
       "symbol": "gamesprout::hosting::debug_host::Ready",
-      "header": "DebugHost.hpp",
-      "source": "Backup/sdk/cpp/include/GameSproutHosting/DebugHost.hpp",
+      "header": "GameSproutHosting/DebugHost.hpp",
+      "source": "GameSproutHosting@7b1e87990eec9da376ed1d3187b04b13280d2edb/Backup/sdk/cpp/include/GameSproutHosting/DebugHost.hpp",
       "signatures": [
         {
-          "line": 15,
-          "condition": "",
+          "line": 16,
+          "condition": "远程 Windows 调试包，应用 GameSprout/Tools/HostingBundle/debug_players.patch",
           "declaration": "inline constexpr char Ready[] = \"Ready\";",
           "parameters": [],
           "returns": []
@@ -41,7 +41,7 @@
           "name": "profileId",
           "type": "string",
           "value": "",
-          "description": "包内 TCP 游戏服配置标识，字符约束同 requestId。"
+          "description": "包内 UDP 游戏服配置标识，字符约束同 requestId。"
         },
         {
           "name": "instanceId",
@@ -65,13 +65,13 @@
           "name": "port",
           "type": "int",
           "value": "",
-          "description": "允许集合中的 TCP 游戏端口，绝非管理端口。"
+          "description": "在指定 IPv4 上从允许集合中分配的 UDP 游戏端口。"
         },
         {
           "name": "players",
           "type": "int",
           "value": "",
-          "description": "最近观测人数，首次心跳前为零，不能超过申请值。"
+          "description": "最新上报的实际在线人数，首次心跳前为 0。允许超过 start.players 和 32。Windows 控制器按非负 int32 读取，超出表示范围时拒绝快照。"
         },
         {
           "name": "controllerPid",
@@ -88,8 +88,8 @@
       ],
       "threading": "助手运行在独立进程。Editor 后台串行写 stdin，持续读取 stdout，禁用终端分配。",
       "lifetime": "每次进程只服务一局。控制阶段每行一个紧凑 UTF-8 JSON 对象，以 LF 结束。等待终态和进程退出后，只清理本局独占文件。",
-      "usage": "首次 Ready 后才允许客户端连接。后续核对申请、配置、实例、代次、端口和控制器 PID，按人数变化更新。人数为零不会停服。",
-      "example": "// 从助手 stdout 逐行读取的示例，按字段名核对。\nconstexpr char line[] = R\"({\"state\":\"Ready\",\"requestId\":\"run-1\",\"buildId\":\"b102\",\"profileId\":\"encounter\",\"instanceId\":\"i-1\",\"allocationId\":\"a-1\",\"generation\":1,\"port\":50023,\"players\":0,\"controllerPid\":123})\";"
+      "usage": "首次 Ready 后才允许客户端连接。后续核对申请、配置、实例、代次、端口和控制器 PID，按人数变化更新。人数为零不会停服。配置显式写 maxPlayers=0 时无固定人数上限。正数配置仍受其上限约束。Ready 保持十个字段，按 players 原值展示。",
+      "example": "// 从助手 stdout 逐行读取的示例，按字段名核对。\nconstexpr char line[] = R\"({\"state\":\"Ready\",\"requestId\":\"run-1\",\"buildId\":\"b102\",\"profileId\":\"encounter\",\"instanceId\":\"i-1\",\"allocationId\":\"a-1\",\"generation\":1,\"port\":50023,\"players\":513,\"controllerPid\":123})\";"
     }
   }
 }

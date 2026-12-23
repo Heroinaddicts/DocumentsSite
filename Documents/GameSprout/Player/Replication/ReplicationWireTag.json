@@ -1,0 +1,34 @@
+{
+  "id": "player-a91f65d51fcc251aff4b",
+  "name": "ReplicationWireTag",
+  "description": "内置复制协议版本字符数组。编辑器据此核对 Linux 模板中的版本标记。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "symbol": "GPlayer::ReplicationWireTag",
+      "kind": "constant",
+      "source": "GameSprout/GPlayer/Api/ReplicationWire.h",
+      "signatures": [
+        {
+          "condition": "",
+          "declaration": "inline constexpr char ReplicationWireTag[] = GPLAYER_REPLICATION_WIRE_TAG;",
+          "line": 8,
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "header": "ReplicationWire.h",
+      "members": [],
+      "threading": "可在编译期或任意线程只读使用。登录处理由宿主在所属线程执行。",
+      "lifetime": "内联常量数组随模块存活。跨动态库卸载保留版本值时先复制。",
+      "errors": [
+        {
+          "when": "客户端、服务器或目标模板的内置复制版本不一致",
+          "effect": "核对构建来源并使用同一版本重新构建。版本标签不能用于确认玩家身份。"
+        }
+      ],
+      "usage": "以字符串视图读取标签。内置可靠 UDP 登录后，服务端以 ASSIGNED 返回 playerId、attempt 和本世界分配的 seat。客户端先核对本次身份和尝试编号，再以该席位接收场景。重连沿用 playerId，重新生成 attempt。当前声明身份未经账号认证。自定义客户端和服务器函数表仍分别使用 ABI 2 和 1。",
+      "example": "#include <ReplicationWire.h>\n#include <string_view>\n\nbool MatchesProtocol(std::string_view tag) {\n    return tag == GPlayer::ReplicationWireTag;\n}"
+    }
+  }
+}

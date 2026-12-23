@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 28,
+          "line": 29,
           "condition": "",
           "declaration": "enum class NetworkRole { Invalid, Pending, Local, Authority, AutonomousProxy, SimulatedProxy };",
           "parameters": [],

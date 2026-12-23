@@ -7,12 +7,12 @@
     "C++": {
       "kind": "constant",
       "symbol": "gamesprout::hosting::debug_host::Executable",
-      "header": "DebugHost.hpp",
-      "source": "Backup/sdk/cpp/include/GameSproutHosting/DebugHost.hpp",
+      "header": "GameSproutHosting/DebugHost.hpp",
+      "source": "GameSproutHosting@7b1e87990eec9da376ed1d3187b04b13280d2edb/Backup/sdk/cpp/include/GameSproutHosting/DebugHost.hpp",
       "signatures": [
         {
           "line": 9,
-          "condition": "",
+          "condition": "远程 Windows 调试包，应用 GameSprout/Tools/HostingBundle/debug_players.patch",
           "declaration": "inline constexpr char Executable[] = \"GameSproutDebugHost.exe\";",
           "parameters": [],
           "returns": []
@@ -27,7 +27,7 @@
       ],
       "threading": "助手运行在独立进程。Editor 后台串行写 stdin，持续读取 stdout，禁用终端分配。",
       "lifetime": "每次进程只服务一局。控制阶段每行一个紧凑 UTF-8 JSON 对象，以 LF 结束。等待终态和进程退出后，只清理本局独占文件。",
-      "usage": "Windows 在同一独占目录放置 GameSproutDebugHost.exe、GFoundation.exe、Hosting.dll、HostingBuild.json 和 Package，直接进入游戏控制。Linux x64 使用 GameSproutDebugHost 单文件。先写 GSDEPLOY 1 N 和 N 行 SIZE SHA256 PATH，路径仅限 HostingBuild.json 和 Package/ 内相对文件，包含 Package/GameSproutServer。读取 NEED 下标列表与 PLAN 总字节数，按序发送缺失文件原始字节。确认 VERIFY、PUBLISHED 与实际总量后再发送 start。缓存扫描期间可收到 CHECK，上传时可收到 ACK，校验时可收到 CHECKED。SSH 只负责部署和控制，游戏走 TCP 直连。Linux 装配实现见 Backup/cmd/debughost/deploy_linux.go。清单使用 UTF-8 和 LF，N 为 2 至 65536。NEED 以零为起始下标，PLAN 与 PUBLISHED 的数字均为缺失文件总字节数。即便全命中也要等 PUBLISHED 0。",
+      "usage": "Windows 在同一独占目录放置 GameSproutDebugHost.exe、GFoundation.exe、Hosting.dll、HostingBuild.json 和 Package，直接进入游戏控制。Linux x64 使用 GameSproutDebugHost 单文件。先写 GSDEPLOY 1 N 和 N 行 SIZE SHA256 PATH，路径仅限 HostingBuild.json 和 Package/ 内相对文件，包含 Package/GameSproutServer。读取 NEED 下标列表与 PLAN 总字节数，按序发送缺失文件原始字节。确认 VERIFY、PUBLISHED 与实际总量后再发送 start。缓存扫描期间可收到 CHECK，上传时可收到 ACK，校验时可收到 CHECKED。SSH 只负责部署和控制，游戏走 UDP 直连。Linux 装配实现见 GameSproutHosting 的 7b1e879:Backup/cmd/debughost/deploy_linux.go。清单使用 UTF-8 和 LF，N 为 2 至 65536。NEED 以零为起始下标，PLAN 与 PUBLISHED 的数字均为缺失文件总字节数。即便全命中也要等 PUBLISHED 0。",
       "example": "// Windows 可执行文件名，路径由本次部署目录确定。\nconst char* helper = gamesprout::hosting::debug_host::Executable;\n// Linux 装配以 PUBLISHED 0 结束时无需上传包内容，仍要发送 start。"
     }
   }

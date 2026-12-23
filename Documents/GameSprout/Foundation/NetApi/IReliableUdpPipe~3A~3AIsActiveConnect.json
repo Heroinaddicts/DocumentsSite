@@ -1,0 +1,35 @@
+{
+  "id": "fd-5a2a0938cc5057a8d4bf",
+  "name": "IReliableUdpPipe::IsActiveConnect",
+  "description": "判断连接是否由本端主动发起。",
+  "order": 52,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IReliableUdpPipe::IsActiveConnect",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 390,
+          "condition": "",
+          "declaration": "virtual bool IsActiveConnect() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "主动端返回 true，被动端返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在网络实例所属线程调用。常规通知由该线程驱动 Update 时派发。",
+      "lifetime": "管道由 Foundation 管理，仅在绑定有效时借用。应用通过对应套接字调用，不缓存或删除 _Pipe。",
+      "usage": "在回调中查询本条会话。连接方向、传输状态和业务身份分别判断，发送结果仍以 Send 返回值为准。",
+      "example": "bool Example(Foundation::IReliableUdpPipe& endpoint) { return endpoint.IsActiveConnect(); }"
+    }
+  }
+}

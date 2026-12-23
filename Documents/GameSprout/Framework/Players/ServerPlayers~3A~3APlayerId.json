@@ -1,0 +1,47 @@
+{
+  "id": "fw-b3c265f4a6d1aba7",
+  "name": "ServerPlayers::PlayerId",
+  "description": "将当前玩家句柄反查为稳定玩家 ID。",
+  "order": 128,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ServerPlayers::PlayerId",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 416,
+          "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
+          "declaration": "std::uint64_t PlayerId(PlayerHandle player) const;",
+          "parameters": [
+            {
+              "name": "player",
+              "type": "PlayerHandle",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前世界中的玩家句柄，包含席位和本次登录代次。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "description": "当前入席者的非零 ID。原句柄过期、玩家未知或服务不可用时返回 0。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 线程的有效脚本回调中使用。",
+      "lifetime": "返回 ID 可按项目规则保存，后续发送按调用时的连接重新解析。",
+      "usage": "根据席位和连接代次核对身份。不要把席位号传给 SendToClient。",
+      "example": "const auto id = Players().PlayerId(player);\nif (id) SendToClient(id, 100, nullptr, 0);"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "fw-5a1af0c271b32046",
+  "name": "ReplicationSession::LocalPlayerId",
+  "description": "在客户端宿主读取当前连接的本机稳定玩家 ID。",
+  "order": 150,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::LocalPlayerId",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 150,
+          "condition": "",
+          "declaration": "[[nodiscard]] std::uint64_t LocalPlayerId() const noexcept;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "description": "有效的 64 位玩家 ID。服务器、无会话或名册未就绪时返回 0。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在拥有本会话的 Runtime 线程调用，避开模拟步和脚本重入。",
+      "lifetime": "宿主持有会话和帧存储。输入跨度仅借用到本次调用返回，释放场景或游戏模块前重置会话。",
+      "usage": "仅在客户端首批名册就绪后使用。脚本侧通过 Players().LocalPlayerId() 查询。角色授控和稳定身份独立。",
+      "example": "const auto id = session.LocalPlayerId();\nif (id == 0) return;"
+    }
+  }
+}

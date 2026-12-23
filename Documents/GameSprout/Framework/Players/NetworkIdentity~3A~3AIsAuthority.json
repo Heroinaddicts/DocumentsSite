@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 45,
+          "line": 46,
           "condition": "",
           "declaration": "bool IsAuthority() const noexcept;",
           "parameters": [],

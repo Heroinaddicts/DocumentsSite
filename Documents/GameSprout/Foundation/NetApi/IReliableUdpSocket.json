@@ -1,0 +1,36 @@
+{
+  "id": "fd-fba1e8680773719e9a40",
+  "name": "IReliableUdpSocket",
+  "description": "可靠 UDP 会话的绑定基类。",
+  "order": 65,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::IReliableUdpSocket",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 429,
+          "condition": "",
+          "declaration": "class IReliableUdpSocket : public ISocket {\npublic:\n    IReliableUdpSocket();\n    IReliableUdpSocket(const IReliableUdpSocket&) = delete;\n    IReliableUdpPipe* const& _Pipe;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Pipe",
+          "type": "IReliableUdpPipe* const&",
+          "value": "",
+          "description": "Foundation 持有的管道指针引用，未绑定时为 nullptr。禁止缓存或自行释放。"
+        }
+      ],
+      "errors": [],
+      "threading": "在网络实例所属线程调用。常规通知由该线程驱动 Update 时派发。",
+      "lifetime": "调用方持有回调对象，绑定期间保持地址稳定。Foundation 持有管道，终态回调前解除绑定。对象析构或网络实例退出时本端静默解绑。",
+      "usage": "通过 IReliableUdper 的派生对象收发。管道已绑定时可能仍在握手，发送前等待 OnConnected。",
+      "example": "bool Bound(const Foundation::IReliableUdpSocket& s) { return s._Pipe != nullptr; }"
+    }
+  }
+}

@@ -1,7 +1,7 @@
 {
   "id": "fw-23e0019dbce3d2ae",
   "name": "ReplicationSession::BuildPlayerFrame",
-  "description": "服务端生成一份玩家帧。",
+  "description": "为指定入席者生成一页玩家名册变更。",
   "order": 20,
   "api": {
     "C++": {
@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
       "signatures": [
         {
-          "line": 61,
+          "line": 143,
           "condition": "",
           "declaration": "bool BuildPlayerFrame(std::uint64_t peer, std::vector<std::uint8_t>& bytes, std::string& error);",
           "parameters": [
@@ -23,17 +23,12 @@
               "defaultValue": null,
               "nullable": null,
               "unit": "",
-              "description": "从 1 开始的席位编号。",
+              "description": "当前连接对应的非零席位。请先核对该连接仍然有效。",
               "constraints": [
                 {
-                  "operator": "gte",
-                  "value": "1",
-                  "description": "0 表示无席位。"
-                },
-                {
-                  "operator": "lte",
-                  "value": "MaxPlayers",
-                  "description": "当前上限为 32。"
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "零不能标识服务器上的玩家。"
                 }
               ]
             },
@@ -45,7 +40,7 @@
               "defaultValue": null,
               "nullable": null,
               "unit": "",
-              "description": "接收帧字节，调用时先清空。",
+              "description": "接收本轮生成的帧。为空时不向链路发送数据。",
               "constraints": []
             },
             {
@@ -56,7 +51,7 @@
               "defaultValue": null,
               "nullable": null,
               "unit": "",
-              "description": "失败时接收具体原因。",
+              "description": "接收失败原因，依据布尔返回值判断本次结果。",
               "constraints": []
             }
           ],
@@ -64,7 +59,7 @@
             {
               "name": "",
               "type": "bool",
-              "description": "成功返回 true，输出为空时无需发送。失败返回 false 并填写 error。"
+              "description": "成功返回 true。输出为空表示当前无需发送。"
             }
           ]
         }
@@ -72,14 +67,14 @@
       "members": [],
       "errors": [
         {
-          "when": "席位未入席或编码失败",
-          "effect": "返回 false，不发送输出。"
+          "when": "席位未知、未入席、生成或编码失败",
+          "effect": "返回 false 并填写 error，不发送输出。页面生成后若无法可靠入队，不能跳过此页继续发送。"
         }
       ],
       "threading": "仅宿主在 Runtime 所属线程的模拟外安全点调用，依次处理完整帧。",
       "lifetime": "每个世界持有一个会话，释放场景和游戏模块前 Reset。传输缓冲由宿主持有，返回后不保留输入跨度。",
-      "usage": "生成初始名册或入席、离席、换控及权威运动的变化。只有接收者本人能收到已处理输入号。与对象确认分开推进，编码成功即更新该席位的发送记录。构建后按顺序可靠发送，无法入发送队列时结束连接，避免跳过帧。",
-      "example": "std::vector<std::uint8_t> bytes;\nif (!session.BuildPlayerFrame(peer, bytes, error)) return;\nif (!bytes.empty()) sendFrame(bytes);"
+      "usage": "每次最多生成一页，包含当前接收者可见的控制和运动变化。先可靠排入本页，再检查 HasPlayerPages 和 RosterReady。未完成的批次若失去授权，后续可用新批次重新开始。只向本人提供已处理输入号。",
+      "example": "std::vector<std::uint8_t> page;\nif (!session.BuildPlayerFrame(seat, page, error)) return;\nif (!page.empty()) {\n    // 宿主先可靠排入 page，失败时结束连接。\n}"
     }
   }
 }

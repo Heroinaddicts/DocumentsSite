@@ -84,10 +84,10 @@
           "required": true,
           "defaultValue": null,
           "unit": "人",
-          "min": "1",
+          "min": "0",
           "max": "1073741824",
           "enum": [],
-          "description": "选定配置的容量上限。"
+          "description": "显式 0 表示无固定人数上限，正数限制申请人数和实际在线人数。缺失或 null 无效。"
         },
         {
           "name": "transport",
@@ -151,7 +151,7 @@
       "cancel": "取消只停止等待，已经启动的服务端工作可以继续。",
       "usage": "核验发布快照和包摘要，返回私有绝对路径供 Monitor 使用。不得将私有路径返回 SDK，失败时不切换其他版本。",
       "exampleRequest": "{\"buildId\":\"sample\",\"profileId\":\"editor-local\"}",
-      "exampleResponse": "{\"root\":\"D:/Hosting/round-21/deploy/af2bdbe1aa9b6ec1e2ade1d694f41fc71a831d0268e9891562113d8a62add1bf/Package\",\"entrypoint\":\"GameSproutServer.exe\",\"arguments\":[\"--hosted\"],\"maxPlayers\":2,\"transport\":\"tcp\",\"packageDigest\":\"sha256:511333c6dd943e24a254162fc1263072eb219cec9115811dce4e686b8d63d072\"}",
+      "exampleResponse": "{\"root\":\"D:/Hosting/round-21/deploy/af2bdbe1aa9b6ec1e2ade1d694f41fc71a831d0268e9891562113d8a62add1bf/Package\",\"entrypoint\":\"GameSproutServer.exe\",\"arguments\":[\"--hosted\"],\"maxPlayers\":0,\"transport\":\"udp\",\"packageDigest\":\"sha256:511333c6dd943e24a254162fc1263072eb219cec9115811dce4e686b8d63d072\"}",
       "exampleEvent": ""
     }
   }

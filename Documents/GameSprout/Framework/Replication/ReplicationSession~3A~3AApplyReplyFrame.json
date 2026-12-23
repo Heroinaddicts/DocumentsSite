@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
       "signatures": [
         {
-          "line": 77,
+          "line": 95,
           "condition": "",
           "declaration": "bool ApplyReplyFrame(std::span<const std::uint8_t> bytes, std::string& error);",
           "parameters": [

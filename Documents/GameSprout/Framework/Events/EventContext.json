@@ -1,0 +1,48 @@
+{
+  "id": "fw-430127d0c232dd64",
+  "name": "EventContext",
+  "description": "描述客户端收到的事件在本连接的顺序、服务器时刻与本地目标。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutFramework::EventContext",
+      "header": "GameSproutFramework/Events.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Events.h",
+      "signatures": [
+        {
+          "line": 14,
+          "condition": "",
+          "declaration": "struct EventContext",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Sequence",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "当前入席连接的事件序号，从 1 开始。重连后独立编号。"
+        },
+        {
+          "name": "ServerStep",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "事件关联的成功服务器步。步外发送取最近成功步，首次成功步之前可为 0。"
+        },
+        {
+          "name": "Object",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "对象事件解析到的接收端 Runtime 实例 ID。玩家定向与广播事件均为 0。"
+        }
+      ],
+      "errors": [],
+      "threading": "在所属 Runtime 的脚本回调内同步调用。",
+      "lifetime": "上下文引用仅在本次事件回调有效。若需记录请复制数值，跨回调使用对象 ID 前重新检查本地对象。",
+      "usage": "在 ClientScript::OnEvent<T> 的双参数回调中读取。所有类型共用该收件连接的序号。单个订阅者可能只看到其中一部分，不能据此判断丢包。同一步中多次发送仍有各自的序号。",
+      "example": "struct Pulse { std::uint32_t Code = 0; };\nGSF_EVENT(Pulse, &Pulse::Code)\nstruct Display final : ClientScript<> {\n    std::uint32_t lastCode{};\n    std::uint64_t lastStep{};\n    bool listening{};\n    void OnInitialized(GameSproutRuntime::IGameSproutRuntime*) override {\n        listening = OnEvent<Pulse>([this](const EventContext& context,\n                                         const Pulse& pulse) {\n            lastCode = pulse.Code;\n            lastStep = context.ServerStep;\n        });\n    }\n};"
+    }
+  }
+}

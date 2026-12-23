@@ -1,0 +1,35 @@
+{
+  "id": "fd-08950628a5c751798e6f",
+  "name": "IReliableUdper::OnDisconnected",
+  "description": "已建立的可靠 UDP 连接结束。",
+  "order": 78,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IReliableUdper::OnDisconnected",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 469,
+          "condition": "",
+          "declaration": "virtual void OnDisconnected();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在网络实例所属线程调用。常规通知由该线程驱动 Update 时派发。",
+      "lifetime": "调用方持有回调对象，绑定期间保持地址稳定。Foundation 持有管道，终态回调前解除绑定。对象析构或网络实例退出时本端静默解绑。 回调参数只在当前调用内借用。",
+      "usage": "终态回调前管道已解绑。停止向旧连接提交消息，按需安排新连接。本回调没有断开原因参数。",
+      "example": "// 在对应的派生类中实现。\nbool ready = true;\nvoid OnDisconnected() override { ready = false; }"
+    }
+  }
+}

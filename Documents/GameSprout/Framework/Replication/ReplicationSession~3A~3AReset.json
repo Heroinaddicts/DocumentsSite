@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
       "signatures": [
         {
-          "line": 33,
+          "line": 65,
           "condition": "",
           "declaration": "void Reset() noexcept;",
           "parameters": [],
@@ -28,7 +28,7 @@
       "errors": [],
       "threading": "仅宿主在 Runtime 所属线程的模拟外安全点调用，依次处理完整帧。",
       "lifetime": "每个世界持有一个会话，释放场景和游戏模块前 Reset。传输缓冲由宿主持有，返回后不保留输入跨度。",
-      "usage": "同步派发内部调用时将清理推迟到派发退出。必须等清理完成后再销毁 Runtime、场景或脚本模块。空会话可以重复调用。",
+      "usage": "同步派发内部调用时将清理推迟到派发退出。必须等清理完成后再销毁 Runtime、场景或脚本模块。空会话可以重复调用。 服务器在脚本仍然可用时先调用 DrainPeers，避免遗漏正常离线通知。",
       "example": "session.Reset();"
     }
   }

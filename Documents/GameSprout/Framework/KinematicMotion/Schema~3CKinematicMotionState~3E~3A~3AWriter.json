@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
       "signatures": [
         {
-          "line": 55,
+          "line": 57,
           "condition": "",
           "declaration": "class Writer {\npublic:\n    explicit Writer(Detail::Draft<T>& draft);\n    [[nodiscard]] T Read() const noexcept;\n};",
           "parameters": [],

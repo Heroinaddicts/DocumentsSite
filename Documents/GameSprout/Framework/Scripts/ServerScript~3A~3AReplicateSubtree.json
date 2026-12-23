@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
       "signatures": [
         {
-          "line": 309,
+          "line": 381,
           "condition": "",
           "declaration": "void ReplicateSubtree() noexcept;",
           "parameters": [],

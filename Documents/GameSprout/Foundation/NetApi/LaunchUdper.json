@@ -1,0 +1,74 @@
+{
+  "id": "fd-2c6d992996e8d39ef12e",
+  "name": "LaunchUdper",
+  "description": "同步绑定普通 IPv4 UDP 端点。",
+  "order": 87,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::INetApi::LaunchUdper",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 520,
+          "condition": "",
+          "declaration": "virtual bool LaunchUdper(IUdper* udper, const std::string& localIp = \"0.0.0.0\", UInt16 localPort = 0) = 0;",
+          "parameters": [
+            {
+              "name": "udper",
+              "type": "IUdper*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "由调用方持有的未绑定回调对象。接入后保持地址稳定。",
+              "constraints": []
+            },
+            {
+              "name": "localIp",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "\"0.0.0.0\"",
+              "nullable": null,
+              "unit": "",
+              "description": "本机数字 IPv4 地址，省略使用 0.0.0.0 绑定所有接口。",
+              "constraints": []
+            },
+            {
+              "name": "localPort",
+              "type": "UInt16",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "",
+              "description": "本地端口，主机字节序。省略或传 0 由系统选择。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示端点已绑定。失败返回 false，不会收到此次启动的关闭回调。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "对象为空、已经绑定或网络实例不可用",
+          "effect": "启动同步返回 false 时无须等候异步结果。检查参数、绑定状态和网络实例后再试。"
+        }
+      ],
+      "threading": "在网络实例所属线程调用。常规通知由该线程驱动 Update 时派发。",
+      "lifetime": "调用方持有回调对象，绑定期间保持地址稳定。Foundation 持有管道，终态回调前解除绑定。对象析构或网络实例退出时本端静默解绑。",
+      "usage": "本地地址省略时绑定 0.0.0.0。端口省略或传 0 由系统分配，成功后读取 LocalPort，按需向不同数字 IPv4 地址发送数据报。",
+      "example": "bool Open(Foundation::INetApi& net, Foundation::IUdper& socket) {\n    return net.LaunchUdper(&socket, \"127.0.0.1\", 0);\n}"
+    }
+  }
+}

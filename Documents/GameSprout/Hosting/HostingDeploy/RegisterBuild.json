@@ -84,7 +84,7 @@
       "idempotency": "同一构建 ID 和相同清单会核验源包及已有快照，校验成功后复用。不同内容须换 ID。",
       "retry": "超时或断开后先 QueryBuild 核对完整清单，确认未登记后再用原清单重试。",
       "cancel": "取消只停止等待，已经启动的服务端工作可以继续。",
-      "usage": "只传清单路径。保持清单和同级 Package 可读且内容稳定，直至操作完成。确认 OK 后可回收源暂存目录。登记不会分配或启动游戏。",
+      "usage": "只传清单路径。保持清单和同级 Package 可读且内容稳定，直至操作完成。确认 OK 后可回收源暂存目录。登记不会分配或启动游戏。每个配置必须显式提供整数 maxPlayers。0 表示无固定人数上限，正数上限最多为 1073741824。缺失、null、负数或越界会返回 InvalidBuild。",
       "exampleRequest": "{\"manifest\":\"D:/Builds/round-21/HostingBuild.json\"}",
       "exampleResponse": "{\"buildId\":\"sample\"}",
       "exampleEvent": ""

@@ -1,0 +1,104 @@
+{
+  "id": "fw-4b17d062ea94621a",
+  "name": "CommandStream::FixedUpdate",
+  "description": "在当前固定步暂存一次服务器模拟或本机校正与预测。",
+  "order": 8,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::CommandStream::FixedUpdate",
+      "header": "GameSproutFramework/Commands.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Commands.h",
+      "signatures": [
+        {
+          "line": 150,
+          "condition": "",
+          "declaration": "[[nodiscard]] bool FixedUpdate(const PlayerView& players, ID object, const S& initial, Function reduce, bool publish = false) const;",
+          "parameters": [
+            {
+              "name": "players",
+              "type": "const PlayerView&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前脚本回调的 Players() 视图。服务器传 ServerPlayers，客户端传 ClientPlayers。",
+              "constraints": []
+            },
+            {
+              "name": "object",
+              "type": "ID",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本端 Runtime 对象实例 ID，类型为 std::uint64_t。传本端受控对象，不能传网络 ID 或席位。",
+              "constraints": []
+            },
+            {
+              "name": "initial",
+              "type": "const S&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "首次模拟的状态，之后不用于重置。每次调用仍须能编码且不超过 1536 字节。",
+              "constraints": []
+            },
+            {
+              "name": "reduce",
+              "type": "Function",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "非空函数指针 S (*)(const S&, const CommandStep<I>&)。不得改写世界、切换控制或发送消息。",
+              "constraints": []
+            },
+            {
+              "name": "publish",
+              "type": "bool",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "false",
+              "nullable": null,
+              "unit": "",
+              "description": "仅服务器生效。true 要求成功步即使没有新输入也发布权威状态。首次模拟和处理新批时自动发布。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示本步结果已暂存。只有物理成功且目标仍有效，结果才会对 Read 可见。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "视图已过期、处于释放阶段、调用者或目标不活跃、场景暂停、没有对应控制代或类型不匹配",
+          "effect": "返回 false，不能凭属性 Owner 身份访问这条流。"
+        },
+        {
+          "when": "不在固定步、同一步重复模拟、空函数、初值或规约结果无法编码或超出限制",
+          "effect": "返回 false，此次调用不产生可提交结果。"
+        },
+        {
+          "when": "物理失败",
+          "effect": "丢弃试算结果，不确认该批输入。检查下一步的提交结果。"
+        }
+      ],
+      "threading": "在 Runtime 固定步内同步调用规约函数。重演时可多次调用，禁止依赖墙钟或产生外部副作用。",
+      "lifetime": "CommandStream 本身无状态，可临时构造。服务按世界、入席与控制代次维护队列。离席、重连或换控后重新开始。 框架不跨调用保存函数指针。",
+      "usage": "两端每个受控对象每个固定步各调用一次。服务器每步至多处理一批，客户端以最新权威快照为起点重演尚未覆盖的历史，再推进当前步。输入、初值和结果按字段编码。规约函数只读值并返回新值，可能因校正或物理失败重复执行。奖励、音效与事件应在成功提交后另行处理。",
+      "example": "struct Dial { std::int32_t Direction = 0; };\nstruct Gauge { std::int32_t Value = 0; bool Enabled = false; };\nGSF_REQUEST(Dial, &Dial::Direction)\nGSF_REQUEST(Gauge, &Gauge::Value, &Gauge::Enabled)\nusing Controls = CommandStream<Dial, Gauge>;\nGauge Advance(const Gauge& old, const CommandStep<Dial>& step) {\n    Gauge next = old;\n    for (const CommandChange<Dial>& change : step.Changes)\n        if (change.Pressed & 1) next.Enabled = !next.Enabled;\n    if (step.Value.Direction == 1 && next.Value < 100) ++next.Value;\n    if (step.Value.Direction == -1 && next.Value > 0) --next.Value;\n    return next;\n}\nbool Tick(const PlayerView& players, std::uint64_t object) {\n    return Controls{}.FixedUpdate(players, object, Gauge{}, Advance);\n}"
+    }
+  }
+}

@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
       "signatures": [
         {
-          "line": 20,
+          "line": 22,
           "condition": "",
           "declaration": "struct KinematicMotionState {\n    std::uint64_t Generation = 0;\n    double FromX = 0;\n    double FromY = 0;\n    double FromZ = 0;\n    double ToX = 0;\n    double ToY = 0;\n    double ToZ = 0;\n    std::uint32_t Steps = 0;\n    std::uint32_t Elapsed = 0;\n    bool DrivesObject = false;\n    std::uint64_t Stream = 0;\n    [[nodiscard]] GameSproutRuntime::WorldPoint Start() const;\n    [[nodiscard]] GameSproutRuntime::WorldPoint Target() const;\n    [[nodiscard]] bool Moving() const;\n    [[nodiscard]] GameSproutRuntime::WorldPoint Position() const;\n};",
           "parameters": [],

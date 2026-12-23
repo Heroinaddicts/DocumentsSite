@@ -268,6 +268,12 @@ def collect(path, data, parent, scope=""):
             tag = "类型"
             yield from collect(path, data, node, scope + name + "::")
         elif kind in FUNCTIONS:
+            # A namespace may contain the definition of a class member. Its
+            # declaration belongs to the record, where access and overloads
+            # are already collected. Do not emit a namespace-level method.
+            if (parent.get("kind") == "NamespaceDecl" and kind in {"CXXMethodDecl", "CXXConversionDecl"}
+                    and node.get("parentDeclContextId") and node.get("previousDecl")):
+                continue
             if node.get("explicitlyDeleted"):
                 continue
             raw = signature(data, node, raw)

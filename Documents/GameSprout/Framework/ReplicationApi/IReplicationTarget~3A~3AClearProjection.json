@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/ReplicationApi.h",
       "signatures": [
         {
-          "line": 43,
+          "line": 46,
           "condition": "",
           "declaration": "virtual void ClearProjection() const noexcept = 0;",
           "parameters": [],

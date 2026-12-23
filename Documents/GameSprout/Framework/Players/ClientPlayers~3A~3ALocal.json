@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 439,
+          "line": 458,
           "condition": "",
           "declaration": "PlayerHandle Local() const;",
           "parameters": [],

@@ -1,7 +1,7 @@
 {
   "id": "fw-1a56d0f70ca24bc6",
   "name": "ReplicationSession::BeginClient",
-  "description": "为已加载的场景建立 Client 域复制会话。",
+  "description": "按世界、实际席位与预期玩家 ID 初始化客户端复制会话。",
   "order": 6,
   "api": {
     "C++": {
@@ -11,30 +11,30 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
       "signatures": [
         {
-          "line": 29,
+          "line": 59,
           "condition": "",
-          "declaration": "bool BeginClient(GameSproutRuntime::IGameSproutRuntime& runtime, GameSproutRuntime::IScene& scene, std::string_view sceneGuid, std::uint64_t peer, std::string& error);",
+          "declaration": "bool BeginClient(GRuntime::IGRuntime& runtime, GRuntime::IScene& scene, std::string_view sceneGuid, std::uint64_t peer, std::string& error);",
           "parameters": [
             {
               "name": "runtime",
-              "type": "GameSproutRuntime::IGameSproutRuntime&",
-              "direction": "inout",
+              "type": "GRuntime::IGRuntime&",
+              "direction": "in",
               "required": true,
               "defaultValue": null,
               "nullable": null,
               "unit": "",
-              "description": "已设置正确脚本执行域、当前不在执行中的 Runtime。",
+              "description": "宿主持有的当前运行时。",
               "constraints": []
             },
             {
               "name": "scene",
-              "type": "GameSproutRuntime::IScene&",
-              "direction": "inout",
+              "type": "GRuntime::IScene&",
+              "direction": "in",
               "required": true,
               "defaultValue": null,
               "nullable": null,
               "unit": "",
-              "description": "同一 Runtime 已加载的存活场景。",
+              "description": "运行时持有的空场景。尚未加载游戏树，允许纯本地挂件。",
               "constraints": []
             },
             {
@@ -44,15 +44,9 @@
               "required": true,
               "defaultValue": null,
               "nullable": null,
-              "unit": "字节",
-              "description": "两端一致的场景标识，非空、不含 NUL。",
-              "constraints": [
-                {
-                  "operator": "lte",
-                  "value": "128",
-                  "description": "最多 128 字节。"
-                }
-              ]
+              "unit": "",
+              "description": "与当前世界对应的场景标识，须和宿主使用的资源一致。",
+              "constraints": []
             },
             {
               "name": "peer",
@@ -62,17 +56,12 @@
               "defaultValue": null,
               "nullable": null,
               "unit": "",
-              "description": "从 1 开始的席位编号。",
+              "description": "同进程便捷重载的非零编号，同时作为席位和玩家 ID。",
               "constraints": [
                 {
-                  "operator": "gte",
-                  "value": "1",
-                  "description": "0 表示无席位。"
-                },
-                {
-                  "operator": "lte",
-                  "value": "MaxPlayers",
-                  "description": "当前上限为 32。"
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "零不能标识服务器上的玩家。"
                 }
               ]
             },
@@ -84,7 +73,7 @@
               "defaultValue": null,
               "nullable": null,
               "unit": "",
-              "description": "失败时接收具体原因。",
+              "description": "接收失败原因，依据布尔返回值判断本次结果。",
               "constraints": []
             }
           ],
@@ -92,7 +81,99 @@
             {
               "name": "",
               "type": "bool",
-              "description": "成功启动返回 true。失败返回 false 并填写 error。"
+              "description": "成功建立客户端会话返回 true。此时仍须接收场景和玩家名册。"
+            }
+          ]
+        },
+        {
+          "line": 61,
+          "condition": "",
+          "declaration": "bool BeginClient(GRuntime::IGRuntime& runtime, GRuntime::IScene& scene, std::string_view sceneGuid, std::uint64_t seat, std::uint64_t playerId, std::string& error);",
+          "parameters": [
+            {
+              "name": "runtime",
+              "type": "GRuntime::IGRuntime&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "宿主持有的当前运行时。",
+              "constraints": []
+            },
+            {
+              "name": "scene",
+              "type": "GRuntime::IScene&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "运行时持有的空场景。尚未加载游戏树，允许纯本地挂件。",
+              "constraints": []
+            },
+            {
+              "name": "sceneGuid",
+              "type": "std::string_view",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "与当前世界对应的场景标识，须和宿主使用的资源一致。",
+              "constraints": []
+            },
+            {
+              "name": "seat",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本世界内的非零席位。用宿主分配的值，不从玩家 ID 推算。",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "零表示无效身份。"
+                }
+              ]
+            },
+            {
+              "name": "playerId",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次操作对应的非零稳定玩家 ID。它可以跨连接保持不变。",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "零表示无效身份。"
+                }
+              ]
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收失败原因，依据布尔返回值判断本次结果。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功建立客户端会话返回 true。此时仍须接收场景和玩家名册。"
             }
           ]
         }
@@ -100,14 +181,14 @@
       "members": [],
       "errors": [
         {
-          "when": "重复启动、场景或标识无效、Runtime 正在执行、执行域不符或服务注册失败、席位越界",
-          "effect": "返回 false，已有会话不会被新会话替换。"
+          "when": "会话已经启动、席位或身份为零、场景或服务注册不符合要求",
+          "effect": "返回 false 并填写 error。检查本轮分配和场景，重新启动前先重置原会话。"
         }
       ],
       "threading": "仅宿主在 Runtime 所属线程的模拟外安全点调用，依次处理完整帧。",
-      "lifetime": "每个世界持有一个会话，释放场景和游戏模块前 Reset。传输缓冲由宿主持有，返回后不保留输入跨度。",
-      "usage": "连接确认本机席位后使用相同场景标识初始化，登记玩家服务和业务请求服务。首份对象基线先于玩家名册。已经启动的会话须先 Reset。",
-      "example": "ReplicationSession session;\nstd::string error;\nif (!session.BeginClient(runtime, scene, guid, peer, error)) return;"
+      "lifetime": "宿主持有 Runtime 和场景，直至会话 Reset。sceneGuid 仅在调用期间借用。",
+      "usage": "收到本次登录的有效席位分配后，提供未开始模拟的空场景，允许本地专用挂件。显式重载使用不同的席位和稳定 ID。便捷重载将 peer 同时作为这两个值。首批玩家名册完整应用后再读取 LocalPlayerId。",
+      "example": "if (!session.BeginClient(runtime, scene, sceneGuid, seat, playerId, error)) return;"
     }
   }
 }

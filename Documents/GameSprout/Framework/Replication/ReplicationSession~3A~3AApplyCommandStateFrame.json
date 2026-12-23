@@ -1,0 +1,63 @@
+{
+  "id": "fw-f87b17a849ef903d",
+  "name": "ReplicationSession::ApplyCommandStateFrame",
+  "description": "客户端宿主接收并处理一帧命令权威快照。",
+  "order": 36,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::ApplyCommandStateFrame",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 77,
+          "condition": "",
+          "declaration": "bool ApplyCommandStateFrame(std::span<const std::uint8_t> bytes, std::string& error);",
+          "parameters": [
+            {
+              "name": "bytes",
+              "type": "std::span<const std::uint8_t>",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次收到的完整帧，包含类型前缀。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败时查看具体原因。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "帧已处理或按协议安全忽略时返回 true，失败返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "世界或席位不符、帧损坏、流类型冲突、确认号越界、只确认批次一部分或时间锚点错误",
+          "effect": "返回 false，检查 error。不要将本帧当作成功业务操作。"
+        }
+      ],
+      "threading": "仅宿主在 Runtime 所属线程、模拟外的安全点处理，不能在脚本同步派发中重入。",
+      "lifetime": "每个世界由宿主持有一个 ReplicationSession。传输缓冲由调用者管理，输入跨度只在本次调用有效。释放场景或游戏模块前调用 Reset。",
+      "usage": "客户端先应用玩家名册并核对控制代。通过检查的权威快照留到下一次 CommandStream::FixedUpdate 用于校正。只有成功物理步才更新 Read 所见的确认进度。过期代次、取消之前的迟到确认或已处理过的快照可以成功忽略。按字段解码失败的校正不会交给项目规约函数。",
+      "example": "bool Receive(ReplicationSession& session, std::span<const std::uint8_t> bytes,\n             std::string& error) {\n    if (!ReplicationSession::IsCommandStateFrame(bytes)) return false;\n    return session.ApplyCommandStateFrame(bytes, error);\n}"
+    }
+  }
+}

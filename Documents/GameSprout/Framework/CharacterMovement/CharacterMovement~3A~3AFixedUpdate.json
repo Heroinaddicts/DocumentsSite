@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 518,
+          "line": 537,
           "condition": "",
           "declaration": "MovementStep FixedUpdate(const PlayerView&, ID object, float seconds, MovementSettings settings = {});",
           "parameters": [

@@ -1,0 +1,54 @@
+{
+  "id": "fw-568da0253cdff85b",
+  "name": "SampleStatus",
+  "description": "标识远端姿态采样命中样本、帧间插值或在历史边界停留。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "enum",
+      "symbol": "GameSproutFramework::SampleStatus",
+      "header": "GameSproutFramework/PlayerTime.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/PlayerTime.h",
+      "signatures": [
+        {
+          "line": 34,
+          "condition": "",
+          "declaration": "enum class SampleStatus { Exact, Interpolated, BeforeHistory, AfterHistory };",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Exact",
+          "type": "SampleStatus",
+          "value": "",
+          "description": "分数为 0，整步号与一个保留样本完全一致。"
+        },
+        {
+          "name": "Interpolated",
+          "type": "SampleStatus",
+          "value": "",
+          "description": "请求时刻位于相邻样本之间，位置插值，朝向沿较短弧旋转。"
+        },
+        {
+          "name": "BeforeHistory",
+          "type": "SampleStatus",
+          "value": "",
+          "description": "早于最早样本，返回最早姿态。"
+        },
+        {
+          "name": "AfterHistory",
+          "type": "SampleStatus",
+          "value": "",
+          "description": "晚于最新样本，返回最新姿态，不外推。"
+        }
+      ],
+      "errors": [],
+      "threading": "在所属 Runtime 的脚本回调内同步调用。",
+      "lifetime": "枚举按值传递。采样失败时不会填写状态。",
+      "usage": "仅在 ClientPlayers::SampleAt 返回 true 后使用。示例选择比估计服务器时间晚显示三步，历史不足时保留上一帧画面。延迟由项目选取。",
+      "example": "bool SampleRemote(const ClientPlayers& players, PlayerHandle remote,\n                  GameSproutRuntime::StateSync::Pose& displayed) {\n    ServerTimeEstimate now{};\n    if (!players.ServerTime(now) || now.Step < 3) return false;\n    SampleStatus status{};\n    GameSproutRuntime::StateSync::Pose sample{};\n    if (!players.SampleAt(remote, now.Step - 3, now.Fraction, sample, status))\n        return false;\n    if (status == SampleStatus::BeforeHistory) return false;\n    displayed = sample; // 晚于末帧时保持最后一个已知姿态。\n    return true;\n}"
+    }
+  }
+}

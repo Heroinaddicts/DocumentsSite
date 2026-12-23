@@ -1,0 +1,63 @@
+{
+  "id": "fw-d210755d7fc11308",
+  "name": "ReplicationSession::ApplyEventFrame",
+  "description": "客户端宿主接收并处理一帧服务器事件。",
+  "order": 42,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::ApplyEventFrame",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 86,
+          "condition": "",
+          "declaration": "bool ApplyEventFrame(std::span<const std::uint8_t> bytes, std::string& error);",
+          "parameters": [
+            {
+              "name": "bytes",
+              "type": "std::span<const std::uint8_t>",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次收到的完整帧，包含类型前缀。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败时查看具体原因。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "帧已处理或按协议安全忽略时返回 true，失败返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "缺少所需对象快照、未入席、连接代次不符、事件序号缺口、帧错误、匹配载荷无法解码或脚本派发失败",
+          "effect": "返回 false，检查 error。不要将本帧当作成功业务操作。"
+        }
+      ],
+      "threading": "仅宿主在 Runtime 所属线程、模拟外的安全点处理，不能在脚本同步派发中重入。",
+      "lifetime": "每个世界由宿主持有一个 ReplicationSession。传输缓冲由调用者管理，输入跨度只在本次调用有效。释放场景或游戏模块前调用 Reset。",
+      "usage": "客户端先应用本连接基线与玩家名册，再按收到顺序调用。同步派发给当时有效的 OnEvent<T> 订阅者。已停止脚本不补发，旧对象或控制代的通知不能交给新目标。回调期间不要重入收发。同序号重复帧、无匹配订阅或目标已消失时可能不调用任何脚本。",
+      "example": "bool Receive(ReplicationSession& session, std::span<const std::uint8_t> bytes,\n             std::string& error) {\n    if (!ReplicationSession::IsEventFrame(bytes)) return false;\n    return session.ApplyEventFrame(bytes, error);\n}"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "fd-0e1ad5d09d806ad3fbbe",
+  "name": "IReliableUdpServer::OnRelease",
+  "description": "监听意外终止时通知监听对象。",
+  "order": 83,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IReliableUdpServer::OnRelease",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 488,
+          "condition": "",
+          "declaration": "virtual void OnRelease() = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在网络实例所属线程调用。常规通知由该线程驱动 Update 时派发。",
+      "lifetime": "调用方持有监听对象，绑定期间保持地址稳定。Foundation 持有监听代理。显式 Release 或析构解除监听，已绑定会话由各自所有者继续管理。 回调参数只在当前调用内借用。",
+      "usage": "显式 Release 与网络实例销毁均不会触发本通知。检查监听状态并按需重新绑定。",
+      "example": "// 在对应的派生类中实现。\nbool stopped = false;\nvoid OnRelease() override { stopped = true; }"
+    }
+  }
+}

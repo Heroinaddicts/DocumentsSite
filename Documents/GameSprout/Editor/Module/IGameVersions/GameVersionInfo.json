@@ -65,7 +65,7 @@
           "name": "MaxPlayers",
           "type": "int",
           "value": "0",
-          "description": "人数上限。"
+          "description": "版本清单中明确记录的每实例人数上限。0 表示不限人数，正数限制本局可接纳的人数。"
         },
         {
           "name": "CreatedUtcMs",

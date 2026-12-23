@@ -1,0 +1,54 @@
+{
+  "id": "fw-f47c4fb971419a7c",
+  "name": "PeerTicket",
+  "description": "关联一次显式登录与其当前世界、席位、连接代次和稳定玩家 ID。",
+  "order": 131,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutFramework::PeerTicket",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 18,
+          "condition": "",
+          "declaration": "struct PeerTicket",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "World",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "签发票据的当前复制世界。"
+        },
+        {
+          "name": "Seat",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "宿主分配的非零内部席位。"
+        },
+        {
+          "name": "Generation",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "每次成功受理分配的连接代次，同席重入也会改变。"
+        },
+        {
+          "name": "PlayerId",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "本次登录绑定的稳定玩家 ID，与席位分开记录。"
+        }
+      ],
+      "errors": [],
+      "threading": "在拥有本会话的 Runtime 线程调用，避开模拟步和脚本重入。",
+      "lifetime": "按值保存，仅用于签发该票据的世界和本次连接。离线、替换或排空后不再有效。",
+      "usage": "宿主为每个连接保存 AddPeer 成功写出的值。操作前用 IsCurrentPeer 核实。票据可覆盖未入席阶段，玩家脚本另用 PlayerHandle。",
+      "example": "GameSproutFramework::PeerTicket ticket{};\nif (!session.AddPeer(seat, playerId, ticket, error)) return;"
+    }
+  }
+}

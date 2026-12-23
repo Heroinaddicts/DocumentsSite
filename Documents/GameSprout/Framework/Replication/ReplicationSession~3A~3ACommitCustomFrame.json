@@ -1,0 +1,74 @@
+{
+  "id": "fw-54d092bc3bd5dffe",
+  "name": "ReplicationSession::CommitCustomFrame",
+  "description": "可靠发送队列接纳消息后移除同一条队首记录。",
+  "order": 153,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::CommitCustomFrame",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 159,
+          "condition": "",
+          "declaration": "bool CommitCustomFrame(std::uint64_t peer, std::span<const std::uint8_t> bytes, std::string& error);",
+          "parameters": [
+            {
+              "name": "peer",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "服务器传当前连接的非零席位。客户端使用 0。",
+              "constraints": []
+            },
+            {
+              "name": "bytes",
+              "type": "std::span<const std::uint8_t>",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "成功放入可靠队列的原始预览帧，必须与队首预览逐字节一致。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收失败原因，依据布尔返回值判断本次结果。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "匹配当前预览并推进发送序号时返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有对应预览、帧为空、字节不匹配、重复提交或名册不可用",
+          "effect": "返回 false。若数据已交付可靠队列，按当前连接错误处理，不能重复发送。"
+        }
+      ],
+      "threading": "在拥有本会话的 Runtime 线程调用，避开模拟步和脚本重入。",
+      "lifetime": "宿主持有会话和帧存储。输入跨度仅借用到本次调用返回，释放场景或游戏模块前重置会话。",
+      "usage": "使用 BuildCustomFrame 对相同接收者产生的原始完整字节。仅在可靠队列成功接纳后调用一次，避免向后跳帧。",
+      "example": "std::vector<std::uint8_t> frame;\nif (!session.BuildCustomFrame(peer, frame, error) || frame.empty()) return;\n// enqueue 是宿主提供的可靠入队操作。\nif (!enqueue(frame)) return;\nif (!session.CommitCustomFrame(peer, frame, error)) return;"
+    }
+  }
+}

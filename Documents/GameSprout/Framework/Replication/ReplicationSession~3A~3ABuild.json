@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
       "signatures": [
         {
-          "line": 45,
+          "line": 103,
           "condition": "",
           "declaration": "bool Build(std::uint64_t peer, std::vector<std::uint8_t>& frame, std::string& error);",
           "parameters": [
@@ -29,11 +29,6 @@
                   "operator": "gte",
                   "value": "1",
                   "description": "0 表示无席位。"
-                },
-                {
-                  "operator": "lte",
-                  "value": "MaxPlayers",
-                  "description": "当前上限为 32。"
                 }
               ]
             },
@@ -78,7 +73,7 @@
       ],
       "threading": "仅宿主在 Runtime 所属线程的模拟外安全点调用，依次处理完整帧。",
       "lifetime": "每个世界持有一个会话，释放场景和游戏模块前 Reset。传输缓冲由宿主持有，返回后不保留输入跨度。",
-      "usage": "每席最多一帧在途。在确认前重建会重复原始字节，若撤权使旧帧作废则重新建立基线。建议等待 Ack 并用 HasPendingFrame 判断是否仍有在途帧。",
+      "usage": "每席最多一帧在途。在确认前重建会重复原始字节，若撤权使旧帧作废则重新建立基线。建议等待 Ack 并用 HasPendingFrame 判断是否仍有在途帧。 事件需要本次规则提交后的新捕获。新捕获即使返回空增量也能标记相关状态已发布，重复构建旧在途帧无法标记新的事件。",
       "example": "std::vector<std::uint8_t> frame;\nif (!session.Build(peer, frame, error)) return;\nif (!frame.empty()) sendFrame(frame);"
     }
   }

@@ -1,0 +1,84 @@
+{
+  "id": "fw-581bfa09b18e15a4",
+  "name": "CommandSnapshot",
+  "description": "复制最近一次成功提交的流状态、处理进度及本次校正信息。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutFramework::CommandSnapshot",
+      "header": "GameSproutFramework/Commands.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Commands.h",
+      "signatures": [
+        {
+          "line": 28,
+          "condition": "",
+          "declaration": "template<class S> struct CommandSnapshot",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "State",
+          "type": "S",
+          "value": "{}",
+          "description": "服务器的已提交状态，或客户端采纳权威值并完成重演和预测后的状态。"
+        },
+        {
+          "name": "Sequence",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "此快照应用到的输入序号。客户端尚未确认的本机输入也可计入。"
+        },
+        {
+          "name": "ProcessedThrough",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "服务器已处理或客户端已采纳确认的最后一个输入序号。包含已作中性处理的变化。"
+        },
+        {
+          "name": "ClientStep",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "本地流成功模拟步号。服务器侧可由已消费的客户端步及随后持续模拟步数得到。"
+        },
+        {
+          "name": "ServerStep",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "服务器实际成功步，或客户端已采纳的最近权威步，未采纳时为 0。"
+        },
+        {
+          "name": "ReplayCount",
+          "type": "std::size_t",
+          "value": "0",
+          "description": "本次成功模拟重演的历史步数，不含当前新预测步。"
+        },
+        {
+          "name": "Rebased",
+          "type": "bool",
+          "value": "false",
+          "description": "历史不足以完整重演时，改用权威基线重新预测。"
+        },
+        {
+          "name": "Expired",
+          "type": "bool",
+          "value": "false",
+          "description": "本步处理或采纳的权威结果包含过期或解码无效的输入。"
+        },
+        {
+          "name": "Cancelled",
+          "type": "bool",
+          "value": "false",
+          "description": "本步涉及取消或采纳了取消结果，不能据此推断之后的按键状态。"
+        }
+      ],
+      "errors": [],
+      "threading": "在所属 Runtime 的脚本回调内同步调用。",
+      "lifetime": "调用者持有快照副本。换控、离席、重连后不要将旧副本当作新控制代的状态。",
+      "usage": "通过 CommandStream<I, S>::Read 取得。客户端的 State 已包含本机预测，ProcessedThrough 才是已采纳的权威确认边界。不能用 Sequence 的增长次数代替经过的固定步数。",
+      "example": "struct Dial { std::int32_t Direction = 0; };\nstruct Gauge { std::int32_t Value = 0; bool Enabled = false; };\nGSF_REQUEST(Dial, &Dial::Direction)\nGSF_REQUEST(Gauge, &Gauge::Value, &Gauge::Enabled)\nusing Controls = CommandStream<Dial, Gauge>;\nbool Inspect(const PlayerView& players, std::uint64_t object, Gauge& shown) {\n    CommandSnapshot<Gauge> snapshot{};\n    if (!Controls{}.Read(players, object, snapshot)) return false;\n    shown = snapshot.State;\n    return true;\n}"
+    }
+  }
+}

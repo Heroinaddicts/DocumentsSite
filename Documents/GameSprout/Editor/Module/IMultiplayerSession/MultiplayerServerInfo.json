@@ -77,7 +77,7 @@
           "name": "Players",
           "type": "int",
           "value": "-1",
-          "description": "服务器报告的人数，负值为未知。"
+          "description": "服务器报告的在线人数，可能超过本机启动数 ClientCount。报告前为 -1。"
         },
         {
           "name": "CanStop",

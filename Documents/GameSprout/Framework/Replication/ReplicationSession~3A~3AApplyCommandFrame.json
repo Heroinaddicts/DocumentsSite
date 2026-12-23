@@ -1,0 +1,74 @@
+{
+  "id": "fw-766f45da7a773f6e",
+  "name": "ReplicationSession::ApplyCommandFrame",
+  "description": "服务器宿主接收并处理一帧类型化输入。",
+  "order": 33,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::ApplyCommandFrame",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 74,
+          "condition": "",
+          "declaration": "bool ApplyCommandFrame(std::uint64_t peer, std::span<const std::uint8_t> bytes, std::string& error);",
+          "parameters": [
+            {
+              "name": "peer",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "服务器侧当前已入席连接的席位号，由宿主根据连接指定。",
+              "constraints": []
+            },
+            {
+              "name": "bytes",
+              "type": "std::span<const std::uint8_t>",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次收到的完整帧，包含类型前缀。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败时查看具体原因。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "帧已处理或按协议安全忽略时返回 true，失败返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "错席、错世界、未入席、结构或校验错误、序号缺口、类型冲突或队列已满",
+          "effect": "返回 false，检查 error。不要将本帧当作成功业务操作。"
+        }
+      ],
+      "threading": "仅宿主在 Runtime 所属线程、模拟外的安全点处理，不能在脚本同步派发中重入。",
+      "lifetime": "每个世界由宿主持有一个 ReplicationSession。传输缓冲由调用者管理，输入跨度只在本次调用有效。释放场景或游戏模块前调用 Reset。",
+      "usage": "连接提供真实席位。检查世界、入席代次、控制代次、类型标识与序号。每个成功固定步至多处理一批。入队不等于权威确认，完成模拟后再由 BuildCommandStateFrame 发布结果。已收到的批次和失效控制代的帧可以成功忽略。",
+      "example": "bool Receive(ReplicationSession& session, std::uint64_t peer, std::span<const std::uint8_t> bytes,\n             std::string& error) {\n    if (!ReplicationSession::IsCommandFrame(bytes)) return false;\n    return session.ApplyCommandFrame(peer, bytes, error);\n}"
+    }
+  }
+}

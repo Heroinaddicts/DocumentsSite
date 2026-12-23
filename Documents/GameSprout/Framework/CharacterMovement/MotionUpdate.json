@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 54,
+          "line": 55,
           "condition": "",
           "declaration": "enum class MotionUpdate { None, Initial, Transition, Verification, Terminal };",
           "parameters": [],

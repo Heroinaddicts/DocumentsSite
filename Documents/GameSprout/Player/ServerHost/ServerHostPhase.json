@@ -8,7 +8,7 @@
       "kind": "enum",
       "symbol": "GameSproutHost::ServerHostPhase",
       "header": "GameSproutHost/ServerHostApi.h",
-      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ServerHostApi.h",
+      "source": "GameSprout/GPlayer/Api/GameSproutHost/ServerHostApi.h",
       "signatures": [
         {
           "line": 44,

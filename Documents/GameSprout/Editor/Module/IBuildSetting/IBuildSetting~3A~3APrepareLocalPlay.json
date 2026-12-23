@@ -2,7 +2,7 @@
   "id": "edmod-3ff1be0049dd088892bd",
   "name": "IBuildSetting::PrepareLocalPlay",
   "description": "冻结已保存主场景和项目输入，返回一次性本机组包函数。",
-  "order": 218,
+  "order": 219,
   "api": {
     "C++": {
       "kind": "method",
@@ -11,7 +11,7 @@
       "source": "GameSprout/Module/Interface/IBuildSetting.h",
       "signatures": [
         {
-          "line": 218,
+          "line": 219,
           "condition": "",
           "declaration": "virtual bool PrepareLocalPlay(int clientCount, LocalPlayBuild& out, std::string& error);",
           "parameters": [
@@ -23,12 +23,17 @@
               "defaultValue": null,
               "nullable": null,
               "unit": "",
-              "description": "本局预计同时连接的客户端数量。",
+              "description": "本局启动的本机客户端进程数。调试包始终明确写入 maxPlayers=0，表示联机人数不限。",
               "constraints": [
                 {
                   "operator": "gte",
                   "value": "1",
-                  "description": "至少需要一个客户端。"
+                  "description": "至少启动一个本机客户端。"
+                },
+                {
+                  "operator": "lte",
+                  "value": "32",
+                  "description": "本次最多启动 32 个本机客户端。"
                 }
               ]
             },

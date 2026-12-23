@@ -23,7 +23,7 @@
           "name": "Index",
           "type": "int",
           "value": "0",
-          "description": "从1起算的客户端编号。"
+          "description": "从 1 起算的本机启动序号，仅用于区分进程。"
         },
         {
           "name": "Pid",
@@ -35,25 +35,37 @@
           "name": "Connected",
           "type": "bool",
           "value": "false",
-          "description": "已收到匹配的连接回执。"
+          "description": "本机进程已确认连接，退出或被新登录替换后为 false。"
         },
         {
           "name": "State",
           "type": "std::string",
           "value": "",
-          "description": "进程或连接阶段。"
+          "description": "进程或连接阶段。入场前主动退出记为 Exited，登录被替换且正常退出记为 Replaced。两者都保留本局其他客户端和服务器。"
         },
         {
           "name": "Error",
           "type": "std::string",
           "value": "",
           "description": "失败诊断。"
+        },
+        {
+          "name": "PlayerId",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "内置联机在本世界中分配的非零玩家标识。同一玩家重新登录沿用该值，自定义 Host 为 0。"
+        },
+        {
+          "name": "LoginAttempt",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "本进程本次登录的非零标识，每次登录重新分配。自定义 Host 为 0。"
         }
       ],
       "errors": [],
       "threading": "可以在持有独立值的线程上使用。共享可变数据时由调用方同步。",
       "lifetime": "按值保存，嵌入的标识仍需在对应资源代次或场景中重新核对。",
-      "usage": "本机Hosting跟随编辑器，远程控制器仅属于一局。状态始终对应所选ServerId，Active清除前不要重复启动。",
+      "usage": "入场中或连接后，只有本进程的替换回执与 Index、实例、PlayerId 和 LoginAttempt 全部匹配且进程以零码正常退出，才记为 Replaced。缺少回执的意外退出或崩溃仍报告失败。",
       "example": "void inspect(const MultiplayerClientInfo& data) {\n    const auto& field1 = data.Index;\n    const auto& field2 = data.Pid;\n    const auto& field3 = data.Connected;\n}"
     }
   }

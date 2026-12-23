@@ -2,7 +2,7 @@
   "id": "edmod-c0014993668632d0b29d",
   "name": "WindowsServerBuildSettings",
   "description": "为Windows配置单独指定托管服务器包参数。",
-  "order": 73,
+  "order": 74,
   "api": {
     "C++": {
       "kind": "type",
@@ -11,7 +11,7 @@
       "source": "GameSprout/Module/Interface/IBuildSetting.h",
       "signatures": [
         {
-          "line": 73,
+          "line": 74,
           "condition": "",
           "declaration": "struct WindowsServerBuildSettings",
           "parameters": [],
@@ -40,8 +40,8 @@
         {
           "name": "MaxPlayers",
           "type": "int",
-          "value": "16",
-          "description": "每实例玩家上限。"
+          "value": "0",
+          "description": "每实例玩家上限。必须显式填写，0 表示不限人数，1 至 1073741824 表示有限上限。"
         },
         {
           "name": "CpuMillis",

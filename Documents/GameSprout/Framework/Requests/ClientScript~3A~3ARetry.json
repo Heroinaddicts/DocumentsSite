@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
       "signatures": [
         {
-          "line": 399,
+          "line": 514,
           "condition": "",
           "declaration": "bool Retry(const PendingRequest& pending);",
           "parameters": [

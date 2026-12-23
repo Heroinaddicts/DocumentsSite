@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
       "signatures": [
         {
-          "line": 579,
+          "line": 694,
           "condition": "",
           "declaration": "template<auto Member, class F> [[nodiscard]] AttributeSubscription Observe(F callback);",
           "parameters": [

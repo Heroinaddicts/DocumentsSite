@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
       "signatures": [
         {
-          "line": 75,
+          "line": 195,
           "condition": "",
           "declaration": "bool ApplyRequestFrame(std::uint64_t peer, std::span<const std::uint8_t> bytes, std::string& error);",
           "parameters": [
@@ -29,11 +29,6 @@
                   "operator": "gte",
                   "value": "1",
                   "description": "0 表示无席位。"
-                },
-                {
-                  "operator": "lte",
-                  "value": "MaxPlayers",
-                  "description": "当前上限为 32。"
                 }
               ]
             },

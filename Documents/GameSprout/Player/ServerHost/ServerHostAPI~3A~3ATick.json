@@ -8,16 +8,16 @@
       "kind": "callback",
       "symbol": "GameSproutHost::ServerHostAPI::Tick",
       "header": "GameSproutHost/ServerHostApi.h",
-      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ServerHostApi.h",
+      "source": "GameSprout/GPlayer/Api/GameSproutHost/ServerHostApi.h",
       "signatures": [
         {
           "line": 73,
           "condition": "",
-          "declaration": "void (*Tick)(GameSproutRuntime::IGameSproutRuntime*, void* state, ServerHostPhase, ServerHostStatus&) noexcept = nullptr;",
+          "declaration": "void (*Tick)(GRuntime::IGRuntime*, void* state, ServerHostPhase, ServerHostStatus&) noexcept = nullptr;",
           "parameters": [
             {
               "name": "",
-              "type": "GameSproutRuntime::IGameSproutRuntime*",
+              "type": "GRuntime::IGRuntime*",
               "direction": "in",
               "required": true,
               "defaultValue": null,
@@ -91,7 +91,7 @@
       "threading": "宿主在 Runtime 所属线程串行调用，避开 Runtime 内部回调。项目应及时返回，不能让异常越过动态库边界。",
       "lifetime": "state 由项目持有至 Stop。宿主为每次调用提供新的输出对象。失败文本由项目持有，必须有效到下一次回调开始前。宿主需在下一次回调（包括 Stop）前复制所需文本。",
       "usage": "宿主在固定步结束后传入当前阶段。每次只依据当次 phase 决定是否接纳新玩家，不能沿用上一轮授权。Start 和 Starting 阶段人数必须为 0，可从 Starting 变为 Ready，之后一直报告 Ready，直到开始排空。Serving 阶段须报告 Ready 和实际人数。Draining 阶段先拒绝新连接，清理完成且人数为 0 时报告 Drained。任何阶段可报 Failed。",
-      "example": "#include <GameSproutHost/ServerHostApi.h>\n\nusing namespace GameSproutHost;\n// 宿主片段，仅在会话仍可推进时调用。调用方立即检查返回的状态。\nServerHostStatus Advance(const ServerHostAPI& table,\n                       GameSproutRuntime::IGameSproutRuntime& runtime,\n                       void* project, ServerHostPhase phase) {\n    ServerHostStatus status{};\n    table.Tick(&runtime, project, phase, status);\n    return status;\n}"
+      "example": "#include <GameSproutHost/ServerHostApi.h>\n\nusing namespace GameSproutHost;\n// 宿主片段，仅在会话仍可推进时调用。调用方立即检查返回的状态。\nServerHostStatus Advance(const ServerHostAPI& table,\n                       GRuntime::IGRuntime& runtime,\n                       void* project, ServerHostPhase phase) {\n    ServerHostStatus status{};\n    table.Tick(&runtime, project, phase, status);\n    return status;\n}"
     }
   }
 }

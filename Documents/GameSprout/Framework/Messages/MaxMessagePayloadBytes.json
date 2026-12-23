@@ -1,0 +1,29 @@
+{
+  "id": "fw-c040e5e9af9f17bd",
+  "name": "MaxMessagePayloadBytes",
+  "description": "单条自定义消息的最大载荷为 64 KiB。",
+  "order": 100,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "GameSproutFramework::MaxMessagePayloadBytes",
+      "header": "GameSproutFramework/Messages.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Messages.h",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
+          "declaration": "inline constexpr std::size_t MaxMessagePayloadBytes = 64 * 1024;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期常量，读取没有线程限制。",
+      "lifetime": "头文件内联常量，不持有缓冲区。",
+      "usage": "按字节检查编码结果。空载荷允许写 nullptr 和 0。消息头、分帧和收发队列分别计量。",
+      "example": "if (payload.size() > GameSproutFramework::MaxMessagePayloadBytes) return;"
+    }
+  }
+}

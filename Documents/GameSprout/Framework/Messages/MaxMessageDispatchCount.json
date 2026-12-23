@@ -1,0 +1,29 @@
+{
+  "id": "fw-66a7ba345e21f327",
+  "name": "MaxMessageDispatchCount",
+  "description": "每次为一条已入席连接派发自定义消息的条数上限为 16。",
+  "order": 101,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "GameSproutFramework::MaxMessageDispatchCount",
+      "header": "GameSproutFramework/Messages.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Messages.h",
+      "signatures": [
+        {
+          "line": 17,
+          "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
+          "declaration": "inline constexpr std::size_t MaxMessageDispatchCount = 16;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期常量，读取没有线程限制。",
+      "lifetime": "头文件内联常量，不持有连接或队列。",
+      "usage": "宿主每轮按连接调用一次 DispatchMessages。条数和 MaxMessageDispatchBytes 共同约束每次派发，未处理的队首留在后续轮次。",
+      "example": "constexpr auto perConnection = GameSproutFramework::MaxMessageDispatchCount;"
+    }
+  }
+}

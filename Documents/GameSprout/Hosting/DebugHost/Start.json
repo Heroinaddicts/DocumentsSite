@@ -7,12 +7,12 @@
     "C++": {
       "kind": "constant",
       "symbol": "gamesprout::hosting::debug_host::Start",
-      "header": "DebugHost.hpp",
-      "source": "Backup/sdk/cpp/include/GameSproutHosting/DebugHost.hpp",
+      "header": "GameSproutHosting/DebugHost.hpp",
+      "source": "GameSproutHosting@7b1e87990eec9da376ed1d3187b04b13280d2edb/Backup/sdk/cpp/include/GameSproutHosting/DebugHost.hpp",
       "signatures": [
         {
-          "line": 10,
-          "condition": "",
+          "line": 11,
+          "condition": "远程 Windows 调试包，应用 GameSprout/Tools/HostingBundle/debug_players.patch",
           "declaration": "inline constexpr char Start[] = \"start\"; // op, requestId, buildId, profileId, players, gamePorts, gameDirectIPv4",
           "parameters": [],
           "returns": []
@@ -41,13 +41,13 @@
           "name": "profileId",
           "type": "string",
           "value": "",
-          "description": "包内 TCP 游戏服配置标识，字符约束同 requestId。"
+          "description": "包内 UDP 游戏服配置标识，字符约束同 requestId。"
         },
         {
           "name": "players",
           "type": "int",
           "value": "",
-          "description": "申请人数 1 至 32，不能超过配置上限。"
+          "description": "本次要求启动的客户端数，1 至 32。配置的 maxPlayers 必填，0 表示无固定人数上限，正数须至少等于这次申请数。"
         },
         {
           "name": "gamePorts",
@@ -82,7 +82,7 @@
       ],
       "threading": "助手运行在独立进程。Editor 后台串行写 stdin，持续读取 stdout，禁用终端分配。",
       "lifetime": "每次进程只服务一局。控制阶段每行一个紧凑 UTF-8 JSON 对象，以 LF 结束。等待终态和进程退出后，只清理本局独占文件。",
-      "usage": "Windows 就绪或 Linux 返回 PUBLISHED 后发送一次，立即开始保活。远程监听留空时 Editor 发送 0.0.0.0。该值只用于绑定所有 IPv4 网卡，Player 使用独立的可达地址和 Ready.port。游戏流量明文，限定受信网络。包与配置必须匹配，不能混用常驻管理 SDK 请求。",
+      "usage": "Windows 就绪或 Linux 返回 PUBLISHED 后发送一次，立即开始保活。远程监听留空时 Editor 发送 0.0.0.0。该值只用于绑定所有 IPv4 网卡，Player 使用独立的可达地址和 Ready.port。游戏流量明文，限定受信网络。包与配置必须匹配，不能混用常驻管理 SDK 请求。后续在线人数由 Ready.players 报告，可超过此次申请数。",
       "example": "// 向本局助手重定向的标准输入写一行并刷新。\ninput << R\"({\"op\":\"start\",\"requestId\":\"run-1\",\"buildId\":\"b102\",\"profileId\":\"encounter\",\"players\":2,\"gamePorts\":\"50000-50021,50023-51000\",\"gameDirectIPv4\":\"0.0.0.0\"})\" << '\\n' << std::flush;"
     }
   }

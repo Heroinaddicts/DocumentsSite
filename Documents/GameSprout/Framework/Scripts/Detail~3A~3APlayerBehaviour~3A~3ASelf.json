@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
       "signatures": [
         {
-          "line": 204,
+          "line": 206,
           "condition": "",
           "declaration": "[[nodiscard]] std::uint64_t Self() const noexcept;",
           "parameters": [],

@@ -2,7 +2,7 @@
   "id": "edmod-425738e8b3bde69fae65",
   "name": "IReusableLocalPlay::PrepareReusableLocalPlay",
   "description": "为Windows联调准备带输入键复用能力的一次性构建函数。",
-  "order": 192,
+  "order": 193,
   "api": {
     "C++": {
       "kind": "method",
@@ -11,7 +11,7 @@
       "source": "GameSprout/Module/Interface/IBuildSetting.h",
       "signatures": [
         {
-          "line": 192,
+          "line": 193,
           "condition": "",
           "declaration": "virtual bool PrepareReusableLocalPlay(int clientCount, ReusablePlayBuild& out, std::string& error) = 0;",
           "parameters": [
@@ -23,12 +23,17 @@
               "defaultValue": null,
               "nullable": null,
               "unit": "",
-              "description": "本局预计同时连接的客户端数量。",
+              "description": "本局启动的本机客户端进程数。调试包始终明确写入 maxPlayers=0，表示联机人数不限。仅修改启动数可复用已验证的运行包。",
               "constraints": [
                 {
                   "operator": "gte",
                   "value": "1",
-                  "description": "至少需要一个客户端。"
+                  "description": "至少启动一个本机客户端。"
+                },
+                {
+                  "operator": "lte",
+                  "value": "32",
+                  "description": "本次最多启动 32 个本机客户端。"
                 }
               ]
             },

@@ -1,7 +1,7 @@
 {
   "id": "fw-0b24940b79a271b9",
   "name": "ClientPlayers",
-  "description": "提供本机玩家、模型绑定和输入意图接口。",
+  "description": "在表现脚本中查询本机玩家、估计服务器时间、采样远端姿态并提交输入。",
   "order": 30,
   "api": {
     "C++": {
@@ -11,9 +11,9 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 436,
-          "condition": "",
-          "declaration": "class ClientPlayers final : public PlayerView {\npublic:\n    using PlayerView::PlayerView;\n    PlayerHandle Local() const;\n    bool BindPresentation(PlayerHandle player, std::uint64_t object) const;\n    bool UnbindPresentation(PlayerHandle player, std::uint64_t object) const;\n    bool SubmitInput(PlayerInput value) const;\n};",
+          "line": 456,
+          "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
+          "declaration": "class ClientPlayers final : public PlayerView",
           "parameters": [],
           "returns": []
         }
@@ -22,7 +22,7 @@
       "errors": [],
       "threading": "在当前脚本获派的 Runtime 回调内调用。",
       "lifetime": "每次进入回调重新取 Players()。只跨帧保存值，并在换世界或重连时重新核对身份。",
-      "usage": "从 ClientScript 的 Players() 取得。不要把普通成员或单机 Local 角色当成已联网玩家。",
+      "usage": "从 ClientScript 的 Players() 取得。不要把普通成员或单机 Local 角色当成已联网玩家。 ServerTime 可估计当前服务器步。SampleAt 按指定服务器时刻读取远端历史姿态。 LocalPlayerId 返回稳定 ID，Local 返回当前句柄。",
       "example": "auto players = Players();\nconst auto me = players.Local();"
     }
   }

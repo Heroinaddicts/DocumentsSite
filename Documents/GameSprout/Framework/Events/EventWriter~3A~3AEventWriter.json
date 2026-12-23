@@ -1,0 +1,29 @@
+{
+  "id": "fw-2d6c0b21f61b126f",
+  "name": "EventWriter::EventWriter",
+  "description": "默认构造一个未绑定规则回调的空事件句柄。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::EventWriter::EventWriter",
+      "header": "GameSproutFramework/Events.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Events.h",
+      "signatures": [
+        {
+          "line": 92,
+          "condition": "",
+          "declaration": "EventWriter() = default;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可按值默认构造。",
+      "lifetime": "默认构造不持有连接、脚本或场景资源。",
+      "usage": "空句柄不能发送。需要发送时，在规则回调中通过 ServerScript::Events() 获取当前有效句柄。",
+      "example": "struct Pulse { std::uint32_t Code = 0; };\nGSF_EVENT(Pulse, &Pulse::Code)\nbool EmptyWriter() {\n    EventWriter empty;\n    return empty.Broadcast(Pulse{1}); // 返回 false\n}"
+    }
+  }
+}

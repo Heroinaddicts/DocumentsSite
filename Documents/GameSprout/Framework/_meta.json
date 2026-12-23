@@ -1,6 +1,6 @@
 {
   "id": "fw-b88de8aa5149d8eb",
   "name": "Framework",
-  "description": "游戏规则与表现脚本、属性事务、玩家和运动。Replication 是宿主专用会话，ReplicationApi 提供跨模块的值接口。",
+  "description": "游戏规则与表现脚本、属性事务、玩家身份、运动、类型化输入、服务器时钟、请求与事件。Replication 只供宿主使用。 支持项目自定义字节消息与玩家登录、重连和离线事件。",
   "order": 50
 }

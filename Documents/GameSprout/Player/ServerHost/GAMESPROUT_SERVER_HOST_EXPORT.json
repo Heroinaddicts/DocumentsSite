@@ -8,7 +8,7 @@
       "kind": "macro",
       "symbol": "GAMESPROUT_SERVER_HOST_EXPORT",
       "header": "GameSproutHost/ServerHostApi.h",
-      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ServerHostApi.h",
+      "source": "GameSprout/GPlayer/Api/GameSproutHost/ServerHostApi.h",
       "signatures": [
         {
           "line": 11,

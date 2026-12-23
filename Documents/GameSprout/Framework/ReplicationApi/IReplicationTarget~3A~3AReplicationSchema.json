@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/ReplicationApi.h",
       "signatures": [
         {
-          "line": 38,
+          "line": 41,
           "condition": "",
           "declaration": "virtual std::uint64_t ReplicationSchema() const noexcept = 0;",
           "parameters": [],

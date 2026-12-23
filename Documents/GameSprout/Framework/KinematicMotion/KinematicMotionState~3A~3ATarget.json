@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
       "signatures": [
         {
-          "line": 28,
+          "line": 30,
           "condition": "",
           "declaration": "[[nodiscard]] GameSproutRuntime::WorldPoint Target() const;",
           "parameters": [],

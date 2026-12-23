@@ -1,0 +1,29 @@
+{
+  "id": "fd-387b5342ec73f9127785",
+  "name": "IReliableUdper",
+  "description": "主动或被动可靠 UDP 会话，一次收发一条有序消息。",
+  "order": 79,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::IReliableUdper",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 440,
+          "condition": "",
+          "declaration": "class IReliableUdper : public IReliableUdpSocket {\npublic:\n    ~IReliableUdper() override;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在网络实例所属线程调用。常规通知由该线程驱动 Update 时派发。",
+      "lifetime": "调用方持有回调对象，绑定期间保持地址稳定。Foundation 持有管道，终态回调前解除绑定。对象析构或网络实例退出时本端静默解绑。",
+      "usage": "实现 OnReceive。主动端使用 LaunchReliableUdper，被动端由服务工厂提供。等待 OnConnected 后再发送。每条连接单独管理暂停和关闭。",
+      "example": "struct Peer final : Foundation::IReliableUdper {\n    int lastSize = 0;\n    void OnReceive(const void*, int size) override { lastSize = size; }\n};"
+    }
+  }
+}

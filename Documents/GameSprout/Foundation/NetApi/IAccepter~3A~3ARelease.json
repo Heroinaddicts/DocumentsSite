@@ -1,7 +1,7 @@
 {
   "id": "fd-055e51b1e93d54042c3e",
   "name": "IAccepter::Release",
-  "description": "解除监听与 TCP 服务的关联。",
+  "description": "解除监听与 TCP 或可靠 UDP 服务的关联。",
   "order": 3,
   "api": {
     "C++": {

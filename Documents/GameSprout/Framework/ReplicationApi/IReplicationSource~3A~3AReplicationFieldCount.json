@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/ReplicationApi.h",
       "signatures": [
         {
-          "line": 31,
+          "line": 34,
           "condition": "",
           "declaration": "virtual std::size_t ReplicationFieldCount(bool owner) const noexcept = 0;",
           "parameters": [

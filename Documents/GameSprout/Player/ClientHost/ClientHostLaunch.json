@@ -8,12 +8,12 @@
       "kind": "type",
       "symbol": "GameSproutHost::ClientHostLaunch",
       "header": "GameSproutHost/ClientHostApi.h",
-      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ClientHostApi.h",
+      "source": "GameSprout/GPlayer/Api/GameSproutHost/ClientHostApi.h",
       "signatures": [
         {
           "line": 50,
           "condition": "",
-          "declaration": "struct ClientHostLaunch {\n    std::string_view Host;\n    std::uint16_t Port = 0;\n    std::string_view Transport;\n    std::string_view InstanceID;\n    std::uint32_t ClientIndex = 0;\n};",
+          "declaration": "struct ClientHostLaunch",
           "parameters": [],
           "returns": []
         }
@@ -66,7 +66,7 @@
       ],
       "threading": "宿主在 Runtime 所属线程串行调用，避开 Runtime 内部回调。项目应及时返回，不能让异常越过动态库边界。",
       "lifetime": "启动数据由宿主持有，只在 Start 调用期间有效。需要跨帧使用时复制字符串内容，单独复制视图不会延长有效期。",
-      "usage": "项目在 Start 内读取端点并复制需要保留的内容。Port 使用主机字节序。ClientIndex 区分同一次启动的进程，入场还需核实目标 InstanceID。",
+      "usage": "项目在 Start 内读取端点并复制需要保留的内容。Port 使用主机字节序。ClientIndex 区分同一次启动的进程，入场还需核实目标 InstanceID。 内置 Framework 登录另外使用 --player-id 与 --login-attempt 提供的身份和尝试编号。它们不在自定义 Host 的 ClientHostLaunch 中。",
       "example": "#include <GameSproutHost/ClientHostApi.h>\n#include <string>\n\n// 在 Start 内按长度复制全部视图，返回的值可放入项目状态。\nstruct Destination {\n    std::string address, transport, instance;\n    std::uint16_t port;\n    std::uint32_t index;\n};\nDestination CopyDestination(const GameSproutHost::ClientHostLaunch& launch) {\n    return {std::string(launch.Host), std::string(launch.Transport),\n            std::string(launch.InstanceID), launch.Port, launch.ClientIndex};\n}"
     }
   }

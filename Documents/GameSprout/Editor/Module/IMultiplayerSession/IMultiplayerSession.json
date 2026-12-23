@@ -2,7 +2,7 @@
   "id": "edmod-c780e1c3966dc3697bde",
   "name": "IMultiplayerSession",
   "description": "按已保存的服务器配置启动当前工程或历史版本，管理本局实例、客户端和停止过程。",
-  "order": 65,
+  "order": 68,
   "api": {
     "C++": {
       "kind": "type",
@@ -11,7 +11,7 @@
       "source": "GameSprout/Module/Interface/IMultiplayerSession.h",
       "signatures": [
         {
-          "line": 65,
+          "line": 68,
           "condition": "",
           "declaration": "class IMultiplayerSession : public GameSproutEditor::IGameSproutModule",
           "parameters": [],

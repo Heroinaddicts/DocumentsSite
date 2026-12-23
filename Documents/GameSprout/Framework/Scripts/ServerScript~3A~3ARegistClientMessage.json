@@ -1,0 +1,63 @@
+{
+  "id": "fw-5e54f3bb92625a86",
+  "name": "ServerScript::RegistClientMessage",
+  "description": "服务器按项目编号注册上行消息处理函数。",
+  "order": 112,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ServerScript::RegistClientMessage",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 453,
+          "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
+          "declaration": "bool RegistClientMessage(int msgid, const fOnClientMessageCallback& callback);",
+          "parameters": [
+            {
+              "name": "msgid",
+              "type": "int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "项目约定的协议编号，上行与下行可使用同一编号。",
+              "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "const fOnClientMessageCallback&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "接收本方向消息的非空处理函数，脚本复制并持有该函数。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "注册成功返回 true。返回 false 时不会覆盖已有订阅。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未在 OnCreate 中调用、服务不可用、回调为空或同编号已有处理者",
+          "effect": "返回 false。核对调用阶段并检查同一方向的其他注册。"
+        }
+      ],
+      "threading": "在所属 Runtime 线程的有效脚本回调中使用。",
+      "lifetime": "脚本实例持有回调，注销或销毁后不再派发。回调参数中的载荷只借用到本次回调结束，需要保留时自行复制。",
+      "usage": "在 ServerScript<> 的 OnCreate 中注册，编号由项目约定。playerId 取自已入席连接，由服务器核对。接收者可用此身份定向回复。 载荷按项目协议解析，需先核对长度。 同一世界同一方向每个编号只有一个接收者。合法但未注册的消息跳过，不补发。",
+      "example": "void OnCreate(GRuntime::IGRuntime*) override {\n    const bool ok = RegistClientMessage(100, [this](std::uint64_t playerId, const void* data, int size) {\n        if (size == 0) SendToClient(playerId, 101, nullptr, 0);\n    });\n    if (!ok) return;\n}"
+    }
+  }
+}

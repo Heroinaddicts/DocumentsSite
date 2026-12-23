@@ -1,0 +1,47 @@
+{
+  "id": "fw-266e0d02dc570729",
+  "name": "PeerTicket::operator==",
+  "description": "比较两份连接票据的四个字段。",
+  "order": 132,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::PeerTicket::operator==",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "bool operator==(const PeerTicket&) const = default;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const PeerTicket&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "比较的另一份完整值，仅借用至比较结束。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "四字段全部相等时返回 true，默认构造的两份票据也可相等。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "只读值比较。跨线程传递时使用独立值副本。",
+      "lifetime": "按值保存，仅用于签发该票据的世界和本次连接。离线、替换或排空后不再有效。",
+      "usage": "用于关联一次异步操作和原连接。相等只表示字段一致，操作前仍须调用 IsCurrentPeer。",
+      "example": "if (saved == ticket && session.IsCurrentPeer(saved)) {\n    // 处理仍属于本轮连接的结果。\n}"
+    }
+  }
+}

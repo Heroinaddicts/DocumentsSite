@@ -1,7 +1,7 @@
 {
   "id": "fw-81b10f97e5c23e26",
   "name": "ReplicationSession::CancelInput",
-  "description": "客户端失焦时清除持有方向与跳跃。",
+  "description": "客户端失焦时清除移动、跳跃及类型化输入的持续状态。",
   "order": 19,
   "api": {
     "C++": {
@@ -28,7 +28,7 @@
       "errors": [],
       "threading": "仅宿主在 Runtime 所属线程的模拟外安全点调用，依次处理完整帧。",
       "lifetime": "每个世界持有一个会话，释放场景和游戏模块前 Reset。传输缓冲由宿主持有，返回后不保留输入跨度。",
-      "usage": "宿主收到失焦事件即调用，即使应用暂停不执行脚本也应调用。下一次 BuildInputFrame 优先发送中性输入，再处理同一轮恢复焦点的输入。反复取消不会反复发送同一中性状态。",
+      "usage": "宿主收到失焦事件即调用，即使应用暂停不执行脚本也应调用。下一次 BuildInputFrame 优先发送中性输入，再处理同一轮恢复焦点的输入。反复取消不会反复发送同一中性状态。 若启用了 CommandStream，还会丢弃未发送的变化和预测历史。已有发往服务器的持续输入时，通过 BuildCommandFrame 排出取消，无需等待新物理步。两条通道均需继续收发。",
       "example": "if (!focused) session.CancelInput();"
     }
   }

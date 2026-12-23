@@ -8,16 +8,16 @@
       "kind": "method",
       "symbol": "GameSproutHost::Application::Find",
       "header": "GameSproutHost/ClientHostApi.h",
-      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ClientHostApi.h",
+      "source": "GameSprout/GPlayer/Api/GameSproutHost/ClientHostApi.h",
       "signatures": [
         {
           "line": 34,
           "condition": "",
-          "declaration": "static Application* Find(GameSproutRuntime::IGameSproutRuntime* runtime);",
+          "declaration": "static Application* Find(GRuntime::IGRuntime* runtime);",
           "parameters": [
             {
               "name": "runtime",
-              "type": "GameSproutRuntime::IGameSproutRuntime*",
+              "type": "GRuntime::IGRuntime*",
               "direction": "in",
               "required": true,
               "defaultValue": null,
@@ -52,7 +52,7 @@
       "threading": "在对应 Runtime 所属线程的脚本回调内调用，不能与服务卸载或 Runtime 销毁并发。",
       "lifetime": "仅在当前回调中借用，不能释放或跨回调缓存指针。下次使用前重新查询。",
       "usage": "先查当前 Runtime 的 IRuntimeServiceRegistry，再按 ServiceName 查找并检查类型。无窗口运行时可直接跳过呈现逻辑。",
-      "example": "#include <GameSproutHost/ClientHostApi.h>\nbool HasWindowPolicy(GameSproutRuntime::IGameSproutRuntime* runtime) {\n    return GameSproutHost::Application::Find(runtime) != nullptr;\n}"
+      "example": "#include <GameSproutHost/ClientHostApi.h>\nbool HasWindowPolicy(GRuntime::IGRuntime* runtime) {\n    return GameSproutHost::Application::Find(runtime) != nullptr;\n}"
     }
   }
 }

@@ -1,0 +1,35 @@
+{
+  "id": "fw-bc69830250dab337",
+  "name": "ClientPlayers::LocalPlayerId",
+  "description": "查询客户端本机玩家的稳定 ID。",
+  "order": 130,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ClientPlayers::LocalPlayerId",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 473,
+          "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
+          "declaration": "std::uint64_t LocalPlayerId() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "description": "本机玩家的非零 ID。无当前有效身份时返回 0。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 线程的有效脚本回调中使用。",
+      "lifetime": "按值返回。退出或更换世界后重新查询。",
+      "usage": "完整首批名册已发布后即可查询，与角色是否完成授控相互独立。",
+      "example": "const auto id = Players().LocalPlayerId();\nif (!id) return;"
+    }
+  }
+}

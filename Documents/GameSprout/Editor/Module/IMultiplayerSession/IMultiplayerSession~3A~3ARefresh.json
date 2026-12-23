@@ -2,7 +2,7 @@
   "id": "edmod-7d909e2276837df5558c",
   "name": "IMultiplayerSession::Refresh",
   "description": "请求更新活动实例状态，随后读取事件快照。",
-  "order": 78,
+  "order": 81,
   "api": {
     "C++": {
       "kind": "method",
@@ -11,7 +11,7 @@
       "source": "GameSprout/Module/Interface/IMultiplayerSession.h",
       "signatures": [
         {
-          "line": 78,
+          "line": 81,
           "condition": "",
           "declaration": "virtual bool Refresh(std::string& error) = 0;",
           "parameters": [

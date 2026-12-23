@@ -1,0 +1,36 @@
+{
+  "id": "fd-d205e5a677c41fd897bf",
+  "name": "IReliableUdpServer",
+  "description": "绑定一个可靠 UDP 监听端点，为新连接提供独立会话对象。",
+  "order": 85,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::IReliableUdpServer",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 472,
+          "condition": "",
+          "declaration": "class IReliableUdpServer {\npublic:\n    IReliableUdpServer();\n    IReliableUdpServer(const IReliableUdpServer&) = delete;\n    virtual ~IReliableUdpServer();\n    IAccepter* const& _Accepter;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Accepter",
+          "type": "IAccepter* const&",
+          "value": "",
+          "description": "当前监听代理的指针引用，解除绑定后为 nullptr，生命周期由 Foundation 管理。"
+        }
+      ],
+      "errors": [],
+      "threading": "在网络实例所属线程调用。常规通知由该线程驱动 Update 时派发。",
+      "lifetime": "调用方持有监听对象，绑定期间保持地址稳定。Foundation 持有监听代理。显式 Release 或析构解除监听，已绑定会话由各自所有者继续管理。",
+      "usage": "实现 OnMallocReliableUdper、OnError 和 OnRelease。启动成功后读取 LocalPort。显式释放只停止接入，旧会话独立关闭。",
+      "example": "bool Listen(Foundation::INetApi& net, Foundation::IReliableUdpServer& listener) {\n    return net.LaunchReliableUdpServer(&listener, \"127.0.0.1\", 0,\n        Foundation::eReliableUdpSessionPolicy::Dynamic);\n}"
+    }
+  }
+}

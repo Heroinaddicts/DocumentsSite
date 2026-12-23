@@ -1,0 +1,93 @@
+{
+  "id": "fw-8e632228157e5d38",
+  "name": "CommandStream::Submit",
+  "description": "从本机受控对象按序提交完整输入值及当前按键掩码。",
+  "order": 7,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::CommandStream::Submit",
+      "header": "GameSproutFramework/Commands.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Commands.h",
+      "signatures": [
+        {
+          "line": 142,
+          "condition": "",
+          "declaration": "[[nodiscard]] bool Submit(const ClientPlayers& players, ID object, const I& value, ID held = 0) const;",
+          "parameters": [
+            {
+              "name": "players",
+              "type": "const ClientPlayers&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "ClientScript 在本次回调取得的 Players()。",
+              "constraints": []
+            },
+            {
+              "name": "object",
+              "type": "ID",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本端 Runtime 对象实例 ID，类型为 std::uint64_t。传本端受控对象，不能传网络 ID 或席位。",
+              "constraints": []
+            },
+            {
+              "name": "value",
+              "type": "const I&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "完整持续值，按 GSF_REQUEST 布局编码，最多 1536 字节。",
+              "constraints": []
+            },
+            {
+              "name": "held",
+              "type": "ID",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "",
+              "description": "此刻所有按下按键的 64 位掩码。省略按无键按下处理。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "接收或去重时为 true。此时尚不代表服务器已收到或确认。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "视图已过期、处于释放阶段、调用者或目标不活跃、场景暂停、没有对应控制代或类型不匹配",
+          "effect": "返回 false，不能凭属性 Owner 身份访问这条流。"
+        },
+        {
+          "when": "值无法编码、单步超过 32 项或 3500 字节、待发和未确认批次达到 128",
+          "effect": "返回 false，本次变化未入队。调用者应按顺序处理未接收输入。"
+        },
+        {
+          "when": "正执行规约或本步已暂存",
+          "effect": "返回 false，不改变本步内容。"
+        }
+      ],
+      "threading": "在所属 Runtime 的脚本回调内同步调用。",
+      "lifetime": "CommandStream 本身无状态，可临时构造。服务按世界、入席与控制代次维护队列。离席、重连或换控后重新开始。",
+      "usage": "在客户端 EarlyUpdate 按实际变化依次调用。重复提交相同值和掩码成功去重。保持输入不需每帧重发。无固定步时变化保留到后续模拟。当前步 FixedUpdate 已成功暂存后再提交会失败，待该步结束后按原顺序重试。",
+      "example": "struct Dial { std::int32_t Direction = 0; };\nstruct Gauge { std::int32_t Value = 0; bool Enabled = false; };\nGSF_REQUEST(Dial, &Dial::Direction)\nGSF_REQUEST(Gauge, &Gauge::Value, &Gauge::Enabled)\nusing Controls = CommandStream<Dial, Gauge>;\nbool Input(const ClientPlayers& players, std::uint64_t object,\n           std::int32_t direction, bool down) {\n    return Controls{}.Submit(players, object, Dial{direction}, down ? 1 : 0);\n}"
+    }
+  }
+}

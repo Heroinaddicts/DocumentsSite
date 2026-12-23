@@ -1,0 +1,74 @@
+{
+  "id": "fw-8af35a9493140bec",
+  "name": "ReplicationSession::BuildEventFrame",
+  "description": "服务器宿主取出待发送的服务器事件帧。",
+  "order": 41,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::BuildEventFrame",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 85,
+          "condition": "",
+          "declaration": "bool BuildEventFrame(std::uint64_t peer, std::vector<std::uint8_t>& bytes, std::string& error);",
+          "parameters": [
+            {
+              "name": "peer",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "服务器侧当前已入席连接的席位号，由宿主根据连接指定。",
+              "constraints": []
+            },
+            {
+              "name": "bytes",
+              "type": "std::vector<std::uint8_t>&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "调用时先清空。成功且非空时是完整的一帧。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败时查看具体原因。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，空输出表示本次无需发送。失败返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "席位未入席、会话无效、正在派发或序号用尽",
+          "effect": "返回 false，检查 error，不发送输出。"
+        }
+      ],
+      "threading": "仅宿主在 Runtime 所属线程、模拟外的安全点处理，不能在脚本同步派发中重入。",
+      "lifetime": "每个世界由宿主持有一个 ReplicationSession。传输缓冲由调用者管理，输入跨度只在本次调用有效。释放场景或游戏模块前调用 Reset。",
+      "usage": "先调用 Build 捕获当前状态，即使增量为空也能解锁相关事件。按可靠连接顺序发送非空对象帧、名册和命令校正，最后取事件。重发旧在途帧不能解锁新事件，已发布的事件无需等待该帧确认。单次至多取出一条，连续调用可排出同一模拟步产生的多条通知。队列无已提交且可发的事件时输出为空。 示例中的 enqueue 接管帧并报告能否入发送队列。非空帧已取出，无法排入可靠发送队列时终止该连接，避免后续帧越过此帧。",
+      "example": "bool Pump(ReplicationSession& session, std::uint64_t peer, std::string& error,\n          bool (*enqueue)(std::vector<std::uint8_t>)) {\n    if (!enqueue) return false;\n    std::vector<std::uint8_t> bytes;\n    if (!session.BuildEventFrame(peer, bytes, error)) return false;\n    return bytes.empty() || enqueue(std::move(bytes));\n}"
+    }
+  }
+}

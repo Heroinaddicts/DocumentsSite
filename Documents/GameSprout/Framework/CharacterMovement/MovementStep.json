@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 90,
+          "line": 91,
           "condition": "",
           "declaration": "struct MovementStep {\n    MovementStatus Status = MovementStatus::Invalid;\n    PlayerInput Input{};\n    GameSproutRuntime::Vector3 Velocity{};\n    float YawDegrees = 0;\n    std::optional<GameSproutRuntime::WorldPoint> Target{};\n    std::optional<PlayerMotion> Correction{};\n    float Speed = 0;\n    MotionUpdate Update = MotionUpdate::None;\n    std::optional<PlayerMotion> Sample{};\n    std::optional<GameSproutRuntime::WorldPoint> CorrectedPosition{};\n    bool CorrectionBlocked = false;\n};",
           "parameters": [],

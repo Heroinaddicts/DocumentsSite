@@ -2,7 +2,7 @@
   "id": "edmod-e34a95b29c7fa510aeb3",
   "name": "IMultiplayerSessionListener",
   "description": "接收多人运行会话的事件。",
-  "order": 57,
+  "order": 60,
   "api": {
     "C++": {
       "kind": "type",
@@ -11,7 +11,7 @@
       "source": "GameSprout/Module/Interface/IMultiplayerSession.h",
       "signatures": [
         {
-          "line": 57,
+          "line": 60,
           "condition": "",
           "declaration": "class IMultiplayerSessionListener",
           "parameters": [],

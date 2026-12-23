@@ -1,0 +1,60 @@
+{
+  "id": "fw-dc5a5a00e9c20cb0",
+  "name": "CommandChange",
+  "description": "记录一步内一次输入变化及相对前一状态的按下、松开掩码。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutFramework::CommandChange",
+      "header": "GameSproutFramework/Commands.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Commands.h",
+      "signatures": [
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "template<class I> struct CommandChange",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Value",
+          "type": "I",
+          "value": "{}",
+          "description": "此次变化之后的完整持续输入。"
+        },
+        {
+          "name": "Held",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "变化之后保持按下的位，位的含义由项目约定。"
+        },
+        {
+          "name": "Pressed",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "从未按下变为按下的位，按当前 Held 与前一掩码的按位补集相交得到。"
+        },
+        {
+          "name": "Released",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "从按下变为松开的位，按前一掩码与当前 Held 的按位补集相交得到。"
+        },
+        {
+          "name": "Sequence",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "该控制代内的变化序号，从 1 开始。相邻变化可落在同一步。"
+        }
+      ],
+      "errors": [],
+      "threading": "在 Runtime 固定步内同步调用规约函数。重演时可多次调用，禁止依赖墙钟或产生外部副作用。",
+      "lifetime": "由框架在规约函数执行期间借用。回调返回后不可保留引用、Changes 跨度或其中的元素地址。",
+      "usage": "在 CommandStep<I>::Changes 中按提交顺序读取。连续提交相同的编码值和掩码不会多出一项。只比较本步末尾 Held 会遗漏步内先按后松。",
+      "example": "struct Dial { std::int32_t Direction = 0; };\nstruct Gauge { std::int32_t Value = 0; bool Enabled = false; };\nGSF_REQUEST(Dial, &Dial::Direction)\nGSF_REQUEST(Gauge, &Gauge::Value, &Gauge::Enabled)\nusing Controls = CommandStream<Dial, Gauge>;\nGauge Advance(const Gauge& old, const CommandStep<Dial>& step) {\n    Gauge next = old;\n    for (const CommandChange<Dial>& change : step.Changes)\n        if (change.Pressed & 1) next.Enabled = !next.Enabled;\n    if (step.Value.Direction == 1 && next.Value < 100) ++next.Value;\n    if (step.Value.Direction == -1 && next.Value > 0) --next.Value;\n    return next;\n}"
+    }
+  }
+}

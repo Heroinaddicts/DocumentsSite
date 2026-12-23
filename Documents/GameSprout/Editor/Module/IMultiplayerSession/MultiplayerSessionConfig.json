@@ -23,7 +23,7 @@
           "name": "ClientCount",
           "type": "int",
           "value": "2",
-          "description": "客户端数量为1到32，默认2。"
+          "description": "本机启动的客户端进程数，范围为 1 至 32，默认 2。该数量不决定服务器人数上限。"
         },
         {
           "name": "HeadlessClients",

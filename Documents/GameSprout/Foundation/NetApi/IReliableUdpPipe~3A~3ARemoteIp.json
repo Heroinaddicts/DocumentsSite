@@ -1,0 +1,35 @@
+{
+  "id": "fd-d4d3fa816789ba4a7cfb",
+  "name": "IReliableUdpPipe::RemoteIp",
+  "description": "取得远端数字 IPv4 地址。",
+  "order": 50,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IReliableUdpPipe::RemoteIp",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 388,
+          "condition": "",
+          "declaration": "virtual std::string RemoteIp() const = 0;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::string",
+              "description": "返回地址字符串的副本。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在网络实例所属线程调用。常规通知由该线程驱动 Update 时派发。",
+      "lifetime": "管道由 Foundation 管理，仅在绑定有效时借用。应用通过对应套接字调用，不缓存或删除 _Pipe。",
+      "usage": "在回调中查询本条会话。连接方向、传输状态和业务身份分别判断，发送结果仍以 Send 返回值为准。",
+      "example": "std::string Example(Foundation::IReliableUdpPipe& endpoint) { return endpoint.RemoteIp(); }"
+    }
+  }
+}

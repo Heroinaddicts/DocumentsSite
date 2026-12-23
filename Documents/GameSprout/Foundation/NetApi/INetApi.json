@@ -1,7 +1,7 @@
 {
   "id": "fd-f5113bfa8f05794035a2",
   "name": "INetApi",
-  "description": "提供 TCP 会话和监听的启动入口。",
+  "description": "在同一网络实例上启动 TCP 会话和监听、普通 UDP 端点及可靠 UDP 主动连接与监听。",
   "order": 42,
   "api": {
     "C++": {
@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 371,
+          "line": 498,
           "condition": "",
           "declaration": "class INetApi {\npublic:\n    virtual ~INetApi();\n};",
           "parameters": [],
@@ -20,10 +20,10 @@
       ],
       "members": [],
       "errors": [],
-      "threading": "",
-      "lifetime": "",
-      "usage": "在负责初始化 Foundation 和驱动 Update 的线程调用。启动校验同步执行，连接事件在更新中派发。",
-      "example": "Foundation::INetApi* net = nullptr;"
+      "threading": "在初始化 Foundation 或启动 StandaloneNet 的所属线程调用。继续驱动 Update 派发事件。",
+      "lifetime": "网络实例持有接口。调用方持有监听和会话对象，保持地址稳定，停止实例后禁止继续借用。",
+      "usage": "监听在启动时绑定。主动连接要等 OnConnected 后才能发送。可靠 UDP 监听三参调用使用固定配额，四参调用可显式选择按需增长。",
+      "example": "bool Start(Foundation::INetApi& net, Foundation::IReliableUdpServer& server) {\n    return net.LaunchReliableUdpServer(&server, \"127.0.0.1\", 0,\n        Foundation::eReliableUdpSessionPolicy::Dynamic);\n}"
     }
   }
 }

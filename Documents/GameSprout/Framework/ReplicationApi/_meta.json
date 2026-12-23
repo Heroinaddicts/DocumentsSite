@@ -1,6 +1,6 @@
 {
   "id": "fw-fb95237da65aecf7",
   "name": "ReplicationApi",
-  "description": "脚本 DLL 与复制会话间的同步字段投影接口。",
+  "description": "GameLogic 与宿主之间的本地模块版本、同步字段投影与校验接口。",
   "order": 8
 }

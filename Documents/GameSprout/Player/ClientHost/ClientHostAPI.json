@@ -8,12 +8,12 @@
       "kind": "type",
       "symbol": "GameSproutHost::ClientHostAPI",
       "header": "GameSproutHost/ClientHostApi.h",
-      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ClientHostApi.h",
+      "source": "GameSprout/GPlayer/Api/GameSproutHost/ClientHostApi.h",
       "signatures": [
         {
           "line": 80,
           "condition": "",
-          "declaration": "struct ClientHostAPI {\n    std::uint32_t Version = ClientHostABIVersion;\n    void (*Start)(GameSproutRuntime::IGameSproutRuntime*, const ClientHostLaunch&, void*& state, ClientHostStatus&) noexcept = nullptr;\n    void (*Tick)(GameSproutRuntime::IGameSproutRuntime*, void* state, ClientHostStatus&) noexcept = nullptr;\n    void (*Stop)(GameSproutRuntime::IGameSproutRuntime*, void* state) noexcept = nullptr;\n};",
+          "declaration": "struct ClientHostAPI",
           "parameters": [],
           "returns": []
         }
@@ -27,19 +27,19 @@
         },
         {
           "name": "Start",
-          "type": "void (*)(GameSproutRuntime::IGameSproutRuntime*, const ClientHostLaunch&, void*&, ClientHostStatus&) noexcept",
+          "type": "void (*)(GRuntime::IGRuntime*, const ClientHostLaunch&, void*&, ClientHostStatus&) noexcept",
           "value": "nullptr",
           "description": "BeginExecution 成功后调用一次。项目从空状态创建连接上下文，复制所需参数并填写初次状态，Runtime 指针仅当次调用有效。"
         },
         {
           "name": "Tick",
-          "type": "void (*)(GameSproutRuntime::IGameSproutRuntime*, void*, ClientHostStatus&) noexcept",
+          "type": "void (*)(GRuntime::IGRuntime*, void*, ClientHostStatus&) noexcept",
           "value": "nullptr",
           "description": "连接中及已连接期间每个宿主帧调用一次。推进非阻塞网络收发、心跳和超时判定，填写新的状态对象。"
         },
         {
           "name": "Stop",
-          "type": "void (*)(GameSproutRuntime::IGameSproutRuntime*, void*) noexcept",
+          "type": "void (*)(GRuntime::IGRuntime*, void*) noexcept",
           "value": "nullptr",
           "description": "每次进入 Start 后恰好调用一次，即使初始化失败或状态为空。项目发送离场通知、停止工作线程并释放状态，随后宿主结束执行并卸载库。"
         }
@@ -53,7 +53,7 @@
       "threading": "宿主在 Runtime 所属线程串行调用，避开 Runtime 内部回调。项目应及时返回，不能让异常越过动态库边界。",
       "lifetime": "函数表及回调由 GameLogic 持有，保持只读且有效直至卸载。宿主不得释放，卸载后不得再调用。每次启动的项目状态独立存放在 state 中。",
       "usage": "宿主先检查表地址、Version 和三个回调，校验通过后按 Start、Tick、Stop 的顺序使用。每次进入 Start 后，宿主都会在 EndExecution 和卸载动态库前调用一次 Stop，包括启动失败或 state 为空的情况。GameLogic 与宿主使用一致的 C++20 SDK、架构和运行库。",
-      "example": "#include <GameSproutHost/ClientHostApi.h>\n\n// 回调由项目实现，表和函数的有效期覆盖整个动态库加载周期。\nusing namespace GameSproutHost;\nvoid ClientStart(GameSproutRuntime::IGameSproutRuntime*, const ClientHostLaunch&, void*& state, ClientHostStatus&) noexcept;\nvoid ClientTick(GameSproutRuntime::IGameSproutRuntime*, void* state, ClientHostStatus&) noexcept;\nvoid ClientStop(GameSproutRuntime::IGameSproutRuntime*, void* state) noexcept;\n\n[[maybe_unused]] const ClientHostAPI callbacks{ClientHostABIVersion, ClientStart, ClientTick, ClientStop};"
+      "example": "#include <GameSproutHost/ClientHostApi.h>\n\n// 回调由项目实现，表和函数的有效期覆盖整个动态库加载周期。\nusing namespace GameSproutHost;\nvoid ClientStart(GRuntime::IGRuntime*, const ClientHostLaunch&, void*& state, ClientHostStatus&) noexcept;\nvoid ClientTick(GRuntime::IGRuntime*, void* state, ClientHostStatus&) noexcept;\nvoid ClientStop(GRuntime::IGRuntime*, void* state) noexcept;\n\n[[maybe_unused]] const ClientHostAPI callbacks{ClientHostABIVersion, ClientStart, ClientTick, ClientStop};"
     }
   }
 }

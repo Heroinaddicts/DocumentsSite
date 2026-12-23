@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
       "signatures": [
         {
-          "line": 567,
+          "line": 682,
           "condition": "",
           "declaration": "void SetOwner(std::uint64_t peerOrZero);",
           "parameters": [

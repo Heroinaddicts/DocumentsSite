@@ -1,0 +1,63 @@
+{
+  "id": "fw-56c962d7a5229b44",
+  "name": "ReplicationSession::BuildCommandFrame",
+  "description": "客户端宿主取出待发送的类型化输入帧。",
+  "order": 32,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::BuildCommandFrame",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 73,
+          "condition": "",
+          "declaration": "bool BuildCommandFrame(std::vector<std::uint8_t>& bytes, std::string& error);",
+          "parameters": [
+            {
+              "name": "bytes",
+              "type": "std::vector<std::uint8_t>&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "调用时先清空。成功且非空时是完整的一帧。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败时查看具体原因。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，空输出表示本次无需发送。失败返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "会话端点错误、忙碌或命令无法编码",
+          "effect": "返回 false，检查 error，不发送输出。"
+        }
+      ],
+      "threading": "仅宿主在 Runtime 所属线程、模拟外的安全点处理，不能在脚本同步派发中重入。",
+      "lifetime": "每个世界由宿主持有一个 ReplicationSession。传输缓冲由调用者管理，输入跨度只在本次调用有效。释放场景或游戏模块前调用 Reset。",
+      "usage": "在客户端固定步成功后取出至多一批变化。相同持续值没有变化时无需逐步发送。失焦调用 CancelInput 后，即使没有新物理步也要继续取帧。此通道与 BuildInputFrame 独立。没有待发变化或尚未绑定控制者时通常为空。 示例中的 enqueue 接管帧并报告能否入发送队列。非空帧已取出，无法排入可靠发送队列时终止该连接，避免后续帧越过此帧。",
+      "example": "bool Pump(ReplicationSession& session, std::string& error,\n          bool (*enqueue)(std::vector<std::uint8_t>)) {\n    if (!enqueue) return false;\n    std::vector<std::uint8_t> bytes;\n    if (!session.BuildCommandFrame(bytes, error)) return false;\n    return bytes.empty() || enqueue(std::move(bytes));\n}"
+    }
+  }
+}

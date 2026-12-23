@@ -1,0 +1,36 @@
+{
+  "id": "fd-4e840eff0d760e7e8840",
+  "name": "IUdpSocket",
+  "description": "普通 UDP 对象的绑定基类。",
+  "order": 56,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::IUdpSocket",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 395,
+          "condition": "",
+          "declaration": "class IUdpSocket : public ISocket {\npublic:\n    IUdpSocket();\n    IUdpSocket(const IUdpSocket&) = delete;\n    IUdpPipe* const& _Pipe;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "_Pipe",
+          "type": "IUdpPipe* const&",
+          "value": "",
+          "description": "Foundation 持有的管道指针引用，未绑定时为 nullptr。禁止缓存或自行释放。"
+        }
+      ],
+      "errors": [],
+      "threading": "在网络实例所属线程调用。常规通知由该线程驱动 Update 时派发。",
+      "lifetime": "调用方持有回调对象，绑定期间保持地址稳定。Foundation 持有管道，终态回调前解除绑定。对象析构或网络实例退出时本端静默解绑。",
+      "usage": "通过 IUdper 的派生对象接收回调。_Pipe 随启动和终态变化，对象不可复制。",
+      "example": "bool Bound(const Foundation::IUdpSocket& s) { return s._Pipe != nullptr; }"
+    }
+  }
+}

@@ -7,12 +7,12 @@
     "C++": {
       "kind": "constant",
       "symbol": "gamesprout::hosting::debug_host::Failed",
-      "header": "DebugHost.hpp",
-      "source": "Backup/sdk/cpp/include/GameSproutHosting/DebugHost.hpp",
+      "header": "GameSproutHosting/DebugHost.hpp",
+      "source": "GameSproutHosting@7b1e87990eec9da376ed1d3187b04b13280d2edb/Backup/sdk/cpp/include/GameSproutHosting/DebugHost.hpp",
       "signatures": [
         {
-          "line": 17,
-          "condition": "",
+          "line": 18,
+          "condition": "远程 Windows 调试包，应用 GameSprout/Tools/HostingBundle/debug_players.patch",
           "declaration": "inline constexpr char Failed[] = \"Failed\";     // state, requestId, error",
           "parameters": [],
           "returns": []
@@ -40,8 +40,8 @@
       ],
       "errors": [
         {
-          "when": "BUILD_MISMATCH、PROFILE_MISMATCH 或 TCP_REQUIRED",
-          "effect": "核对包与指定 TCP 配置。"
+          "when": "BUILD_MISMATCH、PROFILE_MISMATCH 或 UDP_REQUIRED",
+          "effect": "核对包与指定 UDP 配置。"
         },
         {
           "when": "READY_TIMEOUT 或 INSTANCE_UNREACHABLE",
@@ -50,7 +50,7 @@
       ],
       "threading": "助手运行在独立进程。Editor 后台串行写 stdin，持续读取 stdout，禁用终端分配。",
       "lifetime": "每次进程只服务一局。控制阶段每行一个紧凑 UTF-8 JSON 对象，以 LF 结束。等待终态和进程退出后，只清理本局独占文件。",
-      "usage": "固定错误码用于诊断，不回显令牌或命令。管道损坏时可能没有终态，仍需核对退出结果。",
+      "usage": "终态只含 requestId、state、error 三个字段。按固定错误码诊断，不回显令牌或命令。管道损坏时可能没有终态，仍需核对退出结果。",
       "example": "// 从助手 stdout 逐行读取的示例，按字段名核对。\nconstexpr char line[] = R\"({\"state\":\"Failed\",\"requestId\":\"run-1\",\"error\":\"PING_TIMEOUT\"})\";"
     }
   }

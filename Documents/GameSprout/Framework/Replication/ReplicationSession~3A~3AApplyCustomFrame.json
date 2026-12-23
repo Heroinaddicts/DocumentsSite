@@ -1,0 +1,74 @@
+{
+  "id": "fw-372b5dc095234f79",
+  "name": "ReplicationSession::ApplyCustomFrame",
+  "description": "在当前连接校验自定义帧并将有效消息排入接收队列。",
+  "order": 154,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::ApplyCustomFrame",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 160,
+          "condition": "",
+          "declaration": "bool ApplyCustomFrame(std::uint64_t peer, std::span<const std::uint8_t> bytes, std::string& error);",
+          "parameters": [
+            {
+              "name": "peer",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "服务器传当前连接的非零席位。客户端使用 0。",
+              "constraints": []
+            },
+            {
+              "name": "bytes",
+              "type": "std::span<const std::uint8_t>",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次接收的完整帧，字节按原始顺序提供。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收失败原因，依据布尔返回值判断本次结果。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "接受、忽略相同重发或跳过未注册编号时返回 true。此调用不会直接执行脚本。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "名册未发布、帧损坏、世界或方向错误、序号跳跃或队列超限",
+          "effect": "返回 false 并填写 error，隔离出错连接。"
+        }
+      ],
+      "threading": "在拥有本会话的 Runtime 线程调用，避开模拟步和脚本重入。",
+      "lifetime": "本次调用借用输入。已注册消息将复制载荷并关联本次订阅，注销后不能转交同编号新订阅。",
+      "usage": "两端使用已入席的当前会话。服务器从接收该帧的连接解析玩家身份。最近一条相同序号和校验值的重复帧不重复入队。未知编号跳过并限频记录。后续由 DispatchMessages 派发。",
+      "example": "if (!session.ApplyCustomFrame(peer, bytes, error)) return;"
+    }
+  }
+}

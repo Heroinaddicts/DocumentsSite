@@ -1,0 +1,58 @@
+{
+  "id": "fd-f2326f26f5076c8781bc",
+  "name": "IReliableUdpServer::OnMallocReliableUdper",
+  "description": "为已完成握手的新连接提供独立回调对象。",
+  "order": 81,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IReliableUdpServer::OnMallocReliableUdper",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 485,
+          "condition": "",
+          "declaration": "virtual IReliableUdper* OnMallocReliableUdper(const std::string& remoteIp, UInt16 remotePort) = 0;",
+          "parameters": [
+            {
+              "name": "remoteIp",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "新连接对端的数字 IPv4 地址，按需复制。",
+              "constraints": []
+            },
+            {
+              "name": "remotePort",
+              "type": "UInt16",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "新连接对端端口，主机字节序。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IReliableUdper*",
+              "description": "返回由调用方持有的新会话对象。返回 nullptr 拒绝此次接入。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在网络实例所属线程调用。常规通知由该线程驱动 Update 时派发。",
+      "lifetime": "调用方持有监听对象，绑定期间保持地址稳定。Foundation 持有监听代理。显式 Release 或析构解除监听，已绑定会话由各自所有者继续管理。 回调参数只在当前调用内借用。",
+      "usage": "返回地址稳定、尚未绑定的对象。拒绝接入、对象已绑定或工厂执行中注销监听都会关闭本次新连接。示例显式只接收一个并发会话。",
+      "example": "struct Peer final : Foundation::IReliableUdper {\n    int lastSize = 0;\n    void OnReceive(const void*, int size) override { lastSize = size; }\n};\n// 在对应的派生类中实现。\nPeer slot;\nFoundation::IReliableUdper* OnMallocReliableUdper(const std::string&, UInt16) override {\n    return slot._Pipe ? nullptr : &slot;\n}"
+    }
+  }
+}

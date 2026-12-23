@@ -8,12 +8,12 @@
       "kind": "type",
       "symbol": "GameSproutHost::ServerHostContextEntry",
       "header": "GameSproutHost/ServerHostApi.h",
-      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ServerHostApi.h",
+      "source": "GameSprout/GPlayer/Api/GameSproutHost/ServerHostApi.h",
       "signatures": [
         {
           "line": 20,
           "condition": "",
-          "declaration": "struct ServerHostContextEntry {\n    std::string_view Key;\n    std::string_view Value;\n};",
+          "declaration": "struct ServerHostContextEntry",
           "parameters": [],
           "returns": []
         }

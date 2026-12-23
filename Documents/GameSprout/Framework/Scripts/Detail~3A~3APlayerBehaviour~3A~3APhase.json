@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
       "signatures": [
         {
-          "line": 209,
+          "line": 211,
           "condition": "",
           "declaration": "[[nodiscard]] auto Phase() const noexcept;",
           "parameters": [],

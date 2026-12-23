@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 165,
+          "line": 166,
           "condition": "",
           "declaration": "void Record(GameSproutRuntime::WorldPoint before, const MovementStep& step, float seconds = .15f, double maxDistance = 1.) noexcept;",
           "parameters": [

@@ -1,7 +1,7 @@
 {
   "id": "fw-50372fbbaaebeceb",
   "name": "ReplicationSession::AddPeer",
-  "description": "服务端登记传输席位并分配新的连接代次。",
+  "description": "服务器为一次登录建立独立连接代次，显式重载签发 PeerTicket。",
   "order": 8,
   "api": {
     "C++": {
@@ -11,7 +11,77 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
       "signatures": [
         {
-          "line": 35,
+          "line": 69,
+          "condition": "",
+          "declaration": "bool AddPeer(std::uint64_t seat, std::uint64_t playerId, PeerTicket& ticket, std::string& error);",
+          "parameters": [
+            {
+              "name": "seat",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本世界内的非零席位。用宿主分配的值，不从玩家 ID 推算。",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "零表示无效身份。"
+                }
+              ]
+            },
+            {
+              "name": "playerId",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次操作对应的非零稳定玩家 ID。它可以跨连接保持不变。",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "零表示无效身份。"
+                }
+              ]
+            },
+            {
+              "name": "ticket",
+              "type": "PeerTicket&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次新连接的票据，调用成功后保存。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收失败原因，依据布尔返回值判断本次结果。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "登记成功返回 true，仍需同步场景并入席。失败返回 false，不能使用本次输出。"
+            }
+          ]
+        },
+        {
+          "line": 79,
           "condition": "",
           "declaration": "bool AddPeer(std::uint64_t peer, std::string& error);",
           "parameters": [
@@ -23,17 +93,12 @@
               "defaultValue": null,
               "nullable": null,
               "unit": "",
-              "description": "从 1 开始的席位编号。",
+              "description": "同进程便捷重载的非零编号，同时作为席位和玩家 ID。",
               "constraints": [
                 {
-                  "operator": "gte",
-                  "value": "1",
-                  "description": "0 表示无席位。"
-                },
-                {
-                  "operator": "lte",
-                  "value": "MaxPlayers",
-                  "description": "当前上限为 32。"
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "零不能标识服务器上的玩家。"
                 }
               ]
             },
@@ -45,7 +110,7 @@
               "defaultValue": null,
               "nullable": null,
               "unit": "",
-              "description": "失败时接收具体原因。",
+              "description": "接收失败原因，依据布尔返回值判断本次结果。",
               "constraints": []
             }
           ],
@@ -53,7 +118,7 @@
             {
               "name": "",
               "type": "bool",
-              "description": "登记成功返回 true。失败返回 false 并填写 error。"
+              "description": "登记成功返回 true，仍需同步场景并入席。失败返回 false，不能使用本次输出。"
             }
           ]
         }
@@ -61,14 +126,14 @@
       "members": [],
       "errors": [
         {
-          "when": "重复或非法席位、客户端调用、派发中嵌套登记或代次耗尽",
-          "effect": "返回 false，重入时等待派发完成。"
+          "when": "输入无效、席位冲突、正在派发或排空、代次或分配资源不足",
+          "effect": "返回 false 并填写 error。新尝试受理失败时不要主动拆除原连接。"
         }
       ],
       "threading": "仅宿主在 Runtime 所属线程的模拟外安全点调用，依次处理完整帧。",
-      "lifetime": "每个世界持有一个会话，释放场景和游戏模块前 Reset。传输缓冲由宿主持有，返回后不保留输入跨度。",
-      "usage": "在首次 Build 之前调用。即使复用席位也会建立独立基线，旧玩家的 Owner、控制和请求不能继承。还须确认首份基线并调用 AdmitPeer。",
-      "example": "if (!session.AddPeer(peer, error)) return;"
+      "lifetime": "票据按值交给宿主保管。替换、离线、排空或重置会使旧票据失效。",
+      "usage": "宿主核验登录后，先用非零席位和稳定 ID 调用显式重载。成功会使同一玩家的旧票据立即失效，宿主随即关闭旧传输。可改用空席，不能占用其他玩家的席位。便捷重载用于同进程测试，peer 同时充当席位和玩家 ID，重复登记会失败。",
+      "example": "GameSproutFramework::PeerTicket ticket{};\nif (!session.AddPeer(seat, playerId, ticket, error)) return;\n// 保存新票据并关闭该玩家的旧传输。"
     }
   }
 }

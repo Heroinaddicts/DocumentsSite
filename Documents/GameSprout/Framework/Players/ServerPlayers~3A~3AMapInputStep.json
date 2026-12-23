@@ -1,0 +1,80 @@
+{
+  "id": "fw-973946cc785a738f",
+  "name": "ServerPlayers::MapInputStep",
+  "description": "将玩家声明的服务器步号映射到本连接最近的成功步记录。",
+  "order": 37,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ServerPlayers::MapInputStep",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 415,
+          "condition": "",
+          "declaration": "bool MapInputStep(PlayerHandle player, std::uint64_t claimed, InputStepMapping& out) const;",
+          "parameters": [
+            {
+              "name": "player",
+              "type": "PlayerHandle",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本世界的当前入席句柄，包含席位和入席代次。",
+              "constraints": []
+            },
+            {
+              "name": "claimed",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "步",
+              "description": "客户端估计的服务器整步，未知时显式传 0。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "0",
+                  "description": "采用服务器估计，Clamped 为 false。"
+                }
+              ]
+            },
+            {
+              "name": "out",
+              "type": "InputStepMapping&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "成功时写入接收步、估计下界、映射结果和裁剪标志。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "得到有效映射时返回 true，即使 Clamped 为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "玩家无效、测量缺失或过期、服务器没有近期成功步",
+          "effect": "返回 false。按业务规则等待有效样本或采用当前权威步，不直接信任声明。"
+        }
+      ],
+      "threading": "在所属 Runtime 的脚本回调内同步调用。",
+      "lifetime": "样本只属于该次入席。若返回 false，保留原输出并在后续回调重试。",
+      "usage": "在服务器收到输入时调用。用本端测得的半程往返时间和最多 256 条成功步记录求出回看下界。声明早于下界时取下界，晚于当前时取当前步。区间内缺失的步取不晚于声明的最近成功步。变化步长按累计模拟时长处理。服务器停止推进超过 250 毫秒与四个步长中的较大值后暂停映射。项目还应限制最大回看时长并校验资格，映射不会回滚物理。",
+      "example": "bool ResolveStep(const ServerPlayers& players, PlayerHandle sender,\n                 std::uint64_t claimed, std::uint64_t& resolved) {\n    InputStepMapping hit{};\n    if (!players.MapInputStep(sender, claimed, hit)) return false;\n    resolved = hit.MappedStep;\n    return true;\n}"
+    }
+  }
+}

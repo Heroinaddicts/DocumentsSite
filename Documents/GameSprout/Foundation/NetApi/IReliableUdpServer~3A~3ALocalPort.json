@@ -1,0 +1,35 @@
+{
+  "id": "fd-ce8eb0053cf1a079aaf5",
+  "name": "IReliableUdpServer::LocalPort",
+  "description": "读取本地绑定端口，采用主机字节序。",
+  "order": 80,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IReliableUdpServer::LocalPort",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 482,
+          "condition": "",
+          "declaration": "UInt16 LocalPort() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "UInt16",
+              "description": "本地端口号。未绑定时返回 0。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在网络实例所属线程调用。常规通知由该线程驱动 Update 时派发。",
+      "lifetime": "调用方持有监听对象，绑定期间保持地址稳定。Foundation 持有监听代理。显式 Release 或析构解除监听，已绑定会话由各自所有者继续管理。",
+      "usage": "传 0 申请临时端口时，在启动成功后读取系统分配值。可靠 UDP 被动会话与监听共用本地端口。",
+      "example": "UInt16 Example(Foundation::IReliableUdpServer& endpoint) { return endpoint.LocalPort(); }"
+    }
+  }
+}

@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
       "signatures": [
         {
-          "line": 636,
+          "line": 751,
           "condition": "",
           "declaration": "[[nodiscard]] auto OwnerState() const noexcept;",
           "parameters": [],

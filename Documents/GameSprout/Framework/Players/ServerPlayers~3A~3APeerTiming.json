@@ -1,0 +1,63 @@
+{
+  "id": "fw-0246f848735a3b28",
+  "name": "ServerPlayers::PeerTiming",
+  "description": "在服务器上按需发起计时，并查询指定连接最近一次有效的往返测量。",
+  "order": 36,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ServerPlayers::PeerTiming",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 411,
+          "condition": "",
+          "declaration": "bool PeerTiming(PlayerHandle player, PeerTimingInfo& out) const;",
+          "parameters": [
+            {
+              "name": "player",
+              "type": "PlayerHandle",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本世界的当前入席句柄，包含席位和入席代次。",
+              "constraints": []
+            },
+            {
+              "name": "out",
+              "type": "PeerTimingInfo&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "成功时写入服务器测得的往返毫秒数和样本年龄。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "有有效的本连接测量时返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有计时服务、句柄过期、尚无匹配回应或样本年龄达到 3 秒",
+          "effect": "返回 false。尚未取得测量时不要用零代替延迟。"
+        }
+      ],
+      "threading": "在所属 Runtime 的脚本回调内同步调用。",
+      "lifetime": "样本只属于该次入席。若返回 false，保留原输出并在后续回调重试。",
+      "usage": "通过 ServerScript 的 Players() 使用。首查会提出探测需求，响应须匹配服务器发出的探测。持续使用时在后续回调继续查询。换控保留本连接的往返测量。仅收到客户端发起的探测不能代替服务器自己的测量。",
+      "example": "bool Measure(const ServerPlayers& players, PlayerHandle player, double& milliseconds) {\n    PeerTimingInfo sample{};\n    if (!players.PeerTiming(player, sample)) return false;\n    milliseconds = sample.RoundTripMilliseconds;\n    return true;\n}"
+    }
+  }
+}

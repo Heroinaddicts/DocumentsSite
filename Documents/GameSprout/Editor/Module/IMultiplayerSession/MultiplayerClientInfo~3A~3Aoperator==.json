@@ -2,7 +2,7 @@
   "id": "edmod-f37d332a2f6af3ba6817",
   "name": "MultiplayerClientInfo::operator==",
   "description": "逐字段比较两个MultiplayerClientInfo值是否相等。",
-  "order": 36,
+  "order": 39,
   "api": {
     "C++": {
       "kind": "method",
@@ -11,7 +11,7 @@
       "source": "GameSprout/Module/Interface/IMultiplayerSession.h",
       "signatures": [
         {
-          "line": 36,
+          "line": 39,
           "condition": "",
           "declaration": "bool operator==(const MultiplayerClientInfo&) const = default;",
           "parameters": [

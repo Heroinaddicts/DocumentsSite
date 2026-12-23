@@ -2,7 +2,7 @@
   "id": "edmod-10560b20e9c0152572f7",
   "name": "IMultiplayerSession::Stop",
   "description": "停止当前对局或取消准备，退出玩家并回收本局服务。",
-  "order": 76,
+  "order": 79,
   "api": {
     "C++": {
       "kind": "method",
@@ -11,7 +11,7 @@
       "source": "GameSprout/Module/Interface/IMultiplayerSession.h",
       "signatures": [
         {
-          "line": 76,
+          "line": 79,
           "condition": "",
           "declaration": "virtual bool Stop(std::string& error) = 0;",
           "parameters": [

@@ -1,7 +1,7 @@
 {
   "id": "fw-7eb4711635f72a21",
   "name": "ReplicationSession::AdmitPeer",
-  "description": "经对象首包确认后让连接以新一代玩家身份入席。",
+  "description": "服务器在追平确认后准备显式入席，或为同进程便捷连接直接完成入席。",
   "order": 18,
   "api": {
     "C++": {
@@ -11,7 +11,43 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
       "signatures": [
         {
-          "line": 60,
+          "line": 74,
+          "condition": "",
+          "declaration": "bool AdmitPeer(PeerTicket ticket, std::string& error);",
+          "parameters": [
+            {
+              "name": "ticket",
+              "type": "PeerTicket",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次登录获得的完整票据，不能只使用席位号替代。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收失败原因，依据布尔返回值判断本次结果。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "准备成功返回 true，尚未发出上线事件。"
+            }
+          ]
+        },
+        {
+          "line": 142,
           "condition": "",
           "declaration": "bool AdmitPeer(std::uint64_t peer, std::string& error);",
           "parameters": [
@@ -23,17 +59,12 @@
               "defaultValue": null,
               "nullable": null,
               "unit": "",
-              "description": "从 1 开始的席位编号。",
+              "description": "同进程便捷重载的非零编号，同时作为席位和玩家 ID。",
               "constraints": [
                 {
-                  "operator": "gte",
-                  "value": "1",
-                  "description": "0 表示无席位。"
-                },
-                {
-                  "operator": "lte",
-                  "value": "MaxPlayers",
-                  "description": "当前上限为 32。"
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "零不能标识服务器上的玩家。"
                 }
               ]
             },
@@ -45,7 +76,7 @@
               "defaultValue": null,
               "nullable": null,
               "unit": "",
-              "description": "失败时接收具体原因。",
+              "description": "接收失败原因，依据布尔返回值判断本次结果。",
               "constraints": []
             }
           ],
@@ -53,7 +84,7 @@
             {
               "name": "",
               "type": "bool",
-              "description": "成功登记玩家返回 true。失败返回 false 并填写 error。"
+              "description": "同进程准备并提交成功返回 true。"
             }
           ]
         }
@@ -61,14 +92,14 @@
       "members": [],
       "errors": [
         {
-          "when": "席位未知、未确认初始基线、已经入席或无效连接",
-          "effect": "返回 false。"
+          "when": "票据失效、场景未完成、重入、已准备或已入席、调用重载不匹配",
+          "effect": "返回 false 并填写 error。显式登录失败时由宿主按票据移除并结束对应传输。"
         }
       ],
       "threading": "仅宿主在 Runtime 所属线程的模拟外安全点调用，依次处理完整帧。",
       "lifetime": "每个世界持有一个会话，释放场景和游戏模块前 Reset。传输缓冲由宿主持有，返回后不保留输入跨度。",
-      "usage": "每条连接只执行一次。以带 confirmedInitial 输出的 Ack 为准，入席后才能处理玩家、输入和业务请求。",
-      "example": "bool initial = false;\nif (!session.Ack(peer, ack, error, initial)) return;\nif (initial && !admitted) admitted = session.AdmitPeer(peer, error);\nconst bool waiting = session.HasPendingFrame(peer);"
+      "usage": "显式票据调用只进入准备状态。收到当前连接有效的追平末页确认后调用，可靠排入 READY 后再 CommitPeer。按编号调用的同进程重载在同步基线确认后一次完成准备和提交，仅适用于使用编号登记的连接。",
+      "example": "if (!session.AdmitPeer(ticket, error)) {\n    std::string cleanup;\n    session.RemovePeer(ticket, cleanup);\n    return;\n}\n// 宿主在这里将本次 READY 排入可靠发送队列，得到 readyQueued。\nif (!readyQueued || !session.CommitPeer(ticket, error)) {\n    std::string cleanup;\n    session.RemovePeer(ticket, cleanup);\n}"
     }
   }
 }

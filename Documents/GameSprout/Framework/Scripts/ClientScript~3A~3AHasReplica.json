@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
       "signatures": [
         {
-          "line": 637,
+          "line": 752,
           "condition": "",
           "declaration": "[[nodiscard]] bool HasReplica() const noexcept;",
           "parameters": [],

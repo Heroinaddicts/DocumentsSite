@@ -1,0 +1,6 @@
+{
+  "id": "fw-c0edb311ed5b55af",
+  "name": "Commands",
+  "order": 10,
+  "description": "逐步模拟受控对象的持续输入，记录按键变化并依据权威状态重演。"
+}

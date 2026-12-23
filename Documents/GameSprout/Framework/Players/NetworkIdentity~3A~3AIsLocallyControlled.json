@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 46,
+          "line": 47,
           "condition": "",
           "declaration": "bool IsLocallyControlled() const noexcept;",
           "parameters": [],

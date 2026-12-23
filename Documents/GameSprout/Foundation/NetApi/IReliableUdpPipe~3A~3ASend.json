@@ -1,0 +1,63 @@
+{
+  "id": "fd-d48e7978373b7a6c95a5",
+  "name": "IReliableUdpPipe::Send",
+  "description": "复制一条可靠有序消息到该连接的发送队列。",
+  "order": 48,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IReliableUdpPipe::Send",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 386,
+          "condition": "",
+          "declaration": "virtual bool Send(const void* data, int size) = 0;",
+          "parameters": [
+            {
+              "name": "data",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "本次消息字节的起始地址。",
+              "constraints": []
+            },
+            {
+              "name": "size",
+              "type": "int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "消息长度，1 至 65536 字节。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示已复制入队，关闭时仍可能丢弃。false 表示未受理。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "长度越界、非空负载缺少数据、端点不可用或队列资源不足",
+          "effect": "返回 false。先检查参数和连接状态，再决定是否重试。"
+        }
+      ],
+      "threading": "在网络实例所属线程调用。常规通知由该线程驱动 Update 时派发。",
+      "lifetime": "管道由 Foundation 管理，仅在绑定有效时借用。应用通过对应套接字调用，不缓存或删除 _Pipe。",
+      "usage": "等待 OnConnected 后发送，每条 1 至 65536 字节。成功后可复用源缓冲。返回 false 时整条消息未入队，队列暂满时保留原消息并在推进网络后重试。",
+      "example": "bool Example(Foundation::IReliableUdpPipe& endpoint) { const char bytes[] = \"ok\"; return endpoint.Send(bytes, 2); }"
+    }
+  }
+}

@@ -11,9 +11,9 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/ReplicationApi.h",
       "signatures": [
         {
-          "line": 23,
+          "line": 26,
           "condition": "",
-          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE IReplicationSource {\npublic:\n    virtual ~IReplicationSource() = default;\n    virtual bool IsReplicationRoot() const noexcept = 0;\n    virtual std::uint64_t ReplicationOwner(std::uint64_t& peer) const noexcept = 0;\n    virtual std::size_t ReplicationFieldCount(bool owner) const noexcept = 0;\n    virtual bool ReadProjection(bool owner, std::span<ReplicationField> output) const noexcept = 0;\n    virtual std::uint64_t ReplicationSchema() const noexcept = 0;\n};",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE IReplicationSource {\npublic:\n    virtual ~IReplicationSource() = default;\n    virtual bool IsReplicationRoot() const noexcept = 0;\n    virtual std::uint64_t ReplicationOwner(std::uint64_t& peer) const noexcept = 0;\n    virtual std::uint64_t ReplicationSchema() const noexcept = 0;\n    virtual std::size_t ReplicationFieldCount(bool owner) const noexcept = 0;\n    virtual bool ReadProjection(bool owner, std::span<ReplicationField> output) const noexcept = 0;\n};",
           "parameters": [],
           "returns": []
         }

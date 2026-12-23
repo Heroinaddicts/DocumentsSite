@@ -8,12 +8,12 @@
       "kind": "type",
       "symbol": "GameSproutHost::Application",
       "header": "GameSproutHost/ClientHostApi.h",
-      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ClientHostApi.h",
+      "source": "GameSprout/GPlayer/Api/GameSproutHost/ClientHostApi.h",
       "signatures": [
         {
           "line": 31,
           "condition": "",
-          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE Application : public GameSproutRuntime::IRuntimeService {\npublic:\n    static constexpr std::string_view ServiceName = \"GameSproutHost.Application.1\";\n    static Application* Find(GameSproutRuntime::IGameSproutRuntime* runtime) {\n        auto* registry = dynamic_cast<GameSproutRuntime::IRuntimeServiceRegistry*>(runtime);\n        return registry ? dynamic_cast<Application*>(registry->FindRuntimeService(ServiceName)) : nullptr;\n    }\n    virtual FrameSettings GetSettings() const = 0;\n    virtual bool SetRunInBackground(bool enabled) = 0;\n    virtual bool SetTargetFrameRate(int fps) = 0;\n    virtual bool SetBackgroundFrameRate(int fps) = 0;\n    virtual bool SetVSyncCount(int count) = 0;\n};",
+          "declaration": "class GRUNTIME_PUBLIC_TYPE Application : public GRuntime::IRuntimeService",
           "parameters": [],
           "returns": []
         }
@@ -35,7 +35,7 @@
       "threading": "在当前 Runtime 所属线程的脚本回调内访问窗口服务。",
       "lifetime": "宿主持有服务。每次回调重新查询，不跨回调缓存或释放指针。",
       "usage": "通过 Application::Find 查询当前 Runtime。先检查服务是否存在，再逐项检查 setter 的返回值。帧间采用新设置，各项独立生效。使用窗口服务无需提供多人宿主导出。",
-      "example": "#include <GameSproutHost/ClientHostApi.h>\nbool ConfigureWindow(GameSproutRuntime::IGameSproutRuntime* runtime) {\n    auto* app = GameSproutHost::Application::Find(runtime);\n    if (!app) return false;\n    const bool background = app->SetBackgroundFrameRate(30);\n    const bool run = app->SetRunInBackground(true);\n    return background && run;\n}"
+      "example": "#include <GameSproutHost/ClientHostApi.h>\nbool ConfigureWindow(GRuntime::IGRuntime* runtime) {\n    auto* app = GameSproutHost::Application::Find(runtime);\n    if (!app) return false;\n    const bool background = app->SetBackgroundFrameRate(30);\n    const bool run = app->SetRunInBackground(true);\n    return background && run;\n}"
     }
   }
 }

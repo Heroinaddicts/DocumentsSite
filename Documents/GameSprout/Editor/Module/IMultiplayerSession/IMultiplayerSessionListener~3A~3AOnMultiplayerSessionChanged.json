@@ -2,7 +2,7 @@
   "id": "edmod-c08a939d7157c2ddd260",
   "name": "IMultiplayerSessionListener::OnMultiplayerSessionChanged",
   "description": "接收当前会话、服务器、控制器和本机客户端状态。",
-  "order": 60,
+  "order": 63,
   "api": {
     "C++": {
       "kind": "method",
@@ -11,7 +11,7 @@
       "source": "GameSprout/Module/Interface/IMultiplayerSession.h",
       "signatures": [
         {
-          "line": 60,
+          "line": 63,
           "condition": "",
           "declaration": "virtual void OnMultiplayerSessionChanged(const MultiplayerSessionState& state) = 0;",
           "parameters": [

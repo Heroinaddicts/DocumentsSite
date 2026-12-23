@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
       "signatures": [
         {
-          "line": 203,
+          "line": 205,
           "condition": "",
           "declaration": "[[nodiscard]] View Players() const;",
           "parameters": [],

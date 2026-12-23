@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
       "signatures": [
         {
-          "line": 103,
+          "line": 105,
           "condition": "",
           "declaration": "bool MoveTo(Point target, std::uint32_t fixedSteps);",
           "parameters": [

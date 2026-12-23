@@ -1,0 +1,42 @@
+{
+  "id": "fw-6472fb5894b00921",
+  "name": "PeerTimingInfo",
+  "description": "服务器对一个已入席连接测得的往返时间和样本年龄。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutFramework::PeerTimingInfo",
+      "header": "GameSproutFramework/PlayerTime.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/PlayerTime.h",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "struct PeerTimingInfo",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "RoundTripMilliseconds",
+          "type": "double",
+          "value": "0",
+          "description": "由服务器本地单调时钟测得的往返耗时，单位为毫秒。"
+        },
+        {
+          "name": "AgeSeconds",
+          "type": "double",
+          "value": "0",
+          "description": "从收到最近有效回应到此次查询的经过时间，单位为秒。"
+        }
+      ],
+      "errors": [],
+      "threading": "在所属 Runtime 的脚本回调内同步调用。",
+      "lifetime": "按值保存，不持有场景或连接。重连后重新取得当前连接的样本。",
+      "usage": "在 ServerScript 回调中查询 PeerTiming。项目可按 AgeSeconds 再限定时效。该值包含两端调度和传输耗时，不能精确推断单向延迟。",
+      "example": "bool Measure(const ServerPlayers& players, PlayerHandle player, double& milliseconds) {\n    PeerTimingInfo sample{};\n    if (!players.PeerTiming(player, sample)) return false;\n    milliseconds = sample.RoundTripMilliseconds;\n    return true;\n}"
+    }
+  }
+}

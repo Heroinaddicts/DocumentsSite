@@ -2,7 +2,7 @@
   "id": "edmod-fe62689072cbfac3ec8e",
   "name": "IMultiplayerSession::GetState",
   "description": "读取本机及远程目标对应的会话快照。",
-  "order": 67,
+  "order": 70,
   "api": {
     "C++": {
       "kind": "method",
@@ -11,7 +11,7 @@
       "source": "GameSprout/Module/Interface/IMultiplayerSession.h",
       "signatures": [
         {
-          "line": 67,
+          "line": 70,
           "condition": "",
           "declaration": "virtual MultiplayerSessionState GetState() const = 0;",
           "parameters": [],

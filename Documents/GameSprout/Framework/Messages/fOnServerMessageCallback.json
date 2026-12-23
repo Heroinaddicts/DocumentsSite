@@ -1,0 +1,75 @@
+{
+  "id": "fw-8b60491cabfdab97",
+  "name": "fOnServerMessageCallback",
+  "description": "客户端接收自定义下行消息的回调类型。",
+  "order": 103,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "GameSproutFramework::fOnServerMessageCallback",
+      "header": "GameSproutFramework/Messages.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Messages.h",
+      "signatures": [
+        {
+          "line": 22,
+          "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
+          "declaration": "using fOnServerMessageCallback = std::function<void(const void* data, int size)>;",
+          "parameters": [
+            {
+              "name": "data",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": true,
+              "unit": "",
+              "description": "仅在此次回调内借用的载荷，空消息为 nullptr。",
+              "constraints": [
+                {
+                  "operator": "lengthFrom",
+                  "value": "size",
+                  "description": "长度大于零时必须指向有效的字节序列。"
+                }
+              ]
+            },
+            {
+              "name": "size",
+              "type": "int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "载荷的字节数。零表示只传递协议编号。",
+              "constraints": [
+                {
+                  "operator": "gte",
+                  "value": "0",
+                  "description": "不接受负长度。"
+                },
+                {
+                  "operator": "lte",
+                  "value": "MaxMessagePayloadBytes",
+                  "description": "最多 65536 字节。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。需要回复时主动发送另一条消息。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 线程的有效脚本回调中使用。",
+      "lifetime": "data 仅在回调内有效，需要保留时复制 size 字节。空载荷以 nullptr 与 0 交付，脚本注销后已绑定旧订阅的待派发项失效。",
+      "usage": "在 ClientScript<> 的 OnCreate 中注册，编号由项目约定。服务器的单播和广播按同一编号派发。接收端无须从载荷提取发送者身份。 载荷按项目协议解析，需先核对长度。",
+      "example": "GameSproutFramework::fOnServerMessageCallback handler = [](const void* data, int size) {\n    if (size != 0 && !data) return;\n    // 按项目协议检查并读取载荷。\n};"
+    }
+  }
+}

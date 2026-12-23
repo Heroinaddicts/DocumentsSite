@@ -1,0 +1,56 @@
+{
+  "id": "fw-bb0d6a47dd678ba7",
+  "name": "ServerScript::OnStepCommitted",
+  "description": "在规则脚本中订阅每个成功固定步完成后的回调。",
+  "order": 19,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ServerScript::OnStepCommitted",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 352,
+          "condition": "",
+          "declaration": "bool OnStepCommitted(std::function<void(const GameSproutRuntime::FixedStepEvent&)> callback);",
+          "parameters": [
+            {
+              "name": "callback",
+              "type": "std::function<void(const GameSproutRuntime::FixedStepEvent&)>",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "非空回调，参数包含步号 Step、秒数 DeltaSeconds 和成功标志 Success。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "注册成功返回 true。不能重复注册。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "注册时机不对、回调为空、重复注册或 Runtime 缺少固定步监听和脚本派发能力",
+          "effect": "返回 false，已注册的回调不变。"
+        },
+        {
+          "when": "物理失败、脚本不可用或场景暂停模拟",
+          "effect": "该步不执行本回调，恢复后不补发。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程的成功固定步之后同步派发。",
+      "lifetime": "由当前规则实例持有回调，释放时自动注销。FixedStepEvent 引用只在本次回调有效。",
+      "usage": "在 OnCreate 或 OnInitialized 中注册一次。单机和服务器都可使用。只派发成功且步长为正的步。回调通过 Runtime 的 External 阶段进入，拥有独立的属性事务。联机规则可在此读取已完成的 CommandStream 快照，再发出相关通知。回调拒绝或异常不会撤回已完成的物理步。",
+      "example": "struct Counter final : ServerScript<> {\n    std::uint64_t lastStep{};\n    bool installed{};\n    void OnCreate(GameSproutRuntime::IGameSproutRuntime*) override {\n        installed = OnStepCommitted([this](const GameSproutRuntime::FixedStepEvent& step) {\n            lastStep = step.Step;\n        });\n    }\n};"
+    }
+  }
+}

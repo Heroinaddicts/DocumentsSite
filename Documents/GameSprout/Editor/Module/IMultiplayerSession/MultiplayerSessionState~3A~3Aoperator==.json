@@ -2,7 +2,7 @@
   "id": "edmod-730cf9b41e94b90b0152",
   "name": "MultiplayerSessionState::operator==",
   "description": "逐字段比较两个MultiplayerSessionState值是否相等。",
-  "order": 54,
+  "order": 57,
   "api": {
     "C++": {
       "kind": "method",
@@ -11,7 +11,7 @@
       "source": "GameSprout/Module/Interface/IMultiplayerSession.h",
       "signatures": [
         {
-          "line": 54,
+          "line": 57,
           "condition": "",
           "declaration": "bool operator==(const MultiplayerSessionState&) const = default;",
           "parameters": [

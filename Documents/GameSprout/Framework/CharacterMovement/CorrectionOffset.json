@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 110,
+          "line": 111,
           "condition": "",
           "declaration": "class CorrectionOffset {\n    using Delta = GameSproutRuntime::Vector3d;\npublic:\n    void Reset() noexcept;\n    void Record(GameSproutRuntime::WorldPoint before, const MovementStep& step, float seconds = .15f, double maxDistance = 1.) noexcept;\n    [[nodiscard]] Delta Advance(const GameSproutRuntime::IRigidbodyComponent& body, float dt) noexcept;\n};",
           "parameters": [],

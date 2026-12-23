@@ -1,0 +1,96 @@
+{
+  "id": "fw-0dc0c5f222cd98ed",
+  "name": "CommandStep",
+  "description": "把持续输入、边沿变化、固定步时长和重演信息传给项目规约函数。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutFramework::CommandStep",
+      "header": "GameSproutFramework/Commands.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Commands.h",
+      "signatures": [
+        {
+          "line": 18,
+          "condition": "",
+          "declaration": "template<class I> struct CommandStep",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Value",
+          "type": "I",
+          "value": "{}",
+          "description": "所有变化后的完整输入。中性时为 I{}，项目应让默认值表示不操作。"
+        },
+        {
+          "name": "Held",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "本步最后一个按键掩码。没有变化时沿用此前值。"
+        },
+        {
+          "name": "Sequence",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "最近的输入序号。持续模拟时可与上一步一致。"
+        },
+        {
+          "name": "ClientStep",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "客户端流的模拟步。服务器消费新批时采用其客户端步，此后持续模拟可按步推进，缺少锚点时可为 0。"
+        },
+        {
+          "name": "ServerStep",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "服务器侧的实际模拟步，客户端侧的服务器整步估计，估计未知时为 0。"
+        },
+        {
+          "name": "MappedStep",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "服务器对新输入计算的参考步。没有时钟测量时回退到最近成功步。客户端使用估计步，服务器没有新批时可为 0。"
+        },
+        {
+          "name": "DeltaSeconds",
+          "type": "float",
+          "value": "0",
+          "description": "这次模拟的固定步时长，单位为秒。"
+        },
+        {
+          "name": "Replaying",
+          "type": "bool",
+          "value": "false",
+          "description": "客户端重演历史步时为 true。普通预测与服务器模拟为 false。"
+        },
+        {
+          "name": "Cancelled",
+          "type": "bool",
+          "value": "false",
+          "description": "服务器正在消费显式取消时为 true。处理中性值时可据此清理持续状态。"
+        },
+        {
+          "name": "Expired",
+          "type": "bool",
+          "value": "false",
+          "description": "服务器丢弃过期或无法按输入布局解码的批次时为 true。"
+        },
+        {
+          "name": "Changes",
+          "type": "std::span<const CommandChange<I>>",
+          "value": "",
+          "description": "按提交顺序给出的只读变化，生存期仅限本次规约。"
+        }
+      ],
+      "errors": [],
+      "threading": "在 Runtime 固定步内同步调用规约函数。重演时可多次调用，禁止依赖墙钟或产生外部副作用。",
+      "lifetime": "由框架在规约函数执行期间借用。回调返回后不可保留引用、Changes 跨度或其中的元素地址。",
+      "usage": "先遍历 Changes 处理按键变化，再按 Value 或 Held 推进一次持续行为。保持输入时 Changes 可为空。服务器按单调时间和成功模拟时间分别计算每批等待时长，任一达到 250 毫秒即作过期处理。过期或取消会使用中性输入，不为旧按键补造松开边沿。客户端重演使用历史步长。",
+      "example": "struct Dial { std::int32_t Direction = 0; };\nstruct Gauge { std::int32_t Value = 0; bool Enabled = false; };\nGSF_REQUEST(Dial, &Dial::Direction)\nGSF_REQUEST(Gauge, &Gauge::Value, &Gauge::Enabled)\nusing Controls = CommandStream<Dial, Gauge>;\nGauge Advance(const Gauge& old, const CommandStep<Dial>& step) {\n    Gauge next = old;\n    for (const CommandChange<Dial>& change : step.Changes)\n        if (change.Pressed & 1) next.Enabled = !next.Enabled;\n    if (step.Value.Direction == 1 && next.Value < 100) ++next.Value;\n    if (step.Value.Direction == -1 && next.Value > 0) --next.Value;\n    return next;\n}"
+    }
+  }
+}

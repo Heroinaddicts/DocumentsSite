@@ -1,0 +1,47 @@
+{
+  "id": "fw-26581ad1f2e498cd",
+  "name": "ReplicationSession::RosterReady",
+  "description": "检查当前连接是否已发布首批完整名册。",
+  "order": 148,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::RosterReady",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 148,
+          "condition": "",
+          "declaration": "[[nodiscard]] bool RosterReady(std::uint64_t peer = 0) const noexcept;",
+          "parameters": [
+            {
+              "name": "peer",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "0",
+              "nullable": null,
+              "unit": "",
+              "description": "服务器传当前连接的非零席位。客户端使用 0。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "首批名册已发布返回 true。未就绪、参数与端别不匹配、会话终止或排空时返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在拥有本会话的 Runtime 线程调用，避开模拟步和脚本重入。",
+      "lifetime": "宿主持有会话和帧存储。输入跨度仅借用到本次调用返回，释放场景或游戏模块前重置会话。",
+      "usage": "服务器传席位，并且只有在生成的名册页面可靠入队后才检查。客户端传 0 或省略参数，完成本机身份校验后才能处理业务帧。后续还有分页时使用 HasPlayerPages 判断。",
+      "example": "if (!session.RosterReady()) return;\nconst auto id = session.LocalPlayerId();"
+    }
+  }
+}

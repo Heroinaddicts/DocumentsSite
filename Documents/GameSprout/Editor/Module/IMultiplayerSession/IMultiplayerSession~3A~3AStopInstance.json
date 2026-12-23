@@ -2,7 +2,7 @@
   "id": "edmod-9c629e45950385565295",
   "name": "IMultiplayerSession::StopInstance",
   "description": "按实例ID和代次停止当前有权操作的服务器。",
-  "order": 77,
+  "order": 80,
   "api": {
     "C++": {
       "kind": "method",
@@ -11,7 +11,7 @@
       "source": "GameSprout/Module/Interface/IMultiplayerSession.h",
       "signatures": [
         {
-          "line": 77,
+          "line": 80,
           "condition": "",
           "declaration": "virtual bool StopInstance(const std::string& instanceId, std::uint64_t generation, std::string& error) = 0;",
           "parameters": [

@@ -8,16 +8,16 @@
       "kind": "callback",
       "symbol": "GameSproutHost::ClientHostAPI::Tick",
       "header": "GameSproutHost/ClientHostApi.h",
-      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ClientHostApi.h",
+      "source": "GameSprout/GPlayer/Api/GameSproutHost/ClientHostApi.h",
       "signatures": [
         {
           "line": 83,
           "condition": "",
-          "declaration": "void (*Tick)(GameSproutRuntime::IGameSproutRuntime*, void* state, ClientHostStatus&) noexcept = nullptr;",
+          "declaration": "void (*Tick)(GRuntime::IGRuntime*, void* state, ClientHostStatus&) noexcept = nullptr;",
           "parameters": [
             {
               "name": "",
-              "type": "GameSproutRuntime::IGameSproutRuntime*",
+              "type": "GRuntime::IGRuntime*",
               "direction": "in",
               "required": true,
               "defaultValue": null,
@@ -72,7 +72,7 @@
       "threading": "宿主在 Runtime 所属线程串行调用，避开 Runtime 内部回调。项目应及时返回，不能让异常越过动态库边界。",
       "lifetime": "state 由项目持有至 Stop。宿主为每次调用提供新的输出对象。失败文本由项目持有，必须有效到下一次回调开始前。宿主需在下一次回调（包括 Stop）前复制所需文本。",
       "usage": "每个宿主帧在 Runtime 工作外推进协议收发。即使暂停常规游戏更新，也应及时处理连接。每次 Start、Tick 显式填写 State。目标实例接纳前报告 Connecting，接纳后保持 Connected。失联时报告 Failed，不能退回 Connecting。",
-      "example": "#include <GameSproutHost/ClientHostApi.h>\n\nusing namespace GameSproutHost;\n// 宿主片段，仅在会话仍可推进时调用。调用方立即检查返回的状态。\nClientHostStatus Advance(const ClientHostAPI& table,\n                       GameSproutRuntime::IGameSproutRuntime& runtime,\n                       void* project) {\n    ClientHostStatus status{};\n    table.Tick(&runtime, project, status);\n    return status;\n}"
+      "example": "#include <GameSproutHost/ClientHostApi.h>\n\nusing namespace GameSproutHost;\n// 宿主片段，仅在会话仍可推进时调用。调用方立即检查返回的状态。\nClientHostStatus Advance(const ClientHostAPI& table,\n                       GRuntime::IGRuntime& runtime,\n                       void* project) {\n    ClientHostStatus status{};\n    table.Tick(&runtime, project, status);\n    return status;\n}"
     }
   }
 }

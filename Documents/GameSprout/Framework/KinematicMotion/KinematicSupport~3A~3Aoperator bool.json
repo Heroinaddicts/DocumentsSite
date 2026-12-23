@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
       "signatures": [
         {
-          "line": 169,
+          "line": 171,
           "condition": "",
           "declaration": "explicit operator bool() const noexcept;",
           "parameters": [],

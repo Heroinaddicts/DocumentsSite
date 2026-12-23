@@ -1,0 +1,60 @@
+{
+  "id": "fw-47406feb78d3c970",
+  "name": "ServerTimeEstimate",
+  "description": "客户端依据最近一次往返探测估计的服务器模拟时间。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutFramework::ServerTimeEstimate",
+      "header": "GameSproutFramework/PlayerTime.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/PlayerTime.h",
+      "signatures": [
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "struct ServerTimeEstimate",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Step",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "估计的服务器整步，可能超前于最新已确认的成功步。"
+        },
+        {
+          "name": "Fraction",
+          "type": "double",
+          "value": "0",
+          "description": "整步之后的比例，范围为 [0, 1)。"
+        },
+        {
+          "name": "StepSeconds",
+          "type": "float",
+          "value": "0",
+          "description": "最后一次探测中服务器最近成功步的步长，单位为秒。"
+        },
+        {
+          "name": "ServerSeconds",
+          "type": "double",
+          "value": "0",
+          "description": "服务器累计成功模拟秒数加上从时间戳向当前时刻推算的时长。"
+        },
+        {
+          "name": "RoundTripMilliseconds",
+          "type": "double",
+          "value": "0",
+          "description": "客户端发起的探测往返耗时，单位为毫秒。"
+        }
+      ],
+      "errors": [],
+      "threading": "在所属 Runtime 的脚本回调内同步调用。",
+      "lifetime": "按值保存，不持有场景或连接。重连后重新取得当前连接的样本。",
+      "usage": "在 ClientScript 的回调里将 Players() 传给示例函数。用 Step 和 Fraction 表示采样时间，避免将很大的步号转换为 double。服务器步长可能变化，失败步也可能留下步号缺口，不应把 Step 乘以步长当作累计时间。",
+      "example": "bool DisplayTime(const ClientPlayers& players, double& seconds) {\n    ServerTimeEstimate now{};\n    if (!players.ServerTime(now)) return false;\n    seconds = now.ServerSeconds;\n    return true;\n}"
+    }
+  }
+}

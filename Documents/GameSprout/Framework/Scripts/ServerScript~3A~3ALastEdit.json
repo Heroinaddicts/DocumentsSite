@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
       "signatures": [
         {
-          "line": 568,
+          "line": 683,
           "condition": "",
           "declaration": "[[nodiscard]] EditResult LastEdit() const noexcept;",
           "parameters": [],

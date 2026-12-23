@@ -1,18 +1,18 @@
 {
   "id": "hosting-debughost-maxplayers",
   "name": "MaxPlayers",
-  "description": "启动申请上限为 32 人。",
+  "description": "远程调试 start.players 最多申请启动 32 个客户端。",
   "order": 12,
   "api": {
     "C++": {
       "kind": "constant",
       "symbol": "gamesprout::hosting::debug_host::MaxPlayers",
-      "header": "DebugHost.hpp",
-      "source": "Backup/sdk/cpp/include/GameSproutHosting/DebugHost.hpp",
+      "header": "GameSproutHosting/DebugHost.hpp",
+      "source": "GameSproutHosting@7b1e87990eec9da376ed1d3187b04b13280d2edb/Backup/sdk/cpp/include/GameSproutHosting/DebugHost.hpp",
       "signatures": [
         {
-          "line": 22,
-          "condition": "",
+          "line": 23,
+          "condition": "远程 Windows 调试包，应用 GameSprout/Tools/HostingBundle/debug_players.patch",
           "declaration": "inline constexpr int MaxPlayers = 32;                // start accepts 1..32, Ready may report zero",
           "parameters": [],
           "returns": []
@@ -22,7 +22,7 @@
       "errors": [],
       "threading": "助手运行在独立进程。Editor 后台串行写 stdin，持续读取 stdout，禁用终端分配。",
       "lifetime": "每次进程只服务一局。控制阶段每行一个紧凑 UTF-8 JSON 对象，以 LF 结束。等待终态和进程退出后，只清理本局独占文件。",
-      "usage": "创建请求时还应检查下限 1 及配置容量。Ready 的已在线人数允许为零。",
+      "usage": "仅在构造 start 命令时检查 1 至 32。清单的 maxPlayers 必须显式填写，0 表示无固定人数上限，正数才限制申请和在线人数。收到 Ready 后按实际 players 读取，不能用此常量截断或拒收回报。",
       "example": "if (players < 1 || players > gamesprout::hosting::debug_host::MaxPlayers) return;"
     }
   }

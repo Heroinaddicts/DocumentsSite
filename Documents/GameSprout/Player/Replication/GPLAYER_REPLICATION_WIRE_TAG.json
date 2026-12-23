@@ -1,0 +1,34 @@
+{
+  "id": "player-4dab14b7e8267b40cdb2",
+  "name": "GPLAYER_REPLICATION_WIRE_TAG",
+  "description": "内置复制控制帧与 Linux 模板标记共用的字符串字面量，当前为 GS.REPL.4。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "symbol": "GPLAYER_REPLICATION_WIRE_TAG",
+      "kind": "macro",
+      "source": "GameSprout/GPlayer/Api/ReplicationWire.h",
+      "signatures": [
+        {
+          "condition": "",
+          "declaration": "#define GPLAYER_REPLICATION_WIRE_TAG \"GS.REPL.4\"",
+          "line": 5,
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "header": "ReplicationWire.h",
+      "members": [],
+      "threading": "可在编译期或任意线程只读使用。登录处理由宿主在所属线程执行。",
+      "lifetime": "宏在预处理阶段展开。生成的字符串字面量具有静态存储期。",
+      "errors": [
+        {
+          "when": "客户端、服务器或目标模板的内置复制版本不一致",
+          "effect": "核对构建来源并使用同一版本重新构建。版本标签不能用于确认玩家身份。"
+        }
+      ],
+      "usage": "构造固定控制帧前缀时使用宏与相邻字符串字面量拼接。内置登录请求依次携带目标实例、场景 GUID、场景资源本地 ID、物理后端、稳定 playerId 和本次 attempt。二者为非零 64 位无符号十进制数。客户端启动参数 --player-id 和 --login-attempt 成对提供，--client-index 只标识本次启动的进程。",
+      "example": "#include <ReplicationWire.h>\n#include <string_view>\n\nconstexpr std::string_view assigned = GPLAYER_REPLICATION_WIRE_TAG \" ASSIGNED \";\nstatic_assert(assigned == \"GS.REPL.4 ASSIGNED \");"
+    }
+  }
+}

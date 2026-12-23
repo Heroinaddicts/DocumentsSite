@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
       "signatures": [
         {
-          "line": 112,
+          "line": 114,
           "condition": "规则脚本或单机权威方。",
           "declaration": "bool FixedUpdate(Body& body, Schema<State>::Writer& writer);",
           "parameters": [
@@ -47,7 +47,7 @@
           ]
         },
         {
-          "line": 142,
+          "line": 144,
           "condition": "联机表现脚本，先确认 HasReplica()。",
           "declaration": "bool FixedUpdate(Body& body, const State& received);",
           "parameters": [

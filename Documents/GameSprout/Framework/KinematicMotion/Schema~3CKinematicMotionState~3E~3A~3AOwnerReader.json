@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
       "signatures": [
         {
-          "line": 54,
+          "line": 56,
           "condition": "",
           "declaration": "using OwnerReader = T;",
           "parameters": [],

@@ -1,0 +1,6 @@
+{
+  "id": "fw-fd91f4ed6903500f",
+  "name": "Messages",
+  "description": "自定义消息的字节上限、单次派发预算和双向回调。注册、发送和玩家事件方法见 Scripts，宿主分流接口见 Replication。",
+  "order": 13
+}

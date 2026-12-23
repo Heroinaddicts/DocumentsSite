@@ -1,0 +1,47 @@
+{
+  "id": "fd-fe86fd9415e4d8c9fb48",
+  "name": "IReliableUdpPipe::DetachUdper",
+  "description": "解绑匹配的回调对象并请求关闭当前管道。",
+  "order": 54,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IReliableUdpPipe::DetachUdper",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 392,
+          "condition": "",
+          "declaration": "virtual void DetachUdper(IReliableUdper* udper) = 0;",
+          "parameters": [
+            {
+              "name": "udper",
+              "type": "IReliableUdper*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "当前管道已绑定的对象。仅匹配时解除关联。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在网络实例所属线程调用。常规通知由该线程驱动 Update 时派发。",
+      "lifetime": "管道由 Foundation 管理，仅在绑定有效时借用。应用通过对应套接字调用，不缓存或删除 _Pipe。",
+      "usage": "由绑定对象析构时调用。参数与当前绑定不匹配时无操作。解绑后不再向旧对象派发回调，调用方无需手动释放管道。",
+      "example": "// 对应 IReliableUdper 的析构解绑逻辑\nif (_Pipe) _Pipe->DetachUdper(this);"
+    }
+  }
+}

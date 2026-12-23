@@ -1,0 +1,47 @@
+{
+  "id": "fw-507495998bee4e5e",
+  "name": "ReplicationSession::IsCurrentPeer",
+  "description": "核对登录票据是否仍然绑定当前连接。",
+  "order": 138,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::IsCurrentPeer",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 70,
+          "condition": "",
+          "declaration": "[[nodiscard]] bool IsCurrentPeer(PeerTicket ticket) const noexcept;",
+          "parameters": [
+            {
+              "name": "ticket",
+              "type": "PeerTicket",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次登录获得的完整票据，不能只使用席位号替代。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "世界、席位、非零代次和玩家 ID 均匹配当前记录时返回 true，否则返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在拥有本会话的 Runtime 线程调用，避开模拟步和脚本重入。",
+      "lifetime": "按值保存，仅用于签发该票据的世界和本次连接。离线、替换或排空后不再有效。",
+      "usage": "处理异步回执、延迟断开通知或输入前复核。当前票据可以仍在同步场景，查询结果不表示已经入席。",
+      "example": "if (!session.IsCurrentPeer(ticket)) return;"
+    }
+  }
+}

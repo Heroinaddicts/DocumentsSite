@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 403,
+          "line": 405,
           "condition": "",
           "declaration": "bool Latest(PlayerHandle player, PlayerMotion& out) const;",
           "parameters": [
@@ -56,7 +56,7 @@
       ],
       "threading": "在当前脚本获派的 Runtime 回调内调用。",
       "lifetime": "每次进入回调重新取 Players()。只跨帧保存值，并在换世界或重连时重新核对身份。",
-      "usage": "与 Sample 等价，按值复制最近样本。在固定步前后对照 Step 与 ProcessedInput 查看进度。",
+      "usage": "与 Sample 等价，按值复制最近样本。在固定步前后对照 Step 与 ProcessedInput 查看进度。 按服务器步号查看远端姿态历史可用 ClientPlayers::SampleAt。",
       "example": "auto players = Players();\nconst auto me = players.Local();\nPlayerMotion pose{};\nif (!players.Latest(me, pose)) return;"
     }
   }

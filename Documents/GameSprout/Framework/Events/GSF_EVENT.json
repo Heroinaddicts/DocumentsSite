@@ -1,0 +1,38 @@
+{
+  "id": "fw-f9c4c00425588a43",
+  "name": "GSF_EVENT",
+  "description": "用与请求相同的字段布局声明服务器事件类型。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "macro",
+      "symbol": "GSF_EVENT",
+      "header": "GameSproutFramework/Events.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Events.h",
+      "signatures": [
+        {
+          "line": 7,
+          "condition": "",
+          "declaration": "#define GSF_EVENT GSF_REQUEST",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "成员指针重复、字段类型不支持或非空类未列出任何成员",
+          "effect": "布局在编译期被拒绝。未列出的其他成员不会传输。"
+        },
+        {
+          "when": "浮点数非有限、字符串含 NUL 或不是有效 UTF-8，或编码后超过 4096 字节",
+          "effect": "事件发送失败。"
+        }
+      ],
+      "threading": "编译期声明。",
+      "lifetime": "将布局保存在两端共享的头文件中。扫描脚本模式时随 GSF_REQUEST 展开为空。",
+      "usage": "写作 GSF_EVENT(Type, &Type::Field, ...)，放在类型所在命名空间并由两端共用。宏本身是 GSF_REQUEST 的别名。类型须能默认构造，空类可只传类型名。非空类显式列出待传输的成员指针。两端保持类型名、成员拼写、顺序及字段类型一致。同一类型只声明一次。事件不产生请求票据或业务回执。",
+      "example": "struct Notice { std::uint32_t Code = 0; std::string Text; };\nGSF_EVENT(Notice, &Notice::Code, &Notice::Text)\nstruct Bell {};\nGSF_EVENT(Bell)"
+    }
+  }
+}

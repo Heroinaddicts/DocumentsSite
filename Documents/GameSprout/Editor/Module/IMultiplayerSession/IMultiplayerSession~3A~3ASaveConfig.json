@@ -2,7 +2,7 @@
   "id": "edmod-4cbd4e380d7afc6cf961",
   "name": "IMultiplayerSession::SaveConfig",
   "description": "在空闲期保存目标和客户端参数，修复无效配置。",
-  "order": 68,
+  "order": 71,
   "api": {
     "C++": {
       "kind": "method",
@@ -11,7 +11,7 @@
       "source": "GameSprout/Module/Interface/IMultiplayerSession.h",
       "signatures": [
         {
-          "line": 68,
+          "line": 71,
           "condition": "",
           "declaration": "virtual bool SaveConfig(const MultiplayerSessionConfig& config, std::string& error) = 0;",
           "parameters": [

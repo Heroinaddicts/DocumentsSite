@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 509,
+          "line": 528,
           "condition": "",
           "declaration": "void Reset() noexcept;",
           "parameters": [],

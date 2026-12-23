@@ -1,0 +1,6 @@
+{
+  "id": "player-replication",
+  "name": "Replication",
+  "description": "内置 Framework 复制的握手和模板标记。自定义 Host 函数表分别按 ClientHost 与 ServerHost 版本校验。",
+  "order": 4
+}

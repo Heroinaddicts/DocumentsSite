@@ -1,0 +1,74 @@
+{
+  "id": "fw-2d050798bcd3af63",
+  "name": "ReplicationSession::BuildCommandStateFrame",
+  "description": "服务器宿主取出待发送的命令权威快照帧。",
+  "order": 35,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::BuildCommandStateFrame",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 76,
+          "condition": "",
+          "declaration": "bool BuildCommandStateFrame(std::uint64_t peer, std::vector<std::uint8_t>& bytes, std::string& error);",
+          "parameters": [
+            {
+              "name": "peer",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "服务器侧当前已入席连接的席位号，由宿主根据连接指定。",
+              "constraints": []
+            },
+            {
+              "name": "bytes",
+              "type": "std::vector<std::uint8_t>&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "调用时先清空。成功且非空时是完整的一帧。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败时查看具体原因。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，空输出表示本次无需发送。失败返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "会话、席位或入席状态无效、正在派发或快照编码失败",
+          "effect": "返回 false，检查 error，不发送输出。"
+        }
+      ],
+      "threading": "仅宿主在 Runtime 所属线程、模拟外的安全点处理，不能在脚本同步派发中重入。",
+      "lifetime": "每个世界由宿主持有一个 ReplicationSession。传输缓冲由调用者管理，输入跨度只在本次调用有效。释放场景或游戏模块前调用 Reset。",
+      "usage": "先构建并发送最新玩家名册，再取该控制者的权威快照。首次成功模拟、处理新批或服务器显式要求发布时生成。发送前可能合并成最新快照。需要保留的每次通知应另走事件接口。没有要发布的快照时输出为空。 示例中的 enqueue 接管帧并报告能否入发送队列。非空帧已取出，无法排入可靠发送队列时终止该连接，避免后续帧越过此帧。",
+      "example": "bool Pump(ReplicationSession& session, std::uint64_t peer, std::string& error,\n          bool (*enqueue)(std::vector<std::uint8_t>)) {\n    if (!enqueue) return false;\n    std::vector<std::uint8_t> bytes;\n    if (!session.BuildCommandStateFrame(peer, bytes, error)) return false;\n    return bytes.empty() || enqueue(std::move(bytes));\n}"
+    }
+  }
+}

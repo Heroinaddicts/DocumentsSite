@@ -7,12 +7,12 @@
     "C++": {
       "kind": "constant",
       "symbol": "gamesprout::hosting::debug_host::MaxCommandBytes",
-      "header": "DebugHost.hpp",
-      "source": "Backup/sdk/cpp/include/GameSproutHosting/DebugHost.hpp",
+      "header": "GameSproutHosting/DebugHost.hpp",
+      "source": "GameSproutHosting@7b1e87990eec9da376ed1d3187b04b13280d2edb/Backup/sdk/cpp/include/GameSproutHosting/DebugHost.hpp",
       "signatures": [
         {
-          "line": 23,
-          "condition": "",
+          "line": 24,
+          "condition": "远程 Windows 调试包，应用 GameSprout/Tools/HostingBundle/debug_players.patch",
           "declaration": "inline constexpr std::size_t MaxCommandBytes = 4096; // excluding LF",
           "parameters": [],
           "returns": []

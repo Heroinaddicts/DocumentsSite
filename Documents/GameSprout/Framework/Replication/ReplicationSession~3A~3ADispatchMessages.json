@@ -1,0 +1,63 @@
+{
+  "id": "fw-637d10d750f6aed4",
+  "name": "ReplicationSession::DispatchMessages",
+  "description": "按连接顺序在 Runtime 脚本上下文派发积压的自定义消息。",
+  "order": 155,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::DispatchMessages",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 161,
+          "condition": "",
+          "declaration": "bool DispatchMessages(std::uint64_t peer, std::string& error);",
+          "parameters": [
+            {
+              "name": "peer",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "服务器传当前连接的非零席位。客户端使用 0。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收失败原因，依据布尔返回值判断本次结果。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "本轮处理成功返回 true，名册尚未就绪时可无操作返回 true。脚本拒绝事务时记录失败并取消暂存发送，不重放已消费消息。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "会话失效、目标错误、派发重入或缺少 Runtime 派发服务",
+          "effect": "返回 false，检查 error。不要在当前脚本回调内递归调用。"
+        }
+      ],
+      "threading": "在拥有本会话的 Runtime 线程调用，避开模拟步和脚本重入。",
+      "lifetime": "宿主持有会话和帧存储。输入跨度仅借用到本次调用返回，释放场景或游戏模块前重置会话。",
+      "usage": "每轮每条连接调用一次，包括没有新帧时。单次按 MaxMessageDispatchCount 和 MaxMessageDispatchBytes 限制，即最多 16 条、载荷合计 128 KiB。每条在进入脚本前出队，回调内可排入回复。停用或注销的旧订阅不再接收。",
+      "example": "if (!session.DispatchMessages(peer, error)) return;"
+    }
+  }
+}

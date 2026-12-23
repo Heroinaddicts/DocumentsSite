@@ -1,0 +1,63 @@
+{
+  "id": "fw-57e902c31d027b05",
+  "name": "EventWriter::Send",
+  "description": "按席位和入席代次向一个玩家发送通知。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::EventWriter::Send",
+      "header": "GameSproutFramework/Events.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Events.h",
+      "signatures": [
+        {
+          "line": 94,
+          "condition": "",
+          "declaration": "template<class T> bool Send(PlayerHandle player, const T& value) const;",
+          "parameters": [
+            {
+              "name": "player",
+              "type": "PlayerHandle",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本世界的当前入席句柄，包含席位和入席代次。",
+              "constraints": []
+            },
+            {
+              "name": "value",
+              "type": "const T&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "以 GSF_EVENT 声明的值，按字段同步编码，载荷最多 4096 字节。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示本次预约被接受，仍需规则回调成功提交。它不保证有订阅者或已经送达。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "当前发送句柄无效、接收目标无效、编码失败或任一相关连接队列已满",
+          "effect": "返回 false。有效规则写入期间的发送失败会使本次事件批次和属性草稿一起被拒绝。"
+        }
+      ],
+      "threading": "在持有该句柄的 ServerScript 当前 Runtime 派发内同步调用。",
+      "lifetime": "仅在当前规则回调中借用。复制 EventWriter 不延长有效期。返回、换到其他脚本或进入后续回调后，旧句柄不能用于发送。",
+      "usage": "在 ServerScript 回调中取得当前玩家句柄。事件送到该连接上匹配类型的订阅者，不限定为玩家所控对象上的脚本。发送前由项目核对收件资格。玩家换控不改变入席代次。规则返回时收件人已离席会使本次预约失败，同席重连不会继承待发事件。",
+      "example": "struct Pulse { std::uint32_t Code = 0; };\nGSF_EVENT(Pulse, &Pulse::Code)\nstruct Rule final : ServerScript<> {\n    bool Notify(std::uint64_t seat) {\n        auto player = Players().Find(seat);\n        return player && Events().Send(player, Pulse{7});\n    }\n};"
+    }
+  }
+}

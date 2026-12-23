@@ -8,12 +8,12 @@
       "kind": "type",
       "symbol": "GameSproutHost::ServerHostLaunch",
       "header": "GameSproutHost/ServerHostApi.h",
-      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ServerHostApi.h",
+      "source": "GameSprout/GPlayer/Api/GameSproutHost/ServerHostApi.h",
       "signatures": [
         {
           "line": 28,
           "condition": "",
-          "declaration": "struct ServerHostLaunch {\n    std::string_view InstanceID;\n    std::string_view AllocationID;\n    std::string_view ProfileID;\n    std::string_view BuildID;\n    std::string_view LaunchID;\n    std::uint64_t Generation = 0;\n    std::uint32_t HostProtocol = 0;\n    std::string_view ListenHost;\n    std::uint16_t Port = 0;\n    std::string_view Transport;\n    std::span<const ServerHostContextEntry> Context;\n};",
+          "declaration": "struct ServerHostLaunch",
           "parameters": [],
           "returns": []
         }

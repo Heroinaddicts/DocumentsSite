@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 56,
+          "line": 57,
           "condition": "",
           "declaration": "struct PlayerInput {\n    GameSproutRuntime::Vector3 Wish{};\n    bool JumpPressed = false;\n    bool Focused = true;\n    std::optional<GameSproutRuntime::WorldPoint> MoveTarget{};\n};",
           "parameters": [],

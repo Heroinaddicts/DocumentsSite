@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/ReplicationApi.h",
       "signatures": [
         {
-          "line": 25,
+          "line": 28,
           "condition": "",
           "declaration": "virtual ~IReplicationSource() = default;",
           "parameters": [],

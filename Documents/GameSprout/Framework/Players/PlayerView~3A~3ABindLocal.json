@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 350,
+          "line": 352,
           "condition": "",
           "declaration": "bool BindLocal(std::uint64_t object) const;",
           "parameters": [

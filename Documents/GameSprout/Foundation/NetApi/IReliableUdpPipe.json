@@ -1,0 +1,29 @@
+{
+  "id": "fd-635086f5de62f8fe449f",
+  "name": "IReliableUdpPipe",
+  "description": "可靠 UDP 连接的底层管道，提供有序消息发送、端点查询与解绑。",
+  "order": 55,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::IReliableUdpPipe",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 384,
+          "condition": "",
+          "declaration": "class IReliableUdpPipe : public IPipe",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在网络实例所属线程调用。常规通知由该线程驱动 Update 时派发。",
+      "lifetime": "管道由 Foundation 管理，仅在绑定有效时借用。应用通过对应套接字调用，不缓存或删除 _Pipe。",
+      "usage": "一条管道对应一条连接。通过 IReliableUdper 访问，连接建立前不要发送。",
+      "example": "bool Ready(const Foundation::IReliableUdpPipe& pipe) { return pipe.IsConnected(); }"
+    }
+  }
+}

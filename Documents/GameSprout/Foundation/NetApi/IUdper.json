@@ -1,0 +1,29 @@
+{
+  "id": "fd-0cdf1cd9ea132bf82b93",
+  "name": "IUdper",
+  "description": "在一个本地 IPv4 端点与多个地址收发普通 UDP 数据报。",
+  "order": 64,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::IUdper",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 406,
+          "condition": "",
+          "declaration": "class IUdper : public IUdpSocket {\npublic:\n    ~IUdper() override;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在网络实例所属线程调用。常规通知由该线程驱动 Update 时派发。",
+      "lifetime": "调用方持有回调对象，绑定期间保持地址稳定。Foundation 持有管道，终态回调前解除绑定。对象析构或网络实例退出时本端静默解绑。",
+      "usage": "实现 OnReceive 并调用 LaunchUdper。数据报可为空，网络可能丢包、重复或乱序。关闭后等待 OnClosed。",
+      "example": "struct Receiver final : Foundation::IUdper {\n    int lastSize = -1;\n    void OnReceive(const std::string&, UInt16, const void*, int size) override {\n        lastSize = size;\n    }\n};"
+    }
+  }
+}

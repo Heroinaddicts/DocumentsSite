@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 420,
+          "line": 430,
           "condition": "",
           "declaration": "std::uint64_t ControlledObject(PlayerHandle player) const;",
           "parameters": [

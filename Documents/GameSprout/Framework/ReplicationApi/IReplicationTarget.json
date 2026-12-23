@@ -11,9 +11,9 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/ReplicationApi.h",
       "signatures": [
         {
-          "line": 35,
+          "line": 38,
           "condition": "",
-          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE IReplicationTarget {\npublic:\n    virtual ~IReplicationTarget() = default;\n    virtual bool AcceptsProjection(bool owner, std::span<const ReplicationField> fields) const noexcept = 0;\n    virtual void PublishProjection(bool owner, std::span<const ReplicationField> fields) const noexcept = 0;\n    virtual void ClearProjection() const noexcept = 0;\n    virtual std::uint64_t ReplicationSchema() const noexcept = 0;\n};",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE IReplicationTarget {\npublic:\n    virtual ~IReplicationTarget() = default;\n    virtual std::uint64_t ReplicationSchema() const noexcept = 0;\n    virtual bool AcceptsProjection(bool owner, std::span<const ReplicationField> fields) const noexcept = 0;\n    virtual void PublishProjection(bool owner, std::span<const ReplicationField> fields) const noexcept = 0;\n    virtual void ClearProjection() const noexcept = 0;\n};",
           "parameters": [],
           "returns": []
         }

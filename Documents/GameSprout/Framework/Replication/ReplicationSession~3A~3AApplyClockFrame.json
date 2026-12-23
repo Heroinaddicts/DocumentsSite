@@ -1,0 +1,74 @@
+{
+  "id": "fw-6742e8701f486cba",
+  "name": "ReplicationSession::ApplyClockFrame",
+  "description": "双端宿主处理来自对端的一帧计时探测或回应。",
+  "order": 39,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::ApplyClockFrame",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 80,
+          "condition": "",
+          "declaration": "bool ApplyClockFrame(std::uint64_t peer, std::span<const std::uint8_t> bytes, std::string& error);",
+          "parameters": [
+            {
+              "name": "peer",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "客户端必须传 0。服务器传入当前连接对应的席位。",
+              "constraints": []
+            },
+            {
+              "name": "bytes",
+              "type": "std::span<const std::uint8_t>",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次收到的完整帧，包含类型前缀。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败时查看具体原因。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "帧已处理或按协议安全忽略时返回 true，失败返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "方向、世界、席位、入席代次、长度或时间戳无效，或新权威时间戳倒退",
+          "effect": "返回 false，检查 error。不要将本帧当作成功业务操作。"
+        }
+      ],
+      "threading": "仅宿主在 Runtime 所属线程、模拟外的安全点处理，不能在脚本同步派发中重入。",
+      "lifetime": "每个世界由宿主持有一个 ReplicationSession。传输缓冲由调用者管理，输入跨度只在本次调用有效。释放场景或游戏模块前调用 Reset。",
+      "usage": "服务器传入实际连接席位，客户端传 0。只用与本端未完成探测匹配且未超时的回声更新往返样本。继续调用 BuildClockFrame，让对端也能收到回应。允许跳过丢失的探测序号。重复探测不重复回答，收到不匹配回声也不会更新测量。",
+      "example": "bool Receive(ReplicationSession& session, std::uint64_t peer, std::span<const std::uint8_t> bytes,\n             std::string& error) {\n    if (!ReplicationSession::IsClockFrame(bytes)) return false;\n    return session.ApplyClockFrame(peer, bytes, error);\n}"
+    }
+  }
+}

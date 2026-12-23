@@ -11,13 +11,13 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
       "signatures": [
         {
-          "line": 27,
+          "line": 55,
           "condition": "",
-          "declaration": "bool BeginServer(GameSproutRuntime::IGameSproutRuntime& runtime, GameSproutRuntime::IScene& scene, std::string_view sceneGuid, std::string& error);",
+          "declaration": "bool BeginServer(GRuntime::IGRuntime& runtime, GRuntime::IScene& scene, std::string_view sceneGuid, std::string& error);",
           "parameters": [
             {
               "name": "runtime",
-              "type": "GameSproutRuntime::IGameSproutRuntime&",
+              "type": "GRuntime::IGRuntime&",
               "direction": "inout",
               "required": true,
               "defaultValue": null,
@@ -28,7 +28,7 @@
             },
             {
               "name": "scene",
-              "type": "GameSproutRuntime::IScene&",
+              "type": "GRuntime::IScene&",
               "direction": "inout",
               "required": true,
               "defaultValue": null,
@@ -84,7 +84,7 @@
       ],
       "threading": "仅宿主在 Runtime 所属线程的模拟外安全点调用，依次处理完整帧。",
       "lifetime": "每个世界持有一个会话，释放场景和游戏模块前 Reset。传输缓冲由宿主持有，返回后不保留输入跨度。",
-      "usage": "为当前世界建立独立的对象身份、玩家服务和同步树。完成初始化后按连接调用 AddPeer。已经启动的会话须先 Reset。",
+      "usage": "为当前世界建立独立的对象身份、玩家服务和同步树。完成初始化后按连接调用 AddPeer。已经启动的会话须先 Reset。 为脚本提供世界内的身份、玩家事件和消息服务。正常关服先 DrainPeers，再 Reset。",
       "example": "ReplicationSession session;\nstd::string error;\nif (!session.BeginServer(runtime, scene, guid, error)) return;\n// 保留会话，随后启动模拟并调用 RefreshServer。"
     }
   }

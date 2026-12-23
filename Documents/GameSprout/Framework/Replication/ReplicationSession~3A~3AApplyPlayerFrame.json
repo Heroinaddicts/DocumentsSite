@@ -1,7 +1,7 @@
 {
   "id": "fw-1f34f8ab06186bd2",
   "name": "ReplicationSession::ApplyPlayerFrame",
-  "description": "客户端接收并处理玩家帧。",
+  "description": "客户端校验一页玩家名册，可选报告接收进度。整批收齐并校验通过后发布玩家状态。",
   "order": 21,
   "api": {
     "C++": {
@@ -11,9 +11,9 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
       "signatures": [
         {
-          "line": 62,
+          "line": 145,
           "condition": "",
-          "declaration": "bool ApplyPlayerFrame(std::span<const std::uint8_t> bytes, std::string& error);",
+          "declaration": "bool ApplyPlayerFrame(std::span<const std::uint8_t> bytes, std::string& error, bool* advanced = nullptr);",
           "parameters": [
             {
               "name": "bytes",
@@ -23,7 +23,7 @@
               "defaultValue": null,
               "nullable": null,
               "unit": "",
-              "description": "从有序传输链路取出的整帧字节，不附带传输层长度字段。",
+              "description": "本次接收的完整帧，字节按原始顺序提供。",
               "constraints": []
             },
             {
@@ -34,7 +34,18 @@
               "defaultValue": null,
               "nullable": null,
               "unit": "",
-              "description": "失败时接收具体原因。",
+              "description": "接收失败原因，依据布尔返回值判断本次结果。",
+              "constraints": []
+            },
+            {
+              "name": "advanced",
+              "type": "bool*",
+              "direction": "out",
+              "required": false,
+              "defaultValue": "nullptr",
+              "nullable": true,
+              "unit": "",
+              "description": "可省略或传 nullptr。提供可写指针时，仅在成功接收新页并推进名册时写入 true。重复页、已退役批次的页及处理失败均写入 false。",
               "constraints": []
             }
           ],
@@ -42,7 +53,7 @@
             {
               "name": "",
               "type": "bool",
-              "description": "协议处理成功或允许忽略时返回 true。失败返回 false 并填写 error。"
+              "description": "新页处理成功、合法重复页或已退役批次的页均返回 true。校验或处理失败返回 false，并通过 error 说明原因。"
             }
           ]
         }
@@ -50,14 +61,14 @@
       "members": [],
       "errors": [
         {
-          "when": "缺少对象基线、代次不匹配、序号缺口、控制冲突或无效姿态",
-          "effect": "返回 false，宿主按可靠连接错误处理。"
+          "when": "客户端尚无有效场景基线，帧损坏，世界、席位、连接代次或玩家身份不符，页序有缺口，接收中的同页内容冲突，或整批校验发现缺少本机玩家、授控冲突等问题",
+          "effect": "返回 false，若提供 advanced 则写入 false。检查 error，按当前连接失败处理。"
         }
       ],
       "threading": "仅宿主在 Runtime 所属线程的模拟外安全点调用，依次处理完整帧。",
-      "lifetime": "每个世界持有一个会话，释放场景和游戏模块前 Reset。传输缓冲由宿主持有，返回后不保留输入跨度。",
-      "usage": "已有对象基线后按世界、席位、连接和连续序号校验名册。重复序号被忽略，撤权或换代后清除过期控制状态。",
-      "example": "if (ReplicationSession::IsPlayerFrame(bytes)) {\n    if (!session.ApplyPlayerFrame(bytes, error)) return;\n}"
+      "lifetime": "每个世界持有一个会话，释放场景和游戏模块前 Reset。宿主持有帧缓冲和可选的布尔输出变量，二者只需在调用期间保持有效。",
+      "usage": "完成场景基线后按可靠顺序调用。先检查返回值，再按 advanced 记录入场进度。合法重放会被忽略，不能据此刷新等待计时。新页即使只暂存也会推进进度。首批名册须收齐并通过本机身份与控制唯一性校验后，RosterReady() 才返回 true。后续跨页转交期间保留上一批已发布的控制关系。",
+      "example": "bool advanced = false;\nif (!session.ApplyPlayerFrame(page, error, &advanced)) return;\nif (!advanced) return;  // 跳过合法重放或已退役批次的页。\n// 此处可记录新页的接收进度。\nif (!session.RosterReady()) return;\nconst auto id = session.LocalPlayerId();"
     }
   }
 }

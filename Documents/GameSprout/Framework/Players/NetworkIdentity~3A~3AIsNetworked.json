@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 41,
+          "line": 42,
           "condition": "",
           "declaration": "bool IsNetworked() const noexcept;",
           "parameters": [],

@@ -1,0 +1,47 @@
+{
+  "id": "fw-54a0a5619ffcaeb0",
+  "name": "ReplicationSession::IsCustomFrame",
+  "description": "按帧前缀识别项目自定义消息。",
+  "order": 151,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::IsCustomFrame",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 157,
+          "condition": "",
+          "declaration": "static bool IsCustomFrame(std::span<const std::uint8_t> bytes) noexcept;",
+          "parameters": [
+            {
+              "name": "bytes",
+              "type": "std::span<const std::uint8_t>",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次接收的完整帧，字节按原始顺序提供。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "匹配前缀返回 true。帧太短或其他帧类型返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "只读检查字节前缀，无会话状态。",
+      "lifetime": "只在调用期间借用输入帧。",
+      "usage": "在宿主已有可靠帧分流处调用。前缀匹配后仍须交给 ApplyCustomFrame 检查方向、身份、长度、顺序和内容校验。",
+      "example": "if (GameSproutFramework::ReplicationSession::IsCustomFrame(bytes)) {\n    if (!session.ApplyCustomFrame(peer, bytes, error)) return;\n}"
+    }
+  }
+}

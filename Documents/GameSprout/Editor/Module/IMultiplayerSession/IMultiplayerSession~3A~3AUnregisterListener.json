@@ -2,7 +2,7 @@
   "id": "edmod-2e1823430c241c406915",
   "name": "IMultiplayerSession::UnregisterListener",
   "description": "移除多人运行会话的变化监听，按监听对象地址识别。",
-  "order": 80,
+  "order": 83,
   "api": {
     "C++": {
       "kind": "method",
@@ -11,7 +11,7 @@
       "source": "GameSprout/Module/Interface/IMultiplayerSession.h",
       "signatures": [
         {
-          "line": 80,
+          "line": 83,
           "condition": "",
           "declaration": "virtual void UnregisterListener(IMultiplayerSessionListener*) = 0;",
           "parameters": [

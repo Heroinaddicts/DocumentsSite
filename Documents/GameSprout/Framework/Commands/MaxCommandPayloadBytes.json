@@ -1,0 +1,34 @@
+{
+  "id": "fw-18cccc375204f020",
+  "name": "MaxCommandPayloadBytes",
+  "description": "限定一个输入值或状态值编码后的最大字节数。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "GameSproutFramework::MaxCommandPayloadBytes",
+      "header": "GameSproutFramework/Commands.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Commands.h",
+      "signatures": [
+        {
+          "line": 7,
+          "condition": "",
+          "declaration": "inline constexpr std::size_t MaxCommandPayloadBytes = 1536;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "一个值超出限制",
+          "effect": "Submit 或 FixedUpdate 失败。实际提交时仍须检查字段合法性和批次剩余容量。"
+        }
+      ],
+      "threading": "编译期可读。",
+      "lifetime": "内联常量，无须释放。",
+      "usage": "每个 I、初值 S 和规约结果 S 分别最多 1536 字节。按 GSF_REQUEST 的逐字段编码计量，字符串还要计入两字节长度。C++ 对象的 sizeof 不能代表载荷长度。",
+      "example": "// 值只包含一个 UTF-8 字符串字段时的长度预检。\nbool WithinLimit(const std::string& text) {\n    return text.size() <= MaxCommandPayloadBytes - 2;\n}"
+    }
+  }
+}

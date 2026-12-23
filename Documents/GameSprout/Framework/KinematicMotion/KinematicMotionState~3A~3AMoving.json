@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
       "signatures": [
         {
-          "line": 29,
+          "line": 31,
           "condition": "",
           "declaration": "[[nodiscard]] bool Moving() const;",
           "parameters": [],

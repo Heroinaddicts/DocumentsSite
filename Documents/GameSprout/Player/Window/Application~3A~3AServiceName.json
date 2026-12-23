@@ -8,7 +8,7 @@
       "kind": "constant",
       "symbol": "GameSproutHost::Application::ServiceName",
       "header": "GameSproutHost/ClientHostApi.h",
-      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ClientHostApi.h",
+      "source": "GameSprout/GPlayer/Api/GameSproutHost/ClientHostApi.h",
       "signatures": [
         {
           "line": 33,
@@ -28,7 +28,7 @@
       "threading": "常量可直接读取。服务的注册、查询和注销均在对应 Runtime 所属线程完成。",
       "lifetime": "名称指向静态字符串。查询结果仅供当前回调借用。",
       "usage": "注册表按完整名称查找服务。自定义宿主注册时使用此常量，通常由脚本通过 Application::Find 完成查询和类型检查。",
-      "example": "#include <GameSproutHost/ClientHostApi.h>\nGameSproutHost::Application* WindowPolicy(GameSproutRuntime::IRuntimeServiceRegistry& registry) {\n    using GameSproutHost::Application;\n    return dynamic_cast<Application*>(registry.FindRuntimeService(Application::ServiceName));\n}"
+      "example": "#include <GameSproutHost/ClientHostApi.h>\nGameSproutHost::Application* WindowPolicy(GRuntime::IRuntimeServiceRegistry& registry) {\n    using GameSproutHost::Application;\n    return dynamic_cast<Application*>(registry.FindRuntimeService(Application::ServiceName));\n}"
     }
   }
 }

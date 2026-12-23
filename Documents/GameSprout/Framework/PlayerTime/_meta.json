@@ -1,0 +1,6 @@
+{
+  "id": "fw-b30c1ee4972d6f21",
+  "name": "PlayerTime",
+  "order": 11,
+  "description": "服务器时间估计、连接时延、输入步号映射和远端历史姿态的采样结果。"
+}

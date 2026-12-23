@@ -11,8 +11,8 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 25,
-          "condition": "",
+          "line": 24,
+          "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
           "declaration": "bool operator==(const PlayerHandle&) const = default;",
           "parameters": [
             {

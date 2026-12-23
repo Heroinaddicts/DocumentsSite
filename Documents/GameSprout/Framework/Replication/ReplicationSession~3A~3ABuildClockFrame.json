@@ -1,0 +1,74 @@
+{
+  "id": "fw-6df792ca734197b1",
+  "name": "ReplicationSession::BuildClockFrame",
+  "description": "任一端宿主取出待发送的时钟探测或回声帧。",
+  "order": 38,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::BuildClockFrame",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 79,
+          "condition": "",
+          "declaration": "bool BuildClockFrame(std::uint64_t peer, std::vector<std::uint8_t>& bytes, std::string& error);",
+          "parameters": [
+            {
+              "name": "peer",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "客户端必须传 0。服务器传入当前连接对应的席位。",
+              "constraints": []
+            },
+            {
+              "name": "bytes",
+              "type": "std::vector<std::uint8_t>&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "调用时先清空。成功且非空时是完整的一帧。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败时查看具体原因。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，空输出表示本次无需发送。失败返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "会话端点或 peer 参数无效、派发中、序号用尽或无法创建探测值",
+          "effect": "返回 false，检查 error，不发送输出。"
+        }
+      ],
+      "threading": "仅宿主在 Runtime 所属线程、模拟外的安全点处理，不能在脚本同步派发中重入。",
+      "lifetime": "每个世界由宿主持有一个 ReplicationSession。传输缓冲由调用者管理，输入跨度只在本次调用有效。释放场景或游戏模块前调用 Reset。",
+      "usage": "双端在入席后轮询。持续查询时每端每 500 毫秒至多主动探测一次，未收到匹配回声时等待 3 秒再试。脚本按需查询时间会请求探测，收到对端探测也可能产生回应。客户端传 0，服务器传连接席位。服务器没有近期成功步时不发送新的时间戳。没有计时需求且无需回应时输出为空。 示例中的 enqueue 接管帧并报告能否入发送队列。",
+      "example": "bool Pump(ReplicationSession& session, std::uint64_t peer, std::string& error,\n          bool (*enqueue)(std::vector<std::uint8_t>)) {\n    if (!enqueue) return false;\n    std::vector<std::uint8_t> bytes;\n    if (!session.BuildClockFrame(peer, bytes, error)) return false;\n    return bytes.empty() || enqueue(std::move(bytes));\n}"
+    }
+  }
+}

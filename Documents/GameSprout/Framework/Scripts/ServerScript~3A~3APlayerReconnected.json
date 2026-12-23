@@ -1,0 +1,53 @@
+{
+  "id": "fw-2d7ddc639b359ef5",
+  "name": "ServerScript::PlayerReconnected",
+  "description": "曾经入席的同一玩家重新入场后通知服务器规则。",
+  "order": 111,
+  "api": {
+    "C++": {
+      "kind": "callback",
+      "symbol": "GameSproutFramework::ServerScript::PlayerReconnected",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 451,
+          "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
+          "declaration": "virtual void PlayerReconnected(std::uint64_t);",
+          "parameters": [
+            {
+              "name": "",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前事件对应的稳定玩家 ID，离线回调收到的是原玩家 ID。",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "零表示无效身份。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。脚本事务失败不会重放本次身份转换。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 线程的有效脚本回调中使用。",
+      "lifetime": "回调仅在订阅和脚本有效时交付。保存稳定 ID 即可，不能把原连接句柄当作永久身份。",
+      "usage": "在 OnCreate 成功调用 BindPlayerEvents() 的实例上重写。玩家 ID 保持不变，须重新查询句柄。在线替换成功不先派发离线。按项目规则重建控制关系和可见授权，不能继承旧实例的句柄。",
+      "example": "void PlayerReconnected(std::uint64_t playerId) override {\n    const auto player = Players().FindByPlayerId(playerId);\n    if (!player) return;\n}"
+    }
+  }
+}

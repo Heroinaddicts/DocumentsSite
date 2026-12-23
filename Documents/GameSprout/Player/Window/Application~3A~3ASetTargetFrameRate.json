@@ -8,7 +8,7 @@
       "kind": "method",
       "symbol": "GameSproutHost::Application::SetTargetFrameRate",
       "header": "GameSproutHost/ClientHostApi.h",
-      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ClientHostApi.h",
+      "source": "GameSprout/GPlayer/Api/GameSproutHost/ClientHostApi.h",
       "signatures": [
         {
           "line": 40,
@@ -57,7 +57,7 @@
       "threading": "在对应 Runtime 所属线程的脚本回调内调用。",
       "lifetime": "帧率按值保存在当前窗口服务中，直到再次设置或服务销毁，不写回项目配置。",
       "usage": "需要按软件目标帧率呈现时，分别检查本方法与 SetVSyncCount(0) 的结果。服务接受目标值后可用 GetSettings 读回。",
-      "example": "#include <GameSproutHost/ClientHostApi.h>\nbool Request90FPS(GameSproutRuntime::IGameSproutRuntime* runtime) {\n    auto* app = GameSproutHost::Application::Find(runtime);\n    if (!app) return false;\n    if (!app->SetTargetFrameRate(90)) return false;\n    return app->SetVSyncCount(0);\n}"
+      "example": "#include <GameSproutHost/ClientHostApi.h>\nbool Request90FPS(GRuntime::IGRuntime* runtime) {\n    auto* app = GameSproutHost::Application::Find(runtime);\n    if (!app) return false;\n    if (!app->SetTargetFrameRate(90)) return false;\n    return app->SetVSyncCount(0);\n}"
     }
   }
 }

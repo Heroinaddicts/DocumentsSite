@@ -1,0 +1,52 @@
+{
+  "id": "fw-d398f5989ba235c9",
+  "name": "ClientScript::OnEvent",
+  "description": "在联机表现脚本上按事件类型注册接收回调。",
+  "order": 21,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ClientScript::OnEvent",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 464,
+          "condition": "",
+          "declaration": "template<class T, class F> bool OnEvent(F callback);",
+          "parameters": [
+            {
+              "name": "callback",
+              "type": "F",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "可存入 std::function 的非空回调，签名为 void(const T&) 或 void(const EventContext&, const T&)。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "本次订阅成功返回 true。每个脚本实例同一类型只能注册一次。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "没有客户端事件服务、注册时机错误、回调为空、类型重复或本实例已有 64 个订阅",
+          "effect": "返回 false，不替换原有订阅。"
+        }
+      ],
+      "threading": "在 Runtime 所属线程注册，客户端宿主处理完整事件帧时经 Runtime 同步派发。",
+      "lifetime": "回调随脚本实例释放。上下文和载荷仅在接收回调内借用，跨帧使用时复制所需字段。",
+      "usage": "在 OnCreate 或 OnInitialized 调用 OnEvent<T>。T 使用 GSF_EVENT 声明。单参数形式只读取载荷，双参数形式还可读取 EventContext。广播和玩家事件匹配该接收端上的有效同类订阅，对象事件还限制目标。派发时才检查存活实例和对象活动性，暂停或停用时错过的事件不补发。",
+      "example": "struct Pulse { std::uint32_t Code = 0; };\nGSF_EVENT(Pulse, &Pulse::Code)\nstruct Display final : ClientScript<> {\n    std::uint32_t lastCode{};\n    std::uint64_t lastStep{};\n    bool listening{};\n    void OnInitialized(GameSproutRuntime::IGameSproutRuntime*) override {\n        listening = OnEvent<Pulse>([this](const EventContext& context,\n                                         const Pulse& pulse) {\n            lastCode = pulse.Code;\n            lastStep = context.ServerStep;\n        });\n    }\n};"
+    }
+  }
+}

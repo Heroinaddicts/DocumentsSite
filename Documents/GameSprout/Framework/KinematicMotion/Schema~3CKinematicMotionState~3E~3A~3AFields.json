@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
       "signatures": [
         {
-          "line": 40,
+          "line": 42,
           "condition": "",
           "declaration": "    static constexpr auto Fields = std::tuple{\n        Describe<&T::Generation>(Name, \"Generation\", Visibility::Relevant),\n        Describe<&T::FromX>(Name, \"FromX\", Visibility::Relevant),\n        Describe<&T::FromY>(Name, \"FromY\", Visibility::Relevant),\n        Describe<&T::FromZ>(Name, \"FromZ\", Visibility::Relevant),\n        Describe<&T::ToX>(Name, \"ToX\", Visibility::Relevant),\n        Describe<&T::ToY>(Name, \"ToY\", Visibility::Relevant),\n        Describe<&T::ToZ>(Name, \"ToZ\", Visibility::Relevant),\n        Describe<&T::Steps>(Name, \"Steps\", Visibility::Relevant),\n        Describe<&T::Elapsed>(Name, \"Elapsed\", Visibility::Relevant),\n        Describe<&T::DrivesObject>(Name, \"DrivesObject\", Visibility::Relevant),\n        Describe<&T::Stream>(Name, \"Stream\", Visibility::Relevant)\n    };",
           "parameters": [],

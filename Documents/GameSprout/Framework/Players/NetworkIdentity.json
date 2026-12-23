@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 32,
+          "line": 33,
           "condition": "",
           "declaration": "struct NetworkIdentity {\n    NetworkRole Role = NetworkRole::Invalid;\n    std::uint64_t World = 0;\n    std::uint64_t NetworkID = 0;\n    std::uint64_t Generation = 0;\n    PlayerHandle Controller{};\n    std::uint64_t ControlGeneration = 0;\n    std::uint64_t Owner = 0;\n    bool IsNetworked() const noexcept;\n    bool IsAuthority() const noexcept;\n    bool IsLocallyControlled() const noexcept;\n};",
           "parameters": [],

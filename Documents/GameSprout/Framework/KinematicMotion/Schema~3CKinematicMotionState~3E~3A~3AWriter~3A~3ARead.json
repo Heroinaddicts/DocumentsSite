@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
       "signatures": [
         {
-          "line": 69,
+          "line": 71,
           "condition": "",
           "declaration": "[[nodiscard]] T Read() const noexcept;",
           "parameters": [],

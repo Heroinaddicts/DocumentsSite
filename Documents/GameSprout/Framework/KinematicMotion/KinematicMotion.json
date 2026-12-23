@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
       "signatures": [
         {
-          "line": 76,
+          "line": 78,
           "condition": "",
           "declaration": "class KinematicMotion {\n    using State = KinematicMotionState;\n    using Body = GameSproutRuntime::IRigidbodyComponent;\n    using Point = GameSproutRuntime::WorldPoint;\npublic:\n    bool MoveTo(Point target, std::uint32_t fixedSteps);\n    void Stop();\n    void Reset();\n    bool FixedUpdate(Body& body, Schema<State>::Writer& writer);\n    bool FixedUpdate(Body& body, const State& received);\n};",
           "parameters": [],

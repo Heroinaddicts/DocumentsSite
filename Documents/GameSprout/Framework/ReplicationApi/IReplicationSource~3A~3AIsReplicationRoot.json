@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/ReplicationApi.h",
       "signatures": [
         {
-          "line": 26,
+          "line": 29,
           "condition": "",
           "declaration": "virtual bool IsReplicationRoot() const noexcept = 0;",
           "parameters": [],

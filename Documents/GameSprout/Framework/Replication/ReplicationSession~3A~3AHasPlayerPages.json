@@ -1,0 +1,53 @@
+{
+  "id": "fw-2f12e9b065342b34",
+  "name": "ReplicationSession::HasPlayerPages",
+  "description": "查询服务器指定接收者是否仍有未生成的名册页。",
+  "order": 149,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::HasPlayerPages",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 149,
+          "condition": "",
+          "declaration": "[[nodiscard]] bool HasPlayerPages(std::uint64_t peer) const noexcept;",
+          "parameters": [
+            {
+              "name": "peer",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前连接对应的非零席位。请先核对该连接仍然有效。",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "零不能标识服务器上的玩家。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "服务器有未生成的当前批次页面时返回 true，客户端、无对应发送记录或已生成完毕返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在拥有本会话的 Runtime 线程调用，避开模拟步和脚本重入。",
+      "lifetime": "宿主持有会话和帧存储。输入跨度仅借用到本次调用返回，释放场景或游戏模块前重置会话。",
+      "usage": "本页可靠入队后检查。若仍有页面，在本轮预算允许时继续 BuildPlayerFrame。无待生成页不能证明首批已发布，也不能确认远端已收到。",
+      "example": "if (session.HasPlayerPages(seat)) {\n    // 为这个接收者继续安排下一页。\n}"
+    }
+  }
+}

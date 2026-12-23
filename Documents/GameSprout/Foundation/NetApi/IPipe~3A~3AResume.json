@@ -26,9 +26,9 @@
       ],
       "members": [],
       "errors": [],
-      "threading": "",
-      "lifetime": "",
-      "usage": "在所属线程使用。普通 TCP 实现为空操作，支持暂停的管道恢复时可能立即继续处理积压数据。",
+      "threading": "在网络实例所属线程调用，避免跨线程操作借用的管道。",
+      "lifetime": "管道由传输层持有。调用可能触发回调并解绑，后续操作前重新检查绑定。",
+      "usage": "在所属线程使用。普通 TCP 实现为空操作，支持暂停的管道恢复时可能立即继续处理积压数据。对普通 UDP 和可靠 UDP，同步交付调用时已入队的完整消息。同实例接收回调内的恢复请求由外层派发继续处理。",
       "example": "using ResumeFn = decltype(&Foundation::IPipe::Resume);"
     }
   }

@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 430,
+          "line": 440,
           "condition": "",
           "declaration": "bool SetMotion(PlayerHandle player, std::uint64_t object, float yawDegrees, std::uint32_t action) const;",
           "parameters": [

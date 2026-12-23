@@ -1,7 +1,7 @@
 {
   "id": "fw-c1d084761a15c121",
   "name": "PlayerHandle",
-  "description": "用席位和入席代次标识同一世界内的一名玩家。",
+  "description": "用席位和代次标识本世界的一次入席。稳定的玩家 ID 可以跨登录保留。",
   "order": 2,
   "api": {
     "C++": {
@@ -11,9 +11,9 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 21,
-          "condition": "",
-          "declaration": "struct PlayerHandle {\n    std::uint64_t Seat = 0;\n    std::uint64_t Generation = 0;\n    explicit operator bool() const noexcept;\n    bool operator==(const PlayerHandle&) const = default;\n};",
+          "line": 20,
+          "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
+          "declaration": "struct PlayerHandle",
           "parameters": [],
           "returns": []
         }
@@ -23,13 +23,13 @@
           "name": "Seat",
           "type": "std::uint64_t",
           "value": "0",
-          "description": "1 至 MaxPlayers，0 表示空句柄。"
+          "description": "当前世界的非零席位，0 表示空席位。席位可复用，不能用它推断稳定玩家 ID。"
         },
         {
           "name": "Generation",
           "type": "std::uint64_t",
           "value": "0",
-          "description": "本次入席的连接代次。对象复制流重置不等于重新入席。"
+          "description": "本次入席的非零连接代次，换连接后应重新查询。"
         }
       ],
       "errors": [],

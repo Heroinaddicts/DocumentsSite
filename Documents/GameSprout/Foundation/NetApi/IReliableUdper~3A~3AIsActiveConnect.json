@@ -1,0 +1,35 @@
+{
+  "id": "fd-804255700ce1ba20a9a4",
+  "name": "IReliableUdper::IsActiveConnect",
+  "description": "判断连接是否由本端主动发起。",
+  "order": 74,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IReliableUdper::IsActiveConnect",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 464,
+          "condition": "",
+          "declaration": "bool IsActiveConnect() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "主动端返回 true，被动端返回 false。未绑定时也返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在网络实例所属线程调用。常规通知由该线程驱动 Update 时派发。",
+      "lifetime": "调用方持有回调对象，绑定期间保持地址稳定。Foundation 持有管道，终态回调前解除绑定。对象析构或网络实例退出时本端静默解绑。",
+      "usage": "在回调中查询本条会话。连接方向、传输状态和业务身份分别判断，发送结果仍以 Send 返回值为准。",
+      "example": "bool Example(Foundation::IReliableUdper& endpoint) { return endpoint.IsActiveConnect(); }"
+    }
+  }
+}

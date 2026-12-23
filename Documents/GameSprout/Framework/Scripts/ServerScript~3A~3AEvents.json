@@ -1,0 +1,40 @@
+{
+  "id": "fw-1a15a9af4ba8c173",
+  "name": "ServerScript::Events",
+  "description": "从规则脚本取得当前回调专用的事件发送句柄。",
+  "order": 20,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ServerScript::Events",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 369,
+          "condition": "",
+          "declaration": "EventWriter Events();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "EventWriter",
+              "description": "按值返回当前派发的发送句柄，实际发送时还须检查每个操作的 bool 结果。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "在释放、校验、观察、回调外或无服务器事件服务时尝试发送",
+          "effect": "发送失败，不能把旧句柄带入其他回调。"
+        }
+      ],
+      "threading": "在持有该句柄的 ServerScript 当前 Runtime 派发内同步调用。",
+      "lifetime": "仅在当前规则回调中借用。复制 EventWriter 不延长有效期。返回、换到其他脚本或进入后续回调后，旧句柄不能用于发送。",
+      "usage": "仅在联机服务器会话的规则写入期间发送。多次取得的句柄共享本次预约结果。无效收件人、载荷不合规或队列容量不足时，本次发送失败，当前事件批次与属性草稿都不能提交。单机可用 OnStepCommitted，但没有联机事件收发服务。",
+      "example": "struct Pulse { std::uint32_t Code = 0; };\nGSF_EVENT(Pulse, &Pulse::Code)\nstruct Beacon final : ServerScript<> {\n    bool Announce(std::uint32_t code) {\n        EventWriter writer = Events();\n        return writer.Broadcast(Pulse{code});\n    }\n};"
+    }
+  }
+}

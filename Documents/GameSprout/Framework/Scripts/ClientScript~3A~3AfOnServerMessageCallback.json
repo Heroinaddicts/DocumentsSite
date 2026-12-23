@@ -1,0 +1,29 @@
+{
+  "id": "fw-af0ef60ca9e61fae",
+  "name": "ClientScript::fOnServerMessageCallback",
+  "description": "ClientScript<> 内用于命名下行处理函数的类型别名。",
+  "order": 117,
+  "api": {
+    "C++": {
+      "kind": "alias",
+      "symbol": "GameSproutFramework::ClientScript::fOnServerMessageCallback",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 511,
+          "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
+          "declaration": "using fOnServerMessageCallback = GameSproutFramework::fOnServerMessageCallback;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在所属 Runtime 线程的有效脚本回调中使用。",
+      "lifetime": "data 仅在回调内有效，需要保留时复制 size 字节。空载荷以 nullptr 与 0 交付，脚本注销后已绑定旧订阅的待派发项失效。",
+      "usage": "与 GameSproutFramework::fOnServerMessageCallback 为同一类型。在 ClientScript<> 的 OnCreate 中注册，编号由项目约定。服务器的单播和广播按同一编号派发。接收端无须从载荷提取发送者身份。 载荷按项目协议解析，需先核对长度。",
+      "example": "GameSproutFramework::ClientScript<>::fOnServerMessageCallback handler = [](const void* data, int size) {\n    if (size != 0 && !data) return;\n    // 按项目协议检查并读取载荷。\n};"
+    }
+  }
+}

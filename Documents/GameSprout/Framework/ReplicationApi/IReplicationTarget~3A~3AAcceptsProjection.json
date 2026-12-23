@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/ReplicationApi.h",
       "signatures": [
         {
-          "line": 41,
+          "line": 44,
           "condition": "",
           "declaration": "virtual bool AcceptsProjection(bool owner, std::span<const ReplicationField> fields) const noexcept = 0;",
           "parameters": [

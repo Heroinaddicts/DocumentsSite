@@ -1,0 +1,52 @@
+{
+  "id": "fw-273b2451cd537ee4",
+  "name": "ClientScript::UnregistServerMessage",
+  "description": "客户端注销本实例的一个下行消息处理函数。",
+  "order": 119,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ClientScript::UnregistServerMessage",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 585,
+          "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
+          "declaration": "bool UnregistServerMessage(int msgid);",
+          "parameters": [
+            {
+              "name": "msgid",
+              "type": "int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "项目约定的协议编号，上行与下行可使用同一编号。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "确实移除一个订阅时返回 true，否则返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "实例不存在该编号或当前脚本上下文不可用",
+          "effect": "返回 false，其他实例的订阅不受影响。"
+        }
+      ],
+      "threading": "在所属 Runtime 线程的有效脚本回调中使用。",
+      "lifetime": "脚本实例持有回调，注销或销毁后不再派发。回调参数中的载荷只借用到本次回调结束，需要保留时自行复制。",
+      "usage": "由原注册实例在脚本回调中调用。允许在处理函数内自行注销，当前调用可以结束，后续待派发项不能转交同编号的新订阅。",
+      "example": "const bool removed = UnregistServerMessage(100);"
+    }
+  }
+}

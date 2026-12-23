@@ -8,7 +8,7 @@
       "kind": "constant",
       "symbol": "GameSproutHost::ClientHostABIVersion",
       "header": "GameSproutHost/ClientHostApi.h",
-      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ClientHostApi.h",
+      "source": "GameSprout/GPlayer/Api/GameSproutHost/ClientHostApi.h",
       "signatures": [
         {
           "line": 45,
@@ -27,7 +27,7 @@
       ],
       "threading": "可在编译期读取。宿主在所属线程加载 GameLogic 后同步查询，在进入 Start 前完成校验。",
       "lifetime": "编译期常量，随当前 SDK 头文件定义。",
-      "usage": "版本号独立于脚本模块和另一端的宿主 ABI。读取其他表成员前先核对 Version。GameLogic 与宿主使用一致的 C++20 SDK、架构和运行库。",
+      "usage": "版本号独立于脚本模块和另一端的宿主 ABI。读取其他表成员前先核对 Version。GameLogic 与宿主使用一致的 C++20 SDK、架构和运行库。 内置复制消息的版本由 ReplicationWire.h 单独定义，GS.REPL.4 不改变这张自定义函数表。",
       "example": "#include <GameSproutHost/ClientHostApi.h>\n\nstatic_assert(GameSproutHost::ClientHostABIVersion == 2);\nstatic_assert(GameSproutHost::ClientHostAPI{}.Version == GameSproutHost::ClientHostABIVersion);"
     }
   }

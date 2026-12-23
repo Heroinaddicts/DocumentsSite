@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 511,
+          "line": 530,
           "condition": "",
           "declaration": "InputDispatchResult Move(const PlayerView&, ID object, PlayerInput input);",
           "parameters": [

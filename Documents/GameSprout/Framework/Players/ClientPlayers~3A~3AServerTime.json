@@ -1,0 +1,52 @@
+{
+  "id": "fw-69666601a20cd381",
+  "name": "ClientPlayers::ServerTime",
+  "description": "在客户端按需探测服务器并估计当前服务器模拟时刻。",
+  "order": 38,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ClientPlayers::ServerTime",
+      "header": "GameSproutFramework/Players.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
+      "signatures": [
+        {
+          "line": 449,
+          "condition": "",
+          "declaration": "bool ServerTime(ServerTimeEstimate& out) const;",
+          "parameters": [
+            {
+              "name": "out",
+              "type": "ServerTimeEstimate&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "成功时写入整步、步内比例、固定步长、累计模拟时间估计和往返耗时。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "当前有可用估计时返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "单机、未入席、重连切换中、暂无有效回声、样本年龄达到 3 秒或预计步号溢出",
+          "effect": "返回 false，不改写 out。"
+        }
+      ],
+      "threading": "在所属 Runtime 的脚本回调内同步调用。",
+      "lifetime": "样本只属于该次入席。若返回 false，保留原输出并在后续回调重试。",
+      "usage": "在 ClientScript 需要同步时间的回调中查询。首查通常返回 false，宿主交换探测帧后再查。以服务器成功步为起点，按客户端实测往返耗时的一半和样本年龄推算。估计可能因延迟或步长变化而回退。可配合 SampleAt 选取展示时刻，不能用于确认操作或决定服务器推进步数。",
+      "example": "bool DisplayTime(const ClientPlayers& players, double& seconds) {\n    ServerTimeEstimate now{};\n    if (!players.ServerTime(now)) return false;\n    seconds = now.ServerSeconds;\n    return true;\n}"
+    }
+  }
+}

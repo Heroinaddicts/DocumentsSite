@@ -65,9 +65,9 @@
           "defaultValue": null,
           "unit": "人",
           "min": "1",
-          "max": "1073741824",
+          "max": "",
           "enum": [],
-          "description": "申请的玩家数，不得超过所选配置容量。"
+          "description": "申请人数。仅当配置的 maxPlayers 为正时，申请人数不得超过该值。重试与取消须保持原值。"
         }
       ],
       "response": [
@@ -199,7 +199,7 @@
           "min": "0",
           "max": "",
           "enum": [],
-          "description": "最近一次上报的在线人数。"
+          "description": "最近一次心跳上报的实际在线人数，可超过 requiredPlayers。排空时继续更新，确认 Released 后为 0。"
         },
         {
           "name": "maxPlayers",
@@ -207,10 +207,10 @@
           "required": true,
           "defaultValue": null,
           "unit": "人",
-          "min": "1",
+          "min": "0",
           "max": "1073741824",
           "enum": [],
-          "description": "配置容量。Pending 尚未解析时暂为申请人数。"
+          "description": "显式 0 表示无固定人数上限，正数限制申请人数和实际在线人数。缺失或 null 无效。配置解析前该字段为 0，transport 为空，不能据此连接。"
         },
         {
           "name": "connectable",
@@ -311,7 +311,7 @@
       "cancel": "取消 SDK 请求只结束等待。需停止实例时在有身份后调用 Release，首份回执未到时用 CancelAllocation。",
       "usage": "首次成功可仅表示 Pending。保存完整身份，等待 Changed 或主动 Query。只有 Ready、connectable 为真且租约晚于当前 Unix 毫秒时才可使用端点。Released 为唯一终态。",
       "exampleRequest": "{\"requestId\":\"round-21\",\"buildId\":\"sample\",\"profileId\":\"editor-local\",\"requiredPlayers\":2}",
-      "exampleResponse": "{\"requestId\":\"round-21\",\"buildId\":\"sample\",\"profileId\":\"editor-local\",\"instanceId\":\"bcd1db9e7d5d4a44ba644a9e8f3d2b11\",\"allocationId\":\"045f7eeea2eb46b3a6d6e988c514dd1d\",\"launchId\":\"6cd9b8343b5d435e888dec8ad12b9419\",\"generation\":1,\"revision\":1,\"state\":\"Pending\",\"everReady\":false,\"players\":0,\"maxPlayers\":2,\"connectable\":false,\"host\":\"\",\"port\":0,\"transport\":\"\",\"leaseExpiresAtMs\":0,\"error\":\"\"}",
+      "exampleResponse": "{\"requestId\":\"round-21\",\"buildId\":\"sample\",\"profileId\":\"editor-local\",\"instanceId\":\"bcd1db9e7d5d4a44ba644a9e8f3d2b11\",\"allocationId\":\"045f7eeea2eb46b3a6d6e988c514dd1d\",\"launchId\":\"6cd9b8343b5d435e888dec8ad12b9419\",\"generation\":1,\"revision\":1,\"state\":\"Pending\",\"everReady\":false,\"players\":0,\"maxPlayers\":0,\"connectable\":false,\"host\":\"\",\"port\":0,\"transport\":\"\",\"leaseExpiresAtMs\":0,\"error\":\"\"}",
       "exampleEvent": ""
     }
   }

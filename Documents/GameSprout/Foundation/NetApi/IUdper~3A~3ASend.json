@@ -1,0 +1,85 @@
+{
+  "id": "fd-f8d8146a9bb250f5c564",
+  "name": "IUdper::Send",
+  "description": "向指定数字 IPv4 地址和端口提交一个 UDP 数据报。",
+  "order": 58,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IUdper::Send",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 414,
+          "condition": "",
+          "declaration": "bool Send(const std::string& ip, UInt16 port, const void* data, int size) const;",
+          "parameters": [
+            {
+              "name": "ip",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "目标数字 IPv4 地址。",
+              "constraints": []
+            },
+            {
+              "name": "port",
+              "type": "UInt16",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "非零目标端口，主机字节序。",
+              "constraints": []
+            },
+            {
+              "name": "data",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": true,
+              "unit": "",
+              "description": "发送数据报的首地址，仅 size 为 0 时可传 nullptr。",
+              "constraints": []
+            },
+            {
+              "name": "size",
+              "type": "int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "数据报长度，0 至 65507 字节。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示已复制入队，关闭时仍可能丢弃。false 表示未受理。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "长度越界、非空负载缺少数据、端点不可用或队列资源不足",
+          "effect": "返回 false。先检查参数和连接状态，再决定是否重试。"
+        }
+      ],
+      "threading": "在网络实例所属线程调用。常规通知由该线程驱动 Update 时派发。",
+      "lifetime": "调用方持有回调对象，绑定期间保持地址稳定。Foundation 持有管道，终态回调前解除绑定。对象析构或网络实例退出时本端静默解绑。",
+      "usage": "先成功绑定，长度 0 至 65507 字节。空数据报可传 nullptr 和 0。成功后可复用源缓冲。返回 false 时整条消息未入队，队列暂满时保留原消息并在推进网络后重试。",
+      "example": "bool Example(Foundation::IUdper& endpoint) { const char bytes[] = \"ok\"; return endpoint.Send(\"127.0.0.1\", 9000, bytes, 2); }"
+    }
+  }
+}

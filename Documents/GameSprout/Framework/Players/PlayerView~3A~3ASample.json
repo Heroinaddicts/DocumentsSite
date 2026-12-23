@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 399,
+          "line": 401,
           "condition": "",
           "declaration": "bool Sample(PlayerHandle player, PlayerMotion& out) const;",
           "parameters": [
@@ -56,7 +56,7 @@
       ],
       "threading": "在当前脚本获派的 Runtime 回调内调用。",
       "lifetime": "每次进入回调重新取 Players()。只跨帧保存值，并在换世界或重连时重新核对身份。",
-      "usage": "只复制权威样本，不插值或外推。要显示样本之间的位置，读取已绑定对象当前的世界变换。",
+      "usage": "只复制权威样本，不插值或外推。要显示样本之间的位置，读取已绑定对象当前的世界变换。 需要按服务器步号插值远端位置与朝向时，改用 ClientPlayers::SampleAt。",
       "example": "auto players = Players();\nconst auto me = players.Local();\nPlayerMotion pose{};\nif (!players.Sample(me, pose)) return;"
     }
   }

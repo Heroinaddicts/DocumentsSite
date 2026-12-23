@@ -1,0 +1,108 @@
+{
+  "id": "fw-f36b1cb6f4f55876",
+  "name": "ServerScript::SendToClient",
+  "description": "向当前已入席的一位玩家发送字节消息。",
+  "order": 114,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ServerScript::SendToClient",
+      "header": "GameSproutFramework/Scripts.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
+      "signatures": [
+        {
+          "line": 457,
+          "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
+          "declaration": "bool SendToClient(std::uint64_t playerId, int msgid, const void* data, int size);",
+          "parameters": [
+            {
+              "name": "playerId",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次操作对应的非零稳定玩家 ID。它可以跨连接保持不变。",
+              "constraints": [
+                {
+                  "operator": "gt",
+                  "value": "0",
+                  "description": "零表示无效身份。"
+                }
+              ]
+            },
+            {
+              "name": "msgid",
+              "type": "int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "项目约定的协议编号，上行与下行可使用同一编号。",
+              "constraints": []
+            },
+            {
+              "name": "data",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": true,
+              "unit": "",
+              "description": "按项目协议编码的只读载荷。长度为零时可传空指针。",
+              "constraints": [
+                {
+                  "operator": "lengthFrom",
+                  "value": "size",
+                  "description": "长度大于零时必须指向有效的字节序列。"
+                }
+              ]
+            },
+            {
+              "name": "size",
+              "type": "int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "载荷的字节数。零表示只传递协议编号。",
+              "constraints": [
+                {
+                  "operator": "gte",
+                  "value": "0",
+                  "description": "不接受负长度。"
+                },
+                {
+                  "operator": "lte",
+                  "value": "MaxMessagePayloadBytes",
+                  "description": "最多 65536 字节。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功返回 true，仅代表本地已接受本次操作。失败返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "无可用消息服务、目标无效、参数错误或队列容量不足",
+          "effect": "返回 false，检查入席状态和字节数。队列暂满时在后续有效回调中重试，不能阻塞所属线程。"
+        }
+      ],
+      "threading": "在所属 Runtime 线程的有效脚本回调中使用。",
+      "lifetime": "返回 true 前已复制传入的字节，调用方仍负责原缓冲。暂存项随脚本事务提交或取消，原连接失效后不会交给新连接。",
+      "usage": "每次调用按稳定 ID 解析目标。本次发送绑定当前代次，离线后不转交重连者。若业务只允许原连接接收，异步返回时先核对原句柄。 同一方向保持发送顺序。脚本事务回滚时撤销暂存消息。",
+      "example": "const std::uint8_t value = 1;\nif (!SendToClient(playerId, 100, &value, sizeof(value))) return;"
+    }
+  }
+}

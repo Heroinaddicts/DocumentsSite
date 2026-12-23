@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
       "signatures": [
         {
-          "line": 166,
+          "line": 168,
           "condition": "",
           "declaration": "struct KinematicSupport {\n    std::uint64_t Object = 0;\n    GameSproutRuntime::Vector3 Velocity{};\n    explicit operator bool() const noexcept;\n};",
           "parameters": [],

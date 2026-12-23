@@ -2,7 +2,7 @@
   "id": "edmod-bb621e23208009b526e8",
   "name": "RemotePlayRequest",
   "description": "运行一局已打包的远程游戏。",
-  "order": 126,
+  "order": 132,
   "api": {
     "C++": {
       "kind": "type",
@@ -11,7 +11,7 @@
       "source": "GameSprout/Module/Interface/IServerManager.h",
       "signatures": [
         {
-          "line": 126,
+          "line": 132,
           "condition": "",
           "declaration": "struct RemotePlayRequest {\n    std::string Manifest;\n    std::string RequestId, BuildId, ProfileId;\n    int Players = 0;\n};",
           "parameters": [],
@@ -47,7 +47,7 @@
           "name": "Players",
           "type": "int",
           "value": "0",
-          "description": "计划连接人数。"
+          "description": "本次启动的本机客户端进程数。当前编辑器允许 1 至 32 个，该数值不限制服务器的在线人数。"
         }
       ],
       "errors": [],

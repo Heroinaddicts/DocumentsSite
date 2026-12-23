@@ -1,0 +1,52 @@
+{
+  "id": "fw-02be6cdb315826b8",
+  "name": "EventWriter::Broadcast",
+  "description": "向发送时已入席的所有玩家广播一次事件。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::EventWriter::Broadcast",
+      "header": "GameSproutFramework/Events.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Events.h",
+      "signatures": [
+        {
+          "line": 93,
+          "condition": "",
+          "declaration": "template<class T> bool Broadcast(const T& value) const;",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "const T&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "以 GSF_EVENT 声明的值，按字段同步编码，载荷最多 4096 字节。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示本次预约被接受，仍需规则回调成功提交。它不保证有订阅者或已经送达。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "当前发送句柄无效、接收目标无效、编码失败或任一相关连接队列已满",
+          "effect": "返回 false。有效规则写入期间的发送失败会使本次事件批次和属性草稿一起被拒绝。"
+        }
+      ],
+      "threading": "在持有该句柄的 ServerScript 当前 Runtime 派发内同步调用。",
+      "lifetime": "仅在当前规则回调中借用。复制 EventWriter 不延长有效期。返回、换到其他脚本或进入后续回调后，旧句柄不能用于发送。",
+      "usage": "每个收件连接独立排队，每个连接最多 256 条待发事件。同一步多次广播按顺序保留。没有收件人时可成功结束，不为迟加入者保留。广播会交给相应客户端所有匹配类型的有效订阅者，载荷只应包含可公开的信息。",
+      "example": "struct Pulse { std::uint32_t Code = 0; };\nGSF_EVENT(Pulse, &Pulse::Code)\nstruct Beacon final : ServerScript<> {\n    bool Announce(std::uint32_t code) {\n        EventWriter writer = Events();\n        return writer.Broadcast(Pulse{code});\n    }\n};"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "fw-2f5847f257e80b15",
+  "name": "ReplicationSession::IsClockFrame",
+  "description": "判断字节前缀是否为时钟探测或回声帧标记。",
+  "order": 40,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::IsClockFrame",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 81,
+          "condition": "",
+          "declaration": "static bool IsClockFrame(std::span<const std::uint8_t> bytes) noexcept;",
+          "parameters": [
+            {
+              "name": "bytes",
+              "type": "std::span<const std::uint8_t>",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "从整帧开头取得的字节跨度。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "至少四字节且前缀匹配 GSY1 时返回 true。短帧或其他标记返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯前缀判断，不需要会话实例。",
+      "lifetime": "只在调用期间读取调用者提供的字节。",
+      "usage": "仅供宿主分流。比较前四字节与 GSY1，不会检查长度是否完整、方向、身份或内容。命中后仍需调用 ApplyClockFrame 做完整校验。",
+      "example": "bool Matches(std::span<const std::uint8_t> frame) {\n    return ReplicationSession::IsClockFrame(frame);\n}"
+    }
+  }
+}

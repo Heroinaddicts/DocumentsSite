@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 462,
+          "line": 481,
           "condition": "",
           "declaration": "class CharacterMovement {\n    using ID = std::uint64_t;\n    using Point = GameSproutRuntime::WorldPoint;\npublic:\n    void Reset() noexcept;\n    MovementStatus Status() const noexcept;\n    InputDispatchResult Move(const PlayerView&, ID object, PlayerInput input);\n    InputDispatchResult MoveTo(const PlayerView& players, ID object, Point target);\n    InputDispatchResult Stop(const PlayerView& players, ID object);\n    MovementStep FixedUpdate(const PlayerView&, ID object, float seconds, MovementSettings settings = {});\n    MovementStep Drive(const PlayerView&, ID object, float seconds, MovementSettings settings = {});\n    static MovementStep Resolve(PlayerMotion pose, PlayerInput input, float seconds, MovementSettings settings = {});\n};",
           "parameters": [],

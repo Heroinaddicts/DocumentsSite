@@ -8,12 +8,12 @@
       "kind": "function",
       "symbol": "GetGameSproutClientHost",
       "header": "GameSproutHost/ClientHostApi.h",
-      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ClientHostApi.h",
+      "source": "GameSprout/GPlayer/Api/GameSproutHost/ClientHostApi.h",
       "signatures": [
         {
           "line": 87,
           "condition": "GameLogic 选择实现项目自定义宿主入口",
-          "declaration": "extern \"C\" GAMESPROUT_CLIENT_HOST_EXPORT const ClientHostAPI* GetGameSproutClientHost() noexcept;",
+          "declaration": "extern \"C\" GAMESPROUT_CLIENT_HOST_EXPORT const ClientHostAPI* GetGameSproutClientHost() noexcept",
           "parameters": [],
           "returns": [
             {
@@ -38,7 +38,7 @@
       "threading": "宿主在所属线程加载 GameLogic 后同步查询，在进入 Start 前完成校验。",
       "lifetime": "函数表及回调由 GameLogic 持有，保持只读且有效直至卸载。宿主不得释放，卸载后不得再调用。",
       "usage": "头文件用注释约定导出签名。项目在 GameLogic 中以 C 链接和指定导出宏实现。普通单机启动不需要该入口。本机多人选择项目驱动时需要。远程直连使用 Framework 复制。未导出 Framework 标记时，项目可只提供当前角色的入口。若同时导出 GetGameSproutFrameworkReplicationVersion，两个自定义入口都存在时选择项目实现，只存在一个时拒绝启动。仅有版本为 1 的 Framework 标记时走内置复制。GameLogic 与宿主使用一致的 C++20 SDK、架构和运行库。",
-      "example": "#include <GameSproutHost/ClientHostApi.h>\n\n// 回调由项目实现，表和函数的有效期覆盖整个动态库加载周期。\nusing namespace GameSproutHost;\nvoid ClientStart(GameSproutRuntime::IGameSproutRuntime*, const ClientHostLaunch&, void*& state, ClientHostStatus&) noexcept;\nvoid ClientTick(GameSproutRuntime::IGameSproutRuntime*, void* state, ClientHostStatus&) noexcept;\nvoid ClientStop(GameSproutRuntime::IGameSproutRuntime*, void* state) noexcept;\n\nextern \"C\" GAMESPROUT_CLIENT_HOST_EXPORT const GameSproutHost::ClientHostAPI* GetGameSproutClientHost() noexcept {\n    static const ClientHostAPI table{ClientHostABIVersion, ClientStart, ClientTick, ClientStop};\n    return &table;\n}"
+      "example": "#include <GameSproutHost/ClientHostApi.h>\n\n// 回调由项目实现，表和函数的有效期覆盖整个动态库加载周期。\nusing namespace GameSproutHost;\nvoid ClientStart(GRuntime::IGRuntime*, const ClientHostLaunch&, void*& state, ClientHostStatus&) noexcept;\nvoid ClientTick(GRuntime::IGRuntime*, void* state, ClientHostStatus&) noexcept;\nvoid ClientStop(GRuntime::IGRuntime*, void* state) noexcept;\n\nextern \"C\" GAMESPROUT_CLIENT_HOST_EXPORT const GameSproutHost::ClientHostAPI* GetGameSproutClientHost() noexcept {\n    static const ClientHostAPI table{ClientHostABIVersion, ClientStart, ClientTick, ClientStop};\n    return &table;\n}"
     }
   }
 }

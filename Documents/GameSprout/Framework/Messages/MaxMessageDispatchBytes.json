@@ -1,0 +1,29 @@
+{
+  "id": "fw-82b1c569f26f651d",
+  "name": "MaxMessageDispatchBytes",
+  "description": "每次为一条已入席连接派发的业务载荷字节预算为 128 KiB。",
+  "order": 102,
+  "api": {
+    "C++": {
+      "kind": "constant",
+      "symbol": "GameSproutFramework::MaxMessageDispatchBytes",
+      "header": "GameSproutFramework/Messages.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Messages.h",
+      "signatures": [
+        {
+          "line": 18,
+          "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
+          "declaration": "inline constexpr std::size_t MaxMessageDispatchBytes = 128 * 1024;",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "编译期常量，读取没有线程限制。",
+      "lifetime": "头文件内联常量，不持有载荷。",
+      "usage": "仅累计消息体，协议头不计入。队首消息超过本轮剩余额度时等待下一轮，不跳过它处理后帧。单条消息还需满足 MaxMessagePayloadBytes。",
+      "example": "constexpr auto bytesPerDispatch = GameSproutFramework::MaxMessageDispatchBytes;"
+    }
+  }
+}

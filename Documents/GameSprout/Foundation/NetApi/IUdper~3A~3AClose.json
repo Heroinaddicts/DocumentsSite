@@ -1,0 +1,35 @@
+{
+  "id": "fd-ad0c44a1a3f3d58e93a7",
+  "name": "IUdper::Close",
+  "description": "请求关闭当前连接或端点。",
+  "order": 59,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IUdper::Close",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 417,
+          "condition": "",
+          "declaration": "void Close() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在网络实例所属线程调用。常规通知由该线程驱动 Update 时派发。",
+      "lifetime": "调用方持有回调对象，绑定期间保持地址稳定。Foundation 持有管道，终态回调前解除绑定。对象析构或网络实例退出时本端静默解绑。",
+      "usage": "立即阻止后续发送与接收派发，未交付数据可能丢弃。继续驱动 Update。端点关闭后由 OnClosed 通知。 未绑定时无操作。",
+      "example": "void Example(Foundation::IUdper& endpoint) { endpoint.Close(); }"
+    }
+  }
+}

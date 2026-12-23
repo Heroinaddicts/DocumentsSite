@@ -1,0 +1,140 @@
+{
+  "id": "fd-dce9342a91d073f9e09f",
+  "name": "LaunchReliableUdpServer",
+  "description": "同步绑定可靠 UDP 监听，可显式选择被动会话策略。",
+  "order": 89,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::INetApi::LaunchReliableUdpServer",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 522,
+          "condition": "",
+          "declaration": "virtual bool LaunchReliableUdpServer(IReliableUdpServer* server, const std::string& listenIp, UInt16 listenPort) = 0;",
+          "parameters": [
+            {
+              "name": "server",
+              "type": "IReliableUdpServer*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "调用方持有的未绑定服务对象。成功后持续保留，直到释放监听。",
+              "constraints": []
+            },
+            {
+              "name": "listenIp",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "监听数字 IPv4 地址。0.0.0.0 表示监听全部接口。",
+              "constraints": []
+            },
+            {
+              "name": "listenPort",
+              "type": "UInt16",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "监听端口，主机字节序。传 0 由系统分配。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示监听绑定成功，可从 server->LocalPort() 读取实际端口。false 表示未绑定。"
+            }
+          ]
+        },
+        {
+          "line": 528,
+          "condition": "",
+          "declaration": "bool LaunchReliableUdpServer(IReliableUdpServer* server, const std::string& listenIp, UInt16 listenPort, eReliableUdpSessionPolicy policy);",
+          "parameters": [
+            {
+              "name": "server",
+              "type": "IReliableUdpServer*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "调用方持有的未绑定服务对象。成功后持续保留，直到释放监听。",
+              "constraints": []
+            },
+            {
+              "name": "listenIp",
+              "type": "const std::string&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "监听数字 IPv4 地址。0.0.0.0 表示监听全部接口。",
+              "constraints": []
+            },
+            {
+              "name": "listenPort",
+              "type": "UInt16",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "监听端口，主机字节序。传 0 由系统分配。",
+              "constraints": []
+            },
+            {
+              "name": "policy",
+              "type": "eReliableUdpSessionPolicy",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本次监听使用的被动会话分配策略，Fixed 或 Dynamic。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示监听绑定成功，可从 server->LocalPort() 读取实际端口。false 表示未绑定。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "对象为空、已经绑定或网络实例不可用",
+          "effect": "启动同步返回 false 时无须等候异步结果。检查参数、绑定状态和网络实例后再试。"
+        },
+        {
+          "when": "监听地址无效或绑定失败",
+          "effect": "同步调用 OnError(nullptr) 并返回 false。检查地址及端口占用后重试。"
+        },
+        {
+          "when": "策略未知或实现不支持 Dynamic",
+          "effect": "同步返回 false，不启动监听、不触发回调。"
+        }
+      ],
+      "threading": "在网络实例所属线程调用。常规通知由该线程驱动 Update 时派发。",
+      "lifetime": "调用方持有监听对象，绑定期间保持地址稳定。Foundation 持有监听代理。显式 Release 或析构解除监听，已绑定会话由各自所有者继续管理。",
+      "usage": "三参调用和显式 Fixed 共享当前网络实例的 512 个被动会话名额。Dynamic 在握手确认后按需分配，不占固定名额。两种模式均受握手、待交付队列及内存预算约束。 端口 0 由系统分配。使用 INetApi 引用调用四参重载，避免派生类同名重载隐藏。显式 Release 后原会话继续工作。",
+      "example": "bool Listen(Foundation::INetApi& net, Foundation::IReliableUdpServer& listener) {\n    return net.LaunchReliableUdpServer(&listener, \"127.0.0.1\", 0,\n        Foundation::eReliableUdpSessionPolicy::Dynamic);\n}"
+    }
+  }
+}

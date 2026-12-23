@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
       "signatures": [
         {
-          "line": 566,
+          "line": 681,
           "condition": "",
           "declaration": "void Reject();",
           "parameters": [],

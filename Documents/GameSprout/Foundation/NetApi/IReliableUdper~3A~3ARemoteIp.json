@@ -1,0 +1,35 @@
+{
+  "id": "fd-1ca136f36581d3c97ca0",
+  "name": "IReliableUdper::RemoteIp",
+  "description": "取得远端数字 IPv4 地址。",
+  "order": 72,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IReliableUdper::RemoteIp",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 462,
+          "condition": "",
+          "declaration": "std::string RemoteIp() const;",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "std::string",
+              "description": "返回地址字符串的副本。未绑定时返回空字符串。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在网络实例所属线程调用。常规通知由该线程驱动 Update 时派发。",
+      "lifetime": "调用方持有回调对象，绑定期间保持地址稳定。Foundation 持有管道，终态回调前解除绑定。对象析构或网络实例退出时本端静默解绑。",
+      "usage": "在回调中查询本条会话。连接方向、传输状态和业务身份分别判断，发送结果仍以 Send 返回值为准。",
+      "example": "std::string Example(Foundation::IReliableUdper& endpoint) { return endpoint.RemoteIp(); }"
+    }
+  }
+}

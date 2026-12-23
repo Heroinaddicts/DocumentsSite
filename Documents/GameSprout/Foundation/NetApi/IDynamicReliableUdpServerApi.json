@@ -1,0 +1,34 @@
+{
+  "id": "fd-7bfaa2a73b0f2a8e1e0f",
+  "name": "IDynamicReliableUdpServerApi",
+  "description": "网络实现可选的可靠 UDP 动态监听扩展，派生自 INetApi。",
+  "order": 90,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "Foundation::IDynamicReliableUdpServerApi",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 533,
+          "condition": "",
+          "declaration": "class IDynamicReliableUdpServerApi : public INetApi",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "网络实现未提供动态监听扩展",
+          "effect": "四参 Dynamic 调用返回 false，不触发监听回调。"
+        }
+      ],
+      "threading": "在网络实例所属线程调用。常规通知由该线程驱动 Update 时派发。",
+      "lifetime": "网络实例持有扩展实现。借用 INetApi 时同步查询，网络停止后不再访问。",
+      "usage": "通过 INetApi 的四参重载使用。实现方覆盖扩展的私有虚函数，调用方无须持有扩展指针。RTTI 检查失败时返回 false，不退回固定配额。",
+      "example": "bool Listen(Foundation::INetApi& net, Foundation::IReliableUdpServer& listener) {\n    return net.LaunchReliableUdpServer(&listener, \"127.0.0.1\", 0,\n        Foundation::eReliableUdpSessionPolicy::Dynamic);\n}"
+    }
+  }
+}

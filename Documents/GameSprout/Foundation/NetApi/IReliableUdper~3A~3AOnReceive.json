@@ -1,0 +1,58 @@
+{
+  "id": "fd-fcbd48f3e246d0898702",
+  "name": "IReliableUdper::OnReceive",
+  "description": "收到一条可靠有序消息。",
+  "order": 66,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "Foundation::IReliableUdper::OnReceive",
+      "header": "INetApi.h",
+      "source": "FoundationApi/INetApi.h",
+      "signatures": [
+        {
+          "line": 447,
+          "condition": "",
+          "declaration": "virtual void OnReceive(const void* data, int size) = 0;",
+          "parameters": [
+            {
+              "name": "data",
+              "type": "const void*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "本次接收缓冲区。回调结束后失效，按 size 读取。",
+              "constraints": []
+            },
+            {
+              "name": "size",
+              "type": "int",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "消息长度，1 至 65536 字节。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "void",
+              "description": "无返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由网络实例所属线程在 Update 或 Resume 内串行调用。",
+      "lifetime": "调用方持有回调对象，绑定期间保持地址稳定。Foundation 持有管道，终态回调前解除绑定。对象析构或网络实例退出时本端静默解绑。 回调参数只在当前调用内借用。",
+      "usage": "回调中使用 data 和 size，需延后处理时复制字节。每次回调一条完整消息。关闭或再次暂停可中断后续交付。",
+      "example": "struct Peer final : Foundation::IReliableUdper {\n    int lastSize = 0;\n    void OnReceive(const void*, int size) override { lastSize = size; }\n};"
+    }
+  }
+}

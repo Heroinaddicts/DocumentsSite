@@ -1,0 +1,34 @@
+{
+  "id": "fw-3e21da8f8c93e3c4",
+  "name": "EventWriter",
+  "description": "在同一次服务器规则回调中预约一组有序的类型化通知。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutFramework::EventWriter",
+      "header": "GameSproutFramework/Events.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Events.h",
+      "signatures": [
+        {
+          "line": 72,
+          "condition": "",
+          "declaration": "class EventWriter",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "当前发送句柄无效、接收目标无效、编码失败或任一相关连接队列已满",
+          "effect": "返回 false。有效规则写入期间的发送失败会使本次事件批次和属性草稿一起被拒绝。"
+        }
+      ],
+      "threading": "在持有该句柄的 ServerScript 当前 Runtime 派发内同步调用。",
+      "lifetime": "仅在当前规则回调中借用。复制 EventWriter 不延长有效期。返回、换到其他脚本或进入后续回调后，旧句柄不能用于发送。",
+      "usage": "在规则回调中调用 Events() 获取。Broadcast 送到所有已入席连接，Send 指向一名已入席玩家，SendToObject 指定复制对象上的订阅者。规则拒绝、校验失败或异常时撤销该批通知。固定步内预约的通知还须等待物理成功。物理失败会丢弃该步事件，先前已提交的属性不会自动撤销。需要连同规则写入一起等待物理结果时，把逻辑放入 OnStepCommitted。",
+      "example": "struct Pulse { std::uint32_t Code = 0; };\nGSF_EVENT(Pulse, &Pulse::Code)\nstruct Beacon final : ServerScript<> {\n    bool Announce(std::uint32_t code) {\n        EventWriter writer = Events();\n        return writer.Broadcast(Pulse{code});\n    }\n};"
+    }
+  }
+}

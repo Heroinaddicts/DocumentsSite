@@ -1,7 +1,7 @@
 {
   "id": "fw-ba70e870678d14cc",
   "name": "ReplicationSession",
-  "description": "宿主为单个运行世界维护的复制、玩家、输入与请求会话。",
+  "description": "宿主为单个运行世界维护的复制会话，处理玩家、输入、命令校正、时钟、请求与事件。",
   "order": 2,
   "api": {
     "C++": {
@@ -11,9 +11,9 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
       "signatures": [
         {
-          "line": 20,
+          "line": 48,
           "condition": "",
-          "declaration": "class ReplicationSession final {\npublic:\n    ReplicationSession(const ReplicationSession&) = delete;\n    ReplicationSession& operator=(const ReplicationSession&) = delete;\n    ReplicationSession();\n    ~ReplicationSession();\n    bool BeginServer(GameSproutRuntime::IGameSproutRuntime& runtime, GameSproutRuntime::IScene& scene, std::string_view sceneGuid, std::string& error);\n    bool BeginClient(GameSproutRuntime::IGameSproutRuntime& runtime, GameSproutRuntime::IScene& scene, std::string_view sceneGuid, std::uint64_t peer, std::string& error);\n    void Reset() noexcept;\n    bool AddPeer(std::uint64_t peer, std::string& error);\n    void RemovePeer(std::uint64_t peer);\n    bool SetOwner(std::uint64_t runtimeObject, std::uint64_t peerOrZero, std::string& error);\n    bool SetRoot(std::uint64_t runtimeObject, bool enabled, std::string& error);\n    bool RefreshServer(std::string& error);\n    bool Build(std::uint64_t peer, std::vector<std::uint8_t>& frame, std::string& error);\n    bool Apply(std::span<const std::uint8_t> frame, std::vector<std::uint8_t>& ack, std::string& error);\n    bool RefreshClient(std::string& error);\n    bool Ack(std::uint64_t peer, std::span<const std::uint8_t> ack, std::string& error);\n    bool Ack(std::uint64_t peer, std::span<const std::uint8_t> ack, std::string& error, bool& confirmedInitial);\n    [[nodiscard]] bool HasPendingFrame(std::uint64_t peer) const noexcept;\n    bool AdmitPeer(std::uint64_t peer, std::string& error);\n    void CancelInput();\n    bool BuildPlayerFrame(std::uint64_t peer, std::vector<std::uint8_t>& bytes, std::string& error);\n    bool ApplyPlayerFrame(std::span<const std::uint8_t> bytes, std::string& error);\n    static bool IsPlayerFrame(std::span<const std::uint8_t> bytes) noexcept;\n    bool BuildInputFrame(std::vector<std::uint8_t>& bytes, std::string& error);\n    bool ApplyInputFrame(std::uint64_t peer, std::span<const std::uint8_t> bytes, std::string& error);\n    static bool IsInputFrame(std::span<const std::uint8_t> bytes) noexcept;\n    bool BuildRequestFrame(std::vector<std::uint8_t>& bytes, std::string& error);\n    bool ApplyRequestFrame(std::uint64_t peer, std::span<const std::uint8_t> bytes, std::string& error);\n    static bool IsRequestFrame(std::span<const std::uint8_t> bytes) noexcept;\n    bool BuildReplyFrame(std::uint64_t peer, std::vector<std::uint8_t>& bytes, std::string& error);\n    bool ApplyReplyFrame(std::span<const std::uint8_t> bytes, std::string& error);\n    static bool IsReplyFrame(std::span<const std::uint8_t> bytes) noexcept;\n};",
+          "declaration": "class ReplicationSession final",
           "parameters": [],
           "returns": []
         }
@@ -22,7 +22,7 @@
       "errors": [],
       "threading": "仅宿主在 Runtime 所属线程的模拟外安全点调用，依次处理完整帧。",
       "lifetime": "每个世界持有一个会话，释放场景和游戏模块前 Reset。传输缓冲由宿主持有，返回后不保留输入跨度。",
-      "usage": "仅宿主链接 Framework 库使用。场景加载后、启动脚本前选 BeginServer 或 BeginClient。按可靠有序链路收发整帧，空输出不发送。脚本使用 Players()、State 和 Request。会话不可复制，释放场景或游戏模块前先 Reset。",
+      "usage": "宿主在脚本执行前建立服务端世界。客户端取得席位后用空场景和稳定 ID 启动。按票据完成场景追平、准备入席、可靠排入 READY 和提交入席，再按序传输完整首批名册和业务消息。正常关服先 DrainPeers 再 Reset。同进程可选用等值身份的便捷重载。",
       "example": "ReplicationSession session;\nstd::string error;\nif (!session.BeginServer(runtime, scene, guid, error)) return;\n// 保留会话，随后启动模拟并调用 RefreshServer。"
     }
   }

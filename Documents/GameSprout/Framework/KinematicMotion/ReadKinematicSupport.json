@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
       "signatures": [
         {
-          "line": 174,
+          "line": 176,
           "condition": "",
           "declaration": "inline KinematicSupport ReadKinematicSupport(GameSproutRuntime::IGameSproutRuntime& runtime, const GameSproutRuntime::PhysicsRaycastHit& hit);",
           "parameters": [

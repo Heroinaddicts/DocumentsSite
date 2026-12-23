@@ -26,9 +26,9 @@
       ],
       "members": [],
       "errors": [],
-      "threading": "",
-      "lifetime": "",
-      "usage": "无返回值。当前普通 TCP 管道实现为空操作，SSH 通道支持暂停。调用方不能依赖它保证回调停用。",
+      "threading": "在网络实例所属线程调用，避免跨线程操作借用的管道。",
+      "lifetime": "管道由传输层持有。调用可能触发回调并解绑，后续操作前重新检查绑定。",
+      "usage": "无返回值。当前普通 TCP 管道实现为空操作，SSH 通道支持暂停。调用方不能依赖它保证回调停用。对普通 UDP 和可靠 UDP，仅暂停 OnReceive。网络收发、可靠性处理和终态通知仍继续。",
       "example": "using PauseFn = decltype(&Foundation::IPipe::Pause);"
     }
   }

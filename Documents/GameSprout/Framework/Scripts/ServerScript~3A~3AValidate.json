@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
       "signatures": [
         {
-          "line": 571,
+          "line": 686,
           "condition": "按字段注册。",
           "declaration": "template<auto Member, class F> [[nodiscard]] AttributeSubscription Validate(F check);",
           "parameters": [
@@ -36,7 +36,7 @@
           ]
         },
         {
-          "line": 575,
+          "line": 690,
           "condition": "按完整状态注册。",
           "declaration": "template<class F> [[nodiscard]] AttributeSubscription Validate(F check);",
           "parameters": [

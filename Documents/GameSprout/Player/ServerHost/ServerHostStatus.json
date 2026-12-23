@@ -8,12 +8,12 @@
       "kind": "type",
       "symbol": "GameSproutHost::ServerHostStatus",
       "header": "GameSproutHost/ServerHostApi.h",
-      "source": "GameSprout/GameSproutPlayer/Api/GameSproutHost/ServerHostApi.h",
+      "source": "GameSprout/GPlayer/Api/GameSproutHost/ServerHostApi.h",
       "signatures": [
         {
           "line": 47,
           "condition": "",
-          "declaration": "struct ServerHostStatus {\n    ServerHostState State = ServerHostState::Failed;\n    std::uint32_t Players = 0;\n    std::string_view Stage;\n    std::string_view Code;\n    std::string_view Message;\n};",
+          "declaration": "struct ServerHostStatus",
           "parameters": [],
           "returns": []
         }

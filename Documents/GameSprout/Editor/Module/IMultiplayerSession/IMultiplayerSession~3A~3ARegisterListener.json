@@ -2,7 +2,7 @@
   "id": "edmod-6c6b4181cb9f60faa9a8",
   "name": "IMultiplayerSession::RegisterListener",
   "description": "登记多人运行会话的变化监听，按监听对象地址识别。",
-  "order": 79,
+  "order": 82,
   "api": {
     "C++": {
       "kind": "method",
@@ -11,7 +11,7 @@
       "source": "GameSprout/Module/Interface/IMultiplayerSession.h",
       "signatures": [
         {
-          "line": 79,
+          "line": 82,
           "condition": "",
           "declaration": "virtual bool RegisterListener(IMultiplayerSessionListener*) = 0;",
           "parameters": [
