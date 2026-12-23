@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
       "signatures": [
         {
-          "line": 91,
+          "line": 123,
           "condition": "",
           "declaration": "virtual bool SetAngularVelocity(Vector3) = 0;",
           "parameters": [

@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
       "signatures": [
         {
-          "line": 34,
+          "line": 66,
           "condition": "",
           "declaration": "bool SetMotionType(PhysicsMotionType motionType);",
           "parameters": [

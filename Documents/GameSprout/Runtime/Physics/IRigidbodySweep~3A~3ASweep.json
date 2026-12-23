@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
       "signatures": [
         {
-          "line": 17,
+          "line": 49,
           "condition": "",
           "declaration": "virtual bool Sweep(Vector3d displacement, double& safeFraction, std::string& error) const = 0;",
           "parameters": [

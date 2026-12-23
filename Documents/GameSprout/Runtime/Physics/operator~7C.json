@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
       "signatures": [
         {
-          "line": 26,
+          "line": 27,
           "condition": "RuntimePhysicsData.h",
           "declaration": "constexpr PhysicsConstraint operator|(PhysicsConstraint left,PhysicsConstraint right);",
           "parameters": [

@@ -13,7 +13,7 @@
         {
           "line": 124,
           "condition": "",
-          "declaration": "struct RayHit {\n    uint64_t Collider = 0;\n    double Fraction = 0, Distance = 0;\n    WorldPoint Position;\n    Vector3 Normal;\n};",
+          "declaration": "struct RayHit",
           "parameters": [],
           "returns": []
         }

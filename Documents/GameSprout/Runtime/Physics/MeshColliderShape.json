@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
       "signatures": [
         {
-          "line": 57,
+          "line": 58,
           "condition": "",
           "declaration": "struct MeshColliderShape {\n    ResourceReference Mesh;\n    bool Convex=false;\n};",
           "parameters": [],

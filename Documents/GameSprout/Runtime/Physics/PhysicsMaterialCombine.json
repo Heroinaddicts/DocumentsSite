@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
       "signatures": [
         {
-          "line": 11,
+          "line": 12,
           "condition": "",
           "declaration": "enum class PhysicsMaterialCombine : std::uint8_t {\n    Average,\n    Minimum,\n    Multiply,\n    Maximum\n};",
           "parameters": [],

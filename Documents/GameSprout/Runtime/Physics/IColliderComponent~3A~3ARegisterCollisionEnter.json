@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
       "signatures": [
         {
-          "line": 116,
+          "line": 148,
           "condition": "",
           "declaration": "virtual std::uint64_t RegisterCollisionEnter(const fCollisionCallback&) = 0;",
           "parameters": [

@@ -13,7 +13,7 @@
         {
           "line": 29,
           "condition": "",
-          "declaration": "struct LocalPose {\n    Vector3 Position;\n    Quaternion Rotation;\n    bool operator==(const LocalPose &) const = default;\n};",
+          "declaration": "struct LocalPose",
           "parameters": [],
           "returns": []
         }

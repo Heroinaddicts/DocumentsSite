@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
       "signatures": [
         {
-          "line": 119,
+          "line": 151,
           "condition": "",
           "declaration": "virtual bool UnregisterCollisionEnter(std::uint64_t) = 0;",
           "parameters": [

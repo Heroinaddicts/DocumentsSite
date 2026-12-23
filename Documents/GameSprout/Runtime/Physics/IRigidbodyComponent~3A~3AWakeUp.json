@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
       "signatures": [
         {
-          "line": 96,
+          "line": 128,
           "condition": "",
           "declaration": "virtual void WakeUp() = 0;",
           "parameters": [],

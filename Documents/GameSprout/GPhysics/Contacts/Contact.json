@@ -13,7 +13,7 @@
         {
           "line": 115,
           "condition": "",
-          "declaration": "struct Contact {\n    enum class Phase : uint8_t { Enter, Stay, Exit };\n    Phase State = Phase::Enter;\n    uint64_t FirstCollider = 0, SecondCollider = 0;\n    bool Trigger = false;\n    Vector3 Normal;\n    float Penetration = 0;\n    std::vector<WorldPoint> Points;\n};",
+          "declaration": "struct Contact",
           "parameters": [],
           "returns": []
         }

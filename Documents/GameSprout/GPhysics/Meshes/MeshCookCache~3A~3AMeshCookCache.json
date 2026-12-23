@@ -11,7 +11,7 @@
       "source": "GameSprout/GPhysics/GPhysics.h",
       "signatures": [
         {
-          "line": 139,
+          "line": 154,
           "condition": "",
           "declaration": "explicit MeshCookCache(std::size_t budget = 32u * 1024u * 1024u);",
           "parameters": [
@@ -36,7 +36,7 @@
           "returns": []
         },
         {
-          "line": 141,
+          "line": 156,
           "condition": "",
           "declaration": "MeshCookCache(const MeshCookCache &) = delete;",
           "parameters": [

@@ -1,0 +1,53 @@
+{
+  "id": "runtime-55ccda91d9177a917c6f",
+  "name": "PhysicsQueryShape",
+  "description": "独立查询几何。用世界中心、朝向和米制尺寸定义盒子、球或胶囊，无需挂接对象，也不继承节点缩放。",
+  "order": 100,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::PhysicsQueryShape",
+      "header": "RuntimePhysicsData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
+      "signatures": [
+        {
+          "line": 103,
+          "condition": "",
+          "declaration": "struct PhysicsQueryShape {\n    WorldPoint Position;\n    Quaternion Rotation;\n    std::variant<BoxColliderShape, SphereColliderShape, CapsuleColliderShape> Geometry;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Position",
+          "type": "WorldPoint",
+          "value": "",
+          "description": "几何中心的双精度世界坐标，单位米，默认原点。每个分量必须有限。"
+        },
+        {
+          "name": "Rotation",
+          "type": "Quaternion",
+          "value": "",
+          "description": "局部形状到世界的 XYZW 四元数，默认单位旋转。传入有限、可归一化的值，扫掠途中朝向固定。"
+        },
+        {
+          "name": "Geometry",
+          "type": "std::variant<BoxColliderShape, SphereColliderShape, CapsuleColliderShape>",
+          "value": "",
+          "description": "默认是边长 1 米的盒子。盒子使用三个正的完整边长，球和胶囊半径须为正。胶囊总高包含两个半球，至少为直径，局部轴先于世界旋转生效。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "中心非有限、旋转无法归一化、几何尺寸或轴非法",
+          "effect": "聚合初始化不会校验，传给 CastShape 或 OverlapShape 时查询失败，结果清空并填写 error。"
+        }
+      ],
+      "threading": "独立值副本可在其他线程处理，共享可变数据需自行同步。访问 Runtime 场景时回到所属线程。",
+      "lifetime": "由调用方持有，查询仅在调用期间借用。修改输入不会更改已返回的命中，也不会在场景中创建碰撞体。",
+      "usage": "按中心、朝向和局部尺寸构造形状。例中胶囊总高 2 米，局部轴沿 Z，传入的旋转决定世界朝向。",
+      "example": "#include \"RuntimePhysicsApi.h\"\n#include <string>\n#include <vector>\n\nusing namespace GameSproutRuntime;\n\nPhysicsQueryShape MakeProbe(WorldPoint center, Quaternion rotation) {\n    return {center, rotation, CapsuleColliderShape{0.25f, 2.0f, PhysicsAxis::Z}};\n}"
+    }
+  }
+}

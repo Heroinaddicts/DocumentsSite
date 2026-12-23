@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
       "signatures": [
         {
-          "line": 19,
+          "line": 20,
           "condition": "",
           "declaration": "enum class PhysicsAxis : std::uint8_t {\n    X,\n    Y,\n    Z\n};",
           "parameters": [],

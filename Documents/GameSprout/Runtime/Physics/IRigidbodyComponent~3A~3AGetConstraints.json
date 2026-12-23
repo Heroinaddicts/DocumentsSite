@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
       "signatures": [
         {
-          "line": 61,
+          "line": 93,
           "condition": "",
           "declaration": "std::uint32_t GetConstraints() const;",
           "parameters": [],

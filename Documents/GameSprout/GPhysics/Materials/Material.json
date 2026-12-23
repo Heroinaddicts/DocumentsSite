@@ -13,7 +13,7 @@
         {
           "line": 42,
           "condition": "",
-          "declaration": "struct Material {\n    float Friction = 0.6f, Restitution = 0;\n    CombineMode FrictionCombine = CombineMode::Average, RestitutionCombine = CombineMode::Average;\n    bool operator==(const Material &) const = default;\n};",
+          "declaration": "struct Material",
           "parameters": [],
           "returns": []
         }

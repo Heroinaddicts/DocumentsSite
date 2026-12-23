@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
       "signatures": [
         {
-          "line": 41,
+          "line": 73,
           "condition": "",
           "declaration": "float GetGravityFactor() const;",
           "parameters": [],

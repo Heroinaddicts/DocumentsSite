@@ -13,7 +13,7 @@
         {
           "line": 34,
           "condition": "",
-          "declaration": "struct WorldPose {\n    WorldPoint Position;\n    Quaternion Rotation;\n    bool operator==(const WorldPose &) const = default;\n};",
+          "declaration": "struct WorldPose",
           "parameters": [],
           "returns": []
         }

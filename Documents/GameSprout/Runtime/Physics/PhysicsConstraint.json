@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
       "signatures": [
         {
-          "line": 20,
+          "line": 21,
           "condition": "",
           "declaration": "enum class PhysicsConstraint : std::uint32_t {\n    None=0,\n    FreezePositionX=1u,\n    FreezePositionY=2u,\n    FreezePositionZ=4u,\n    FreezeRotationX=8u,\n    FreezeRotationY=16u,\n    FreezeRotationZ=32u,\n    FreezePosition=7u,\n    FreezeRotation=56u,\n    FreezeAll=63u\n};",
           "parameters": [],

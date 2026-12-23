@@ -11,7 +11,7 @@
       "source": "GameSprout/GPhysics/GPhysics.h",
       "signatures": [
         {
-          "line": 178,
+          "line": 203,
           "condition": "",
           "declaration": "bool Raycast(WorldPoint origin, Vector3d displacement, uint32_t mask, bool triggers, RayHit &, const std::vector<uint64_t>& ignoredColliders = {}) const;",
           "parameters": [

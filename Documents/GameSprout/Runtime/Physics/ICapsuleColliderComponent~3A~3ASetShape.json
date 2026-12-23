@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
       "signatures": [
         {
-          "line": 148,
+          "line": 180,
           "condition": "",
           "declaration": "virtual bool SetShape(const CapsuleColliderShape&) = 0;",
           "parameters": [

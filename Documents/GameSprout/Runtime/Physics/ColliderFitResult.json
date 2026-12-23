@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
       "signatures": [
         {
-          "line": 61,
+          "line": 62,
           "condition": "",
           "declaration": "struct ColliderFitResult {\n    bool HasBounds=false;\n    Vector3 Center;\n    BoxColliderShape Box;\n    SphereColliderShape Sphere;\n    CapsuleColliderShape Capsule;\n    MeshColliderShape Mesh;\n};",
           "parameters": [],

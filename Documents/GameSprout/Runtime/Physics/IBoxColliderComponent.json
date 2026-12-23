@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
       "signatures": [
         {
-          "line": 131,
+          "line": 163,
           "condition": "",
           "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE IBoxColliderComponent : public IColliderComponent {\npublic:\n    virtual BoxColliderShape GetShape() const = 0;\n    virtual bool SetShape(const BoxColliderShape&) = 0;\n};",
           "parameters": [],

@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
       "signatures": [
         {
-          "line": 53,
+          "line": 85,
           "condition": "",
           "declaration": "bool IsContinuous() const;",
           "parameters": [],

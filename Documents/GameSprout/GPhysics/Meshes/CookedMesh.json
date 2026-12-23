@@ -13,7 +13,7 @@
         {
           "line": 62,
           "condition": "",
-          "declaration": "class CookedMesh final {\n  public:\n    CookedMesh() = default;\n    ~CookedMesh();\n    CookedMesh(const CookedMesh &) = delete;\n    CookedMesh &operator=(const CookedMesh &) = delete;\n    CookedMesh(CookedMesh &&) noexcept;\n    CookedMesh &operator=(CookedMesh &&) noexcept;\n    bool Restore(std::span<const std::uint8_t>, bool convex, std::string &error);\n    bool SupportsScale(Vector3) const;\n};",
+          "declaration": "class CookedMesh final",
           "parameters": [],
           "returns": []
         }

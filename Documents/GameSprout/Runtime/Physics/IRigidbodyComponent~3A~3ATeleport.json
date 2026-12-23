@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
       "signatures": [
         {
-          "line": 95,
+          "line": 127,
           "condition": "",
           "declaration": "virtual bool Teleport(WorldPoint position,Quaternion rotation,bool clearVelocity=true) = 0;",
           "parameters": [

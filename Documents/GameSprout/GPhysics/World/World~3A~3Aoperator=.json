@@ -11,7 +11,7 @@
       "source": "GameSprout/GPhysics/GPhysics.h",
       "signatures": [
         {
-          "line": 154,
+          "line": 169,
           "condition": "",
           "declaration": "World &operator=(const World &) = delete;",
           "parameters": [

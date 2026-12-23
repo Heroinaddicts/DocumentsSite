@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
       "signatures": [
         {
-          "line": 83,
+          "line": 115,
           "condition": "",
           "declaration": "bool SetRotationFrozen(PhysicsAxis axis,bool frozen);",
           "parameters": [

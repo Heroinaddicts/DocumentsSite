@@ -11,7 +11,7 @@
       "source": "GameSprout/GPhysics/GPhysics.h",
       "signatures": [
         {
-          "line": 165,
+          "line": 180,
           "condition": "",
           "declaration": "void SetGravity(Vector3 gravity);",
           "parameters": [

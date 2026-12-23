@@ -11,7 +11,7 @@
       "source": "GameSprout/GPhysics/GPhysics.h",
       "signatures": [
         {
-          "line": 162,
+          "line": 177,
           "condition": "",
           "declaration": "bool SetVelocity(uint64_t key, Vector3 linear, Vector3 angular);",
           "parameters": [

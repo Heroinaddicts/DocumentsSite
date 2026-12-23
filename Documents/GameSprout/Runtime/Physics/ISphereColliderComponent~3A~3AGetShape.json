@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
       "signatures": [
         {
-          "line": 140,
+          "line": 172,
           "condition": "",
           "declaration": "virtual SphereColliderShape GetShape() const = 0;",
           "parameters": [],

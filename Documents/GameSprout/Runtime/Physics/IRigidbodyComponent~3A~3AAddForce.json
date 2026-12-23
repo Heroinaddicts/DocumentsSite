@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
       "signatures": [
         {
-          "line": 92,
+          "line": 124,
           "condition": "",
           "declaration": "virtual bool AddForce(Vector3) = 0;",
           "parameters": [

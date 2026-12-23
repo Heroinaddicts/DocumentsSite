@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
       "signatures": [
         {
-          "line": 123,
+          "line": 155,
           "condition": "",
           "declaration": "virtual std::uint64_t RegisterTriggerStay(const fTriggerCallback&) = 0;",
           "parameters": [

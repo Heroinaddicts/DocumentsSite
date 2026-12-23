@@ -11,7 +11,7 @@
       "source": "GameSprout/GPhysics/GPhysics.h",
       "signatures": [
         {
-          "line": 156,
+          "line": 171,
           "condition": "",
           "declaration": "bool PutBody(const BodySettings &, std::string &error);",
           "parameters": [

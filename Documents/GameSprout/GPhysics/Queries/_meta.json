@@ -1,6 +1,6 @@
 {
   "id": "gphysics-group-queries",
   "name": "Queries",
-  "description": "以现有刚体扫掠或按指定线段查询碰撞体。",
+  "description": "射线、已挂接刚体的平移扫掠，以及独立球、胶囊和盒体的扫掠与重叠查询。",
   "order": 7
 }

@@ -11,7 +11,7 @@
       "source": "GameSprout/GPhysics/GPhysics.h",
       "signatures": [
         {
-          "line": 155,
+          "line": 170,
           "condition": "",
           "declaration": "bool Initialize(std::string &error, MeshCookCache *meshCookCache = nullptr);",
           "parameters": [

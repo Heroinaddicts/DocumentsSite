@@ -1,0 +1,69 @@
+{
+  "id": "gphysics-queryshape",
+  "name": "QueryShape",
+  "description": "指定独立查询的球、胶囊或盒体及其起始世界位姿。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GPhysics::QueryShape",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 132,
+          "condition": "",
+          "declaration": "struct QueryShape",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Transform",
+          "type": "WorldPose",
+          "value": "",
+          "description": "形状中心的世界位姿。位置为双精度米坐标，旋转按 XYZW 排列，模平方与 1 的绝对偏差须小于 0.001。"
+        },
+        {
+          "name": "Type",
+          "type": "ShapeType",
+          "value": "ShapeType::Box",
+          "description": "查询源的几何类型，允许 Box、Sphere 和 Capsule，默认 Box。"
+        },
+        {
+          "name": "HalfExtents",
+          "type": "Vector3",
+          "value": "{0.5f, 0.5f, 0.5f}",
+          "description": "盒体局部三轴的半尺寸，单位为米，各分量有限且大于零。"
+        },
+        {
+          "name": "Radius",
+          "type": "float",
+          "value": "0.5f",
+          "description": "球体或胶囊的半径，单位为米，必须有限且大于零。"
+        },
+        {
+          "name": "HalfHeight",
+          "type": "float",
+          "value": "0.5f",
+          "description": "胶囊局部 Y 轴上两个球心距离的一半，单位为米，有限且非负。为零时按球体计算。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "使用三角网格、凸包或无效形状类型作为查询源。",
+          "effect": "CastShape 返回 false 并报告错误。源仅支持盒、球和胶囊，网格和凸包可以作为目标。"
+        },
+        {
+          "when": "位姿无效、当前类型所需的尺寸非有限或超出允许范围。",
+          "effect": "查询失败并清空命中。修正位置、归一化四元数并核对半尺寸后重试。"
+        }
+      ],
+      "threading": "可在任意线程准备独立描述。调用 CastShape 时使用 World 所属线程，期间保持输入稳定。",
+      "lifetime": "调用方拥有全部值。CastShape 只在调用过程中读取，临时形状随查询结束释放。",
+      "usage": "构造后选择 Type 并填写所需尺寸。Transform 直接放置形状中心，扫掠时保持旋转不变。查询独立于刚体，无需登记 Key 或 Collider。将盒体全尺寸除以 2 得到 HalfExtents。已知胶囊总高时，将总高的一半减去半径得到 HalfHeight。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleQueryShape() {\n    using namespace GPhysics;\n    World world;\n    std::string error;\n    if (!world.Initialize(error)) return false;\n    BodySettings wall;\n    wall.Key = 1;\n    wall.Transform.Position = {3, 0, 0};\n    Shape box;\n    box.Collider = 21;\n    wall.Shapes = {box};\n    if (!world.PutBody(wall, error)) return false;\n    std::vector<ShapeHit> hits;\n    QueryShape capsule;\n    capsule.Type = ShapeType::Capsule;\n    capsule.Radius = 0.25f;\n    capsule.HalfHeight = 0.75f;\n    capsule.Transform.Rotation = {0, 0, 0.70710678f, 0.70710678f};\n    if (!world.CastShape(capsule, {4, 0, 0}, 1u, false, hits, error)) return false;\n    return hits.front().Distance > 1.499 && hits.front().Distance < 1.501;\n}"
+    }
+  }
+}

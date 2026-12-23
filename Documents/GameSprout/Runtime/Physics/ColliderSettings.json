@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
       "signatures": [
         {
-          "line": 40,
+          "line": 41,
           "condition": "",
           "declaration": "struct ColliderSettings {\n    bool Enabled = true;\n    bool IsTrigger = false;\n    Vector3 Center;\n    Quaternion Rotation;\n    ResourceReference Material;\n};",
           "parameters": [],

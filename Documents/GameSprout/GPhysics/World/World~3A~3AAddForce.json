@@ -11,7 +11,7 @@
       "source": "GameSprout/GPhysics/GPhysics.h",
       "signatures": [
         {
-          "line": 163,
+          "line": 178,
           "condition": "",
           "declaration": "bool AddForce(uint64_t key, Vector3 value, bool impulse);",
           "parameters": [

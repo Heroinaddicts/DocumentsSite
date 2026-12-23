@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
       "signatures": [
         {
-          "line": 73,
+          "line": 74,
           "condition": "",
           "declaration": "struct PhysicsContact {\n    WorldPoint Position;\n    Vector3 Normal;\n    float Separation=0;\n};",
           "parameters": [],

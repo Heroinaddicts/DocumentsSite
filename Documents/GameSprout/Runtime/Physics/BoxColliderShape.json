@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
       "signatures": [
         {
-          "line": 47,
+          "line": 48,
           "condition": "",
           "declaration": "struct BoxColliderShape {\n    Vector3 Size{1,1,1};\n};",
           "parameters": [],

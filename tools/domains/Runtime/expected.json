@@ -9828,6 +9828,53 @@
   {
     "project": "GameSprout",
     "language": "C++",
+    "symbol": "GameSproutRuntime::IPhysicsShapeQueries",
+    "kind": "type",
+    "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+    "signatures": [
+      {
+        "condition": "",
+        "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE IPhysicsShapeQueries {\npublic:\n    virtual ~IPhysicsShapeQueries() = default;\n    virtual bool CastShape(IScene* scene, const PhysicsQueryShape& shape, Vector3d displacement, std::vector<PhysicsShapeHit>& hits, const PhysicsQuerySettings& settings, std::string& error) = 0;\n    bool CastShape(IScene* scene, const PhysicsQueryShape& shape, Vector3d displacement, PhysicsShapeHit& hit, const PhysicsQuerySettings& settings, std::string& error);\n    bool OverlapShape(IScene* scene, const PhysicsQueryShape& shape, std::vector<PhysicsShapeHit>& hits, const PhysicsQuerySettings& settings, std::string& error);\n    bool OverlapShape(IScene* scene, const PhysicsQueryShape& shape, PhysicsShapeHit& hit, const PhysicsQuerySettings& settings, std::string& error);\n};"
+      }
+    ]
+  },
+  {
+    "project": "GameSprout",
+    "language": "C++",
+    "symbol": "GameSproutRuntime::IPhysicsShapeQueries::CastShape",
+    "kind": "method",
+    "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+    "signatures": [
+      {
+        "condition": "",
+        "declaration": "virtual bool CastShape(IScene* scene, const PhysicsQueryShape& shape, Vector3d displacement, std::vector<PhysicsShapeHit>& hits, const PhysicsQuerySettings& settings, std::string& error) = 0;"
+      },
+      {
+        "condition": "",
+        "declaration": "bool CastShape(IScene* scene, const PhysicsQueryShape& shape, Vector3d displacement, PhysicsShapeHit& hit, const PhysicsQuerySettings& settings, std::string& error);"
+      }
+    ]
+  },
+  {
+    "project": "GameSprout",
+    "language": "C++",
+    "symbol": "GameSproutRuntime::IPhysicsShapeQueries::OverlapShape",
+    "kind": "method",
+    "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+    "signatures": [
+      {
+        "condition": "",
+        "declaration": "bool OverlapShape(IScene* scene, const PhysicsQueryShape& shape, std::vector<PhysicsShapeHit>& hits, const PhysicsQuerySettings& settings, std::string& error);"
+      },
+      {
+        "condition": "",
+        "declaration": "bool OverlapShape(IScene* scene, const PhysicsQueryShape& shape, PhysicsShapeHit& hit, const PhysicsQuerySettings& settings, std::string& error);"
+      }
+    ]
+  },
+  {
+    "project": "GameSprout",
+    "language": "C++",
     "symbol": "GameSproutRuntime::IRigidbodySweep",
     "kind": "type",
     "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
@@ -10978,6 +11025,32 @@
       {
         "condition": "",
         "declaration": "struct PhysicsRaycastHit {\n    ColliderIdentity Collider;\n    WorldPoint Position;\n    Vector3 Normal;\n    double Distance=0;\n};"
+      }
+    ]
+  },
+  {
+    "project": "GameSprout",
+    "language": "C++",
+    "symbol": "GameSproutRuntime::PhysicsQueryShape",
+    "kind": "type",
+    "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
+    "signatures": [
+      {
+        "condition": "",
+        "declaration": "struct PhysicsQueryShape {\n    WorldPoint Position;\n    Quaternion Rotation;\n    std::variant<BoxColliderShape, SphereColliderShape, CapsuleColliderShape> Geometry;\n};"
+      }
+    ]
+  },
+  {
+    "project": "GameSprout",
+    "language": "C++",
+    "symbol": "GameSproutRuntime::PhysicsShapeHit",
+    "kind": "type",
+    "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
+    "signatures": [
+      {
+        "condition": "",
+        "declaration": "struct PhysicsShapeHit {\n    ColliderIdentity Collider;\n    WorldPoint Position;\n    Vector3 Normal;\n    double Fraction=0;\n    double Distance=0;\n    double PenetrationDepth=0;\n    bool InitialOverlap=false;\n};"
       }
     ]
   },

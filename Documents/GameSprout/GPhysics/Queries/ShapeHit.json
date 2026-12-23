@@ -1,0 +1,77 @@
+{
+  "id": "gphysics-shapehit",
+  "name": "ShapeHit",
+  "description": "描述一个目标碰撞体的接触点、朝向、行程与初始穿透。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GPhysics::ShapeHit",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 138,
+          "condition": "",
+          "declaration": "struct ShapeHit",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Collider",
+          "type": "uint64_t",
+          "value": "0",
+          "description": "目标子形状的 64 位 Shape::Collider 编号。每个编号只保留一个代表性命中。"
+        },
+        {
+          "name": "Position",
+          "type": "WorldPoint",
+          "value": "",
+          "description": "目标表面的接触点，使用双精度世界米坐标。"
+        },
+        {
+          "name": "Normal",
+          "type": "Vector3",
+          "value": "",
+          "description": "从目标指向查询形状的世界空间单位法线。球心完全重合时没有唯一方向，实现采用固定方向。"
+        },
+        {
+          "name": "Fraction",
+          "type": "double",
+          "value": "0",
+          "description": "从起点到命中处的位移比例，范围为 [0, 1]。初始穿透时为零。"
+        },
+        {
+          "name": "Distance",
+          "type": "double",
+          "value": "0",
+          "description": "沿查询轨迹已平移的距离，单位为米，等于完整位移长度乘 Fraction。"
+        },
+        {
+          "name": "PenetrationDepth",
+          "type": "double",
+          "value": "0",
+          "description": "初始穿透深度，单位为米。常规扫掠接触时为零。"
+        },
+        {
+          "name": "InitialOverlap",
+          "type": "bool",
+          "value": "false",
+          "description": "起点穿透深度大于 0.1 毫米时为 true，即使正在离开也报告。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "查询无命中或失败。",
+          "effect": "输出数组为空。先判断 CastShape 的返回值，再读取结果，失败原因见 error。"
+        }
+      ],
+      "threading": "在 World 所属线程接收查询结果。可将独立副本交给其他线程，避免同时修改同一数组。",
+      "lifetime": "命中为值快照，不持有目标。删除刚体后数值仍可读取，编号可能已经失效。下一次使用同一输出数组会清除旧元素。",
+      "usage": "成功后从 hits.front() 取最近项，或逐项遍历。按 Fraction 升序、PenetrationDepth 降序、Collider 升序排列。贴面向内与初始穿透的行程都可能为零，使用 InitialOverlap 区分。Position 位于目标表面，查询中心可由起点加上位移乘 Fraction 求得。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleShapeHit() {\n    using namespace GPhysics;\n    World world;\n    std::string error;\n    if (!world.Initialize(error)) return false;\n    BodySettings wall;\n    wall.Key = 1;\n    wall.Transform.Position = {3, 0, 0};\n    Shape box;\n    box.Collider = 21;\n    wall.Shapes = {box};\n    if (!world.PutBody(wall, error)) return false;\n    std::vector<ShapeHit> hits;\n    QueryShape sphere;\n    sphere.Type = ShapeType::Sphere;\n    sphere.Transform.Position = {2.125, 0, 0};\n    if (!world.CastShape(sphere, {}, 1u, false, hits, error)) return false;\n    const ShapeHit& hit = hits.front();\n    return hit.InitialOverlap && hit.Collider == 21 && hit.Fraction == 0\n        && hit.PenetrationDepth > 0.124 && hit.PenetrationDepth < 0.126\n        && hit.Normal.X < -0.999f && hit.Position.X > 2.499 && hit.Position.X < 2.501;\n}"
+    }
+  }
+}

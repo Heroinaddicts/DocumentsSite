@@ -11,9 +11,9 @@
       "source": "GameSprout/GPhysics/GPhysics.h",
       "signatures": [
         {
-          "line": 137,
+          "line": 152,
           "condition": "",
-          "declaration": "class MeshCookCache final {\n  public:\n    explicit MeshCookCache(std::size_t budget = 32u * 1024u * 1024u);\n    ~MeshCookCache();\n    MeshCookCache(const MeshCookCache &) = delete;\n    MeshCookCache &operator=(const MeshCookCache &) = delete;\n};",
+          "declaration": "class MeshCookCache final",
           "parameters": [],
           "returns": []
         }

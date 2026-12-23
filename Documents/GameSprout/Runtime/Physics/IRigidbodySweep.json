@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
       "signatures": [
         {
-          "line": 14,
+          "line": 46,
           "condition": "",
           "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE IRigidbodySweep {\npublic:\n    virtual ~IRigidbodySweep() = default;\n    virtual bool Sweep(Vector3d displacement, double& safeFraction, std::string& error) const = 0;\n};",
           "parameters": [],

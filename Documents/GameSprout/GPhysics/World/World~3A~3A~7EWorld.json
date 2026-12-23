@@ -11,7 +11,7 @@
       "source": "GameSprout/GPhysics/GPhysics.h",
       "signatures": [
         {
-          "line": 152,
+          "line": 167,
           "condition": "",
           "declaration": "~World();",
           "parameters": [],

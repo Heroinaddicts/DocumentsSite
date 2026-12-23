@@ -11,9 +11,9 @@
       "source": "GameSprout/GPhysics/GPhysics.h",
       "signatures": [
         {
-          "line": 149,
+          "line": 164,
           "condition": "",
-          "declaration": "class World {\n  public:\n    World();\n    ~World();\n    World(const World &) = delete;\n    World &operator=(const World &) = delete;\n    bool Initialize(std::string &error, MeshCookCache *meshCookCache = nullptr);\n    bool PutBody(const BodySettings &, std::string &error);\n    void RemoveBody(uint64_t key);\n    bool ContainsBody(uint64_t key) const;\n    MeshCookStatistics GetMeshCookStatistics() const;\n    bool GetBodyState(uint64_t key, BodyState &) const;\n    bool SetPose(uint64_t key, const WorldPose &, bool kinematic, float deltaSeconds);\n    bool SetVelocity(uint64_t key, Vector3 linear, Vector3 angular);\n    bool AddForce(uint64_t key, Vector3 value, bool impulse);\n    bool AddTorque(uint64_t key, Vector3 value, bool impulse);\n    void SetGravity(Vector3 gravity);\n    bool Step(float deltaSeconds, std::vector<Contact> &events, std::string &error);\n    bool Sweep(uint64_t key, Vector3d displacement, double &safeFraction, std::string &error) const;\n    bool Raycast(WorldPoint origin, Vector3d displacement, uint32_t mask, bool triggers, RayHit &,\n                 const std::vector<uint64_t>& ignoredColliders = {}) const;\n};",
+          "declaration": "class World",
           "parameters": [],
           "returns": []
         }

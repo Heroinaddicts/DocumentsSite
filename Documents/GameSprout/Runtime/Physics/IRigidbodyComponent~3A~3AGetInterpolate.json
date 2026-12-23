@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
       "signatures": [
         {
-          "line": 57,
+          "line": 89,
           "condition": "",
           "declaration": "bool GetInterpolate() const;",
           "parameters": [],

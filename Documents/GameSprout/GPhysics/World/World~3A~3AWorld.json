@@ -11,14 +11,14 @@
       "source": "GameSprout/GPhysics/GPhysics.h",
       "signatures": [
         {
-          "line": 151,
+          "line": 166,
           "condition": "",
           "declaration": "World();",
           "parameters": [],
           "returns": []
         },
         {
-          "line": 153,
+          "line": 168,
           "condition": "",
           "declaration": "World(const World &) = delete;",
           "parameters": [

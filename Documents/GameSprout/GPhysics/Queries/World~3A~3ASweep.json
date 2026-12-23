@@ -11,7 +11,7 @@
       "source": "GameSprout/GPhysics/GPhysics.h",
       "signatures": [
         {
-          "line": 173,
+          "line": 188,
           "condition": "",
           "declaration": "bool Sweep(uint64_t key, Vector3d displacement, double &safeFraction, std::string &error) const;",
           "parameters": [

@@ -1,0 +1,155 @@
+{
+  "id": "gphysics-world-castshape",
+  "name": "World::CastShape",
+  "description": "沿完整位移平移独立形状并收集全部命中，零位移时仅检测初始穿透。",
+  "order": 6,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GPhysics::World::CastShape",
+      "header": "GPhysics.h",
+      "source": "GameSprout/GPhysics/GPhysics.h",
+      "signatures": [
+        {
+          "line": 196,
+          "condition": "",
+          "declaration": "bool CastShape(const QueryShape &, Vector3d displacement, uint32_t mask, bool triggers, std::vector<ShapeHit> &hits, std::string &error, std::span<const uint64_t> ignoredColliders = {}) const;",
+          "parameters": [
+            {
+              "name": "",
+              "type": "const QueryShape&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "起始世界位姿及球、胶囊或盒体的本地尺寸。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "查询期间朝向不变，尺寸以米表示。"
+                }
+              ]
+            },
+            {
+              "name": "displacement",
+              "type": "Vector3d",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "m",
+              "description": "双精度世界位移，方向与长度共同决定扫掠线段。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "{0, 0, 0}",
+                  "description": "只检测起点深度超过 0.1 毫米的穿透。"
+                },
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "终点须有限，非零位移转为单精度后长度平方须为正规有限数。"
+                }
+              ]
+            },
+            {
+              "name": "mask",
+              "type": "uint32_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "匹配目标 Layer 的位集。层 n 使用 1u << n，目标自身 Mask 不参与筛选。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "0",
+                  "description": "合法未命中。"
+                }
+              ]
+            },
+            {
+              "name": "triggers",
+              "type": "bool",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "true 包含触发形状和实体形状，false 只包含实体形状。",
+              "constraints": []
+            },
+            {
+              "name": "hits",
+              "type": "std::vector<ShapeHit>&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "接收排序后的命中，每个目标 Collider 至多一项。未命中或失败时为空。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "失败时给出原因。合法命中和合法未命中时都为空。",
+              "constraints": []
+            },
+            {
+              "name": "ignoredColliders",
+              "type": "std::span<const uint64_t>",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "{}",
+              "nullable": null,
+              "unit": "",
+              "description": "需要跳过的目标 Collider 编号序列，默认不排除任何形状。",
+              "constraints": [
+                {
+                  "operator": "note",
+                  "value": "",
+                  "description": "仅排除指定子形状，同一刚体的其他子形状仍可命中。"
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "至少有一个有效命中返回 true。返回 false 时先检查 error，空字符串表示合法未命中，非空表示查询失败。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "合法查询没有命中、掩码为零或筛选后没有候选。",
+          "effect": "返回 false，hits 和 error 均为空。若预期有目标，检查层号、触发开关和忽略编号。"
+        },
+        {
+          "when": "世界尚未初始化、形状或位姿无效、终点非有限或非零位移无法由后端表示。",
+          "effect": "返回 false，hits 为空，error 说明原因。检查初始化状态及各输入后重新查询。"
+        },
+        {
+          "when": "目标子形状无法解析或接触点、法线、比例等结果无效。",
+          "effect": "返回 false 并报告错误，不交付部分命中。"
+        }
+      ],
+      "threading": "在 World 所属线程串行调用，不能与世界步进、目标增删、姿态更新或世界销毁并发。",
+      "lifetime": "仅在调用期间读取形状和忽略列表。调用方拥有命中数组及错误字符串。每次进入函数时清空两者，旧元素引用失效。",
+      "usage": "Initialize 成功后使用当前物理世界中的目标。先收集起点穿透，再沿位移扫掠，忽略切向擦过和离开表面的贴合接触。起点有超过 0.1 毫米的穿透时，即使向外移动也会保留该命中。贴面向内时可在零行程命中。结果按位移比例升序、初始深度降序和碰撞编号升序排列，成功后首项就是最近命中。查询不注册刚体、不推进时间、不产生模拟事件。",
+      "example": "#include \"GPhysics.h\"\n\nbool ExampleWorldCastShape() {\n    using namespace GPhysics;\n    World world;\n    std::string error;\n    if (!world.Initialize(error)) return false;\n    BodySettings wall;\n    wall.Key = 1;\n    wall.Transform.Position = {3, 0, 0};\n    Shape box;\n    box.Collider = 21;\n    wall.Shapes = {box};\n    if (!world.PutBody(wall, error)) return false;\n    std::vector<ShapeHit> hits;\n    wall.Key = 2;\n    wall.Transform.Position.X = 5;\n    wall.Shapes.front().Collider = 22;\n    if (!world.PutBody(wall, error)) return false;\n    QueryShape sphere;\n    sphere.Type = ShapeType::Sphere;\n    const Vector3d delta{6, 0, 0};\n    if (!world.CastShape(sphere, delta, 1u, false, hits, error)) return false;\n    if (hits.size() != 2 || hits.front().Collider != 21) return false;\n    const uint64_t skip[] = {21};\n    if (!world.CastShape(sphere, delta, 1u, false, hits, error, skip)) return false;\n    if (hits.size() != 1 || hits.front().Collider != 22) return false;\n    sphere.Transform.Position.X = 4.25;\n    return world.CastShape(sphere, {}, 1u, false, hits, error)\n        && hits.size() == 1 && hits.front().InitialOverlap;\n}"
+    }
+  }
+}

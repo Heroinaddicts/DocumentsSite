@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
       "signatures": [
         {
-          "line": 106,
+          "line": 138,
           "condition": "",
           "declaration": "virtual bool SetColliderSettings(const ColliderSettings&) = 0;",
           "parameters": [

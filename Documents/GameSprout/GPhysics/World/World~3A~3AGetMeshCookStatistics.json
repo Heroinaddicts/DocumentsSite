@@ -11,7 +11,7 @@
       "source": "GameSprout/GPhysics/GPhysics.h",
       "signatures": [
         {
-          "line": 159,
+          "line": 174,
           "condition": "",
           "declaration": "MeshCookStatistics GetMeshCookStatistics() const;",
           "parameters": [],

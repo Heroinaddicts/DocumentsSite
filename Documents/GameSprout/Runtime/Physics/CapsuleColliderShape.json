@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
       "signatures": [
         {
-          "line": 49,
+          "line": 50,
           "condition": "",
           "declaration": "struct CapsuleColliderShape {\n    float Radius=0.5f;\n    float Height=2.0f;\n    PhysicsAxis Axis=PhysicsAxis::Y;\n};",
           "parameters": [],

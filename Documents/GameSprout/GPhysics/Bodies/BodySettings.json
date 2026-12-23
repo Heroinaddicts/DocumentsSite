@@ -13,7 +13,7 @@
         {
           "line": 98,
           "condition": "",
-          "declaration": "struct BodySettings {\n    uint64_t Key = 0;\n    MotionType Motion = MotionType::Static;\n    WorldPose Transform;\n    Vector3 LinearVelocity, AngularVelocity;\n    float Mass = 1, GravityFactor = 1, LinearDamping = 0.05f, AngularDamping = 0.05f;\n    uint8_t AllowedDOFs = 0x3f;\n    bool Continuous = false, AllowSleeping = true;\n    std::vector<Shape> Shapes;\n};",
+          "declaration": "struct BodySettings",
           "parameters": [],
           "returns": []
         }

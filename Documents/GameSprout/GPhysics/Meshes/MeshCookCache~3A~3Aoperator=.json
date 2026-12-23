@@ -11,7 +11,7 @@
       "source": "GameSprout/GPhysics/GPhysics.h",
       "signatures": [
         {
-          "line": 142,
+          "line": 157,
           "condition": "",
           "declaration": "MeshCookCache &operator=(const MeshCookCache &) = delete;",
           "parameters": [

@@ -11,7 +11,7 @@
       "source": "GameSprout/GPhysics/GPhysics.h",
       "signatures": [
         {
-          "line": 161,
+          "line": 176,
           "condition": "",
           "declaration": "bool SetPose(uint64_t key, const WorldPose &, bool kinematic, float deltaSeconds);",
           "parameters": [

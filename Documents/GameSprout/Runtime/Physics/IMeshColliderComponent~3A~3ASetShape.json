@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
       "signatures": [
         {
-          "line": 157,
+          "line": 189,
           "condition": "",
           "declaration": "virtual bool SetShape(const MeshColliderShape&) = 0;",
           "parameters": [

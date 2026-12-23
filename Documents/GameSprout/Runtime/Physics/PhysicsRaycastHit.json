@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
       "signatures": [
         {
-          "line": 94,
+          "line": 95,
           "condition": "",
           "declaration": "struct PhysicsRaycastHit {\n    ColliderIdentity Collider;\n    WorldPoint Position;\n    Vector3 Normal;\n    double Distance=0;\n};",
           "parameters": [],

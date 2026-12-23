@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
       "signatures": [
         {
-          "line": 29,
+          "line": 30,
           "condition": "",
           "declaration": "struct RigidbodySettings {\n    bool Enabled = true;\n    PhysicsMotionType MotionType = PhysicsMotionType::Dynamic;\n    float Mass = 1.0f;\n    float GravityFactor = 1.0f;\n    float LinearDamping = 0.05f;\n    float AngularDamping = 0.05f;\n    std::uint32_t Constraints = 0;\n    bool Continuous = false;\n    bool Interpolate = false;\n};",
           "parameters": [],

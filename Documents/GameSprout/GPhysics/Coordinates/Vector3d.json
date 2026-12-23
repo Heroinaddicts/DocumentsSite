@@ -13,7 +13,7 @@
         {
           "line": 25,
           "condition": "",
-          "declaration": "struct Vector3d {\n    double X = 0, Y = 0, Z = 0;\n    bool operator==(const Vector3d &) const = default;\n};",
+          "declaration": "struct Vector3d",
           "parameters": [],
           "returns": []
         }

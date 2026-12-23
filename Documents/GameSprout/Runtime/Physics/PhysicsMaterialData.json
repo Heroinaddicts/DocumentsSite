@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
       "signatures": [
         {
-          "line": 12,
+          "line": 13,
           "condition": "",
           "declaration": "struct PhysicsMaterialData {\n    float Friction = 0.6f;\n    float Restitution = 0.0f;\n    PhysicsMaterialCombine FrictionCombine = PhysicsMaterialCombine::Average;\n    PhysicsMaterialCombine RestitutionCombine = PhysicsMaterialCombine::Average;\n};",
           "parameters": [],

@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
       "signatures": [
         {
-          "line": 49,
+          "line": 81,
           "condition": "",
           "declaration": "float GetAngularDamping() const;",
           "parameters": [],

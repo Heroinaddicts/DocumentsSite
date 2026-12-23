@@ -11,7 +11,7 @@
       "source": "GameSprout/GPhysics/GPhysics.h",
       "signatures": [
         {
-          "line": 166,
+          "line": 181,
           "condition": "",
           "declaration": "bool Step(float deltaSeconds, std::vector<Contact> &events, std::string &error);",
           "parameters": [

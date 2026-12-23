@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
       "signatures": [
         {
-          "line": 37,
+          "line": 69,
           "condition": "",
           "declaration": "float GetMass() const;",
           "parameters": [],

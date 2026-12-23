@@ -11,7 +11,7 @@
       "source": "GameSprout/GPhysics/GPhysics.h",
       "signatures": [
         {
-          "line": 160,
+          "line": 175,
           "condition": "",
           "declaration": "bool GetBodyState(uint64_t key, BodyState &) const;",
           "parameters": [

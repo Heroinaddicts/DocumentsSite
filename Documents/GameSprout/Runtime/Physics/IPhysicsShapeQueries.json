@@ -1,0 +1,38 @@
+{
+  "id": "runtime-b949b106f4c32de03d28",
+  "name": "IPhysicsShapeQueries",
+  "description": "从 Runtime 借用的场景查询扩展。可用独立几何做平移扫掠和原地重叠检测，不创建场景节点，也不推进模拟。",
+  "order": 102,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::IPhysicsShapeQueries",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE IPhysicsShapeQueries {\npublic:\n    virtual ~IPhysicsShapeQueries() = default;\n    virtual bool CastShape(IScene* scene, const PhysicsQueryShape& shape, Vector3d displacement, std::vector<PhysicsShapeHit>& hits, const PhysicsQuerySettings& settings, std::string& error) = 0;\n    bool CastShape(IScene* scene, const PhysicsQueryShape& shape, Vector3d displacement, PhysicsShapeHit& hit, const PhysicsQuerySettings& settings, std::string& error);\n    bool OverlapShape(IScene* scene, const PhysicsQueryShape& shape, std::vector<PhysicsShapeHit>& hits, const PhysicsQuerySettings& settings, std::string& error);\n    bool OverlapShape(IScene* scene, const PhysicsQueryShape& shape, PhysicsShapeHit& hit, const PhysicsQuerySettings& settings, std::string& error);\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "接口用在其他线程、构建或关闭期间，场景失效、属于其他 Runtime，或执行中的场景暂停、缺少有效物理快照",
+          "effect": "返回 false 并清空结果，在 error 给出原因。待场景恢复模拟并完成同步后重试。"
+        },
+        {
+          "when": "姿态或尺寸非法、查询超出后端可表示范围、场景同步或接触映射失败",
+          "effect": "返回 false，重置单结果或清空列表并填写 error。先修正输入或场景资源，再重新查询。"
+        }
+      ],
+      "threading": "仅在 Runtime 所属线程调用，避开构建和关闭过程。执行中读取最近同步的物理位姿，固定步前不会消耗排队中的移动命令。",
+      "lifetime": "扩展由 Runtime 持有，随其释放。仅在调用期间借用场景、输入和输出。命中是值副本，访问对象前仍须在原世界核对场景、对象和组件实例号。",
+      "usage": "从 IGameSproutRuntime 使用 dynamic_cast 获取，先检查是否支持。未执行时查询会同步几何。执行中只查已同步的模拟场景。新增或修改的形状、位姿、层和触发属性等待同步，已移除、禁用、离场或层级失活的目标立即跳过。",
+      "example": "#include \"RuntimePhysicsApi.h\"\n#include <string>\n#include <vector>\n\nusing namespace GameSproutRuntime;\n\nbool HasOverlap(IGameSproutRuntime& runtime, IScene& scene,\n                WorldPoint center, std::string& error) {\n    auto* queries = dynamic_cast<IPhysicsShapeQueries*>(&runtime);\n    if (!queries) { error = \"Shape queries unavailable\"; return false; }\n    PhysicsQueryShape sphere{center, {}, SphereColliderShape{0.5f}};\n    PhysicsShapeHit hit;\n    return queries->OverlapShape(&scene, sphere, hit, {}, error);\n}"
+    }
+  }
+}

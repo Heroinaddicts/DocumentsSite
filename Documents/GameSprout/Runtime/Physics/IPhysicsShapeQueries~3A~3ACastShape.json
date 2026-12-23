@@ -1,0 +1,191 @@
+{
+  "id": "runtime-3ab808d754620ac19a2a",
+  "name": "IPhysicsShapeQueries::CastShape",
+  "description": "沿完整世界位移平移一个朝向固定的球、盒子或胶囊。按碰撞体返回全部命中或排序后的第一项。",
+  "order": 103,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutRuntime::IPhysicsShapeQueries::CastShape",
+      "header": "RuntimePhysicsApi.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
+      "signatures": [
+        {
+          "line": 18,
+          "condition": "",
+          "declaration": "virtual bool CastShape(IScene* scene, const PhysicsQueryShape& shape, Vector3d displacement, std::vector<PhysicsShapeHit>& hits, const PhysicsQuerySettings& settings, std::string& error) = 0;",
+          "parameters": [
+            {
+              "name": "scene",
+              "type": "IScene *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "当前 Runtime 中存活的目标场景。执行中必须启用模拟并已同步。",
+              "constraints": []
+            },
+            {
+              "name": "shape",
+              "type": "const PhysicsQueryShape &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "世界中心和固定朝向下的盒子、球或胶囊。使用米制的真实尺寸和可归一化四元数。",
+              "constraints": []
+            },
+            {
+              "name": "displacement",
+              "type": "Vector3d",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "m",
+              "description": "完整的世界位移，包含长度。分量和终点须有限，非零长度须能在后端表示。传零等同于 OverlapShape。",
+              "constraints": []
+            },
+            {
+              "name": "hits",
+              "type": "std::vector<PhysicsShapeHit> &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "替换为每个有效碰撞体的一条结果，按位移比例升序、初始穿透深度降序排列，同值再按对象和组件实例号升序。返回 false 时清空。",
+              "constraints": []
+            },
+            {
+              "name": "settings",
+              "type": "const PhysicsQuerySettings &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "按目标对象的层筛选，默认忽略第 1 层及触发器，独立于项目碰撞矩阵。忽略对象使用本场景实例号。忽略刚体宿主会排除挂接的子碰撞体，独立后代刚体仍可命中。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "入口清空。失败写入原因，正常未命中时保持为空。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "有符合条件的命中返回 true。返回 false 时结果清空，error 为空表示正常未命中，非空表示失败。查询不会移动场景对象或推进模拟。"
+            }
+          ]
+        },
+        {
+          "line": 21,
+          "condition": "",
+          "declaration": "bool CastShape(IScene* scene, const PhysicsQueryShape& shape, Vector3d displacement, PhysicsShapeHit& hit, const PhysicsQuerySettings& settings, std::string& error);",
+          "parameters": [
+            {
+              "name": "scene",
+              "type": "IScene *",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "当前 Runtime 中存活的目标场景。执行中必须启用模拟并已同步。",
+              "constraints": []
+            },
+            {
+              "name": "shape",
+              "type": "const PhysicsQueryShape &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "世界中心和固定朝向下的盒子、球或胶囊。使用米制的真实尺寸和可归一化四元数。",
+              "constraints": []
+            },
+            {
+              "name": "displacement",
+              "type": "Vector3d",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "m",
+              "description": "完整的世界位移，包含长度。分量和终点须有限，非零长度须能在后端表示。传零等同于 OverlapShape。",
+              "constraints": []
+            },
+            {
+              "name": "hit",
+              "type": "PhysicsShapeHit &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "输出位移比例最小的一项，比例相同优先初始穿透更深者。与列表首项相同，返回 false 时重置为默认值。",
+              "constraints": []
+            },
+            {
+              "name": "settings",
+              "type": "const PhysicsQuerySettings &",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "按目标对象的层筛选，默认忽略第 1 层及触发器，独立于项目碰撞矩阵。忽略对象使用本场景实例号。忽略刚体宿主会排除挂接的子碰撞体，独立后代刚体仍可命中。",
+              "constraints": []
+            },
+            {
+              "name": "error",
+              "type": "std::string &",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "入口清空。失败写入原因，正常未命中时保持为空。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "有符合条件的命中返回 true。返回 false 时结果清空，error 为空表示正常未命中，非空表示失败。查询不会移动场景对象或推进模拟。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "接口用在其他线程、构建或关闭期间，场景失效、属于其他 Runtime，或执行中的场景暂停、缺少有效物理快照",
+          "effect": "返回 false 并清空结果，在 error 给出原因。待场景恢复模拟并完成同步后重试。"
+        },
+        {
+          "when": "姿态或尺寸非法、查询超出后端可表示范围、场景同步或接触映射失败",
+          "effect": "返回 false，重置单结果或清空列表并填写 error。先修正输入或场景资源，再重新查询。"
+        }
+      ],
+      "threading": "仅在 Runtime 所属线程调用，避开构建和关闭过程。执行中读取最近同步的物理位姿，固定步前不会消耗排队中的移动命令。",
+      "lifetime": "扩展由 Runtime 持有，随其释放。仅在调用期间借用场景、输入和输出。命中是值副本，访问对象前仍须在原世界核对场景、对象和组件实例号。",
+      "usage": "位移为零等同于 OverlapShape。初始穿透超过 0.1 毫米时，即便向外移动也保留零比例的重叠命中。贴合后向内移动的零比例接触不算重叠，沿切线擦过和背离的相切接触忽略。示例同时查询触发器。",
+      "example": "#include \"RuntimePhysicsApi.h\"\n#include <string>\n#include <vector>\n\nusing namespace GameSproutRuntime;\n\nbool FirstContact(IPhysicsShapeQueries& queries, IScene& scene, WorldPoint start,\n                  Vector3d delta, PhysicsShapeHit& first, std::string& error) {\n    PhysicsQueryShape box{start, {}, BoxColliderShape{{1.0f, 2.0f, 0.5f}}};\n    PhysicsQuerySettings filter;\n    filter.IncludeTriggers = true;\n    return queries.CastShape(&scene, box, delta, first, filter, error);\n}"
+    }
+  }
+}

@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
       "signatures": [
         {
-          "line": 109,
+          "line": 141,
           "condition": "",
           "declaration": "virtual bool CalculateFit(ColliderFitResult&, std::string& error) const = 0;",
           "parameters": [

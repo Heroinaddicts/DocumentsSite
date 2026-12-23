@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
       "signatures": [
         {
-          "line": 18,
+          "line": 19,
           "condition": "",
           "declaration": "enum class PhysicsMotionType : std::uint8_t {\n    Dynamic,\n    Kinematic\n};",
           "parameters": [],

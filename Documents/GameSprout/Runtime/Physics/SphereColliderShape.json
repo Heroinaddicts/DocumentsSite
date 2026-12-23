@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
       "signatures": [
         {
-          "line": 48,
+          "line": 49,
           "condition": "",
           "declaration": "struct SphereColliderShape {\n    float Radius=0.5f;\n};",
           "parameters": [],

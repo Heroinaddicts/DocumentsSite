@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
       "signatures": [
         {
-          "line": 126,
+          "line": 158,
           "condition": "",
           "declaration": "virtual bool UnregisterTriggerStay(std::uint64_t) = 0;",
           "parameters": [

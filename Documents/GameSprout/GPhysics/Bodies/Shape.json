@@ -13,7 +13,7 @@
         {
           "line": 79,
           "condition": "",
-          "declaration": "struct Shape {\n    uint64_t Collider = 0;\n    ShapeType Type = ShapeType::Box;\n    GPhysics::LocalPose LocalPose;\n    Vector3 HalfExtents{0.5f, 0.5f, 0.5f};\n    float Radius = 0.5f, HalfHeight = 0.5f;\n    const MeshGeometry *Mesh = nullptr;\n    const CookedMesh *PreparedMesh = nullptr;\n    Vector3 MeshScale{1, 1, 1};\n    uint64_t GeometryRevision = 0;\n    bool Trigger = false;\n    uint32_t Layer = 0, Mask = 0xffffffffu;\n    Material Surface;\n    bool operator==(const Shape &) const = default;\n};",
+          "declaration": "struct Shape",
           "parameters": [],
           "returns": []
         }

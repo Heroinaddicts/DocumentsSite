@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
       "signatures": [
         {
-          "line": 69,
+          "line": 70,
           "condition": "",
           "declaration": "struct ColliderIdentity {\n    std::uint64_t SceneID=0;\n    std::uint64_t ObjectID=0;\n    std::uint64_t ComponentID=0;\n    bool operator==(const ColliderIdentity&) const = default;\n};",
           "parameters": [],

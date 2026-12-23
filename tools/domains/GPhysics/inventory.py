@@ -6,7 +6,6 @@
 import argparse
 import json
 from pathlib import Path
-import re
 import subprocess
 import sys
 
@@ -47,12 +46,8 @@ def collect(data, parent, entries, scope="GPhysics::"):
             category = "enum" if kind == "EnumDecl" else "type"
             fields = members(data, node)
             raw = cpp.segment(data, node).replace("\r\n", "\n")
-            # GPhysics.h 中所有类均将私有实现放在末尾。
-            public, sep, _ = raw.partition("private:")
-            if sep:
-                public = public.rstrip() + "\n}"
-            declaration = "\n".join(s.rstrip() for s in re.sub("//.*", "", public).splitlines()
-                                    if s.strip()) + ";"
+            # 类型页只保留类型头。字段逐项对账，方法和构造、析构另计。
+            declaration = raw.partition("{")[0].strip() if category == "type" else raw + ";"
         elif kind in cpp.FUNCTIONS | cpp.SPECIAL:
             category = "function" if kind == "FunctionDecl" else "method"
             # 保留 = default、= delete 和 noexcept，当前公开头只含声明。

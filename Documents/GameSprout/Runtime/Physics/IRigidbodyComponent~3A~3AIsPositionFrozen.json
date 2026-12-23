@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
       "signatures": [
         {
-          "line": 72,
+          "line": 104,
           "condition": "",
           "declaration": "bool IsPositionFrozen(PhysicsAxis axis) const;",
           "parameters": [

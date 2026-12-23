@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
       "signatures": [
         {
-          "line": 101,
+          "line": 133,
           "condition": "",
           "declaration": "class GAMESPROUT_RUNTIME_PUBLIC_TYPE IColliderComponent : public IComponent {\npublic:\n    using fCollisionCallback=std::function<void(const CollisionEvent&)>;\n    using fTriggerCallback=std::function<void(const TriggerEvent&)>;\n    virtual const ColliderSettings& GetColliderSettings() const = 0;\n    virtual bool SetColliderSettings(const ColliderSettings&) = 0;\n    virtual bool CalculateFit(ColliderFitResult&, std::string& error) const = 0;\n    virtual IRigidbodyComponent* GetAttachedRigidbody() const = 0;\n    virtual std::uint64_t RegisterCollisionEnter(const fCollisionCallback&) = 0;\n    virtual std::uint64_t RegisterCollisionStay(const fCollisionCallback&) = 0;\n    virtual std::uint64_t RegisterCollisionExit(const fCollisionCallback&) = 0;\n    virtual bool UnregisterCollisionEnter(std::uint64_t) = 0;\n    virtual bool UnregisterCollisionStay(std::uint64_t) = 0;\n    virtual bool UnregisterCollisionExit(std::uint64_t) = 0;\n    virtual std::uint64_t RegisterTriggerEnter(const fTriggerCallback&) = 0;\n    virtual std::uint64_t RegisterTriggerStay(const fTriggerCallback&) = 0;\n    virtual std::uint64_t RegisterTriggerExit(const fTriggerCallback&) = 0;\n    virtual bool UnregisterTriggerEnter(std::uint64_t) = 0;\n    virtual bool UnregisterTriggerStay(std::uint64_t) = 0;\n    virtual bool UnregisterTriggerExit(std::uint64_t) = 0;\n};",
           "parameters": [],

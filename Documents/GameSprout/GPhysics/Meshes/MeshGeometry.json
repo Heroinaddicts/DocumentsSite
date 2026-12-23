@@ -13,7 +13,7 @@
         {
           "line": 49,
           "condition": "",
-          "declaration": "struct MeshGeometry {\n    std::vector<Vector3> Vertices;\n    std::vector<uint32_t> Indices;\n};",
+          "declaration": "struct MeshGeometry",
           "parameters": [],
           "returns": []
         }

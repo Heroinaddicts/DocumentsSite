@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
       "signatures": [
         {
-          "line": 22,
+          "line": 54,
           "condition": "",
           "declaration": "virtual const RigidbodySettings& GetSettings() const = 0;",
           "parameters": [],

@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
       "signatures": [
         {
-          "line": 84,
+          "line": 85,
           "condition": "",
           "declaration": "struct PhysicsQuerySettings {\n    std::uint32_t CollisionMask=DefaultRaycastLayers;\n    bool IncludeTriggers=false;\n    std::vector<std::uint64_t> IgnoredObjectIDs;\n};",
           "parameters": [],
@@ -29,7 +29,7 @@
           "name": "IncludeTriggers",
           "type": "bool",
           "value": "false",
-          "description": "是否让射线命中触发器，默认跳过。"
+          "description": "决定显式射线、形状扫掠和重叠查询是否包含触发器，默认跳过。"
         },
         {
           "name": "IgnoredObjectIDs",
@@ -41,7 +41,7 @@
       "errors": [],
       "threading": "读写独立副本无需 Runtime 调度，共享可变数据应由调用方同步。",
       "lifetime": "持有者管理该值。由接口借出的引用仅在来源有效且未被改写时使用。",
-      "usage": "向下查询 30 米。返回 false 时，错误串为空表示正常未命中。要选中可见网格可改用渲染器的 Raycast。",
+      "usage": "Raycast、CastShape 和 OverlapShape 使用相同的查询筛选。下面向下发出 30 米射线，返回 false 且错误串为空表示正常未命中。",
       "example": "#include \"GameSproutRuntimeApi.h\"\n#include \"RuntimePhysicsData.h\"\n#include <string>\n\nusing namespace GameSproutRuntime;\n\nbool FindFloor(IGameSproutRuntime& runtime, IScene& scene, WorldPoint start,\n               PhysicsRaycastHit& hit, std::string& error) {\n    WorldRay ray{start, {0.0, -1.0, 0.0}};\n    PhysicsQuerySettings filter{};\n    filter.CollisionMask = DefaultRaycastLayers;\n    return runtime.Raycast(&scene, ray, 30.0, hit, filter, error);\n}"
     }
   }

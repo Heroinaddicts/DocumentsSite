@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsApi.h",
       "signatures": [
         {
-          "line": 62,
+          "line": 94,
           "condition": "",
           "declaration": "bool SetConstraints(std::uint32_t constraints);",
           "parameters": [
@@ -36,7 +36,7 @@
           ]
         },
         {
-          "line": 65,
+          "line": 97,
           "condition": "",
           "declaration": "bool SetConstraints(PhysicsConstraint constraints);",
           "parameters": [

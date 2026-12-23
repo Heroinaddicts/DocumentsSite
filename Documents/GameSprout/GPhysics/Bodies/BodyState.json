@@ -13,7 +13,7 @@
         {
           "line": 110,
           "condition": "",
-          "declaration": "struct BodyState {\n    WorldPose Transform;\n    Vector3 LinearVelocity, AngularVelocity;\n    bool Active = false;\n};",
+          "declaration": "struct BodyState",
           "parameters": [],
           "returns": []
         }

@@ -1,0 +1,77 @@
+{
+  "id": "runtime-deeaa9bff6aa3321c5bf",
+  "name": "PhysicsShapeHit",
+  "description": "形状查询的一项命中。记录目标碰撞体身份、接触点、法线、已走过的距离及初始穿透信息。",
+  "order": 101,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutRuntime::PhysicsShapeHit",
+      "header": "RuntimePhysicsData.h",
+      "source": "GameSprout/GameSproutRuntime/Api/RuntimePhysicsData.h",
+      "signatures": [
+        {
+          "line": 108,
+          "condition": "",
+          "declaration": "struct PhysicsShapeHit {\n    ColliderIdentity Collider;\n    WorldPoint Position;\n    Vector3 Normal;\n    double Fraction=0;\n    double Distance=0;\n    double PenetrationDepth=0;\n    bool InitialOverlap=false;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Collider",
+          "type": "ColliderIdentity",
+          "value": "",
+          "description": "目标叶碰撞体的场景、所属对象和组件实例号。默认全零。复合刚体的不同叶碰撞体各有身份。"
+        },
+        {
+          "name": "Position",
+          "type": "WorldPoint",
+          "value": "",
+          "description": "目标表面的世界接触点，双精度，单位米。要求查询中心位置时，用起点加上位移乘 Fraction。"
+        },
+        {
+          "name": "Normal",
+          "type": "Vector3",
+          "value": "",
+          "description": "从目标指向查询形状的世界空间单位法线。退化重叠时不应假设方向唯一。"
+        },
+        {
+          "name": "Fraction",
+          "type": "double",
+          "value": "0",
+          "description": "沿完整位移到达接触的比例，范围 0 至 1。初始穿透或贴合后向内移动均可为零。"
+        },
+        {
+          "name": "Distance",
+          "type": "double",
+          "value": "0",
+          "description": "查询中心沿位移走过的距离，单位米。初始重叠和零位移命中为零。"
+        },
+        {
+          "name": "PenetrationDepth",
+          "type": "double",
+          "value": "0",
+          "description": "初始穿透深度，单位米。仅初始重叠时为正，沿途新接触为零。"
+        },
+        {
+          "name": "InitialOverlap",
+          "type": "bool",
+          "value": "false",
+          "description": "初始穿透超过 0.1 毫米时为真。比例零的向内贴合接触仍为假。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "查询返回 false",
+          "effect": "单个值重置为默认状态，多结果列表清空。用 error 判断未命中还是失败。"
+        }
+      ],
+      "threading": "独立值副本可在其他线程处理，共享可变数据需自行同步。访问 Runtime 场景时回到所属线程。",
+      "lifetime": "结果不持有目标。对象销毁后仍可查看数值，若需操作组件，须在原 Runtime 重新核对三项运行时身份。",
+      "usage": "仅在查询返回 true 后读取。单个结果与相同条件下多结果的首项一致。下面用位移比例复原查询中心到达接触时的位置。",
+      "example": "#include \"RuntimePhysicsApi.h\"\n#include <string>\n#include <vector>\n\nusing namespace GameSproutRuntime;\n\nWorldPoint CenterAtContact(const PhysicsQueryShape& shape,\n                           Vector3d displacement, const PhysicsShapeHit& hit) {\n    return shape.Position + displacement * hit.Fraction;\n}"
+    }
+  }
+}

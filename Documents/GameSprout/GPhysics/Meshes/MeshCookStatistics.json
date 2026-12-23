@@ -11,9 +11,9 @@
       "source": "GameSprout/GPhysics/GPhysics.h",
       "signatures": [
         {
-          "line": 131,
+          "line": 146,
           "condition": "",
-          "declaration": "struct MeshCookStatistics {\n    uint64_t CookCalls=0,CacheHits=0,CachedShapes=0,RetainedBytes=0;\n};",
+          "declaration": "struct MeshCookStatistics",
           "parameters": [],
           "returns": []
         }
