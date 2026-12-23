@@ -1,0 +1,74 @@
+{
+  "id": "fw-object-motion-get",
+  "name": "ObjectMotion::Get",
+  "description": "读取当前本地对象最近接受的运动状态。",
+  "order": 4,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ObjectMotion::Get",
+      "header": "GameSproutFramework/Objects.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Objects.h",
+      "signatures": [
+        {
+          "line": 87,
+          "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
+          "declaration": "static bool Get(GRuntime::IGRuntime* runtime, std::uint64_t object, ObjectMotionState& out);",
+          "parameters": [
+            {
+              "name": "runtime",
+              "type": "GRuntime::IGRuntime*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "当前场景所在的 Runtime。",
+              "constraints": []
+            },
+            {
+              "name": "object",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本端节点的 GetInstanceID() 值。",
+              "constraints": []
+            },
+            {
+              "name": "out",
+              "type": "ObjectMotionState&",
+              "direction": "out",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "成功时复制最近接受的运动状态，失败时保持原值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "对象仍由此通道驱动时返回 true，其他情况返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "对象已隐藏、失效、转为受控，或当前尚无状态",
+          "effect": "返回 false，保持 out 不变。"
+        }
+      ],
+      "threading": "在对应 Runtime 所属线程调用。",
+      "lifetime": "使用当前世界里的对象实例 ID。对象销毁、隐藏或重建后重新取得本地 ID。",
+      "usage": "在服务器或可见客户端读取值。表现层可将 Action 和 ReplaySequence 映射为动作，两个角度字段独立控制表现朝向。",
+      "example": "ObjectMotionState state;\nif (!ObjectMotion::Get(runtime, node->GetInstanceID(), state)) return;\nconst auto action = state.Action;"
+    }
+  }
+}

@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 412,
+          "line": 512,
           "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
           "declaration": "PlayerHandle FindByPlayerId(std::uint64_t playerId) const;",
           "parameters": [

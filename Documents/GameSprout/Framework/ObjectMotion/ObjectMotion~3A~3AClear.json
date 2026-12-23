@@ -1,0 +1,63 @@
+{
+  "id": "fw-object-motion-clear",
+  "name": "ObjectMotion::Clear",
+  "description": "服务器解除动态对象的自动运动同步。",
+  "order": 5,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ObjectMotion::Clear",
+      "header": "GameSproutFramework/Objects.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Objects.h",
+      "signatures": [
+        {
+          "line": 93,
+          "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
+          "declaration": "static bool Clear(GRuntime::IGRuntime* runtime, std::uint64_t object);",
+          "parameters": [
+            {
+              "name": "runtime",
+              "type": "GRuntime::IGRuntime*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "当前场景所在的 Runtime。",
+              "constraints": []
+            },
+            {
+              "name": "object",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本端节点的 GetInstanceID() 值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "删除有效记录返回 true，未删除记录返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "在客户端调用、未建立驱动或已经清除",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "在对应 Runtime 所属线程调用。",
+      "lifetime": "使用当前世界里的对象实例 ID。对象销毁、隐藏或重建后重新取得本地 ID。",
+      "usage": "清除后可见代理结束水平推进，后续使用普通场景位置复制。服务器刚体速度由调用方负责。只想停下且保留动作时用 Set 发布零速度。",
+      "example": "if (!ObjectMotion::Clear(runtime, node->GetInstanceID())) return;"
+    }
+  }
+}

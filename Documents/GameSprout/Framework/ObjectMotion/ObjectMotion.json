@@ -1,0 +1,29 @@
+{
+  "id": "fw-object-motion-api",
+  "name": "ObjectMotion",
+  "description": "通过对象复制通道传递动态刚体的运动意图和动作。",
+  "order": 2,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutFramework::ObjectMotion",
+      "header": "GameSproutFramework/Objects.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Objects.h",
+      "signatures": [
+        {
+          "line": 74,
+          "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
+          "declaration": "class ObjectMotion",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在对应 Runtime 所属线程调用。",
+      "lifetime": "使用当前世界里的对象实例 ID。对象销毁、隐藏或重建后重新取得本地 ID。",
+      "usage": "服务器先决定权威速度和动作，再调用 Set。Framework 在可见代理的固定步执行运动和位置校正。Get 提供表现层需要的状态。受控角色走 CharacterMovement。",
+      "example": "ObjectMotionState state;\nif (!ObjectMotion::Get(runtime, node->GetInstanceID(), state)) return;\nconst auto action = state.Action;"
+    }
+  }
+}

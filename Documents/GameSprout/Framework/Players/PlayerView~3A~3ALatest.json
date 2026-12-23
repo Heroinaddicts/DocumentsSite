@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 405,
+          "line": 505,
           "condition": "",
           "declaration": "bool Latest(PlayerHandle player, PlayerMotion& out) const;",
           "parameters": [

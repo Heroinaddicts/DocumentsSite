@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 456,
+          "line": 556,
           "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
           "declaration": "class ClientPlayers final : public PlayerView",
           "parameters": [],

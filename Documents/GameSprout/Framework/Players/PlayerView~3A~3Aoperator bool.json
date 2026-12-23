@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 338,
+          "line": 427,
           "condition": "",
           "declaration": "explicit operator bool() const;",
           "parameters": [],

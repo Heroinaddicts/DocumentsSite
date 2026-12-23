@@ -1,0 +1,85 @@
+{
+  "id": "fw-object-motion-set",
+  "name": "ObjectMotion::Set",
+  "description": "服务器发布未授控动态对象的运动和动作状态。",
+  "order": 3,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ObjectMotion::Set",
+      "header": "GameSproutFramework/Objects.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Objects.h",
+      "signatures": [
+        {
+          "line": 81,
+          "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
+          "declaration": "static bool Set(GRuntime::IGRuntime* runtime, std::uint64_t object, const ObjectMotionState& state, bool placement = false);",
+          "parameters": [
+            {
+              "name": "runtime",
+              "type": "GRuntime::IGRuntime*",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "当前场景所在的 Runtime。",
+              "constraints": []
+            },
+            {
+              "name": "object",
+              "type": "std::uint64_t",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "本端节点的 GetInstanceID() 值。",
+              "constraints": []
+            },
+            {
+              "name": "state",
+              "type": "const ObjectMotionState&",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "世界速度、朝向、动作和重播序号。",
+              "constraints": []
+            },
+            {
+              "name": "placement",
+              "type": "bool",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "false",
+              "nullable": null,
+              "unit": "",
+              "description": "已在服务器传送或重新放置时传 true，重新建立运动起点。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "记录成功返回 true。失败返回 false，未接受新状态。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "在客户端调用，传入非有限数、无效对象、受控对象，或对应接收者的待发送动作队列已满",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "在对应 Runtime 所属线程调用。",
+      "lifetime": "使用当前世界里的对象实例 ID。对象销毁、隐藏或重建后重新取得本地 ID。",
+      "usage": "服务器在设定刚体运动后发布状态。保持同一动作时沿用序号，重播时改变序号。传零速度停止并保留状态。placement 不会替服务器执行传送。",
+      "example": "ObjectMotionState state{{3.f, 0.f, 0.f}, 90.f, 1, 0, 45.f};\nif (!ObjectMotion::Set(runtime, node->GetInstanceID(), state)) return;"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "fw-610859cf007a2386",
+  "name": "ReplicationSession::ClientPredictionRate",
+  "description": "查询当前客户端预测每秒真实时间应推进的模拟秒数。",
+  "order": 156,
+  "api": {
+    "C++": {
+      "kind": "method",
+      "symbol": "GameSproutFramework::ReplicationSession::ClientPredictionRate",
+      "header": "GameSproutFramework/Replication.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+      "signatures": [
+        {
+          "line": 188,
+          "condition": "",
+          "declaration": "double ClientPredictionRate();",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "double",
+              "description": "返回大于 0 且不超过 1 的倍率。1 表示按真实时间推进。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "服务器调用、客户端名册未就绪、会话忙碌，或缺少近期可靠的时钟测量",
+          "effect": "返回 1。客户端继续处理时钟帧，在后续帧重新查询。"
+        }
+      ],
+      "threading": "由宿主在复制会话所属线程调用。客户端入席后每帧查询一次。",
+      "lifetime": "倍率是当前连接的测量结果，按值返回。重新连接后重新查询。",
+      "usage": "查询会按需请求时钟探测。继续用 BuildClockFrame 和 ApplyClockFrame 交换时钟帧。仅将本帧真实耗时乘以倍率后加入预测累加器，固定步长和其他计时保持原值。",
+      "example": "void AccumulatePrediction(ReplicationSession& session, double elapsedSeconds,\n                          double& accumulator) {\n    accumulator += elapsedSeconds * session.ClientPredictionRate();\n}"
+    }
+  }
+}

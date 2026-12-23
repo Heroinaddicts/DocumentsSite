@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 341,
+          "line": 430,
           "condition": "",
           "declaration": "NetworkIdentity Identity(std::uint64_t object) const;",
           "parameters": [

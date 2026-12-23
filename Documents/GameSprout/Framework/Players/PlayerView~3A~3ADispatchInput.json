@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 362,
+          "line": 451,
           "condition": "",
           "declaration": "InputDispatchResult DispatchInput(std::uint64_t object, PlayerInput input, const std::function<void(const PlayerInput&)>& execute = {}) const;",
           "parameters": [

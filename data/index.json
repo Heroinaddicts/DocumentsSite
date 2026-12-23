@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "schema": "schema/api.schema.json",
-  "revision": "7a709111b360a64b52eb9c2ad5ddb6425871bf5b64bd52c92808da11d80e50e7",
+  "revision": "d651dac1c7f147e655db542feb51c4ea60b40b365a28360d06085596230a45bd",
   "entries": [
     {
       "id": "fd-bdfaad9a3ad4c9437b44",
@@ -41754,6 +41754,24 @@
       }
     },
     {
+      "id": "fw-610859cf007a2386",
+      "name": "ReplicationSession::ClientPredictionRate",
+      "path": [
+        "GameSprout",
+        "Framework",
+        "Replication",
+        "ReplicationSession::ClientPredictionRate"
+      ],
+      "file": "Documents/GameSprout/Framework/Replication/ReplicationSession~3A~3AClientPredictionRate.json",
+      "url": "Documents/GameSprout/Framework/Replication/ReplicationSession~3A~3AClientPredictionRate.json",
+      "languages": {
+        "C++": {
+          "kind": "method",
+          "symbol": "GameSproutFramework::ReplicationSession::ClientPredictionRate"
+        }
+      }
+    },
+    {
       "id": "fw-18cccc375204f020",
       "name": "MaxCommandPayloadBytes",
       "path": [
@@ -42200,6 +42218,96 @@
         "C++": {
           "kind": "callback",
           "symbol": "GameSproutFramework::fOnClientMessageCallback"
+        }
+      }
+    },
+    {
+      "id": "fw-object-motion-state",
+      "name": "ObjectMotionState",
+      "path": [
+        "GameSprout",
+        "Framework",
+        "ObjectMotion",
+        "ObjectMotionState"
+      ],
+      "file": "Documents/GameSprout/Framework/ObjectMotion/ObjectMotionState.json",
+      "url": "Documents/GameSprout/Framework/ObjectMotion/ObjectMotionState.json",
+      "languages": {
+        "C++": {
+          "kind": "type",
+          "symbol": "GameSproutFramework::ObjectMotionState"
+        }
+      }
+    },
+    {
+      "id": "fw-object-motion-api",
+      "name": "ObjectMotion",
+      "path": [
+        "GameSprout",
+        "Framework",
+        "ObjectMotion",
+        "ObjectMotion"
+      ],
+      "file": "Documents/GameSprout/Framework/ObjectMotion/ObjectMotion.json",
+      "url": "Documents/GameSprout/Framework/ObjectMotion/ObjectMotion.json",
+      "languages": {
+        "C++": {
+          "kind": "type",
+          "symbol": "GameSproutFramework::ObjectMotion"
+        }
+      }
+    },
+    {
+      "id": "fw-object-motion-set",
+      "name": "ObjectMotion::Set",
+      "path": [
+        "GameSprout",
+        "Framework",
+        "ObjectMotion",
+        "ObjectMotion::Set"
+      ],
+      "file": "Documents/GameSprout/Framework/ObjectMotion/ObjectMotion~3A~3ASet.json",
+      "url": "Documents/GameSprout/Framework/ObjectMotion/ObjectMotion~3A~3ASet.json",
+      "languages": {
+        "C++": {
+          "kind": "method",
+          "symbol": "GameSproutFramework::ObjectMotion::Set"
+        }
+      }
+    },
+    {
+      "id": "fw-object-motion-get",
+      "name": "ObjectMotion::Get",
+      "path": [
+        "GameSprout",
+        "Framework",
+        "ObjectMotion",
+        "ObjectMotion::Get"
+      ],
+      "file": "Documents/GameSprout/Framework/ObjectMotion/ObjectMotion~3A~3AGet.json",
+      "url": "Documents/GameSprout/Framework/ObjectMotion/ObjectMotion~3A~3AGet.json",
+      "languages": {
+        "C++": {
+          "kind": "method",
+          "symbol": "GameSproutFramework::ObjectMotion::Get"
+        }
+      }
+    },
+    {
+      "id": "fw-object-motion-clear",
+      "name": "ObjectMotion::Clear",
+      "path": [
+        "GameSprout",
+        "Framework",
+        "ObjectMotion",
+        "ObjectMotion::Clear"
+      ],
+      "file": "Documents/GameSprout/Framework/ObjectMotion/ObjectMotion~3A~3AClear.json",
+      "url": "Documents/GameSprout/Framework/ObjectMotion/ObjectMotion~3A~3AClear.json",
+      "languages": {
+        "C++": {
+          "kind": "method",
+          "symbol": "GameSproutFramework::ObjectMotion::Clear"
         }
       }
     },
@@ -74814,7 +74922,8 @@
       "fw-e913b073d41794f9",
       "fw-54d092bc3bd5dffe",
       "fw-372b5dc095234f79",
-      "fw-637d10d750f6aed4"
+      "fw-637d10d750f6aed4",
+      "fw-610859cf007a2386"
     ],
     "fw-c1d084761a15c121": [
       "fw-6ec2be3ec1d9a9cf",
@@ -74874,6 +74983,11 @@
       "fw-e16e6f15952f4133",
       "fw-60132ae227991ed8",
       "fw-353a54ac4c25c24c"
+    ],
+    "fw-object-motion-api": [
+      "fw-object-motion-set",
+      "fw-object-motion-get",
+      "fw-object-motion-clear"
     ],
     "gphysics-contact": [
       "gphysics-contact-phase"
@@ -83102,6 +83216,18 @@
     "fw-f8e488c3cd1ee72d": {
       "types": {
         "Reply": "fw-6f00b05440d7923a"
+      },
+      "bases": []
+    },
+    "fw-object-motion-get": {
+      "types": {
+        "ObjectMotionState": "fw-object-motion-state"
+      },
+      "bases": []
+    },
+    "fw-object-motion-set": {
+      "types": {
+        "ObjectMotionState": "fw-object-motion-state"
       },
       "bases": []
     },

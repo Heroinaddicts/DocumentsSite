@@ -11,9 +11,9 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
       "signatures": [
         {
-          "line": 78,
+          "line": 80,
           "condition": "",
-          "declaration": "class KinematicMotion {\n    using State = KinematicMotionState;\n    using Body = GameSproutRuntime::IRigidbodyComponent;\n    using Point = GameSproutRuntime::WorldPoint;\npublic:\n    bool MoveTo(Point target, std::uint32_t fixedSteps);\n    void Stop();\n    void Reset();\n    bool FixedUpdate(Body& body, Schema<State>::Writer& writer);\n    bool FixedUpdate(Body& body, const State& received);\n};",
+          "declaration": "class KinematicMotion",
           "parameters": [],
           "returns": []
         }
@@ -22,7 +22,7 @@
       "errors": [],
       "threading": "由 Runtime 在所属线程执行，运动学刚体在 FixedUpdate 中推进。",
       "lifetime": "每个物体、每个世界各持有一份运动器。解绑或回收时重置，不持有跨回调的刚体指针。",
-      "usage": "把运动器作为脚本成员。权威方下达 MoveTo 并在 FixedUpdate 写入 State，远端只播放已有副本。CharacterMovement::MoveTo 接收玩家视图和对象 ID，处理角色目的地。",
+      "usage": "把运动器作为脚本成员。权威方下达 MoveTo 并在 FixedUpdate 写入 State，远端只播放已有副本。CharacterMovement::MoveTo 接收玩家视图和对象 ID，处理角色目的地。 每次受理 MoveTo 都会替换前一个命令的完成回调。回调只保留在发起脚本内。",
       "example": "struct Lift : ServerScript<KinematicMotionState> {\n    KinematicMotion motion;\n    void OnInitialized(GameSproutRuntime::IGameSproutRuntime*) override {\n        if (!motion.MoveTo({0, 3, 0}, 120)) return;\n    }\n    void FixedUpdate(GameSproutRuntime::IGameSproutRuntime*, float) override {\n        auto* body = GetGameObject()->GetComponent<GameSproutRuntime::IRigidbodyComponent>();\n        if (body && !motion.FixedUpdate(*body, State)) return;\n    }\n};"
     }
   }

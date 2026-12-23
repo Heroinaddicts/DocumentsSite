@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 536,
+          "line": 678,
           "condition": "",
           "declaration": "InputDispatchResult Stop(const PlayerView& players, ID object);",
           "parameters": [
@@ -56,7 +56,7 @@
       ],
       "threading": "在 Runtime 所属线程处理输入和固定步。",
       "lifetime": "每个角色分别保存移动器和表现偏移。解绑或换控时清除历史，不保存玩家视图。",
-      "usage": "服务器在消费目标的同一固定步回调中调用可把目标裁为 Cancelled。必须丢弃该步原提议并自行撤回已写入的速度，失焦另用 Move 传 Focused=false。",
+      "usage": "服务器在消费目标的同一固定步回调中调用可把目标裁为 Cancelled。必须丢弃该步原提议并自行撤回已写入的速度，失焦另用 Move 传 Focused=false。 本次停止受理后，尚未完成的 MoveTo 回调收到 false。",
       "example": "const auto result = movement.Stop(Players(), Self());"
     }
   }

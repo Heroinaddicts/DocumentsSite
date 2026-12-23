@@ -1,0 +1,60 @@
+{
+  "id": "fw-object-motion-state",
+  "name": "ObjectMotionState",
+  "description": "表示一个动态对象的速度、两个独立朝向、动作和重播序号。",
+  "order": 1,
+  "api": {
+    "C++": {
+      "kind": "type",
+      "symbol": "GameSproutFramework::ObjectMotionState",
+      "header": "GameSproutFramework/Objects.h",
+      "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Objects.h",
+      "signatures": [
+        {
+          "line": 23,
+          "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
+          "declaration": "struct ObjectMotionState {\n    GRuntime::Vector3 Velocity{};\n    float YawDegrees = 0;\n    std::uint32_t Action = 0;\n    std::uint64_t ReplaySequence = 0;\n    float AuxiliaryYawDegrees = 0;\n};",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Velocity",
+          "type": "GRuntime::Vector3",
+          "value": "{}",
+          "description": "世界速度，单位为米每秒。代理每步设置水平速度，竖直运动保留物理模拟。"
+        },
+        {
+          "name": "YawDegrees",
+          "type": "float",
+          "value": "0",
+          "description": "主朝向，单位为度，按 360 度环绕。"
+        },
+        {
+          "name": "Action",
+          "type": "std::uint32_t",
+          "value": "0",
+          "description": "由上层解释的离散动作编号。持续朝向应使用角度字段。"
+        },
+        {
+          "name": "ReplaySequence",
+          "type": "std::uint64_t",
+          "value": "0",
+          "description": "重新播放同一动作时切换该序号。"
+        },
+        {
+          "name": "AuxiliaryYawDegrees",
+          "type": "float",
+          "value": "0",
+          "description": "独立的辅助朝向，与主朝向使用相同的变化门限。"
+        }
+      ],
+      "errors": [],
+      "threading": "在对应 Runtime 所属线程调用。",
+      "lifetime": "普通值类型，Set 和 Get 复制字段，不保存引用。",
+      "usage": "速度和角度必须是有限数。动作编号或重播序号变化形成新的动作。服务器位置、模拟时间和可见性由 Framework 记录。",
+      "example": "ObjectMotionState state{{3.f, 0.f, 0.f}, 90.f, 1, 0, 45.f};\nif (!ObjectMotion::Set(runtime, node->GetInstanceID(), state)) return;"
+    }
+  }
+}

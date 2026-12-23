@@ -18,14 +18,14 @@
           "returns": []
         },
         {
-          "line": 323,
+          "line": 361,
           "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
           "declaration": "template<> class ServerScript<void> : public Detail::PlayerBehaviour<ServerPlayers>, public IReplicationSource, public Detail::IRequestHandlerV2",
           "parameters": [],
           "returns": []
         },
         {
-          "line": 785,
+          "line": 824,
           "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
           "declaration": "template<class T> class ServerScript : public ServerScript<>",
           "parameters": [],

@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 530,
+          "line": 671,
           "condition": "",
           "declaration": "InputDispatchResult Move(const PlayerView&, ID object, PlayerInput input);",
           "parameters": [
@@ -71,7 +71,7 @@
       ],
       "threading": "在 Runtime 所属线程处理输入和固定步。",
       "lifetime": "每个角色分别保存移动器和表现偏移。解绑或换控时清除历史，不保存玩家视图。",
-      "usage": "同一持续方向无需每步重发。跳跃单独到达且目标仍在进行时可沿用原目标。新方向接管目标，失焦用 Focused=false 清理未消费跳跃。",
+      "usage": "同一持续方向无需每步重发。跳跃单独到达且目标仍在进行时可沿用原目标。新方向接管目标，失焦用 Focused=false 清理未消费跳跃。 移动接管后旧 MoveTo 回调收到 false，跳跃沿保留当前目标时继续等待。",
       "example": "const auto result = movement.Move(Players(), Self(), {{0, 0, 1}, false, true});"
     }
   }

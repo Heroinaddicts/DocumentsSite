@@ -11,9 +11,9 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 531,
-          "condition": "",
-          "declaration": "InputDispatchResult MoveTo(const PlayerView& players, ID object, Point target);",
+          "line": 672,
+          "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
+          "declaration": "InputDispatchResult MoveTo(const PlayerView& players, ID object, Point target, std::function<void(bool)> callback = {});",
           "parameters": [
             {
               "name": "players",
@@ -47,13 +47,24 @@
               "unit": "米",
               "description": "有限的双精度世界点。解算比较 XZ 距离，Y 不驱动竖直运动。",
               "constraints": []
+            },
+            {
+              "name": "callback",
+              "type": "std::function<void(bool)>",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "{}",
+              "nullable": null,
+              "unit": "",
+              "description": "可省略或传空函数。到达回调 true，未受理、被替换、中断或释放回调 false。每条命令只回调一次。",
+              "constraints": []
             }
           ],
           "returns": [
             {
               "name": "",
               "type": "InputDispatchResult",
-              "description": "返回 InputDispatchResult。Executed 表示本地或权威已记录指令，Submitted 表示本机代理提交成功。"
+              "description": "Executed 表示本地或服务器已记录命令，Submitted 表示已提交本机代理意图。其他结果表示未受理，保留原命令，当前有效脚本中的新回调立即收到 false。"
             }
           ]
         }
@@ -70,9 +81,9 @@
         }
       ],
       "threading": "在 Runtime 所属线程处理输入和固定步。",
-      "lifetime": "每个角色分别保存移动器和表现偏移。解绑或换控时清除历史，不保存玩家视图。",
-      "usage": "在选定或改变目标时调用一次。后续步根据目标、速度及水平距离缩短末步。不要每帧再发送零方向。此接口没有步数参数，运动学平台应使用 KinematicMotion::MoveTo。",
-      "example": "// CharacterMovement movement 是每个角色独立保存的成员。\nconst auto result = movement.MoveTo(Players(), Self(), {8.0, 0.0, -2.0});"
+      "lifetime": "每个对象独占一份移动器。完成函数由发起脚本持有，在脚本释放前结束，不随网络发送。不要捕获临时视图、栈上局部变量的引用或场景裸指针。",
+      "usage": "单机和服务器按目标水平半径判定抵达。联网客户端等服务器确认这一次命令的终态，预测状态 Arrived 不能提前完成。再次受理同一目标也会取消旧等待。受阻、失焦、方向接管、失去控制或连接会使未完成命令失败。死亡等业务中断请显式 Stop。回调可以发起新命令。",
+      "example": "// movement 为角色成员，OnArrival 由当前脚本定义。\nconst auto result = movement.MoveTo(Players(), Self(), {8.0, 0.0, -2.0},\n    [this](const bool succeed) { OnArrival(succeed); });"
     }
   }
 }

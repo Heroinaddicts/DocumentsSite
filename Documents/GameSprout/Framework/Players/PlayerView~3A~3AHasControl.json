@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 391,
+          "line": 491,
           "condition": "",
           "declaration": "bool HasControl(PlayerHandle player) const;",
           "parameters": [

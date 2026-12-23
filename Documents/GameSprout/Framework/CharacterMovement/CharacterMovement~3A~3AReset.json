@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 528,
+          "line": 665,
           "condition": "",
           "declaration": "void Reset() noexcept;",
           "parameters": [],
@@ -28,7 +28,7 @@
       "errors": [],
       "threading": "在 Runtime 所属线程处理输入和固定步。",
       "lifetime": "每个角色分别保存移动器和表现偏移。解绑或换控时清除历史，不保存玩家视图。",
-      "usage": "在解绑、复用或换控时调用。要主动停下先对旧对象调用 Stop，并确保运动器处理停止意图。",
+      "usage": "在解绑、复用或换控时调用。要主动停下先对旧对象调用 Stop，并确保运动器处理停止意图。 本次调用后，尚未完成的 MoveTo 回调收到 false。",
       "example": "movement.Reset();"
     }
   }

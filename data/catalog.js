@@ -1,6 +1,6 @@
 // Generated from Documents by go run . -build. Edit the JSON files or use the local editor.
 window.DocumentsSnapshot = {
-  "revision": "7a709111b360a64b52eb9c2ad5ddb6425871bf5b64bd52c92808da11d80e50e7",
+  "revision": "d651dac1c7f147e655db542feb51c4ea60b40b365a28360d06085596230a45bd",
   "nodes": [
     {
       "id": "gamesprout",
@@ -115133,14 +115133,14 @@ window.DocumentsSnapshot = {
               "returns": []
             },
             {
-              "line": 323,
+              "line": 361,
               "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
               "declaration": "template<> class ServerScript<void> : public Detail::PlayerBehaviour<ServerPlayers>, public IReplicationSource, public Detail::IRequestHandlerV2",
               "parameters": [],
               "returns": []
             },
             {
-              "line": 785,
+              "line": 824,
               "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
               "declaration": "template<class T> class ServerScript : public ServerScript<>",
               "parameters": [],
@@ -115229,14 +115229,14 @@ window.DocumentsSnapshot = {
               "returns": []
             },
             {
-              "line": 508,
+              "line": 547,
               "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
               "declaration": "template<> class ClientScript<void> : public Detail::PlayerBehaviour<ClientPlayers>, public Detail::IReplyTarget, public Detail::IEventReceiver",
               "parameters": [],
               "returns": []
             },
             {
-              "line": 852,
+              "line": 891,
               "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
               "declaration": "template<class T> class ClientScript : public ClientScript<>, public IReplicationTarget, public GRuntime::IScriptActivationGate",
               "parameters": [],
@@ -116096,7 +116096,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
           "signatures": [
             {
-              "line": 326,
+              "line": 364,
               "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
               "declaration": "using fOnClientMessageCallback = GameSproutFramework::fOnClientMessageCallback;",
               "parameters": [],
@@ -116126,7 +116126,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
           "signatures": [
             {
-              "line": 447,
+              "line": 486,
               "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
               "declaration": "bool BindPlayerEvents();",
               "parameters": [],
@@ -116167,7 +116167,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
           "signatures": [
             {
-              "line": 448,
+              "line": 487,
               "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
               "declaration": "bool UnbindPlayerEvents();",
               "parameters": [],
@@ -116203,7 +116203,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
           "signatures": [
             {
-              "line": 449,
+              "line": 488,
               "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
               "declaration": "virtual void PlayerConnected(std::uint64_t);",
               "parameters": [
@@ -116257,7 +116257,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
           "signatures": [
             {
-              "line": 450,
+              "line": 489,
               "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
               "declaration": "virtual void PlayerDisconnected(std::uint64_t);",
               "parameters": [
@@ -116311,7 +116311,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
           "signatures": [
             {
-              "line": 451,
+              "line": 490,
               "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
               "declaration": "virtual void PlayerReconnected(std::uint64_t);",
               "parameters": [
@@ -116365,7 +116365,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
           "signatures": [
             {
-              "line": 453,
+              "line": 492,
               "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
               "declaration": "bool RegistClientMessage(int msgid, const fOnClientMessageCallback& callback);",
               "parameters": [
@@ -116429,7 +116429,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
           "signatures": [
             {
-              "line": 456,
+              "line": 495,
               "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
               "declaration": "bool UnregistClientMessage(int msgid);",
               "parameters": [
@@ -116482,7 +116482,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
           "signatures": [
             {
-              "line": 457,
+              "line": 496,
               "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
               "declaration": "bool SendToClient(std::uint64_t playerId, int msgid, const void* data, int size);",
               "parameters": [
@@ -116591,7 +116591,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
           "signatures": [
             {
-              "line": 460,
+              "line": 499,
               "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
               "declaration": "bool Broadcast(int msgid, const void* data, int size);",
               "parameters": [
@@ -116683,7 +116683,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
           "signatures": [
             {
-              "line": 511,
+              "line": 550,
               "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
               "declaration": "using fOnServerMessageCallback = GameSproutFramework::fOnServerMessageCallback;",
               "parameters": [],
@@ -116713,7 +116713,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
           "signatures": [
             {
-              "line": 579,
+              "line": 618,
               "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
               "declaration": "bool RegistServerMessage(int msgid, const fOnServerMessageCallback& callback);",
               "parameters": [
@@ -116777,7 +116777,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
           "signatures": [
             {
-              "line": 585,
+              "line": 624,
               "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
               "declaration": "bool UnregistServerMessage(int msgid);",
               "parameters": [
@@ -116830,7 +116830,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
           "signatures": [
             {
-              "line": 586,
+              "line": 625,
               "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
               "declaration": "bool SendToServer(int msgid, const void* data, int size);",
               "parameters": [
@@ -116929,7 +116929,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
           "signatures": [
             {
-              "line": 20,
+              "line": 21,
               "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
               "declaration": "struct PlayerHandle",
               "parameters": [],
@@ -116972,7 +116972,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
           "signatures": [
             {
-              "line": 23,
+              "line": 24,
               "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
               "declaration": "explicit operator bool() const noexcept;",
               "parameters": [],
@@ -117008,7 +117008,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
           "signatures": [
             {
-              "line": 24,
+              "line": 25,
               "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
               "declaration": "bool operator==(const PlayerHandle&) const = default;",
               "parameters": [
@@ -117535,7 +117535,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
           "signatures": [
             {
-              "line": 308,
+              "line": 397,
               "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
               "declaration": "class PlayerView",
               "parameters": [],
@@ -117565,7 +117565,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
           "signatures": [
             {
-              "line": 338,
+              "line": 427,
               "condition": "",
               "declaration": "explicit operator bool() const;",
               "parameters": [],
@@ -117601,7 +117601,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
           "signatures": [
             {
-              "line": 341,
+              "line": 430,
               "condition": "",
               "declaration": "NetworkIdentity Identity(std::uint64_t object) const;",
               "parameters": [
@@ -117654,7 +117654,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
           "signatures": [
             {
-              "line": 352,
+              "line": 441,
               "condition": "",
               "declaration": "bool BindLocal(std::uint64_t object) const;",
               "parameters": [
@@ -117707,7 +117707,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
           "signatures": [
             {
-              "line": 356,
+              "line": 445,
               "condition": "",
               "declaration": "bool UnbindLocal(std::uint64_t object) const;",
               "parameters": [
@@ -117760,7 +117760,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
           "signatures": [
             {
-              "line": 362,
+              "line": 451,
               "condition": "",
               "declaration": "InputDispatchResult DispatchInput(std::uint64_t object, PlayerInput input, const std::function<void(const PlayerInput&)>& execute = {}) const;",
               "parameters": [
@@ -117849,7 +117849,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
           "signatures": [
             {
-              "line": 387,
+              "line": 487,
               "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
               "declaration": "PlayerHandle Find(std::uint64_t seat) const;",
               "parameters": [
@@ -117903,7 +117903,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
           "signatures": [
             {
-              "line": 391,
+              "line": 491,
               "condition": "",
               "declaration": "bool HasControl(PlayerHandle player) const;",
               "parameters": [
@@ -117951,7 +117951,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
           "signatures": [
             {
-              "line": 395,
+              "line": 495,
               "condition": "",
               "declaration": "std::uint64_t ControlGeneration(PlayerHandle player) const;",
               "parameters": [
@@ -117999,7 +117999,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
           "signatures": [
             {
-              "line": 401,
+              "line": 501,
               "condition": "",
               "declaration": "bool Sample(PlayerHandle player, PlayerMotion& out) const;",
               "parameters": [
@@ -118063,7 +118063,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
           "signatures": [
             {
-              "line": 405,
+              "line": 505,
               "condition": "",
               "declaration": "bool Latest(PlayerHandle player, PlayerMotion& out) const;",
               "parameters": [
@@ -118127,7 +118127,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
           "signatures": [
             {
-              "line": 408,
+              "line": 508,
               "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
               "declaration": "class ServerPlayers final : public PlayerView",
               "parameters": [],
@@ -118480,7 +118480,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
           "signatures": [
             {
-              "line": 456,
+              "line": 556,
               "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
               "declaration": "class ClientPlayers final : public PlayerView",
               "parameters": [],
@@ -118735,7 +118735,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
           "signatures": [
             {
-              "line": 337,
+              "line": 426,
               "condition": "",
               "declaration": "explicit PlayerView(const std::shared_ptr<Detail::PlayerCall>& call);",
               "parameters": [
@@ -119088,7 +119088,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
           "signatures": [
             {
-              "line": 412,
+              "line": 512,
               "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
               "declaration": "PlayerHandle FindByPlayerId(std::uint64_t playerId) const;",
               "parameters": [
@@ -119142,7 +119142,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
           "signatures": [
             {
-              "line": 416,
+              "line": 516,
               "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
               "declaration": "std::uint64_t PlayerId(PlayerHandle player) const;",
               "parameters": [
@@ -119190,7 +119190,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
           "signatures": [
             {
-              "line": 473,
+              "line": 573,
               "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
               "declaration": "std::uint64_t LocalPlayerId() const;",
               "parameters": [],
@@ -119525,9 +119525,9 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
           "signatures": [
             {
-              "line": 481,
+              "line": 605,
               "condition": "",
-              "declaration": "class CharacterMovement {\n    using ID = std::uint64_t;\n    using Point = GameSproutRuntime::WorldPoint;\npublic:\n    void Reset() noexcept;\n    MovementStatus Status() const noexcept;\n    InputDispatchResult Move(const PlayerView&, ID object, PlayerInput input);\n    InputDispatchResult MoveTo(const PlayerView& players, ID object, Point target);\n    InputDispatchResult Stop(const PlayerView& players, ID object);\n    MovementStep FixedUpdate(const PlayerView&, ID object, float seconds, MovementSettings settings = {});\n    MovementStep Drive(const PlayerView&, ID object, float seconds, MovementSettings settings = {});\n    static MovementStep Resolve(PlayerMotion pose, PlayerInput input, float seconds, MovementSettings settings = {});\n};",
+              "declaration": "class CharacterMovement",
               "parameters": [],
               "returns": []
             }
@@ -119541,7 +119541,7 @@ window.DocumentsSnapshot = {
           ],
           "threading": "在 Runtime 所属线程处理输入和固定步。",
           "lifetime": "每个角色分别保存移动器和表现偏移。解绑或换控时清除历史，不保存玩家视图。",
-          "usage": "作用于水平面。每个角色仅有一个驱动者，选择 Drive 或 FixedUpdate 之一。服务器决定速度和是否接受目的地，客户端受控代理提交意图，旁观代理只推进已发布状态。此类不寻路。",
+          "usage": "作用于水平面。每个角色仅有一个驱动者，选择 Drive 或 FixedUpdate 之一。服务器决定速度和是否接受目的地，客户端受控代理提交意图，旁观代理只推进已发布状态。此类不寻路。 每次受理 MoveTo 都会替换前一个命令的完成回调。回调只保留在发起脚本内。",
           "example": "// CharacterMovement movement 是每个角色独立保存的成员。\nconst auto result = movement.MoveTo(Players(), Self(), {8.0, 0.0, -2.0});\n// 此后的每个固定步执行\n// 在脚本 FixedUpdate 中，dt 为当前固定步秒数。\nMovementSettings settings{};\nsettings.Speed = 4.f;\nconst auto step = movement.Drive(Players(), Self(), dt, settings);\nif (step.Status == MovementStatus::Invalid) return;"
         }
       },
@@ -119560,7 +119560,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
           "signatures": [
             {
-              "line": 528,
+              "line": 665,
               "condition": "",
               "declaration": "void Reset() noexcept;",
               "parameters": [],
@@ -119577,7 +119577,7 @@ window.DocumentsSnapshot = {
           "errors": [],
           "threading": "在 Runtime 所属线程处理输入和固定步。",
           "lifetime": "每个角色分别保存移动器和表现偏移。解绑或换控时清除历史，不保存玩家视图。",
-          "usage": "在解绑、复用或换控时调用。要主动停下先对旧对象调用 Stop，并确保运动器处理停止意图。",
+          "usage": "在解绑、复用或换控时调用。要主动停下先对旧对象调用 Stop，并确保运动器处理停止意图。 本次调用后，尚未完成的 MoveTo 回调收到 false。",
           "example": "movement.Reset();"
         }
       },
@@ -119596,7 +119596,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
           "signatures": [
             {
-              "line": 529,
+              "line": 670,
               "condition": "",
               "declaration": "MovementStatus Status() const noexcept;",
               "parameters": [],
@@ -119632,7 +119632,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
           "signatures": [
             {
-              "line": 530,
+              "line": 671,
               "condition": "",
               "declaration": "InputDispatchResult Move(const PlayerView&, ID object, PlayerInput input);",
               "parameters": [
@@ -119692,7 +119692,7 @@ window.DocumentsSnapshot = {
           ],
           "threading": "在 Runtime 所属线程处理输入和固定步。",
           "lifetime": "每个角色分别保存移动器和表现偏移。解绑或换控时清除历史，不保存玩家视图。",
-          "usage": "同一持续方向无需每步重发。跳跃单独到达且目标仍在进行时可沿用原目标。新方向接管目标，失焦用 Focused=false 清理未消费跳跃。",
+          "usage": "同一持续方向无需每步重发。跳跃单独到达且目标仍在进行时可沿用原目标。新方向接管目标，失焦用 Focused=false 清理未消费跳跃。 移动接管后旧 MoveTo 回调收到 false，跳跃沿保留当前目标时继续等待。",
           "example": "const auto result = movement.Move(Players(), Self(), {{0, 0, 1}, false, true});"
         }
       },
@@ -119711,9 +119711,9 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
           "signatures": [
             {
-              "line": 531,
-              "condition": "",
-              "declaration": "InputDispatchResult MoveTo(const PlayerView& players, ID object, Point target);",
+              "line": 672,
+              "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
+              "declaration": "InputDispatchResult MoveTo(const PlayerView& players, ID object, Point target, std::function<void(bool)> callback = {});",
               "parameters": [
                 {
                   "name": "players",
@@ -119747,13 +119747,24 @@ window.DocumentsSnapshot = {
                   "unit": "米",
                   "description": "有限的双精度世界点。解算比较 XZ 距离，Y 不驱动竖直运动。",
                   "constraints": []
+                },
+                {
+                  "name": "callback",
+                  "type": "std::function<void(bool)>",
+                  "direction": "in",
+                  "required": false,
+                  "defaultValue": "{}",
+                  "nullable": null,
+                  "unit": "",
+                  "description": "可省略或传空函数。到达回调 true，未受理、被替换、中断或释放回调 false。每条命令只回调一次。",
+                  "constraints": []
                 }
               ],
               "returns": [
                 {
                   "name": "",
                   "type": "InputDispatchResult",
-                  "description": "返回 InputDispatchResult。Executed 表示本地或权威已记录指令，Submitted 表示本机代理提交成功。"
+                  "description": "Executed 表示本地或服务器已记录命令，Submitted 表示已提交本机代理意图。其他结果表示未受理，保留原命令，当前有效脚本中的新回调立即收到 false。"
                 }
               ]
             }
@@ -119770,9 +119781,9 @@ window.DocumentsSnapshot = {
             }
           ],
           "threading": "在 Runtime 所属线程处理输入和固定步。",
-          "lifetime": "每个角色分别保存移动器和表现偏移。解绑或换控时清除历史，不保存玩家视图。",
-          "usage": "在选定或改变目标时调用一次。后续步根据目标、速度及水平距离缩短末步。不要每帧再发送零方向。此接口没有步数参数，运动学平台应使用 KinematicMotion::MoveTo。",
-          "example": "// CharacterMovement movement 是每个角色独立保存的成员。\nconst auto result = movement.MoveTo(Players(), Self(), {8.0, 0.0, -2.0});"
+          "lifetime": "每个对象独占一份移动器。完成函数由发起脚本持有，在脚本释放前结束，不随网络发送。不要捕获临时视图、栈上局部变量的引用或场景裸指针。",
+          "usage": "单机和服务器按目标水平半径判定抵达。联网客户端等服务器确认这一次命令的终态，预测状态 Arrived 不能提前完成。再次受理同一目标也会取消旧等待。受阻、失焦、方向接管、失去控制或连接会使未完成命令失败。死亡等业务中断请显式 Stop。回调可以发起新命令。",
+          "example": "// movement 为角色成员，OnArrival 由当前脚本定义。\nconst auto result = movement.MoveTo(Players(), Self(), {8.0, 0.0, -2.0},\n    [this](const bool succeed) { OnArrival(succeed); });"
         }
       },
       "parentId": "fw-3ceccb70f35d31c9",
@@ -119790,7 +119801,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
           "signatures": [
             {
-              "line": 536,
+              "line": 678,
               "condition": "",
               "declaration": "InputDispatchResult Stop(const PlayerView& players, ID object);",
               "parameters": [
@@ -119835,7 +119846,7 @@ window.DocumentsSnapshot = {
           ],
           "threading": "在 Runtime 所属线程处理输入和固定步。",
           "lifetime": "每个角色分别保存移动器和表现偏移。解绑或换控时清除历史，不保存玩家视图。",
-          "usage": "服务器在消费目标的同一固定步回调中调用可把目标裁为 Cancelled。必须丢弃该步原提议并自行撤回已写入的速度，失焦另用 Move 传 Focused=false。",
+          "usage": "服务器在消费目标的同一固定步回调中调用可把目标裁为 Cancelled。必须丢弃该步原提议并自行撤回已写入的速度，失焦另用 Move 传 Focused=false。 本次停止受理后，尚未完成的 MoveTo 回调收到 false。",
           "example": "const auto result = movement.Stop(Players(), Self());"
         }
       },
@@ -119854,7 +119865,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
           "signatures": [
             {
-              "line": 537,
+              "line": 679,
               "condition": "",
               "declaration": "MovementStep FixedUpdate(const PlayerView&, ID object, float seconds, MovementSettings settings = {});",
               "parameters": [
@@ -119927,7 +119938,7 @@ window.DocumentsSnapshot = {
           ],
           "threading": "在 Runtime 所属线程处理输入和固定步。",
           "lifetime": "每个角色分别保存移动器和表现偏移。解绑或换控时清除历史，不保存玩家视图。",
-          "usage": "仅在脚本 FixedUpdate 中调用。服务器在这里消费受控输入，客户端处理权威样本和位置校正。项目自行应用水平速度与跳跃，服务器再交付 SetMotion。不要重复调用 ConsumeInput 或 Drive。",
+          "usage": "仅在脚本 FixedUpdate 中调用。服务器在这里消费受控输入，客户端处理权威样本和位置校正。项目自行应用水平速度与跳跃，服务器再交付 SetMotion。不要重复调用 ConsumeInput 或 Drive。 对应的成功步已由脚本驱动，框架不会同时为该副本写入被动水平速度。",
           "example": "const auto step = movement.FixedUpdate(Players(), Self(), dt);\nif (step.Status == MovementStatus::Invalid) return;\n// 自定义运动器使用 step.Velocity 和 step.Input.JumpPressed。"
         }
       },
@@ -119946,7 +119957,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
           "signatures": [
             {
-              "line": 538,
+              "line": 680,
               "condition": "",
               "declaration": "MovementStep Drive(const PlayerView&, ID object, float seconds, MovementSettings settings = {});",
               "parameters": [
@@ -120042,7 +120053,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
           "signatures": [
             {
-              "line": 539,
+              "line": 681,
               "condition": "",
               "declaration": "static MovementStep Resolve(PlayerMotion pose, PlayerInput input, float seconds, MovementSettings settings = {});",
               "parameters": [
@@ -120664,9 +120675,9 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
           "signatures": [
             {
-              "line": 78,
+              "line": 80,
               "condition": "",
-              "declaration": "class KinematicMotion {\n    using State = KinematicMotionState;\n    using Body = GameSproutRuntime::IRigidbodyComponent;\n    using Point = GameSproutRuntime::WorldPoint;\npublic:\n    bool MoveTo(Point target, std::uint32_t fixedSteps);\n    void Stop();\n    void Reset();\n    bool FixedUpdate(Body& body, Schema<State>::Writer& writer);\n    bool FixedUpdate(Body& body, const State& received);\n};",
+              "declaration": "class KinematicMotion",
               "parameters": [],
               "returns": []
             }
@@ -120675,7 +120686,7 @@ window.DocumentsSnapshot = {
           "errors": [],
           "threading": "由 Runtime 在所属线程执行，运动学刚体在 FixedUpdate 中推进。",
           "lifetime": "每个物体、每个世界各持有一份运动器。解绑或回收时重置，不持有跨回调的刚体指针。",
-          "usage": "把运动器作为脚本成员。权威方下达 MoveTo 并在 FixedUpdate 写入 State，远端只播放已有副本。CharacterMovement::MoveTo 接收玩家视图和对象 ID，处理角色目的地。",
+          "usage": "把运动器作为脚本成员。权威方下达 MoveTo 并在 FixedUpdate 写入 State，远端只播放已有副本。CharacterMovement::MoveTo 接收玩家视图和对象 ID，处理角色目的地。 每次受理 MoveTo 都会替换前一个命令的完成回调。回调只保留在发起脚本内。",
           "example": "struct Lift : ServerScript<KinematicMotionState> {\n    KinematicMotion motion;\n    void OnInitialized(GameSproutRuntime::IGameSproutRuntime*) override {\n        if (!motion.MoveTo({0, 3, 0}, 120)) return;\n    }\n    void FixedUpdate(GameSproutRuntime::IGameSproutRuntime*, float) override {\n        auto* body = GetGameObject()->GetComponent<GameSproutRuntime::IRigidbodyComponent>();\n        if (body && !motion.FixedUpdate(*body, State)) return;\n    }\n};"
         }
       },
@@ -120694,9 +120705,9 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
           "signatures": [
             {
-              "line": 105,
-              "condition": "",
-              "declaration": "bool MoveTo(Point target, std::uint32_t fixedSteps);",
+              "line": 109,
+              "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
+              "declaration": "bool MoveTo(Point target, std::uint32_t fixedSteps, std::function<void(bool)> callback = {});",
               "parameters": [
                 {
                   "name": "target",
@@ -120725,6 +120736,17 @@ window.DocumentsSnapshot = {
                       "description": "至少需要一个固定步。"
                     }
                   ]
+                },
+                {
+                  "name": "callback",
+                  "type": "std::function<void(bool)>",
+                  "direction": "in",
+                  "required": false,
+                  "defaultValue": "{}",
+                  "nullable": null,
+                  "unit": "",
+                  "description": "可省略或传空函数。到达回调 true，未受理、被替换、中断或释放回调 false。每条命令只回调一次。",
+                  "constraints": []
                 }
               ],
               "returns": [
@@ -120739,14 +120761,18 @@ window.DocumentsSnapshot = {
           "members": [],
           "errors": [
             {
-              "when": "步数为零或坐标非有限",
-              "effect": "返回 false，保留上一条待处理命令。"
+              "when": "步数为零、坐标非有限、联网客户端脚本发起或脚本正在释放",
+              "effect": "返回 false，本次回调收到 false，保留上一次有效命令。"
+            },
+            {
+              "when": "推进时刚体失效或物理操作失败",
+              "effect": "固定步返回 false，结束该命令的等待，回调收到 false。"
             }
           ],
           "threading": "由 Runtime 在所属线程执行，运动学刚体在 FixedUpdate 中推进。",
-          "lifetime": "每个物体、每个世界各持有一份运动器。解绑或回收时重置，不持有跨回调的刚体指针。",
-          "usage": "同一步最后一条有效命令生效。相同目标、相同时长不会从头重播。反向或重新计时从刚体实际位置起步，保留旋转。该方法本身不检查脚本权限。",
-          "example": "// 规则脚本中，motion 为成员，在之后的固定步继续推进。\nif (!motion.MoveTo({0, 3, 0}, 120)) return;"
+          "lifetime": "每个对象独占一份移动器。完成函数由发起脚本持有，在脚本释放前结束，不随网络发送。不要捕获临时视图、栈上局部变量的引用或场景裸指针。",
+          "usage": "只由规则端或单机发起。每个固定步调用权威 FixedUpdate，末步后核对同一刚体实际终点。相同目标和时长沿用原段，原等待仍以 false 结束。改道或重新计时从刚体实际位置起步。客户端通过只读重载播放已有段。",
+          "example": "// motion 为规则脚本成员，OnDoorFinished 由脚本定义。\nif (!motion.MoveTo({0, 3, 0}, 120,\n    [this](const bool succeed) { OnDoorFinished(succeed); })) return;"
         }
       },
       "parentId": "fw-18663c2cc3b52b10",
@@ -120764,7 +120790,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
           "signatures": [
             {
-              "line": 110,
+              "line": 120,
               "condition": "",
               "declaration": "void Stop();",
               "parameters": [],
@@ -120781,7 +120807,7 @@ window.DocumentsSnapshot = {
           "errors": [],
           "threading": "由 Runtime 在所属线程执行，运动学刚体在 FixedUpdate 中推进。",
           "lifetime": "每个物体、每个世界各持有一份运动器。解绑或回收时重置，不持有跨回调的刚体指针。",
-          "usage": "下一次权威推进将当前实际位置作为终点，缩短仍在进行的段。可在下一步前用新命令覆盖。",
+          "usage": "下一次权威推进将当前实际位置作为终点，缩短仍在进行的段。可在下一步前用新命令覆盖。 本次调用后，尚未完成的 MoveTo 回调收到 false。",
           "example": "motion.Stop();\n// ServerScript<KinematicMotionState> 的 FixedUpdate 中，motion 为成员。\nif (!motion.FixedUpdate(*body, State)) return;"
         }
       },
@@ -120800,7 +120826,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
           "signatures": [
             {
-              "line": 111,
+              "line": 124,
               "condition": "",
               "declaration": "void Reset();",
               "parameters": [],
@@ -120817,7 +120843,7 @@ window.DocumentsSnapshot = {
           "errors": [],
           "threading": "由 Runtime 在所属线程执行，运动学刚体在 FixedUpdate 中推进。",
           "lifetime": "每个物体、每个世界各持有一份运动器。解绑或回收时重置，不持有跨回调的刚体指针。",
-          "usage": "更换角色或回收运动器时调用。已写入的属性和刚体位置不会随之改变。",
+          "usage": "更换角色或回收运动器时调用。已写入的属性和刚体位置不会随之改变。 本次调用后，尚未完成的 MoveTo 回调收到 false。",
           "example": "motion.Reset();"
         }
       },
@@ -120836,7 +120862,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
           "signatures": [
             {
-              "line": 114,
+              "line": 131,
               "condition": "规则脚本或单机权威方。",
               "declaration": "bool FixedUpdate(Body& body, Schema<State>::Writer& writer);",
               "parameters": [
@@ -120872,7 +120898,7 @@ window.DocumentsSnapshot = {
               ]
             },
             {
-              "line": 144,
+              "line": 177,
               "condition": "联机表现脚本，先确认 HasReplica()。",
               "declaration": "bool FixedUpdate(Body& body, const State& received);",
               "parameters": [
@@ -124784,7 +124810,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
           "signatures": [
             {
-              "line": 195,
+              "line": 200,
               "condition": "",
               "declaration": "bool ApplyRequestFrame(std::uint64_t peer, std::span<const std::uint8_t> bytes, std::string& error);",
               "parameters": [
@@ -124913,7 +124939,7 @@ window.DocumentsSnapshot = {
           "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
           "signatures": [
             {
-              "line": 196,
+              "line": 201,
               "condition": "",
               "declaration": "bool BuildReplyFrame(std::uint64_t peer, std::vector<std::uint8_t>& bytes, std::string& error);",
               "parameters": [
@@ -126597,6 +126623,47 @@ window.DocumentsSnapshot = {
       "order": 155
     },
     {
+      "id": "fw-610859cf007a2386",
+      "name": "ReplicationSession::ClientPredictionRate",
+      "description": "查询当前客户端预测每秒真实时间应推进的模拟秒数。",
+      "api": {
+        "C++": {
+          "kind": "method",
+          "symbol": "GameSproutFramework::ReplicationSession::ClientPredictionRate",
+          "header": "GameSproutFramework/Replication.h",
+          "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Replication.h",
+          "signatures": [
+            {
+              "line": 188,
+              "condition": "",
+              "declaration": "double ClientPredictionRate();",
+              "parameters": [],
+              "returns": [
+                {
+                  "name": "",
+                  "type": "double",
+                  "description": "返回大于 0 且不超过 1 的倍率。1 表示按真实时间推进。"
+                }
+              ]
+            }
+          ],
+          "members": [],
+          "errors": [
+            {
+              "when": "服务器调用、客户端名册未就绪、会话忙碌，或缺少近期可靠的时钟测量",
+              "effect": "返回 1。客户端继续处理时钟帧，在后续帧重新查询。"
+            }
+          ],
+          "threading": "由宿主在复制会话所属线程调用。客户端入席后每帧查询一次。",
+          "lifetime": "倍率是当前连接的测量结果，按值返回。重新连接后重新查询。",
+          "usage": "查询会按需请求时钟探测。继续用 BuildClockFrame 和 ApplyClockFrame 交换时钟帧。仅将本帧真实耗时乘以倍率后加入预测累加器，固定步长和其他计时保持原值。",
+          "example": "void AccumulatePrediction(ReplicationSession& session, double elapsedSeconds,\n                          double& accumulator) {\n    accumulator += elapsedSeconds * session.ClientPredictionRate();\n}"
+        }
+      },
+      "parentId": "fw-44521396c69dd375",
+      "order": 156
+    },
+    {
       "id": "fw-c0edb311ed5b55af",
       "name": "Commands",
       "description": "逐步模拟受控对象的持续输入，记录按键变化并依据权威状态重演。",
@@ -128056,6 +128123,329 @@ window.DocumentsSnapshot = {
       },
       "parentId": "fw-fd91f4ed6903500f",
       "order": 104
+    },
+    {
+      "id": "fw-object-motion-root",
+      "name": "ObjectMotion",
+      "description": "服务器发布未授控动态对象的运动和动作，可见客户端在本地推进。",
+      "parentId": "fw-b88de8aa5149d8eb",
+      "order": 14
+    },
+    {
+      "id": "fw-object-motion-state",
+      "name": "ObjectMotionState",
+      "description": "表示一个动态对象的速度、两个独立朝向、动作和重播序号。",
+      "api": {
+        "C++": {
+          "kind": "type",
+          "symbol": "GameSproutFramework::ObjectMotionState",
+          "header": "GameSproutFramework/Objects.h",
+          "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Objects.h",
+          "signatures": [
+            {
+              "line": 23,
+              "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
+              "declaration": "struct ObjectMotionState {\n    GRuntime::Vector3 Velocity{};\n    float YawDegrees = 0;\n    std::uint32_t Action = 0;\n    std::uint64_t ReplaySequence = 0;\n    float AuxiliaryYawDegrees = 0;\n};",
+              "parameters": [],
+              "returns": []
+            }
+          ],
+          "members": [
+            {
+              "name": "Velocity",
+              "type": "GRuntime::Vector3",
+              "value": "{}",
+              "description": "世界速度，单位为米每秒。代理每步设置水平速度，竖直运动保留物理模拟。"
+            },
+            {
+              "name": "YawDegrees",
+              "type": "float",
+              "value": "0",
+              "description": "主朝向，单位为度，按 360 度环绕。"
+            },
+            {
+              "name": "Action",
+              "type": "std::uint32_t",
+              "value": "0",
+              "description": "由上层解释的离散动作编号。持续朝向应使用角度字段。"
+            },
+            {
+              "name": "ReplaySequence",
+              "type": "std::uint64_t",
+              "value": "0",
+              "description": "重新播放同一动作时切换该序号。"
+            },
+            {
+              "name": "AuxiliaryYawDegrees",
+              "type": "float",
+              "value": "0",
+              "description": "独立的辅助朝向，与主朝向使用相同的变化门限。"
+            }
+          ],
+          "errors": [],
+          "threading": "在对应 Runtime 所属线程调用。",
+          "lifetime": "普通值类型，Set 和 Get 复制字段，不保存引用。",
+          "usage": "速度和角度必须是有限数。动作编号或重播序号变化形成新的动作。服务器位置、模拟时间和可见性由 Framework 记录。",
+          "example": "ObjectMotionState state{{3.f, 0.f, 0.f}, 90.f, 1, 0, 45.f};\nif (!ObjectMotion::Set(runtime, node->GetInstanceID(), state)) return;"
+        }
+      },
+      "parentId": "fw-object-motion-root",
+      "order": 1
+    },
+    {
+      "id": "fw-object-motion-api",
+      "name": "ObjectMotion",
+      "description": "通过对象复制通道传递动态刚体的运动意图和动作。",
+      "api": {
+        "C++": {
+          "kind": "type",
+          "symbol": "GameSproutFramework::ObjectMotion",
+          "header": "GameSproutFramework/Objects.h",
+          "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Objects.h",
+          "signatures": [
+            {
+              "line": 74,
+              "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
+              "declaration": "class ObjectMotion",
+              "parameters": [],
+              "returns": []
+            }
+          ],
+          "members": [],
+          "errors": [],
+          "threading": "在对应 Runtime 所属线程调用。",
+          "lifetime": "使用当前世界里的对象实例 ID。对象销毁、隐藏或重建后重新取得本地 ID。",
+          "usage": "服务器先决定权威速度和动作，再调用 Set。Framework 在可见代理的固定步执行运动和位置校正。Get 提供表现层需要的状态。受控角色走 CharacterMovement。",
+          "example": "ObjectMotionState state;\nif (!ObjectMotion::Get(runtime, node->GetInstanceID(), state)) return;\nconst auto action = state.Action;"
+        }
+      },
+      "parentId": "fw-object-motion-root",
+      "order": 2
+    },
+    {
+      "id": "fw-object-motion-set",
+      "name": "ObjectMotion::Set",
+      "description": "服务器发布未授控动态对象的运动和动作状态。",
+      "api": {
+        "C++": {
+          "kind": "method",
+          "symbol": "GameSproutFramework::ObjectMotion::Set",
+          "header": "GameSproutFramework/Objects.h",
+          "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Objects.h",
+          "signatures": [
+            {
+              "line": 81,
+              "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
+              "declaration": "static bool Set(GRuntime::IGRuntime* runtime, std::uint64_t object, const ObjectMotionState& state, bool placement = false);",
+              "parameters": [
+                {
+                  "name": "runtime",
+                  "type": "GRuntime::IGRuntime*",
+                  "direction": "in",
+                  "required": true,
+                  "defaultValue": null,
+                  "nullable": false,
+                  "unit": "",
+                  "description": "当前场景所在的 Runtime。",
+                  "constraints": []
+                },
+                {
+                  "name": "object",
+                  "type": "std::uint64_t",
+                  "direction": "in",
+                  "required": true,
+                  "defaultValue": null,
+                  "nullable": null,
+                  "unit": "",
+                  "description": "本端节点的 GetInstanceID() 值。",
+                  "constraints": []
+                },
+                {
+                  "name": "state",
+                  "type": "const ObjectMotionState&",
+                  "direction": "in",
+                  "required": true,
+                  "defaultValue": null,
+                  "nullable": null,
+                  "unit": "",
+                  "description": "世界速度、朝向、动作和重播序号。",
+                  "constraints": []
+                },
+                {
+                  "name": "placement",
+                  "type": "bool",
+                  "direction": "in",
+                  "required": false,
+                  "defaultValue": "false",
+                  "nullable": null,
+                  "unit": "",
+                  "description": "已在服务器传送或重新放置时传 true，重新建立运动起点。",
+                  "constraints": []
+                }
+              ],
+              "returns": [
+                {
+                  "name": "",
+                  "type": "bool",
+                  "description": "记录成功返回 true。失败返回 false，未接受新状态。"
+                }
+              ]
+            }
+          ],
+          "members": [],
+          "errors": [
+            {
+              "when": "在客户端调用，传入非有限数、无效对象、受控对象，或对应接收者的待发送动作队列已满",
+              "effect": "返回 false。"
+            }
+          ],
+          "threading": "在对应 Runtime 所属线程调用。",
+          "lifetime": "使用当前世界里的对象实例 ID。对象销毁、隐藏或重建后重新取得本地 ID。",
+          "usage": "服务器在设定刚体运动后发布状态。保持同一动作时沿用序号，重播时改变序号。传零速度停止并保留状态。placement 不会替服务器执行传送。",
+          "example": "ObjectMotionState state{{3.f, 0.f, 0.f}, 90.f, 1, 0, 45.f};\nif (!ObjectMotion::Set(runtime, node->GetInstanceID(), state)) return;"
+        }
+      },
+      "parentId": "fw-object-motion-root",
+      "order": 3
+    },
+    {
+      "id": "fw-object-motion-get",
+      "name": "ObjectMotion::Get",
+      "description": "读取当前本地对象最近接受的运动状态。",
+      "api": {
+        "C++": {
+          "kind": "method",
+          "symbol": "GameSproutFramework::ObjectMotion::Get",
+          "header": "GameSproutFramework/Objects.h",
+          "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Objects.h",
+          "signatures": [
+            {
+              "line": 87,
+              "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
+              "declaration": "static bool Get(GRuntime::IGRuntime* runtime, std::uint64_t object, ObjectMotionState& out);",
+              "parameters": [
+                {
+                  "name": "runtime",
+                  "type": "GRuntime::IGRuntime*",
+                  "direction": "in",
+                  "required": true,
+                  "defaultValue": null,
+                  "nullable": false,
+                  "unit": "",
+                  "description": "当前场景所在的 Runtime。",
+                  "constraints": []
+                },
+                {
+                  "name": "object",
+                  "type": "std::uint64_t",
+                  "direction": "in",
+                  "required": true,
+                  "defaultValue": null,
+                  "nullable": null,
+                  "unit": "",
+                  "description": "本端节点的 GetInstanceID() 值。",
+                  "constraints": []
+                },
+                {
+                  "name": "out",
+                  "type": "ObjectMotionState&",
+                  "direction": "out",
+                  "required": true,
+                  "defaultValue": null,
+                  "nullable": null,
+                  "unit": "",
+                  "description": "成功时复制最近接受的运动状态，失败时保持原值。",
+                  "constraints": []
+                }
+              ],
+              "returns": [
+                {
+                  "name": "",
+                  "type": "bool",
+                  "description": "对象仍由此通道驱动时返回 true，其他情况返回 false。"
+                }
+              ]
+            }
+          ],
+          "members": [],
+          "errors": [
+            {
+              "when": "对象已隐藏、失效、转为受控，或当前尚无状态",
+              "effect": "返回 false，保持 out 不变。"
+            }
+          ],
+          "threading": "在对应 Runtime 所属线程调用。",
+          "lifetime": "使用当前世界里的对象实例 ID。对象销毁、隐藏或重建后重新取得本地 ID。",
+          "usage": "在服务器或可见客户端读取值。表现层可将 Action 和 ReplaySequence 映射为动作，两个角度字段独立控制表现朝向。",
+          "example": "ObjectMotionState state;\nif (!ObjectMotion::Get(runtime, node->GetInstanceID(), state)) return;\nconst auto action = state.Action;"
+        }
+      },
+      "parentId": "fw-object-motion-root",
+      "order": 4
+    },
+    {
+      "id": "fw-object-motion-clear",
+      "name": "ObjectMotion::Clear",
+      "description": "服务器解除动态对象的自动运动同步。",
+      "api": {
+        "C++": {
+          "kind": "method",
+          "symbol": "GameSproutFramework::ObjectMotion::Clear",
+          "header": "GameSproutFramework/Objects.h",
+          "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Objects.h",
+          "signatures": [
+            {
+              "line": 93,
+              "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
+              "declaration": "static bool Clear(GRuntime::IGRuntime* runtime, std::uint64_t object);",
+              "parameters": [
+                {
+                  "name": "runtime",
+                  "type": "GRuntime::IGRuntime*",
+                  "direction": "in",
+                  "required": true,
+                  "defaultValue": null,
+                  "nullable": false,
+                  "unit": "",
+                  "description": "当前场景所在的 Runtime。",
+                  "constraints": []
+                },
+                {
+                  "name": "object",
+                  "type": "std::uint64_t",
+                  "direction": "in",
+                  "required": true,
+                  "defaultValue": null,
+                  "nullable": null,
+                  "unit": "",
+                  "description": "本端节点的 GetInstanceID() 值。",
+                  "constraints": []
+                }
+              ],
+              "returns": [
+                {
+                  "name": "",
+                  "type": "bool",
+                  "description": "删除有效记录返回 true，未删除记录返回 false。"
+                }
+              ]
+            }
+          ],
+          "members": [],
+          "errors": [
+            {
+              "when": "在客户端调用、未建立驱动或已经清除",
+              "effect": "返回 false。"
+            }
+          ],
+          "threading": "在对应 Runtime 所属线程调用。",
+          "lifetime": "使用当前世界里的对象实例 ID。对象销毁、隐藏或重建后重新取得本地 ID。",
+          "usage": "清除后可见代理结束水平推进，后续使用普通场景位置复制。服务器刚体速度由调用方负责。只想停下且保留动作时用 Set 发布零速度。",
+          "example": "if (!ObjectMotion::Clear(runtime, node->GetInstanceID())) return;"
+        }
+      },
+      "parentId": "fw-object-motion-root",
+      "order": 5
     },
     {
       "id": "player-root",
@@ -222647,7 +223037,8 @@ window.DocumentsSnapshot = {
       "fw-e913b073d41794f9",
       "fw-54d092bc3bd5dffe",
       "fw-372b5dc095234f79",
-      "fw-637d10d750f6aed4"
+      "fw-637d10d750f6aed4",
+      "fw-610859cf007a2386"
     ],
     "fw-c1d084761a15c121": [
       "fw-6ec2be3ec1d9a9cf",
@@ -222707,6 +223098,11 @@ window.DocumentsSnapshot = {
       "fw-e16e6f15952f4133",
       "fw-60132ae227991ed8",
       "fw-353a54ac4c25c24c"
+    ],
+    "fw-object-motion-api": [
+      "fw-object-motion-set",
+      "fw-object-motion-get",
+      "fw-object-motion-clear"
     ],
     "gphysics-contact": [
       "gphysics-contact-phase"
@@ -230935,6 +231331,18 @@ window.DocumentsSnapshot = {
     "fw-f8e488c3cd1ee72d": {
       "types": {
         "Reply": "fw-6f00b05440d7923a"
+      },
+      "bases": []
+    },
+    "fw-object-motion-get": {
+      "types": {
+        "ObjectMotionState": "fw-object-motion-state"
+      },
+      "bases": []
+    },
+    "fw-object-motion-set": {
+      "types": {
+        "ObjectMotionState": "fw-object-motion-state"
       },
       "bases": []
     },

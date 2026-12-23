@@ -1,0 +1,6 @@
+{
+  "id": "fw-object-motion-root",
+  "name": "ObjectMotion",
+  "description": "服务器发布未授控动态对象的运动和动作，可见客户端在本地推进。",
+  "order": 14
+}

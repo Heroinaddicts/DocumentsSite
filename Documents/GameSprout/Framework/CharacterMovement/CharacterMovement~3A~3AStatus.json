@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 529,
+          "line": 670,
           "condition": "",
           "declaration": "MovementStatus Status() const noexcept;",
           "parameters": [],

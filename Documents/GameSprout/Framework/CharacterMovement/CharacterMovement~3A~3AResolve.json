@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 539,
+          "line": 681,
           "condition": "",
           "declaration": "static MovementStep Resolve(PlayerMotion pose, PlayerInput input, float seconds, MovementSettings settings = {});",
           "parameters": [

@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
       "signatures": [
         {
-          "line": 111,
+          "line": 124,
           "condition": "",
           "declaration": "void Reset();",
           "parameters": [],
@@ -28,7 +28,7 @@
       "errors": [],
       "threading": "由 Runtime 在所属线程执行，运动学刚体在 FixedUpdate 中推进。",
       "lifetime": "每个物体、每个世界各持有一份运动器。解绑或回收时重置，不持有跨回调的刚体指针。",
-      "usage": "更换角色或回收运动器时调用。已写入的属性和刚体位置不会随之改变。",
+      "usage": "更换角色或回收运动器时调用。已写入的属性和刚体位置不会随之改变。 本次调用后，尚未完成的 MoveTo 回调收到 false。",
       "example": "motion.Reset();"
     }
   }

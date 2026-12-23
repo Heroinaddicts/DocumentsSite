@@ -11,7 +11,7 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Players.h",
       "signatures": [
         {
-          "line": 537,
+          "line": 679,
           "condition": "",
           "declaration": "MovementStep FixedUpdate(const PlayerView&, ID object, float seconds, MovementSettings settings = {});",
           "parameters": [
@@ -84,7 +84,7 @@
       ],
       "threading": "在 Runtime 所属线程处理输入和固定步。",
       "lifetime": "每个角色分别保存移动器和表现偏移。解绑或换控时清除历史，不保存玩家视图。",
-      "usage": "仅在脚本 FixedUpdate 中调用。服务器在这里消费受控输入，客户端处理权威样本和位置校正。项目自行应用水平速度与跳跃，服务器再交付 SetMotion。不要重复调用 ConsumeInput 或 Drive。",
+      "usage": "仅在脚本 FixedUpdate 中调用。服务器在这里消费受控输入，客户端处理权威样本和位置校正。项目自行应用水平速度与跳跃，服务器再交付 SetMotion。不要重复调用 ConsumeInput 或 Drive。 对应的成功步已由脚本驱动，框架不会同时为该副本写入被动水平速度。",
       "example": "const auto step = movement.FixedUpdate(Players(), Self(), dt);\nif (step.Status == MovementStatus::Invalid) return;\n// 自定义运动器使用 step.Velocity 和 step.Input.JumpPressed。"
     }
   }

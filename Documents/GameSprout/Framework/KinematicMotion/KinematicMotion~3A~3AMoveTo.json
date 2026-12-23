@@ -11,9 +11,9 @@
       "source": "GameSprout/GameSproutFramework/Api/GameSproutFramework/Scripts.h",
       "signatures": [
         {
-          "line": 105,
-          "condition": "",
-          "declaration": "bool MoveTo(Point target, std::uint32_t fixedSteps);",
+          "line": 109,
+          "condition": "!defined(GAMESPROUT_SCHEMA_SCAN) || GAMESPROUT_SCHEMA_SCAN != 1",
+          "declaration": "bool MoveTo(Point target, std::uint32_t fixedSteps, std::function<void(bool)> callback = {});",
           "parameters": [
             {
               "name": "target",
@@ -42,6 +42,17 @@
                   "description": "至少需要一个固定步。"
                 }
               ]
+            },
+            {
+              "name": "callback",
+              "type": "std::function<void(bool)>",
+              "direction": "in",
+              "required": false,
+              "defaultValue": "{}",
+              "nullable": null,
+              "unit": "",
+              "description": "可省略或传空函数。到达回调 true，未受理、被替换、中断或释放回调 false。每条命令只回调一次。",
+              "constraints": []
             }
           ],
           "returns": [
@@ -56,14 +67,18 @@
       "members": [],
       "errors": [
         {
-          "when": "步数为零或坐标非有限",
-          "effect": "返回 false，保留上一条待处理命令。"
+          "when": "步数为零、坐标非有限、联网客户端脚本发起或脚本正在释放",
+          "effect": "返回 false，本次回调收到 false，保留上一次有效命令。"
+        },
+        {
+          "when": "推进时刚体失效或物理操作失败",
+          "effect": "固定步返回 false，结束该命令的等待，回调收到 false。"
         }
       ],
       "threading": "由 Runtime 在所属线程执行，运动学刚体在 FixedUpdate 中推进。",
-      "lifetime": "每个物体、每个世界各持有一份运动器。解绑或回收时重置，不持有跨回调的刚体指针。",
-      "usage": "同一步最后一条有效命令生效。相同目标、相同时长不会从头重播。反向或重新计时从刚体实际位置起步，保留旋转。该方法本身不检查脚本权限。",
-      "example": "// 规则脚本中，motion 为成员，在之后的固定步继续推进。\nif (!motion.MoveTo({0, 3, 0}, 120)) return;"
+      "lifetime": "每个对象独占一份移动器。完成函数由发起脚本持有，在脚本释放前结束，不随网络发送。不要捕获临时视图、栈上局部变量的引用或场景裸指针。",
+      "usage": "只由规则端或单机发起。每个固定步调用权威 FixedUpdate，末步后核对同一刚体实际终点。相同目标和时长沿用原段，原等待仍以 false 结束。改道或重新计时从刚体实际位置起步。客户端通过只读重载播放已有段。",
+      "example": "// motion 为规则脚本成员，OnDoorFinished 由脚本定义。\nif (!motion.MoveTo({0, 3, 0}, 120,\n    [this](const bool succeed) { OnDoorFinished(succeed); })) return;"
     }
   }
 }
