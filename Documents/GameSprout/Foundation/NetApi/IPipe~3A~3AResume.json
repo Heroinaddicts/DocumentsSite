@@ -1,7 +1,7 @@
 {
   "id": "fd-b7d3e97e18c667309167",
   "name": "IPipe::Resume",
-  "description": "请求继续处理接收数据。",
+  "description": "解除当前管道的接收回调暂停，交由常规 Update 继续派发。",
   "order": 5,
   "api": {
     "C++": {
@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 36,
+          "line": 40,
           "condition": "",
           "declaration": "virtual void Resume() = 0;",
           "parameters": [],
@@ -26,10 +26,10 @@
       ],
       "members": [],
       "errors": [],
-      "threading": "在网络实例所属线程调用，避免跨线程操作借用的管道。",
-      "lifetime": "管道由传输层持有。调用可能触发回调并解绑，后续操作前重新检查绑定。",
-      "usage": "在所属线程使用。普通 TCP 实现为空操作，支持暂停的管道恢复时可能立即继续处理积压数据。对普通 UDP 和可靠 UDP，同步交付调用时已入队的完整消息。同实例接收回调内的恢复请求由外层派发继续处理。",
-      "example": "using ResumeFn = decltype(&Foundation::IPipe::Resume);"
+      "threading": "只能在驱动该网络实例 Update 的主线程调用。",
+      "lifetime": "管道由传输层持有，仅在当前绑定有效时借用。解绑后不得继续使用原管道。",
+      "usage": "对原生 TCP、普通 UDP 和可靠 UDP，Resume 返回前不会同步触发 OnReceive 或其他用户回调。重复调用效果相同。在绑定有效时，已入队的待交付数据无需等待新数据到达，常规 Update 按接收顺序和预算分批派发，可能需要多次更新。若 TCP 的 OnReceive 已对半包返回 0，仍需等待更多字节。",
+      "example": "void ResumeInput(Foundation::IPipe& pipe) {\n    pipe.Resume();\n    // 由主循环继续驱动 Update。\n}"
     }
   }
 }

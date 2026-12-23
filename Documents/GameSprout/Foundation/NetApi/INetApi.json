@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 498,
+          "line": 499,
           "condition": "",
           "declaration": "class INetApi {\npublic:\n    virtual ~INetApi();\n};",
           "parameters": [],

@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 413,
+          "line": 417,
           "condition": "",
           "declaration": "virtual void OnReceive(const std::string& ip, UInt16 port, const void* data, int size) = 0;",
           "parameters": [
@@ -71,9 +71,9 @@
       ],
       "members": [],
       "errors": [],
-      "threading": "由网络实例所属线程在 Update 或 Resume 内串行调用。",
-      "lifetime": "调用方持有回调对象，绑定期间保持地址稳定。Foundation 持有管道，终态回调前解除绑定。对象析构或网络实例退出时本端静默解绑。 回调参数只在当前调用内借用。",
-      "usage": "回调中使用 data 和 size，需延后处理时复制字节。空数据报合法。需要保留来源时复制 ip 和 port。网络本身不保证顺序。",
+      "threading": "由主线程在驱动网络实例的 Update 时串行派发。",
+      "lifetime": "调用方持有回调对象，绑定期间保持地址稳定。Foundation 持有管道，终态回调前解除绑定。对象析构或网络实例退出时本端静默解绑。回调参数只在当前调用内借用。",
+      "usage": "每次回调交付一个数据报，空数据报合法。需要延后处理时复制数据和来源地址、端口。Pause 暂停后续回调，Resume 返回前不会同步触发 OnReceive。常规 Update 按入队顺序分批交付，网络本身可能丢包、重复或乱序。回调抛出异常时，当前数据报已出队，不会重放。",
       "example": "struct Receiver final : Foundation::IUdper {\n    int lastSize = -1;\n    void OnReceive(const std::string&, UInt16, const void*, int size) override {\n        lastSize = size;\n    }\n};"
     }
   }

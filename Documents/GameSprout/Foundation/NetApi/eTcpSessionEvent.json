@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 40,
+          "line": 44,
           "condition": "",
           "declaration": "enum class eTcpSessionEvent : int {\n    Connected = 0,\n    Disconnected = 1,\n    Connectfaild = 2,\n\n    __COUNT__\n};",
           "parameters": [],

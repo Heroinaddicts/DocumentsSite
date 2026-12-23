@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 56,
+          "line": 60,
           "condition": "",
           "declaration": "virtual void DetachSession(ITcpSession* session) = 0;",
           "parameters": [

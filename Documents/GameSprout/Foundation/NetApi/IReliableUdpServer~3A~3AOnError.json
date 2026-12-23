@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 486,
+          "line": 487,
           "condition": "",
           "declaration": "virtual void OnError(IReliableUdper* udper) = 0;",
           "parameters": [

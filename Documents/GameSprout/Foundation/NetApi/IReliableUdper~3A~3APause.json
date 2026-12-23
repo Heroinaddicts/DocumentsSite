@@ -1,7 +1,7 @@
 {
   "id": "fd-1254c822a925ad12a472",
   "name": "IReliableUdper::Pause",
-  "description": "暂停本对象后续接收回调。",
+  "description": "暂停本连接后续的可靠 UDP 消息回调。",
   "order": 69,
   "api": {
     "C++": {
@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 459,
+          "line": 460,
           "condition": "",
           "declaration": "void Pause();",
           "parameters": [],
@@ -26,9 +26,9 @@
       ],
       "members": [],
       "errors": [],
-      "threading": "在网络实例所属线程调用。常规通知由该线程驱动 Update 时派发。",
+      "threading": "只能在驱动该网络实例 Update 的主线程调用。",
       "lifetime": "调用方持有回调对象，绑定期间保持地址稳定。Foundation 持有管道，终态回调前解除绑定。对象析构或网络实例退出时本端静默解绑。",
-      "usage": "暂停本对象的 OnReceive，继续驱动 Update。发送、网络接收、有限缓冲和终态通知继续。可靠传输继续确认、重传和保活。 未绑定时无操作。",
+      "usage": "只暂停 OnReceive。底层收发、确认、重组、重传和保活继续，连接建立、失败和断开等通知仍可随 Update 派发。接收缓存有上限，积压时接收窗口会限制发送端继续传输。暂停期间仍要驱动 Update。若在暂停时处理断开事件，未交付的消息会被丢弃。重复调用 Pause 不叠加，一次 Resume 即可恢复，未绑定时无操作。",
       "example": "void Example(Foundation::IReliableUdper& endpoint) { endpoint.Pause(); }"
     }
   }

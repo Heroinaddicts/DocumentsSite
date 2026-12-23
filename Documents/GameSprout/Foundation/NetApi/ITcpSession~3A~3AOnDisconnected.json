@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 290,
+          "line": 294,
           "condition": "",
           "declaration": "virtual void OnDisconnected();",
           "parameters": [],

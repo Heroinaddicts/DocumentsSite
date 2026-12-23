@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 180,
+          "line": 181,
           "condition": "",
           "declaration": "static bool DispatchReceive( TcpSessionDispatchHandle dispatchHandle, const void* const content, const int size, OUT int& consumed );",
           "parameters": [

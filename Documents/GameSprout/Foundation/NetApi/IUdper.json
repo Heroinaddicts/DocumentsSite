@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 406,
+          "line": 410,
           "condition": "",
           "declaration": "class IUdper : public IUdpSocket {\npublic:\n    ~IUdper() override;\n};",
           "parameters": [],

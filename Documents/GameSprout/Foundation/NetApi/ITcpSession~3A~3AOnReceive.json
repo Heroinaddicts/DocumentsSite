@@ -1,7 +1,7 @@
 {
   "id": "fd-769df5fa001d34803794",
   "name": "ITcpSession::OnReceive",
-  "description": "报告本次已经消费的连续字节数。",
+  "description": "处理原生 TCP 的连续可读字节，返回已消费的前缀长度。",
   "order": 12,
   "api": {
     "C++": {
@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 142,
+          "line": 143,
           "condition": "",
           "declaration": "virtual int OnReceive(const void* const content, const int size) = 0;",
           "parameters": [
@@ -48,7 +48,7 @@
             {
               "name": "",
               "type": "int",
-              "description": "本次消费的字节数，范围为 0 到 size。返回 0 保留当前数据。"
+              "description": "返回 0 到 size 之间的已消费字节数。返回 0 保留全部数据，等待更多字节。返回正数只移除对应长度的前缀。"
             }
           ]
         }
@@ -58,12 +58,16 @@
         {
           "when": "消费字节数不在 [0, size] 内",
           "effect": "普通 TCP 管道关闭连接。"
+        },
+        {
+          "when": "OnReceive 抛出异常",
+          "effect": "原生 TCP 关闭连接，不重放本次数据。异常由 Update 向调用方传出。"
         }
       ],
-      "threading": "",
+      "threading": "由主线程在驱动网络实例的 Update 时串行派发。",
       "lifetime": "只在回调期间借用 content 缓冲区，需保留的数据请复制。",
-      "usage": "content 只在回调期间有效，size 为可读字节数，可能包含半条或多条消息。返回 0 保留数据等待后续输入，返回值超出 0 到 size 时普通 TCP 关闭连接。",
-      "example": "// 派生会话以 4 字节为一组消费，保留尾部余数\nint OnReceive(const void*, int size) override {\n    return size - size % 4;\n}"
+      "usage": "一次回调可能只收到半包，也可能包含多条消息。只消费已解析的连续前缀，保留尾部半包。若返回 0，调用 Resume 或 Update 也不会反复派发同一段半包。Pause 只暂停后续回调，当前回调仍须报告消费量。Resume 返回前不会同步触发 OnReceive。恢复后，常规 Update 按流顺序分批处理待交付字节。",
+      "example": "// 示例协议每条消息固定为 4 字节，只统计完整消息。\nstruct Counter final : Foundation::ITcpSession {\n    std::uint64_t messages = 0;\n    int OnReceive(const void*, int size) override {\n        const int complete = size / 4;\n        messages += complete;\n        return complete * 4;\n    }\n};"
     }
   }
 }

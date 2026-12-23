@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 377,
+          "line": 381,
           "condition": "",
           "declaration": "class IUdpPipe : public IPipe",
           "parameters": [],

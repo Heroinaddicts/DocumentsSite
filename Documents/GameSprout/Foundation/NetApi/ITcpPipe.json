@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 48,
+          "line": 52,
           "condition": "",
           "declaration": "class ITcpPipe : public IPipe {\npublic:\n    virtual ~ITcpPipe();\n};",
           "parameters": [],

@@ -1,7 +1,7 @@
 {
   "id": "fd-658f41b1214bdc18b676",
   "name": "ITcpSession::Resume",
-  "description": "向当前管道请求恢复接收。",
+  "description": "恢复本会话的原生 TCP 字节流回调。",
   "order": 20,
   "api": {
     "C++": {
@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 253,
+          "line": 257,
           "condition": "",
           "declaration": "__forceinline void Resume();",
           "parameters": [],
@@ -26,10 +26,10 @@
       ],
       "members": [],
       "errors": [],
-      "threading": "",
-      "lifetime": "",
-      "usage": "未绑定或使用当前普通 TCP 后端时无操作。支持暂停的通道可在恢复时继续派发。",
-      "example": "using ResumeFn = decltype(&Foundation::ITcpSession::Resume);"
+      "threading": "只能在驱动该网络实例 Update 的主线程调用。",
+      "lifetime": "调用方持有会话，绑定期间保持地址稳定。暂停不延长会话或连接的寿命。",
+      "usage": "Resume 返回前不会同步触发 OnReceive。连接有效时，暂停期间积压的字节无需等对端再次发送，常规 Update 会按字节流顺序和时间预算分批交付，可能需要多次更新。若 OnReceive 已对半包返回 0，需等更多字节到达才会再次回调。重复调用 Resume 效果相同，未绑定时无操作。",
+      "example": "void ResumeInput(Foundation::ITcpSession& session) {\n    session.Resume();\n    // 主循环继续驱动 Update，在 OnReceive 中解析字节流。\n}"
     }
   }
 }

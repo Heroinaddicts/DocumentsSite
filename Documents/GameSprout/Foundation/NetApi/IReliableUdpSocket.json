@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 429,
+          "line": 432,
           "condition": "",
           "declaration": "class IReliableUdpSocket : public ISocket {\npublic:\n    IReliableUdpSocket();\n    IReliableUdpSocket(const IReliableUdpSocket&) = delete;\n    IReliableUdpPipe* const& _Pipe;\n};",
           "parameters": [],

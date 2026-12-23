@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 391,
+          "line": 395,
           "condition": "",
           "declaration": "virtual bool IsConnected() const = 0;",
           "parameters": [],

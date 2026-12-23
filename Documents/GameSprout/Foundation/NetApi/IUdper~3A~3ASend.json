@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 414,
+          "line": 418,
           "condition": "",
           "declaration": "bool Send(const std::string& ip, UInt16 port, const void* data, int size) const;",
           "parameters": [

@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 289,
+          "line": 293,
           "condition": "",
           "declaration": "virtual void OnConnectFailed();",
           "parameters": [],

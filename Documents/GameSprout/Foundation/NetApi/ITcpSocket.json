@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 59,
+          "line": 63,
           "condition": "",
           "declaration": "class ITcpSocket : public ISocket {\npublic:\n    virtual ~ITcpSocket();\n    ITcpSocket();\n    ITcpPipe* const& _Pipe;\n};",
           "parameters": [],

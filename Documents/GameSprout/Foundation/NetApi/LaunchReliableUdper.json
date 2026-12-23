@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 521,
+          "line": 522,
           "condition": "",
           "declaration": "virtual bool LaunchReliableUdper(IReliableUdper* udper, const std::string& host, UInt16 port) = 0;",
           "parameters": [

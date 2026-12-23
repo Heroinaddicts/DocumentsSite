@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 395,
+          "line": 399,
           "condition": "",
           "declaration": "class IUdpSocket : public ISocket {\npublic:\n    IUdpSocket();\n    IUdpSocket(const IUdpSocket&) = delete;\n    IUdpPipe* const& _Pipe;\n};",
           "parameters": [],

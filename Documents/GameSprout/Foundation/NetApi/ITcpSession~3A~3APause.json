@@ -1,7 +1,7 @@
 {
   "id": "fd-79cd00dc6f557e53e095",
   "name": "ITcpSession::Pause",
-  "description": "向当前管道请求暂停接收。",
+  "description": "暂停本会话后续的原生 TCP 接收回调。",
   "order": 19,
   "api": {
     "C++": {
@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 252,
+          "line": 256,
           "condition": "",
           "declaration": "__forceinline void Pause();",
           "parameters": [],
@@ -26,10 +26,10 @@
       ],
       "members": [],
       "errors": [],
-      "threading": "",
-      "lifetime": "",
-      "usage": "未绑定时无操作。当前普通 TCP 后端不执行暂停，不能把它作为阻止 OnReceive 的保证。",
-      "example": "using PauseFn = decltype(&Foundation::ITcpSession::Pause);"
+      "threading": "只能在驱动该网络实例 Update 的主线程调用。",
+      "lifetime": "调用方持有会话，绑定期间保持地址稳定。暂停不延长会话或连接的寿命。",
+      "usage": "只暂停 OnReceive。底层仍可收发字节，连接建立和断开等事件仍随 Update 派发。暂停期间仍须驱动 Update。接收缓存有上限，写入失败会关闭连接。若在暂停时处理断开事件，未交付的字节会被丢弃。在 OnReceive 内调用 Pause 时，当前回调仍须返回实际消费的字节数。重复调用 Pause 不叠加，未绑定时无操作。",
+      "example": "void PauseInput(Foundation::ITcpSession& session) {\n    session.Pause();\n}"
     }
   }
 }

@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 493,
+          "line": 494,
           "condition": "",
           "declaration": "enum class eReliableUdpSessionPolicy : std::uint8_t {\n    Fixed,   // Share the instance's 512 passive session slots.\n    Dynamic  // Allocate on confirmation without consuming fixed slots.\n};",
           "parameters": [],

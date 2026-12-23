@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 485,
+          "line": 486,
           "condition": "",
           "declaration": "virtual IReliableUdper* OnMallocReliableUdper(const std::string& remoteIp, UInt16 remotePort) = 0;",
           "parameters": [

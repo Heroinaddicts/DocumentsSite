@@ -1,7 +1,7 @@
 {
   "id": "fd-964cb6d9238d21c64f2d",
   "name": "IUdper::Resume",
-  "description": "恢复接收并同步交付当前缓存。",
+  "description": "恢复普通 UDP 数据报的接收回调。",
   "order": 61,
   "api": {
     "C++": {
@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 423,
+          "line": 426,
           "condition": "",
           "declaration": "void Resume();",
           "parameters": [],
@@ -26,9 +26,9 @@
       ],
       "members": [],
       "errors": [],
-      "threading": "在网络实例所属线程调用。常规通知由该线程驱动 Update 时派发。",
+      "threading": "只能在驱动该网络实例 Update 的主线程调用。",
       "lifetime": "调用方持有回调对象，绑定期间保持地址稳定。Foundation 持有管道，终态回调前解除绑定。对象析构或网络实例退出时本端静默解绑。",
-      "usage": "在所属线程同步派发调用时已完整入队的消息，不受常规 Update 单轮预算限制。同一实例的接收回调内调用时由外层派发继续处理，避免递归。再次暂停、关闭、解绑或异常会中断交付。异常时当前消息已消费。返回后重新确认对象仍有效。 未绑定时无操作。",
+      "usage": "Resume 返回前不会同步触发 OnReceive。端点仍有效时，已缓存的数据报无需等新包到达，常规 Update 按入队顺序分批派发，每轮每端点最多 16 个数据报，时间预算用完时留待后续更新。普通 UDP 不保证网络传输顺序，也不补发已丢弃的数据报。重复调用 Resume 效果相同，未绑定时无操作。",
       "example": "void Example(Foundation::IUdper& endpoint) { endpoint.Resume(); }"
     }
   }

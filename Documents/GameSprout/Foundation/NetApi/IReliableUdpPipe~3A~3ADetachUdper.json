@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 392,
+          "line": 396,
           "condition": "",
           "declaration": "virtual void DetachUdper(IReliableUdper* udper) = 0;",
           "parameters": [

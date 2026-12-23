@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 386,
+          "line": 390,
           "condition": "",
           "declaration": "virtual bool Send(const void* data, int size) = 0;",
           "parameters": [

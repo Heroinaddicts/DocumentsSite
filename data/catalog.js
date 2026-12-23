@@ -1,6 +1,6 @@
 // Generated from Documents by go run . -build. Edit the JSON files or use the local editor.
 window.DocumentsSnapshot = {
-  "revision": "e3afe11c065d6b82a74599a8be2374684e11fc8dd1a8f36c0e016adebf39acc0",
+  "revision": "7a709111b360a64b52eb9c2ad5ddb6425871bf5b64bd52c92808da11d80e50e7",
   "nodes": [
     {
       "id": "gamesprout",
@@ -1222,7 +1222,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 511,
+              "line": 512,
               "condition": "",
               "declaration": "virtual bool LaunchTcpSession(ITcpSession* session, const std::string& host, const UInt16 port, const int size) = 0;",
               "parameters": [
@@ -1309,7 +1309,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 512,
+              "line": 513,
               "condition": "",
               "declaration": "virtual bool LaunchTcpServer(ITcpServer* server, const std::string& listenIp, const UInt16 listenPort, const int size) = 0;",
               "parameters": [
@@ -1423,7 +1423,7 @@ window.DocumentsSnapshot = {
     {
       "id": "fd-978fbeca25b73f357447",
       "name": "IPipe::Pause",
-      "description": "请求暂停接收处理。",
+      "description": "暂停当前管道的后续 OnReceive 回调。",
       "api": {
         "C++": {
           "kind": "method",
@@ -1432,7 +1432,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 35,
+              "line": 39,
               "condition": "",
               "declaration": "virtual void Pause() = 0;",
               "parameters": [],
@@ -1447,10 +1447,10 @@ window.DocumentsSnapshot = {
           ],
           "members": [],
           "errors": [],
-          "threading": "在网络实例所属线程调用，避免跨线程操作借用的管道。",
-          "lifetime": "管道由传输层持有。调用可能触发回调并解绑，后续操作前重新检查绑定。",
-          "usage": "无返回值。当前普通 TCP 管道实现为空操作，SSH 通道支持暂停。调用方不能依赖它保证回调停用。对普通 UDP 和可靠 UDP，仅暂停 OnReceive。网络收发、可靠性处理和终态通知仍继续。",
-          "example": "using PauseFn = decltype(&Foundation::IPipe::Pause);"
+          "threading": "只能在驱动该网络实例 Update 的主线程调用。",
+          "lifetime": "管道由传输层持有，仅在当前绑定有效时借用。解绑后不得继续使用原管道。",
+          "usage": "原生 TCP、普通 UDP 和可靠 UDP 均只暂停接收回调。底层收发、连接和关闭通知继续，可靠 UDP 的确认、重组、重传和保活也继续。接收缓存有上限，暂停期间仍要驱动 Update。若在暂停时处理终态，未交付的数据会被丢弃。重复调用不叠加，一次 Resume 即可恢复。",
+          "example": "void PauseInput(Foundation::IPipe& pipe) {\n    pipe.Pause();\n}"
         }
       },
       "parentId": "fd-2ea47e146745163bb443",
@@ -1459,7 +1459,7 @@ window.DocumentsSnapshot = {
     {
       "id": "fd-b7d3e97e18c667309167",
       "name": "IPipe::Resume",
-      "description": "请求继续处理接收数据。",
+      "description": "解除当前管道的接收回调暂停，交由常规 Update 继续派发。",
       "api": {
         "C++": {
           "kind": "method",
@@ -1468,7 +1468,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 36,
+              "line": 40,
               "condition": "",
               "declaration": "virtual void Resume() = 0;",
               "parameters": [],
@@ -1483,10 +1483,10 @@ window.DocumentsSnapshot = {
           ],
           "members": [],
           "errors": [],
-          "threading": "在网络实例所属线程调用，避免跨线程操作借用的管道。",
-          "lifetime": "管道由传输层持有。调用可能触发回调并解绑，后续操作前重新检查绑定。",
-          "usage": "在所属线程使用。普通 TCP 实现为空操作，支持暂停的管道恢复时可能立即继续处理积压数据。对普通 UDP 和可靠 UDP，同步交付调用时已入队的完整消息。同实例接收回调内的恢复请求由外层派发继续处理。",
-          "example": "using ResumeFn = decltype(&Foundation::IPipe::Resume);"
+          "threading": "只能在驱动该网络实例 Update 的主线程调用。",
+          "lifetime": "管道由传输层持有，仅在当前绑定有效时借用。解绑后不得继续使用原管道。",
+          "usage": "对原生 TCP、普通 UDP 和可靠 UDP，Resume 返回前不会同步触发 OnReceive 或其他用户回调。重复调用效果相同。在绑定有效时，已入队的待交付数据无需等待新数据到达，常规 Update 按接收顺序和预算分批派发，可能需要多次更新。若 TCP 的 OnReceive 已对半包返回 0，仍需等待更多字节。",
+          "example": "void ResumeInput(Foundation::IPipe& pipe) {\n    pipe.Resume();\n    // 由主循环继续驱动 Update。\n}"
         }
       },
       "parentId": "fd-2ea47e146745163bb443",
@@ -1504,7 +1504,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 37,
+              "line": 41,
               "condition": "",
               "declaration": "virtual void Close() = 0;",
               "parameters": [],
@@ -1540,7 +1540,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 52,
+              "line": 56,
               "condition": "",
               "declaration": "virtual void Send(const void* data, const int size, bool immediately) = 0;",
               "parameters": [
@@ -1616,7 +1616,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 53,
+              "line": 57,
               "condition": "",
               "declaration": "virtual std::string RemoteIp() const = 0;",
               "parameters": [],
@@ -1652,7 +1652,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 54,
+              "line": 58,
               "condition": "",
               "declaration": "virtual int RemotePort() const = 0;",
               "parameters": [],
@@ -1688,7 +1688,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 55,
+              "line": 59,
               "condition": "",
               "declaration": "virtual bool IsActiveConnect() const = 0;",
               "parameters": [],
@@ -1724,7 +1724,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 56,
+              "line": 60,
               "condition": "",
               "declaration": "virtual void DetachSession(ITcpSession* session) = 0;",
               "parameters": [
@@ -1763,7 +1763,7 @@ window.DocumentsSnapshot = {
     {
       "id": "fd-769df5fa001d34803794",
       "name": "ITcpSession::OnReceive",
-      "description": "报告本次已经消费的连续字节数。",
+      "description": "处理原生 TCP 的连续可读字节，返回已消费的前缀长度。",
       "api": {
         "C++": {
           "kind": "method",
@@ -1772,7 +1772,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 142,
+              "line": 143,
               "condition": "",
               "declaration": "virtual int OnReceive(const void* const content, const int size) = 0;",
               "parameters": [
@@ -1809,7 +1809,7 @@ window.DocumentsSnapshot = {
                 {
                   "name": "",
                   "type": "int",
-                  "description": "本次消费的字节数，范围为 0 到 size。返回 0 保留当前数据。"
+                  "description": "返回 0 到 size 之间的已消费字节数。返回 0 保留全部数据，等待更多字节。返回正数只移除对应长度的前缀。"
                 }
               ]
             }
@@ -1819,12 +1819,16 @@ window.DocumentsSnapshot = {
             {
               "when": "消费字节数不在 [0, size] 内",
               "effect": "普通 TCP 管道关闭连接。"
+            },
+            {
+              "when": "OnReceive 抛出异常",
+              "effect": "原生 TCP 关闭连接，不重放本次数据。异常由 Update 向调用方传出。"
             }
           ],
-          "threading": "",
+          "threading": "由主线程在驱动网络实例的 Update 时串行派发。",
           "lifetime": "只在回调期间借用 content 缓冲区，需保留的数据请复制。",
-          "usage": "content 只在回调期间有效，size 为可读字节数，可能包含半条或多条消息。返回 0 保留数据等待后续输入，返回值超出 0 到 size 时普通 TCP 关闭连接。",
-          "example": "// 派生会话以 4 字节为一组消费，保留尾部余数\nint OnReceive(const void*, int size) override {\n    return size - size % 4;\n}"
+          "usage": "一次回调可能只收到半包，也可能包含多条消息。只消费已解析的连续前缀，保留尾部半包。若返回 0，调用 Resume 或 Update 也不会反复派发同一段半包。Pause 只暂停后续回调，当前回调仍须报告消费量。Resume 返回前不会同步触发 OnReceive。恢复后，常规 Update 按流顺序分批处理待交付字节。",
+          "example": "// 示例协议每条消息固定为 4 字节，只统计完整消息。\nstruct Counter final : Foundation::ITcpSession {\n    std::uint64_t messages = 0;\n    int OnReceive(const void*, int size) override {\n        const int complete = size / 4;\n        messages += complete;\n        return complete * 4;\n    }\n};"
         }
       },
       "parentId": "fd-2ea47e146745163bb443",
@@ -1842,7 +1846,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 144,
+              "line": 145,
               "condition": "",
               "declaration": "void OnTcpSessionEvent(const eTcpSessionEvent ev);",
               "parameters": [
@@ -1890,7 +1894,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 148,
+              "line": 149,
               "condition": "",
               "declaration": "TcpSessionDispatchHandle CaptureDispatchHandle() const;",
               "parameters": [],
@@ -1926,7 +1930,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 152,
+              "line": 153,
               "condition": "",
               "declaration": "static bool DispatchTcpSessionEvent( TcpSessionDispatchHandle dispatchHandle, const eTcpSessionEvent ev );",
               "parameters": [
@@ -1985,7 +1989,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 180,
+              "line": 181,
               "condition": "",
               "declaration": "static bool DispatchReceive( TcpSessionDispatchHandle dispatchHandle, const void* const content, const int size, OUT int& consumed );",
               "parameters": [
@@ -2077,7 +2081,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 250,
+              "line": 251,
               "condition": "",
               "declaration": "__forceinline void Close() const;",
               "parameters": [],
@@ -2113,7 +2117,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 251,
+              "line": 252,
               "condition": "",
               "declaration": "__forceinline void Send(const void* context, const int size, bool immediately = true) const;",
               "parameters": [
@@ -2180,7 +2184,7 @@ window.DocumentsSnapshot = {
     {
       "id": "fd-79cd00dc6f557e53e095",
       "name": "ITcpSession::Pause",
-      "description": "向当前管道请求暂停接收。",
+      "description": "暂停本会话后续的原生 TCP 接收回调。",
       "api": {
         "C++": {
           "kind": "method",
@@ -2189,7 +2193,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 252,
+              "line": 256,
               "condition": "",
               "declaration": "__forceinline void Pause();",
               "parameters": [],
@@ -2204,10 +2208,10 @@ window.DocumentsSnapshot = {
           ],
           "members": [],
           "errors": [],
-          "threading": "",
-          "lifetime": "",
-          "usage": "未绑定时无操作。当前普通 TCP 后端不执行暂停，不能把它作为阻止 OnReceive 的保证。",
-          "example": "using PauseFn = decltype(&Foundation::ITcpSession::Pause);"
+          "threading": "只能在驱动该网络实例 Update 的主线程调用。",
+          "lifetime": "调用方持有会话，绑定期间保持地址稳定。暂停不延长会话或连接的寿命。",
+          "usage": "只暂停 OnReceive。底层仍可收发字节，连接建立和断开等事件仍随 Update 派发。暂停期间仍须驱动 Update。接收缓存有上限，写入失败会关闭连接。若在暂停时处理断开事件，未交付的字节会被丢弃。在 OnReceive 内调用 Pause 时，当前回调仍须返回实际消费的字节数。重复调用 Pause 不叠加，未绑定时无操作。",
+          "example": "void PauseInput(Foundation::ITcpSession& session) {\n    session.Pause();\n}"
         }
       },
       "parentId": "fd-2ea47e146745163bb443",
@@ -2216,7 +2220,7 @@ window.DocumentsSnapshot = {
     {
       "id": "fd-658f41b1214bdc18b676",
       "name": "ITcpSession::Resume",
-      "description": "向当前管道请求恢复接收。",
+      "description": "恢复本会话的原生 TCP 字节流回调。",
       "api": {
         "C++": {
           "kind": "method",
@@ -2225,7 +2229,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 253,
+              "line": 257,
               "condition": "",
               "declaration": "__forceinline void Resume();",
               "parameters": [],
@@ -2240,10 +2244,10 @@ window.DocumentsSnapshot = {
           ],
           "members": [],
           "errors": [],
-          "threading": "",
-          "lifetime": "",
-          "usage": "未绑定或使用当前普通 TCP 后端时无操作。支持暂停的通道可在恢复时继续派发。",
-          "example": "using ResumeFn = decltype(&Foundation::ITcpSession::Resume);"
+          "threading": "只能在驱动该网络实例 Update 的主线程调用。",
+          "lifetime": "调用方持有会话，绑定期间保持地址稳定。暂停不延长会话或连接的寿命。",
+          "usage": "Resume 返回前不会同步触发 OnReceive。连接有效时，暂停期间积压的字节无需等对端再次发送，常规 Update 会按字节流顺序和时间预算分批交付，可能需要多次更新。若 OnReceive 已对半包返回 0，需等更多字节到达才会再次回调。重复调用 Resume 效果相同，未绑定时无操作。",
+          "example": "void ResumeInput(Foundation::ITcpSession& session) {\n    session.Resume();\n    // 主循环继续驱动 Update，在 OnReceive 中解析字节流。\n}"
         }
       },
       "parentId": "fd-2ea47e146745163bb443",
@@ -2261,7 +2265,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 255,
+              "line": 259,
               "condition": "",
               "declaration": "__forceinline std::string RemoteIp() const;",
               "parameters": [],
@@ -2297,7 +2301,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 263,
+              "line": 267,
               "condition": "",
               "declaration": "__forceinline int RemotePort() const;",
               "parameters": [],
@@ -2333,7 +2337,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 271,
+              "line": 275,
               "condition": "",
               "declaration": "__forceinline bool IsActiveConnect() const;",
               "parameters": [],
@@ -2369,7 +2373,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 280,
+              "line": 284,
               "condition": "",
               "declaration": "template<typename T>\nvoid RegistTcpSessionEventCallback(const eTcpSessionEvent ev, std::function<void(T* const)> fun);",
               "parameters": [
@@ -2428,7 +2432,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 288,
+              "line": 292,
               "condition": "",
               "declaration": "virtual void OnConnected();",
               "parameters": [],
@@ -2464,7 +2468,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 289,
+              "line": 293,
               "condition": "",
               "declaration": "virtual void OnConnectFailed();",
               "parameters": [],
@@ -2500,7 +2504,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 290,
+              "line": 294,
               "condition": "",
               "declaration": "virtual void OnDisconnected();",
               "parameters": [],
@@ -2536,7 +2540,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 354,
+              "line": 358,
               "condition": "",
               "declaration": "virtual ITcpSession* OnMallocTcpSession(const std::string& remoteIp, const UInt16 remotePort) = 0;",
               "parameters": [
@@ -2595,7 +2599,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 355,
+              "line": 359,
               "condition": "",
               "declaration": "virtual void OnError(ITcpSession* session) = 0;",
               "parameters": [
@@ -2643,7 +2647,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 356,
+              "line": 360,
               "condition": "",
               "declaration": "virtual void OnRelease() = 0;",
               "parameters": [],
@@ -2679,7 +2683,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 358,
+              "line": 362,
               "condition": "",
               "declaration": "virtual void Release();",
               "parameters": [],
@@ -2850,7 +2854,7 @@ window.DocumentsSnapshot = {
     {
       "id": "fd-a61341fb55689b072068",
       "name": "IPipe",
-      "description": "为传输管道定义接收控制与关闭操作。",
+      "description": "为传输管道定义接收回调的暂停、恢复和关闭操作。",
       "api": {
         "C++": {
           "kind": "type",
@@ -2868,10 +2872,10 @@ window.DocumentsSnapshot = {
           ],
           "members": [],
           "errors": [],
-          "threading": "",
-          "lifetime": "",
-          "usage": "管道由提供方管理，调用方只在绑定有效期内借用。不同实现的暂停行为有差异。",
-          "example": "Foundation::IPipe* pipe = nullptr;"
+          "threading": "只能在驱动该网络实例 Update 的主线程调用。",
+          "lifetime": "管道由传输层持有，仅在当前绑定有效时借用。解绑后不得继续使用原管道。",
+          "usage": "原生 TCP、普通 UDP 和可靠 UDP 共用接收控制接口。Pause 只暂停后续 OnReceive，网络收发和连接生命周期继续。Resume 只解除暂停，返回前不会同步触发 OnReceive。继续驱动 Update，已缓存的数据会按各自的传输规则分批交付。",
+          "example": "void SetReceiving(Foundation::IPipe& pipe, bool enabled) {\n    if (enabled) pipe.Resume();\n    else pipe.Pause();\n}"
         }
       },
       "parentId": "fd-2ea47e146745163bb443",
@@ -2889,7 +2893,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 40,
+              "line": 44,
               "condition": "",
               "declaration": "enum class eTcpSessionEvent : int {\n    Connected = 0,\n    Disconnected = 1,\n    Connectfaild = 2,\n\n    __COUNT__\n};",
               "parameters": [],
@@ -2944,7 +2948,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 48,
+              "line": 52,
               "condition": "",
               "declaration": "class ITcpPipe : public IPipe {\npublic:\n    virtual ~ITcpPipe();\n};",
               "parameters": [],
@@ -2974,7 +2978,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 59,
+              "line": 63,
               "condition": "",
               "declaration": "class ITcpSocket : public ISocket {\npublic:\n    virtual ~ITcpSocket();\n    ITcpSocket();\n    ITcpPipe* const& _Pipe;\n};",
               "parameters": [],
@@ -3011,7 +3015,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 81,
+              "line": 85,
               "condition": "",
               "declaration": "class ITcpSession : public ITcpSocket {\npublic:\n    virtual ~ITcpSession();\n    ITcpSession();\n    ITcpSession(const ITcpSession&) = delete;\n    ITcpSession(ITcpSession&&) = delete;\n};",
               "parameters": [],
@@ -3041,7 +3045,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 340,
+              "line": 344,
               "condition": "",
               "declaration": "class ITcpServer {\npublic:\n    ITcpServer();\n    virtual ~ITcpServer();\n    IAccepter* const& _Accepter;\n};",
               "parameters": [],
@@ -3078,7 +3082,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 498,
+              "line": 499,
               "condition": "",
               "declaration": "class INetApi {\npublic:\n    virtual ~INetApi();\n};",
               "parameters": [],
@@ -3151,7 +3155,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 379,
+              "line": 383,
               "condition": "",
               "declaration": "virtual bool Send(const std::string& ip, UInt16 port, const void* data, int size) = 0;",
               "parameters": [
@@ -3237,7 +3241,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 380,
+              "line": 384,
               "condition": "",
               "declaration": "virtual UInt16 LocalPort() const = 0;",
               "parameters": [],
@@ -3273,7 +3277,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 381,
+              "line": 385,
               "condition": "",
               "declaration": "virtual void DetachUdper(IUdper* udper) = 0;",
               "parameters": [
@@ -3321,7 +3325,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 377,
+              "line": 381,
               "condition": "",
               "declaration": "class IUdpPipe : public IPipe",
               "parameters": [],
@@ -3351,7 +3355,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 386,
+              "line": 390,
               "condition": "",
               "declaration": "virtual bool Send(const void* data, int size) = 0;",
               "parameters": [
@@ -3415,7 +3419,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 387,
+              "line": 391,
               "condition": "",
               "declaration": "virtual UInt16 LocalPort() const = 0;",
               "parameters": [],
@@ -3451,7 +3455,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 388,
+              "line": 392,
               "condition": "",
               "declaration": "virtual std::string RemoteIp() const = 0;",
               "parameters": [],
@@ -3487,7 +3491,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 389,
+              "line": 393,
               "condition": "",
               "declaration": "virtual int RemotePort() const = 0;",
               "parameters": [],
@@ -3523,7 +3527,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 390,
+              "line": 394,
               "condition": "",
               "declaration": "virtual bool IsActiveConnect() const = 0;",
               "parameters": [],
@@ -3559,7 +3563,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 391,
+              "line": 395,
               "condition": "",
               "declaration": "virtual bool IsConnected() const = 0;",
               "parameters": [],
@@ -3595,7 +3599,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 392,
+              "line": 396,
               "condition": "",
               "declaration": "virtual void DetachUdper(IReliableUdper* udper) = 0;",
               "parameters": [
@@ -3643,7 +3647,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 384,
+              "line": 388,
               "condition": "",
               "declaration": "class IReliableUdpPipe : public IPipe",
               "parameters": [],
@@ -3673,7 +3677,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 395,
+              "line": 399,
               "condition": "",
               "declaration": "class IUdpSocket : public ISocket {\npublic:\n    IUdpSocket();\n    IUdpSocket(const IUdpSocket&) = delete;\n    IUdpPipe* const& _Pipe;\n};",
               "parameters": [],
@@ -3710,7 +3714,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 413,
+              "line": 417,
               "condition": "",
               "declaration": "virtual void OnReceive(const std::string& ip, UInt16 port, const void* data, int size) = 0;",
               "parameters": [
@@ -3770,9 +3774,9 @@ window.DocumentsSnapshot = {
           ],
           "members": [],
           "errors": [],
-          "threading": "由网络实例所属线程在 Update 或 Resume 内串行调用。",
-          "lifetime": "调用方持有回调对象，绑定期间保持地址稳定。Foundation 持有管道，终态回调前解除绑定。对象析构或网络实例退出时本端静默解绑。 回调参数只在当前调用内借用。",
-          "usage": "回调中使用 data 和 size，需延后处理时复制字节。空数据报合法。需要保留来源时复制 ip 和 port。网络本身不保证顺序。",
+          "threading": "由主线程在驱动网络实例的 Update 时串行派发。",
+          "lifetime": "调用方持有回调对象，绑定期间保持地址稳定。Foundation 持有管道，终态回调前解除绑定。对象析构或网络实例退出时本端静默解绑。回调参数只在当前调用内借用。",
+          "usage": "每次回调交付一个数据报，空数据报合法。需要延后处理时复制数据和来源地址、端口。Pause 暂停后续回调，Resume 返回前不会同步触发 OnReceive。常规 Update 按入队顺序分批交付，网络本身可能丢包、重复或乱序。回调抛出异常时，当前数据报已出队，不会重放。",
           "example": "struct Receiver final : Foundation::IUdper {\n    int lastSize = -1;\n    void OnReceive(const std::string&, UInt16, const void*, int size) override {\n        lastSize = size;\n    }\n};"
         }
       },
@@ -3791,7 +3795,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 414,
+              "line": 418,
               "condition": "",
               "declaration": "bool Send(const std::string& ip, UInt16 port, const void* data, int size) const;",
               "parameters": [
@@ -3877,7 +3881,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 417,
+              "line": 421,
               "condition": "",
               "declaration": "void Close() const;",
               "parameters": [],
@@ -3904,7 +3908,7 @@ window.DocumentsSnapshot = {
     {
       "id": "fd-c9c08a1c4de256b120d0",
       "name": "IUdper::Pause",
-      "description": "暂停本对象后续接收回调。",
+      "description": "暂停本端点后续的普通 UDP 数据报回调。",
       "api": {
         "C++": {
           "kind": "method",
@@ -3913,7 +3917,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 422,
+              "line": 425,
               "condition": "",
               "declaration": "void Pause();",
               "parameters": [],
@@ -3928,9 +3932,9 @@ window.DocumentsSnapshot = {
           ],
           "members": [],
           "errors": [],
-          "threading": "在网络实例所属线程调用。常规通知由该线程驱动 Update 时派发。",
+          "threading": "只能在驱动该网络实例 Update 的主线程调用。",
           "lifetime": "调用方持有回调对象，绑定期间保持地址稳定。Foundation 持有管道，终态回调前解除绑定。对象析构或网络实例退出时本端静默解绑。",
-          "usage": "暂停本对象的 OnReceive，继续驱动 Update。发送、网络接收、有限缓冲和终态通知继续。队列已满时可能丢弃新报文。 未绑定时无操作。",
+          "usage": "只暂停 OnReceive，底层继续收发。暂停期间仍要驱动 Update，以便接收 OnClosed 等通知。接收缓存有上限，队列满时可能丢弃新数据报。暂停时若端点关闭，未交付的数据报会被丢弃。重复调用 Pause 不叠加，一次 Resume 即可恢复，未绑定时无操作。",
           "example": "void Example(Foundation::IUdper& endpoint) { endpoint.Pause(); }"
         }
       },
@@ -3940,7 +3944,7 @@ window.DocumentsSnapshot = {
     {
       "id": "fd-964cb6d9238d21c64f2d",
       "name": "IUdper::Resume",
-      "description": "恢复接收并同步交付当前缓存。",
+      "description": "恢复普通 UDP 数据报的接收回调。",
       "api": {
         "C++": {
           "kind": "method",
@@ -3949,7 +3953,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 423,
+              "line": 426,
               "condition": "",
               "declaration": "void Resume();",
               "parameters": [],
@@ -3964,9 +3968,9 @@ window.DocumentsSnapshot = {
           ],
           "members": [],
           "errors": [],
-          "threading": "在网络实例所属线程调用。常规通知由该线程驱动 Update 时派发。",
+          "threading": "只能在驱动该网络实例 Update 的主线程调用。",
           "lifetime": "调用方持有回调对象，绑定期间保持地址稳定。Foundation 持有管道，终态回调前解除绑定。对象析构或网络实例退出时本端静默解绑。",
-          "usage": "在所属线程同步派发调用时已完整入队的消息，不受常规 Update 单轮预算限制。同一实例的接收回调内调用时由外层派发继续处理，避免递归。再次暂停、关闭、解绑或异常会中断交付。异常时当前消息已消费。返回后重新确认对象仍有效。 未绑定时无操作。",
+          "usage": "Resume 返回前不会同步触发 OnReceive。端点仍有效时，已缓存的数据报无需等新包到达，常规 Update 按入队顺序分批派发，每轮每端点最多 16 个数据报，时间预算用完时留待后续更新。普通 UDP 不保证网络传输顺序，也不补发已丢弃的数据报。重复调用 Resume 效果相同，未绑定时无操作。",
           "example": "void Example(Foundation::IUdper& endpoint) { endpoint.Resume(); }"
         }
       },
@@ -3985,7 +3989,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 424,
+              "line": 427,
               "condition": "",
               "declaration": "UInt16 LocalPort() const;",
               "parameters": [],
@@ -4021,7 +4025,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 426,
+              "line": 429,
               "condition": "",
               "declaration": "virtual void OnClosed();",
               "parameters": [],
@@ -4057,7 +4061,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 406,
+              "line": 410,
               "condition": "",
               "declaration": "class IUdper : public IUdpSocket {\npublic:\n    ~IUdper() override;\n};",
               "parameters": [],
@@ -4087,7 +4091,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 429,
+              "line": 432,
               "condition": "",
               "declaration": "class IReliableUdpSocket : public ISocket {\npublic:\n    IReliableUdpSocket();\n    IReliableUdpSocket(const IReliableUdpSocket&) = delete;\n    IReliableUdpPipe* const& _Pipe;\n};",
               "parameters": [],
@@ -4115,7 +4119,7 @@ window.DocumentsSnapshot = {
     {
       "id": "fd-fcbd48f3e246d0898702",
       "name": "IReliableUdper::OnReceive",
-      "description": "收到一条可靠有序消息。",
+      "description": "收到一条完整的可靠有序 UDP 消息。",
       "api": {
         "C++": {
           "kind": "method",
@@ -4124,7 +4128,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 447,
+              "line": 450,
               "condition": "",
               "declaration": "virtual void OnReceive(const void* data, int size) = 0;",
               "parameters": [
@@ -4162,9 +4166,9 @@ window.DocumentsSnapshot = {
           ],
           "members": [],
           "errors": [],
-          "threading": "由网络实例所属线程在 Update 或 Resume 内串行调用。",
-          "lifetime": "调用方持有回调对象，绑定期间保持地址稳定。Foundation 持有管道，终态回调前解除绑定。对象析构或网络实例退出时本端静默解绑。 回调参数只在当前调用内借用。",
-          "usage": "回调中使用 data 和 size，需延后处理时复制字节。每次回调一条完整消息。关闭或再次暂停可中断后续交付。",
+          "threading": "由主线程在驱动网络实例的 Update 时串行派发。",
+          "lifetime": "调用方持有回调对象，绑定期间保持地址稳定。Foundation 持有管道，终态回调前解除绑定。对象析构或网络实例退出时本端静默解绑。回调参数只在当前调用内借用。",
+          "usage": "每次回调交付一条已重组的完整消息，需延后处理时复制字节。Pause 暂停后续回调，Resume 返回前不会同步触发 OnReceive。常规 Update 按消息顺序分批交付。再次暂停或关闭可中断后续交付。回调抛出异常时，当前消息已出队，不会重放。",
           "example": "struct Peer final : Foundation::IReliableUdper {\n    int lastSize = 0;\n    void OnReceive(const void*, int size) override { lastSize = size; }\n};"
         }
       },
@@ -4183,7 +4187,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 448,
+              "line": 451,
               "condition": "",
               "declaration": "bool Send(const void* data, int size) const;",
               "parameters": [
@@ -4247,7 +4251,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 451,
+              "line": 454,
               "condition": "",
               "declaration": "void Close() const;",
               "parameters": [],
@@ -4274,7 +4278,7 @@ window.DocumentsSnapshot = {
     {
       "id": "fd-1254c822a925ad12a472",
       "name": "IReliableUdper::Pause",
-      "description": "暂停本对象后续接收回调。",
+      "description": "暂停本连接后续的可靠 UDP 消息回调。",
       "api": {
         "C++": {
           "kind": "method",
@@ -4283,7 +4287,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 459,
+              "line": 460,
               "condition": "",
               "declaration": "void Pause();",
               "parameters": [],
@@ -4298,9 +4302,9 @@ window.DocumentsSnapshot = {
           ],
           "members": [],
           "errors": [],
-          "threading": "在网络实例所属线程调用。常规通知由该线程驱动 Update 时派发。",
+          "threading": "只能在驱动该网络实例 Update 的主线程调用。",
           "lifetime": "调用方持有回调对象，绑定期间保持地址稳定。Foundation 持有管道，终态回调前解除绑定。对象析构或网络实例退出时本端静默解绑。",
-          "usage": "暂停本对象的 OnReceive，继续驱动 Update。发送、网络接收、有限缓冲和终态通知继续。可靠传输继续确认、重传和保活。 未绑定时无操作。",
+          "usage": "只暂停 OnReceive。底层收发、确认、重组、重传和保活继续，连接建立、失败和断开等通知仍可随 Update 派发。接收缓存有上限，积压时接收窗口会限制发送端继续传输。暂停期间仍要驱动 Update。若在暂停时处理断开事件，未交付的消息会被丢弃。重复调用 Pause 不叠加，一次 Resume 即可恢复，未绑定时无操作。",
           "example": "void Example(Foundation::IReliableUdper& endpoint) { endpoint.Pause(); }"
         }
       },
@@ -4310,7 +4314,7 @@ window.DocumentsSnapshot = {
     {
       "id": "fd-0adcaa44d71b00b12761",
       "name": "IReliableUdper::Resume",
-      "description": "恢复接收并同步交付当前缓存。",
+      "description": "恢复可靠 UDP 完整消息的接收回调。",
       "api": {
         "C++": {
           "kind": "method",
@@ -4319,7 +4323,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 460,
+              "line": 461,
               "condition": "",
               "declaration": "void Resume();",
               "parameters": [],
@@ -4334,9 +4338,9 @@ window.DocumentsSnapshot = {
           ],
           "members": [],
           "errors": [],
-          "threading": "在网络实例所属线程调用。常规通知由该线程驱动 Update 时派发。",
+          "threading": "只能在驱动该网络实例 Update 的主线程调用。",
           "lifetime": "调用方持有回调对象，绑定期间保持地址稳定。Foundation 持有管道，终态回调前解除绑定。对象析构或网络实例退出时本端静默解绑。",
-          "usage": "在所属线程同步派发调用时已完整入队的消息，不受常规 Update 单轮预算限制。同一实例的接收回调内调用时由外层派发继续处理，避免递归。再次暂停、关闭、解绑或异常会中断交付。异常时当前消息已消费。返回后重新确认对象仍有效。 未绑定时无操作。",
+          "usage": "Resume 返回前不会同步触发 OnReceive。连接仍有效时，已缓存的完整消息无需等新消息到达，常规 Update 按可靠传输顺序分批派发，每轮每连接最多 16 条消息，时间预算用完时留待后续更新。再次暂停、关闭或解绑会中断后续交付。重复调用 Resume 效果相同，未绑定时无操作。",
           "example": "void Example(Foundation::IReliableUdper& endpoint) { endpoint.Resume(); }"
         }
       },
@@ -4355,7 +4359,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 461,
+              "line": 462,
               "condition": "",
               "declaration": "UInt16 LocalPort() const;",
               "parameters": [],
@@ -4391,7 +4395,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 462,
+              "line": 463,
               "condition": "",
               "declaration": "std::string RemoteIp() const;",
               "parameters": [],
@@ -4427,7 +4431,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 463,
+              "line": 464,
               "condition": "",
               "declaration": "int RemotePort() const;",
               "parameters": [],
@@ -4463,7 +4467,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 464,
+              "line": 465,
               "condition": "",
               "declaration": "bool IsActiveConnect() const;",
               "parameters": [],
@@ -4499,7 +4503,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 465,
+              "line": 466,
               "condition": "",
               "declaration": "bool IsConnected() const;",
               "parameters": [],
@@ -4535,7 +4539,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 467,
+              "line": 468,
               "condition": "",
               "declaration": "virtual void OnConnected();",
               "parameters": [],
@@ -4571,7 +4575,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 468,
+              "line": 469,
               "condition": "",
               "declaration": "virtual void OnConnectFailed();",
               "parameters": [],
@@ -4607,7 +4611,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 469,
+              "line": 470,
               "condition": "",
               "declaration": "virtual void OnDisconnected();",
               "parameters": [],
@@ -4643,7 +4647,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 440,
+              "line": 443,
               "condition": "",
               "declaration": "class IReliableUdper : public IReliableUdpSocket {\npublic:\n    ~IReliableUdper() override;\n};",
               "parameters": [],
@@ -4673,7 +4677,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 482,
+              "line": 483,
               "condition": "",
               "declaration": "UInt16 LocalPort() const;",
               "parameters": [],
@@ -4709,7 +4713,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 485,
+              "line": 486,
               "condition": "",
               "declaration": "virtual IReliableUdper* OnMallocReliableUdper(const std::string& remoteIp, UInt16 remotePort) = 0;",
               "parameters": [
@@ -4768,7 +4772,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 486,
+              "line": 487,
               "condition": "",
               "declaration": "virtual void OnError(IReliableUdper* udper) = 0;",
               "parameters": [
@@ -4816,7 +4820,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 488,
+              "line": 489,
               "condition": "",
               "declaration": "virtual void OnRelease() = 0;",
               "parameters": [],
@@ -4852,7 +4856,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 490,
+              "line": 491,
               "condition": "",
               "declaration": "virtual void Release();",
               "parameters": [],
@@ -4888,7 +4892,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 472,
+              "line": 473,
               "condition": "",
               "declaration": "class IReliableUdpServer {\npublic:\n    IReliableUdpServer();\n    IReliableUdpServer(const IReliableUdpServer&) = delete;\n    virtual ~IReliableUdpServer();\n    IAccepter* const& _Accepter;\n};",
               "parameters": [],
@@ -4925,7 +4929,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 493,
+              "line": 494,
               "condition": "",
               "declaration": "enum class eReliableUdpSessionPolicy : std::uint8_t {\n    Fixed,   // Share the instance's 512 passive session slots.\n    Dynamic  // Allocate on confirmation without consuming fixed slots.\n};",
               "parameters": [],
@@ -4968,7 +4972,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 520,
+              "line": 521,
               "condition": "",
               "declaration": "virtual bool LaunchUdper(IUdper* udper, const std::string& localIp = \"0.0.0.0\", UInt16 localPort = 0) = 0;",
               "parameters": [
@@ -5043,7 +5047,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 521,
+              "line": 522,
               "condition": "",
               "declaration": "virtual bool LaunchReliableUdper(IReliableUdper* udper, const std::string& host, UInt16 port) = 0;",
               "parameters": [
@@ -5118,7 +5122,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 522,
+              "line": 523,
               "condition": "",
               "declaration": "virtual bool LaunchReliableUdpServer(IReliableUdpServer* server, const std::string& listenIp, UInt16 listenPort) = 0;",
               "parameters": [
@@ -5165,7 +5169,7 @@ window.DocumentsSnapshot = {
               ]
             },
             {
-              "line": 528,
+              "line": 529,
               "condition": "",
               "declaration": "bool LaunchReliableUdpServer(IReliableUdpServer* server, const std::string& listenIp, UInt16 listenPort, eReliableUdpSessionPolicy policy);",
               "parameters": [
@@ -5259,7 +5263,7 @@ window.DocumentsSnapshot = {
           "source": "FoundationApi/INetApi.h",
           "signatures": [
             {
-              "line": 533,
+              "line": 534,
               "condition": "",
               "declaration": "class IDynamicReliableUdpServerApi : public INetApi",
               "parameters": [],

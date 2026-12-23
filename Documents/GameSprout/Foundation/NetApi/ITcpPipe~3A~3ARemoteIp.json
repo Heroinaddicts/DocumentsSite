@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 53,
+          "line": 57,
           "condition": "",
           "declaration": "virtual std::string RemoteIp() const = 0;",
           "parameters": [],

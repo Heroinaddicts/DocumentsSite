@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 280,
+          "line": 284,
           "condition": "",
           "declaration": "template<typename T>\nvoid RegistTcpSessionEventCallback(const eTcpSessionEvent ev, std::function<void(T* const)> fun);",
           "parameters": [

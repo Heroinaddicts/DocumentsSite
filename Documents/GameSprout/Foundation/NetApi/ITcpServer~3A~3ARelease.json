@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 358,
+          "line": 362,
           "condition": "",
           "declaration": "virtual void Release();",
           "parameters": [],

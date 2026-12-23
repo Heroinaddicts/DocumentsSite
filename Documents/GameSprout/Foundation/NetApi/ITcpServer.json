@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 340,
+          "line": 344,
           "condition": "",
           "declaration": "class ITcpServer {\npublic:\n    ITcpServer();\n    virtual ~ITcpServer();\n    IAccepter* const& _Accepter;\n};",
           "parameters": [],

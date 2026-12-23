@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 472,
+          "line": 473,
           "condition": "",
           "declaration": "class IReliableUdpServer {\npublic:\n    IReliableUdpServer();\n    IReliableUdpServer(const IReliableUdpServer&) = delete;\n    virtual ~IReliableUdpServer();\n    IAccepter* const& _Accepter;\n};",
           "parameters": [],

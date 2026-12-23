@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 451,
+          "line": 454,
           "condition": "",
           "declaration": "void Close() const;",
           "parameters": [],

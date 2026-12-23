@@ -1,7 +1,7 @@
 {
   "id": "fd-978fbeca25b73f357447",
   "name": "IPipe::Pause",
-  "description": "请求暂停接收处理。",
+  "description": "暂停当前管道的后续 OnReceive 回调。",
   "order": 4,
   "api": {
     "C++": {
@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 35,
+          "line": 39,
           "condition": "",
           "declaration": "virtual void Pause() = 0;",
           "parameters": [],
@@ -26,10 +26,10 @@
       ],
       "members": [],
       "errors": [],
-      "threading": "在网络实例所属线程调用，避免跨线程操作借用的管道。",
-      "lifetime": "管道由传输层持有。调用可能触发回调并解绑，后续操作前重新检查绑定。",
-      "usage": "无返回值。当前普通 TCP 管道实现为空操作，SSH 通道支持暂停。调用方不能依赖它保证回调停用。对普通 UDP 和可靠 UDP，仅暂停 OnReceive。网络收发、可靠性处理和终态通知仍继续。",
-      "example": "using PauseFn = decltype(&Foundation::IPipe::Pause);"
+      "threading": "只能在驱动该网络实例 Update 的主线程调用。",
+      "lifetime": "管道由传输层持有，仅在当前绑定有效时借用。解绑后不得继续使用原管道。",
+      "usage": "原生 TCP、普通 UDP 和可靠 UDP 均只暂停接收回调。底层收发、连接和关闭通知继续，可靠 UDP 的确认、重组、重传和保活也继续。接收缓存有上限，暂停期间仍要驱动 Update。若在暂停时处理终态，未交付的数据会被丢弃。重复调用不叠加，一次 Resume 即可恢复。",
+      "example": "void PauseInput(Foundation::IPipe& pipe) {\n    pipe.Pause();\n}"
     }
   }
 }

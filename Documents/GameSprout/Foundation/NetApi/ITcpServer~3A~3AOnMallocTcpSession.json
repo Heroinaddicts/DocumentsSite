@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 354,
+          "line": 358,
           "condition": "",
           "declaration": "virtual ITcpSession* OnMallocTcpSession(const std::string& remoteIp, const UInt16 remotePort) = 0;",
           "parameters": [

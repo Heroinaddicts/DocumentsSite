@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 355,
+          "line": 359,
           "condition": "",
           "declaration": "virtual void OnError(ITcpSession* session) = 0;",
           "parameters": [

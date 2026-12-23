@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 482,
+          "line": 483,
           "condition": "",
           "declaration": "UInt16 LocalPort() const;",
           "parameters": [],

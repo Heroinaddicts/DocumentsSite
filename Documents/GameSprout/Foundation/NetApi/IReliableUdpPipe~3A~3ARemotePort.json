@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 389,
+          "line": 393,
           "condition": "",
           "declaration": "virtual int RemotePort() const = 0;",
           "parameters": [],

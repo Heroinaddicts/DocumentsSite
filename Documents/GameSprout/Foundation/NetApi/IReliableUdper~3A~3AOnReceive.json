@@ -1,7 +1,7 @@
 {
   "id": "fd-fcbd48f3e246d0898702",
   "name": "IReliableUdper::OnReceive",
-  "description": "收到一条可靠有序消息。",
+  "description": "收到一条完整的可靠有序 UDP 消息。",
   "order": 66,
   "api": {
     "C++": {
@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 447,
+          "line": 450,
           "condition": "",
           "declaration": "virtual void OnReceive(const void* data, int size) = 0;",
           "parameters": [
@@ -49,9 +49,9 @@
       ],
       "members": [],
       "errors": [],
-      "threading": "由网络实例所属线程在 Update 或 Resume 内串行调用。",
-      "lifetime": "调用方持有回调对象，绑定期间保持地址稳定。Foundation 持有管道，终态回调前解除绑定。对象析构或网络实例退出时本端静默解绑。 回调参数只在当前调用内借用。",
-      "usage": "回调中使用 data 和 size，需延后处理时复制字节。每次回调一条完整消息。关闭或再次暂停可中断后续交付。",
+      "threading": "由主线程在驱动网络实例的 Update 时串行派发。",
+      "lifetime": "调用方持有回调对象，绑定期间保持地址稳定。Foundation 持有管道，终态回调前解除绑定。对象析构或网络实例退出时本端静默解绑。回调参数只在当前调用内借用。",
+      "usage": "每次回调交付一条已重组的完整消息，需延后处理时复制字节。Pause 暂停后续回调，Resume 返回前不会同步触发 OnReceive。常规 Update 按消息顺序分批交付。再次暂停或关闭可中断后续交付。回调抛出异常时，当前消息已出队，不会重放。",
       "example": "struct Peer final : Foundation::IReliableUdper {\n    int lastSize = 0;\n    void OnReceive(const void*, int size) override { lastSize = size; }\n};"
     }
   }

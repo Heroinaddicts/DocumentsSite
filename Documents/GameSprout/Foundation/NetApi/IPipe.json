@@ -1,7 +1,7 @@
 {
   "id": "fd-a61341fb55689b072068",
   "name": "IPipe",
-  "description": "为传输管道定义接收控制与关闭操作。",
+  "description": "为传输管道定义接收回调的暂停、恢复和关闭操作。",
   "order": 36,
   "api": {
     "C++": {
@@ -20,10 +20,10 @@
       ],
       "members": [],
       "errors": [],
-      "threading": "",
-      "lifetime": "",
-      "usage": "管道由提供方管理，调用方只在绑定有效期内借用。不同实现的暂停行为有差异。",
-      "example": "Foundation::IPipe* pipe = nullptr;"
+      "threading": "只能在驱动该网络实例 Update 的主线程调用。",
+      "lifetime": "管道由传输层持有，仅在当前绑定有效时借用。解绑后不得继续使用原管道。",
+      "usage": "原生 TCP、普通 UDP 和可靠 UDP 共用接收控制接口。Pause 只暂停后续 OnReceive，网络收发和连接生命周期继续。Resume 只解除暂停，返回前不会同步触发 OnReceive。继续驱动 Update，已缓存的数据会按各自的传输规则分批交付。",
+      "example": "void SetReceiving(Foundation::IPipe& pipe, bool enabled) {\n    if (enabled) pipe.Resume();\n    else pipe.Pause();\n}"
     }
   }
 }

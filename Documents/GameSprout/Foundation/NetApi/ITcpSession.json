@@ -11,7 +11,7 @@
       "source": "FoundationApi/INetApi.h",
       "signatures": [
         {
-          "line": 81,
+          "line": 85,
           "condition": "",
           "declaration": "class ITcpSession : public ITcpSocket {\npublic:\n    virtual ~ITcpSession();\n    ITcpSession();\n    ITcpSession(const ITcpSession&) = delete;\n    ITcpSession(ITcpSession&&) = delete;\n};",
           "parameters": [],
