@@ -1,0 +1,52 @@
+{
+  "id": "goengine-gfoundationapi-idbrows-scan",
+  "name": "IDbRows.Scan",
+  "description": "把当前行按列顺序转换到目标变量。",
+  "order": 20,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IDbRows.Scan",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IDbProxyApi.go",
+      "signatures": [
+        {
+          "line": 4,
+          "condition": "",
+          "declaration": "Scan(dest ...any) error",
+          "parameters": [
+            {
+              "name": "dest",
+              "type": "...any",
+              "required": false,
+              "defaultValue": null,
+              "description": "目标指针列表，数量等于列数，每项非 nil。",
+              "nullable": false,
+              "unit": "",
+              "constraints": [],
+              "direction": "out"
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "error",
+              "description": "成功为 nil，失败描述游标、列数或具体列转换错误。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未成功 Next、列数不同、目标无效或转换越界",
+          "effect": "返回错误，不推进游标。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "连接建立后由调用方负责 Release。保持排队请求依赖的数据和回调有效，结果在主循环处理。",
+      "usage": "先 Next。每列提供一个可写指针。中途转换失败时更早的列可能已经写入。",
+      "example": "for rows.Next() {\n    var id int64\n    var name string\n    if err := rows.Scan(&id, &name); err != nil { return }\n}"
+    }
+  }
+}

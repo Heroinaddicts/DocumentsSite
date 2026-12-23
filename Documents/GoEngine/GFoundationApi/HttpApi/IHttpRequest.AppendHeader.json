@@ -1,0 +1,52 @@
+{
+  "id": "goengine-gfoundationapi-ihttprequest-appendheader",
+  "name": "IHttpRequest.AppendHeader",
+  "description": "按名称设置一项请求头。",
+  "order": 140,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IHttpRequest.AppendHeader",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IHttpApi.go",
+      "signatures": [
+        {
+          "line": 37,
+          "condition": "",
+          "declaration": "AppendHeader(key string, value string)",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": "HTTP 头字段名。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": "单个字段值。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "客户端请求发送后由框架异步处理。服务器由创建者持有，并在模块 Release 时 Close。",
+      "usage": "同一拼写的键重复设置时最后一个值生效。保持键名大小写一致，避免在底层规范化时产生冲突。",
+      "example": "req.AppendHeader(\"Accept\", \"application/json\")"
+    }
+  }
+}

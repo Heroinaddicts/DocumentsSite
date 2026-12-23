@@ -1,0 +1,41 @@
+{
+  "id": "goengine-gfoundationapi-ihttprequest-removeheader",
+  "name": "IHttpRequest.RemoveHeader",
+  "description": "移除发送前配置的指定请求头。",
+  "order": 150,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IHttpRequest.RemoveHeader",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IHttpApi.go",
+      "signatures": [
+        {
+          "line": 39,
+          "condition": "",
+          "declaration": "RemoveHeader(key string)",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": "与设置时大小写相同的头字段名。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "客户端请求发送后由框架异步处理。服务器由创建者持有，并在模块 Release 时 Close。",
+      "usage": "按设置时使用的键名精确删除，未设置的键无需处理。底层传输仍可能添加默认头部。",
+      "example": "req.AppendHeader(\"X-Mode\", \"preview\")\nreq.RemoveHeader(\"X-Mode\")"
+    }
+  }
+}

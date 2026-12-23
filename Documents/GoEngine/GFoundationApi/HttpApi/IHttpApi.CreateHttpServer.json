@@ -1,0 +1,35 @@
+{
+  "id": "goengine-gfoundationapi-ihttpapi-createhttpserver",
+  "name": "IHttpApi.CreateHttpServer",
+  "description": "创建尚未绑定端口的服务器对象。",
+  "order": 380,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IHttpApi.CreateHttpServer",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IHttpApi.go",
+      "signatures": [
+        {
+          "line": 114,
+          "condition": "",
+          "declaration": "CreateHttpServer() IHttpServer",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "IHttpServer",
+              "description": "新的 HTTP 服务器，调用者负责 Close。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "客户端请求发送后由框架异步处理。服务器由创建者持有，并在模块 Release 时 Close。",
+      "usage": "创建后依次注册路由、检查监听结果并保存实例。失败退出和模块释放时均应关闭实例。",
+      "example": "s := api.GetHttpApi().CreateHttpServer()\nif err := s.Handle(\"GET\", \"/items/{id}\", func(r GFoundationApi.HttpServerRequest) {\n    s.Reply(r.ID, 200, nil, []byte(r.PathParams[\"id\"]))\n}); err != nil { s.Close(); return }\nif err := s.Listen(\"127.0.0.1\", 0, GFoundationApi.HttpServerOptions{}); err != nil {\n    s.Close()\n    return\n}\nm.server = s"
+    }
+  }
+}

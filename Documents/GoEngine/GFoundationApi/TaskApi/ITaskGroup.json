@@ -1,0 +1,29 @@
+{
+  "id": "goengine-gfoundationapi-itaskgroup",
+  "name": "ITaskGroup",
+  "description": "并发启动一组任务并汇总结果。",
+  "order": 40,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "GFoundationApi.ITaskGroup",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/ITaskApi.go",
+      "signatures": [
+        {
+          "line": 7,
+          "condition": "",
+          "declaration": "type ITaskGroup interface",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "任务和捕获的数据保持有效至执行结束。关闭时不要在主循环等待需要下一轮 Update 才能派发的回调。",
+      "usage": "一次性使用。先登记，再启动。已启动后不要继续添加或复用同组。",
+      "example": "group := api.GetTaskApi().CreateTaskGroup()\ngroup.AddTask(func() (bool, any) { return true, []byte(\"done\") }, onCompleted)\ngroup.SetAllCompletedCallback(onGroup)\ngroup.Start()"
+    }
+  }
+}

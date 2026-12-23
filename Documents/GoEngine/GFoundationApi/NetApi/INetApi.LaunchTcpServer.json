@@ -1,0 +1,91 @@
+{
+  "id": "goengine-gfoundationapi-inetapi-launchtcpserver",
+  "name": "INetApi.LaunchTcpServer",
+  "description": "同步绑定 TCP 地址，异步派发接入会话。",
+  "order": 220,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.INetApi.LaunchTcpServer",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/INetApi.go",
+      "signatures": [
+        {
+          "line": 54,
+          "condition": "",
+          "declaration": "LaunchTcpServer(ip string, port uint16, accepted func(session ITcpSession), err func(err error)) ITcpServer",
+          "parameters": [
+            {
+              "name": "ip",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": "本机绑定地址，例如 127.0.0.1。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "port",
+              "type": "uint16",
+              "required": true,
+              "defaultValue": null,
+              "description": "本地监听端口。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "0",
+                  "description": "由系统挑选空闲端口。"
+                }
+              ],
+              "direction": "in"
+            },
+            {
+              "name": "accepted",
+              "type": "func(session ITcpSession)",
+              "required": true,
+              "defaultValue": null,
+              "description": "接收新会话的处理器，应在这里配置回调或关闭不需要的会话。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "err",
+              "type": "func(err error)",
+              "required": true,
+              "defaultValue": null,
+              "description": "绑定失败时同步通知，运行中的 Accept 错误经主循环派发。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "ITcpServer",
+              "description": "成功返回监听句柄，失败返回 nil。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "绑定失败",
+          "effect": "调用非空错误处理器并返回 nil。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "会话和监听器由创建方管理。模块退出前分别关闭仍持有的端点，回调中引用的状态须保持有效。",
+      "usage": "绑定失败可在返回前调用错误回调。主循环先执行 accepted，再通知该会话连接结果。",
+      "example": "server := api.GetNetApi().LaunchTcpServer(\"127.0.0.1\", 0, func(s GFoundationApi.ITcpSession) {\n    s.SetReceivedCallback(onBytes)\n}, func(err error) { api.Log(GFoundationApi.LogError, err.Error()) })\nif server == nil { return }"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "goengine-gfoundationapi-imodule-initialize",
+  "name": "IModule.Initialize",
+  "description": "为单个模块建立启动所需状态。",
+  "order": 160,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IModule.Initialize",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/GFoundationApi.go",
+      "signatures": [
+        {
+          "line": 40,
+          "condition": "",
+          "declaration": "Initialize(api GFoundationApi) bool",
+          "parameters": [
+            {
+              "name": "api",
+              "type": "GFoundationApi",
+              "required": true,
+              "defaultValue": null,
+              "description": "宿主传入的公共接口，使用期间由宿主持有。",
+              "nullable": false,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示初始化完成，之后由宿主恰好释放一次。false 时自身不会收到 Release。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "返回 false",
+          "effect": "宿主终止启动，不进入正常更新循环。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "宿主持有接口及模块实例。Release 返回后不得再使用本模块保留的宿主资源。",
+      "usage": "按模块清单顺序执行。失败时在返回前自行回收已取得的部分资源。",
+      "example": "func (m *Module) Initialize(api GFoundationApi.GFoundationApi) bool {\n    m.server = api.GetHttpApi().CreateHttpServer()\n    return m.server != nil\n}"
+    }
+  }
+}

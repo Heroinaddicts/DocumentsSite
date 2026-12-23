@@ -1,0 +1,35 @@
+{
+  "id": "goengine-gfoundationapi-gfoundationapi-gettimerapi",
+  "name": "GFoundationApi.GetTimerApi",
+  "description": "取得宿主的主循环定时器接口。",
+  "order": 70,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.GFoundationApi.GetTimerApi",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/GFoundationApi.go",
+      "signatures": [
+        {
+          "line": 14,
+          "condition": "",
+          "declaration": "GetTimerApi() ITimerApi",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "ITimerApi",
+              "description": "由当前宿主提供的 ITimerApi，插件无需销毁接口本身。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "宿主持有接口及模块实例。Release 返回后不得再使用本模块保留的宿主资源。",
+      "usage": "按回调与目标登记。退出时用同一对标识停止。",
+      "example": "timerApi := api.GetTimerApi()\ntimerApi.StopTimer(onTick, m)"
+    }
+  }
+}

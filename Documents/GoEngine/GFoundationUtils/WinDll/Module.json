@@ -1,0 +1,29 @@
+{
+  "id": "goengine-client-module",
+  "name": "Module",
+  "description": "表示同一 Windows 宿主中另一个 DLL 对外提供的模块代理。",
+  "order": 30,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "client.Module",
+      "header": "GFoundationUtils/WinDll/Client",
+      "source": "GFoundationUtils/WinDll/Client/ModulesWindows.go",
+      "signatures": [
+        {
+          "line": 19,
+          "condition": "GOOS=windows && CGO_ENABLED=1",
+          "declaration": "type Module struct",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "DLL 初始化时配置插件导出。跨模块查询和调用均在宿主主循环执行。",
+      "lifetime": "代理由适配器缓存，不应自行构造或释放，不能在目标 DLL 卸载后调用。",
+      "usage": "通过 api.GetModule 查询，或在 Adapter.Wrap 中接收该代理。配置了自定义包装时，查询结果可能是包装类型。插件只使用已约定的扩展，生命周期方法由宿主驱动。",
+      "example": "peer, ok := api.GetModule(\"RedisTest\").(*client.Module)\nif !ok || !peer.Has(\"MemoryDone\") { return }"
+    }
+  }
+}

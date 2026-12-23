@@ -1,0 +1,52 @@
+{
+  "id": "goengine-gfoundationapi-ihttprequest-appendparam",
+  "name": "IHttpRequest.AppendParam",
+  "description": "按名称设置一个 URL 查询参数。",
+  "order": 130,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IHttpRequest.AppendParam",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IHttpApi.go",
+      "signatures": [
+        {
+          "line": 35,
+          "condition": "",
+          "declaration": "AppendParam(key string, value string)",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": "查询参数名。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": "查询参数值。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "客户端请求发送后由框架异步处理。服务器由创建者持有，并在模块 Release 时 Close。",
+      "usage": "传入未经转义的键和值。发送时与 URL 原有查询串合并并编码，同名参数由最后设置的值覆盖。",
+      "example": "req.AppendParam(\"keyword\", \"测试 1\")"
+    }
+  }
+}

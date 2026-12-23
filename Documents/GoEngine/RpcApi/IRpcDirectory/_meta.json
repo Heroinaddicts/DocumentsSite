@@ -1,6 +1,0 @@
-{
-  "id": "goengine-rpcapi-irpcdirectory",
-  "name": "IRpcDirectory",
-  "description": "本机服务发现目录的端口与释放。",
-  "order": 3
-}

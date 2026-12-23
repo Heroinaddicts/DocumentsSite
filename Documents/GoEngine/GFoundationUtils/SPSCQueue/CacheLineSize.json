@@ -1,0 +1,29 @@
+{
+  "id": "goengine-gfoundationutils-cachelinesize",
+  "name": "CacheLineSize",
+  "description": "给队列的读写状态设置填充间隔，取值为 64 字节。",
+  "order": 10,
+  "api": {
+    "Go": {
+      "kind": "constant",
+      "symbol": "GFoundationUtils.CacheLineSize",
+      "header": "GFoundationUtils",
+      "source": "GFoundationUtils/SPSCQueue.go",
+      "signatures": [
+        {
+          "line": 8,
+          "condition": "",
+          "declaration": "const CacheLineSize = 64",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "常量可在任意线程使用。",
+      "lifetime": "编译期常量，无需释放。",
+      "usage": "该值是布局使用的编译期常量，不提供运行机器的硬件探测结果。",
+      "example": "const padding = GFoundationUtils.CacheLineSize\nvar block [padding]byte\n_ = block"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "id": "goengine-group-taskapi",
+  "name": "TaskApi",
+  "order": 40,
+  "description": "有序任务、并发任务组和主循环完成通知。"
+}

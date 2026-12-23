@@ -1,0 +1,35 @@
+{
+  "id": "goengine-rpcbinding-context-done",
+  "name": "Context.Done",
+  "description": "判断请求是否已经结束。",
+  "order": 12,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "rpc.Context.Done",
+      "header": "GFoundationUtils/Rpc",
+      "source": "GFoundationUtils/Rpc/Bind.go",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "Done() bool",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "取消、过期、已完成或断开后为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在线绑定与回调在 GFoundation 主循环执行。离线元数据读取不依赖宿主，避免并发修改。",
+      "lifetime": "每次请求独有。异步工作回到主循环后再完成，取消、超时或断开后失效。",
+      "usage": "延迟处理前跳过已失效的上下文，并检查最终回复是否成功。",
+      "example": "value := ctx.Done()\n_ = value"
+    }
+  }
+}

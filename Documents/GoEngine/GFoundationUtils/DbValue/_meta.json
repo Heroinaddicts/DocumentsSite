@@ -1,0 +1,6 @@
+{
+  "id": "goengine-group-dbvalue",
+  "name": "DbValue",
+  "order": 50,
+  "description": "通过 GFoundationUtils/DbValue 包将数据库单列的值转换到目标指针。"
+}

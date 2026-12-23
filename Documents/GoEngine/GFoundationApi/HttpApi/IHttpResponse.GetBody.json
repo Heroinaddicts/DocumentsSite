@@ -1,0 +1,35 @@
+{
+  "id": "goengine-gfoundationapi-ihttpresponse-getbody",
+  "name": "IHttpResponse.GetBody",
+  "description": "读取当前尚未消费的响应正文。",
+  "order": 50,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IHttpResponse.GetBody",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IHttpApi.go",
+      "signatures": [
+        {
+          "line": 17,
+          "condition": "",
+          "declaration": "GetBody() []byte",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "[]byte",
+              "description": "剩余字节的切片。没有可读数据时可能为 nil。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "返回切片可能引用接收缓冲区，调用方保留数据前应复制。",
+      "usage": "未设置流式回调时读取已收取的全部正文。流式处理已消费的前缀不会再次出现，读取错误时可能只收到部分内容。",
+      "example": "if resp.GetError() == nil {\n    saved := append([]byte(nil), resp.GetBody()...)\n    _ = saved\n}"
+    }
+  }
+}

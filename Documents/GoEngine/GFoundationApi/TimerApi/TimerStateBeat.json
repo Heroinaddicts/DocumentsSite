@@ -1,0 +1,29 @@
+{
+  "id": "goengine-gfoundationapi-timerstatebeat",
+  "name": "TimerStateBeat",
+  "description": "状态 1，计时器到期执行一次业务回调。",
+  "order": 20,
+  "api": {
+    "Go": {
+      "kind": "constant",
+      "symbol": "GFoundationApi.TimerStateBeat",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/ITImerApi.go",
+      "signatures": [
+        {
+          "line": 5,
+          "condition": "",
+          "declaration": "TimerStateBeat   uint8 = 1",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "编译期 uint8 常量，在 TimerCallback 的 state 参数中比较。",
+      "usage": "count 从零开始。若主循环延迟，过期的中间时隙可被跳过。",
+      "example": "if state == GFoundationApi.TimerStateBeat { api.Log(GFoundationApi.LogTrace, \"timer Beat\") }"
+    }
+  }
+}

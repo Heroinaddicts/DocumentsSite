@@ -1,6 +1,6 @@
 {
   "id": "goengine-root",
   "name": "GoEngine",
-  "description": "GoEngine 的 GFoundation 插件开发接口。RPC 由宿主主循环驱动。",
+  "description": "Go 插件开发文档。GFoundationApi 定义插件生命周期与宿主服务，GFoundationUtils 提供可按需导入的通用工具。",
   "order": 2
 }

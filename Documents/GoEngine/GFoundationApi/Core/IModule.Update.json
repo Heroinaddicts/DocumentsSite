@@ -1,0 +1,41 @@
+{
+  "id": "goengine-gfoundationapi-imodule-update",
+  "name": "IModule.Update",
+  "description": "在宿主的每轮主循环中推进模块。",
+  "order": 200,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IModule.Update",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/GFoundationApi.go",
+      "signatures": [
+        {
+          "line": 44,
+          "condition": "",
+          "declaration": "Update(api GFoundationApi)",
+          "parameters": [
+            {
+              "name": "api",
+              "type": "GFoundationApi",
+              "required": true,
+              "defaultValue": null,
+              "description": "宿主传入的公共接口，使用期间由宿主持有。",
+              "nullable": false,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "宿主持有接口及模块实例。Release 返回后不得再使用本模块保留的宿主资源。",
+      "usage": "每轮只处理有界工作。不要在主循环等待异步结果，耗时工作交给任务接口。",
+      "example": "func (m *Module) Update(api GFoundationApi.GFoundationApi) {\n    if m.pending { m.pending = false; api.Log(GFoundationApi.LogTrace, \"change applied\") }\n}"
+    }
+  }
+}

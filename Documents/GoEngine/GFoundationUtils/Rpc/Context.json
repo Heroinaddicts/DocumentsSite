@@ -1,0 +1,29 @@
+{
+  "id": "goengine-rpcbinding-context-context",
+  "name": "Context",
+  "description": "读取调用者、访问范围与有效期的最小接口。",
+  "order": 9,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "rpc.Context",
+      "header": "GFoundationUtils/Rpc",
+      "source": "GFoundationUtils/Rpc/Bind.go",
+      "signatures": [
+        {
+          "line": 17,
+          "condition": "",
+          "declaration": "type Context interface",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在线绑定与回调在 GFoundation 主循环执行。离线元数据读取不依赖宿主，避免并发修改。",
+      "lifetime": "每次请求独有。异步工作回到主循环后再完成，取消、超时或断开后失效。",
+      "usage": "处理器从此读取已核验的请求上下文，使用独立的 Reply 完成调用。",
+      "example": "catalog := rpc.NewCatalog(\"Echo\")\nerr := rpc.Register(catalog, \"Echo\", func(ctx rpc.Context, req rpc.Object, reply rpc.Reply[rpc.Object]) {\n    if !ctx.Done() { reply.Success(req) }\n}, rpc.Access(\"Internal\"))\nif err != nil { return false }"
+    }
+  }
+}

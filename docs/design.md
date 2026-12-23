@@ -56,6 +56,19 @@
 
 类型页汇总本类型与直属成员实际引用的定义。同一源码、同一目录的结构体、枚举和别名列入「自定义数据结构」，其他同位置接口和回调另列。跨源码或跨目录的定义列入「公共类型」，基类单独展示。局部结构的字段还可引入其他类型，页面标注其引用来源并对循环去重。定义页的「引用此类型」列出直接使用方。公共头文件中的无关类型不会随整份文件加入。
 
+## Go 类型与成员导航
+
+GoEngine 按对插件公开的模块分组。`GFoundationApi / Core` 放置宿主入口、模块生命周期和日志等级，网络、定时器、任务、数据库代理、HTTP、Redis 和 RPC 各有独立子集。`GFoundationUtils` 下按功能或子包归档可选工具。`GFoundationApi.GetRpcApi` 属于宿主类型，取得的 `IRpcApi` 归入 `RpcApi`，可选绑定工具放在 `GFoundationUtils / Rpc`。项目和目录名称仅用于导航。
+
+生成索引时按项目、导入路径、包名和接收者匹配 Go 方法。同一个包可跨文件或子集声明方法。例如 `rpc.Catalog.Markdown` 和 `rpc.Catalog` 分处两个源文件。静态快照、发布清单和编辑器响应均包含以下两张表。
+
+| 键 | 内容 |
+| --- | --- |
+| `goMembers[类型ID]` | 直属方法的文档 ID 数组。结构体字段保存在类型文档的 `api.Go.members` 中 |
+| `goReferences[使用方ID].types` | 从类型拼写到定义文档 ID 的映射，保留 `api.IRpcNode` 这样的包别名 |
+
+服务端解析参数、返回值、字段、类型声明和泛型约束，按源文件解析导入别名。没有明确别名时，只对当前项目下能唯一定位的包名和类型建立链接。泛型形参、内置类型、缺失或冲突的定义保留原文。说明文字和示例不参与匹配。页面按同包同目录的结构体、相关接口和其他目录的公共类型汇总，并从定义页反查使用方。
+
 ## Hosting RPC
 
 [RegisterBuild 示例](examples/RegisterBuild.json) 对应 Hosting 的 `HostingServices/HostingDeploy/BuildRegistry.go`。以 `api.RPC` 为根读取，字段定义见 [Schema 的 RPC 部分](../schema/api.schema.json#/$defs/RPC)。Hosting 使用 TCP + UTF-8 JSON v1。连接上的 `id` 用于关联响应，业务幂等键在具体请求字段中定义。文档 ID、连接请求号和业务 ID 彼此独立。

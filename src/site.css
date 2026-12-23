@@ -337,6 +337,17 @@ kbd { padding: 0 6px; font-size: 12px; border-radius: 4px; border: 1px solid var
 .list-item .glyph-right { color: var(--muted); }
 .list-item + .list-item { border-top: 1px solid var(--edge); }
 .list-item:hover { background: var(--rail); }
+.project-group { padding: 18px; border: 1px solid var(--edge); border-radius: 10px; margin-bottom: 16px; }
+.project-group p { margin-top: 7px; line-height: 1.75; }
+.group-title, .group-link { display: flex; align-items: center; gap: 9px; }
+.group-title { font-size: 16px; font-weight: 600; }
+.group-title .glyph-open { color: var(--green); }
+.group-title small, .group-link small { margin-left: auto; font-weight: 400; font-variant-numeric: tabular-nums; }
+.group-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 8px; margin-top: 14px; }
+.group-link { font-size: 13px; font-weight: 500; background: var(--rail); padding: 11px 12px; border-radius: 7px; }
+.group-link svg, .group-title .glyph-right { color: var(--muted); }
+.group-link:hover { background: var(--hover); }
+.group-title:hover, .group-link:hover, .group-link:hover svg { color: var(--green); }
 
 .graph {
   border: 1px solid var(--edge);

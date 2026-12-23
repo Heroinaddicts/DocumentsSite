@@ -1,0 +1,40 @@
+{
+  "id": "goengine-gfoundationutils-spscqueue-trypop",
+  "name": "SPSCQueue.TryPop",
+  "description": "进行一次与 Pop 相同的出队尝试。",
+  "order": 70,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationUtils.SPSCQueue.TryPop",
+      "header": "GFoundationUtils",
+      "source": "GFoundationUtils/SPSCQueue.go",
+      "signatures": [
+        {
+          "line": 138,
+          "condition": "",
+          "declaration": "func (q *SPSCQueue[T]) TryPop() (T, bool)",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "T",
+              "description": "已取出的队首值，失败时为 T 的零值。"
+            },
+            {
+              "name": "",
+              "type": "bool",
+              "description": "成功取到时为 true，否则为 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "生产侧 Push 通过自旋锁串行写入。仅允许一个消费方调用 Pop 系列。",
+      "lifetime": "通过 NewSPSCQueue 初始化，使用期间不要复制队列。入队复制元素值，其中的指针和切片仍可能共享。",
+      "usage": "适合在主循环按次消费，不等待新的数据到达。未取到时可在之后重试。",
+      "example": "q := GFoundationUtils.NewSPSCQueue[int](4)\nq.Push(7)\nif n, ok := q.TryPop(); ok { _ = n }"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "goengine-rpcbinding-description",
+  "name": "Description",
+  "description": "为方法添加文档摘要。",
+  "order": 24,
+  "api": {
+    "Go": {
+      "kind": "function",
+      "symbol": "rpc.Description",
+      "header": "GFoundationUtils/Rpc",
+      "source": "GFoundationUtils/Rpc/Bind.go",
+      "signatures": [
+        {
+          "line": 144,
+          "condition": "",
+          "declaration": "func Description(text string) Option",
+          "parameters": [
+            {
+              "name": "text",
+              "type": "string",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "文档的功能说明。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "Option",
+              "description": "交由 Register 处理的配置函数。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在线绑定与回调在 GFoundation 主循环执行。离线元数据读取不依赖宿主，避免并发修改。",
+      "lifetime": "元数据归当前插件的 Catalog 管理。在线使用期间保持处理器及其依赖有效。",
+      "usage": "多次指定时保留最后一次设置。",
+      "example": "option := rpc.Description(\"回显 JSON 对象\")"
+    }
+  }
+}

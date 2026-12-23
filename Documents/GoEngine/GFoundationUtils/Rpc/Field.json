@@ -1,0 +1,66 @@
+{
+  "id": "goengine-rpcbinding-field",
+  "name": "Field",
+  "description": "描述请求或响应结构中的单个字段。",
+  "order": 39,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "rpc.Field",
+      "header": "GFoundationUtils/Rpc",
+      "source": "GFoundationUtils/Rpc/Schema.go",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "type Field struct",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Name",
+          "type": "string",
+          "value": "",
+          "description": "字段路径。"
+        },
+        {
+          "name": "Type",
+          "type": "string",
+          "value": "",
+          "description": "字段类型。"
+        },
+        {
+          "name": "Description",
+          "type": "string",
+          "value": "",
+          "description": "字段含义。"
+        },
+        {
+          "name": "Required",
+          "type": "bool",
+          "value": "",
+          "description": "是否必须提供。"
+        },
+        {
+          "name": "Min",
+          "type": "string",
+          "value": "",
+          "description": "下界原文。"
+        },
+        {
+          "name": "Max",
+          "type": "string",
+          "value": "",
+          "description": "上界原文。"
+        }
+      ],
+      "errors": [],
+      "threading": "在线绑定与回调在 GFoundation 主循环执行。离线元数据读取不依赖宿主，避免并发修改。",
+      "lifetime": "元数据归当前插件的 Catalog 管理。在线使用期间保持处理器及其依赖有效。",
+      "usage": "嵌套路径通过点号和 [] 表示。非结构体的根值使用 $。",
+      "example": "for _, field := range spec.Request { _ = field.Required }"
+    }
+  }
+}

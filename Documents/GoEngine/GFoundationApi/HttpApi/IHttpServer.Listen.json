@@ -1,0 +1,84 @@
+{
+  "id": "goengine-gfoundationapi-ihttpserver-listen",
+  "name": "IHttpServer.Listen",
+  "description": "同步绑定数字 IP 和端口并开始接收 HTTP 请求。",
+  "order": 310,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IHttpServer.Listen",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IHttpApi.go",
+      "signatures": [
+        {
+          "line": 99,
+          "condition": "",
+          "declaration": "Listen(ip string, port uint16, options HttpServerOptions) error",
+          "parameters": [
+            {
+              "name": "ip",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": "数字 IPv4 或 IPv6 地址，不接受主机名。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "port",
+              "type": "uint16",
+              "required": true,
+              "defaultValue": null,
+              "description": "TCP 监听端口。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "0",
+                  "description": "由操作系统分配可用端口。"
+                }
+              ],
+              "direction": "in"
+            },
+            {
+              "name": "options",
+              "type": "HttpServerOptions",
+              "required": true,
+              "defaultValue": null,
+              "description": "当前监听器参数，零值字段使用默认配置。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "error",
+              "description": "成功返回 nil，参数或绑定失败返回对应错误。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "服务器已启动、已关闭，或配置含负值",
+          "effect": "返回错误。"
+        },
+        {
+          "when": "IP 不是数字地址或端口无法绑定",
+          "effect": "返回解析或监听错误。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "客户端请求发送后由框架异步处理。服务器由创建者持有，并在模块 Release 时 Close。",
+      "usage": "仅需本机访问时使用回环地址。端口设为 0 后调用 LocalPort 获取实际端口。首次绑定失败可在关闭前修正参数重试。",
+      "example": "if err := s.Handle(\"GET\", \"/items/{id}\", func(r GFoundationApi.HttpServerRequest) {\n    s.Reply(r.ID, 200, nil, []byte(r.PathParams[\"id\"]))\n}); err != nil { s.Close(); return }\nif err := s.Listen(\"127.0.0.1\", 0, GFoundationApi.HttpServerOptions{}); err != nil {\n    s.Close()\n    return\n}\nm.server = s"
+    }
+  }
+}

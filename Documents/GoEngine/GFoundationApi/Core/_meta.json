@@ -1,0 +1,6 @@
+{
+  "id": "goengine-group-core",
+  "name": "Core",
+  "order": 10,
+  "description": "宿主能力入口、日志级别、模块工厂及生命周期。"
+}

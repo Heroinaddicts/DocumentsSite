@@ -1,0 +1,6 @@
+{
+  "id": "goengine-group-redisapi",
+  "name": "RedisApi",
+  "order": 70,
+  "description": "Redis 独占连接、读写、脚本与关闭通知。"
+}

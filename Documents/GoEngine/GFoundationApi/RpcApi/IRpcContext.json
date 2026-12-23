@@ -1,0 +1,29 @@
+{
+  "id": "goengine-rpcapi-irpccontext-irpccontext",
+  "name": "IRpcContext",
+  "description": "入站请求的身份和一次性回复上下文。",
+  "order": 59,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "GFoundationApi.IRpcContext",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IRpcApi.go",
+      "signatures": [
+        {
+          "line": 59,
+          "condition": "",
+          "declaration": "type IRpcContext interface",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程使用。回调由宿主驱动，异步工作完成后回到主循环操作接口。",
+      "lifetime": "仅对应一次入站调用，可暂存至异步工作结束。失效后不能再次回复。",
+      "usage": "允许异步持有，回主循环后检查 Done。",
+      "example": "func echo(ctx GFoundationApi.IRpcContext, params []byte) {\n    ctx.Reply(params, \"OK\", \"\")\n}"
+    }
+  }
+}

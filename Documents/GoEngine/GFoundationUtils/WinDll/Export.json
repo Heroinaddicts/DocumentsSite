@@ -1,0 +1,67 @@
+{
+  "id": "goengine-client-export",
+  "name": "Export",
+  "description": "在 Windows 插件初始化时注册本 DLL 唯一的模块工厂。",
+  "order": 20,
+  "api": {
+    "Go": {
+      "kind": "function",
+      "symbol": "client.Export",
+      "header": "GFoundationUtils/WinDll/Client",
+      "source": "GFoundationUtils/WinDll/Client/ExportWindows.go",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "GOOS=windows && CGO_ENABLED=1",
+          "declaration": "import api \"GFoundationApi\"\n\nfunc Export(factory api.GetModule, extensions ...string) *Adapter",
+          "parameters": [
+            {
+              "name": "factory",
+              "type": "api.GetModule",
+              "required": true,
+              "defaultValue": null,
+              "description": "创建 GFoundationApi.IModule 的模块工厂函数。",
+              "nullable": false,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "extensions",
+              "type": "...string",
+              "required": false,
+              "defaultValue": null,
+              "description": "可选的扩展方法名，必须对应实际存在的导出无参方法，返回一个 int 或一至两个 bool。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "*Adapter",
+              "description": "本 DLL 的适配器，可用于设置 Wrap。普通插件可忽略返回值。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "工厂为 nil 或在同一个 DLL 重复注册",
+          "effect": "触发 panic。"
+        },
+        {
+          "when": "扩展名称或签名与实际方法不一致",
+          "effect": "注册时不检查，调用扩展时可能触发 panic。"
+        }
+      ],
+      "threading": "在 Windows 插件包初始化时执行一次。",
+      "lifetime": "适配器由插件包持有直至 DLL 卸载。使用切片展开传入扩展名时，后续不要修改原切片。",
+      "usage": "在启用 cgo 的 Windows 插件入口导入 GFoundationUtils/WinDll/Client，包名 client。按 c-shared 方式构建，宿主调用 Initialize 前完成注册。无需扩展时只传 GetModule 即可。",
+      "example": "func init() {\n    client.Export(GetModule, \"MemoryDone\")\n}"
+    }
+  }
+}

@@ -56,7 +56,7 @@
   // The published map decides which tokens are links. Preserve the exact source
   // text when selecting, copying, or reading a signature without styling.
   function typeText(parent, text, context, source = context?.id, linkedOnly = false) {
-    const parts = window.DocumentsCpp.parts(text, context?.cpp.lookup(source));
+    const parts = window.DocumentsTypes.parts(text, context?.references.lookup(source), context?.language);
     if (linkedOnly && !parts.some(part => part.id)) return false;
     for (const part of parts) {
       if (typeof part === 'string') parent.append(part);
@@ -123,18 +123,19 @@
     if (!detail.childElementCount) detail.textContent = '—';
   }
 
-  // Use the indexed JSON documents for navigation, never parse C++ source text.
+  // Use the indexed JSON documents for navigation, never infer symbols from prose.
   function typeDirectory(parent, version, relations) {
     const { members, route } = relations;
     const entries = members.map(item => {
-      const cpp = item.api['C++'];
-      const name = cpp.symbol.slice(version.symbol.length + 2);
-      const tokens = [name, cpp.symbol, item.name, item.description, kindLabel(cpp.kind)];
-      for (const signature of cpp.signatures) {
+      const entryVersion = item.api[relations.language];
+      const name = relations.language === 'Go' ? entryVersion.symbol.split('.').at(-1) :
+        entryVersion.symbol.slice(version.symbol.length + 2);
+      const tokens = [name, entryVersion.symbol, item.name, item.description, kindLabel(entryVersion.kind)];
+      for (const signature of entryVersion.signatures) {
         tokens.push(signature.condition);
         for (const param of [...signature.parameters, ...signature.returns]) tokens.push(param.name, param.type);
       }
-      return { item, cpp, name, text: tokens.join('\n').toLowerCase() };
+      return { item, entryVersion, name, text: tokens.join('\n').toLowerCase() };
     });
     const section = append(parent, 'section', 'type-directory');
     section.setAttribute('aria-label', '类型成员');
@@ -150,7 +151,7 @@
     const header = append(list, 'div', 'member-row member-columns');
     for (const title of ['成员与参数', '返回类型', '功能说明']) append(header, 'span', '', title);
     const empty = append(section, 'p', 'note', '没有匹配的成员');
-    const groups = new Set(entries.map(entry => entry.cpp.kind));
+    const groups = new Set(entries.map(entry => entry.entryVersion.kind));
     let active = '';
     const controls = new Map();
     for (const group of ['', ...groups]) {
@@ -165,31 +166,36 @@
       controls.set(group, { tab, count });
     }
     for (const entry of entries) {
-      const { item, cpp, name } = entry;
+      const { item, entryVersion, name } = entry;
       const row = append(list, 'div', 'member-row');
       entry.link = row;
       const label = append(row, 'div', 'member-name');
-      const callable = ['method', 'function', 'callback'].includes(cpp.kind);
-      const [sig] = cpp.signatures;
+      const callable = ['method', 'function', 'callback'].includes(entryVersion.kind);
+      const [sig] = entryVersion.signatures;
       const signature = append(label, 'code');
       const method = append(signature, 'a', 'member-link');
       method.href = route(item.id);
-      method.title = cpp.symbol;
+      method.title = entryVersion.symbol;
       append(method, 'strong', '', name);
-      if (cpp.signatures.length > 1) {
-        append(label, 'span', 'count', cpp.signatures.length + ' 个重载');
+      if (entryVersion.signatures.length > 1) {
+        append(label, 'span', 'count', entryVersion.signatures.length + (relations.language === 'Go' ? ' 个签名' : ' 个重载'));
       } else if (callable) {
         const params = append(signature, 'span', '', '(');
         sig.parameters.forEach((param, i) => {
           if (i) params.append(', ');
+          if (relations.language === 'Go') {
+            if (param.name) params.append(param.name + ' ');
+            typeText(params, param.type, relations, item.id);
+            return;
+          }
           const shown = typeText(params, param.type, relations, item.id, Boolean(param.name));
           if (shown && param.name) params.append(' ');
           params.append(param.name);
         });
         params.append(')');
       }
-      if (cpp.kind !== 'method') append(label, 'span', 'tag', kindLabel(cpp.kind));
-      const returns = new Set(cpp.signatures.map(s => s.returns.map(r => r.type).join(', ')).filter(Boolean));
+      if (entryVersion.kind !== 'method') append(label, 'span', 'tag', kindLabel(entryVersion.kind));
+      const returns = new Set(entryVersion.signatures.map(s => s.returns.map(r => r.type).join(', ')).filter(Boolean));
       const result = append(row, 'code', 'member-return');
       typeText(result, [...returns].join(' / ') || '—', relations, item.id);
       append(row, 'span', 'member-description', item.description || '—');
@@ -199,12 +205,12 @@
       const terms = query.value.trim().toLowerCase().split(/\s+/);
       const counts = new Map();
       let visible = 0;
-      for (const { link, cpp, text } of entries) {
+      for (const { link, entryVersion, text } of entries) {
         const matches = terms.every(term => text.includes(term));
-        link.hidden = !matches || Boolean(active && active !== cpp.kind);
+        link.hidden = !matches || Boolean(active && active !== entryVersion.kind);
         if (!link.hidden) visible++;
         if (matches) {
-          for (const key of ['', cpp.kind]) counts.set(key, (counts.get(key) || 0) + 1);
+          for (const key of ['', entryVersion.kind]) counts.set(key, (counts.get(key) || 0) + 1);
         }
       }
       for (const [key, { tab, count }] of controls) {
@@ -278,23 +284,23 @@
   function displayVersion(parent, language, version, relations) {
     parent.replaceChildren();
     if (language === 'RPC') return rpc.display(parent, version);
-    const context = language === 'C++' ? relations : null;
-    const cpp = context?.cpp;
-    const directory = cpp && ['type', 'enum', 'alias'].includes(version.kind);
+    const context = relations.references ? relations : null;
+    const references = context?.references;
+    const directory = references && ['type', 'enum', 'alias'].includes(version.kind);
     const sections = [];
     const info = append(parent, 'div', 'api-meta');
     if (version.symbol) append(info, 'code', 'symbol-name', version.symbol);
-    if (language === 'C++' && relations.owner) {
-      const owner = append(info, 'a', 'owner-link', '所属类型 ' + relations.owner.api['C++'].symbol);
+    if (relations.owner) {
+      const owner = append(info, 'a', 'owner-link', '所属类型 ' + relations.owner.api[language].symbol);
       owner.href = relations.route(relations.owner.id);
     }
     if (version.header) {
       const header = append(info, 'span', '', headerLabel(language) + ' ');
       append(header, 'code', '', version.header);
     }
-    if (cpp?.bases.length) {
+    if (references?.bases.length) {
       const baseList = append(info, 'span', 'base-list', '继承自 ');
-      for (const [i, base] of cpp.bases.entries()) {
+      for (const [i, base] of references.bases.entries()) {
         if (i) baseList.append('、');
         const a = append(baseList, 'a', 'type-link');
         a.href = relations.route(base.id);
@@ -302,7 +308,7 @@
       }
     }
     let declarations = parent;
-    if (directory && (relations.members.length || version.members.length || cpp.bases.length)) {
+    if (directory && (relations.members.length || version.members.length || references.bases.length)) {
       const [sig] = version.signatures;
       const location = version.source + (sig.line === null ? '' : ':' + sig.line);
       declarations = append(parent, 'details', 'type-source');
@@ -317,11 +323,16 @@
       const section = append(declarations, 'section', 'signature');
       const row = append(section, 'div', 'row');
       if (declarations !== parent && version.signatures.length === 1) row.hidden = true;
-      const label = version.signatures.length > 1 ? '重载 ' + (i + 1) + ' / ' + version.signatures.length : '声明';
+      const variants = language === 'Go' && version.signatures.length > 1;
+      const label = version.signatures.length > 1
+        ? (variants ? '签名 ' : '重载 ') + (i + 1) + ' / ' + version.signatures.length : '声明';
       append(row, 'h3', '', label);
-      if (version.source || sig.line !== null) {
-        const line = sig.line === null ? '' : version.source ? ':' + sig.line : '第 ' + sig.line + ' 行';
-        append(row, 'code', 'source-location', version.source + line);
+      // Go build variants can live in different files. Keep each line number
+      // next to its build condition instead of attributing all to the first file.
+      const source = variants && sig.condition ? '' : version.source;
+      if (source || sig.line !== null) {
+        const line = sig.line === null ? '' : source ? ':' + sig.line : '第 ' + sig.line + ' 行';
+        append(row, 'code', 'source-location', source + line);
       }
       if (sig.condition) append(section, 'p', 'condition', '适用条件　' + sig.condition);
       sourceBlock(section, sig.declaration, 'declaration', context);
@@ -345,9 +356,9 @@
     });
     if (directory) {
       for (const key of ['local', 'related', 'shared']) {
-        if (!cpp[key].length) continue;
-        const section = definitionList(parent, key, cpp[key], relations.route);
-        sections.push({ section, name: groupTitles[key], count: cpp[key].length });
+        if (!references[key].length) continue;
+        const section = definitionList(parent, key, references[key], relations.route);
+        sections.push({ section, name: groupTitles[key], count: references[key].length });
       }
       if (sections.length) jumpBar(sections[0].section, sections);
     }
@@ -371,7 +382,7 @@
       append(parent, 'h3', '', '调用示例');
       sourceBlock(parent, version.example, 'example');
     }
-    if (cpp?.usedBy.length) definitionList(parent, 'usedBy', cpp.usedBy, relations.route);
+    if (references?.usedBy.length) definitionList(parent, 'usedBy', references.usedBy, relations.route);
   }
 
   function bindJson(panel, item) {
@@ -403,7 +414,7 @@
     };
   }
 
-  function show(container, item, displayLanguage, onChange, relations) {
+  function show(container, item, displayLanguage, activateVersion) {
     const fragment = input('api-detail').content.cloneNode(true);
     const panel = fragment.querySelector('article');
     const tabs = panel.querySelector('.segmented');
@@ -411,7 +422,8 @@
     function activate(language) {
       for (const tab of tabs.children) tab.setAttribute('aria-pressed', String(tab.textContent === language));
       panel.querySelector('.api-kind').textContent = kindLabel(api[language].kind);
-      const overview = language === 'C++' && ['type', 'enum', 'alias'].includes(api[language].kind);
+      const relations = activateVersion(language);
+      const overview = Boolean(relations.references) && ['type', 'enum', 'alias'].includes(api[language].kind);
       panel.querySelector('h2').textContent = overview ? '类型概览' : '接口详情';
       panel.querySelector('.api-kind').hidden = overview && api[language].kind === 'type';
       displayVersion(panel.querySelector('.version-body'), language, api[language], relations);
@@ -419,7 +431,6 @@
     for (const name of Object.keys(api)) {
       button(tabs, name, () => {
         activate(name);
-        onChange(name);
       });
     }
     bindJson(panel, item);
@@ -621,15 +632,21 @@
     const symbol = field(grid, version, 'symbol', '完整符号名', { id: 'symbol', width: 4, code: true });
     field(grid, version, 'header', headerLabel(selected), { id: 'header', width: 3, code: true });
     const source = field(grid, version, 'source', '源码路径', { id: 'source', width: 3, code: true });
-    if (selected === 'C++') {
-      if (memberOwner) symbol.readOnly = source.readOnly = true;
-      const hint = append(grid, 'p', 'note span-6 type-hint',
-        '有方法的类型只填类型头，保留模板、类名和继承关系。字段填入成员表，方法和回调请在类型页点「新建成员」单独录入。');
+    if (selected === 'C++' || selected === 'Go') {
+      if (memberOwner?.language === selected) {
+        symbol.readOnly = true;
+        if (selected === 'Go') input('header').readOnly = true;
+        else source.readOnly = true;
+      }
+      const hint = append(grid, 'p', 'note span-6 type-hint', selected === 'Go'
+        ? '接口和结构体使用 包名.类型名，包路径填实际导入路径。公开字段填入成员表，方法请在类型页点「新建成员」单独录入。'
+        : '有方法的类型只填类型头，保留模板、类名和继承关系。字段填入成员表，方法和回调请在类型页点「新建成员」单独录入。');
       const sync = () => { hint.hidden = kind.value !== 'type'; };
       kind.addEventListener('change', sync);
       sync();
     }
-    collection(versionForm, 'signatures', version.signatures);
+    collection(versionForm, 'signatures', version.signatures, selected === 'Go'
+      ? { heading: '签名与适用条件', group: ['签名', groups.signatures[1]] } : {});
     collection(versionForm, 'members', version.members);
     collection(versionForm, 'errors', version.errors);
     const notes = append(versionForm, 'div', 'edit-grid');
@@ -649,7 +666,7 @@
       tab.setAttribute('aria-label', (exists ? '' : '添加 ') + name);
       tab.setAttribute('aria-pressed', String(name === selected));
     }
-    drop.hidden = included.size === 1 || Boolean(memberOwner && language === 'C++');
+    drop.hidden = included.size === 1 || memberOwner?.language === language;
     drop.textContent = '移除 ' + language;
     editVersion(versions[selected]);
   }
@@ -663,15 +680,19 @@
       versions[name] = api?.[name] ? structuredClone(api[name]) : emptyVersion(name);
     }
     if (owner) {
-      Object.assign(versions['C++'], { source: owner.source, header: owner.header, symbol: owner.symbol + '::' });
+      const { language, version } = owner;
+      Object.assign(versions[language], { kind: 'method', source: version.source, header: version.header,
+        symbol: version.symbol + (language === 'Go' ? '.' : '::') });
+      included.add(language);
     }
     switchTo(included.has(displayLanguage) ? displayLanguage : [...included][0] || languages[0]);
   }
 
   function setMemberName(name) {
-    const value = memberOwner.symbol + '::' + name;
-    versions['C++'].symbol = value;
-    if (selected === 'C++') input('symbol').value = value;
+    const { language, version } = memberOwner;
+    const value = version.symbol + (language === 'Go' ? '.' : '::') + name;
+    versions[language].symbol = value;
+    if (selected === language) input('symbol').value = value;
   }
 
   for (const name of languages) {

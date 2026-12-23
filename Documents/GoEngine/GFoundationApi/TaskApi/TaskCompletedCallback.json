@@ -1,0 +1,52 @@
+{
+  "id": "goengine-gfoundationapi-taskcompletedcallback",
+  "name": "TaskCompletedCallback",
+  "description": "在主循环处理一次任务的结果。",
+  "order": 20,
+  "api": {
+    "Go": {
+      "kind": "callback",
+      "symbol": "GFoundationApi.TaskCompletedCallback",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/ITaskApi.go",
+      "signatures": [
+        {
+          "line": 4,
+          "condition": "",
+          "declaration": "type TaskCompletedCallback func(success bool, context any)",
+          "parameters": [
+            {
+              "name": "success",
+              "type": "bool",
+              "required": true,
+              "defaultValue": null,
+              "description": "工作函数返回的成功标志。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "context",
+              "type": "any",
+              "required": true,
+              "defaultValue": null,
+              "description": "对应任务返回的结果。使用前检查具体类型。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "任务和捕获的数据保持有效至执行结束。关闭时不要在主循环等待需要下一轮 Update 才能派发的回调。",
+      "usage": "在工作返回后的 Update 中派发。组内任务的回调先于该任务计入汇总。",
+      "example": "func onCompleted(success bool, context any) {\n    if !success { return }\n    data, ok := context.([]byte)\n    if !ok { return }\n    _ = len(data)\n}"
+    }
+  }
+}

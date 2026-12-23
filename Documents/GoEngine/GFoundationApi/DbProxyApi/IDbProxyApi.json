@@ -1,0 +1,29 @@
+{
+  "id": "goengine-gfoundationapi-idbproxyapi",
+  "name": "IDbProxyApi",
+  "description": "异步创建数据库会话。",
+  "order": 100,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "GFoundationApi.IDbProxyApi",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IDbProxyApi.go",
+      "signatures": [
+        {
+          "line": 19,
+          "condition": "",
+          "declaration": "type IDbProxyApi interface",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "连接建立后由调用方负责 Release。保持排队请求依赖的数据和回调有效，结果在主循环处理。",
+      "usage": "当前支持 MySQL。通过完成回调取得会话后再查询。",
+      "example": "api.GetDbProxyApi().CreateDatabaseSession(GFoundationApi.DatabaseTypeMysql, host, 3306, user, password, dbName, onDbConnected)"
+    }
+  }
+}

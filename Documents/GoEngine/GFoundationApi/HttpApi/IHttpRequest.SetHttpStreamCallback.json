@@ -1,0 +1,41 @@
+{
+  "id": "goengine-gfoundationapi-ihttprequest-sethttpstreamcallback",
+  "name": "IHttpRequest.SetHttpStreamCallback",
+  "description": "设置增量读取响应正文的回调。",
+  "order": 220,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IHttpRequest.SetHttpStreamCallback",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IHttpApi.go",
+      "signatures": [
+        {
+          "line": 53,
+          "condition": "",
+          "declaration": "SetHttpStreamCallback(callback OnHttpStreamCallback)",
+          "parameters": [
+            {
+              "name": "callback",
+              "type": "OnHttpStreamCallback",
+              "required": true,
+              "defaultValue": null,
+              "description": "主循环流式处理函数，nil 表示不分段处理。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "客户端请求发送后由框架异步处理。服务器由创建者持有，并在模块 Release 时 Close。",
+      "usage": "在 Send 前注册。回调应尽快返回已消费字节数，未消费数据保留在缓冲区内。",
+      "example": "req.SetHttpStreamCallback(onStream)\nreq.SetHttpResponseCallback(onResponse)"
+    }
+  }
+}

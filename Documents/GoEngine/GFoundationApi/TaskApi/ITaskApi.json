@@ -1,0 +1,29 @@
+{
+  "id": "goengine-gfoundationapi-itaskapi",
+  "name": "ITaskApi",
+  "description": "提交独立任务或创建并发任务组。",
+  "order": 90,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "GFoundationApi.ITaskApi",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/ITaskApi.go",
+      "signatures": [
+        {
+          "line": 17,
+          "condition": "",
+          "declaration": "type ITaskApi interface",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "任务和捕获的数据保持有效至执行结束。关闭时不要在主循环等待需要下一轮 Update 才能派发的回调。",
+      "usage": "需要顺序时指定相同的非负 mask，无顺序要求使用 Unorder。",
+      "example": "api.GetTaskApi().PushTask(GFoundationApi.Unorder, func() (bool, any) { return true, []byte(\"done\") }, onCompleted)"
+    }
+  }
+}

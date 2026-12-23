@@ -1,0 +1,89 @@
+{
+  "id": "goengine-gfoundationapi-httpserveroptions",
+  "name": "HttpServerOptions",
+  "description": "为单个 HTTP 监听器指定并发、消息大小及超时限制。",
+  "order": 260,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "GFoundationApi.HttpServerOptions",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IHttpApi.go",
+      "signatures": [
+        {
+          "line": 64,
+          "condition": "",
+          "declaration": "type HttpServerOptions struct",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "MaxInFlight",
+          "type": "int",
+          "value": "",
+          "description": "并发请求上限，默认 128。覆盖读取正文、等待派发与回复及写出。超限返回 503。"
+        },
+        {
+          "name": "MaxHeaderBytes",
+          "type": "int",
+          "value": "",
+          "description": "传给 net/http.Server 的 MaxHeaderBytes，单位字节，默认 16 KiB。"
+        },
+        {
+          "name": "MaxBodyBytes",
+          "type": "int64",
+          "value": "",
+          "description": "单次请求正文上限，单位字节，默认 1 MiB。超限返回 413。"
+        },
+        {
+          "name": "MaxResponseBytes",
+          "type": "int64",
+          "value": "",
+          "description": "单次回复正文上限，单位字节，默认 1 MiB。超限时 Reply 返回 false。"
+        },
+        {
+          "name": "ReadHeaderTimeout",
+          "type": "time.Duration",
+          "value": "",
+          "description": "读取请求头的时限，默认 5 秒。"
+        },
+        {
+          "name": "ReadTimeout",
+          "type": "time.Duration",
+          "value": "",
+          "description": "读取请求头与请求体的总时限，默认 15 秒。"
+        },
+        {
+          "name": "ReplyTimeout",
+          "type": "time.Duration",
+          "value": "",
+          "description": "等待主循环派发与业务回复的时限，默认 10 秒。超时后可写的连接收到 504。"
+        },
+        {
+          "name": "WriteTimeout",
+          "type": "time.Duration",
+          "value": "",
+          "description": "写出响应的时限，默认 10 秒。等待业务回复结束后重新设置写截止时间。"
+        },
+        {
+          "name": "IdleTimeout",
+          "type": "time.Duration",
+          "value": "",
+          "description": "保持连接等待下一个请求的空闲时限，默认 60 秒。"
+        }
+      ],
+      "errors": [
+        {
+          "when": "任一字段为负数",
+          "effect": "Listen 返回错误，修正选项后可重试。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "选项按值传入。监听成功后修改原结构不会重配服务器。",
+      "usage": "Listen 按值读取选项。每个字段可单独使用零值选取默认值。按实际处理时间设置回复预算，给主循环派发留出时间。",
+      "example": "opts := GFoundationApi.HttpServerOptions{\n    MaxBodyBytes: 64 << 10,\n    ReplyTimeout: 3 * time.Second,\n}\nif err := s.Listen(\"127.0.0.1\", 0, opts); err != nil { s.Close(); return }"
+    }
+  }
+}

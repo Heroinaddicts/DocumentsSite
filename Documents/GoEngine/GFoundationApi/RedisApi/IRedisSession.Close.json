@@ -1,0 +1,29 @@
+{
+  "id": "goengine-gfoundationapi-iredissession-close",
+  "name": "IRedisSession.Close",
+  "description": "停止接单并在排队命令结束后关闭连接。",
+  "order": 110,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IRedisSession.Close",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IRedisApi.go",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "Close()",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "成功建立的会话由调用方 Close。关闭前已接受的命令仍可完成，保留回调依赖直至处理完毕。",
+      "usage": "可重复调用。关闭过程在后台完成，已注册的断开回调在主循环收到通知。",
+      "example": "redis.SetDisconnectedCallback(onDisconnected)\nredis.Close()"
+    }
+  }
+}

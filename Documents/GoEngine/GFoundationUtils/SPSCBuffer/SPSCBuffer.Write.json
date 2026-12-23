@@ -1,0 +1,68 @@
+{
+  "id": "goengine-gfoundationutils-spscbuffer-write",
+  "name": "SPSCBuffer.Write",
+  "description": "复制指定字节区间并按顺序追加到缓冲区。",
+  "order": 40,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationUtils.SPSCBuffer.Write",
+      "header": "GFoundationUtils",
+      "source": "GFoundationUtils/SPSCBuffer.go",
+      "signatures": [
+        {
+          "line": 46,
+          "condition": "",
+          "declaration": "func (r *SPSCBuffer) Write(data []byte, offset int, length int)",
+          "parameters": [
+            {
+              "name": "data",
+              "type": "[]byte",
+              "required": true,
+              "defaultValue": null,
+              "description": "源切片。长度为正时必须包含完整区间。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "required": true,
+              "defaultValue": null,
+              "description": "源切片中的起始下标。",
+              "nullable": null,
+              "unit": "字节",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "length",
+              "type": "int",
+              "required": true,
+              "defaultValue": null,
+              "description": "要复制的字节数。小于等于零时直接返回，忽略 offset。",
+              "nullable": null,
+              "unit": "字节",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "length 为正且 offset 为负或区间越界",
+          "effect": "触发 panic。"
+        }
+      ],
+      "threading": "仅生产方调用。写入可能等待活跃读者退出。",
+      "lifetime": "数据同步复制。返回后调用方可修改源切片。",
+      "usage": "正长度写入前检查 offset 和 length。尾部空间不足时写入可能等待读回调结束，然后整理或扩容。",
+      "example": "src := []byte(\"prefix:data\")\nbuf.Write(src, 7, 4)"
+    }
+  }
+}

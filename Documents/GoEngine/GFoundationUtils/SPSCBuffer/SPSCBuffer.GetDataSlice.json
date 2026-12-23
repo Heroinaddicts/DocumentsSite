@@ -1,0 +1,35 @@
+{
+  "id": "goengine-gfoundationutils-spscbuffer-getdataslice",
+  "name": "SPSCBuffer.GetDataSlice",
+  "description": "以切片方式借用全部未读字节，不复制或消费。",
+  "order": 80,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationUtils.SPSCBuffer.GetDataSlice",
+      "header": "GFoundationUtils",
+      "source": "GFoundationUtils/SPSCBuffer.go",
+      "signatures": [
+        {
+          "line": 222,
+          "condition": "",
+          "declaration": "func (r *SPSCBuffer) GetDataSlice() []byte",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "[]byte",
+              "description": "指向未读区间的切片，缓冲区为空时为 nil。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "消费方调用。切片使用完前应阻止可能影响内容的并发读写。",
+      "lifetime": "函数返回后内部读保护已经结束。不得写入、追加或跨下一次缓冲区变更保留该切片。",
+      "usage": "只在可保证访问期间缓冲区稳定时短暂读取。生产者可能整理或替换底层数组，并发保留改用 GetData。",
+      "example": "buf := GFoundationUtils.NewSPSCBuffer(1024, 512)\nbuf.Write([]byte(\"ab\"), 0, 2)\nview := buf.GetDataSlice()\n_ = bytes.Equal(view, []byte(\"ab\"))"
+    }
+  }
+}

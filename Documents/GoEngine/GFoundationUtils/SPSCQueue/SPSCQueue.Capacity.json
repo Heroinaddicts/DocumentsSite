@@ -1,0 +1,35 @@
+{
+  "id": "goengine-gfoundationutils-spscqueue-capacity",
+  "name": "SPSCQueue.Capacity",
+  "description": "读取创建队列时指定的每段容量。",
+  "order": 120,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationUtils.SPSCQueue.Capacity",
+      "header": "GFoundationUtils",
+      "source": "GFoundationUtils/SPSCQueue.go",
+      "signatures": [
+        {
+          "line": 174,
+          "condition": "",
+          "declaration": "func (q *SPSCQueue[T]) Capacity() int",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "int",
+              "description": "每段容纳的元素数，单位为个。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "生产侧 Push 通过自旋锁串行写入。仅允许一个消费方调用 Pop 系列。",
+      "lifetime": "通过 NewSPSCQueue 初始化，使用期间不要复制队列。入队复制元素值，其中的指针和切片仍可能共享。",
+      "usage": "该值在队列增长后保持不变，不能用它判断队列是否还能写入。",
+      "example": "q := GFoundationUtils.NewSPSCQueue[int](2)\nq.Push(1)\nq.Push(2)\nq.Push(3)\n_ = q.Capacity() // 仍为 2"
+    }
+  }
+}

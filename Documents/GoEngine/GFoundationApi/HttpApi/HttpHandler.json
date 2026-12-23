@@ -1,0 +1,46 @@
+{
+  "id": "goengine-gfoundationapi-httphandler",
+  "name": "HttpHandler",
+  "description": "接收匹配到已注册路由的 HTTP 请求快照。",
+  "order": 280,
+  "api": {
+    "Go": {
+      "kind": "callback",
+      "symbol": "GFoundationApi.HttpHandler",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IHttpApi.go",
+      "signatures": [
+        {
+          "line": 91,
+          "condition": "",
+          "declaration": "type HttpHandler func(request HttpServerRequest)",
+          "parameters": [
+            {
+              "name": "request",
+              "type": "HttpServerRequest",
+              "required": true,
+              "defaultValue": null,
+              "description": "独立请求快照，含回复所需的 ID。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "在 ReplyTimeout 内没有有效回复",
+          "effect": "请求过期，连接仍有效时服务器返回 504。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "监听器持有路由回调，可保留请求快照。关闭后跳过尚待派发的请求。",
+      "usage": "可在回调内直接调用 Reply，也可通过 ITaskApi 处理耗时工作并在主循环完成通知中回复。返回处理函数本身不会生成成功响应。",
+      "example": "var health GFoundationApi.HttpHandler = func(r GFoundationApi.HttpServerRequest) {\n    s.Reply(r.ID, 204, nil, nil)\n}\nif err := s.Handle(\"GET\", \"/health\", health); err != nil { s.Close(); return }"
+    }
+  }
+}

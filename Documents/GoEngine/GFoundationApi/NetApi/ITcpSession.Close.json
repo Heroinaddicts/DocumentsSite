@@ -1,0 +1,29 @@
+{
+  "id": "goengine-gfoundationapi-itcpsession-close",
+  "name": "ITcpSession.Close",
+  "description": "取消拨号或关闭 TCP 会话。",
+  "order": 150,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.ITcpSession.Close",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/INetApi.go",
+      "signatures": [
+        {
+          "line": 39,
+          "condition": "",
+          "declaration": "Close()",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "会话和监听器由创建方管理。模块退出前分别关闭仍持有的端点，回调中引用的状态须保持有效。",
+      "usage": "可重复调用，关闭后不能继续发送。拨号未完成时连接结果为 false。",
+      "example": "session.Close()"
+    }
+  }
+}

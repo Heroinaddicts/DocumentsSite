@@ -1,0 +1,90 @@
+{
+  "id": "goengine-gfoundationapi-httpserverrequest",
+  "name": "HttpServerRequest",
+  "description": "描述已完成读取、可交给业务处理的一份独立 HTTP 请求快照。",
+  "order": 270,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "GFoundationApi.HttpServerRequest",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IHttpApi.go",
+      "signatures": [
+        {
+          "line": 78,
+          "condition": "",
+          "declaration": "type HttpServerRequest struct",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "ID",
+          "type": "uint64",
+          "value": "",
+          "description": "交给原服务器 Reply 或 IsPending 的请求标识。"
+        },
+        {
+          "name": "Method",
+          "type": "string",
+          "value": "",
+          "description": "请求使用的 HTTP 方法。"
+        },
+        {
+          "name": "RequestURI",
+          "type": "string",
+          "value": "",
+          "description": "保留原始编码的请求目标，包括查询串。"
+        },
+        {
+          "name": "Path",
+          "type": "string",
+          "value": "",
+          "description": "解码后的 URL 路径。"
+        },
+        {
+          "name": "RawQuery",
+          "type": "string",
+          "value": "",
+          "description": "未解码的查询串，不含前导问号。"
+        },
+        {
+          "name": "PathParams",
+          "type": "map[string]string",
+          "value": "",
+          "description": "ServeMux 路径通配符名到匹配值的映射，无参数时可能为 nil。"
+        },
+        {
+          "name": "Host",
+          "type": "string",
+          "value": "",
+          "description": "请求中的主机信息，可能带端口，单独提供。"
+        },
+        {
+          "name": "RemoteAddr",
+          "type": "string",
+          "value": "",
+          "description": "直接连接的对端网络地址，通常含端口。"
+        },
+        {
+          "name": "Header",
+          "type": "http.Header",
+          "value": "",
+          "description": "独立复制的请求头，可通过 Get 读取字段。Host 见独立字段。"
+        },
+        {
+          "name": "Body",
+          "type": "[]byte",
+          "value": "",
+          "description": "读取完成的原始正文字节，可能为空。"
+        }
+      ],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "快照可在回调返回后保留。复制结构体会共享映射和正文切片，跨线程访问时保持只读。快照存活不会延长回复期限。",
+      "usage": "用收到快照的服务器和 ID 回复。读取原始地址时使用 RequestURI 或 RawQuery，按路由取值时使用 PathParams。",
+      "example": "var handler GFoundationApi.HttpHandler = func(r GFoundationApi.HttpServerRequest) {\n    id := r.PathParams[\"id\"]\n    s.Reply(r.ID, 200, nil, []byte(id))\n}\nif err := s.Handle(\"GET\", \"/items/{id}\", handler); err != nil { s.Close(); return }"
+    }
+  }
+}

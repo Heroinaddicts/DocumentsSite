@@ -1,0 +1,29 @@
+{
+  "id": "goengine-gfoundationapi-itcpsession",
+  "name": "ITcpSession",
+  "description": "主循环管理的一条 TCP 字节流连接。",
+  "order": 80,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "GFoundationApi.ITcpSession",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/INetApi.go",
+      "signatures": [
+        {
+          "line": 24,
+          "condition": "",
+          "declaration": "type ITcpSession interface",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "会话和监听器由创建方管理。模块退出前分别关闭仍持有的端点，回调中引用的状态须保持有效。",
+      "usage": "来自主动拨号或监听回调。配置连接、收包、断开回调，在不再需要时主动关闭。",
+      "example": "session := api.GetNetApi().LaunchTcpClient(\"127.0.0.1\", 9010)\nsession.SetConnectedCallback(onConnected)"
+    }
+  }
+}

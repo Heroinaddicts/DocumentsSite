@@ -1,0 +1,29 @@
+{
+  "id": "goengine-rpcapi-irpcnode-irpcnode",
+  "name": "IRpcNode",
+  "description": "一个可注册、发现、调用和发布的服务节点。",
+  "order": 66,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "GFoundationApi.IRpcNode",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IRpcApi.go",
+      "signatures": [
+        {
+          "line": 66,
+          "condition": "",
+          "declaration": "type IRpcNode interface",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程使用。回调由宿主驱动，异步工作完成后回到主循环操作接口。",
+      "lifetime": "插件持有节点，退出时在 Release 调用 Close。关闭会撤销剩余回调。",
+      "usage": "先 Handle，再 Launch。等待 Ready 后调用，退出时 Drain 和 Close。",
+      "example": "node := api.GetRpcApi().CreateNode()\nif err := node.Handle(\"Echo\", nil, echo); err != nil { return false }"
+    }
+  }
+}

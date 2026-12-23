@@ -1,0 +1,85 @@
+{
+  "id": "goengine-gfoundationapi-onhttpstreamcallback",
+  "name": "OnHttpStreamCallback",
+  "description": "在主循环分段读取响应数据，返回本次消费的字节数。",
+  "order": 80,
+  "api": {
+    "Go": {
+      "kind": "callback",
+      "symbol": "GFoundationApi.OnHttpStreamCallback",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IHttpApi.go",
+      "signatures": [
+        {
+          "line": 26,
+          "condition": "",
+          "declaration": "type OnHttpStreamCallback func(request IHttpRequest, data []byte, offset int, len int) int",
+          "parameters": [
+            {
+              "name": "request",
+              "type": "IHttpRequest",
+              "required": true,
+              "defaultValue": null,
+              "description": "对应请求。",
+              "nullable": false,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "data",
+              "type": "[]byte",
+              "required": true,
+              "defaultValue": null,
+              "description": "接收缓冲区，只读本次提供的范围。",
+              "nullable": false,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "required": true,
+              "defaultValue": null,
+              "description": "有效区间起点。",
+              "nullable": null,
+              "unit": "字节",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "len",
+              "type": "int",
+              "required": true,
+              "defaultValue": null,
+              "description": "本次可读长度。",
+              "nullable": null,
+              "unit": "字节",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "int",
+              "description": "消费的前缀字节数，取值为 0 到 len，含端点。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "返回负数或大于可读长度",
+          "effect": "缓冲区会触发 panic。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "data 仅在本次回调中有效，保留时复制有效区间。",
+      "usage": "仅处理 data[offset:offset+len]。返回 0 会保留这段数据，未消费部分可在后续通知或完成回调中读取。",
+      "example": "func onStream(req GFoundationApi.IHttpRequest, data []byte, offset, length int) int {\n    if req.IsCanceled() { return 0 }\n    chunk := append([]byte(nil), data[offset:offset+length]...)\n    return len(chunk)\n}"
+    }
+  }
+}

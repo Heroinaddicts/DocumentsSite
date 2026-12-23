@@ -1,0 +1,52 @@
+{
+  "id": "goengine-gfoundationapi-itcpsession-setreceivelimit",
+  "name": "ITcpSession.SetReceiveLimit",
+  "description": "限制连接可累计的未读字节数。",
+  "order": 140,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.ITcpSession.SetReceiveLimit",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/INetApi.go",
+      "signatures": [
+        {
+          "line": 38,
+          "condition": "",
+          "declaration": "SetReceiveLimit(maxPendingBytes int)",
+          "parameters": [
+            {
+              "name": "maxPendingBytes",
+              "type": "int",
+              "required": true,
+              "defaultValue": null,
+              "description": "未读缓冲字节上限，默认不限。",
+              "nullable": null,
+              "unit": "bytes",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "<= 0",
+                  "description": "关闭上限检查。"
+                }
+              ],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "增加一批读取数据将超限",
+          "effect": "连接被关闭。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "会话和监听器由创建方管理。模块退出前分别关闭仍持有的端点，回调中引用的状态须保持有效。",
+      "usage": "在接入或连接时设置，给连续到达的多帧留足空间。限制在后续读取时检查。",
+      "example": "session.SetReceiveLimit(1 << 20)"
+    }
+  }
+}

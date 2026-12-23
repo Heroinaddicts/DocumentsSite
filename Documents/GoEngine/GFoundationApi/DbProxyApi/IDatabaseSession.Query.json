@@ -1,0 +1,72 @@
+{
+  "id": "goengine-gfoundationapi-idatabasesession-query",
+  "name": "IDatabaseSession.Query",
+  "description": "按提交顺序执行参数化 SQL 并收集结果集。",
+  "order": 60,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IDatabaseSession.Query",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IDbProxyApi.go",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "Query(callback OnQueryCallback, query string, args ...any)",
+          "parameters": [
+            {
+              "name": "callback",
+              "type": "OnQueryCallback",
+              "required": true,
+              "defaultValue": null,
+              "description": "接收查询错误或结果集。传 nil 时仍执行查询。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": "SQL 文本，使用 ? 占位符传值。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "args",
+              "type": "...any",
+              "required": false,
+              "defaultValue": null,
+              "description": "按占位符顺序传入，可省略。参数列表及字节切片在提交时复制。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "会话已释放、参数转换失败或执行失败",
+          "effect": "通过查询回调报告错误，结果为 nil。"
+        },
+        {
+          "when": "结果超出限制",
+          "effect": "返回错误，不返回截断的结果。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "连接建立后由调用方负责 Release。保持排队请求依赖的数据和回调有效，结果在主循环处理。",
+      "usage": "同一连接逐条处理，后台执行期限 10 秒。默认最多 65536 行，字符串和字节载荷合计最多 32 MiB。请求队列容量 4096，满时提交可能等待。",
+      "example": "db.Query(onRows, \"SELECT id, name FROM items WHERE id = ?\", int64(7))"
+    }
+  }
+}

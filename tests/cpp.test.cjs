@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const cpp = require('../src/cpp.js');
+const cpp = require('../src/relations.js');
 const fs = require('node:fs');
 const vm = require('node:vm');
 

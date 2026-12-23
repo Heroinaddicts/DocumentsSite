@@ -1,0 +1,47 @@
+{
+  "id": "goengine-gfoundationapi-gfoundationapi-getlaunchargument",
+  "name": "GFoundationApi.GetLaunchArgument",
+  "description": "按键读取宿主的启动参数。",
+  "order": 120,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.GFoundationApi.GetLaunchArgument",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/GFoundationApi.go",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "GetLaunchArgument(name string) string",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": "启动参数键名，区分大小写。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "string",
+              "description": "返回字符串原值。键不存在、未指定值及显式空串均得到空字符串。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "宿主持有接口及模块实例。Release 返回后不得再使用本模块保留的宿主资源。",
+      "usage": "传不带 -- 的键名。--name=value 按首个等号切分，相同键以后出现的值为准。启动解析会输出键值，敏感数据应经其他渠道提供。",
+      "example": "path := api.GetLaunchArgument(\"config\")\nif path == \"\" { return }"
+    }
+  }
+}

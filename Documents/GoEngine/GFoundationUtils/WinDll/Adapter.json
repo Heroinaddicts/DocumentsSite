@@ -1,0 +1,42 @@
+{
+  "id": "goengine-client-adapter",
+  "name": "Adapter",
+  "description": "配置本 DLL 对外声明的模块扩展及本地对外部模块的包装方式。",
+  "order": 10,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "client.Adapter",
+      "header": "GFoundationUtils/WinDll/Client",
+      "source": "GFoundationUtils/WinDll/Client/ClientWindows.go",
+      "signatures": [
+        {
+          "line": 26,
+          "condition": "GOOS=windows && CGO_ENABLED=1",
+          "declaration": "type Adapter struct",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [
+        {
+          "name": "Exports",
+          "type": "[]string",
+          "value": "",
+          "description": "本 DLL 显式允许其他模块调用的无参扩展方法名，在 Export 时按顺序传入。"
+        },
+        {
+          "name": "Wrap",
+          "type": "func(*Module) GFoundationApi.IModule",
+          "value": "",
+          "description": "可选的代理包装函数。按扩展能力选择返回实现 IModule 的本地包装或原代理，未设置时直接使用原代理。"
+        }
+      ],
+      "errors": [],
+      "threading": "DLL 初始化时配置插件导出。跨模块查询和调用均在宿主主循环执行。",
+      "lifetime": "仅供 Windows 插件使用。适配器随 DLL 存活，模块代理只能在所属宿主和目标模块有效期间使用。",
+      "usage": "导入 GFoundationUtils/WinDll/Client，包名 client。使用 Export 返回的适配器，在查找其他模块前设置 Wrap。首次解析成功后会按名称缓存代理或包装结果。",
+      "example": "type workload struct { *client.Module }\n\nfunc init() {\n    adapter := client.Export(GetModule)\n    adapter.Wrap = func(peer *client.Module) GFoundationApi.IModule {\n        if peer.Has(\"MemoryDone\") { return &workload{peer} }\n        return peer\n    }\n}"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "goengine-gfoundationapi-ihttprequest-setbody",
+  "name": "IHttpRequest.SetBody",
+  "description": "设置请求正文的原始字节。",
+  "order": 160,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IHttpRequest.SetBody",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IHttpApi.go",
+      "signatures": [
+        {
+          "line": 41,
+          "condition": "",
+          "declaration": "SetBody(body []byte) error",
+          "parameters": [
+            {
+              "name": "body",
+              "type": "[]byte",
+              "required": true,
+              "defaultValue": null,
+              "description": "请求正文，nil 表示没有正文。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "error",
+              "description": "当前宿主直接赋值并返回 nil。调用方仍应检查错误。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "发送前可替换正文。提交后保持底层数组不变，直至请求完成。",
+      "usage": "按需另设 Content-Type。宿主实现直接保存切片，发送完成前勿修改或复用底层数组。",
+      "example": "req.SetMethod(\"POST\")\nreq.AppendHeader(\"Content-Type\", \"text/plain\")\nif err := req.SetBody([]byte(\"hello\")); err != nil { return }"
+    }
+  }
+}

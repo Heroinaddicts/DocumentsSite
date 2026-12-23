@@ -1,0 +1,35 @@
+{
+  "id": "goengine-gfoundationapi-ihttprequest-iscanceled",
+  "name": "IHttpRequest.IsCanceled",
+  "description": "查询请求的本地取消标志。",
+  "order": 100,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IHttpRequest.IsCanceled",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IHttpApi.go",
+      "signatures": [
+        {
+          "line": 29,
+          "condition": "",
+          "declaration": "IsCanceled() bool",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "调用 Cancel 置位后为 true。此值无法说明远端是否已经处理请求。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "客户端请求发送后由框架异步处理。服务器由创建者持有，并在模块 Release 时 Close。",
+      "usage": "在流式和完成回调中判断是否仍需处理结果。标志置位后网络操作可能仍在进行。",
+      "example": "if req.IsCanceled() { return }"
+    }
+  }
+}

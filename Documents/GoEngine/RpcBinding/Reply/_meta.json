@@ -1,6 +1,0 @@
-{
-  "id": "goengine-rpcbinding-reply",
-  "name": "Reply",
-  "description": "类型化的一次性异步回复。",
-  "order": 3
-}

@@ -1,0 +1,6 @@
+{
+  "id": "goengine-foundation-api",
+  "name": "GFoundationApi",
+  "description": "插件通过 IModule 接入宿主，从 GFoundationApi 取得网络、定时器、任务、数据库、HTTP、Redis 和 RPC 服务。",
+  "order": 1
+}

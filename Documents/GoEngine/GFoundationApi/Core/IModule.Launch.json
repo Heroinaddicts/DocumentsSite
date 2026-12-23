@@ -1,0 +1,52 @@
+{
+  "id": "goengine-gfoundationapi-imodule-launch",
+  "name": "IModule.Launch",
+  "description": "在所有模块初始化完成后检查依赖并启动服务。",
+  "order": 170,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IModule.Launch",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/GFoundationApi.go",
+      "signatures": [
+        {
+          "line": 41,
+          "condition": "",
+          "declaration": "Launch(api GFoundationApi) bool",
+          "parameters": [
+            {
+              "name": "api",
+              "type": "GFoundationApi",
+              "required": true,
+              "defaultValue": null,
+              "description": "宿主传入的公共接口，使用期间由宿主持有。",
+              "nullable": false,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 继续启动。false 请求宿主回滚所有已初始化模块。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "返回 false",
+          "effect": "宿主终止启动，不进入正常更新循环。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "宿主持有接口及模块实例。Release 返回后不得再使用本模块保留的宿主资源。",
+      "usage": "此处可按名称查找其他模块。失败会触发包括自身在内的逆序 Release。",
+      "example": "func (m *Module) Launch(api GFoundationApi.GFoundationApi) bool {\n    if err := m.server.Listen(\"127.0.0.1\", 0, GFoundationApi.HttpServerOptions{}); err != nil {\n        api.Log(GFoundationApi.LogError, err.Error())\n        return false\n    }\n    return true\n}"
+    }
+  }
+}

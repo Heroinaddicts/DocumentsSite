@@ -1,0 +1,52 @@
+{
+  "id": "goengine-gfoundationapi-taskgroupallcompletedcallback",
+  "name": "TaskGroupAllCompletedCallback",
+  "description": "在非空任务组所有结果派发后接收计数。",
+  "order": 30,
+  "api": {
+    "Go": {
+      "kind": "callback",
+      "symbol": "GFoundationApi.TaskGroupAllCompletedCallback",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/ITaskApi.go",
+      "signatures": [
+        {
+          "line": 5,
+          "condition": "",
+          "declaration": "type TaskGroupAllCompletedCallback func(successCount int, faildCount int)",
+          "parameters": [
+            {
+              "name": "successCount",
+              "type": "int",
+              "required": true,
+              "defaultValue": null,
+              "description": "返回 true 的任务数。",
+              "nullable": null,
+              "unit": "项",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "faildCount",
+              "type": "int",
+              "required": true,
+              "defaultValue": null,
+              "description": "返回 false 的任务数。",
+              "nullable": null,
+              "unit": "项",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "任务和捕获的数据保持有效至执行结束。关闭时不要在主循环等待需要下一轮 Update 才能派发的回调。",
+      "usage": "成功数和失败数之和等于已登记任务数时调用。源码将第二个参数拼作 faildCount。",
+      "example": "func onGroup(successCount, faildCount int) {\n    total := successCount + faildCount\n    _ = total\n}"
+    }
+  }
+}

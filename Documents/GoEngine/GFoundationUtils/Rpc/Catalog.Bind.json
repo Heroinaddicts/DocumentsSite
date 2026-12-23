@@ -1,0 +1,52 @@
+{
+  "id": "goengine-rpcbinding-catalog-bind",
+  "name": "Catalog.Bind",
+  "description": "将已登记的方法依次绑定到宿主节点。",
+  "order": 5,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "rpc.Catalog.Bind",
+      "header": "GFoundationUtils/Rpc",
+      "source": "GFoundationUtils/Rpc/Bind.go",
+      "signatures": [
+        {
+          "line": 249,
+          "condition": "",
+          "declaration": "import api \"GFoundationApi\"\n\nfunc (c *Catalog) Bind(node api.IRpcNode) error",
+          "parameters": [
+            {
+              "name": "node",
+              "type": "api.IRpcNode",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "宿主创建的 GFoundationApi.IRpcNode。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "error",
+              "description": "成功为 nil，失败时检查错误。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "目录或节点为空，或 Handle 拒绝注册",
+          "effect": "停止继续绑定，返回错误。"
+        }
+      ],
+      "threading": "在线绑定与回调在 GFoundation 主循环执行。离线元数据读取不依赖宿主，避免并发修改。",
+      "lifetime": "元数据归当前插件的 Catalog 管理。在线使用期间保持处理器及其依赖有效。",
+      "usage": "在 Launch 前执行。失败时先前成功绑定的项可能保留，应关闭该节点后重新创建。",
+      "example": "if err := catalog.Bind(node); err != nil {\n    node.Close()\n    return false\n}"
+    }
+  }
+}

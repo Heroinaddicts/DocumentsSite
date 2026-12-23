@@ -1,0 +1,41 @@
+{
+  "id": "goengine-gfoundationapi-ihttprequest-setcontext",
+  "name": "IHttpRequest.SetContext",
+  "description": "关联由调用方解释的请求上下文。",
+  "order": 190,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IHttpRequest.SetContext",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IHttpApi.go",
+      "signatures": [
+        {
+          "line": 47,
+          "condition": "",
+          "declaration": "SetContext(ctx any)",
+          "parameters": [
+            {
+              "name": "ctx",
+              "type": "any",
+              "required": true,
+              "defaultValue": null,
+              "description": "用于关联请求的值，可设为 nil。跨 DLL 时优先使用桥接支持的简单类型。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "请求持有关联值直到被替换或请求回收。避免并发修改引用的数据。",
+      "usage": "用于在回调中关联业务请求。框架不将此值作为网络取消信号，取消操作使用 Cancel。",
+      "example": "req.SetContext(\"query-17\")"
+    }
+  }
+}

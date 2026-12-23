@@ -1,0 +1,35 @@
+{
+  "id": "goengine-gfoundationapi-idbrows-next",
+  "name": "IDbRows.Next",
+  "description": "移动到下一行。",
+  "order": 30,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IDbRows.Next",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IDbProxyApi.go",
+      "signatures": [
+        {
+          "line": 5,
+          "condition": "",
+          "declaration": "Next() bool",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示已定位有效行。空结果或越过最后一行返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "连接建立后由调用方负责 Release。保持排队请求依赖的数据和回调有效，结果在主循环处理。",
+      "usage": "作为循环条件使用，每次返回 true 后再执行 Scan。",
+      "example": "for rows.Next() {\n    var id int64\n    var name string\n    if err := rows.Scan(&id, &name); err != nil { return }\n}"
+    }
+  }
+}

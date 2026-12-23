@@ -1,0 +1,107 @@
+{
+  "id": "goengine-gfoundationapi-itimerapi-starttimer",
+  "name": "ITimerApi.StartTimer",
+  "description": "登记或替换指定回调和目标的计时器。",
+  "order": 90,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.ITimerApi.StartTimer",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/ITImerApi.go",
+      "signatures": [
+        {
+          "line": 16,
+          "condition": "",
+          "declaration": "StartTimer(fun TimerCallback, target any, context any, delay int, count int, interval int)",
+          "parameters": [
+            {
+              "name": "fun",
+              "type": "TimerCallback",
+              "required": true,
+              "defaultValue": null,
+              "description": "同一 TimerCallback 函数，按代码地址匹配。",
+              "nullable": false,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "target",
+              "type": "any",
+              "required": true,
+              "defaultValue": null,
+              "description": "参与标识的非空指针，计时结束前保持稳定。",
+              "nullable": false,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "context",
+              "type": "any",
+              "required": true,
+              "defaultValue": null,
+              "description": "回调收到的自定义上下文，不参与标识。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "delay",
+              "type": "int",
+              "required": true,
+              "defaultValue": null,
+              "description": "首次延迟，非正值也要等下一次计时推进。",
+              "nullable": null,
+              "unit": "ms",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "count",
+              "type": "int",
+              "required": true,
+              "defaultValue": null,
+              "description": "Beat 次数，用正整数或 Unlimited。零和其他负值不会匹配自然结束条件。",
+              "nullable": null,
+              "unit": "次",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "-1",
+                  "description": "持续运行。"
+                }
+              ],
+              "direction": "in"
+            },
+            {
+              "name": "interval",
+              "type": "int",
+              "required": true,
+              "defaultValue": null,
+              "description": "相邻拍次的间隔，不足 1 毫秒按 1 毫秒处理。",
+              "nullable": null,
+              "unit": "ms",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "回调为空、目标为空或目标不是指针",
+          "effect": "直接返回，不创建计时器。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "计时期间框架持有回调、目标和上下文。模块释放前停止自己的定时器，避免回调访问失效对象。",
+      "usage": "通常同键替换会先通知旧计时器 End。若在 End 中重启同键计时器，保留回调新建的实例。在 Start 或 Beat 内重启则先登记新实例，旧实例的 End 延后到当前回调返回后执行。首次到期先 Start 再 Beat，主循环延迟不会逐个补发错过的间隔。",
+      "example": "api.GetTimerApi().StartTimer(onTick, m, nil, 100, 3, 500)"
+    }
+  }
+}

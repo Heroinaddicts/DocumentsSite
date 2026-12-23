@@ -1,6 +1,0 @@
-{
-  "id": "goengine-rpcapi-irpcnode",
-  "name": "IRpcNode",
-  "description": "注册方法、启动节点、发现成员、发起调用、管理订阅和网关。",
-  "order": 1
-}

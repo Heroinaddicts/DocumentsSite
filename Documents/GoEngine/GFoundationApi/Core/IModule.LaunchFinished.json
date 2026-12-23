@@ -1,0 +1,41 @@
+{
+  "id": "goengine-gfoundationapi-imodule-launchfinished",
+  "name": "IModule.LaunchFinished",
+  "description": "在所有 Launch 成功后接收启动完成通知。",
+  "order": 180,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IModule.LaunchFinished",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/GFoundationApi.go",
+      "signatures": [
+        {
+          "line": 42,
+          "condition": "",
+          "declaration": "LaunchFinished(api GFoundationApi)",
+          "parameters": [
+            {
+              "name": "api",
+              "type": "GFoundationApi",
+              "required": true,
+              "defaultValue": null,
+              "description": "宿主传入的公共接口，使用期间由宿主持有。",
+              "nullable": false,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "宿主持有接口及模块实例。Release 返回后不得再使用本模块保留的宿主资源。",
+      "usage": "适合发出依赖服务已成功启动才能提交的工作。网络握手仍可能尚未完成。",
+      "example": "func (m *Module) LaunchFinished(api GFoundationApi.GFoundationApi) {\n    api.Log(GFoundationApi.LogSystem, \"module started\")\n}"
+    }
+  }
+}

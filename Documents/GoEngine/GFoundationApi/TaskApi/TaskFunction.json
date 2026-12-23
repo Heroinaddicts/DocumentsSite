@@ -1,0 +1,45 @@
+{
+  "id": "goengine-gfoundationapi-taskfunction",
+  "name": "TaskFunction",
+  "description": "在线程受限的主循环之外执行一次任务。",
+  "order": 10,
+  "api": {
+    "Go": {
+      "kind": "callback",
+      "symbol": "GFoundationApi.TaskFunction",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/ITaskApi.go",
+      "signatures": [
+        {
+          "line": 3,
+          "condition": "",
+          "declaration": "type TaskFunction func() (bool, any)",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "业务是否成功，决定任务组中的成功或失败计数。"
+            },
+            {
+              "name": "",
+              "type": "any",
+              "description": "传给完成回调的上下文，可为 nil。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "函数 panic",
+          "effect": "任务调度器没有将 panic 转成失败计数，应在工作函数内妥善处理。"
+        }
+      ],
+      "threading": "运行在后台 goroutine。不可直接调用仅允许主循环使用的 API。",
+      "lifetime": "任务和捕获的数据保持有效至执行结束。关闭时不要在主循环等待需要下一轮 Update 才能派发的回调。",
+      "usage": "只使用可并发访问的数据。将结果返回给完成回调，在主循环中提交更新。函数应自行处理可预期的错误。",
+      "example": "func work() (bool, any) {\n    data, err := os.ReadFile(path)\n    if err != nil { return false, err.Error() }\n    return true, data\n}"
+    }
+  }
+}

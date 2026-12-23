@@ -1,0 +1,34 @@
+{
+  "id": "goengine-gfoundationapi-ihttprequest-send",
+  "name": "IHttpRequest.Send",
+  "description": "将配置好的请求提交到 HTTP 工作队列。",
+  "order": 240,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IHttpRequest.Send",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IHttpApi.go",
+      "signatures": [
+        {
+          "line": 57,
+          "condition": "",
+          "declaration": "Send()",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "请求执行或读取失败",
+          "effect": "Send 没有同步错误返回值，应在完成回调检查响应。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "客户端请求发送后由框架异步处理。服务器由创建者持有，并在模块 Release 时 Close。",
+      "usage": "提交前完成配置和回调注册，之后不要改写或再次发送。队列满时入队可能等待，限制同时提交的请求数。",
+      "example": "req := api.GetHttpApi().CreateHttpRequest()\nreq.SetURL(\"http://127.0.0.1:8080/status\")\nreq.SetHttpResponseCallback(onResponse)\nreq.Send()"
+    }
+  }
+}

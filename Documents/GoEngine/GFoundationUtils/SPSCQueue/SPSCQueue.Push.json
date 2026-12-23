@@ -1,0 +1,41 @@
+{
+  "id": "goengine-gfoundationutils-spscqueue-push",
+  "name": "SPSCQueue.Push",
+  "description": "将一个元素值写入队尾并发布新的写入计数。",
+  "order": 40,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationUtils.SPSCQueue.Push",
+      "header": "GFoundationUtils",
+      "source": "GFoundationUtils/SPSCQueue.go",
+      "signatures": [
+        {
+          "line": 58,
+          "condition": "",
+          "declaration": "func (q *SPSCQueue[T]) Push(v T)",
+          "parameters": [
+            {
+              "name": "v",
+              "type": "T",
+              "required": true,
+              "defaultValue": null,
+              "description": "要入队的元素值。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "生产侧 Push 通过自旋锁串行写入。仅允许一个消费方调用 Pop 系列。",
+      "lifetime": "通过 NewSPSCQueue 初始化，使用期间不要复制队列。入队复制元素值，其中的指针和切片仍可能共享。",
+      "usage": "写入过程持有自旋锁，当前段已满时可分配新段。传入可变引用时，应用应协调生产者和消费者的访问。",
+      "example": "q := GFoundationUtils.NewSPSCQueue[int](4)\nq.Push(7)"
+    }
+  }
+}

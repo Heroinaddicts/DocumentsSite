@@ -1,0 +1,35 @@
+{
+  "id": "goengine-rpcbinding-result-failed",
+  "name": "Result.Failed",
+  "description": "识别非成功的调用结果。",
+  "order": 20,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "rpc.Result.Failed",
+      "header": "GFoundationUtils/Rpc",
+      "source": "GFoundationUtils/Rpc/Call.go",
+      "signatures": [
+        {
+          "line": 16,
+          "condition": "",
+          "declaration": "func (r Result) Failed() bool",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "Code 不等于 OK 时返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在线绑定与回调在 GFoundation 主循环执行。离线元数据读取不依赖宿主，避免并发修改。",
+      "lifetime": "节点由调用者创建并关闭。在线请求由宿主维护，关闭节点时撤销待派发回调。",
+      "usage": "只检查 Code，业务数据仍须按方法约定判定。",
+      "example": "if result.Failed() { return }"
+    }
+  }
+}

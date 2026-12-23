@@ -1,0 +1,35 @@
+{
+  "id": "goengine-gfoundationapi-iudper-getcontext",
+  "name": "IUdper.GetContext",
+  "description": "读取当前端点关联的应用上下文。",
+  "order": 70,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IUdper.GetContext",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/INetApi.go",
+      "signatures": [
+        {
+          "line": 16,
+          "condition": "",
+          "declaration": "GetContext() any",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "any",
+              "description": "上次设置的值，默认 nil。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "会话和监听器由创建方管理。模块退出前分别关闭仍持有的端点，回调中引用的状态须保持有效。",
+      "usage": "按设定的类型做安全断言，未设置时按空值处理。",
+      "example": "tag, ok := u.GetContext().(string)\nif ok { api.Log(GFoundationApi.LogTrace, tag) }"
+    }
+  }
+}

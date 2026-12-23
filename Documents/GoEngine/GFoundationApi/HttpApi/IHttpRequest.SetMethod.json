@@ -1,0 +1,46 @@
+{
+  "id": "goengine-gfoundationapi-ihttprequest-setmethod",
+  "name": "IHttpRequest.SetMethod",
+  "description": "设置请求使用的 HTTP 方法。",
+  "order": 110,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IHttpRequest.SetMethod",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IHttpApi.go",
+      "signatures": [
+        {
+          "line": 31,
+          "condition": "",
+          "declaration": "SetMethod(method string)",
+          "parameters": [
+            {
+              "name": "method",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": "符合 HTTP 方法语法的字符串，通常为大写。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "方法无效",
+          "effect": "配置时没有返回值，创建底层请求时可能失败，通过响应错误检查。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "客户端请求发送后由框架异步处理。服务器由创建者持有，并在模块 Release 时 Close。",
+      "usage": "发送前设置，默认使用 GET。带正文的请求应按目标接口明确选用方法。",
+      "example": "req.SetMethod(\"POST\")"
+    }
+  }
+}

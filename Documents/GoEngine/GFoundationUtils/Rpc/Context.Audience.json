@@ -1,0 +1,35 @@
+{
+  "id": "goengine-rpcbinding-context-audience",
+  "name": "Context.Audience",
+  "description": "读取当前访问范围。",
+  "order": 11,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "rpc.Context.Audience",
+      "header": "GFoundationUtils/Rpc",
+      "source": "GFoundationUtils/Rpc/Bind.go",
+      "signatures": [
+        {
+          "line": 19,
+          "condition": "",
+          "declaration": "Audience() string",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "string",
+              "description": "当前访问范围标签。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在线绑定与回调在 GFoundation 主循环执行。离线元数据读取不依赖宿主，避免并发修改。",
+      "lifetime": "每次请求独有。异步工作回到主循环后再完成，取消、超时或断开后失效。",
+      "usage": "可配合 Caller 进一步限制可调用者。",
+      "example": "value := ctx.Audience()\n_ = value"
+    }
+  }
+}

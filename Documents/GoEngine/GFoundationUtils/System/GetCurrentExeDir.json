@@ -1,0 +1,40 @@
+{
+  "id": "goengine-gfoundationutils-getcurrentexedir",
+  "name": "GetCurrentExeDir",
+  "description": "返回当前进程可执行文件所在的目录。",
+  "order": 10,
+  "api": {
+    "Go": {
+      "kind": "function",
+      "symbol": "GFoundationUtils.GetCurrentExeDir",
+      "header": "GFoundationUtils",
+      "source": "GFoundationUtils/SafeSystem.go",
+      "signatures": [
+        {
+          "line": 8,
+          "condition": "",
+          "declaration": "func GetCurrentExeDir() string",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "string",
+              "description": "可执行文件的父目录路径。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "os.Executable 无法确定可执行文件",
+          "effect": "函数触发 panic。"
+        }
+      ],
+      "threading": "可从当前执行线程调用。",
+      "lifetime": "结果按值返回，不需要释放。",
+      "usage": "按 os.Executable 的结果取 filepath.Dir。插件获取的是宿主可执行文件的目录，工作目录和 DLL 所在路径可能与之不同。",
+      "example": "dir := GFoundationUtils.GetCurrentExeDir()\nconfigPath := filepath.Join(dir, \"Settings.json\")\n_ = configPath"
+    }
+  }
+}

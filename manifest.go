@@ -33,6 +33,8 @@ type apiManifest struct {
 	Entries       []manifestEntry         `json:"entries"`
 	CPPMembers    map[string][]string     `json:"cppMembers"`
 	CPPReferences map[string]cppReference `json:"cppReferences"`
+	GoMembers     map[string][]string     `json:"goMembers"`
+	GoReferences  map[string]goReference  `json:"goReferences"`
 }
 
 func manifestPath(indexPath string) string {
@@ -45,6 +47,7 @@ func (lib *library) manifest() (apiManifest, error) {
 	m := apiManifest{
 		SchemaVersion: 1, Schema: schemaFile, Revision: lib.Revision,
 		Entries: []manifestEntry{}, CPPMembers: lib.CPPMembers, CPPReferences: lib.CPPReferences,
+		GoMembers: lib.GoMembers, GoReferences: lib.GoReferences,
 	}
 	for _, n := range lib.Nodes {
 		if n.API == nil {

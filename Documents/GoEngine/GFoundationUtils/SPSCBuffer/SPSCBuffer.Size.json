@@ -1,0 +1,35 @@
+{
+  "id": "goengine-gfoundationutils-spscbuffer-size",
+  "name": "SPSCBuffer.Size",
+  "description": "读取写位置与读位置的当前差值。",
+  "order": 60,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationUtils.SPSCBuffer.Size",
+      "header": "GFoundationUtils",
+      "source": "GFoundationUtils/SPSCBuffer.go",
+      "signatures": [
+        {
+          "line": 203,
+          "condition": "",
+          "declaration": "func (r *SPSCBuffer) Size() int",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "int",
+              "description": "估计的未读字节数，单位为字节。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "单生产者写、单消费者读。不可并发使用多个写者或多个读者。",
+      "lifetime": "只能通过 NewSPSCBuffer 初始化。使用期间不要按值复制。读写双方停止访问后由 Go 回收。",
+      "usage": "可用于估算未读量。读写位置分别加载，整理和并发写入期间数值可能变化，应以 Read 实际提供的区间为准。",
+      "example": "if buf.Size() > 0 { buf.Read(consumeLine) }"
+    }
+  }
+}

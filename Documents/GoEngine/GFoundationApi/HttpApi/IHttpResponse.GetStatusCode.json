@@ -1,0 +1,35 @@
+{
+  "id": "goengine-gfoundationapi-ihttpresponse-getstatuscode",
+  "name": "IHttpResponse.GetStatusCode",
+  "description": "读取 HTTP 状态码。",
+  "order": 30,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IHttpResponse.GetStatusCode",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IHttpApi.go",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "GetStatusCode() int",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "int",
+              "description": "HTTP 状态码。尚未取得响应头时为 0。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "客户端请求发送后由框架异步处理。服务器由创建者持有，并在模块 Release 时 Close。",
+      "usage": "先确认响应非空。用 GetError 区分传输失败和有效的 HTTP 错误响应。",
+      "example": "if resp != nil && resp.GetError() == nil && resp.GetStatusCode() == 404 { return }"
+    }
+  }
+}

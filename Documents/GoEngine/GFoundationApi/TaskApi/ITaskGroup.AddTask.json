@@ -1,0 +1,52 @@
+{
+  "id": "goengine-gfoundationapi-itaskgroup-addtask",
+  "name": "ITaskGroup.AddTask",
+  "description": "将任务和可选回调加入当前批次。",
+  "order": 50,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.ITaskGroup.AddTask",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/ITaskApi.go",
+      "signatures": [
+        {
+          "line": 8,
+          "condition": "",
+          "declaration": "AddTask(task TaskFunction, completed TaskCompletedCallback)",
+          "parameters": [
+            {
+              "name": "task",
+              "type": "TaskFunction",
+              "required": true,
+              "defaultValue": null,
+              "description": "工作函数，须返回成功标记和结果。",
+              "nullable": false,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "completed",
+              "type": "TaskCompletedCallback",
+              "required": true,
+              "defaultValue": null,
+              "description": "主循环完成通知。允许 nil，不影响任务计入分组。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "任务和捕获的数据保持有效至执行结束。关闭时不要在主循环等待需要下一轮 Update 才能派发的回调。",
+      "usage": "只登记，不会立即执行。组内任务会并发运行，不共享未经同步的可变状态。",
+      "example": "group.AddTask(work, onCompleted)"
+    }
+  }
+}

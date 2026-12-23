@@ -1,0 +1,6 @@
+{
+  "id": "goengine-group-netapi",
+  "name": "NetApi",
+  "order": 20,
+  "description": "TCP 连接与监听、UDP 数据报、网络回调和端点关闭。"
+}

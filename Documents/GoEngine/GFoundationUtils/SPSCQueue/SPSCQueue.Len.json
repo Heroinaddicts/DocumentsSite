@@ -1,0 +1,35 @@
+{
+  "id": "goengine-gfoundationutils-spscqueue-len",
+  "name": "SPSCQueue.Len",
+  "description": "读取累计入队和出队计数之差。",
+  "order": 100,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationUtils.SPSCQueue.Len",
+      "header": "GFoundationUtils",
+      "source": "GFoundationUtils/SPSCQueue.go",
+      "signatures": [
+        {
+          "line": 162,
+          "condition": "",
+          "declaration": "func (q *SPSCQueue[T]) Len() int",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "int",
+              "description": "估计的待消费元素数，单位为个。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "生产侧 Push 通过自旋锁串行写入。仅允许一个消费方调用 Pop 系列。",
+      "lifetime": "通过 NewSPSCQueue 初始化，使用期间不要复制队列。入队复制元素值，其中的指针和切片仍可能共享。",
+      "usage": "适合估计待处理量。两个计数独立读取，并发时结果可能已变化，实际能否出队以 Pop 的返回值为准。",
+      "example": "q := GFoundationUtils.NewSPSCQueue[int](4)\nq.Push(7)\ncount := q.Len()\n_ = count"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "goengine-gfoundationapi-onquerycallback",
+  "name": "OnQueryCallback",
+  "description": "在主循环接收查询结果。",
+  "order": 40,
+  "api": {
+    "Go": {
+      "kind": "callback",
+      "symbol": "GFoundationApi.OnQueryCallback",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IDbProxyApi.go",
+      "signatures": [
+        {
+          "line": 8,
+          "condition": "",
+          "declaration": "type OnQueryCallback func(err error, result IDbRows)",
+          "parameters": [
+            {
+              "name": "err",
+              "type": "error",
+              "required": true,
+              "defaultValue": null,
+              "description": "成功时为 nil。失败时提供具体错误，应先判断此参数。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "result",
+              "type": "IDbRows",
+              "required": true,
+              "defaultValue": null,
+              "description": "已在后台收集的结果集。查询失败时为 nil。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "连接建立后由调用方负责 Release。保持排队请求依赖的数据和回调有效，结果在主循环处理。",
+      "usage": "先检查错误和结果接口，再用 Next 定位每行。回调结束后需要保留的内容应先读入自己的对象。",
+      "example": "func onRows(err error, rows GFoundationApi.IDbRows) {\n    if err != nil || rows == nil { return }\n    for rows.Next() {\n        var id int64\n        var name string\n        if err := rows.Scan(&id, &name); err != nil { return }\n    }\n}"
+    }
+  }
+}

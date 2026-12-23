@@ -1,0 +1,52 @@
+{
+  "id": "goengine-gfoundationapi-onredisconnectcallback",
+  "name": "OnRedisConnectCallback",
+  "description": "接收 Redis 连接与初始化结果。",
+  "order": 120,
+  "api": {
+    "Go": {
+      "kind": "callback",
+      "symbol": "GFoundationApi.OnRedisConnectCallback",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IRedisApi.go",
+      "signatures": [
+        {
+          "line": 18,
+          "condition": "",
+          "declaration": "type OnRedisConnectCallback func(err error, session IRedisSession)",
+          "parameters": [
+            {
+              "name": "err",
+              "type": "error",
+              "required": true,
+              "defaultValue": null,
+              "description": "成功时为 nil。失败时提供具体错误，应先判断此参数。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "session",
+              "type": "IRedisSession",
+              "required": true,
+              "defaultValue": null,
+              "description": "成功时返回当前会话，失败时为 nil。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "成功建立的会话由调用方 Close。关闭前已接受的命令仍可完成，保留回调依赖直至处理完毕。",
+      "usage": "只有成功回调中的会话可提交命令。",
+      "example": "func onRedisConnected(err error, redis GFoundationApi.IRedisSession) {\n    if err != nil || redis == nil { return }\n    redis.SetDisconnectedCallback(onDisconnected)\n    redis.Get(\"example:key\", onGet)\n    redis.Close()\n}"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "goengine-gfoundationapi-logdebug",
+  "name": "LogDebug",
+  "description": "日志级别 0，标记调试信息。",
+  "order": 10,
+  "api": {
+    "Go": {
+      "kind": "constant",
+      "symbol": "GFoundationApi.LogDebug",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/GFoundationApi.go",
+      "signatures": [
+        {
+          "line": 5,
+          "condition": "",
+          "declaration": "LogDebug  uint8 = 0",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "uint8 编译期常量，宿主与插件共享同一数值。",
+      "usage": "将此常量交给 Log。需要定位到文件或行号时由调用者写入正文。",
+      "example": "api.Log(GFoundationApi.LogDebug, \"cache prepared\")"
+    }
+  }
+}

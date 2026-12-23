@@ -1,0 +1,29 @@
+{
+  "id": "goengine-gfoundationapi-inetapi",
+  "name": "INetApi",
+  "description": "创建 TCP 监听器、主动会话或本机 UDP 端点。",
+  "order": 210,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "GFoundationApi.INetApi",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/INetApi.go",
+      "signatures": [
+        {
+          "line": 51,
+          "condition": "",
+          "declaration": "type INetApi interface",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "会话和监听器由创建方管理。模块退出前分别关闭仍持有的端点，回调中引用的状态须保持有效。",
+      "usage": "主循环提交操作并接收回调。TCP 使用字节流，需要自行处理消息边界。UDP 一次交付一个数据报。",
+      "example": "session := api.GetNetApi().LaunchTcpClient(\"127.0.0.1\", 9010)\nsession.SetConnectedCallback(onConnected)"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "goengine-gfoundationutils-spscqueue-empty",
+  "name": "SPSCQueue.Empty",
+  "description": "查询当前观测到的读写计数是否相等。",
+  "order": 110,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationUtils.SPSCQueue.Empty",
+      "header": "GFoundationUtils",
+      "source": "GFoundationUtils/SPSCQueue.go",
+      "signatures": [
+        {
+          "line": 169,
+          "condition": "",
+          "declaration": "func (q *SPSCQueue[T]) Empty() bool",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "两次读取的计数相等时为 true，否则为 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "生产侧 Push 通过自旋锁串行写入。仅允许一个消费方调用 Pop 系列。",
+      "lifetime": "通过 NewSPSCQueue 初始化，使用期间不要复制队列。入队复制元素值，其中的指针和切片仍可能共享。",
+      "usage": "适合观察队列状态。检查与后续操作之间可能有新元素到达，消费时仍要检查出队结果。",
+      "example": "q := GFoundationUtils.NewSPSCQueue[int](4)\nif q.Empty() { return }"
+    }
+  }
+}

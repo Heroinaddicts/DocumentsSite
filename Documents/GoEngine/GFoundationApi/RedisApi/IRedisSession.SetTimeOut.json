@@ -1,0 +1,47 @@
+{
+  "id": "goengine-gfoundationapi-iredissession-settimeout",
+  "name": "IRedisSession.SetTimeOut",
+  "description": "设置后续入队命令的执行期限。",
+  "order": 100,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IRedisSession.SetTimeOut",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IRedisApi.go",
+      "signatures": [
+        {
+          "line": 14,
+          "condition": "",
+          "declaration": "SetTimeOut(timeout int)",
+          "parameters": [
+            {
+              "name": "timeout",
+              "type": "int",
+              "required": true,
+              "defaultValue": null,
+              "description": "每个命令的执行时间上限。",
+              "nullable": null,
+              "unit": "s",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "<= 0",
+                  "description": "恢复为 10 秒。"
+                }
+              ],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "成功建立的会话由调用方 Close。关闭前已接受的命令仍可完成，保留回调依赖直至处理完毕。",
+      "usage": "默认 10 秒。每项请求在提交时保存设置，超时从工作线程开始处理时计算，包含发送与接收，不包含排队。",
+      "example": "redis.SetTimeOut(3)"
+    }
+  }
+}

@@ -1,6 +1,0 @@
-{
-  "id": "goengine-rpcbinding-context",
-  "name": "Context",
-  "description": "读取请求来源和完成状态。",
-  "order": 2
-}

@@ -1,0 +1,34 @@
+{
+  "id": "goengine-gfoundationapi-itaskgroup-start",
+  "name": "ITaskGroup.Start",
+  "description": "为已登记的每个任务启动独立后台工作。",
+  "order": 70,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.ITaskGroup.Start",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/ITaskApi.go",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "Start()",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "空组或重复调用",
+          "effect": "空组无汇总通知。重复启动会再次执行已登记的任务，计数不会重置。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "任务和捕获的数据保持有效至执行结束。关闭时不要在主循环等待需要下一轮 Update 才能派发的回调。",
+      "usage": "不等待任务结束。每轮 Update 只派发进入本轮时已收集的结果。",
+      "example": "group := api.GetTaskApi().CreateTaskGroup()\ngroup.AddTask(func() (bool, any) { return true, []byte(\"done\") }, onCompleted)\ngroup.SetAllCompletedCallback(onGroup)\ngroup.Start()"
+    }
+  }
+}

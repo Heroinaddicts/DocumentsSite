@@ -1,0 +1,29 @@
+{
+  "id": "goengine-gfoundationapi-ihttpserver-close",
+  "name": "IHttpServer.Close",
+  "description": "停止监听并取消服务器上未完成的请求。",
+  "order": 350,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IHttpServer.Close",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IHttpApi.go",
+      "signatures": [
+        {
+          "line": 108,
+          "condition": "",
+          "declaration": "Close()",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "关闭后请求 ID 失效，不再接受路由注册、监听或回复。重启需创建新的服务器。",
+      "usage": "模块在 Release 中关闭自己持有的服务器。重复调用安全，关闭不依赖下一轮主循环派发。",
+      "example": "if m.server != nil {\n    m.server.Close()\n    m.server = nil\n}"
+    }
+  }
+}

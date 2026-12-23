@@ -1,0 +1,41 @@
+{
+  "id": "goengine-gfoundationapi-imodule-release",
+  "name": "IModule.Release",
+  "description": "关闭初始化成功的模块所持资源。",
+  "order": 190,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IModule.Release",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/GFoundationApi.go",
+      "signatures": [
+        {
+          "line": 43,
+          "condition": "",
+          "declaration": "Release(api GFoundationApi)",
+          "parameters": [
+            {
+              "name": "api",
+              "type": "GFoundationApi",
+              "required": true,
+              "defaultValue": null,
+              "description": "宿主传入的公共接口，使用期间由宿主持有。",
+              "nullable": false,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "宿主持有接口及模块实例。Release 返回后不得再使用本模块保留的宿主资源。",
+      "usage": "正常退出及启动失败都按初始化逆序释放。允许在自身 Launch 尚未执行时进入此阶段。不要等待下一次 Update。",
+      "example": "func (m *Module) Release(api GFoundationApi.GFoundationApi) {\n    if m.server != nil {\n        m.server.Close()\n        m.server = nil\n    }\n}"
+    }
+  }
+}

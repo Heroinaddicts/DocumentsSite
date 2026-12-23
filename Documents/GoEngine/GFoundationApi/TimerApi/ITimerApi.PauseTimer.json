@@ -1,0 +1,57 @@
+{
+  "id": "goengine-gfoundationapi-itimerapi-pausetimer",
+  "name": "ITimerApi.PauseTimer",
+  "description": "暂停匹配计时器。",
+  "order": 110,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.ITimerApi.PauseTimer",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/ITImerApi.go",
+      "signatures": [
+        {
+          "line": 18,
+          "condition": "",
+          "declaration": "PauseTimer(fun TimerCallback, target any)",
+          "parameters": [
+            {
+              "name": "fun",
+              "type": "TimerCallback",
+              "required": true,
+              "defaultValue": null,
+              "description": "同一 TimerCallback 函数，按代码地址匹配。",
+              "nullable": false,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "target",
+              "type": "any",
+              "required": true,
+              "defaultValue": null,
+              "description": "参与标识的非空指针，计时结束前保持稳定。",
+              "nullable": false,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "找不到匹配的目标和回调",
+          "effect": "无操作。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "计时期间框架持有回调、目标和上下文。模块释放前停止自己的定时器，避免回调访问失效对象。",
+      "usage": "同步通知 Pause，已暂停时不重复通知。暂停时长不计入等待时间。",
+      "example": "api.GetTimerApi().PauseTimer(onTick, m)"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "goengine-gfoundationutils-newspinlock",
+  "name": "NewSpinLock",
+  "description": "创建一把尚未上锁的自旋锁。",
+  "order": 40,
+  "api": {
+    "Go": {
+      "kind": "function",
+      "symbol": "GFoundationUtils.NewSpinLock",
+      "header": "GFoundationUtils",
+      "source": "GFoundationUtils/SpinLock.go",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "func NewSpinLock() *SpinLock",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "*SpinLock",
+              "description": "可直接调用 Lock 的自旋锁指针。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可跨 goroutine 协调短临界区，不可重入。",
+      "lifetime": "保持同一锁对象的地址稳定，使用后不要复制。持有者在所有退出路径上恰好解锁一次。",
+      "usage": "将返回的指针与共享数据放在一起，避免按值复制锁。",
+      "example": "mu := GFoundationUtils.NewSpinLock()\nmu.Lock()\ndefer mu.Unlock()\ncounter++"
+    }
+  }
+}

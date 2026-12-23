@@ -1,0 +1,29 @@
+{
+  "id": "goengine-gfoundationapi-logerror",
+  "name": "LogError",
+  "description": "日志级别 2，标记错误信息。",
+  "order": 30,
+  "api": {
+    "Go": {
+      "kind": "constant",
+      "symbol": "GFoundationApi.LogError",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/GFoundationApi.go",
+      "signatures": [
+        {
+          "line": 7,
+          "condition": "",
+          "declaration": "LogError  uint8 = 2",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "uint8 编译期常量，宿主与插件共享同一数值。",
+      "usage": "将此常量交给 Log。需要定位到文件或行号时由调用者写入正文。",
+      "example": "api.Log(GFoundationApi.LogError, \"cannot open file\")"
+    }
+  }
+}

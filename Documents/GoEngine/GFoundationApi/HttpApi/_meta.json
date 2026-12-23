@@ -1,0 +1,6 @@
+{
+  "id": "goengine-group-httpapi",
+  "name": "HttpApi",
+  "order": 60,
+  "description": "HTTP 请求、流式响应、服务监听和异步回复。"
+}

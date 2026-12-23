@@ -1,0 +1,74 @@
+{
+  "id": "goengine-gfoundationapi-itaskapi-pushtask",
+  "name": "ITaskApi.PushTask",
+  "description": "按顺序标识提交一个后台任务。",
+  "order": 100,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.ITaskApi.PushTask",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/ITaskApi.go",
+      "signatures": [
+        {
+          "line": 18,
+          "condition": "",
+          "declaration": "PushTask(mask int64, task TaskFunction, taskCompletedCallback TaskCompletedCallback)",
+          "parameters": [
+            {
+              "name": "mask",
+              "type": "int64",
+              "required": true,
+              "defaultValue": null,
+              "description": "传非负整数或 Unorder。其他负数可能导致负索引。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "-1",
+                  "description": "无序并发执行。"
+                }
+              ],
+              "direction": "in"
+            },
+            {
+              "name": "task",
+              "type": "TaskFunction",
+              "required": true,
+              "defaultValue": null,
+              "description": "工作函数，须返回成功标记和结果。",
+              "nullable": false,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "taskCompletedCallback",
+              "type": "TaskCompletedCallback",
+              "required": true,
+              "defaultValue": null,
+              "description": "独立任务的主循环完成通知。无需通知时传 nil。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "有序队列积压到容量 16384",
+          "effect": "提交可能阻塞，调用方需限制在途任务。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "任务和捕获的数据保持有效至执行结束。关闭时不要在主循环等待需要下一轮 Update 才能派发的回调。",
+      "usage": "非负 mask 按 GOMAXPROCS 取模分配串行队列，同一队列依次执行。不同 mask 也可能共用队列。",
+      "example": "api.GetTaskApi().PushTask(7, work, onCompleted)"
+    }
+  }
+}

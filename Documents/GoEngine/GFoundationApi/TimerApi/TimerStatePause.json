@@ -1,0 +1,29 @@
+{
+  "id": "goengine-gfoundationapi-timerstatepause",
+  "name": "TimerStatePause",
+  "description": "状态 3，进入暂停状态。",
+  "order": 40,
+  "api": {
+    "Go": {
+      "kind": "constant",
+      "symbol": "GFoundationApi.TimerStatePause",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/ITImerApi.go",
+      "signatures": [
+        {
+          "line": 7,
+          "condition": "",
+          "declaration": "TimerStatePause  uint8 = 3",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "编译期 uint8 常量，在 TimerCallback 的 state 参数中比较。",
+      "usage": "PauseTimer 的通知在主循环同步执行，暂停期间保留剩余时间。",
+      "example": "if state == GFoundationApi.TimerStatePause { api.Log(GFoundationApi.LogTrace, \"timer Pause\") }"
+    }
+  }
+}

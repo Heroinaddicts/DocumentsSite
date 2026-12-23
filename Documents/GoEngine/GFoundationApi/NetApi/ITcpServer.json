@@ -1,0 +1,29 @@
+{
+  "id": "goengine-gfoundationapi-itcpserver",
+  "name": "ITcpServer",
+  "description": "绑定一个 TCP 地址的监听句柄。",
+  "order": 180,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "GFoundationApi.ITcpServer",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/INetApi.go",
+      "signatures": [
+        {
+          "line": 45,
+          "condition": "",
+          "declaration": "type ITcpServer interface",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "会话和监听器由创建方管理。模块退出前分别关闭仍持有的端点，回调中引用的状态须保持有效。",
+      "usage": "成功后读取系统分配的端口，已接入的会话需另行管理。",
+      "example": "server := api.GetNetApi().LaunchTcpServer(\"127.0.0.1\", 0, func(s GFoundationApi.ITcpSession) {\n    s.SetReceivedCallback(onBytes)\n}, func(err error) { api.Log(GFoundationApi.LogError, err.Error()) })\nif server == nil { return }"
+    }
+  }
+}

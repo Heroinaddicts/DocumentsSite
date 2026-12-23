@@ -1,0 +1,41 @@
+{
+  "id": "goengine-gfoundationapi-itcpsession-setdisconnectedcallback",
+  "name": "ITcpSession.SetDisconnectedCallback",
+  "description": "设置已连接会话的断开通知。",
+  "order": 110,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.ITcpSession.SetDisconnectedCallback",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/INetApi.go",
+      "signatures": [
+        {
+          "line": 27,
+          "condition": "",
+          "declaration": "SetDisconnectedCallback(callback func(session ITcpSession))",
+          "parameters": [
+            {
+              "name": "callback",
+              "type": "func(session ITcpSession)",
+              "required": true,
+              "defaultValue": null,
+              "description": "接收已断开的会话，传 nil 取消通知。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "会话和监听器由创建方管理。模块退出前分别关闭仍持有的端点，回调中引用的状态须保持有效。",
+      "usage": "只对曾成功连接的会话最多派发一次。拨号失败用连接结果处理。",
+      "example": "session.SetDisconnectedCallback(func(s GFoundationApi.ITcpSession) {\n    api.Log(GFoundationApi.LogTrace, \"connection closed\")\n})"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "goengine-gfoundationapi-iudper-seterrorcallback",
+  "name": "IUdper.SetErrorCallback",
+  "description": "设置端点收发异常和发送拒绝通知。",
+  "order": 30,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IUdper.SetErrorCallback",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/INetApi.go",
+      "signatures": [
+        {
+          "line": 7,
+          "condition": "",
+          "declaration": "SetErrorCallback(callback func(udper IUdper, err error))",
+          "parameters": [
+            {
+              "name": "callback",
+              "type": "func(udper IUdper, err error)",
+              "required": true,
+              "defaultValue": null,
+              "description": "接收端点和错误，传 nil 取消通知。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "会话和监听器由创建方管理。模块退出前分别关闭仍持有的端点，回调中引用的状态须保持有效。",
+      "usage": "同一轮派发前多次本地拒绝只报告第一项，不能按回调次数计算丢包。",
+      "example": "u.SetErrorCallback(func(_ GFoundationApi.IUdper, err error) {\n    api.Log(GFoundationApi.LogError, err.Error())\n})"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "goengine-gfoundationapi-iredisapi",
+  "name": "IRedisApi",
+  "description": "在后台建立到 Redis 的专属 TCP 连接。",
+  "order": 130,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "GFoundationApi.IRedisApi",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IRedisApi.go",
+      "signatures": [
+        {
+          "line": 19,
+          "condition": "",
+          "declaration": "type IRedisApi interface",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "成功建立的会话由调用方 Close。关闭前已接受的命令仍可完成，保留回调依赖直至处理完毕。",
+      "usage": "连接回调在主循环触发。会话自己维护串行请求队列。",
+      "example": "api.GetRedisApi().Connect(\"127.0.0.1\", 6379, password, 0, onRedisConnected)"
+    }
+  }
+}

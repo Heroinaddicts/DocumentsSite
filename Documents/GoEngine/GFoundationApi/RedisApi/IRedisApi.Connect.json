@@ -1,0 +1,96 @@
+{
+  "id": "goengine-gfoundationapi-iredisapi-connect",
+  "name": "IRedisApi.Connect",
+  "description": "建立并验证 Redis 会话。",
+  "order": 140,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IRedisApi.Connect",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IRedisApi.go",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "Connect(ip string, port uint16, password string, dbindex int, callback OnRedisConnectCallback)",
+          "parameters": [
+            {
+              "name": "ip",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": "Redis 地址，不带端口。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "port",
+              "type": "uint16",
+              "required": true,
+              "defaultValue": null,
+              "description": "服务器 TCP 端口。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "password",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": "连接凭据，从安全配置取得，避免写入日志。 空字符串跳过 AUTH。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "dbindex",
+              "type": "int",
+              "required": true,
+              "defaultValue": null,
+              "description": "数据库编号。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "0",
+                  "description": "使用默认库，不执行 SELECT。"
+                }
+              ],
+              "direction": "in"
+            },
+            {
+              "name": "callback",
+              "type": "OnRedisConnectCallback",
+              "required": true,
+              "defaultValue": null,
+              "description": "接收连接结果。未提供回调时，成功建立的会话也会被关闭。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "拨号、认证、选库或探测失败",
+          "effect": "回调收到错误及 nil 会话。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "成功建立的会话由调用方 Close。关闭前已接受的命令仍可完成，保留回调依赖直至处理完毕。",
+      "usage": "连接、按需 AUTH、按需 SELECT 和 PING 共用 10 秒期限。",
+      "example": "api.GetRedisApi().Connect(\"127.0.0.1\", 6379, password, 0, onRedisConnected)"
+    }
+  }
+}

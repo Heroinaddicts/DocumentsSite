@@ -1,0 +1,80 @@
+{
+  "id": "goengine-gfoundationapi-itcpsession-trysend",
+  "name": "ITcpSession.TrySend",
+  "description": "检查积压上限后整批入队。",
+  "order": 130,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.ITcpSession.TrySend",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/INetApi.go",
+      "signatures": [
+        {
+          "line": 34,
+          "condition": "",
+          "declaration": "TrySend(data []byte, immediate bool, maxPendingBytes int) bool",
+          "parameters": [
+            {
+              "name": "data",
+              "type": "[]byte",
+              "required": true,
+              "defaultValue": null,
+              "description": "要排队的字节序列，入队时复制。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "immediate",
+              "type": "bool",
+              "required": true,
+              "defaultValue": null,
+              "description": "true 唤醒发送循环，false 只入队，可在批次最后一次发送时置 true。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "maxPendingBytes",
+              "type": "int",
+              "required": true,
+              "defaultValue": null,
+              "description": "本次允许的待发字节总量。",
+              "nullable": null,
+              "unit": "bytes",
+              "constraints": [
+                {
+                  "operator": "gte",
+                  "value": "1",
+                  "description": "必须为正数。"
+                }
+              ],
+              "direction": "in"
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "整批入队返回 true。未接受时返回 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "上限非正、超限或会话已关闭",
+          "effect": "整批拒绝，按应用的流控策略处理。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "会话和监听器由创建方管理。模块退出前分别关闭仍持有的端点，回调中引用的状态须保持有效。",
+      "usage": "计算上限时包含 Send 和 TrySend 排队及正在写入的字节。成功只表示已接收整批数据。",
+      "example": "if !session.TrySend(frame, true, 1<<20) { return }"
+    }
+  }
+}

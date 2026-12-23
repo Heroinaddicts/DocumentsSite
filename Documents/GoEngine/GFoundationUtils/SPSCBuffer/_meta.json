@@ -1,0 +1,6 @@
+{
+  "id": "goengine-group-spscbuffer",
+  "name": "SPSCBuffer",
+  "order": 20,
+  "description": "单生产者单消费者字节缓冲区及消费回调。"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "goengine-gfoundationapi-gfoundationapi-getmodule",
+  "name": "GFoundationApi.GetModule",
+  "description": "按加载名查找同一宿主内的模块。",
+  "order": 130,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.GFoundationApi.GetModule",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/GFoundationApi.go",
+      "signatures": [
+        {
+          "line": 22,
+          "condition": "",
+          "declaration": "GetModule(name string) IModule",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": "模块名，与 --modules 清单中的加载名一致。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IModule",
+              "description": "命中返回借用的 IModule，未找到返回 nil。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "模块加载失败或尚未完成初始化",
+          "effect": "返回 nil，由调用方判断是否中止自身启动。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "生命周期归宿主管理。不要自行驱动对方的 Update 或 Release，也不要跨卸载保存引用。",
+      "usage": "取得已成功初始化的实例。依赖其他模块时在 Launch 核对其存在，跨 DLL 的扩展通过已声明的代理访问。",
+      "example": "peer := api.GetModule(\"HttpTest\")\nif peer == nil { return }"
+    }
+  }
+}

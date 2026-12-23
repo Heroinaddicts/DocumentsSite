@@ -1,0 +1,80 @@
+{
+  "id": "goengine-gfoundationapi-iudper-send",
+  "name": "IUdper.Send",
+  "description": "复制一个数据报并尝试放入发送队列。",
+  "order": 40,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IUdper.Send",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/INetApi.go",
+      "signatures": [
+        {
+          "line": 11,
+          "condition": "",
+          "declaration": "Send(ip string, port uint64, data []byte)",
+          "parameters": [
+            {
+              "name": "ip",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": "目标数字 IP，不接受域名。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "port",
+              "type": "uint64",
+              "required": true,
+              "defaultValue": null,
+              "description": "远端 UDP 端口。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [
+                {
+                  "operator": "lte",
+                  "value": "65535",
+                  "description": "按 16 位端口校验。"
+                }
+              ],
+              "direction": "in"
+            },
+            {
+              "name": "data",
+              "type": "[]byte",
+              "required": true,
+              "defaultValue": null,
+              "description": "完整数据报，入队时复制。",
+              "nullable": true,
+              "unit": "bytes",
+              "constraints": [
+                {
+                  "operator": "lte",
+                  "value": "65535",
+                  "description": "本地入队上限。"
+                }
+              ],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "地址或长度非法、队列已满、端点已关闭",
+          "effect": "拒绝入队。已安装错误回调时，首次拒绝安排通知，派发前的后续拒绝合并到这一次通知中，不能据此统计失败次数。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "会话和监听器由创建方管理。模块退出前分别关闭仍持有的端点，回调中引用的状态须保持有效。",
+      "usage": "不等待写入完成或对方确认。队列容量为 64 个数据报，系统对可发送大小可能有更低限制。",
+      "example": "u.Send(\"127.0.0.1\", 9010, []byte(\"ping\"))"
+    }
+  }
+}

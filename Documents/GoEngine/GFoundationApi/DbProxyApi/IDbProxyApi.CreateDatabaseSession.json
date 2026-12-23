@@ -1,0 +1,118 @@
+{
+  "id": "goengine-gfoundationapi-idbproxyapi-createdatabasesession",
+  "name": "IDbProxyApi.CreateDatabaseSession",
+  "description": "在后台建立并探测一条专用 MySQL 连接。",
+  "order": 110,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IDbProxyApi.CreateDatabaseSession",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IDbProxyApi.go",
+      "signatures": [
+        {
+          "line": 20,
+          "condition": "",
+          "declaration": "CreateDatabaseSession(\n\t\tdbtype uint8,\n\t\thost string,\n\t\tport uint16,\n\t\tusername string,\n\t\tpassword string,\n\t\tdbname string,\n\t\tcreateCallback OnCreateDatabaseSessionCallback,\n\t)",
+          "parameters": [
+            {
+              "name": "dbtype",
+              "type": "uint8",
+              "required": true,
+              "defaultValue": null,
+              "description": "数据库类型。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [
+                {
+                  "operator": "eq",
+                  "value": "DatabaseTypeMysql",
+                  "description": "当前仅支持 MySQL。"
+                }
+              ],
+              "direction": "in"
+            },
+            {
+              "name": "host",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": "数据库主机名或 IP，端口单独传递。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "port",
+              "type": "uint16",
+              "required": true,
+              "defaultValue": null,
+              "description": "服务器 TCP 端口。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "username",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": "数据库用户名。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "password",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": "连接凭据，从安全配置取得，避免写入日志。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "dbname",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": "默认数据库名。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "createCallback",
+              "type": "OnCreateDatabaseSessionCallback",
+              "required": true,
+              "defaultValue": null,
+              "description": "接收错误和会话。传 nil 时成功建立的连接会由框架释放。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "不支持的类型、连接或探测失败",
+          "effect": "创建回调收到错误和 nil 会话。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "连接建立后由调用方负责 Release。保持排队请求依赖的数据和回调有效，结果在主循环处理。",
+      "usage": "连接和 Ping 使用 10 秒期限。每个成功会话对应一条物理连接，没有自动重连。",
+      "example": "api.GetDbProxyApi().CreateDatabaseSession(GFoundationApi.DatabaseTypeMysql, host, 3306, user, password, dbName, onDbConnected)"
+    }
+  }
+}

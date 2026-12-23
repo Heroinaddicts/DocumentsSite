@@ -1,0 +1,29 @@
+{
+  "id": "goengine-gfoundationapi-gfoundationapi",
+  "name": "GFoundationApi",
+  "description": "GFoundation 向一个插件实例提供的公共能力入口。",
+  "order": 50,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "GFoundationApi.GFoundationApi",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/GFoundationApi.go",
+      "signatures": [
+        {
+          "line": 11,
+          "condition": "",
+          "declaration": "type GFoundationApi interface",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "宿主持有接口及模块实例。Release 返回后不得再使用本模块保留的宿主资源。",
+      "usage": "由 IModule 生命周期回调接收。通过访问器获取子接口，插件自行管理创建的资源。",
+      "example": "func (m *Module) Initialize(api GFoundationApi.GFoundationApi) bool {\n    m.server = api.GetHttpApi().CreateHttpServer()\n    return m.server != nil\n}"
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "id": "goengine-gfoundationutils-readcallback",
+  "name": "ReadCallback",
+  "description": "检查缓冲区的未读字节，返回要从队首消费的长度。",
+  "order": 10,
+  "api": {
+    "Go": {
+      "kind": "callback",
+      "symbol": "GFoundationUtils.ReadCallback",
+      "header": "GFoundationUtils",
+      "source": "GFoundationUtils/SPSCBuffer.go",
+      "signatures": [
+        {
+          "line": 9,
+          "condition": "",
+          "declaration": "type ReadCallback func(data []byte, offset int, length int) int",
+          "parameters": [
+            {
+              "name": "data",
+              "type": "[]byte",
+              "required": true,
+              "defaultValue": null,
+              "description": "缓冲区原始切片，只读访问指定区间。",
+              "nullable": false,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "offset",
+              "type": "int",
+              "required": true,
+              "defaultValue": null,
+              "description": "本次数据在切片中的起点。",
+              "nullable": null,
+              "unit": "字节",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "length",
+              "type": "int",
+              "required": true,
+              "defaultValue": null,
+              "description": "自起点起可读的数据量。",
+              "nullable": null,
+              "unit": "字节",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "int",
+              "description": "要消费的前缀字节数，0 到 length，包含两端。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "返回负数或超过 length",
+          "effect": "Read 触发 panic。"
+        }
+      ],
+      "threading": "由唯一消费方在 Read 调用内同步执行。",
+      "lifetime": "data 仅供本次回调借用。需要留到回调外使用的数据应先复制。",
+      "usage": "只读取 data[offset:offset+length]。不完整的消息可返回 0 等待后续数据。回调中避免阻塞或再次读写同一缓冲区，压缩或扩容需要等待读者退出。",
+      "example": "func consumeLine(data []byte, offset, length int) int {\n    i := bytes.IndexByte(data[offset:offset+length], '\\n')\n    if i < 0 { return 0 }\n    return i + 1\n}"
+    }
+  }
+}

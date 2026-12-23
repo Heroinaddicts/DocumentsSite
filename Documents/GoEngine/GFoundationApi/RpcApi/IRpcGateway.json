@@ -1,0 +1,29 @@
+{
+  "id": "goengine-rpcapi-irpcgateway-irpcgateway",
+  "name": "IRpcGateway",
+  "description": "本机外部访问网关的句柄。",
+  "order": 88,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "GFoundationApi.IRpcGateway",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IRpcApi.go",
+      "signatures": [
+        {
+          "line": 88,
+          "condition": "",
+          "declaration": "type IRpcGateway interface",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程使用。回调由宿主驱动，异步工作完成后回到主循环操作接口。",
+      "lifetime": "由当前节点管理，显式关闭或随节点一同关闭。",
+      "usage": "由活动节点显式创建，关闭入口不会关闭其所属节点。",
+      "example": "gateway, err := node.OpenGateway(0, \"Tools\", authenticate, allow)\nif err != nil { return false }"
+    }
+  }
+}

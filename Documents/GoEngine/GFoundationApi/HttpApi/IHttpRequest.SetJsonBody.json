@@ -1,0 +1,52 @@
+{
+  "id": "goengine-gfoundationapi-ihttprequest-setjsonbody",
+  "name": "IHttpRequest.SetJsonBody",
+  "description": "同步编码 JSON 正文并设置 Content-Type。",
+  "order": 170,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IHttpRequest.SetJsonBody",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IHttpApi.go",
+      "signatures": [
+        {
+          "line": 43,
+          "condition": "",
+          "declaration": "SetJsonBody(body any) error",
+          "parameters": [
+            {
+              "name": "body",
+              "type": "any",
+              "required": true,
+              "defaultValue": null,
+              "description": "可由 encoding/json 编码的值。nil 编码为 null。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "error",
+              "description": "成功返回 nil，失败返回 JSON 编码错误。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "包含不支持的值或循环引用",
+          "effect": "返回编码错误，原有正文保持不变。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "客户端请求发送后由框架异步处理。服务器由创建者持有，并在模块 Release 时 Close。",
+      "usage": "编码成功后替换正文并设置 application/json。编码失败应停止本次提交，以免沿用之前的正文。",
+      "example": "req.SetMethod(\"POST\")\nif err := req.SetJsonBody(map[string]any{\"limit\": 20}); err != nil { return }\nreq.Send()"
+    }
+  }
+}

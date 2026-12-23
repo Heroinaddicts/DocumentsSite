@@ -1,0 +1,29 @@
+{
+  "id": "goengine-gfoundationapi-ihttpapi",
+  "name": "IHttpApi",
+  "description": "提供创建 HTTP 客户端请求与服务端监听器的统一入口。",
+  "order": 360,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "GFoundationApi.IHttpApi",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IHttpApi.go",
+      "signatures": [
+        {
+          "line": 112,
+          "condition": "",
+          "declaration": "type IHttpApi interface",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "客户端请求发送后由框架异步处理。服务器由创建者持有，并在模块 Release 时 Close。",
+      "usage": "通过 GFoundationApi.GetHttpApi 取得。按次创建客户端请求，按监听地址创建并管理服务器。",
+      "example": "var h GFoundationApi.IHttpApi = api.GetHttpApi()\nreq := h.CreateHttpRequest()\nreq.SetURL(\"http://127.0.0.1:8080/status\")\nreq.SetHttpResponseCallback(onResponse)\nreq.Send()"
+    }
+  }
+}

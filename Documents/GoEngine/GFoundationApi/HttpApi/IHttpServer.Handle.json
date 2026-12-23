@@ -1,0 +1,78 @@
+{
+  "id": "goengine-gfoundationapi-ihttpserver-handle",
+  "name": "IHttpServer.Handle",
+  "description": "在开始监听前为指定 HTTP 方法和路径注册回调。",
+  "order": 300,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IHttpServer.Handle",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IHttpApi.go",
+      "signatures": [
+        {
+          "line": 97,
+          "condition": "",
+          "declaration": "Handle(method string, pattern string, handler HttpHandler) error",
+          "parameters": [
+            {
+              "name": "method",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": "合法的 HTTP 方法标记，如 GET。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "pattern",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": "以 / 开头的路径模式，不含查询串、片段或空白。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "handler",
+              "type": "HttpHandler",
+              "required": true,
+              "defaultValue": null,
+              "description": "在主循环处理匹配请求的回调。",
+              "nullable": false,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "error",
+              "description": "成功返回 nil，拒绝注册时返回错误。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "已开始监听或已关闭",
+          "effect": "不能继续注册路由。"
+        },
+        {
+          "when": "方法、模式或回调无效，或路由与现有注册冲突",
+          "effect": "返回注册错误。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "客户端请求发送后由框架异步处理。服务器由创建者持有，并在模块 Release 时 Close。",
+      "usage": "路径按 Go ServeMux 规则匹配。使用 /items/{id} 这类模式并从 PathParams 取值，注册失败时避免启动不完整的路由表。",
+      "example": "if err := s.Handle(\"GET\", \"/items/{id}\", func(r GFoundationApi.HttpServerRequest) {\n    s.Reply(r.ID, 200, nil, []byte(r.PathParams[\"id\"]))\n}); err != nil { s.Close(); return }"
+    }
+  }
+}

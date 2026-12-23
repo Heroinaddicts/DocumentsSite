@@ -1,0 +1,52 @@
+{
+  "id": "goengine-gfoundationapi-oncreatedatabasesessioncallback",
+  "name": "OnCreateDatabaseSessionCallback",
+  "description": "接收数据库连接建立结果。",
+  "order": 90,
+  "api": {
+    "Go": {
+      "kind": "callback",
+      "symbol": "GFoundationApi.OnCreateDatabaseSessionCallback",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IDbProxyApi.go",
+      "signatures": [
+        {
+          "line": 18,
+          "condition": "",
+          "declaration": "type OnCreateDatabaseSessionCallback func(err error, session IDatabaseSession)",
+          "parameters": [
+            {
+              "name": "err",
+              "type": "error",
+              "required": true,
+              "defaultValue": null,
+              "description": "成功时为 nil。失败时提供具体错误，应先判断此参数。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "session",
+              "type": "IDatabaseSession",
+              "required": true,
+              "defaultValue": null,
+              "description": "成功时可用的专属连接，失败时为 nil。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "连接建立后由调用方负责 Release。保持排队请求依赖的数据和回调有效，结果在主循环处理。",
+      "usage": "检查错误后保存会话或立即使用。使用完毕由调用方 Release。",
+      "example": "func onDbConnected(err error, db GFoundationApi.IDatabaseSession) {\n    if err != nil || db == nil { return }\n    db.Query(onRows, \"SELECT id, name FROM items\")\n    db.Release()\n}"
+    }
+  }
+}

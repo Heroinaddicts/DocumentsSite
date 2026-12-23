@@ -1,0 +1,41 @@
+{
+  "id": "goengine-gfoundationapi-itcpsession-setconnectedcallback",
+  "name": "ITcpSession.SetConnectedCallback",
+  "description": "登记本次 TCP 建连结果通知。",
+  "order": 90,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.ITcpSession.SetConnectedCallback",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/INetApi.go",
+      "signatures": [
+        {
+          "line": 25,
+          "condition": "",
+          "declaration": "SetConnectedCallback(callback func(success bool, session ITcpSession))",
+          "parameters": [
+            {
+              "name": "callback",
+              "type": "func(success bool, session ITcpSession)",
+              "required": true,
+              "defaultValue": null,
+              "description": "success 为 true 时已建立连接。第二个参数是当前会话，nil 可撤下处理器。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "会话和监听器由创建方管理。模块退出前分别关闭仍持有的端点，回调中引用的状态须保持有效。",
+      "usage": "主动连接在返回会话后立即设置，被动接入在 accepted 中设置。每次尝试只通知一次，已派发后不会补发。",
+      "example": "session.SetConnectedCallback(func(ok bool, s GFoundationApi.ITcpSession) {\n    if ok { s.Send([]byte(\"hello\\n\"), true) }\n})"
+    }
+  }
+}

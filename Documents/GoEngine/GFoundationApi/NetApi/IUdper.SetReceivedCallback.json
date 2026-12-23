@@ -1,0 +1,41 @@
+{
+  "id": "goengine-gfoundationapi-iudper-setreceivedcallback",
+  "name": "IUdper.SetReceivedCallback",
+  "description": "登记或替换 UDP 接收回调。",
+  "order": 20,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IUdper.SetReceivedCallback",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/INetApi.go",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "SetReceivedCallback(callback func(remoteip string, remoteport uint16, data []byte, len int, udper IUdper))",
+          "parameters": [
+            {
+              "name": "callback",
+              "type": "func(remoteip string, remoteport uint16, data []byte, len int, udper IUdper)",
+              "required": true,
+              "defaultValue": null,
+              "description": "依次接收来源 IP、端口、数据、有效字节数和本端点。nil 停止业务交付。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "会话和监听器由创建方管理。模块退出前分别关闭仍持有的端点，回调中引用的状态须保持有效。",
+      "usage": "remoteip 和 remoteport 描述发送方。每次交付一个数据报，跨回调使用时自行复制。",
+      "example": "u.SetReceivedCallback(func(ip string, port uint16, data []byte, n int, endpoint GFoundationApi.IUdper) {\n    packet := append([]byte(nil), data[:n]...)\n    _ = packet\n})"
+    }
+  }
+}

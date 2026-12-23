@@ -1,0 +1,6 @@
+{
+  "id": "goengine-group-spscqueue",
+  "name": "SPSCQueue",
+  "order": 10,
+  "description": "分段增长的泛型队列，单消费方顺序取出。"
+}

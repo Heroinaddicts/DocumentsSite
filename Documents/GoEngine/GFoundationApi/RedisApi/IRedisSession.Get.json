@@ -1,0 +1,61 @@
+{
+  "id": "goengine-gfoundationapi-iredissession-get",
+  "name": "IRedisSession.Get",
+  "description": "异步读取 Redis 字符串的原始字节。",
+  "order": 70,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IRedisSession.Get",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IRedisApi.go",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "Get(key string, callback OnRedisGetCallback)",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": "Redis 键名。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "callback",
+              "type": "OnRedisGetCallback",
+              "required": true,
+              "defaultValue": null,
+              "description": "接收状态、错误和数据，nil 表示无需通知。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "连接异常、执行超时或已请求关闭",
+          "effect": "通过完成回调报告失败。连接失效后应关闭并另建会话。"
+        },
+        {
+          "when": "Redis 返回空回复",
+          "effect": "回调收到 false 和 redis: nil 错误。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "成功建立的会话由调用方 Close。关闭前已接受的命令仍可完成，保留回调依赖直至处理完毕。",
+      "usage": "键不存在会收到失败通知。先判断 success，再解释空字节值。",
+      "example": "redis.Get(\"example:key\", onGet)"
+    }
+  }
+}

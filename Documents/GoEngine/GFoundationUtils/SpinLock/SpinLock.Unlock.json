@@ -1,0 +1,34 @@
+{
+  "id": "goengine-gfoundationutils-spinlock-unlock",
+  "name": "SpinLock.Unlock",
+  "description": "清除锁的占用标志，允许其他等待方进入。",
+  "order": 30,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationUtils.SpinLock.Unlock",
+      "header": "GFoundationUtils",
+      "source": "GFoundationUtils/SpinLock.go",
+      "signatures": [
+        {
+          "line": 16,
+          "condition": "",
+          "declaration": "func (s *SpinLock) Unlock()",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "未持锁或重复解锁",
+          "effect": "可能破坏其他执行方的互斥保护。"
+        }
+      ],
+      "threading": "可跨 goroutine 协调短临界区，不可重入。",
+      "lifetime": "保持同一锁对象的地址稳定，使用后不要复制。持有者在所有退出路径上恰好解锁一次。",
+      "usage": "应在成功获得锁后调用一次。实现直接写回解锁状态，不检查调用者是否持有锁。",
+      "example": "mu.Lock()\ncounter++\nmu.Unlock()"
+    }
+  }
+}

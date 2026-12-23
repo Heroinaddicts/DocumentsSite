@@ -1,0 +1,29 @@
+{
+  "id": "goengine-gfoundationapi-idatabasesession",
+  "name": "IDatabaseSession",
+  "description": "串行处理数据库请求的专用会话。",
+  "order": 50,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "GFoundationApi.IDatabaseSession",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IDbProxyApi.go",
+      "signatures": [
+        {
+          "line": 9,
+          "condition": "",
+          "declaration": "type IDatabaseSession interface",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "连接建立后由调用方负责 Release。保持排队请求依赖的数据和回调有效，结果在主循环处理。",
+      "usage": "使用查询参数绑定，及时释放闲置连接。Release 后已接收请求可继续完成。",
+      "example": "db.Query(onRows, \"SELECT id, name FROM items WHERE id = ?\", int64(7))\ndb.Release()"
+    }
+  }
+}

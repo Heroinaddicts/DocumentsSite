@@ -1,6 +1,0 @@
-{
-  "id": "goengine-rpcbinding-value",
-  "name": "Value",
-  "description": "保留数字精度的 JSON 值。",
-  "order": 6
-}

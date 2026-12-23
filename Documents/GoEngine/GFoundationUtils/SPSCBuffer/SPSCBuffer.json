@@ -1,0 +1,29 @@
+{
+  "id": "goengine-gfoundationutils-spscbuffer",
+  "name": "SPSCBuffer",
+  "description": "为单个写入者和单个读取者提供可增长的连续字节缓冲区。",
+  "order": 20,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "GFoundationUtils.SPSCBuffer",
+      "header": "GFoundationUtils",
+      "source": "GFoundationUtils/SPSCBuffer.go",
+      "signatures": [
+        {
+          "line": 11,
+          "condition": "",
+          "declaration": "type SPSCBuffer struct",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "单生产者写、单消费者读。不可并发使用多个写者或多个读者。",
+      "lifetime": "只能通过 NewSPSCBuffer 初始化。使用期间不要按值复制。读写双方停止访问后由 Go 回收。",
+      "usage": "用 NewSPSCBuffer 分配。生产者按区间写入，消费者按解析结果推进读位置，未读数据在整理或扩容时保留。",
+      "example": "var buf *GFoundationUtils.SPSCBuffer = GFoundationUtils.NewSPSCBuffer(1024, 512)\nbuf.Write([]byte(\"a\\n\"), 0, 2)\nbuf.Read(consumeLine)"
+    }
+  }
+}

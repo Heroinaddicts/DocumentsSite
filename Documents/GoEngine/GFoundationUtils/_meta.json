@@ -1,0 +1,6 @@
+{
+  "id": "goengine-foundation-utils",
+  "name": "GFoundationUtils",
+  "description": "按需导入队列、缓冲区、同步和系统工具，也可使用数据库值转换、RPC 类型绑定和 Windows 插件导出。",
+  "order": 2
+}

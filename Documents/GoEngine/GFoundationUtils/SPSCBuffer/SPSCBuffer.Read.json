@@ -1,0 +1,52 @@
+{
+  "id": "goengine-gfoundationutils-spscbuffer-read",
+  "name": "SPSCBuffer.Read",
+  "description": "把当前未读区间交给回调，按返回长度推进消费位置。",
+  "order": 50,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationUtils.SPSCBuffer.Read",
+      "header": "GFoundationUtils",
+      "source": "GFoundationUtils/SPSCBuffer.go",
+      "signatures": [
+        {
+          "line": 146,
+          "condition": "",
+          "declaration": "func (r *SPSCBuffer) Read(callback ReadCallback) bool",
+          "parameters": [
+            {
+              "name": "callback",
+              "type": "ReadCallback",
+              "required": true,
+              "defaultValue": null,
+              "description": "同步消费回调，返回本次确认消费的字节数。",
+              "nullable": false,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "实际消费至少一个字节时为 true。缓冲区为空或回调返回 0 时为 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "回调为 nil，或回调返回值超出可读长度范围",
+          "effect": "触发 panic。"
+        }
+      ],
+      "threading": "只能由单个消费方调用，不得在回调中重入。",
+      "lifetime": "回调借用底层数组，返回后不可再持有该区间。",
+      "usage": "没有数据时不调用回调。遇到半条消息返回 0 可保留已有字节，待下一次写入后重试。",
+      "example": "for buf.Read(consumeLine) {\n    // 继续消费已有的完整行。\n}"
+    }
+  }
+}

@@ -77,6 +77,8 @@ type Snapshot struct {
 	Nodes         []Node                  `json:"nodes"`
 	CPPMembers    map[string][]string     `json:"cppMembers"`
 	CPPReferences map[string]cppReference `json:"cppReferences"`
+	GoMembers     map[string][]string     `json:"goMembers"`
+	GoReferences  map[string]goReference  `json:"goReferences"`
 }
 
 type library struct {
@@ -213,6 +215,7 @@ func loadLibrary(dir string) (*library, error) {
 	lib.Revision = fmt.Sprintf("%x", sha256.Sum256(data))
 	lib.CPPMembers = buildCPPMembers(lib.Nodes)
 	lib.CPPReferences = lib.buildCPPReferences()
+	lib.GoMembers, lib.GoReferences = lib.buildGoReferences()
 	return lib, nil
 }
 

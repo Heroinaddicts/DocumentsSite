@@ -1,0 +1,29 @@
+{
+  "id": "goengine-gfoundationapi-ihttpserver",
+  "name": "IHttpServer",
+  "description": "提供路由注册、监听、请求状态检查、一次性回复和关闭能力。",
+  "order": 290,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "GFoundationApi.IHttpServer",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IHttpApi.go",
+      "signatures": [
+        {
+          "line": 95,
+          "condition": "",
+          "declaration": "type IHttpServer interface",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "每个实例持有独立监听器。关闭后不可重新监听，需创建新实例。",
+      "usage": "先注册全部路由，再监听数字 IP。将成功启动的监听器保存到模块字段，并在 Release 中关闭。",
+      "example": "s := api.GetHttpApi().CreateHttpServer()\nif err := s.Handle(\"GET\", \"/items/{id}\", func(r GFoundationApi.HttpServerRequest) {\n    s.Reply(r.ID, 200, nil, []byte(r.PathParams[\"id\"]))\n}); err != nil { s.Close(); return }\nif err := s.Listen(\"127.0.0.1\", 0, GFoundationApi.HttpServerOptions{}); err != nil {\n    s.Close()\n    return\n}\nm.server = s"
+    }
+  }
+}

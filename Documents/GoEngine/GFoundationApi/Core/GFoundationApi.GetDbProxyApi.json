@@ -1,0 +1,35 @@
+{
+  "id": "goengine-gfoundationapi-gfoundationapi-getdbproxyapi",
+  "name": "GFoundationApi.GetDbProxyApi",
+  "description": "取得宿主的数据库会话创建接口。",
+  "order": 90,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.GFoundationApi.GetDbProxyApi",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/GFoundationApi.go",
+      "signatures": [
+        {
+          "line": 16,
+          "condition": "",
+          "declaration": "GetDbProxyApi() IDbProxyApi",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "IDbProxyApi",
+              "description": "由当前宿主提供的 IDbProxyApi，插件无需销毁接口本身。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "宿主持有接口及模块实例。Release 返回后不得再使用本模块保留的宿主资源。",
+      "usage": "使用指定连接参数创建独占 MySQL 会话，收到回调后再查询。",
+      "example": "dbProxyApi := api.GetDbProxyApi()\ndbProxyApi.CreateDatabaseSession(GFoundationApi.DatabaseTypeMysql, host, 3306, user, password, dbName, onDbConnected)"
+    }
+  }
+}

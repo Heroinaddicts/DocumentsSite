@@ -1,0 +1,29 @@
+{
+  "id": "goengine-gfoundationapi-idbrows",
+  "name": "IDbRows",
+  "description": "顺序读取已取得的结果集。",
+  "order": 10,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "GFoundationApi.IDbRows",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IDbProxyApi.go",
+      "signatures": [
+        {
+          "line": 3,
+          "condition": "",
+          "declaration": "type IDbRows interface",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "连接建立后由调用方负责 Release。保持排队请求依赖的数据和回调有效，结果在主循环处理。",
+      "usage": "首次调用 Next 前没有当前行。通过 Scan 按列读取，接口不需要额外 Close。",
+      "example": "for rows.Next() {\n    var id int64\n    var name string\n    if err := rows.Scan(&id, &name); err != nil { return }\n}"
+    }
+  }
+}

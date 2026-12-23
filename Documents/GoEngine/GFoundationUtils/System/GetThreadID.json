@@ -1,0 +1,66 @@
+{
+  "id": "goengine-gfoundationutils-getthreadid",
+  "name": "GetThreadID",
+  "description": "读取本次调用所在的操作系统线程标识。",
+  "order": 20,
+  "api": {
+    "Go": {
+      "kind": "function",
+      "symbol": "GFoundationUtils.GetThreadID",
+      "header": "GFoundationUtils",
+      "source": "GFoundationUtils/SafeSystem_darwin.go",
+      "signatures": [
+        {
+          "line": 17,
+          "condition": "GOOS=darwin && CGO_ENABLED=1 (GFoundationUtils/SafeSystem_darwin.go)",
+          "declaration": "func GetThreadID() uint64",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "uint64",
+              "description": "当前线程的数字标识，不代表 goroutine 身份，也不能作为长期唯一标识。"
+            }
+          ]
+        },
+        {
+          "line": 5,
+          "condition": "GOOS=linux (GFoundationUtils/SafeSystem_linux.go)",
+          "declaration": "func GetThreadID() uint64",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "uint64",
+              "description": "当前线程的数字标识，不代表 goroutine 身份，也不能作为长期唯一标识。"
+            }
+          ]
+        },
+        {
+          "line": 7,
+          "condition": "GOOS=windows (GFoundationUtils/SafeSystem_windows.go)",
+          "declaration": "func GetThreadID() uint64",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "uint64",
+              "description": "当前线程的数字标识，不代表 goroutine 身份，也不能作为长期唯一标识。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "Darwin 底层查询失败",
+          "effect": "未单独返回错误，线程标识可能为 0。"
+        }
+      ],
+      "threading": "读取执行当前函数的操作系统线程。需要线程亲和性时由调用方配对使用 runtime.LockOSThread 和 UnlockOSThread。",
+      "lifetime": "结果按值返回，不需要释放。",
+      "usage": "Windows 使用 GetCurrentThreadId，Linux 使用 Gettid，Darwin 通过 cgo 调用 pthread_threadid_np。Go 调度器允许 goroutine 在不同线程间迁移，需跨调用比较时先固定操作系统线程。",
+      "example": "runtime.LockOSThread()\ndefer runtime.UnlockOSThread()\nid := GFoundationUtils.GetThreadID()\n_ = id"
+    }
+  }
+}

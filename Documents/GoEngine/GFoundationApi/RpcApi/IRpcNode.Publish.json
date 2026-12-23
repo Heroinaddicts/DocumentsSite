@@ -1,0 +1,73 @@
+{
+  "id": "goengine-rpcapi-irpcnode-publish",
+  "name": "IRpcNode.Publish",
+  "description": "向本节点已有的事件订阅者发布 JSON 值。",
+  "order": 81,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IRpcNode.Publish",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IRpcApi.go",
+      "signatures": [
+        {
+          "line": 81,
+          "condition": "",
+          "declaration": "Publish(event string, data []byte) error",
+          "parameters": [
+            {
+              "name": "event",
+              "type": "string",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "bytes",
+              "description": "配置中的事件名。非空，区分大小写，无首尾空白及 NUL、CR、LF。",
+              "constraints": [
+                {
+                  "operator": "lte",
+                  "value": "256",
+                  "description": "按 UTF-8 编码字节数检查。"
+                }
+              ]
+            },
+            {
+              "name": "data",
+              "type": "[]byte",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "有效 UTF-8 JSON 值，可为标量。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "error",
+              "description": "成功为 nil，失败时检查错误并停止依赖该操作的后续步骤。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "节点未运行、事件未声明、正文无效或超过 1048064 字节",
+          "effect": "返回错误。"
+        },
+        {
+          "when": "某个订阅连接写入失败",
+          "effect": "断开该连接，其他连接仍可继续接收。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程使用。回调由宿主驱动，异步工作完成后回到主循环操作接口。",
+      "lifetime": "节点由插件持有，Release 调用 Close。关闭后不能再次 Launch。",
+      "usage": "在 Launch 的 Events 中显式声明访问范围。没有订阅者时也可返回成功。没有跨实例广播、历史回放或接收确认。",
+      "example": "err := node.Publish(\"Changed\", []byte(`{\"value\":2}`))\nif err != nil { return }"
+    }
+  }
+}

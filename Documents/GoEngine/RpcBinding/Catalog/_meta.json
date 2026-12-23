@@ -1,6 +1,0 @@
-{
-  "id": "goengine-rpcbinding-catalog",
-  "name": "Catalog",
-  "description": "本地声明、绑定与离线导出。",
-  "order": 1
-}

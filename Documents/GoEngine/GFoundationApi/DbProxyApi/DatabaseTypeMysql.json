@@ -1,0 +1,29 @@
+{
+  "id": "goengine-gfoundationapi-databasetypemysql",
+  "name": "DatabaseTypeMysql",
+  "description": "MySQL 驱动标识，值为 uint8(0)。",
+  "order": 80,
+  "api": {
+    "Go": {
+      "kind": "constant",
+      "symbol": "GFoundationApi.DatabaseTypeMysql",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IDbProxyApi.go",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "DatabaseTypeMysql uint8 = 0",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "编译期常量。",
+      "usage": "用于 CreateDatabaseSession 的第一个参数。",
+      "example": "api.GetDbProxyApi().CreateDatabaseSession(GFoundationApi.DatabaseTypeMysql, host, 3306, user, password, dbName, onDbConnected)"
+    }
+  }
+}

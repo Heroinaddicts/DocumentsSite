@@ -1,0 +1,47 @@
+{
+  "id": "goengine-client-module-has",
+  "name": "Module.Has",
+  "description": "探测对端模块是否显式导出了指定扩展。",
+  "order": 40,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "client.Module.Has",
+      "header": "GFoundationUtils/WinDll/Client",
+      "source": "GFoundationUtils/WinDll/Client/ModulesWindows.go",
+      "signatures": [
+        {
+          "line": 39,
+          "condition": "GOOS=windows && CGO_ENABLED=1",
+          "declaration": "func (m *Module) Has(name string) bool",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": "与对端注册时一致的扩展方法名。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "名称出现在对端 Exports 列表中时为 true，否则为 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "DLL 初始化时配置插件导出。跨模块查询和调用均在宿主主循环执行。",
+      "lifetime": "仅供 Windows 插件使用。适配器随 DLL 存活，模块代理只能在所属宿主和目标模块有效期间使用。",
+      "usage": "按原始大小写查找扩展名。探测不会执行方法，也不会核验实际方法签名。双方仍需约定返回值含义。",
+      "example": "peer, ok := api.GetModule(\"RedisTest\").(*client.Module)\nif !ok || !peer.Has(\"MemoryDone\") { return }\n_ = peer.Invoke(\"MemoryDone\")"
+    }
+  }
+}

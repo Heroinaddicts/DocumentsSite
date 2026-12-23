@@ -1,0 +1,6 @@
+{
+  "id": "goengine-group-windll",
+  "name": "WinDll",
+  "order": 60,
+  "description": "Windows 插件导出与跨 DLL 扩展查询。导入 GFoundationUtils/WinDll/Client，包名 client。"
+}

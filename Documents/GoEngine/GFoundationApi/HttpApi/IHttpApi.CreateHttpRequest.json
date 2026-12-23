@@ -1,0 +1,35 @@
+{
+  "id": "goengine-gfoundationapi-ihttpapi-createhttprequest",
+  "name": "IHttpApi.CreateHttpRequest",
+  "description": "创建可配置的一次性异步 HTTP 请求。",
+  "order": 370,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IHttpApi.CreateHttpRequest",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IHttpApi.go",
+      "signatures": [
+        {
+          "line": 113,
+          "condition": "",
+          "declaration": "CreateHttpRequest() IHttpRequest",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "IHttpRequest",
+              "description": "新建且尚未发送的请求对象。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "客户端请求发送后由框架异步处理。服务器由创建者持有，并在模块 Release 时 Close。",
+      "usage": "默认使用 GET 和无需保序的请求调度。先配置 URL 和回调，再调用 Send。",
+      "example": "req := api.GetHttpApi().CreateHttpRequest()\nreq.SetURL(\"http://127.0.0.1:8080/status\")\nreq.SetHttpResponseCallback(onResponse)\nreq.Send()"
+    }
+  }
+}

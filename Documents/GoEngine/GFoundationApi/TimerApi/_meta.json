@@ -1,0 +1,6 @@
+{
+  "id": "goengine-group-timerapi",
+  "name": "TimerApi",
+  "order": 30,
+  "description": "主循环定时器、状态通知与暂停恢复。"
+}

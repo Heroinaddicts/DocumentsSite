@@ -1,0 +1,35 @@
+{
+  "id": "goengine-gfoundationapi-ihttpresponse-geterror",
+  "name": "IHttpResponse.GetError",
+  "description": "读取创建请求、执行或读取响应时发生的错误。",
+  "order": 60,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IHttpResponse.GetError",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IHttpApi.go",
+      "signatures": [
+        {
+          "line": 19,
+          "condition": "",
+          "declaration": "GetError() error",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "error",
+              "description": "请求执行错误。nil 表示没有记录执行错误，仍需检查状态码。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "客户端请求发送后由框架异步处理。服务器由创建者持有，并在模块 Release 时 Close。",
+      "usage": "先检查响应是否为 nil。HTTP 错误状态应单独通过 GetStatusCode 判断。",
+      "example": "if resp == nil || resp.GetError() != nil { return }\nstatus := resp.GetStatusCode()\n_ = status"
+    }
+  }
+}

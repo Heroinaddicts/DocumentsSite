@@ -1,0 +1,6 @@
+{
+  "id": "goengine-group-dbproxyapi",
+  "name": "DbProxyApi",
+  "order": 50,
+  "description": "异步建立数据库会话，执行参数化查询并逐行读取结果。"
+}

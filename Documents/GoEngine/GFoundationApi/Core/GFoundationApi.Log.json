@@ -1,0 +1,57 @@
+{
+  "id": "goengine-gfoundationapi-gfoundationapi-log",
+  "name": "GFoundationApi.Log",
+  "description": "把一条日志提交给宿主日志队列。",
+  "order": 140,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.GFoundationApi.Log",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/GFoundationApi.go",
+      "signatures": [
+        {
+          "line": 30,
+          "condition": "",
+          "declaration": "Log(level uint8, log string)",
+          "parameters": [
+            {
+              "name": "level",
+              "type": "uint8",
+              "required": true,
+              "defaultValue": null,
+              "description": "日志级别，使用宿主定义的 uint8 常量。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "log",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": "日志文本。需要源码位置时自行附上。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "级别未知",
+          "effect": "按照 LogError 处理。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "宿主持有接口及模块实例。Release 返回后不得再使用本模块保留的宿主资源。",
+      "usage": "使用 LogDebug、LogTrace、LogError 或 LogSystem。主循环派发，后台写盘。调用返回时不保证已经落盘，不记录凭据。",
+      "example": "api.Log(GFoundationApi.LogError, \"config file unavailable\")"
+    }
+  }
+}

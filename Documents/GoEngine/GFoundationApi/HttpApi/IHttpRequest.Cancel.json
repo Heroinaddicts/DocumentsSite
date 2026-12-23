@@ -1,0 +1,29 @@
+{
+  "id": "goengine-gfoundationapi-ihttprequest-cancel",
+  "name": "IHttpRequest.Cancel",
+  "description": "标记请求已取消，允许工作队列跳过后续处理。",
+  "order": 250,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IHttpRequest.Cancel",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IHttpApi.go",
+      "signatures": [
+        {
+          "line": 59,
+          "condition": "",
+          "declaration": "Cancel()",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "调用不保证远端撤销操作或立刻完成请求。回调访问的状态仍需保持有效。",
+      "usage": "取消可在执行前或读取响应的间隙被观察到。正在等待的网络操作可能继续，已入队的通知仍可能送达。",
+      "example": "req.Cancel()\nif req.IsCanceled() { return }"
+    }
+  }
+}

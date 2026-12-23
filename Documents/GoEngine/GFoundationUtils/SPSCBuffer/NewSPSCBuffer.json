@@ -1,0 +1,75 @@
+{
+  "id": "goengine-gfoundationutils-newspscbuffer",
+  "name": "NewSPSCBuffer",
+  "description": "设置初始容量和扩容步长，创建一个空字节缓冲区。",
+  "order": 30,
+  "api": {
+    "Go": {
+      "kind": "function",
+      "symbol": "GFoundationUtils.NewSPSCBuffer",
+      "header": "GFoundationUtils",
+      "source": "GFoundationUtils/SPSCBuffer.go",
+      "signatures": [
+        {
+          "line": 26,
+          "condition": "",
+          "declaration": "func NewSPSCBuffer(initialSize, growthSize int) *SPSCBuffer",
+          "parameters": [
+            {
+              "name": "initialSize",
+              "type": "int",
+              "required": true,
+              "defaultValue": null,
+              "description": "初始字节容量。",
+              "nullable": null,
+              "unit": "字节",
+              "constraints": [
+                {
+                  "operator": "gte",
+                  "value": "1",
+                  "description": "必须为正数。"
+                }
+              ],
+              "direction": "in"
+            },
+            {
+              "name": "growthSize",
+              "type": "int",
+              "required": true,
+              "defaultValue": null,
+              "description": "每次增长的容量单位。",
+              "nullable": null,
+              "unit": "字节",
+              "constraints": [
+                {
+                  "operator": "gte",
+                  "value": "1",
+                  "description": "必须为正数。"
+                }
+              ],
+              "direction": "in"
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "*SPSCBuffer",
+              "description": "已分配存储、尚无可读字节的缓冲区指针。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "任一参数小于或等于零",
+          "effect": "构造时触发 panic。"
+        }
+      ],
+      "threading": "单生产者写、单消费者读。不可并发使用多个写者或多个读者。",
+      "lifetime": "只能通过 NewSPSCBuffer 初始化。使用期间不要按值复制。读写双方停止访问后由 Go 回收。",
+      "usage": "尾部放不下新数据时先尝试整理未读区间，容量仍不足时按步长增长。步长不限制缓冲区的最大容量。",
+      "example": "buf := GFoundationUtils.NewSPSCBuffer(1024, 512)\nbuf.Write([]byte(\"ab\"), 0, 2)"
+    }
+  }
+}

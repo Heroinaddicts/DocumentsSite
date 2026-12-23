@@ -1,0 +1,29 @@
+{
+  "id": "goengine-rpcapi-irpcdirectory-close",
+  "name": "IRpcDirectory.Close",
+  "description": "关闭目录监听和当前连接。",
+  "order": 14,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IRpcDirectory.Close",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IRpcApi.go",
+      "signatures": [
+        {
+          "line": 14,
+          "condition": "",
+          "declaration": "Close()",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程使用。回调由宿主驱动，异步工作完成后回到主循环操作接口。",
+      "lifetime": "目录归启动它的模块持有。Release 时先关闭节点，再关闭其拥有的目录。",
+      "usage": "先释放模块自行创建的节点。目录退出后其他节点需等待重连和新的成员快照。",
+      "example": "directory.Close()"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "goengine-gfoundationutils-spscbuffer-getdata",
+  "name": "SPSCBuffer.GetData",
+  "description": "复制当前全部未读字节，保持原有读位置。",
+  "order": 70,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationUtils.SPSCBuffer.GetData",
+      "header": "GFoundationUtils",
+      "source": "GFoundationUtils/SPSCBuffer.go",
+      "signatures": [
+        {
+          "line": 207,
+          "condition": "",
+          "declaration": "func (r *SPSCBuffer) GetData() []byte",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "[]byte",
+              "description": "未读数据的独立副本，缓冲区为空时为 nil。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "由单个消费方调用，内部同步使用 Read。",
+      "lifetime": "非空结果由调用方独立持有，修改副本不会修改缓冲区。",
+      "usage": "需要保留数据或交给其他任务时选用该方法。复制期间写入方可能需要等待。",
+      "example": "snapshot := buf.GetData()\nif len(snapshot) > 0 { snapshot[0] = 'A' }"
+    }
+  }
+}

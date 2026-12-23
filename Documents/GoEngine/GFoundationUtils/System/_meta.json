@@ -1,0 +1,6 @@
+{
+  "id": "goengine-group-system",
+  "name": "System",
+  "order": 40,
+  "description": "查询当前可执行文件目录与操作系统线程标识。"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "goengine-gfoundationapi-itcpsession-setreceivedcallback",
+  "name": "ITcpSession.SetReceivedCallback",
+  "description": "处理 TCP 未读数据并返回本轮消费字节数。",
+  "order": 100,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.ITcpSession.SetReceivedCallback",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/INetApi.go",
+      "signatures": [
+        {
+          "line": 26,
+          "condition": "",
+          "declaration": "SetReceivedCallback(callback func(data []byte, offset int, len int, session ITcpSession) int)",
+          "parameters": [
+            {
+              "name": "callback",
+              "type": "func(data []byte, offset int, len int, session ITcpSession) int",
+              "required": true,
+              "defaultValue": null,
+              "description": "依次取得缓冲区、起点、可用字节数和会话。nil 暂停消费。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "消费数小于零或超过所给长度",
+          "effect": "底层缓冲区触发 panic。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "仅在回调中借用未读数据。跨回调使用时应自行复制。",
+      "usage": "只检查 data[offset:offset+len]。返回 0 保留全部数据等待后续输入，正数推进游标。",
+      "example": "session.SetReceivedCallback(func(data []byte, off, n int, s GFoundationApi.ITcpSession) int {\n    end := bytes.IndexByte(data[off:off+n], '\\n')\n    if end < 0 { return 0 }\n    return end + 1\n})"
+    }
+  }
+}

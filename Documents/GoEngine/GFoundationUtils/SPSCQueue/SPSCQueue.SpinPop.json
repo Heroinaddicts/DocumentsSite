@@ -1,0 +1,40 @@
+{
+  "id": "goengine-gfoundationutils-spscqueue-spinpop",
+  "name": "SPSCQueue.SpinPop",
+  "description": "持续尝试出队，直到获得一个元素。",
+  "order": 90,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationUtils.SPSCQueue.SpinPop",
+      "header": "GFoundationUtils",
+      "source": "GFoundationUtils/SPSCQueue.go",
+      "signatures": [
+        {
+          "line": 152,
+          "condition": "",
+          "declaration": "func (q *SPSCQueue[T]) SpinPop() T",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "T",
+              "description": "取出的队首元素。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "队列持续为空",
+          "effect": "调用会一直等待，无法自行响应停机。"
+        }
+      ],
+      "threading": "生产侧 Push 通过自旋锁串行写入。仅允许一个消费方调用 Pop 系列。",
+      "lifetime": "通过 NewSPSCQueue 初始化，使用期间不要复制队列。入队复制元素值，其中的指针和切片仍可能共享。",
+      "usage": "队列为空时通过 runtime.Gosched 让出执行机会。调用没有超时和取消参数，应确保另有数据来源，避免在主循环上等待。",
+      "example": "q := GFoundationUtils.NewSPSCQueue[int](4)\nq.Push(7)\nv := q.SpinPop()\n_ = v"
+    }
+  }
+}

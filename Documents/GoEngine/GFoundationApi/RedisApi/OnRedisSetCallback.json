@@ -1,0 +1,52 @@
+{
+  "id": "goengine-gfoundationapi-onredissetcallback",
+  "name": "OnRedisSetCallback",
+  "description": "接收 SET 完成状态。",
+  "order": 10,
+  "api": {
+    "Go": {
+      "kind": "callback",
+      "symbol": "GFoundationApi.OnRedisSetCallback",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IRedisApi.go",
+      "signatures": [
+        {
+          "line": 3,
+          "condition": "",
+          "declaration": "type OnRedisSetCallback func(success bool, err error)",
+          "parameters": [
+            {
+              "name": "success",
+              "type": "bool",
+              "required": true,
+              "defaultValue": null,
+              "description": "本次操作的错误为 nil 时为 true。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "err",
+              "type": "error",
+              "required": true,
+              "defaultValue": null,
+              "description": "成功时为 nil。失败时提供具体错误，应先判断此参数。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "成功建立的会话由调用方 Close。关闭前已接受的命令仍可完成，保留回调依赖直至处理完毕。",
+      "usage": "失败时检查错误。结果不确定时先核实当前值，避免盲目覆盖。",
+      "example": "func onSet(success bool, err error) {\n    if !success { return }\n}"
+    }
+  }
+}

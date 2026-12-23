@@ -1,0 +1,29 @@
+{
+  "id": "goengine-gfoundationapi-timerstateresume",
+  "name": "TimerStateResume",
+  "description": "状态 4，退出暂停状态。",
+  "order": 50,
+  "api": {
+    "Go": {
+      "kind": "constant",
+      "symbol": "GFoundationApi.TimerStateResume",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/ITImerApi.go",
+      "signatures": [
+        {
+          "line": 8,
+          "condition": "",
+          "declaration": "TimerStateResume uint8 = 4",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "编译期 uint8 常量，在 TimerCallback 的 state 参数中比较。",
+      "usage": "恢复时按暂停时长顺延到期点，已消费的拍次不会重放。",
+      "example": "if state == GFoundationApi.TimerStateResume { api.Log(GFoundationApi.LogTrace, \"timer Resume\") }"
+    }
+  }
+}

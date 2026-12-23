@@ -1,0 +1,35 @@
+{
+  "id": "goengine-gfoundationapi-gfoundationapi-getnetapi",
+  "name": "GFoundationApi.GetNetApi",
+  "description": "取得宿主的TCP 与 UDP 网络接口。",
+  "order": 60,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.GFoundationApi.GetNetApi",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/GFoundationApi.go",
+      "signatures": [
+        {
+          "line": 12,
+          "condition": "",
+          "declaration": "GetNetApi() INetApi",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "INetApi",
+              "description": "由当前宿主提供的 INetApi，插件无需销毁接口本身。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "宿主持有接口及模块实例。Release 返回后不得再使用本模块保留的宿主资源。",
+      "usage": "可启动监听、拨号或异步创建 UDP 端点。",
+      "example": "netApi := api.GetNetApi()\nsession := netApi.LaunchTcpClient(\"127.0.0.1\", 9010)\nsession.SetConnectedCallback(onConnected)"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "goengine-gfoundationapi-unorder",
+  "name": "Unorder",
+  "description": "无序任务标记，值为 int64(-1)。",
+  "order": 80,
+  "api": {
+    "Go": {
+      "kind": "constant",
+      "symbol": "GFoundationApi.Unorder",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/ITaskApi.go",
+      "signatures": [
+        {
+          "line": 14,
+          "condition": "",
+          "declaration": "Unorder int64 = -1",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "任务和捕获的数据保持有效至执行结束。关闭时不要在主循环等待需要下一轮 Update 才能派发的回调。",
+      "usage": "每次提交单独启动后台 goroutine。结果按实际完成时机派发，不承诺提交顺序。",
+      "example": "api.GetTaskApi().PushTask(GFoundationApi.Unorder, func() (bool, any) { return true, []byte(\"done\") }, onCompleted)"
+    }
+  }
+}

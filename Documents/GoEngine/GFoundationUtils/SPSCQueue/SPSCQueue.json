@@ -1,0 +1,29 @@
+{
+  "id": "goengine-gfoundationutils-spscqueue",
+  "name": "SPSCQueue",
+  "description": "按先进先出顺序存放泛型元素的分段队列。",
+  "order": 20,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "GFoundationUtils.SPSCQueue",
+      "header": "GFoundationUtils",
+      "source": "GFoundationUtils/SPSCQueue.go",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "type SPSCQueue[T any] struct",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "生产侧 Push 通过自旋锁串行写入。仅允许一个消费方调用 Pop 系列。",
+      "lifetime": "通过 NewSPSCQueue 初始化，使用期间不要复制队列。入队复制元素值，其中的指针和切片仍可能共享。",
+      "usage": "通过 NewSPSCQueue 创建，固定每段的容量，写满后继续分配新段。消费方需要限制积压时应另行控制生产速度。",
+      "example": "var q *GFoundationUtils.SPSCQueue[int] = GFoundationUtils.NewSPSCQueue[int](16)\nq.Push(0)\nif n, ok := q.Pop(); ok { _ = n }"
+    }
+  }
+}

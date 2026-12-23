@@ -1,0 +1,35 @@
+{
+  "id": "goengine-gfoundationapi-itaskapi-createtaskgroup",
+  "name": "ITaskApi.CreateTaskGroup",
+  "description": "创建未启动的独立任务组。",
+  "order": 110,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.ITaskApi.CreateTaskGroup",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/ITaskApi.go",
+      "signatures": [
+        {
+          "line": 19,
+          "condition": "",
+          "declaration": "CreateTaskGroup() ITaskGroup",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "ITaskGroup",
+              "description": "空的 ITaskGroup，尚未执行任何任务。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "任务和捕获的数据保持有效至执行结束。关闭时不要在主循环等待需要下一轮 Update 才能派发的回调。",
+      "usage": "先登记任务和汇总回调，再调用一次 Start。每批任务单独创建。",
+      "example": "group := api.GetTaskApi().CreateTaskGroup()\ngroup.AddTask(func() (bool, any) { return true, []byte(\"done\") }, onCompleted)\ngroup.SetAllCompletedCallback(onGroup)\ngroup.Start()"
+    }
+  }
+}

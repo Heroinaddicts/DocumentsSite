@@ -1,0 +1,35 @@
+{
+  "id": "goengine-gfoundationapi-gfoundationapi-gettaskapi",
+  "name": "GFoundationApi.GetTaskApi",
+  "description": "取得宿主的后台任务调度接口。",
+  "order": 80,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.GFoundationApi.GetTaskApi",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/GFoundationApi.go",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "GetTaskApi() ITaskApi",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "ITaskApi",
+              "description": "由当前宿主提供的 ITaskApi，插件无需销毁接口本身。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "宿主持有接口及模块实例。Release 返回后不得再使用本模块保留的宿主资源。",
+      "usage": "后台函数执行耗时工作，完成回调回到主循环。",
+      "example": "taskApi := api.GetTaskApi()\ntaskApi.PushTask(GFoundationApi.Unorder, work, onCompleted)"
+    }
+  }
+}

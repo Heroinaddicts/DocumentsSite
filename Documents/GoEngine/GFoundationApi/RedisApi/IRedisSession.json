@@ -1,0 +1,29 @@
+{
+  "id": "goengine-gfoundationapi-iredissession",
+  "name": "IRedisSession",
+  "description": "在一条连接上串行执行 Redis 命令。",
+  "order": 50,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "GFoundationApi.IRedisSession",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IRedisApi.go",
+      "signatures": [
+        {
+          "line": 8,
+          "condition": "",
+          "declaration": "type IRedisSession interface",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "成功建立的会话由调用方 Close。关闭前已接受的命令仍可完成，保留回调依赖直至处理完毕。",
+      "usage": "请求队列容量为 4096，满时提交可能阻塞。网络或协议错误使当前连接失效，需显式 Close 后重建。",
+      "example": "redis.SetTimeOut(3)\nredis.Set(\"example:key\", []byte(\"hello\"), onSet)\nredis.Get(\"example:key\", onGet)"
+    }
+  }
+}

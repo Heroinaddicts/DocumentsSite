@@ -1,0 +1,29 @@
+{
+  "id": "goengine-gfoundationapi-iudper",
+  "name": "IUdper",
+  "description": "表示一个收发完整 UDP 数据报的本地端点。",
+  "order": 10,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "GFoundationApi.IUdper",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/INetApi.go",
+      "signatures": [
+        {
+          "line": 5,
+          "condition": "",
+          "declaration": "type IUdper interface",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "会话和监听器由创建方管理。模块退出前分别关闭仍持有的端点，回调中引用的状态须保持有效。",
+      "usage": "从 CreateUdper 成功回调取得。使用结束后关闭。",
+      "example": "api.GetNetApi().CreateUdper(\"127.0.0.1\", 0, func(err error, u GFoundationApi.IUdper) {\n    if err != nil { api.Log(GFoundationApi.LogError, err.Error()); return }\n    u.SetReceivedCallback(onDatagram)\n    m.udp = u\n})"
+    }
+  }
+}

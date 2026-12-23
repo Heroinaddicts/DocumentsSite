@@ -1,0 +1,35 @@
+{
+  "id": "goengine-gfoundationapi-ihttprequest-getcontext",
+  "name": "IHttpRequest.GetContext",
+  "description": "读取请求附带的上下文。",
+  "order": 200,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IHttpRequest.GetContext",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IHttpApi.go",
+      "signatures": [
+        {
+          "line": 49,
+          "condition": "",
+          "declaration": "GetContext() any",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "any",
+              "description": "最近设置的关联值，未设置时为 nil。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "客户端请求发送后由框架异步处理。服务器由创建者持有，并在模块 Release 时 Close。",
+      "usage": "在回调中使用带 ok 的类型断言，处理未设置或类型不符的情况。",
+      "example": "if key, ok := req.GetContext().(string); ok { _ = key }"
+    }
+  }
+}

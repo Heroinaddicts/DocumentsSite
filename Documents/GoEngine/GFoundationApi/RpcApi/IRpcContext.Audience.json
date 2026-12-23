@@ -1,0 +1,35 @@
+{
+  "id": "goengine-rpcapi-irpccontext-audience",
+  "name": "IRpcContext.Audience",
+  "description": "读取该请求的访问范围。",
+  "order": 61,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IRpcContext.Audience",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IRpcApi.go",
+      "signatures": [
+        {
+          "line": 61,
+          "condition": "",
+          "declaration": "Audience() string",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "string",
+              "description": "可信转发或内部调用的范围名。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程使用。回调由宿主驱动，异步工作完成后回到主循环操作接口。",
+      "lifetime": "只对应一个入站请求。可保留到异步完成，取消、超时、断开或回复后失效。",
+      "usage": "内部直连使用 Internal，代理请求使用获准的委托范围。",
+      "example": "if ctx.Audience() != \"Internal\" {\n    ctx.Reply(nil, \"Forbidden\", \"internal only\")\n    return\n}"
+    }
+  }
+}

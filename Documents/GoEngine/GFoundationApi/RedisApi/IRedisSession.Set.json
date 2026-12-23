@@ -1,0 +1,68 @@
+{
+  "id": "goengine-gfoundationapi-iredissession-set",
+  "name": "IRedisSession.Set",
+  "description": "用 SET 写入一个二进制值。",
+  "order": 60,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IRedisSession.Set",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IRedisApi.go",
+      "signatures": [
+        {
+          "line": 9,
+          "condition": "",
+          "declaration": "Set(key string, data []byte, callback OnRedisSetCallback)",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": "Redis 键名。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "data",
+              "type": "[]byte",
+              "required": true,
+              "defaultValue": null,
+              "description": "写入内容，提交时复制。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "callback",
+              "type": "OnRedisSetCallback",
+              "required": true,
+              "defaultValue": null,
+              "description": "接收成功标记与错误。传 nil 时不通知。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "连接异常、执行超时或已请求关闭",
+          "effect": "通过完成回调报告失败。连接失效后应关闭并另建会话。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "成功建立的会话由调用方 Close。关闭前已接受的命令仍可完成，保留回调依赖直至处理完毕。",
+      "usage": "入队时复制字节。接口未传递过期选项。操作超时不代表服务端一定未执行。",
+      "example": "redis.Set(\"example:key\", []byte(\"hello\"), onSet)"
+    }
+  }
+}

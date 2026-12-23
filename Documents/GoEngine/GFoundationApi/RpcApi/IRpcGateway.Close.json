@@ -1,0 +1,29 @@
+{
+  "id": "goengine-rpcapi-irpcgateway-close",
+  "name": "IRpcGateway.Close",
+  "description": "关闭网关监听和当前连接。",
+  "order": 90,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IRpcGateway.Close",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IRpcApi.go",
+      "signatures": [
+        {
+          "line": 90,
+          "condition": "",
+          "declaration": "Close()",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程使用。回调由宿主驱动，异步工作完成后回到主循环操作接口。",
+      "lifetime": "网关归所属节点管理，可提前关闭。节点关闭会一并停止网关。",
+      "usage": "停止外部会话并取消关联转发，所属节点仍可处理内部流量。",
+      "example": "gateway.Close()"
+    }
+  }
+}

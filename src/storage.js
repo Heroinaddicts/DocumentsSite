@@ -9,32 +9,13 @@
       throw new CatalogError('文档快照缺少有效版本或节点列表。');
     }
     const catalog = new Catalog(snapshot.nodes);
-    const groups = snapshot.cppMembers;
-    if (!groups || typeof groups !== 'object' || Array.isArray(groups)) {
-      throw new CatalogError('文档快照缺少 C++ 类型成员索引。');
-    }
     const nodes = new Map(snapshot.nodes.map(node => [node.id, node]));
-    const owners = new Map();
-    for (const [id, members] of Object.entries(groups)) {
-      const owner = nodes.get(id);
-      const type = owner?.api?.['C++'];
-      if (type?.kind !== 'type' || !type.symbol || !type.source || !Array.isArray(members)) {
-        throw new CatalogError('类型成员索引的所有者无效 ' + id);
-      }
-      for (const member of members) {
-        const node = nodes.get(member);
-        const version = node?.api?.['C++'];
-        const boundary = version?.symbol.lastIndexOf('::');
-        if (!version || owners.has(member) || node.parentId !== owner.parentId || version.source !== type.source ||
-            boundary !== type.symbol.length || !version.symbol.startsWith(type.symbol) ||
-            !version.symbol.slice(boundary + 2).trim()) {
-          throw new CatalogError('类型成员索引关系无效 ' + id + ' → ' + member);
-        }
-        owners.set(member, id);
-      }
-    }
-    const describe = window.DocumentsCpp.index(nodes, groups, snapshot.cppReferences);
-    return { revision: snapshot.revision, catalog, owners, describe };
+    const index = window.DocumentsTypes.index;
+    const relations = {
+      'C++': index(nodes, snapshot.cppMembers, snapshot.cppReferences, 'C++'),
+      Go: index(nodes, snapshot.goMembers, snapshot.goReferences, 'Go'),
+    };
+    return { revision: snapshot.revision, catalog, relations };
   }
 
   class CatalogStore {
@@ -48,13 +29,14 @@
         this.#snapshot = readSnapshot(window.DocumentsSnapshot);
       } catch (error) {
         this.#error = error.message;
-        this.#snapshot = { revision: '', catalog: new Catalog(), owners: new Map() };
+        this.#snapshot = { revision: '', catalog: new Catalog(), relations: {} };
       }
     }
 
     get catalog() { return this.#snapshot.catalog; }
-    ownerOf(id) { return this.#snapshot.owners.get(id); }
-    cppFor(id) { return this.#snapshot.describe(id); }
+    ownerOf(id, language = 'C++') { return this.#snapshot.relations[language]?.owner(id); }
+    membersOf(id, language) { return this.#snapshot.relations[language]?.members(id) || []; }
+    referencesOf(id, language) { return this.#snapshot.relations[language]?.(id); }
     get revision() { return this.#snapshot.revision; }
     get error() { return this.#error; }
     get editable() { return !this.#error && window.document.documentElement.dataset.mode === 'editor'; }

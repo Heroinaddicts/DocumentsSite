@@ -1,0 +1,47 @@
+{
+  "id": "goengine-gfoundationutils-spscqueue-trypush",
+  "name": "SPSCQueue.TryPush",
+  "description": "调用 Push 完成写入并在正常返回时报告成功。",
+  "order": 60,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationUtils.SPSCQueue.TryPush",
+      "header": "GFoundationUtils",
+      "source": "GFoundationUtils/SPSCQueue.go",
+      "signatures": [
+        {
+          "line": 133,
+          "condition": "",
+          "declaration": "func (q *SPSCQueue[T]) TryPush(v T) bool",
+          "parameters": [
+            {
+              "name": "v",
+              "type": "T",
+              "required": true,
+              "defaultValue": null,
+              "description": "要写入的元素值。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "当前实现只要 Push 正常完成就返回 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "生产侧 Push 通过自旋锁串行写入。仅允许一个消费方调用 Pop 系列。",
+      "lifetime": "通过 NewSPSCQueue 初始化，使用期间不要复制队列。入队复制元素值，其中的指针和切片仍可能共享。",
+      "usage": "当前实现会等待写锁并可分配新段，不能通过 false 检测队列已满。",
+      "example": "q := GFoundationUtils.NewSPSCQueue[int](4)\nok := q.TryPush(7)\n_ = ok"
+    }
+  }
+}

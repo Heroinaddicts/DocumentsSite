@@ -1,0 +1,41 @@
+{
+  "id": "goengine-gfoundationapi-iredissession-setdisconnectedcallback",
+  "name": "IRedisSession.SetDisconnectedCallback",
+  "description": "设置会话关闭后的通知。",
+  "order": 90,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IRedisSession.SetDisconnectedCallback",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IRedisApi.go",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "SetDisconnectedCallback(callback OnRedisDisconnectedCallback)",
+          "parameters": [
+            {
+              "name": "callback",
+              "type": "OnRedisDisconnectedCallback",
+              "required": true,
+              "defaultValue": null,
+              "description": "只保留当前回调，传 nil 清除。主循环取出回调后先清空会话中的引用，再调用取出的函数。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "成功建立的会话由调用方 Close。关闭前已接受的命令仍可完成，保留回调依赖直至处理完毕。",
+      "usage": "执行 Close 后，后台处理完队列再关闭。命令发生网络错误本身不会替代 Close。",
+      "example": "redis.SetDisconnectedCallback(onDisconnected)"
+    }
+  }
+}

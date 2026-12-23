@@ -1,0 +1,29 @@
+{
+  "id": "goengine-gfoundationapi-itimerapi",
+  "name": "ITimerApi",
+  "description": "在主循环按毫秒驱动定时回调。",
+  "order": 80,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "GFoundationApi.ITimerApi",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/ITImerApi.go",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "type ITimerApi interface",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "计时期间框架持有回调、目标和上下文。模块释放前停止自己的定时器，避免回调访问失效对象。",
+      "usage": "以回调代码地址和非空目标指针为键。闭包可能共享代码地址，使用独立目标区分不同任务。",
+      "example": "api.GetTimerApi().StartTimer(onTick, m, nil, 100, 3, 500)"
+    }
+  }
+}

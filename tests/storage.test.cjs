@@ -20,14 +20,14 @@ const api = { 'C++': {
   members: [], errors: [], threading: '', lifetime: '', usage: '更新', example: 'Tick(16);',
 } };
 const entry = { id: 'entry', name: 'Tick', description: '定时', parentId: group.id, api };
-const snapshot = { revision: 'v1', nodes: [project, group, entry], cppMembers: {}, cppReferences: {} };
+const snapshot = { revision: 'v1', nodes: [project, group, entry], cppMembers: {}, cppReferences: {}, goMembers: {}, goReferences: {} };
 const response = (value, ok = true) => ({ ok, json: async () => value });
 
 function fixture({ mode = 'editor', initial = snapshot, send } = {}) {
   const requests = [];
   const window = {
     DocumentsCatalog,
-    DocumentsCpp: require('../src/cpp.js'),
+    DocumentsTypes: require('../src/relations.js'),
     DocumentsSnapshot: initial,
     document: { documentElement: { dataset: { mode } } },
     fetch(url, options) {
@@ -62,8 +62,8 @@ test('损坏或缺失快照时停止编辑，合法空站允许创建首个项�
     await assert.rejects(store.change('create', project), /只读/);
     assert.equal(requests.length, 0);
   }
-  const { store } = fixture({ initial: { revision: 'empty', nodes: [], cppMembers: {}, cppReferences: {} },
-    send: ({ node }) => response({ revision: 'saved', nodes: [node], cppMembers: {}, cppReferences: {} }) });
+  const { store } = fixture({ initial: { revision: 'empty', nodes: [], cppMembers: {}, cppReferences: {}, goMembers: {}, goReferences: {} },
+    send: ({ node }) => response({ revision: 'saved', nodes: [node], cppMembers: {}, cppReferences: {}, goMembers: {}, goReferences: {} }) });
   const saved = await store.change('create', { parentId: null, name: '项目' });
   assert.deepEqual(store.catalog.children(null), [saved]);
 });
@@ -74,7 +74,7 @@ test('创建、修改、移动和删除均携带完整节点及最新版本，�
   const { store, requests } = fixture({ send({ action, node }) {
     nodes = nodes.filter(item => item.id !== node.id);
     if (action !== 'remove') nodes.push({ ...node, description: node.description + '。' });
-    return response({ revision: 'v' + ++revision, nodes, cppMembers: {}, cppReferences: {} });
+    return response({ revision: 'v' + ++revision, nodes, cppMembers: {}, cppReferences: {}, goMembers: {}, goReferences: {} });
   } });
   const sub = await store.change('create', { parentId: group.id, name: ' 计时 ', description: '定时器' });
   assert.ok(sub.id);
@@ -97,7 +97,7 @@ test('创建、修改、移动和删除均携带完整节点及最新版本，�
 
 test('接口的多个语言版本与空白字段完整提交，修改后仍可读回', async () => {
   const { store, requests } = fixture({ send: ({ node }) =>
-    response({ revision: 'v2', nodes: [...snapshot.nodes, node], cppMembers: {}, cppReferences: {} }) });
+    response({ revision: 'v2', nodes: [...snapshot.nodes, node], cppMembers: {}, cppReferences: {}, goMembers: {}, goReferences: {} }) });
   const versions = { ...api, Go: {
     kind: 'function', symbol: '', header: '', source: '',
     signatures: [{ line: null, condition: '', declaration: '', parameters: [], returns: [] }],
@@ -113,7 +113,7 @@ test('参数编辑仅提交完整结构，服务端返回的错误字段不会�
   const { store, requests } = fixture({ send: ({ node }) => {
     const saved = structuredClone(node);
     delete saved.api['C++'].signatures[0].parameters[0].required;
-    return response({ revision: 'v2', nodes: [project, group, saved], cppMembers: {}, cppReferences: {} });
+    return response({ revision: 'v2', nodes: [project, group, saved], cppMembers: {}, cppReferences: {}, goMembers: {}, goReferences: {} });
   } });
   const edited = store.catalog.get(entry.id);
   const parameter = edited.api['C++'].signatures[0].parameters[0];
@@ -150,7 +150,7 @@ test('等待服务响应时不提前应用目录变更，阻止重复提交', as
   assert.deepEqual(store.catalog.get(group.id), group);
   await assert.rejects(store.change('update', update), /正在写入/);
   assert.equal(requests.length, 1);
-  finish(response({ revision: 'v2', nodes: [project, update, entry], cppMembers: {}, cppReferences: {} }));
+  finish(response({ revision: 'v2', nodes: [project, update, entry], cppMembers: {}, cppReferences: {}, goMembers: {}, goReferences: {} }));
   await pending;
   assert.equal(store.pending, false);
   assert.equal(store.revision, 'v2');
@@ -167,7 +167,7 @@ test('冲突、连接失败、损坏响应或删除未生效均保留原目录�
   ]) {
     let retry = false;
     const { store, requests } = fixture({ send: () => retry
-      ? response({ revision: 'v2', nodes: [project, group], cppMembers: {}, cppReferences: {} }) : failed() });
+      ? response({ revision: 'v2', nodes: [project, group], cppMembers: {}, cppReferences: {}, goMembers: {}, goReferences: {} }) : failed() });
     await assert.rejects(store.change('remove', entry), error);
     assert.equal(store.pending, false);
     assert.equal(store.revision, 'v1');

@@ -1,0 +1,63 @@
+{
+  "id": "goengine-gfoundationapi-onredisevalcallback",
+  "name": "OnRedisEvalCallback",
+  "description": "接收 Redis Eval 的异步结果。",
+  "order": 30,
+  "api": {
+    "Go": {
+      "kind": "callback",
+      "symbol": "GFoundationApi.OnRedisEvalCallback",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IRedisApi.go",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "type OnRedisEvalCallback func(success bool, err error, data []byte)",
+          "parameters": [
+            {
+              "name": "success",
+              "type": "bool",
+              "required": true,
+              "defaultValue": null,
+              "description": "本次操作的错误为 nil 时为 true。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "err",
+              "type": "error",
+              "required": true,
+              "defaultValue": null,
+              "description": "成功时为 nil。失败时提供具体错误，应先判断此参数。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "data",
+              "type": "[]byte",
+              "required": true,
+              "defaultValue": null,
+              "description": "结果格式由脚本决定。失败时忽略数据。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "成功建立的会话由调用方 Close。关闭前已接受的命令仍可完成，保留回调依赖直至处理完毕。",
+      "usage": "字符串或字节串原样返回，数字和聚合结果编码成 JSON，聚合内的字节串转换为字符串。",
+      "example": "func onEval(success bool, err error, data []byte) {\n    if !success { return }\n    saved := bytes.Clone(data)\n    _ = saved\n}"
+    }
+  }
+}

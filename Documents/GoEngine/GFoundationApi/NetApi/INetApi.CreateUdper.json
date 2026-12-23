@@ -1,0 +1,74 @@
+{
+  "id": "goengine-gfoundationapi-inetapi-createudper",
+  "name": "INetApi.CreateUdper",
+  "description": "异步绑定本机 UDP 端点。",
+  "order": 240,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.INetApi.CreateUdper",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/INetApi.go",
+      "signatures": [
+        {
+          "line": 58,
+          "condition": "",
+          "declaration": "CreateUdper(ip string, port uint16, callback func(err error, udper IUdper))",
+          "parameters": [
+            {
+              "name": "ip",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": "本机绑定地址，例如 127.0.0.1。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "port",
+              "type": "uint16",
+              "required": true,
+              "defaultValue": null,
+              "description": "本地监听端口。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "0",
+                  "description": "由系统挑选空闲端口。"
+                }
+              ],
+              "direction": "in"
+            },
+            {
+              "name": "callback",
+              "type": "func(err error, udper IUdper)",
+              "required": true,
+              "defaultValue": null,
+              "description": "成功收到 nil 和端点，失败收到错误和 nil。传 nil 时不创建端点。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "地址解析或绑定失败",
+          "effect": "通过 callback 返回错误，不启动收发。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "会话和监听器由创建方管理。模块退出前分别关闭仍持有的端点，回调中引用的状态须保持有效。",
+      "usage": "先派发创建结果，再交付数据报。在回调中安装收包和错误处理器。",
+      "example": "api.GetNetApi().CreateUdper(\"127.0.0.1\", 0, func(err error, u GFoundationApi.IUdper) {\n    if err != nil { api.Log(GFoundationApi.LogError, err.Error()); return }\n    u.SetReceivedCallback(onDatagram)\n    m.udp = u\n})"
+    }
+  }
+}

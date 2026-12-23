@@ -1,0 +1,41 @@
+{
+  "id": "goengine-gfoundationapi-itcpsession-setcontext",
+  "name": "ITcpSession.SetContext",
+  "description": "替换当前端点关联的应用上下文。",
+  "order": 160,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.ITcpSession.SetContext",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/INetApi.go",
+      "signatures": [
+        {
+          "line": 41,
+          "condition": "",
+          "declaration": "SetContext(data any)",
+          "parameters": [
+            {
+              "name": "data",
+              "type": "any",
+              "required": true,
+              "defaultValue": null,
+              "description": "关联的值，传 nil 清空。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "调用方管理上下文内部引用。跨 DLL 使用简单可传输值，避免依赖指针身份。",
+      "usage": "上下文只供本地回调使用，不随网络数据发送。",
+      "example": "session.SetContext(\"probe\")"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "goengine-rpcbinding-value-getarray",
+  "name": "Value.GetArray",
+  "description": "按键读取 []any 类型的字段。",
+  "order": 31,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "rpc.Value.GetArray",
+      "header": "GFoundationUtils/Rpc",
+      "source": "GFoundationUtils/Rpc/Value.go",
+      "signatures": [
+        {
+          "line": 62,
+          "condition": "",
+          "declaration": "func (v Value) GetArray(key string) ([]any, bool)",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "string",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "当前层级精确键名，不解析路径表达式。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "[]any",
+              "description": "只有第二项为 true 时使用。"
+            },
+            {
+              "name": "",
+              "type": "bool",
+              "description": "对象中存在且类型与范围匹配时为 true。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "纯 JSON 操作。共享映射、数组和指针时由调用者协调读写。",
+      "lifetime": "嵌套映射和切片可共享底层数据，需要独立修改时先复制。",
+      "usage": "返回原数组的元素切片，需要独立修改时复制。",
+      "example": "item, ok := value.GetArray(\"items\")\nif !ok { return }\n_ = item"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "goengine-gfoundationapi-logtrace",
+  "name": "LogTrace",
+  "description": "日志级别 1，标记执行轨迹。",
+  "order": 20,
+  "api": {
+    "Go": {
+      "kind": "constant",
+      "symbol": "GFoundationApi.LogTrace",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/GFoundationApi.go",
+      "signatures": [
+        {
+          "line": 6,
+          "condition": "",
+          "declaration": "LogTrace  uint8 = 1",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "uint8 编译期常量，宿主与插件共享同一数值。",
+      "usage": "将此常量交给 Log。需要定位到文件或行号时由调用者写入正文。",
+      "example": "api.Log(GFoundationApi.LogTrace, \"request received\")"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "goengine-gfoundationapi-ihttprequest-settimeout",
+  "name": "IHttpRequest.SetTimeout",
+  "description": "设置底层 HTTP 客户端执行请求的超时时间。",
+  "order": 180,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IHttpRequest.SetTimeout",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IHttpApi.go",
+      "signatures": [
+        {
+          "line": 45,
+          "condition": "",
+          "declaration": "SetTimeout(timeout time.Duration)",
+          "parameters": [
+            {
+              "name": "timeout",
+              "type": "time.Duration",
+              "required": true,
+              "defaultValue": null,
+              "description": "执行超时。小于或等于零时使用默认的 3 秒。",
+              "nullable": null,
+              "unit": "time.Duration",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "客户端请求发送后由框架异步处理。服务器由创建者持有，并在模块 Release 时 Close。",
+      "usage": "显式传入 time.Duration。预算覆盖请求执行及响应读取，排队等待和主循环派发时间另计。",
+      "example": "req.SetTimeout(5 * time.Second)"
+    }
+  }
+}

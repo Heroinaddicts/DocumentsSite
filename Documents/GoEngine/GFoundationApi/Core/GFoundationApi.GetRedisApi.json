@@ -1,0 +1,35 @@
+{
+  "id": "goengine-gfoundationapi-gfoundationapi-getredisapi",
+  "name": "GFoundationApi.GetRedisApi",
+  "description": "取得宿主的Redis 连接接口。",
+  "order": 110,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.GFoundationApi.GetRedisApi",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/GFoundationApi.go",
+      "signatures": [
+        {
+          "line": 18,
+          "condition": "",
+          "declaration": "GetRedisApi() IRedisApi",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "IRedisApi",
+              "description": "由当前宿主提供的 IRedisApi，插件无需销毁接口本身。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "宿主持有接口及模块实例。Release 返回后不得再使用本模块保留的宿主资源。",
+      "usage": "通过异步 Connect 获取会话，使用完后关闭。",
+      "example": "redisApi := api.GetRedisApi()\nredisApi.Connect(\"127.0.0.1\", 6379, password, 0, onRedisConnected)"
+    }
+  }
+}

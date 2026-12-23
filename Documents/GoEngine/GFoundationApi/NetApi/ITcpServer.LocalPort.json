@@ -1,0 +1,35 @@
+{
+  "id": "goengine-gfoundationapi-itcpserver-localport",
+  "name": "ITcpServer.LocalPort",
+  "description": "读取 TCP 监听器实际绑定的端口。",
+  "order": 190,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.ITcpServer.LocalPort",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/INetApi.go",
+      "signatures": [
+        {
+          "line": 47,
+          "condition": "",
+          "declaration": "LocalPort() uint16",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "uint16",
+              "description": "本次绑定时选定的 uint16 端口号。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "会话和监听器由创建方管理。模块退出前分别关闭仍持有的端点，回调中引用的状态须保持有效。",
+      "usage": "在绑定成功后使用。端口号不代表监听仍有效。",
+      "example": "port := server.LocalPort()\n_ = port"
+    }
+  }
+}

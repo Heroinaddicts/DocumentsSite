@@ -1,0 +1,52 @@
+{
+  "id": "goengine-client-module-invoke",
+  "name": "Module.Invoke",
+  "description": "同步调用目标 DLL 显式导出的一个无参扩展。",
+  "order": 50,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "client.Module.Invoke",
+      "header": "GFoundationUtils/WinDll/Client",
+      "source": "GFoundationUtils/WinDll/Client/ModulesWindows.go",
+      "signatures": [
+        {
+          "line": 40,
+          "condition": "GOOS=windows && CGO_ENABLED=1",
+          "declaration": "func (m *Module) Invoke(name string) uintptr",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": "已协商且由对端声明导出的无参方法名。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "uintptr",
+              "description": "机器字大小的返回值。未声明该名字时返回 0，可能与合法结果相同。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "声明的扩展不存在、参数不匹配或返回类型不支持",
+          "effect": "反射调用或返回值转换可能触发 panic。"
+        }
+      ],
+      "threading": "DLL 初始化时配置插件导出。跨模块查询和调用均在宿主主循环执行。",
+      "lifetime": "仅供 Windows 插件使用。适配器随 DLL 存活，模块代理只能在所属宿主和目标模块有效期间使用。",
+      "usage": "调用前先用 Has 检查名称，再按双方约定解释结果。返回一个 int 时转换为 uintptr。返回两个 bool 时，第一项对应最低位，第二项对应次低位。",
+      "example": "peer, ok := api.GetModule(\"RedisTest\").(*client.Module)\nif !ok || !peer.Has(\"MemoryDone\") { return }\nbits := peer.Invoke(\"MemoryDone\")\ndone, failed := bits&1 != 0, bits&2 != 0\nif done && failed { return }"
+    }
+  }
+}

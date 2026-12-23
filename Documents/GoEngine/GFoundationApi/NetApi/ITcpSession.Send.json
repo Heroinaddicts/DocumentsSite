@@ -1,0 +1,57 @@
+{
+  "id": "goengine-gfoundationapi-itcpsession-send",
+  "name": "ITcpSession.Send",
+  "description": "复制字节到发送缓冲区，可在建连阶段排队。",
+  "order": 120,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.ITcpSession.Send",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/INetApi.go",
+      "signatures": [
+        {
+          "line": 29,
+          "condition": "",
+          "declaration": "Send(data []byte, immediate bool)",
+          "parameters": [
+            {
+              "name": "data",
+              "type": "[]byte",
+              "required": true,
+              "defaultValue": null,
+              "description": "要排队的字节序列，入队时复制。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "immediate",
+              "type": "bool",
+              "required": true,
+              "defaultValue": null,
+              "description": "true 唤醒发送循环，false 只入队，可在批次最后一次发送时置 true。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "会话已在关闭或已关闭",
+          "effect": "忽略调用。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "会话和监听器由创建方管理。模块退出前分别关闭仍持有的端点，回调中引用的状态须保持有效。",
+      "usage": "不等待远端确认。需要限制待发送字节数时使用 TrySend。",
+      "example": "session.Send([]byte(\"hello\\n\"), true)"
+    }
+  }
+}

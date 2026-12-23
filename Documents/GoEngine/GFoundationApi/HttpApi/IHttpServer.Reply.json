@@ -1,0 +1,100 @@
+{
+  "id": "goengine-gfoundationapi-ihttpserver-reply",
+  "name": "IHttpServer.Reply",
+  "description": "为指定请求受理一次最终 HTTP 响应。",
+  "order": 340,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IHttpServer.Reply",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IHttpApi.go",
+      "signatures": [
+        {
+          "line": 106,
+          "condition": "",
+          "declaration": "Reply(id uint64, status int, header http.Header, body []byte) bool",
+          "parameters": [
+            {
+              "name": "id",
+              "type": "uint64",
+              "required": true,
+              "defaultValue": null,
+              "description": "当前待回复请求的标识。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "status",
+              "type": "int",
+              "required": true,
+              "defaultValue": null,
+              "description": "最终 HTTP 状态码。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [
+                {
+                  "operator": "gte",
+                  "value": "200",
+                  "description": "不接受临时响应。"
+                },
+                {
+                  "operator": "lte",
+                  "value": "599",
+                  "description": "不得超过 599。"
+                }
+              ],
+              "direction": "in"
+            },
+            {
+              "name": "header",
+              "type": "http.Header",
+              "required": true,
+              "defaultValue": null,
+              "description": "附加响应头。可为 nil，不自行设置 Content-Length、Transfer-Encoding 或 Trailer。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "body",
+              "type": "[]byte",
+              "required": true,
+              "defaultValue": null,
+              "description": "响应正文字节。204、205、304 必须使用空正文。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 表示服务器受理了回复，客户端仍可能因连接中断而收不到内容。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "状态码、响应头或正文不符合限制，或正文超过 MaxResponseBytes",
+          "effect": "返回 false，未受理。"
+        },
+        {
+          "when": "请求未知、重复回复、超时、断线或服务器已关闭",
+          "effect": "返回 false。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "成功受理时复制响应头和正文。返回后调用方可复用原有数据。",
+      "usage": "使用派发请求的原服务器和 ID。服务端复制响应头与正文后异步写出。若参数错误且仍在等待，可修正后再次尝试。",
+      "example": "header := http.Header{\"Content-Type\": {\"text/plain; charset=utf-8\"}}\nif !s.Reply(r.ID, 200, header, []byte(\"ok\")) { return }"
+    }
+  }
+}

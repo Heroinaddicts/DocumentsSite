@@ -1,0 +1,46 @@
+{
+  "id": "goengine-gfoundationapi-ihttprequest-seturl",
+  "name": "IHttpRequest.SetURL",
+  "description": "设置请求地址，可包含已编码的查询串。",
+  "order": 120,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IHttpRequest.SetURL",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IHttpApi.go",
+      "signatures": [
+        {
+          "line": 33,
+          "condition": "",
+          "declaration": "SetURL(rawURL string)",
+          "parameters": [
+            {
+              "name": "rawURL",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": "包含协议、目标主机和路径的 URL。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "URL 格式或协议无效",
+          "effect": "请求执行失败，检查完成回调中的错误。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "客户端请求发送后由框架异步处理。服务器由创建者持有，并在模块 Release 时 Close。",
+      "usage": "使用完整 URL，后续 AppendParam 可按键覆盖已有查询参数。地址在执行请求时解析。",
+      "example": "req.SetURL(\"http://127.0.0.1:8080/items?limit=5\")"
+    }
+  }
+}

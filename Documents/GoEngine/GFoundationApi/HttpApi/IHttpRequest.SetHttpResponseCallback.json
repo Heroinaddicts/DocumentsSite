@@ -1,0 +1,41 @@
+{
+  "id": "goengine-gfoundationapi-ihttprequest-sethttpresponsecallback",
+  "name": "IHttpRequest.SetHttpResponseCallback",
+  "description": "设置请求完成后的主循环回调。",
+  "order": 210,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IHttpRequest.SetHttpResponseCallback",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IHttpApi.go",
+      "signatures": [
+        {
+          "line": 51,
+          "condition": "",
+          "declaration": "SetHttpResponseCallback(callback OnHttpResponseCallback)",
+          "parameters": [
+            {
+              "name": "callback",
+              "type": "OnHttpResponseCallback",
+              "required": true,
+              "defaultValue": null,
+              "description": "完成通知处理函数，nil 表示无需完成通知。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "客户端请求发送后由框架异步处理。服务器由创建者持有，并在模块 Release 时 Close。",
+      "usage": "在 Send 前注册。取消场景下先判空再读取响应，执行成功时继续检查 HTTP 状态。",
+      "example": "req.SetHttpResponseCallback(onResponse)"
+    }
+  }
+}

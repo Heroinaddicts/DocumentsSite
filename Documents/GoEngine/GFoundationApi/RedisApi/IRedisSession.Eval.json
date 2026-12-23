@@ -1,0 +1,83 @@
+{
+  "id": "goengine-gfoundationapi-iredissession-eval",
+  "name": "IRedisSession.Eval",
+  "description": "调用 Redis EVAL 并返回脚本结果。",
+  "order": 80,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IRedisSession.Eval",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IRedisApi.go",
+      "signatures": [
+        {
+          "line": 11,
+          "condition": "",
+          "declaration": "Eval(script string, keys []string, callback OnRedisEvalCallback, args ...any)",
+          "parameters": [
+            {
+              "name": "script",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": "Lua 脚本文本。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "keys",
+              "type": "[]string",
+              "required": true,
+              "defaultValue": null,
+              "description": "依次传入 KEYS，允许无键。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "callback",
+              "type": "OnRedisEvalCallback",
+              "required": true,
+              "defaultValue": null,
+              "description": "接收执行结果，传 nil 跳过回调。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "args",
+              "type": "...any",
+              "required": false,
+              "defaultValue": null,
+              "description": "脚本参数，依次映射到 ARGV，可省略。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "连接异常、执行超时或已请求关闭",
+          "effect": "通过完成回调报告失败。连接失效后应关闭并另建会话。"
+        },
+        {
+          "when": "脚本错误或返回空回复",
+          "effect": "通过回调返回错误。顶层空回复为 redis: nil。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "成功建立的会话由调用方 Close。关闭前已接受的命令仍可完成，保留回调依赖直至处理完毕。",
+      "usage": "脚本通过 KEYS 和 ARGV 访问分开的键与参数。提交时复制键、参数列表及其中直接传入的 []byte。使用可信脚本，不拼接用户数据。",
+      "example": "redis.Eval(\"return ARGV[1]\", nil, onEval, \"hello\")"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "goengine-gfoundationapi-timerstatestart",
+  "name": "TimerStateStart",
+  "description": "状态 0，首次到期，准备执行第一轮回调。",
+  "order": 10,
+  "api": {
+    "Go": {
+      "kind": "constant",
+      "symbol": "GFoundationApi.TimerStateStart",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/ITImerApi.go",
+      "signatures": [
+        {
+          "line": 4,
+          "condition": "",
+          "declaration": "TimerStateStart  uint8 = 0",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "编译期 uint8 常量，在 TimerCallback 的 state 参数中比较。",
+      "usage": "只通知一次，发生在第一拍前。在此暂停时恢复后再执行首拍。",
+      "example": "if state == GFoundationApi.TimerStateStart { api.Log(GFoundationApi.LogTrace, \"timer Start\") }"
+    }
+  }
+}

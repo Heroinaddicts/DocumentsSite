@@ -26,16 +26,27 @@
 
   const children = id => byParent.get(id) || [];
   const branches = id => navigation.get(id) || [];
+  // Small project roots can show both levels without expanding individual APIs.
+  function projectGroups(project) {
+    if (!project || project.parentId !== null) return false;
+    const items = children(project.id);
+    if (!items.length || items.length > 4) return false;
+    const second = items.flatMap(node => children(node.id));
+    return items.every(node => !node.api) && second.length > 0 && second.length <= 18 &&
+      second.every(node => !node.api);
+  }
+  const typeLanguages = ['C++', 'Go'];
+  const delimiter = language => language === 'Go' ? '.' : '::';
   function shortName(node) {
-    const owner = treeOwners.get(node.id);
-    return owner ? node.api['C++'].symbol.slice(owner.api['C++'].symbol.length + 2) : node.name;
+    const edge = treeOwners.get(node.id);
+    return edge ? edge.name : node.name;
   }
   function trail(id) {
     const path = store.catalog.path(id);
     if (!treeOwners.has(id)) return path;
     const tail = [path.pop()];
     while (treeOwners.has(id)) {
-      const owner = treeOwners.get(id);
+      const { owner } = treeOwners.get(id);
       tail.push(owner);
       id = owner.id;
     }
@@ -72,13 +83,20 @@
       addTo(byParent, item.parentId, item);
       // A qualified member can sit under its type in navigation. Always keep
       // the actual directory for edits and for already short API names.
-      const owner = byId.get(store.ownerOf(item.id));
-      if (owner) {
-        addTo(byType, owner.id, item);
-        const suffix = item.api['C++'].symbol.slice(owner.api['C++'].symbol.length);
-        if (item.name.endsWith(suffix)) treeOwners.set(item.id, owner);
+      for (const language of typeLanguages) {
+        if (!item.api?.[language]) continue;
+        const owner = byId.get(store.ownerOf(item.id, language));
+        if (!owner) continue;
+        if (!byType.has(owner.id)) byType.set(owner.id, new Set());
+        byType.get(owner.id).add(item.id);
+        const separator = delimiter(language);
+        const name = item.api[language].symbol.split(separator).at(-1);
+        if (owner.parentId === item.parentId && item.name.endsWith(separator + name) &&
+            !treeOwners.has(item.id) && !(language === 'Go' && (item.api['C++'] || owner.api['C++']))) {
+          treeOwners.set(item.id, { owner, name });
+        }
       }
-      addTo(navigation, treeOwners.get(item.id)?.id ?? item.parentId, item);
+      addTo(navigation, treeOwners.get(item.id)?.owner.id ?? item.parentId, item);
       const fields = [];
       const names = [];
       for (const [language, version] of Object.entries(item.api || {})) {
@@ -109,7 +127,7 @@
     home = foundation?.id ?? project?.id ?? null;
     for (const id of navigation.keys()) {
       if (id === null || initialized.has(id)) continue;
-      collapsed.add(id);
+      if (!projectGroups(byId.get(byId.get(id)?.parentId))) collapsed.add(id);
       initialized.add(id);
     }
   }
@@ -251,7 +269,7 @@
         label.replaceChildren(words[0]);
         for (const word of words.slice(1)) label.append(document.createElement('wbr'), word);
       }
-      if (byType.has(item.id)) el(a, 'small', 'member-count', byType.get(item.id).length);
+      if (byType.has(item.id)) el(a, 'small', 'member-count', byType.get(item.id).size);
       a.title = typeName(item) + ' · ' + item.name;
       if (current === item.id) {
         a.setAttribute('aria-current', 'page');
@@ -365,10 +383,26 @@
       const body = el(a, 'div');
       el(body, 'strong', '', item.name);
       if (item.description) el(body, 'p', 'note', item.description);
-      const details = byType.has(item.id) ? byType.get(item.id).length + ' 个成员' :
+      const details = byType.has(item.id) ? byType.get(item.id).size + ' 个成员' :
         item.api ? Object.keys(item.api).join(' · ') : summary(children(item.id));
       el(a, 'small', item.api ? 'api-languages' : '', details);
       a.append(icon('right'));
+    }
+  }
+
+  function drawProjectGroups(items) {
+    for (const item of items) {
+      const section = el(content, 'section', 'project-group');
+      const title = link(section, item.id, 'group-title', 'open', item.name);
+      el(title, 'small', '', (apiCounts.get(item.id) || 0) + ' 个接口');
+      title.append(icon('right'));
+      if (item.description) el(section, 'p', 'note', item.description);
+      const list = el(section, 'div', 'group-links');
+      for (const folder of children(item.id)) {
+        const a = link(list, folder.id, 'group-link', 'folder', folder.name);
+        el(a, 'small', '', apiCounts.get(folder.id) || 0);
+        a.title = folder.description || folder.name;
+      }
     }
   }
 
@@ -378,7 +412,8 @@
     const heading = onlyApis ? '接口' : items.some(child => child.api) || !items.length ? '直属内容' : '直属子集';
     const row = section(heading, items.length);
     if (!items.length) return empty('folder', '这里还没有子集或接口');
-    const view = layout || (onlyApis || items.length > 8 ? 'list' : 'graph');
+    const overview = projectGroups(item);
+    const view = layout || (overview || onlyApis || items.length > 8 ? 'list' : 'graph');
     const views = el(row, 'div', 'segmented');
     for (const [key, glyph, name] of [['graph', 'tree', '架构图'], ['list', 'list', '列表']]) {
       const b = button(views, '', glyph, name, () => {
@@ -389,6 +424,7 @@
       b.setAttribute('aria-pressed', String(view === key));
     }
     if (view === 'graph') drawGraph(item);
+    else if (overview) drawProjectGroups(items);
     else drawList(items);
   }
 
@@ -412,26 +448,31 @@
     const words = el(title, 'div');
     el(words, 'h1', '', shortName(item));
     const count = apiCounts.get(item.id);
-    const members = byType.get(item.id) || [];
-    const owner = store.catalog.get(store.ownerOf(item.id));
-    const subtitle = members.length ? 'C++ 类型 · ' + members.length + ' 个成员' :
-      owner ? owner.api['C++'].symbol : typeName(item) + (count ? ' · 共 ' + count + ' 个接口' : '');
-    el(words, 'small', '', subtitle);
+    const subtitle = el(words, 'small', '', typeName(item) + (count ? ' · 共 ' + count + ' 个接口' : ''));
+    let addMember;
     if (!reading) {
       const tools = el(head, 'div', 'actions');
       button(tools, '', 'pen', '编辑', () => openEditor(item, item.parentId));
       if (!item.api) {
         button(tools, 'primary', 'plus', '新建子集', () => openEditor(null, current));
         button(tools, 'new-api', 'code', '新建接口', () => openEditor(null, current, true));
-      } else if (item.api['C++']?.kind === 'type' && item.api['C++'].symbol && item.api['C++'].source) {
-        button(tools, 'primary', 'plus', '新建成员', () => openEditor(null, item.parentId, true, item));
+      } else if (typeLanguages.some(key => item.api[key]?.kind === 'type')) {
+        addMember = button(tools, 'primary', 'plus', '新建成员', () =>
+          openEditor(null, item.parentId, true, { item, language: languageById.get(item.id) }));
       }
     }
     if (item.description) el(content, 'p', 'description', item.description);
     if (item.api) {
-      const language = languageById.get(item.id);
-      window.InterfaceView.show(content, item, language, name => languageById.set(item.id, name), {
-        owner, members, route, id: item.id, cpp: store.cppFor(item.id),
+      window.InterfaceView.show(content, item, languageById.get(item.id), language => {
+        const api = item.api[language];
+        languageById.set(item.id, language);
+        const owner = store.catalog.get(store.ownerOf(item.id, language));
+        const members = store.membersOf(item.id, language).map(id => store.catalog.get(id));
+        const references = store.referencesOf(item.id, language);
+        if (addMember) addMember.hidden = !(references && api.kind === 'type' && api.symbol && api.source);
+        subtitle.textContent = members.length ? language + ' 类型 · ' + members.length + ' 个成员' :
+          owner ? owner.api[language].symbol : typeName(item);
+        return { language, owner, members, route, id: item.id, references };
       });
     } else {
       drawChildren(item);
@@ -504,9 +545,9 @@
     report(editor);
     editor.classList.toggle('editing-api', isApi);
     $('#api-fields').hidden = !isApi;
-    if (isApi) window.InterfaceView.editor(item?.api, languageById.get(item?.id), owner?.api['C++']);
+    if (isApi) window.InterfaceView.editor(item?.api, languageById.get(item?.id), owner && { language: owner.language, version: owner.item.api[owner.language] });
     else $('#api-version').replaceChildren();
-    const title = owner ? '为 ' + owner.name + ' 新建成员' : (item ? '编辑' : '新建') + type;
+    const title = owner ? '为 ' + owner.item.name + ' 新建成员' : (item ? '编辑' : '新建') + type;
     $('#editor-title').textContent = title;
     $('#save').textContent = item ? '保存修改' : '创建' + type;
     $('#name-label').textContent = type + '名称';
@@ -584,8 +625,10 @@
       try {
         if (owner) {
           const name = data.name.trim();
-          if (!name || name.includes('::')) throw new Error('请只填成员名，无需填写所属类型。');
-          data.name = owner.name + '::' + name;
+          if (!name || name.includes('::') || (owner.language === 'Go' && name.includes('.'))) {
+            throw new Error('请只填成员名，无需填写所属类型。');
+          }
+          data.name = owner.item.name + delimiter(owner.language) + name;
           window.InterfaceView.setMemberName(name);
         }
         data.api = window.InterfaceView.read();

@@ -1,0 +1,52 @@
+{
+  "id": "goengine-rpcbinding-value-unmarshaljson",
+  "name": "Value.UnmarshalJSON",
+  "description": "完整解析成功后更新接收值。",
+  "order": 35,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "rpc.Value.UnmarshalJSON",
+      "header": "GFoundationUtils/Rpc",
+      "source": "GFoundationUtils/Rpc/Value.go",
+      "signatures": [
+        {
+          "line": 82,
+          "condition": "",
+          "declaration": "func (v *Value) UnmarshalJSON(data []byte) error",
+          "parameters": [
+            {
+              "name": "data",
+              "type": "[]byte",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "仅含一个合法 UTF-8 JSON 值。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "error",
+              "description": "成功为 nil，失败时检查错误。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "正文非法",
+          "effect": "返回 ParseValue 错误，不写入新值。"
+        }
+      ],
+      "threading": "纯 JSON 操作。共享映射、数组和指针时由调用者协调读写。",
+      "lifetime": "嵌套映射和切片可共享底层数据，需要独立修改时先复制。",
+      "usage": "使用非空 *Value。解析失败保留原值。",
+      "example": "var value rpc.Value\nif err := value.UnmarshalJSON(data); err != nil { return }"
+    }
+  }
+}

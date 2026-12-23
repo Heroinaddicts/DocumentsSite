@@ -1,0 +1,58 @@
+{
+  "id": "goengine-gfoundationutils-newspscqueue",
+  "name": "NewSPSCQueue",
+  "description": "分配首段存储并初始化队列的写锁和读写位置。",
+  "order": 30,
+  "api": {
+    "Go": {
+      "kind": "function",
+      "symbol": "GFoundationUtils.NewSPSCQueue",
+      "header": "GFoundationUtils",
+      "source": "GFoundationUtils/SPSCQueue.go",
+      "signatures": [
+        {
+          "line": 36,
+          "condition": "",
+          "declaration": "func NewSPSCQueue[T any](capacity uint64) *SPSCQueue[T]",
+          "parameters": [
+            {
+              "name": "capacity",
+              "type": "uint64",
+              "required": true,
+              "defaultValue": null,
+              "description": "每段可容纳的元素数，必须为正且为 2 的整数次幂。",
+              "nullable": null,
+              "unit": "个",
+              "constraints": [
+                {
+                  "operator": "gte",
+                  "value": "1",
+                  "description": "最小合法容量为 1。"
+                }
+              ],
+              "direction": "in"
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "*SPSCQueue[T]",
+              "description": "空队列指针，元素类型由 T 决定。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "capacity 为零或不满足 2 的幂",
+          "effect": "构造时触发 panic。"
+        }
+      ],
+      "threading": "生产侧 Push 通过自旋锁串行写入。仅允许一个消费方调用 Pop 系列。",
+      "lifetime": "通过 NewSPSCQueue 初始化，使用期间不要复制队列。入队复制元素值，其中的指针和切片仍可能共享。",
+      "usage": "根据单段所需的元素数量选择 2 的幂。分段增长允许未消费总量超过该值。",
+      "example": "q := GFoundationUtils.NewSPSCQueue[int](4)\n_ = q.Capacity()"
+    }
+  }
+}

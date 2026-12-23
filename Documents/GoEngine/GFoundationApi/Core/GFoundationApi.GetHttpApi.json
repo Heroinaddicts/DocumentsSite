@@ -1,0 +1,35 @@
+{
+  "id": "goengine-gfoundationapi-gfoundationapi-gethttpapi",
+  "name": "GFoundationApi.GetHttpApi",
+  "description": "取得宿主的HTTP 客户端和服务端接口。",
+  "order": 100,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.GFoundationApi.GetHttpApi",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/GFoundationApi.go",
+      "signatures": [
+        {
+          "line": 17,
+          "condition": "",
+          "declaration": "GetHttpApi() IHttpApi",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "IHttpApi",
+              "description": "由当前宿主提供的 IHttpApi，插件无需销毁接口本身。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "宿主持有接口及模块实例。Release 返回后不得再使用本模块保留的宿主资源。",
+      "usage": "每个出站操作单独创建请求，服务端单独创建并监听。",
+      "example": "httpApi := api.GetHttpApi()\nreq := httpApi.CreateHttpRequest()\nreq.SetMethod(\"GET\")"
+    }
+  }
+}

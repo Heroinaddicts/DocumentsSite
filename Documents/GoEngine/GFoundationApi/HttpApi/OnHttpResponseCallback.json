@@ -1,0 +1,52 @@
+{
+  "id": "goengine-gfoundationapi-onhttpresponsecallback",
+  "name": "OnHttpResponseCallback",
+  "description": "在主循环中接收一次异步 HTTP 请求的完成通知。",
+  "order": 10,
+  "api": {
+    "Go": {
+      "kind": "callback",
+      "symbol": "GFoundationApi.OnHttpResponseCallback",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IHttpApi.go",
+      "signatures": [
+        {
+          "line": 8,
+          "condition": "",
+          "declaration": "type OnHttpResponseCallback func(request IHttpRequest, response IHttpResponse)",
+          "parameters": [
+            {
+              "name": "request",
+              "type": "IHttpRequest",
+              "required": true,
+              "defaultValue": null,
+              "description": "本次请求，可读取上下文和取消标志。",
+              "nullable": false,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "response",
+              "type": "IHttpResponse",
+              "required": true,
+              "defaultValue": null,
+              "description": "执行结果。取消可能使响应为 nil。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "回调执行期间读取结果。异步保留正文或响应头时先复制。",
+      "usage": "先检查取消标志和响应是否为空，再检查执行错误、HTTP 状态码和正文。流式请求的完成通知只能读取尚未消费的字节。",
+      "example": "func onResponse(req GFoundationApi.IHttpRequest, resp GFoundationApi.IHttpResponse) {\n    if req.IsCanceled() || resp == nil || resp.GetError() != nil { return }\n    if resp.GetStatusCode() == 200 { _ = resp.GetBody() }\n}"
+    }
+  }
+}

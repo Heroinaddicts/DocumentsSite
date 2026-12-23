@@ -1,0 +1,67 @@
+{
+  "id": "goengine-dbvalue-scan",
+  "name": "Scan",
+  "description": "将一个数据库列值转换并写入目标变量。",
+  "order": 10,
+  "api": {
+    "Go": {
+      "kind": "function",
+      "symbol": "dbvalue.Scan",
+      "header": "GFoundationUtils/DbValue",
+      "source": "GFoundationUtils/DbValue/Scan.go",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "func Scan(dest, value any) error",
+          "parameters": [
+            {
+              "name": "dest",
+              "type": "any",
+              "required": true,
+              "defaultValue": null,
+              "description": "指向可写目标的非 nil 指针。指针字段遇到非空值时可递归分配。",
+              "nullable": false,
+              "unit": "",
+              "constraints": [],
+              "direction": "out"
+            },
+            {
+              "name": "value",
+              "type": "any",
+              "required": true,
+              "defaultValue": null,
+              "description": "原始列值，nil 表示 SQL NULL。普通目标仅在指针、接口和切片类型时可接收 NULL。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "error",
+              "description": "成功返回 nil，失败返回目标检查、类型转换、数值解析或 Scanner 的错误。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "目标不是有效的非 nil 指针，或 NULL 不能写入目标",
+          "effect": "返回错误。"
+        },
+        {
+          "when": "源类型不支持、格式不匹配或数值越界",
+          "effect": "转换失败，不能假定目标完全未变。"
+        }
+      ],
+      "threading": "同步在当前调用线程转换。调用方避免并发修改源或目标。",
+      "lifetime": "普通路径会复制 []byte。实现 sql.Scanner 的目标自行复制需要保留的字节。其他可赋值的引用类型可能保留原引用。",
+      "usage": "导入 GFoundationUtils/DbValue，包名为 dbvalue。优先调用目标的 sql.Scanner。普通目标支持可赋值类型、文本和字节、布尔值以及按目标位宽解析的数值。time.Time 转文本时使用 RFC3339Nano。",
+      "example": "var count uint16\nif err := dbvalue.Scan(&count, []byte(\"42\")); err != nil { return }\nvar label *string\nif err := dbvalue.Scan(&label, nil); err != nil { return }"
+    }
+  }
+}

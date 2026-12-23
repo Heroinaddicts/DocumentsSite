@@ -1,0 +1,29 @@
+{
+  "id": "goengine-gfoundationapi-unlimited",
+  "name": "Unlimited",
+  "description": "表示不限执行次数的计时配置，值为 -1。",
+  "order": 60,
+  "api": {
+    "Go": {
+      "kind": "constant",
+      "symbol": "GFoundationApi.Unlimited",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/ITImerApi.go",
+      "signatures": [
+        {
+          "line": 10,
+          "condition": "",
+          "declaration": "Unlimited int = -1",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "计时期间框架持有回调、目标和上下文。模块释放前停止自己的定时器，避免回调访问失效对象。",
+      "usage": "传给 count。到期后持续调度，直到显式停止或被同键计时器替换。",
+      "example": "api.GetTimerApi().StartTimer(onTick, m, nil, 0, GFoundationApi.Unlimited, 1000)"
+    }
+  }
+}

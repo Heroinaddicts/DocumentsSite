@@ -1,0 +1,41 @@
+{
+  "id": "goengine-gfoundationapi-itaskgroup-setallcompletedcallback",
+  "name": "ITaskGroup.SetAllCompletedCallback",
+  "description": "替换本批任务的汇总回调。",
+  "order": 60,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.ITaskGroup.SetAllCompletedCallback",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/ITaskApi.go",
+      "signatures": [
+        {
+          "line": 9,
+          "condition": "",
+          "declaration": "SetAllCompletedCallback(allCompleted TaskGroupAllCompletedCallback)",
+          "parameters": [
+            {
+              "name": "allCompleted",
+              "type": "TaskGroupAllCompletedCallback",
+              "required": true,
+              "defaultValue": null,
+              "description": "接收成功数和失败数，nil 表示不接收汇总。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "任务和捕获的数据保持有效至执行结束。关闭时不要在主循环等待需要下一轮 Update 才能派发的回调。",
+      "usage": "在 Start 前设置。没有任务时不会产生完成事件。",
+      "example": "group.SetAllCompletedCallback(onGroup)"
+    }
+  }
+}

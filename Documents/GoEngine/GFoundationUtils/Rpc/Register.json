@@ -1,0 +1,85 @@
+{
+  "id": "goengine-rpcbinding-register",
+  "name": "Register",
+  "description": "登记一条带类型检查的方法。",
+  "order": 38,
+  "api": {
+    "Go": {
+      "kind": "function",
+      "symbol": "rpc.Register",
+      "header": "GFoundationUtils/Rpc",
+      "source": "GFoundationUtils/Rpc/Bind.go",
+      "signatures": [
+        {
+          "line": 180,
+          "condition": "",
+          "declaration": "func Register[Req, Resp any](c *Catalog, name string, handler func(Context, Req, Reply[Resp]), opts ...Option) error",
+          "parameters": [
+            {
+              "name": "c",
+              "type": "*Catalog",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "目标目录。",
+              "constraints": []
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "唯一方法名，1 至 256 字节。",
+              "constraints": []
+            },
+            {
+              "name": "handler",
+              "type": "func(Context, Req, Reply[Resp])",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "校验成功后调用，允许延后回复。",
+              "constraints": []
+            },
+            {
+              "name": "opts",
+              "type": "...Option",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "按顺序应用的注册选项，可省略。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "error",
+              "description": "成功为 nil，失败时检查错误。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "名称或类型不合法、方法重复、范围未配置、示例错误或错误码冲突",
+          "effect": "返回错误，不登记该方法。"
+        }
+      ],
+      "threading": "在线绑定与回调在 GFoundation 主循环执行。离线元数据读取不依赖宿主，避免并发修改。",
+      "lifetime": "元数据归当前插件的 Catalog 管理。在线使用期间保持处理器及其依赖有效。",
+      "usage": "Req 采用结构体或字符串键映射。按 json 标签与 rpc 约束匹配。处理器不能依靠反射自动暴露其他方法。默认仅允许 Internal。",
+      "example": "catalog := rpc.NewCatalog(\"Echo\")\nerr := rpc.Register(catalog, \"Echo\", func(ctx rpc.Context, req rpc.Object, reply rpc.Reply[rpc.Object]) {\n    if !ctx.Done() { reply.Success(req) }\n}, rpc.Access(\"Internal\"))\nif err != nil { return false }"
+    }
+  }
+}

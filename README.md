@@ -1,6 +1,6 @@
 # DocumentsSite
 
-按项目架构组织的接口文档站。打开 [index.html](index.html) 即可查看 GameSprout / Foundation。左侧选择项目、子集或接口，右侧显示详情。按 `/` 可搜索符号、参数、类型、约束、功能和示例。详情页可直接查看或复制完整 JSON。
+按项目架构组织的接口文档站。打开 [index.html](index.html) 即可查看 [GameSprout](index.html#/read/gamesprout) 和 [GoEngine](index.html#/read/goengine-root)。左侧选择项目、子集或接口，右侧显示详情。按 `/` 可搜索符号、参数、类型、约束、功能和示例。详情页可直接查看或复制完整 JSON。
 
 ## 阅读与编辑
 
@@ -20,6 +20,8 @@
 
 类型页在接口列表下方列出实际使用的自定义数据结构、相关接口和公共类型。长列表可通过顶部的分区按钮跳转。点声明、参数、返回值或字段中的类型链接查看定义，点定义页的「引用此类型」返回使用方。例如，`IPrimitiveAuthoring` 的 `CreatePrimitive` 使用 Runtime 的 `PrimitiveType`，进入枚举页可查看 6 个可选值。
 
+从 [GoEngine](index.html#/read/goengine-root) 进入 `GFoundationApi / Core`，查看 `IModule` 的插件生命周期和 `GFoundationApi` 的服务入口。点 `GetTimerApi` 的返回类型进入 `ITimerApi`，选择 `StartTimer` 后可从参数表打开 `TimerCallback`。工具包的 [rpc.Call](Documents/GoEngine/GFoundationUtils/Rpc/Call.json) 也可以从参数跳到宿主接口 `IRpcNode`。Go 类型页支持新建方法，跨文件的方法可修改源码位置。
+
 ## 文件布局
 
 ```text
@@ -35,6 +37,17 @@ Documents/
       NetApi/
         _meta.json
         LaunchTcpSession.json
+  GoEngine/
+    _meta.json
+    GFoundationApi/
+      Core/
+        GFoundationApi.json
+        GFoundationApi.GetRpcApi.json
+      RpcApi/
+        IRpcApi.json
+    GFoundationUtils/
+      Rpc/
+        Call.json
 data/
   catalog.js
   index.json
@@ -93,6 +106,18 @@ const refs = index.cppReferences[create.id]
 const primitive = byId.get(refs.types['GameSproutRuntime::PrimitiveType'])
 console.table((await read(primitive.url)).api['C++'].members)
 ```
+
+Go 使用 `goMembers` 和 `goReferences`。例如下面从宿主类型找到获取定时器的方法，再沿返回类型读取接口。GoEngine 的原 85 个 RPC 条目保留文档 ID，按模块重排后，文件路径请从最新清单读取。
+
+```js
+const host = index.entries.find(row => row.languages.Go?.symbol === 'GFoundationApi.GFoundationApi')
+const getter = index.goMembers[host.id].map(id => byId.get(id))
+  .find(row => row.languages.Go.symbol === 'GFoundationApi.GFoundationApi.GetTimerApi')
+const timer = byId.get(index.goReferences[getter.id].types.ITimerApi)
+console.table(index.goMembers[timer.id].map(id => byId.get(id).languages.Go))
+```
+
+维护 GoEngine 时可运行 [Go 源码核验工具](tools/goengine-check/README.md) 对照公开声明检查漏项和签名差异。
 
 查找 RPC 时筛选 `entry.languages.RPC?.symbol`，再读取对应文件的 `api.RPC.request`、`response` 和 `event`。各字段的含义、示例格式与访问范围见[设计说明](docs/design.md#hosting-rpc)。
 

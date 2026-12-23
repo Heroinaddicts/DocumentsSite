@@ -1,0 +1,29 @@
+{
+  "id": "goengine-gfoundationutils-spinlock",
+  "name": "SpinLock",
+  "description": "通过原子操作保护极短的共享数据访问。",
+  "order": 10,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "GFoundationUtils.SpinLock",
+      "header": "GFoundationUtils",
+      "source": "GFoundationUtils/SpinLock.go",
+      "signatures": [
+        {
+          "line": 7,
+          "condition": "",
+          "declaration": "type SpinLock struct",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "可跨 goroutine 协调短临界区，不可重入。",
+      "lifetime": "保持同一锁对象的地址稳定，使用后不要复制。持有者在所有退出路径上恰好解锁一次。",
+      "usage": "零值可用，也可通过 NewSpinLock 分配。所有并发访问应使用同一把锁，持锁期间避免等待 I/O、其他任务或回调。",
+      "example": "var mu GFoundationUtils.SpinLock\nmu.Lock()\nmu.Unlock()"
+    }
+  }
+}

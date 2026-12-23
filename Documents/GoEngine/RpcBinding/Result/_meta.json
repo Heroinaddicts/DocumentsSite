@@ -1,6 +1,0 @@
-{
-  "id": "goengine-rpcbinding-result",
-  "name": "Result",
-  "description": "动态调用结果和错误码。",
-  "order": 4
-}

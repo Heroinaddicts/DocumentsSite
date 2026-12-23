@@ -1,0 +1,34 @@
+{
+  "id": "goengine-gfoundationutils-spinlock-lock",
+  "name": "SpinLock.Lock",
+  "description": "自旋等待并获得互斥访问权。",
+  "order": 20,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationUtils.SpinLock.Lock",
+      "header": "GFoundationUtils",
+      "source": "GFoundationUtils/SpinLock.go",
+      "signatures": [
+        {
+          "line": 11,
+          "condition": "",
+          "declaration": "func (s *SpinLock) Lock()",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "持有同一把锁时再次调用 Lock",
+          "effect": "会持续等待，当前执行路径无法自行释放该锁。"
+        }
+      ],
+      "threading": "可跨 goroutine 协调短临界区，不可重入。",
+      "lifetime": "保持同一锁对象的地址稳定，使用后不要复制。持有者在所有退出路径上恰好解锁一次。",
+      "usage": "在所有退出路径安排 Unlock。当前没有超时、重入检测或公平性保证。",
+      "example": "mu.Lock()\ndefer mu.Unlock()\ncounter++"
+    }
+  }
+}

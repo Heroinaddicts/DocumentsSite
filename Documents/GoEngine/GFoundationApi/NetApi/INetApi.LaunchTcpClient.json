@@ -1,0 +1,63 @@
+{
+  "id": "goengine-gfoundationapi-inetapi-launchtcpclient",
+  "name": "INetApi.LaunchTcpClient",
+  "description": "发起异步 TCP 拨号并立即返回会话。",
+  "order": 230,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.INetApi.LaunchTcpClient",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/INetApi.go",
+      "signatures": [
+        {
+          "line": 55,
+          "condition": "",
+          "declaration": "LaunchTcpClient(ip string, port uint16) ITcpSession",
+          "parameters": [
+            {
+              "name": "ip",
+              "type": "string",
+              "required": true,
+              "defaultValue": null,
+              "description": "目标地址，不带端口。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "port",
+              "type": "uint16",
+              "required": true,
+              "defaultValue": null,
+              "description": "远端 TCP 端口。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "ITcpSession",
+              "description": "尚在连接阶段的 ITcpSession。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "拨号失败或提前关闭",
+          "effect": "连接回调收到 false。重连需要新会话。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "会话和监听器由创建方管理。模块退出前分别关闭仍持有的端点，回调中引用的状态须保持有效。",
+      "usage": "返回后立即安装连接结果回调。仍在拨号时可用 Close 取消。",
+      "example": "session := api.GetNetApi().LaunchTcpClient(\"127.0.0.1\", 9010)\nsession.SetConnectedCallback(onConnected)"
+    }
+  }
+}

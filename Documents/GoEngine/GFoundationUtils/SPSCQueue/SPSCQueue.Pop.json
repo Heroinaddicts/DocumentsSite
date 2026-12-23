@@ -1,0 +1,40 @@
+{
+  "id": "goengine-gfoundationutils-spscqueue-pop",
+  "name": "SPSCQueue.Pop",
+  "description": "按顺序取出队首元素，没有数据时立即返回。",
+  "order": 50,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationUtils.SPSCQueue.Pop",
+      "header": "GFoundationUtils",
+      "source": "GFoundationUtils/SPSCQueue.go",
+      "signatures": [
+        {
+          "line": 93,
+          "condition": "",
+          "declaration": "func (q *SPSCQueue[T]) Pop() (T, bool)",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "T",
+              "description": "取出的元素，失败时为 T 的零值。"
+            },
+            {
+              "name": "",
+              "type": "bool",
+              "description": "取到元素为 true，队列为空时为 false。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "生产侧 Push 通过自旋锁串行写入。仅允许一个消费方调用 Pop 系列。",
+      "lifetime": "通过 NewSPSCQueue 初始化，使用期间不要复制队列。入队复制元素值，其中的指针和切片仍可能共享。",
+      "usage": "使用第二个返回值区分队列为空和元素本身就是零值。成功后队列清空原槽位的引用。",
+      "example": "q := GFoundationUtils.NewSPSCQueue[int](4)\nq.Push(7)\nif v, ok := q.Pop(); ok { _ = v }"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "goengine-gfoundationapi-ihttpresponse",
+  "name": "IHttpResponse",
+  "description": "向请求完成回调提供 HTTP 状态、响应头、未消费正文和执行错误。",
+  "order": 20,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "GFoundationApi.IHttpResponse",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IHttpApi.go",
+      "signatures": [
+        {
+          "line": 11,
+          "condition": "",
+          "declaration": "type IHttpResponse interface",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "响应由框架提供。需要在回调之后使用的头部和字节由调用方复制。",
+      "usage": "网络传输成功时仍可能得到 4xx 或 5xx。仅在取得非空响应后调用这些读取方法。",
+      "example": "var cb GFoundationApi.OnHttpResponseCallback = onResponse\nreq.SetHttpResponseCallback(cb)"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "id": "goengine-group-spinlock",
+  "name": "SpinLock",
+  "order": 30,
+  "description": "短临界区的互斥与自旋等待。"
+}

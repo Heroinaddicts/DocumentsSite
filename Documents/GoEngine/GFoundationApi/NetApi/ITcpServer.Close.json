@@ -1,0 +1,29 @@
+{
+  "id": "goengine-gfoundationapi-itcpserver-close",
+  "name": "ITcpServer.Close",
+  "description": "停止接受新连接。",
+  "order": 200,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.ITcpServer.Close",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/INetApi.go",
+      "signatures": [
+        {
+          "line": 48,
+          "condition": "",
+          "declaration": "Close()",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "会话和监听器由创建方管理。模块退出前分别关闭仍持有的端点，回调中引用的状态须保持有效。",
+      "usage": "关闭幂等，尚未派发的接入会话会被关闭。已交付的会话由持有者单独关闭。",
+      "example": "server.Close()"
+    }
+  }
+}

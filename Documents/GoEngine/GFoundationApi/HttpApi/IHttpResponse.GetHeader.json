@@ -1,0 +1,35 @@
+{
+  "id": "goengine-gfoundationapi-ihttpresponse-getheader",
+  "name": "IHttpResponse.GetHeader",
+  "description": "取得响应头的指针。",
+  "order": 40,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IHttpResponse.GetHeader",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IHttpApi.go",
+      "signatures": [
+        {
+          "line": 15,
+          "condition": "",
+          "declaration": "GetHeader() *http.Header",
+          "parameters": [],
+          "returns": [
+            {
+              "name": "",
+              "type": "*http.Header",
+              "description": "指向 http.Header 的指针。未收到响应头时可能为 nil。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "头部由响应持有。按只读方式访问，跨回调保留前复制。",
+      "usage": "先判空。需要长期保存时使用 Clone 得到单独的头部映射。",
+      "example": "if h := resp.GetHeader(); h != nil {\n    contentType := h.Get(\"Content-Type\")\n    _ = contentType\n}"
+    }
+  }
+}

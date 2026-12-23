@@ -1,0 +1,85 @@
+{
+  "id": "goengine-gfoundationapi-timercallback",
+  "name": "TimerCallback",
+  "description": "接收计时器状态、拍次及启动上下文。",
+  "order": 70,
+  "api": {
+    "Go": {
+      "kind": "callback",
+      "symbol": "GFoundationApi.TimerCallback",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/ITImerApi.go",
+      "signatures": [
+        {
+          "line": 13,
+          "condition": "",
+          "declaration": "type TimerCallback func(state uint8, count int, data any, context any, notmurder bool)",
+          "parameters": [
+            {
+              "name": "state",
+              "type": "uint8",
+              "required": true,
+              "defaultValue": null,
+              "description": "TimerStateStart、Beat、End、Pause 或 Resume 对应的状态常量。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "count",
+              "type": "int",
+              "required": true,
+              "defaultValue": null,
+              "description": "当前拍次的零基索引。",
+              "nullable": null,
+              "unit": "次",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "data",
+              "type": "any",
+              "required": true,
+              "defaultValue": null,
+              "description": "StartTimer 传入的目标指针。",
+              "nullable": false,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "context",
+              "type": "any",
+              "required": true,
+              "defaultValue": null,
+              "description": "启动时的业务上下文。",
+              "nullable": true,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            },
+            {
+              "name": "notmurder",
+              "type": "bool",
+              "required": true,
+              "defaultValue": null,
+              "description": "自然结束的 End 为 true，其余为 false。",
+              "nullable": null,
+              "unit": "",
+              "constraints": [],
+              "direction": "in"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "计时期间框架持有回调、目标和上下文。模块释放前停止自己的定时器，避免回调访问失效对象。",
+      "usage": "先判断 state。首个 Beat 的 count 为零。End 中只有 notmurder 为 true 才表示执行到了配置次数。",
+      "example": "func onTick(state uint8, count int, data, context any, notmurder bool) {\n    if state != GFoundationApi.TimerStateBeat { return }\n    if m, ok := data.(*Module); ok { m.pending = true }\n}"
+    }
+  }
+}

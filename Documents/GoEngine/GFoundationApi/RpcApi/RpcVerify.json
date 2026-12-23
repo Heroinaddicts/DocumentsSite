@@ -1,0 +1,58 @@
+{
+  "id": "goengine-rpcapi-rpcverify",
+  "name": "RpcVerify",
+  "description": "验证目录注册者或直接连接的服务身份。",
+  "order": 40,
+  "api": {
+    "Go": {
+      "kind": "callback",
+      "symbol": "GFoundationApi.RpcVerify",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IRpcApi.go",
+      "signatures": [
+        {
+          "line": 40,
+          "condition": "",
+          "declaration": "type RpcVerify func(member RpcMember, token string) bool",
+          "parameters": [
+            {
+              "name": "member",
+              "type": "RpcMember",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待核验的进程身份副本。",
+              "constraints": []
+            },
+            {
+              "name": "token",
+              "type": "string",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "待核验的非空凭据，勿写入日志。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "bool",
+              "description": "true 通过身份校验。false 拒绝注册或连接。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [],
+      "threading": "在 GFoundation 主循环线程使用。回调由宿主驱动，异步工作完成后回到主循环操作接口。",
+      "lifetime": "按声明构造和传递，持有回调的对象应在模块释放前关闭。",
+      "usage": "用可信配置核对成员的服务、实例和令牌。不能只信任对端自报的名字。",
+      "example": "var verify GFoundationApi.RpcVerify = func(m GFoundationApi.RpcMember, token string) bool {\n    return authorized(m.Service, m.Instance, token)\n}"
+    }
+  }
+}

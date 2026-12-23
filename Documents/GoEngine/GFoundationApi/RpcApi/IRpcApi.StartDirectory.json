@@ -1,0 +1,96 @@
+{
+  "id": "goengine-rpcapi-startdirectory",
+  "name": "IRpcApi.StartDirectory",
+  "description": "在本机启动服务目录并维护注册租约。",
+  "order": 9,
+  "api": {
+    "Go": {
+      "kind": "method",
+      "symbol": "GFoundationApi.IRpcApi.StartDirectory",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/IRpcApi.go",
+      "signatures": [
+        {
+          "line": 9,
+          "condition": "",
+          "declaration": "StartDirectory(port uint16, lease time.Duration, verify RpcVerify) (IRpcDirectory, error)",
+          "parameters": [
+            {
+              "name": "port",
+              "type": "uint16",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "",
+              "description": "仅监听 IPv4 回环地址。传 0 由系统选择端口。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "0",
+                  "description": "成功后用 Port() 取实际端口。"
+                }
+              ]
+            },
+            {
+              "name": "lease",
+              "type": "time.Duration",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": null,
+              "unit": "s",
+              "description": "目录端等待成员续约的时限。",
+              "constraints": [
+                {
+                  "operator": "special",
+                  "value": "0",
+                  "description": "默认 20 秒。"
+                },
+                {
+                  "operator": "note",
+                  "value": "非零",
+                  "description": "至少 1 秒。"
+                }
+              ]
+            },
+            {
+              "name": "verify",
+              "type": "RpcVerify",
+              "direction": "in",
+              "required": true,
+              "defaultValue": null,
+              "nullable": false,
+              "unit": "",
+              "description": "校验成员自报身份与凭据的对应关系。",
+              "constraints": []
+            }
+          ],
+          "returns": [
+            {
+              "name": "",
+              "type": "IRpcDirectory",
+              "description": "成功时持有目录，失败时为 nil。"
+            },
+            {
+              "name": "",
+              "type": "error",
+              "description": "成功为 nil，失败时检查错误并停止依赖该操作的后续步骤。"
+            }
+          ]
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "校验器为空、运行时已关闭、租期非法或监听失败",
+          "effect": "返回 nil 和错误，不产生可用目录。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程使用。回调由宿主驱动，异步工作完成后回到主循环操作接口。",
+      "lifetime": "运行期由宿主提供。插件在 Release 关闭自行创建的资源。",
+      "usage": "各节点使用目录实际端口注册。活动实例名在同一目录内唯一，重复注册不能驱逐原进程。",
+      "example": "directory, err := api.GetRpcApi().StartDirectory(0, 20*time.Second, verify)\nif err != nil { return false }"
+    }
+  }
+}

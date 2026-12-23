@@ -1,0 +1,38 @@
+{
+  "id": "goengine-gfoundationapi-imodule",
+  "name": "IModule",
+  "description": "宿主加载并按阶段驱动的插件接口。",
+  "order": 150,
+  "api": {
+    "Go": {
+      "kind": "type",
+      "symbol": "GFoundationApi.IModule",
+      "header": "GFoundationApi",
+      "source": "GFoundationApi/GFoundationApi.go",
+      "signatures": [
+        {
+          "line": 39,
+          "condition": "",
+          "declaration": "type IModule interface",
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "members": [],
+      "errors": [
+        {
+          "when": "插件无法加载",
+          "effect": "宿主记录加载失败并跳过该插件。"
+        },
+        {
+          "when": "初始化或启动返回 false",
+          "effect": "停止启动，逆序释放所有初始化成功的实例。"
+        }
+      ],
+      "threading": "在 GFoundation 主循环线程调用，后台工作通过任务完成回调返回主循环。",
+      "lifetime": "宿主持有接口及模块实例。Release 返回后不得再使用本模块保留的宿主资源。",
+      "usage": "为每个模块实现五个方法。所有可加载模块依次初始化，再依次 Launch，全部成功后通知 LaunchFinished。主循环调用 Update，结束或回滚时逆序释放。",
+      "example": "var _ GFoundationApi.IModule = (*Module)(nil)"
+    }
+  }
+}
